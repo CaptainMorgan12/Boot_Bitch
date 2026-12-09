@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>Bekräftelsen avböjdes eller avböjdes; scenen hoppades och inga paket ändrades.</translation>
+        <translation>Bekräftelsen avböjdes eller avböjdes; steget hoppades och inga paket ändrades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -2832,7 +2832,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3889"/>
         <source>PASS: boot stack reconciliation completed; EFI/UKI and GRUB were reused from the earlier EFI / UKI stage while mapper/crypttab and initramfs were reconciled.</source>
-        <translation>PASS: boot stack försoning slutfördes; EFI / UKI och GRUB återanvändes från den tidigare EFI / UKI scenen medan mapper / kryptab och initramfs försonades.</translation>
+        <translation>PASS: boot stack försoning slutfördes; EFI / UKI och GRUB återanvändes från det tidigare EFI / UKI-steget medan mapper / kryptab och initramfs försonades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
@@ -2867,12 +2867,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3896"/>
         <source>SKIP: boot-stack EFI/UKI rebuild skipped because the EFI / UKI bootloader stage already rebuilt and verified this layout in the same run (--post-efi).</source>
-        <translation>SKIP: boot-stack EFI/UKI rebuild skipped eftersom EFI / UKI bootloader scenen redan ombyggd och verifierade denna layout i samma körning (-post-efi).</translation>
+        <translation>SKIP: boot-stack EFI/UKI rebuild skipped eftersom EFI / UKI bootloader-steget redan byggdes om och verifierade denna layout i samma körning (-post-efi).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3897"/>
         <source>SKIP: boot-stack GRUB regeneration skipped because the EFI / UKI bootloader stage already regenerated the GRUB configuration in the same run (--post-efi).</source>
-        <translation>SKIP: boot-stack GRUB regeneration hoppade eftersom EFI / UKI bootloader scenen redan regenererade GRUB konfiguration i samma körning (-post-efi).</translation>
+        <translation>SKIP: boot-stack GRUB regeneration hoppade eftersom EFI / UKI bootloader-steget redan regenererade GRUB konfiguration i samma körning (-post-efi).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
@@ -4361,7 +4361,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>CRITICAL: kunde inte ta bort Btrfs top-level filsystem read-write under värd återställning.</translation>
+        <translation>KRITISKT: kunde inte montera om Btrfs-filsystemet på toppnivå i läs-/skrivläge under värdåterställningen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4221"/>
@@ -4420,7 +4420,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Staged state: återbevara den löpande %1-roten som %2 och flytta den tidigare förberedda roten åt sidan (det stannar på disken, inte längre den inspelade ångpunkten).</translation>
+        <translation>Förberett tillstånd: återbevara den löpande %1-roten som %2 och flytta den tidigare förberedda roten åt sidan (det stannar på disken, inte längre den inspelade ångpunkten).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
@@ -4430,7 +4430,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: den förberedda rollbacken var redan un-staged - den löpande %1 roten är btrfs standard roten igen; ingenting väntade och ingenting ändrades.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: den förberedda rollbacken var redan avförberedd - den löpande %1 roten är btrfs standard roten igen; ingenting väntade och ingenting ändrades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
@@ -4461,13 +4461,13 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before reboot.</source>
-        <translation>CRITICAL: den re-staged rotens boot-stack försoning misslyckades också. Manuell boot reparation kan krävas innan omstart.</translation>
+        <translation>CRITICAL: den återförberedda rotens boot-stack försoning misslyckades också. Manuell boot reparation kan krävas innan omstart.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITICAL: kunde inte återbevisa det förberedda tillståndet efter en misslyckad ostadium.</translation>
+        <translation>CRITICAL: kunde inte återbevisa det förberedda tillståndet efter en misslyckad avförberedelse.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -4479,7 +4479,7 @@
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: den bevarade pre-rollback roten och dess boot stack återställdes; den förberedda rollbacken avbryts. Staged root behålls som %1.</translation>
+        <translation>PASS: den bevarade pre-rollback roten och dess boot stack återställdes; den förberedda rollbacken avbryts. Den förberedda roten behålls som %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4494,7 +4494,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: den förberedda rollbacken var redan un-staged - den återställda ursprungliga %1 roten är btrfs standard roten igen; ingenting väntade och ingenting ändrades.</translation>
+        <translation>TARGET ROLLBACK CANCEL: den förberedda rollbacken var redan avförberedd - den återställda ursprungliga %1 roten är btrfs standard roten igen; ingenting väntade och ingenting ändrades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
@@ -4534,7 +4534,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before the target next boots.</source>
-        <translation>CRITICAL: den re-staged rotens boot-stack försoning misslyckades också. Manuell boot reparation kan krävas innan målet nästa stövlar.</translation>
+        <translation>CRITICAL: den återförberedda rotens boot-stack försoning misslyckades också. Manuell boot reparation kan krävas innan målet nästa stövlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4264"/>
@@ -4951,12 +4951,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>Paketbackend %1 rapporterade inte en förändringsstatus; behandlar scenen som ändrat.</translation>
+        <translation>Paketbackend %1 rapporterade inte en förändringsstatus; behandlar steget som ändrat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
-        <translation>SKIP: Paketbackend %1 är inte runnable för scenen &quot;%2&quot;: %3</translation>
+        <translation>SKIP: Paketbackend %1 är inte runnable för steget &quot;%2&quot;: %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4354"/>
@@ -5096,12 +5096,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Remounting bekräftade målfilsystem read-write för filkopia</translation>
+        <translation>Monterar om bekräftat målfilsystem i läs-/skrivläge för filkopiering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Remounting bekräftade mål root read-write</translation>
+        <translation>Monterar om bekräftad målrot i läs-/skrivläge</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
@@ -5161,7 +5161,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4397"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
-        <translation>CRITICAL: kunde inte ta bort Btrfs top-level filsystem läs-skriv under återhämtning återhämtning.</translation>
+        <translation>KRITISKT: kunde inte montera om Btrfs-filsystemet på toppnivå i läs-/skrivläge under återställningen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4400"/>
@@ -5436,7 +5436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>Husets återgång är redan ostaged: det bevarade hemmet %1 är hemmet subvolume igen; ingenting ändrades.</translation>
+        <translation>Husets återgång är redan avförberedd: det bevarade hemmet %1 är hemmet subvolume igen; ingenting ändrades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
@@ -5806,7 +5806,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4549"/>
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
-        <translation>Alpine mkinitfs initramfs bär ingen boot-time krok mekanism; Num Lock nyttolast ingår men initrd-side avrättningen har ingen stöds krokpunkt - konsolscenen rider openrc tillbaka i stället.</translation>
+        <translation>Alpine mkinitfs initramfs bär ingen boot-time krok mekanism; Num Lock nyttolast ingår men initrd-side avrättningen har ingen stöds krokpunkt - konsolsteget rider openrc tillbaka i stället.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4550"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Paket-muterande steg %1 (%2): bekräftelse avböjs eller avbryts; scenen hoppades och planen fortsätter</translation>
+        <translation>Paket-muterande steg %1 (%2): bekräftelse avböjs eller avbryts; steget hoppades och planen fortsätter</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>
@@ -7177,7 +7177,7 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Un-stage the pending rollback: den bevarade pre-rollback roten återställs som standardrot, så nästa omstart startar det ursprungliga systemet.</translation>
+        <translation>Avförbered den väntande återställningen: den bevarade pre-rollback roten återställs som standardrot, så nästa omstart startar det ursprungliga systemet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Hantera UEFI firmware startposter. Anteckningar är endast listade läs-bara; Flytta upp / Flytta ner ordnar dem i tabellen, Delete Selected markerar en post för radering och dubbelklicka på kolumnen Label scener ett namn. Spara åtar sig alla stegrade förändringar (order, radera och byta namn) genom den verifierade hjälparen. Den aktiva (BootCurrent) posten kan aldrig raderas eller bytas om. Förändringar verifieras och rullas tillbaka på någon felmatch.
+        <translation>Hantera UEFI firmware startposter. Anteckningar är endast listade läs-bara; Flytta upp / Flytta ner ordnar dem i tabellen, Delete Selected markerar en post för radering och dubbelklicka på kolumnen Label förbereder ett namnbyte. Spara åtar sig alla förberedda förändringar (order, radera och byta namn) genom den verifierade hjälparen. Den aktiva (BootCurrent) posten kan aldrig raderas eller bytas om. Förändringar verifieras och rullas tillbaka på någon felmatch.
 
 Firmware boot poster bor i den löpande värd UEFI NVRAM (det finns bara en firmware). I Host Maintenance hanterar du körvärdens egna poster; med ett reparationsmål som valts hanterar du den drivningens poster, som är NVRAM-posterna vars PARTUUID pekar på den drivningens EFI-systempartition. Ett reparationsmål har ingen egen firmware.
 
@@ -8325,7 +8325,7 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un-stage det väntande målet /home rollback: det bevarade pre-rollback hem subvolume returnerar som /home, så reparationsmålet startar det ursprungliga hemmet nästa gång det stövlar.</translation>
+        <translation>Avförbered den väntande /home-återställningen för målet: det bevarade pre-rollback hem subvolume returnerar som /home, så reparationsmålet startar det ursprungliga hemmet nästa gång det stövlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -8940,33 +8940,33 @@ Det tidigare /home-subvolume-en bevarades som en tidsstämplad ångringspunkt. D
     <message>
         <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
-        <translation>Staged Repair → Värd destination: %1. Ingen kopia inträffade.</translation>
+        <translation>Förberedd reparation → Värd destination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
-        <translation>Staged Host → Repair destination: %1. Ingen kopia inträffade.</translation>
+        <translation>Förberedd värd → Reparationsdestination: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
-        <translation>Tillagd reparations-system filväg till Repair → Host staging lista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd reparations-system filväg till Repair → Host förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25783"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
-        <translation>Tillagd %1 värdfil (er) till Host → Repair staging lista. Ingen kopia inträffade.</translation>
+        <translation>Tillagd %1 värdfil (er) till Host → Repair förberedelselista. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25734"/>
         <location filename="../src/MainWindow.cpp" line="25817"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
-        <translation>Tillagd reparations-system mappväg till Repair → Host staging lista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd reparations-system mappväg till Repair → Host förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25830"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
-        <translation>Tillagd värdmapp till Host → Repair staging lista: %1. Ingen kopia inträffade.</translation>
+        <translation>Tillagd värdmapp till Host → Repair förberedelselista: %1. Ingen kopia inträffade.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26251"/>
@@ -13269,7 +13269,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Den tidigare /home subvolume hålls som hemmet rollback undo-punkt; löpningssessionen fortsätter att tjäna den nuvarande /home tills du startar om.
 
-Un-stage the home rollback när som helst från fliken Snapshots (Cancel).</translation>
+Avförbered hem-återställningen när som helst från fliken Snapshots (Avbryt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22195"/>
@@ -13282,7 +13282,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Den tidigare /home subvolume hålls som hemmet rollback undo punkt. Den främjade /home träder i kraft när reparationsmålet nästa stövlar - startar om målet normalt när det är klart (återställningsvärden startar aldrig om det).
 
-Un-stage the home rollback när som helst från fliken Snapshots (Cancel).</translation>
+Avförbered hem-återställningen när som helst från fliken Snapshots (Avbryt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13593,7 +13593,7 @@ Använd Reboot Now för att starta om omedelbart, eller senare för att fortsät
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot rollback iscensatt - reparationsmålet börjar snapshot %1 när det nästa stövlar. Den tidigare roten bevaras som en tidsstämplad rollback undo-punkt; starta om målet normalt när det är klart (återställningsvärden startar aldrig om det).</translation>
+        <translation type="vanished">Snapshot rollback förberedd - reparationsmålet börjar snapshot %1 när det nästa stövlar. Den tidigare roten bevaras som en tidsstämplad rollback undo-punkt; starta om målet normalt när det är klart (återställningsvärden startar aldrig om det).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -13632,7 +13632,7 @@ Värden startar först efter denna separata bekräftelse.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Begär den förberedda running-host-rullningen för att vara un-staged: den bevarade pre-rullback-roten återställs som standardrot och boot-stacken återförenas.</translation>
+        <translation>Begär avförberedelse av den förberedda running-host-rullningen: den bevarade pre-rullback-roten återställs som standardrot och boot-stacken återförenas.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13642,25 +13642,25 @@ Värden startar först efter denna separata bekräftelse.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Den förberedda running-host rollback var ostaged: den bevarade pre-rollback roten är standardroten igen, omstart påminnelsen rensades och snapshot inventeringen laddades om.</translation>
+        <translation>Den förberedda running-host rollback avförbereddes: den bevarade pre-rollback roten är standardroten igen, omstart påminnelsen rensades och snapshot inventeringen laddades om.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
-        <translation>Staged running-host rollback avbryts; nästa omstart startar den ursprungliga roten.</translation>
+        <translation>Förberedd running-host rollback avbryts; nästa omstart startar den ursprungliga roten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Staged rollback avbruten</translation>
+        <translation>Förberedd rollback avbruten</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Den förberedda running-host rollbacken var un-staged.
+        <translation>Den förberedda running-host rollbacken avförbereddes.
 
 Den bevarade pre-rollback roten återställdes som standard roten och dess boot stack passerade försoning; nästa omstart börjar den ORIGINAL roten. Den förberedda snapshot roten stannar på disken under ett tidsstämplat namn.</translation>
     </message>
@@ -13723,7 +13723,7 @@ Hjälparutgången bär HOST ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-lin
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Begär den förberedda reparationsmålet återgången för att vara un-staged: den bevarade pre-rollback roten återställs som standard roten och boot stack återförenas.</translation>
+        <translation>Begär avförberedelse av den förberedda reparationsmålsrullningen: den bevarade pre-rollback roten återställs som standard roten och boot stack återförenas.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
@@ -13733,31 +13733,31 @@ Hjälparutgången bär HOST ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-lin
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Den förberedda reparationsmålet rollback var un-staged: den bevarade pre-rollback roten är standardroten igen och snapshot inventeringen laddades om.</translation>
+        <translation>Den förberedda reparationsmålet rollback avförbereddes: den bevarade pre-rollback roten är standardroten igen och snapshot inventeringen laddades om.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>Staged target rollback avbryts; målet startar den ursprungliga roten nästa gång den stövlar.</translation>
+        <translation>Förberedd målrollback avbryts; målet startar den ursprungliga roten nästa gång den stövlar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Den förberedda reparationsmålsrullningen var un-staged.
+        <translation>Den förberedda reparationsmålsrullningen avförbereddes.
 
 Den bevarade pre-rollback-rot återställdes som standardrot och dess startstack passerade försoning; reparationsmålet startar ORIGINAL-roten nästa gång den stövlar. Den förberedda snapshot roten stannar på disken under ett tidsstämplat namn.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Den förberedda reparationsmålsrullningen var redan un-staged: den återställda ursprungliga roten är btrfs-standardroten igen. Ingenting ändrades och den stale förberedda bannern rensades.</translation>
+        <translation>Den förberedda reparationsmålsrullningen var redan avförberedd: den återställda ursprungliga roten är btrfs-standardroten igen. Ingenting ändrades och den stale förberedda bannern rensades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Staged target rollback var redan ostaged; stalbannern rensades.</translation>
+        <translation>Förberedd målrollback var redan avförberedd; stalbannern rensades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
@@ -13829,7 +13829,7 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Begär den förberedda running-host /home-rullningen för att vara un-staged: det bevarade pre-rollback-hemmet subvolume återvänder som /home.</translation>
+        <translation>Begär avförberedelse av den förberedda running-host /home-rullningen: det bevarade pre-rollback-hemmet subvolume återvänder som /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
@@ -13839,7 +13839,7 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Den förberedda löpande /home-rullningen var redan oupphörlig; ingenting ändrades och den förberedda påminnelsen rensades.</translation>
+        <translation>Den förberedda löpande /home-rullningen var redan avförberedd; ingenting ändrades och den förberedda påminnelsen rensades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
@@ -13875,7 +13875,7 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Begär den förberedda reparationsmålet /home-rullningen för att vara un-staged: det bevarade pre-rollback-hemmet subvolume återvänder som /home.</translation>
+        <translation>Begär avförberedelse av den förberedda reparationsmålet /home-rullningen: det bevarade pre-rollback-hemmet subvolume återvänder som /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
@@ -13885,12 +13885,12 @@ Hjälparutgången bär ROLLBACK CANCEL RECOVERY och eventuella CRITICAL-linjer.<
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Den förberedda reparationsmålet /home rollback var redan ostaged; ingenting ändrades och den förberedda påminnelsen rensades.</translation>
+        <translation>Den förberedda reparationsmålet /home rollback var redan avförberedd; ingenting ändrades och den förberedda påminnelsen rensades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Den förberedda reparationsmålet /home rollback un-steg avböjdes vid bekräftelseprompten; staging stannar i kraft.</translation>
+        <translation>Avförberedelsen av den förberedda reparationsmålet /home rollback avböjdes vid bekräftelseprompten; förberedelsen förblir i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -16762,7 +16762,7 @@ Den tidigare roten behölls som en tidsstämplad rollback undo-punkt och startst
     <message>
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
-        <translation>Staged rollback redan omvänd - den löpande roten är btrfs standard roten igen, så ingenting väntar. Avbryt klargör denna stale påminnelse.</translation>
+        <translation>Förberedd rollback redan omvänd - den löpande roten är btrfs standard roten igen, så ingenting väntar. Avbryt klargör denna stale påminnelse.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
@@ -16777,18 +16777,18 @@ Den tidigare roten behölls som en tidsstämplad rollback undo-punkt och startst
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Den förberedda running-host rollbacken var redan un-staged: den löpande roten är btrfs-standardroten igen. Ingenting ändrades och den stale omstart påminnelsen rensades.</translation>
+        <translation>Den förberedda running-host rollbacken var redan avförberedd: den löpande roten är btrfs-standardroten igen. Ingenting ändrades och den stale omstart påminnelsen rensades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Staged running-host rollback var redan ostaged; den stale omstart påminnelsen rensades.</translation>
+        <translation>Förberedd running-host rollback var redan avförberedd; den stale omstart påminnelsen rensades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Staged rollback redan ostaged</translation>
+        <translation>Förberedd rollback redan avförberedd</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>

@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Это активно постановочный снимок отката — сначала отменить постановочный откат.</translation>
+        <translation>Это активно подготовленный снимок отката — сначала отменить подготовленный откат.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4420,32 +4420,32 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Стадированное состояние: повторное сохранение запущенного корня %1 в виде %2 и удаление более раннего постановочного корня (он остается на диске, больше не записывается точка отмены).</translation>
+        <translation>Подготовленное состояние: повторное сохранение запущенного корня %1 в виде %2 и удаление более раннего подготовленного корня (он остается на диске, больше не записывается точка отмены).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: постановочный корень %1 не был поставлен; следующая перезагрузка запускает оригинальный корень.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: подготовленный корень %1 был отменён; следующая перезагрузка запускает оригинальный корень.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: постановочный откат был уже нестадирован — запущенный корень %1 снова является корнем по умолчанию btrfs; ничего не ожидалось и ничего не было изменено.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: подготовленный откат был уже отменён — запущенный корень %1 снова является корнем по умолчанию btrfs; ничего не ожидалось и ничего не было изменено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>РОЛЛБАК КАНЦЕЛЬ УБИЙЦЫ: подсказка подтверждения была отклонена или истекла; постановочный откат остается в силе.</translation>
+        <translation>РОЛЛБАК КАНЦЕЛЬ УБИЙЦЫ: подсказка подтверждения была отклонена или истекла; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Никакого постановочного отката бегущего хозяина обнаружено не было; ничего не изменилось.</translation>
+        <translation>Никакого подготовленного отката бегущего хозяина обнаружено не было; ничего не изменилось.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>План отмены отката бегущего хозяина: сохраненный корень %1 будет восстановлен как корень %2 по умолчанию; постановочный корень сохранен под именем с отметкой времени -failed-staging.</translation>
+        <translation>План отмены отката бегущего хозяина: сохраненный корень %1 будет восстановлен как корень %2 по умолчанию; подготовленный корень сохранен под именем с отметкой времени -failed-staging.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Нестадийный отказ; автоматическое повторное продвижение подготовленного корня.</translation>
+        <translation>Отмена не удалась; автоматическое повторное продвижение подготовленного корня.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,19 +4467,19 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>КРИТИЧЕСКИЙ: не смог повторно доказать постановочное состояние после неудачной нестадии.</translation>
+        <translation>КРИТИЧЕСКИЙ: не смог повторно доказать подготовленное состояние после неудачной отмены.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: ступенчатый корень %1 был повторно продвинут по умолчанию; ступенчатый откат остается в силе.</translation>
+        <translation>PASS: подготовленный корень %1 был повторно продвинут по умолчанию; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: сохраненный корень перед откатом и его багажник были восстановлены; постановочный откат отменен. Поэтапный корень сохраняется как %1.</translation>
+        <translation>PASS: сохраненный корень перед откатом и его багажник были восстановлены; подготовленный откат отменен. Подготовленный корень сохраняется как %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,22 +4489,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>ТАРГЕТ РОЛЛБАК КОНЦЕЛЬ КОМПЛЕТ: постановочный корень %1 был нестадирован; цель ремонта запускает исходный корень при следующей загрузке.</translation>
+        <translation>ТАРГЕТ РОЛЛБАК КОНЦЕЛЬ КОМПЛЕТ: подготовленный корень %1 был отменён; цель ремонта запускает исходный корень при следующей загрузке.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>ТАРГЕТ РОЛЛБАК КАНКЕЛЬ: постановочный откат был уже нестадирован — восстановленный оригинальный корень %1 снова является корнем по умолчанию btrfs; ничего не ожидалось и ничего не было изменено.</translation>
+        <translation>ТАРГЕТ РОЛЛБАК КАНКЕЛЬ: подготовленный откат был уже отменён — восстановленный оригинальный корень %1 снова является корнем по умолчанию btrfs; ничего не ожидалось и ничего не было изменено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED: запрос на подтверждение был отклонен или истек; поэтапный откат остается в силе.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: запрос на подтверждение был отклонен или истек; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>Никакого постановочного ремонтно-целевого отката обнаружено не было, ничего не изменилось.</translation>
+        <translation>Никакого подготовленного ремонтно-целевого отката обнаружено не было, ничего не изменилось.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>ПРЕДУПРЕЖДЕНИЕ: замена /home не может быть восстановлена во время нестадии; сохраненная точка отмены /home %1 остается на диске, а /home остается замененной. Сохранившаяся точка отмены сохраняет исходный /home.</translation>
+        <translation>ПРЕДУПРЕЖДЕНИЕ: замена /home не может быть восстановлена во время отмены; сохраненная точка отмены /home %1 остается на диске, а /home остается замененной. Сохранившаяся точка отмены сохраняет исходный /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4524,7 +4524,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>План отмены отката с целью ремонта: сохраненный корень %1 будет восстановлен как корень %2 по умолчанию; постановочный корень сохранен под именем с отметкой времени -failed-staging.</translation>
+        <translation>План отмены отката с целью ремонта: сохраненный корень %1 будет восстановлен как корень %2 по умолчанию; подготовленный корень сохранен под именем с отметкой времени -failed-staging.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
@@ -5096,7 +5096,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Восстановление подтвержденной целевой файловой системы read-write для копирования файла</translation>
+        <translation>Повторное монтирование подтверждённой целевой файловой системы в режиме чтения-записи для копирования файлов</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
@@ -5106,12 +5106,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Восстановление файловой системы целевых данных %1 read-write</translation>
+        <translation>Повторное монтирование целевой файловой системы данных %1 в режиме чтения-записи</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4384"/>
         <source>Remounting target %1 read-write</source>
-        <translation>Восстановление целевой %1 read-write</translation>
+        <translation>Повторное монтирование цели %1 в режиме чтения-записи</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>ПРЕДУПРЕЖДЕНИЕ: постановочный кандидат на откат %1 не может быть удален; он остается под своим признанным новым названием, которое никогда не принимает в качестве корня.</translation>
+        <translation>ПРЕДУПРЕЖДЕНИЕ: подготовленный кандидат на откат %1 не может быть удален; он остается под своим признанным новым названием, которое никогда не принимает в качестве корня.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5421,42 +5421,42 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Домашний план отмены отката: сохраненный домашний %1 возвращается в качестве домашнего subvolume %2; постановочный дом сохраняется под именем с отметкой времени.</translation>
+        <translation>Домашний план отмены отката: сохраненный домашний %1 возвращается в качестве домашнего subvolume %2; подготовленный дом сохраняется под именем с отметкой времени.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED: подтверждение было отклонено или истекло; постановочный домашний откат остается в силе.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: подтверждение было отклонено или истекло; подготовленный домашний откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>Домашний ROLLBACK CANCELLED: сохраненный домашний subvolume %1 восстановлен; постановочный домашний откат не вступит в силу.</translation>
+        <translation>Домашний ROLLBACK CANCELLED: сохраненный домашний subvolume %1 восстановлен; подготовленный домашний откат не вступит в силу.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>Домашний откат уже нестадирован: сохранившийся домашний %1 снова является домашним subvolume; ничего не изменилось.</translation>
+        <translation>Домашний откат уже отменён: сохранившийся домашний %1 снова является домашним subvolume; ничего не изменилось.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Никаких постановочных домашних откатов обнаружено не было, ничего не изменилось.</translation>
+        <translation>Никаких подготовленных домашних откатов обнаружено не было, ничего не изменилось.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Домашний откат нестадийного восстановления не удалось проверить; повторное продвижение подготовленного домашнего состояния.</translation>
+        <translation>Восстановление при отмене домашнего отката не прошло проверку; повторное продвижение подготовленного домашнего состояния.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLBACK CANCEL RESTAGE: перепродвижение постановочного домашнего subvolume так, чтобы постановочный откат стоял.</translation>
+        <translation>HOME ROLLBACK CANCEL RESTAGE: перепродвижение подготовленного домашнего subvolume так, чтобы подготовленный откат стоял.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: постановочный домашний subvolume %1 повторно продвигается; постановочный домашний откат стоит.</translation>
+        <translation>PASS: подготовленный домашний subvolume %1 повторно продвигается; подготовленный домашний откат стоит.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,17 +5711,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Снимок %1 удалить невозможно: это активно поставленный снимок отката — сначала отменить постановочный откат.</translation>
+        <translation>Снимок %1 удалить невозможно: это активно поставленный снимок отката — сначала отменить подготовленный откат.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Существует поэтапное состояние отката, но его исходный идентификатор моментального снимка не может быть разрешен; постановочный снимок не защищен от этого удаления.</translation>
+        <translation>Существует подготовленное состояние отката, но его исходный идентификатор моментального снимка не может быть разрешен; подготовленный снимок не защищен от этого удаления.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Постановочный откат завершен, но его запись снимка источника не может быть сохранена; постановочный снимок не защищен от удаления до тех пор, пока запись не будет написана.</translation>
+        <translation>Подготовленный откат завершен, но его запись снимка источника не может быть сохранена; подготовленный снимок не защищен от удаления до тех пор, пока запись не будет написана.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Управляйте загрузкой прошивки UEFI. Записи перечислены только для чтения; Переместите вверх / Переместите вниз переупорядочив их только в таблице, Удалите Выбранный отмечает запись для удаления и двойного щелчка столбца Label этапы переименования. Save совершает все поэтапные изменения (заказ, удаление и переименование) через проверенного помощника. Активная запись (BootCurrent) никогда не может быть удалена или переименована. Изменения проверяются и откатываются от любого несоответствия.
+        <translation>Управляйте загрузкой прошивки UEFI. Записи перечислены только для чтения; Переместите вверх / Переместите вниз переупорядочив их только в таблице, Удалите Выбранный отмечает запись для удаления и двойного щелчка столбца Label подготавливает переименование. Save совершает все подготовленные изменения (заказ, удаление и переименование) через проверенного помощника. Активная запись (BootCurrent) никогда не может быть удалена или переименована. Изменения проверяются и откатываются от любого несоответствия.
 
 Загрузочные записи прошивки живут в UEFI NVRAM (есть только одна прошивка). В обслуживании хоста вы управляете собственными записями запущенного хоста; с выбранной целью ремонта вы управляете записями этого диска, которые являются записями NVRAM, PARTUUID которых указывает на системный раздел EFI этого диска. Цель ремонта не имеет собственной прошивки.
 
@@ -7543,12 +7543,12 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>Решите состояние поэтапного отката цели</translation>
+        <translation>Решите состояние подготовленного отката цели</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Повторно решена постановочная репарационная цель отката для %1: снимок %2 ставится в качестве следующего корня, а сохраненной точкой отката является %3. Постановочный баннер и отмена восстановлены.</translation>
+        <translation>Повторно решена подготовленная репарационная цель отката для %1: снимок %2 ставится в качестве следующего корня, а сохраненной точкой отката является %3. Подготовленный баннер и отмена восстановлены.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -8351,7 +8351,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>Направление копирования файлов изменено на %1; поэтапные пути были очищены, чтобы избежать смешивания пространств имен источника / назначения.</translation>
+        <translation>Направление копирования файлов изменено на %1; подготовленные пути были очищены, чтобы избежать смешивания пространств имен источника / назначения.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -8859,7 +8859,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Перезагрузка Running-host отменена при втором подтверждении; постановочный откат остается в силе.</translation>
+        <translation>Перезагрузка Running-host отменена при втором подтверждении; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8869,7 +8869,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Перезагрузка Running-host не была запланирована; постановочный откат и его напоминание остаются в силе.</translation>
+        <translation>Перезагрузка Running-host не была запланирована; подготовленный откат и его напоминание остаются в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10678,7 +10678,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Очистите каждую постановочную запись источника из этого списка.</translation>
+        <translation>Очистите каждую подготовленную запись источника из этого списка.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -11862,9 +11862,9 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Откат снова сохраняет текущий корень в качестве новой резервной копии @rollback-before-* и заменяет постановочный снимок. Ранний постановочный корень остается на диске, но больше не является записанной точкой отмены.
+        <translation>Откат снова сохраняет текущий корень в качестве новой резервной копии @rollback-before-* и заменяет подготовленный снимок. Ранний подготовленный корень остается на диске, но больше не является записанной точкой отмены.
 
-Продолжайте только в том случае, если вы намерены заменить постановочный откат.</translation>
+Продолжайте только в том случае, если вы намерены заменить подготовленный откат.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
@@ -11894,7 +11894,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Бегущий хозяин Rollback постановочный</translation>
+        <translation>Бегущий хозяин Rollback подготовленный</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
@@ -11970,7 +11970,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>Ведущий не планировал перезагрузку. Постановочный откат и его напоминание остаются в силе.</translation>
+        <translation>Ведущий не планировал перезагрузку. Подготовленный откат и его напоминание остаются в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -13256,7 +13256,7 @@ Review the Logs for the outcome.</source>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Домой Скриншоты Rollback постановка</translation>
+        <translation>Домашний снимок отката подготовлен</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
@@ -13627,47 +13627,47 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Отмена постановочного отката бегунов</translation>
+        <translation>Отмена подготовленного отката бегунов</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Запрос на поэтапный откат бегущего хоста, чтобы он не был подготовлен: сохраненный корень перед откатом восстанавливается как корень по умолчанию, а стек загрузки повторно согласован.</translation>
+        <translation>Запрос на отмену подготовленного отката бегущего хоста: сохраненный корень перед откатом восстанавливается как корень по умолчанию, а стек загрузки повторно согласован.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>Отмена постановочного отката бегущего хозяина</translation>
+        <translation>Отмена подготовленного отката бегущего хозяина</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Постановочный откат бегущего хоста был нестадирован: сохраненный корень перед откатом снова является корнем по умолчанию, напоминание о перезагрузке было очищено, а инвентарь снимков был перезагружен.</translation>
+        <translation>Подготовленный откат бегущего хоста был отменён: сохраненный корень перед откатом снова является корнем по умолчанию, напоминание о перезагрузке было очищено, а инвентарь снимков был перезагружен.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
-        <translation>Постановочный откат бегущего хоста отменен; следующая перезагрузка запускает оригинальный корень.</translation>
+        <translation>Подготовленный откат бегущего хоста отменён; следующая перезагрузка запускает оригинальный корень.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Поэтапный откат отменен</translation>
+        <translation>Подготовленный откат отменён</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Постановочный откат бегущего хозяина был неположен.
+        <translation>Подготовленный откат бегущего хозяина был отменён.
 
-Сохранившийся корень перед откатом был восстановлен, поскольку корень по умолчанию и его стек загрузки прошли сверку; следующая перезагрузка запускает корень ORIGINAL. Постановочный корень моментального снимка остается на диске под меткой времени.</translation>
+Сохранившийся корень перед откатом был восстановлен, поскольку корень по умолчанию и его стек загрузки прошли сверку; следующая перезагрузка запускает корень ORIGINAL. Подготовленный корень моментального снимка остается на диске под меткой времени.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Отмена отката бегущего хозяина была отклонена в момент подтверждения; постановочный откат остается в силе.</translation>
+        <translation>Отмена отката бегущего хозяина была отклонена в момент подтверждения; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
@@ -13683,7 +13683,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Отмена отката бегущего хозяина была остановлена по вашему запросу перед любым изменением; постановочный откат остается в силе.</translation>
+        <translation>Отмена отката бегущего хозяина была остановлена по вашему запросу перед любым изменением; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13693,7 +13693,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>Постановочный откат бегущего хозяина не мог быть отменен; инвентарь снимков был перезагружен. Просмотрите выход операции перед следующим ремонтом или перезагрузкой.</translation>
+        <translation>Подготовленный откат бегущего хозяина не мог быть отменён; инвентарь снимков был перезагружен. Просмотрите выход операции перед следующим ремонтом или перезагрузкой.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13706,86 +13706,86 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Постановочный откат бегущего хоста не мог быть отменен, а автоматическое восстановление не могло быть доказано. Не перезагружайте, пока не просмотрите выход Snapshots и журналы и не восстановите стек загрузки из другой системы, если это необходимо.
+        <translation>Подготовленный откат бегущего хоста не мог быть отменён, а автоматическое восстановление не могло быть доказано. Не перезагружайте, пока не просмотрите выход Snapshots и журналы и не восстановите стек загрузки из другой системы, если это необходимо.
 
 Помощник выводит HOST ROLLBACK CANCEL RECOVERY и любые критические линии дословно.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Постановочный откат бегунов нельзя было отменить. Помощник сообщает, что постановочный корень был автоматически повышен; постановочный откат остается в силе. Просмотрите выход Snapshots и журналы.</translation>
+        <translation>Подготовленный откат бегунов нельзя было отменить. Помощник сообщает, что подготовленный корень был автоматически повышен; подготовленный откат остается в силе. Просмотрите выход Snapshots и журналы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
         <source>Cancelling the staged target rollback</source>
-        <translation>Отмена постановочного отката цели</translation>
+        <translation>Отмена подготовленного отката цели</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Требование, чтобы поэтапный откат цели ремонта был нестадирован: сохраненный корень предварительного отката восстанавливается как корень по умолчанию, а стек загрузки повторно согласован.</translation>
+        <translation>Запрос на отмену подготовленного отката цели ремонта: сохраненный корень предварительного отката восстанавливается как корень по умолчанию, а стек загрузки повторно согласован.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>Отменить постановочный откат цели</translation>
+        <translation>Отменить подготовленный откат цели</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Постановочный откат цели ремонта был нестадирован: сохраненный корень перед откатом снова является корнем по умолчанию, и инвентарь снимков был перезагружен.</translation>
+        <translation>Подготовленный откат цели ремонта был отменён: сохраненный корень перед откатом снова является корнем по умолчанию, и инвентарь снимков был перезагружен.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>Постановка отката цели отменена; цель запускает исходный корень при следующей загрузке.</translation>
+        <translation>Подготовленный откат цели отменён; цель запускает исходный корень при следующей загрузке.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Постановочный ремонтно-целевой откат не был поставлен.
+        <translation>Подготовленный ремонтно-целевой откат был отменён.
 
-Сохранившийся корень перед откатом был восстановлен, поскольку корень по умолчанию и его багажник прошли сверку; цель ремонта запускает корень ORIGINAL при следующей загрузке. Постановочный корень моментального снимка остается на диске под меткой времени.</translation>
+Сохранившийся корень перед откатом был восстановлен, поскольку корень по умолчанию и его багажник прошли сверку; цель ремонта запускает корень ORIGINAL при следующей загрузке. Подготовленный корень моментального снимка остается на диске под меткой времени.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Постановочный откат к цели ремонта был уже нестадирован: восстановленный оригинальный корень снова является корнем по умолчанию btrfs. Ничего не изменилось, и несвежий постановочный баннер был очищен.</translation>
+        <translation>Подготовленный откат к цели ремонта был уже отменён: восстановленный оригинальный корень снова является корнем по умолчанию btrfs. Ничего не изменилось, и несвежий подготовленный баннер был очищен.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Постановочный откат мишени был уже непостановочным; застывшее знамя было очищено.</translation>
+        <translation>Подготовленный откат мишени был уже отменён; застывшее знамя было очищено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Поэтапный откат к цели ремонта уже был отменен — восстановленный оригинальный корень снова является корнем по умолчанию btrfs.
+        <translation>Подготовленный откат к цели ремонта уже был отменён — восстановленный оригинальный корень снова является корнем по умолчанию btrfs.
 
-Ничего не ожидалось и ничего не изменилось. Несвежее постановочное знамя было очищено.</translation>
+Ничего не ожидалось и ничего не изменилось. Несвежее подготовленное знамя было очищено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Отмена отката с целью ремонта была отклонена в момент подтверждения; поэтапный откат остается в силе.</translation>
+        <translation>Отмена отката с целью ремонта была отклонена в момент подтверждения; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Помощник не нашел разрешимого постановочного ремонтно-целевого отката; устаревший постановочный баннер был очищен. Просмотрите выход Snapshots и журналы.</translation>
+        <translation>Помощник не нашел разрешимого подготовленного ремонтно-целевого отката; устаревший подготовленный баннер был очищен. Просмотрите выход Snapshots и журналы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Привилегированный помощник не нашел никакого постановочного отката, который можно было бы отменить.
+        <translation>Привилегированный помощник не нашел никакого подготовленного отката, который можно было бы отменить.
 
-Ничего не изменилось, и несвежее постановочное знамя было очищено. Просмотрите выход Snapshots и журналы.</translation>
+Ничего не изменилось, и несвежее подготовленное знамя было очищено. Просмотрите выход Snapshots и журналы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24885"/>
@@ -13795,7 +13795,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Отмена отката с целью ремонта была остановлена по вашей просьбе до любых изменений; поэтапный откат остается в силе.</translation>
+        <translation>Отмена отката с целью ремонта была остановлена по вашей просьбе до любых изменений; подготовленный откат остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13805,7 +13805,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>Постановочный ремонт-целевой откат не мог быть отменен; инвентарь снимков был перезагружен. Просмотрите выход операции перед следующим ремонтом.</translation>
+        <translation>Подготовленный ремонт-целевой откат не мог быть отменён; инвентарь снимков был перезагружен. Просмотрите выход операции перед следующим ремонтом.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
@@ -13819,32 +13819,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Постановочный ремонтно-целевой откат не мог быть отменен. Помощник сообщает, что постановочный корень был автоматически повышен; постановочный откат остается в силе. Просмотрите выход Snapshots и журналы.</translation>
+        <translation>Подготовленный ремонтно-целевой откат не мог быть отменён. Помощник сообщает, что подготовленный корень был автоматически повышен; подготовленный откат остается в силе. Просмотрите выход Snapshots и журналы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Отмена постановочного отката /home</translation>
+        <translation>Отмена подготовленного отката /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Требование, чтобы откат /home был нестадирован: сохраненный дом subvolume возвращается как /home.</translation>
+        <translation>Запрос на отмену подготовленного отката /home бегущего хоста: сохраненный дом subvolume возвращается как /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Отмена постановочного отката /home</translation>
+        <translation>Отмена подготовленного отката /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Откат /home уже не был срежиссирован; ничего не было изменено, и постановочное напоминание было очищено.</translation>
+        <translation>Откат /home уже был отменён; ничего не было изменено, и подготовленное напоминание было очищено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Постановочный беговой хост /home отказался от стадии подтверждения; постановка остается в силе.</translation>
+        <translation>Отмена подготовленного отката /home бегущего хоста была отклонена в момент подтверждения; подготовка остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13870,27 +13870,27 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>Отмена постановочной цели отката /home</translation>
+        <translation>Отмена подготовленной цели отката /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Запрос на поэтапный ремонт /home, чтобы откат был нестадирован: сохраненный дом subvolume возвращается как /home.</translation>
+        <translation>Запрос на отмену подготовленного ремонта-цели /home отката: сохраненный дом subvolume возвращается как /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Отмена постановочного ремонта-цели отката /home</translation>
+        <translation>Отмена подготовленного ремонта-цели отката /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Постановочный ремонтный целеуказатель /home уже не был поставлен, ничего не было изменено, а постановочное напоминание было очищено.</translation>
+        <translation>Подготовленный ремонтно-целевой откат /home уже был отменён; ничего не было изменено, а подготовленное напоминание было очищено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Поэтапный ремонт-цель /home откат был отклонен в момент подтверждения; постановка остается в силе.</translation>
+        <translation>Подготовленный ремонт-цель /home откат был отклонен в момент подтверждения; подготовка остается в силе.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -13900,7 +13900,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Постановочный ремонт-цель /home откат не мог быть отменен; проверьте выход операции перед следующим ремонтом или перезагрузкой.</translation>
+        <translation>Подготовленный ремонт-цель /home откат не мог быть отменён; проверьте выход операции перед следующим ремонтом или перезагрузкой.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
@@ -13914,7 +13914,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Ремонтный целенаправленный откат /home не был отменен. Помощник сообщает, что постановочное состояние /home было автоматически пересмотрено; постановочный откат остается в силе. Просмотрите выход Snapshots и журналы.</translation>
+        <translation>Ремонтный целенаправленный откат /home не был отменен. Помощник сообщает, что подготовленное состояние /home было автоматически пересмотрено; подготовленный откат остается в силе. Просмотрите выход Snapshots и журналы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -15146,7 +15146,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <location filename="../src/MainWindow.cpp" line="14058"/>
         <location filename="../src/MainWindow.cpp" line="25302"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
-        <translation>Копируйте постановочные элементы и проверяйте их; одноименные пункты назначения перезаписываются.</translation>
+        <translation>Копируйте подготовленные элементы и проверяйте их; одноименные пункты назначения перезаписываются.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14167"/>
@@ -16762,12 +16762,12 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
-        <translation>Поэтапный откат уже обратный — запущенный корень снова является корнем по умолчанию btrfs, поэтому ничего не ожидается. Отмените это устаревшее напоминание.</translation>
+        <translation>Подготовленный откат уже отменён — запущенный корень снова является корнем по умолчанию btrfs, поэтому ничего не ожидается. Отмените это устаревшее напоминание.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>Домашний снимок отката постановочный — откатанный снимок /home вступает в силу при следующей перезагрузке (предыдущий /home subvolume сохраняется в качестве точки отмены).</translation>
+        <translation>Домашний снимок отката подготовленный — откатанный снимок /home вступает в силу при следующей перезагрузке (предыдущий /home subvolume сохраняется в качестве точки отмены).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24359"/>
@@ -16777,39 +16777,39 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Постановочный откат бегущего хоста был уже нестадирован: бегущий корень снова является корнем по умолчанию btrfs. Ничего не изменилось, и запоздалое напоминание о перезагрузке было снято.</translation>
+        <translation>Подготовленный откат бегущего хоста был уже отменён: бегущий корень снова является корнем по умолчанию btrfs. Ничего не изменилось, и запоздалое напоминание о перезагрузке было снято.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Откат бегущего хозяина был уже нестадирован; устаревшее напоминание о перезагрузке было очищено.</translation>
+        <translation>Откат бегущего хозяина был уже отменён; устаревшее напоминание о перезагрузке было очищено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Поэтапный откат уже нестадийный</translation>
+        <translation>Подготовленный откат уже отменён</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Поэтапный откат бегущего хоста уже был отменен — запущенный корень снова является корнем по умолчанию btrfs.
+        <translation>Подготовленный откат бегущего хоста уже был отменён — запущенный корень снова является корнем по умолчанию btrfs.
 
 Ничего не ожидалось и ничего не изменилось. Напоминание о перезагрузке и ее знамени были очищены.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Помощник не нашел разрешимого постановочного отката бегущего хозяина; устаревшее напоминание о перезагрузке и его баннер были очищены. Просмотрите выход Snapshots и журналы.</translation>
+        <translation>Помощник не нашел разрешимого подготовленного отката бегущего хозяина; устаревшее напоминание о перезагрузке и его баннер были очищены. Просмотрите выход Snapshots и журналы.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Привилегированный помощник не нашел ни одного постановочного отката бегущего хозяина.
+        <translation>Привилегированный помощник не нашел ни одного подготовленного отката бегущего хозяина.
 
 Ничего не изменилось, и устаревшее напоминание о перезагрузке и его баннер были очищены. Просмотрите выход Snapshots и журналы.</translation>
     </message>

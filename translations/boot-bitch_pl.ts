@@ -4361,7 +4361,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>KRYTYCZNE: nie można wyliczyć poziomu Btrfs dla systemu plików typu top-level read-write podczas odzyskiwania plików przez hosta.</translation>
+        <translation>KRYTYCZNE: nie udało się ponownie zamontować systemu plików Btrfs najwyższego poziomu w trybie odczyt-zapis podczas odzyskiwania hosta.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4221"/>
@@ -4430,7 +4430,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING- HOST ROLLBACK CANCEL: ustawione rollback był już nieustawiony - uruchomiony korzeń %1 jest domyślnym korzeniem btrfs ponownie; nic nie było oczekujące i nic nie zostało zmienione.</translation>
+        <translation>RUNNING- HOST ROLLBACK CANCEL: ustawione rollback był już odwołany - uruchomiony korzeń %1 jest domyślnym korzeniem btrfs ponownie; nic nie było oczekujące i nic nie zostało zmienione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Un- stage nie powiodło się; automatycznie repromocja ustawionego roota.</translation>
+        <translation>Odwołanie nie powiodło się; automatycznie repromocja ustawionego roota.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>KRYTYCZNE: nie można ponownie udowodnić stanu upozorowanego po nieudanym un- etapie.</translation>
+        <translation>KRYTYCZNE: nie można ponownie udowodnić stanu przygotowanego po nieudanym odwołaniu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -4494,7 +4494,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>DOCELOWY ROLLBACK CANCEL: ustawione rollback był już nieustawiony - przywrócony oryginalny korzeń %1 jest domyślny korzeń btrfs ponownie; nic nie było oczekujące i nic nie zostało zmienione.</translation>
+        <translation>DOCELOWY ROLLBACK CANCEL: ustawione rollback był już odwołany - przywrócony oryginalny korzeń %1 jest domyślny korzeń btrfs ponownie; nic nie było oczekujące i nic nie zostało zmienione.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: zamiana /home nie mogła zostać przywrócona podczas un- stage; zachowany punkt odbioru /home %1 pozostaje na dysku, a /home pozostaje zamieniony. Zachowany punkt cofnięcia zachowuje oryginalny /home do odzyskania.</translation>
+        <translation>WARN: zamiana /home nie mogła zostać przywrócona podczas odwołania; zachowany punkt odbioru /home %1 pozostaje na dysku, a /home pozostaje zamieniony. Zachowany punkt cofnięcia zachowuje oryginalny /home do odzyskania.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -5101,17 +5101,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Usuwanie potwierdzonego celu root read-write</translation>
+        <translation>Ponowne montowanie potwierdzonego docelowego korzenia w trybie odczyt-zapis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Usuwanie systemu plików z danymi docelowymi %1 read-write</translation>
+        <translation>Ponowne montowanie docelowego systemu plików danych %1 w trybie odczyt-zapis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4384"/>
         <source>Remounting target %1 read-write</source>
-        <translation>Usuwanie celu %1 read-write</translation>
+        <translation>Ponowne montowanie celu %1 w trybie odczyt-zapis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
@@ -5161,7 +5161,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4397"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
-        <translation>KRYTYCZNE: nie można wyliczyć odczytu systemu plików na poziomie Btrfs podczas odtwarzania.</translation>
+        <translation>KRYTYCZNE: nie udało się ponownie zamontować systemu plików Btrfs najwyższego poziomu w trybie odczyt-zapis podczas odzyskiwania.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4400"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>UWAGA: nie można było usunąć upozorowanego kandydata do rollback %1; pozostaje pod jego uznaną nazwą -new- staging, którą odkrycie migawki nigdy nie przyjmuje jako root.</translation>
+        <translation>UWAGA: nie można było usunąć przygotowanego kandydata do rollback %1; pozostaje pod jego uznaną nazwą -new- staging, którą odkrycie migawki nigdy nie przyjmuje jako root.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5431,7 +5431,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLBACK CANCELLED: zachowany dom subvolume %1 jest przywrócony; upozorowane rollback domu NIE będzie działać.</translation>
+        <translation>HOME ROLLBACK CANCELLED: zachowany dom subvolume %1 jest przywrócony; przygotowane rollback domu NIE będzie działać.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
@@ -5441,7 +5441,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>Nie wykryto żadnego upozorowanego powrotu do domu; nic się nie zmieniło.</translation>
+        <translation>Nie wykryto żadnego przygotowanego powrotu do domu; nic się nie zmieniło.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
@@ -7177,13 +7177,13 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Un- stage oczekujące rollback: zachowany przedrollback root jest przywrócony jako domyślny root, więc następny reboot uruchamia oryginalny system.</translation>
+        <translation>Odwołanie oczekującego rollbacka: zachowany przedrollback root jest przywrócony jako domyślny root, więc następny reboot uruchamia oryginalny system.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un- stage oczekującego celu rollback: zachowany przedrollback root jest przywrócony jako domyślny root, więc cel naprawy uruchamia oryginalny system następnym razem, gdy on startuje.</translation>
+        <translation>Odwołanie oczekującego rollbacka celu: zachowany przedrollback root jest przywrócony jako domyślny root, więc cel naprawy uruchamia oryginalny system następnym razem, gdy on startuje.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -8290,13 +8290,13 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un- stage oczekujących /home rollback: zachowany pre- rollback dom subvolume zwraca jako /home, więc następny reboot rozpoczyna oryginalny dom.</translation>
+        <translation>Odwołanie oczekującego rollbacka /home: zachowany pre- rollback dom subvolume zwraca jako /home, więc następny reboot rozpoczyna oryginalny dom.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un- stage oczekiwanego celu /home rollback: zachowany pre- rollback domu subvolume powraca jako /home, więc cel naprawy rozpoczyna oryginalny dom następnym razem, gdy zaczyna.</translation>
+        <translation>Odwołanie oczekującego rollbacka celu /home: zachowany pre- rollback domu subvolume powraca jako /home, więc cel naprawy rozpoczyna oryginalny dom następnym razem, gdy zaczyna.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -10605,7 +10605,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Kopiuj i weryfikuj pliki w obu kierunkach. Host to Repair remotes only the selected target filesystem read-write after safety checks; Naprawa do Hosta utrzymuje cel naprawy tylko ponownie. Przeglądaj foldery docelowe odczytuje wybrane drzewo naprawcze poprzez tymczasowe oprawy tylko do odczytu, podczas gdy transmisje używają rsync bez --delete, path condition, owner walidation and post-copy weryfikacji.</translation>
+        <translation>Kopiuj i weryfikuj pliki w obu kierunkach. Host to Repair ponownie montuje wybrany docelowy system plików w trybie odczyt-zapis dopiero po kontrolach bezpieczeństwa; Repair to Host utrzymuje cel naprawy tylko do odczytu. Browse Target Folders odczytuje wybrane drzewo naprawy przez tymczasowe montowania tylko do odczytu, a transfery używają rsync bez --delete z ograniczeniem ścieżek, walidacją własności i weryfikacją po skopiowaniu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -10678,7 +10678,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Wyczyść z tej listy każde upozorowane wejście źródłowe.</translation>
+        <translation>Wyczyść z tej listy każde przygotowane wejście źródłowe.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -11970,7 +11970,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>Prowadzący nie zaplanował restartu. Upozorowane cofnięcie i jego przypomnienie pozostają w mocy.</translation>
+        <translation>Prowadzący nie zaplanował restartu. Przygotowane cofnięcie i jego przypomnienie pozostają w mocy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -13632,7 +13632,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Zwracanie ustawionego running- host jest nieustawione: zachowany root prerollback jest przywrócony jako domyślny root i stos startowy jest ponownie uzgodniony.</translation>
+        <translation>Żądanie, aby ustawiony rollback running- host został odwołany: zachowany root prerollback jest przywrócony jako domyślny root i stos startowy jest ponownie uzgodniony.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13642,7 +13642,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Ustawiony running- host rollback był nieustawiony: zachowany przedrollback root jest domyślnym root ponownie, przypomnienie reboot został oczyszczony i snapshot inwentaryzacja została przeładowana.</translation>
+        <translation>Ustawiony running- host rollback został odwołany: zachowany przedrollback root jest domyślnym root ponownie, przypomnienie reboot został oczyszczony i snapshot inwentaryzacja została przeładowana.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13660,9 +13660,9 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Przygotowane running- host rollback był nieustawiony.
+        <translation>Przygotowane running- host rollback został odwołany.
 
-Zachowany korzeń pre-rollback został przywrócony jako domyślny root i jego stos boot przeszedł pojednanie; następny reboot rozpoczyna original root. Upozorowany root migawki pozostaje na dysku pod oznaczoną datą.</translation>
+Zachowany korzeń pre-rollback został przywrócony jako domyślny root i jego stos boot przeszedł pojednanie; następny reboot rozpoczyna original root. Przygotowany root migawki pozostaje na dysku pod oznaczoną datą.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
@@ -13745,19 +13745,19 @@ Wyjście helper posiada HOST _ ROLLBACK _ CANCEL _ ADEVERY i wszelkie linie kryt
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Upozorowane naprawa-cel rollback został nieupozorowany.
+        <translation>Przygotowane naprawa-cel rollback został odwołany.
 
-Zachowany korzeń przedrollback został przywrócony jako domyślny root i jego stos boot przeszedł pojednanie; cel naprawy rozpoczyna korzeń Original następnym razem, gdy on startuje. Upozorowany root migawki pozostaje na dysku pod oznaczoną datą.</translation>
+Zachowany korzeń przedrollback został przywrócony jako domyślny root i jego stos boot przeszedł pojednanie; cel naprawy rozpoczyna korzeń Original następnym razem, gdy on startuje. Przygotowany root migawki pozostaje na dysku pod oznaczoną datą.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Przygotowane naprawa-target rollback był już nieustawiony: przywrócony oryginalny root jest btrfs domyślny root ponownie. Nic się nie zmieniło, a baner został oczyszczony.</translation>
+        <translation>Przygotowane naprawa-target rollback był już odwołany: przywrócony oryginalny root jest btrfs domyślny root ponownie. Nic się nie zmieniło, a baner został oczyszczony.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>Zaplanowana runda kontrolna była już nieustawiona; nieświeży baner został oczyszczony.</translation>
+        <translation>Przygotowany rollback celu był już odwołany; nieświeży baner został oczyszczony.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
@@ -13839,12 +13839,12 @@ Wyjście pomocnika niesie ROLLBACK _ CANCEL _ ADEVERY i wszelkie linie krytyczne
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Ustawione running- host /home rollback był już nieustawiony; nic nie zostało zmienione i upozorowane przypomnienie zostało wyczyszczone.</translation>
+        <translation>Ustawione running- host /home rollback był już odwołany; nic nie zostało zmienione i przygotowane przypomnienie zostało wyczyszczone.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Przygotowany running- host /home rollback un- stage został odrzucony na sygnał potwierdzający; stan instalacji pozostaje w mocy.</translation>
+        <translation>Przygotowany running- host /home rollback — odwołanie zostało odrzucone na sygnał potwierdzający; stan instalacji pozostaje w mocy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13885,12 +13885,12 @@ Wyjście pomocnika niesie ROLLBACK _ CANCEL _ ADEVERY i wszelkie linie krytyczne
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Upozorowane naprawa-target /home rollback był już nieustawiony; nic nie zostało zmienione i upozorowane przypomnienie zostało oczyszczone.</translation>
+        <translation>Przygotowane naprawa-target /home rollback był już odwołany; nic nie zostało zmienione i przygotowane przypomnienie zostało oczyszczone.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Zaplanowany cel naprawy /home został odmówiony w momencie potwierdzenia; stan instalacji pozostaje w mocy.</translation>
+        <translation>Odwołanie przygotowanego rollbacka /home celu naprawy zostało odrzucone w momencie potwierdzenia; stan instalacji pozostaje w mocy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -16777,18 +16777,18 @@ Poprzedni root został zachowany jako timested rollback cofnij punkt i stos boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Wykonane running- host rollback był już nieustawiony: uruchomiony root jest ponownie domyślny root btrfs. Nic się nie zmieniło, a przypomnienie o starcie zostało wyczyszczone.</translation>
+        <translation>Przygotowany running- host rollback był już odwołany: uruchomiony root jest ponownie domyślny root btrfs. Nic się nie zmieniło, a przypomnienie o starcie zostało wyczyszczone.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Zainstalowane running- host rollback był już nieustawiony; Stale reboot przypomnienie zostało wyczyszczone.</translation>
+        <translation>Przygotowany running- host rollback był już odwołany; Stale reboot przypomnienie zostało wyczyszczone.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Zainstalowane rollback już nieustawione</translation>
+        <translation>Przygotowany rollback już odwołany</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>

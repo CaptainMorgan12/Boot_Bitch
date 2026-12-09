@@ -2087,7 +2087,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3669"/>
         <source>Backend %1 has no guarded implementation for stage %2.</source>
-        <translation>Backend %1 no tiene aplicación vigilada para el estadio %2.</translation>
+        <translation>Backend %1 no tiene implementación vigilada para la etapa %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3670"/>
@@ -4361,7 +4361,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>CRITICAL: no podría volver a montar el sistema de archivos de alto nivel Btrfs read-write durante la recuperación de la revolver del host.</translation>
+        <translation>CRÍTICO: no se pudo volver a montar el sistema de archivos Btrfs de nivel superior en lectura-escritura durante la recuperación del host.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4221"/>
@@ -4956,7 +4956,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
-        <translation>SKIP: paquete backend %1 no es ejecutable para el estadio &apos;%2&apos;: %3</translation>
+        <translation>SKIP: paquete backend %1 no es ejecutable para la etapa &apos;%2&apos;: %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4354"/>
@@ -5106,12 +5106,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Remontando el sistema de archivos de datos objetivo %1 read-write</translation>
+        <translation>Remontando el sistema de archivos de datos de destino %1 en lectura-escritura</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4384"/>
         <source>Remounting target %1 read-write</source>
-        <translation>Objetivo de recuperación %1 read-write</translation>
+        <translation>Remontando el destino %1 en lectura-escritura</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
@@ -5161,7 +5161,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4397"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
-        <translation>CRITICAL: no podría volver a montar el sistema de archivos de alto nivel Btrfs read-write durante la recuperación de rollos.</translation>
+        <translation>CRÍTICO: no se pudo volver a montar el sistema de archivos Btrfs de nivel superior en lectura-escritura durante la recuperación del rollback.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4400"/>
@@ -5426,7 +5426,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>INICIO ROLLBACK CANCEL SKIPPED: la confirmación fue rechazada o caducada; la vuelta en el hogar estacionada permanece en efecto.</translation>
+        <translation>INICIO ROLLBACK CANCEL SKIPPED: la confirmación fue rechazada o caducada; la vuelta en el hogar preparada permanece en efecto.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
@@ -5441,7 +5441,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
-        <translation>No se detectó retroceso en el hogar en estadio; no se cambió nada.</translation>
+        <translation>No se detectó ningún rollback del hogar preparado; no se cambió nada.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
@@ -5456,7 +5456,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: el hogar en estadio subvolume %1 es de nuevo promocionado; el rodback casero en estadio se para.</translation>
+        <translation>PASS: el subvolumen del hogar preparado %1 se promociona de nuevo; el rollback del hogar preparado se mantiene.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5716,7 +5716,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Existe un estado de retroceso en estadio pero su id de instantánea fuente no se pudo resolver; la instantánea en estadio no está protegida contra esta eliminación.</translation>
+        <translation>Existe un estado de rollback preparado pero su id de instantánea fuente no se pudo resolver; la instantánea preparada no está protegida contra esta eliminación.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
@@ -7543,7 +7543,7 @@ Tu vista reordenada fue guardada para que puedas volver a entrar. La salida comp
     <message>
         <location filename="../src/MainWindow.cpp" line="21101"/>
         <source>Resolve the staged target rollback state</source>
-        <translation>Resolver el estado de retroceso del objetivo fijo</translation>
+        <translation>Resolver el estado del rollback preparado del objetivo</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
@@ -8859,7 +8859,7 @@ Deshaga la reversión de /home en cualquier momento desde la pestaña Snapshots 
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>El reinicio del anfitrión se canceló en la segunda confirmación; el revolvimiento escalonado sigue vigente.</translation>
+        <translation>El reinicio del anfitrión se canceló en la segunda confirmación; el rollback preparado sigue vigente.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8869,7 +8869,7 @@ Deshaga la reversión de /home en cualquier momento desde la pestaña Snapshots 
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>No estaba programado el reinicio de los hospedadores; el retroceso escalonado y su recordatorio siguen en vigor.</translation>
+        <translation>No estaba programado el reinicio de los hospedadores; el rollback preparado y su recordatorio siguen en vigor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -10692,7 +10692,7 @@ Paquete: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Copiar y verificar archivos en cualquier dirección. Host to Repair remounts only the selected target filesystem read-write after safety checks; Reparación para Host mantiene el objetivo de reparación sólo lectura. Browse Target Folders lee el árbol de reparación seleccionado a través de monturas de sólo lectura temporales, mientras que las transferencias utilizan rsync sin --delete, contención de ruta, validación de propiedad y verificación posterior a la copia.</translation>
+        <translation>Copiar y verificar archivos en cualquier dirección. Host to Repair solo vuelve a montar el sistema de archivos de destino seleccionado en lectura-escritura tras las comprobaciones de seguridad; Repair to Host mantiene el destino de reparación en solo lectura. Browse Target Folders lee el árbol de reparación seleccionado a través de montajes temporales de solo lectura, mientras las transferencias usan rsync sin --delete con contención de rutas, validación de propiedad y verificación posterior a la copia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -10765,7 +10765,7 @@ Paquete: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Limpiar cada entrada de origen escalonada de esta lista.</translation>
+        <translation>Limpiar cada entrada de origen preparada de esta lista.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -12057,7 +12057,7 @@ El anfitrión reinicia sólo después de esta confirmación separada.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>El anfitrión no programó un reinicio. El retroceso escalonado y su recordatorio siguen vigentes.</translation>
+        <translation>El anfitrión no programó un reinicio. El rollback preparado y su recordatorio siguen vigentes.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -13729,7 +13729,7 @@ El anfitrión reinicia sólo después de esta confirmación separada.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>El rollback preparado fue sin pilas: la raíz pre-rollback preservada es la raíz predeterminada de nuevo, el recordatorio de reinicio fue despejado y el inventario de instantáneas fue recargado.</translation>
+        <translation>El rollback preparado fue despreparado: la raíz pre-rollback preservada es la raíz predeterminada de nuevo, el recordatorio de reinicio fue despejado y el inventario de instantáneas fue recargado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13740,7 +13740,7 @@ El anfitrión reinicia sólo después de esta confirmación separada.</translati
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Retorno fijo cancelado</translation>
+        <translation>Rollback preparado cancelado</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
@@ -13754,13 +13754,13 @@ La raíz pre-rollback conservada fue restaurada como la raíz predeterminada y s
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>La cancelación de la devolución en marcha-host fue rechazada en el aviso de confirmación; la devolución en estadio sigue en vigor.</translation>
+        <translation>La cancelación de la devolución en marcha-host fue rechazada en el aviso de confirmación; el rollback preparado sigue en vigor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>No detectado retroceso en estadios</translation>
+        <translation>No se detectó ningún rollback preparado</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13800,7 +13800,7 @@ La salida del ayudante lleva HOST ROLLBACK CANCEL RECOVERY y cualquier línea cr
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>No se puede cancelar el revolvimiento de los organizadores. El ayudante informa que la raíz escalonada se repromocionó automáticamente; el rollback preparado permanece en vigor. Revisa la salida de instantáneas y los registros.</translation>
+        <translation>No se puede cancelar el rollback preparado del host en ejecución. El ayudante informa que la raíz preparada se repromocionó automáticamente; el rollback preparado permanece en vigor. Revisa la salida de instantáneas y los registros.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13810,12 +13810,12 @@ La salida del ayudante lleva HOST ROLLBACK CANCEL RECOVERY y cualquier línea cr
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Solicitando que el rodillo de reparación-objetivo estacionado sea sin pilas: la raíz pre-rollback conservada se restaura como la raíz predeterminada y la pila de arranque se vuelve a conciliar.</translation>
+        <translation>Solicitando que el rollback preparado del objetivo de reparación sea despreparado: la raíz pre-rollback conservada se restaura como la raíz predeterminada y la pila de arranque se vuelve a conciliar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
         <source>Cancel the staged target rollback</source>
-        <translation>Cancela el retroceso del objetivo en estadio</translation>
+        <translation>Cancela el rollback preparado del objetivo</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
@@ -13825,7 +13825,7 @@ La salida del ayudante lleva HOST ROLLBACK CANCEL RECOVERY y cualquier línea cr
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
-        <translation>El objetivo estacionado se canceló; el objetivo comienza la raíz original la próxima vez que arranca.</translation>
+        <translation>El rollback preparado del objetivo se canceló; el objetivo comienza la raíz original la próxima vez que arranca.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24822"/>
@@ -13839,19 +13839,19 @@ La raíz pre-rollback conservada fue restaurada como la raíz predeterminada y s
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>La reparacion-target rollback preparada ya no estaba atascada: la raíz original restaurada es la raíz predeterminada btrfs de nuevo. Nada fue cambiado y el estandarte escalonado fue despejado.</translation>
+        <translation>El rollback preparado del objetivo de reparación ya estaba despreparado: la raíz original restaurada es la raíz predeterminada btrfs de nuevo. Nada fue cambiado y el estandarte preparado fue despejado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
-        <translation>El retroceso del blanco estacionado ya no estaba estacionado; el estandarte estanca fue limpiado.</translation>
+        <translation>El rollback preparado del objetivo ya estaba despreparado; el estandarte estanca fue limpiado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24843"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Ya se revirtió el rollback de reparación-objetivo en estadio, la raíz original restaurada es la raíz predeterminada btrfs de nuevo.
+        <translation>Ya se revirtió el rollback preparado del objetivo de reparación, la raíz original restaurada es la raíz predeterminada btrfs de nuevo.
 
 Nada estaba pendiente y nada cambió. El estandarte preparado fue despejado.</translation>
     </message>
@@ -13892,21 +13892,21 @@ Nada cambió, y el estandarte preparado fue despejado. Revisa la salida de insta
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>No se puede cancelar la reparacion-target estacionada; el inventario de instantáneas fue recargado. Revise la salida de operación antes de la siguiente reparación.</translation>
+        <translation>No se puede cancelar el rollback preparado del objetivo de reparación; el inventario de instantáneas fue recargado. Revise la salida de operación antes de la siguiente reparación.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>No se puede cancelar la reparacion-target estacionada y no se puede probar la recuperación automática. Revise la salida Snapshots y Logs, y repare la pila de arranque de otro sistema si es necesario.
+        <translation>No se puede cancelar el rollback preparado del objetivo de reparación y no se puede probar la recuperación automática. Revise la salida Snapshots y Logs, y repare la pila de arranque de otro sistema si es necesario.
 
 La salida del ayudante lleva ROLLBACK CANCEL RECOVERY y cualquier línea crítica verbatim.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>No se puede cancelar la reparacion-target estacionada. El ayudante informa que la raíz escalonada se repromocionó automáticamente; el rollback preparado permanece en vigor. Revisa la salida de instantáneas y los registros.</translation>
+        <translation>No se puede cancelar el rollback preparado del objetivo de reparación. El ayudante informa que la raíz preparada se repromocionó automáticamente; el rollback preparado permanece en vigor. Revisa la salida de instantáneas y los registros.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
@@ -13931,7 +13931,7 @@ La salida del ayudante lleva ROLLBACK CANCEL RECOVERY y cualquier línea crític
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>El preparador /home rollback un-stage fue declinado en el aviso de confirmación; el estancamiento permanece en vigor.</translation>
+        <translation>La anulación de la preparación del rollback preparado /home fue rechazada en el aviso de confirmación; la preparación permanece en vigor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13962,17 +13962,17 @@ La salida del ayudante lleva ROLLBACK CANCEL RECOVERY y cualquier línea crític
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Solicitando que el reparador estacionado /home se vuelva sin estanca: el hogar pre-rollback preservado subvolume regresa como /home.</translation>
+        <translation>Solicitando que el rollback preparado de /home del objetivo de reparación sea despreparado: el hogar pre-rollback preservado subvolume regresa como /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
         <source>Cancel the staged repair-target /home rollback</source>
-        <translation>Cancela el rodillo de tracción en estadio /home</translation>
+        <translation>Cancela el rollback preparado de /home del objetivo de reparación</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>El reparador estadizado /home rollback ya no estaba estacionado; nada fue cambiado y el recordatorio estadificado fue aclarado.</translation>
+        <translation>El rollback preparado de /home del objetivo de reparación ya estaba despreparado; nada fue cambiado y el recordatorio preparado fue aclarado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
@@ -13982,26 +13982,26 @@ La salida del ayudante lleva ROLLBACK CANCEL RECOVERY y cualquier línea crític
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>No se detectó ningún reparador en estadio /home rollback; nada fue cambiado.</translation>
+        <translation>No se detectó ningún rollback preparado de /home del objetivo de reparación; nada fue cambiado.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>No se puede cancelar el reparador estacionado /home rollback; revise la salida de operación antes de la siguiente reparación o reinicio.</translation>
+        <translation>No se puede cancelar el rollback preparado de /home del objetivo de reparación; revise la salida de operación antes de la siguiente reparación o reinicio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>El reparador estadizado /home no se puede cancelar y no se puede probar la recuperación automática. Revise la salida Snapshots y Logs antes del objetivo de reparación de las próximas botas.
+        <translation>El rollback preparado de /home del objetivo de reparación no se puede cancelar y no se puede probar la recuperación automática. Revise la salida Snapshots y Logs antes del objetivo de reparación de las próximas botas.
 
 La salida del ayudante lleva HOME ROLLBACK CANCEL RECOVERY y cualquier línea crítica literal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>No se puede cancelar el reparador en estadio /home. El ayudante reporta que el estado de /home se promocionó automáticamente; el balanceado permanece en vigor. Revisa la salida de instantáneas y los registros.</translation>
+        <translation>No se puede cancelar el rollback preparado de /home del objetivo de reparación. El ayudante informa que el estado preparado de /home se promocionó automáticamente; el rollback preparado permanece en vigor. Revisa la salida de instantáneas y los registros.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16762,7 +16762,7 @@ La raíz anterior se retuvo como un punto de deshacer de rebote atemporal y la p
     <message>
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
-        <translation>Rollback en estadio ya revertido - la raíz en ejecución es la raíz predeterminada btrfs de nuevo, por lo que nada está pendiente. Cancelar aclara este recordatorio.</translation>
+        <translation>Rollback preparado ya revertido - la raíz en ejecución es la raíz predeterminada btrfs de nuevo, por lo que nada está pendiente. Cancelar aclara este recordatorio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
@@ -16782,13 +16782,13 @@ La raíz anterior se retuvo como un punto de deshacer de rebote atemporal y la p
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>El retroceso escalonado de los hospedadores ya no estaba atascado; el recordatorio de reiniciamiento se despejó.</translation>
+        <translation>El rollback preparado del host en ejecución ya estaba despreparado; el recordatorio de reiniciamiento se despejó.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Retroceso estacionado ya no estacionado</translation>
+        <translation>Rollback preparado ya despreparado</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>

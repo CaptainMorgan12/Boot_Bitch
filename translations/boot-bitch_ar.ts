@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>إنها الطلقة الدوارة المتحركة - ألغي التراجع المرحل أولا.</translation>
+        <translation>إنها لقطة التراجع المرحلية النشطة — ألغِ التراجع المرحّل أولًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4425,7 +4425,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCELETE: The staged %1 root was un-staged; the next reboot starts the original root.</translation>
+        <translation>اكتمل إلغاء تراجع المضيف الجاري: أُلغي الجذر المرحّل %1؛ تبدأ إعادة التشغيل التالية الجذر الأصلي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
@@ -4445,7 +4445,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>(أ) خطة الغاء لإلغاء عملية السطو على الأسهم: سيعاد الجذر المحافظ عليه من طراز %1 باعتباره الجذر الافتراضي %2؛ ويُحتفظ بالجذور المطورة تحت اسم مؤلف من زمان - مزيف.</translation>
+        <translation>(أ) خطة الغاء لإلغاء عملية السطو على الأسهم: سيعاد الجذر المحافظ عليه من طراز %1 باعتباره الجذر الافتراضي %2؛ ويُحتفظ بالجذر المرحلي تحت اسم مؤلف من زمان - مزيف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
@@ -4473,7 +4473,7 @@
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: أُعيد تعزيز جذور %1 المطورة باعتبارها التخلف؛ ولا يزال التراجع التدريجي ساريا.</translation>
+        <translation>PASS: أُعيد تعزيز الجذر المرحلي %1 باعتباره الافتراضي؛ ولا يزال التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
@@ -4499,12 +4499,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPED: The confirmation prompt was declined or expired; the staged rollback remains in effect.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: رُفضت مطالبة التأكيد أو انتهت صلاحيتها؛ يبقى التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>ولم يُكشف عن أي عملية اندفاع تدريجي في أهداف الإصلاح؛ ولم يتغير شيء.</translation>
+        <translation>ولم يُكشف عن أي تراجع مرحلي لهدف الإصلاح؛ ولم يتغير شيء.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: The /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. نقطة الغياب المحميّة تبقي الـ (تي. آر.105X) الأصلية قابلة للاسترداد</translation>
+        <translation>تحذير: تعذّرت استعادة مبادلة /home أثناء إلغاء التحضير؛ تبقى نقطة التراجع المحفوظة /home %1 على القرص ويبقى /home مُبادلًا. نقطة التراجع المحفوظة تُبقي /home الأصلي قابلًا للاسترداد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4524,7 +4524,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Reair-target rollback plan abolish: the preserved %1 root will be restored as the default %2 root; the staged is retained under a timestamped -failed- staging name.</translation>
+        <translation>خطة إلغاء تراجع هدف الإصلاح: سيُعاد الجذر المحفوظ %1 باعتباره الجذر الافتراضي %2؛ ويُحتفظ بالجذر المرحلي تحت اسم مؤقت -فاشل-.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
@@ -5421,12 +5421,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback abolition plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</translation>
+        <translation>خطة إلغاء تراجع /home: يعود المنزل المحفوظ %1 باعتباره المجلد الفرعي /home %2؛ ويُحتفظ بالمنزل المرحلي تحت اسم مؤقت -فاشل-.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPED: The confirmation was declined or expired; the staged home rollback stays in effect.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: رُفض التأكيد أو انتهت صلاحيته؛ يبقى تراجع /home المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
@@ -5711,12 +5711,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>ولا يمكن حذف &amp;quot; Snapshot %1 &amp;quot; ، وهي الطلقة الدوارة المرحلية بنشاط - التي تلغي التراجع التدريجي أولا.</translation>
+        <translation>ولا يمكن حذف &amp;quot; Snapshot %1 &amp;quot; ، وهي لقطة التراجع المرحلية النشطة - ألغِ التراجع المرحلي أولًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>وتوجد حالة انكماش تدريجية ولكن لم يكن من الممكن حل طلقتها المصدرية؛ ولم يتم حماية الطلقة المرحلية من هذا الحذف.</translation>
+        <translation>وتوجد حالة تراجع مرحلي ولكن لم يكن من الممكن حل لقطتها المصدرية؛ ولم تتم حماية اللقطة المرحلية من هذا الحذف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
@@ -7548,7 +7548,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. الشعار المرحلي و(كانسيل) قد استعيدا</translation>
+        <translation>أُعيد حل تراجع هدف الإصلاح المرحلي لـ %1: اللقطة %2 مرحّلة كالجذر التالي ونقطة التراجع المحفوظة هي %3. أُعيدت اللافتة المرحلية وزر الإلغاء.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -8842,7 +8842,7 @@ The previous /home subvolume was preserved as a timestamped home rollback undo p
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>وألغيت عملية إعادة تشغيل الأسهم في التأكيد الثاني؛ ولا يزال التراجع التدريجي ساريا.</translation>
+        <translation>وألغيت عملية إعادة تشغيل الأسهم في التأكيد الثاني؛ ولا يزال التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8852,7 +8852,7 @@ The previous /home subvolume was preserved as a timestamped home rollback undo p
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>ولم يكن من المقرر إعادة تشغيل الأسهم؛ ولا يزال التراجع التدريجي وتذكيره ساري المفعول.</translation>
+        <translation>ولم يكن من المقرر إعادة تشغيل الأسهم؛ ولا يزال التراجع المرحلي وتذكيره ساري المفعول.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -11845,7 +11845,7 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>ويحافظ التراجع مرة أخرى على الجذر الجاري حالياً كنسخة احتياطية جديدة من @rollback-قبل* ويحل محل الطلقة المرحلية. ولا يزال الجذر المرحل السابق على الأقراص ولكنه لم يعد نقطة التراجع المسجلة.
+        <translation>ويحافظ التراجع مرة أخرى على الجذر الجاري حالياً كنسخة احتياطية جديدة من @rollback-قبل* ويحل محل اللقطة المرحلية. ولا يزال الجذر المرحل السابق على الأقراص ولكنه لم يعد نقطة التراجع المسجلة.
 
 استمر فقط إذا كنت تنوي استبدال التراجع المرحلي.</translation>
     </message>
@@ -11953,7 +11953,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>المضيف الجاهز لم يُحدد موعداً لإعادة التشغيل ولا يزال التراجع التدريجي وتذكيره ساري المفعول.</translation>
+        <translation>المضيف الجاهز لم يُحدد موعداً لإعادة التشغيل ولا يزال التراجع المرحلي وتذكيره ساري المفعول.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -13628,7 +13628,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default again, the reboot reminder was removed and the snapshot inventory was reloaded.</translation>
+        <translation>أُلغي تراجع المضيف الجاري المرحلي: عاد الجذر المحفوظ قبل التراجع ليكون الافتراضي، وأُزيل تذكير إعادة التشغيل وأُعيد تحميل مخزون اللقطات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13653,13 +13653,13 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>The running-host rollback cancelled was declined at the confirmation prompt; the staged rollback remains in effect.</translation>
+        <translation>رُفض إلغاء تراجع المضيف الجاري عند مطالبة التأكيد؛ يبقى التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>لم يكتشف أي سطو مرحلي</translation>
+        <translation>لم يُكتشف أي تراجع مرحلي</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13669,7 +13669,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>تم وقف الغاء التراجع المستمر بناء على طلبكم قبل أي تغيير؛ ولا يزال التراجع التدريجي ساريا.</translation>
+        <translation>تم وقف الغاء التراجع المستمر بناء على طلبكم قبل أي تغيير؛ ولا يزال التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13692,14 +13692,14 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. لا تجيبي حتى تعيدي النظر في ناتج (سنابشوت) و (لوغز) وتصلحي كومة الأحذية من نظام آخر إذا لزم الأمر
+        <translation>تعذّر إلغاء تراجع المضيف الجاري المرحلي وتعذّر إثبات الاسترداد التلقائي. لا تُعد التشغيل حتى تعيدي النظر في ناتج (سنابشوت) و (لوغز) وتصلحي كومة الأحذية من نظام آخر إذا لزم الأمر
 
 وينطوي ناتج المساعِد على تصوّر مغناطيسي (ROLBACK CANCEL RECOVERY) وعلى أي خطوط حرفية للجنة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>لا يمكن إلغاؤه The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</translation>
+        <translation>تعذّر إلغاء تراجع المضيف الجاري المرحلي. يبلغ المساعد أن الجذر المرحلي أُعيد ترقيته تلقائيًا؛ يبقى التراجع المرحلي ساريًا. راجع ناتج Snapshots والسجلات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13719,7 +13719,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default again and the snapshot inventory was reloaded.</translation>
+        <translation>أُلغي تراجع هدف الإصلاح المرحلي: عاد الجذر المحفوظ قبل التراجع ليكون الافتراضي وأُعيد تحميل مخزون اللقطات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13738,7 +13738,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>The staged repair-target rollback was already un-staged: the restored original root is the btrfs default root again. لم يتغيّر شيء، وتمّ تطهير اللافتة المرحلية.</translation>
+        <translation>أُلغي تراجع هدف الإصلاح المرحلي بالفعل: عاد الجذر الأصلي المستعاد ليكون جذر btrfs الافتراضي. لم يتغيّر شيء، وتمّ تطهير اللافتة المرحلية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13757,7 +13757,7 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>وقد هبطت عملية الإلغاء الجاهز للإصلاح عند دفعة التثبيت؛ ولا تزال عملية التراجع التدريجي سارية المفعول.</translation>
+        <translation>رُفض إلغاء تراجع هدف الإصلاح عند مطالبة التأكيد؛ يبقى التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
@@ -13781,7 +13781,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>وقد أوقفت عملية الإلغاء الجاهزة للإصلاح بناء على طلبكم قبل أي تغيير؛ ولا تزال عملية التراجع التدريجي سارية المفعول.</translation>
+        <translation>أُوقفت عملية إلغاء تراجع هدف الإصلاح بناء على طلبكم قبل أي تغيير؛ يبقى التراجع المرحلي ساريًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13791,21 +13791,21 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>ولم يكن بالإمكان إلغاء عملية التصليح التدريجية المستهدفة؛ وأعيد تحميل المخزون من الطلقات. Review the operation output before the next repair.</translation>
+        <translation>تعذّر إلغاء تراجع هدف الإصلاح المرحلي؛ وأُعيد تحميل مخزون اللقطات. راجع ناتج العملية قبل الإصلاح التالي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>ولا يمكن إلغاء عملية التصليح التدريجية، ولا يمكن إثبات الانتعاش التلقائي. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
+        <translation>تعذّر إلغاء تراجع هدف الإصلاح المرحلي وتعذّر إثبات الاسترداد التلقائي. راجع ناتج Snapshots والسجلات، وأصلح مكدس الإقلاع من نظام آخر عند الحاجة.
 
 وينطوي ناتج المساعِدة على ترجمات حرفية من طراز ROLLBACK CANCEL RECOVERY وأي حرف حرف حرفية من طراز CRITICAL.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>ولا يمكن إلغاء عملية التصليح التدريجية. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</translation>
+        <translation>تعذّر إلغاء تراجع هدف الإصلاح المرحلي. يبلغ المساعد أن الجذر المرحلي أُعيد ترقيته تلقائيًا؛ يبقى التراجع المرحلي ساريًا. راجع ناتج Snapshots والسجلات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
@@ -13825,7 +13825,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was clear.</translation>
+        <translation>أُلغي تراجع /home المرحلي للمضيف الجاري بالفعل؛ لم يتغيّر شيء ومُسح التذكير المرحلي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
@@ -13871,7 +13871,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was clear.</translation>
+        <translation>أُلغي تراجع /home المرحلي لهدف الإصلاح بالفعل؛ لم يتغيّر شيء ومُسح التذكير المرحلي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
@@ -13893,7 +13893,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. استعراض ناتج الطلقات الاصطناعية واللوجز قبل هدف التصليح التالي
+        <translation>تعذّر إلغاء تراجع /home المرحلي لهدف الإصلاح وتعذّر إثبات الاسترداد التلقائي. راجع ناتج Snapshots والسجلات قبل الإقلاع التالي لهدف الإصلاح.
 
 وينطوي ناتج المساعد على حرف HOME ROLBACK CANCEL RECOVERY وأي حرف حرف حرفية.</translation>
     </message>
@@ -16762,12 +16762,12 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>The staged running-host rollback was already un-staged: the running root is the btrfs default root again. لم يتغيّر شيء، وتمّ تطهير رسالة التذكير من جديد.</translation>
+        <translation>أُلغي تراجع المضيف الجاري المرحلي بالفعل: عاد الجذر الجاري ليكون جذر btrfs الافتراضي. لم يتغيّر شيء، وتمّ تطهير رسالة التذكير من جديد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>ولم تُسنَدَ بالفعل عملية السطو المفاجئ؛ وتمت إزالة التذكير بإعادة التشغيل.</translation>
+        <translation>أُلغي تراجع المضيف الجاري المرحلي بالفعل؛ وأُزيل تذكير إعادة التشغيل القديم.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
@@ -16780,7 +16780,7 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>The staged running-host rollback was already reversed — the running root is the btrfs default root again.
+        <translation>عُكس تراجع المضيف الجاري المرحلي بالفعل — عاد الجذر الجاري ليكون جذر btrfs الافتراضي.
 
 لم يبق شيء ولم يتغير شيء لقد تم تطهير رسالة التذكير و لافتتها</translation>
     </message>

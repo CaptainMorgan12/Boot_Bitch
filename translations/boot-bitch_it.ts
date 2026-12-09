@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>La conferma è stata rifiutata o aggiornata; il palco è stato saltato e non sono stati modificati pacchetti.</translation>
+        <translation>La conferma è stata rifiutata o aggiornata; lo stadio è stato saltato e non sono stati modificati pacchetti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -7177,13 +7177,13 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Un-stage il rollback in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, quindi il riavvio successivo inizia il sistema originale.</translation>
+        <translation>Annulla la predisposizione del rollback in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, quindi il riavvio successivo inizia il sistema originale.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un-stage il rollback di destinazione in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, in modo che la destinazione di riparazione inizia il sistema originale la prossima volta che si avvia.</translation>
+        <translation>Annulla la predisposizione del rollback di destinazione in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, in modo che la destinazione di riparazione inizia il sistema originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -8290,13 +8290,13 @@ Usa Riavvia ora per riavviare subito, o Più tardi per continuare a lavorare e r
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un-stage il rollback /home in attesa: la casa pre-rollback conservata subvolume ritorna come /home, quindi il prossimo riavvio inizia la casa originale.</translation>
+        <translation>Annulla la predisposizione del rollback /home in attesa: la casa pre-rollback conservata subvolume ritorna come /home, quindi il prossimo riavvio inizia la casa originale.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un-stage la destinazione in sospeso /home rollback: la casa pre-rollback conservata subvolume ritorna come /home, così la destinazione di riparazione inizia la casa originale la prossima volta che si avvia.</translation>
+        <translation>Annulla la predisposizione del rollback /home di destinazione in sospeso: la casa pre-rollback conservata subvolume ritorna come /home, così la destinazione di riparazione inizia la casa originale la prossima volta che si avvia.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -13269,7 +13269,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Il precedente /home subvolume viene mantenuto come punto di disordine home rollback; la sessione di esecuzione continua a servire l&apos;attuale /home fino al riavvio.
 
-Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).</translation>
+Annulla la predisposizione del ritorno a casa in qualsiasi momento dalla scheda Snapshots (Annulla).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22195"/>
@@ -13282,7 +13282,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Il precedente /home subvolume viene mantenuto come punto di disordine del ritorno a casa. Il /home promosso prende effetto quando la destinazione di riparazione stivali successivi — riavviare la destinazione normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).
 
-Un-stage il ritorno a casa in qualsiasi momento dalla scheda Snapshots (Cancel).</translation>
+Annulla la predisposizione del ritorno a casa in qualsiasi momento dalla scheda Snapshots (Annulla).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13593,7 +13593,7 @@ Utilizzare Reboot Now per riavviare immediatamente, o Più tardi per continuare 
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot rollback messo in scena — il bersaglio di riparazione inizierà snapshot %1 quando i prossimi stivali. La radice precedente è conservata come punto di disordine di rollback timestamp; riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
+        <translation type="vanished">Snapshot rollback predisposto — il bersaglio di riparazione inizierà snapshot %1 quando i prossimi stivali. La radice precedente è conservata come punto di disordine di rollback timestamp; riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -13653,7 +13653,7 @@ L&apos;host si riavvia solo dopo questa conferma separata.</translation>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Il rollback scenico annullato</translation>
+        <translation>Il rollback predisposto annullato</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
@@ -13844,7 +13844,7 @@ L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL ve
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Il running-host /home rollback un-stage Ã ̈ stato declinato al prompt di conferma; la stadiazione rimane in vigore.</translation>
+        <translation>L&apos;annullamento della predisposizione del rollback /home del running-host è stato rifiutato al prompt di conferma; la predisposizione rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13890,7 +13890,7 @@ L&apos;uscita helper porta ROLLBACK CANCEL RECOVERY e qualsiasi riga CRITICAL ve
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Il rollback un-stage di riparazione-target /home è stato declinato al prompt di conferma; la stadiazione rimane in vigore.</translation>
+        <translation>L&apos;annullamento della predisposizione del rollback /home del target di riparazione è stato rifiutato al prompt di conferma; la predisposizione rimane in vigore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -16668,7 +16668,7 @@ L&apos;ospite in esecuzione è ricontrollato in modo indipendente e rifiutato da
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot %1 è messo in scena come radice successiva del bersaglio di riparazione.
+        <translation type="vanished">Snapshot %1 è predisposto come radice successiva del bersaglio di riparazione.
 
 La radice precedente è stata mantenuta come un punto di disordine del rollback timestamped e lo stack di avvio ha superato la riconciliazione. La radice promossa prende effetto quando il bersaglio di riparazione stivali successivi — riavviare il bersaglio normalmente quando pronto (l&apos;host di recupero non lo riavvia mai).</translation>
     </message>

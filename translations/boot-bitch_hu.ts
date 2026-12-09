@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Ez az aktívan megrendezett hátraszaltó felvétel - törölje a beállított hátraszaltót először.</translation>
+        <translation>Ez az aktívan beállított hátraszaltó felvétel - törölje a beállított hátraszaltót először.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4361,7 +4361,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>KRITIKUS: a Btrfs felső szintű fájlrendszer read-write-write-t nem sikerült újraszámolni a visszaforgatás során.</translation>
+        <translation>KRITIKUS: a legfelső szintű Btrfs fájlrendszert nem sikerült írható-olvasható módba újracsatolni a gazdagép-visszaállítás során.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4221"/>
@@ -4425,7 +4425,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING- HOST ROLLBack CANCEL COMPLETE: a megrendezett %1 gyökeret nem állították be; a következő újraindítás az eredeti gyökeret indítja.</translation>
+        <translation>RUNNING- HOST ROLLBack CANCEL COMPLETE: a beállított %1 gyökeret nem állították be; a következő újraindítás az eredeti gyökeret indítja.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
@@ -4440,7 +4440,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>Nem fedeztek fel megrendezett futást, semmi sem változott.</translation>
+        <translation>Nem fedeztek fel beállított futást, semmi sem változott.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Az un- stage nem sikerült; automatikusan újraindítja a beállított gyökeret.</translation>
+        <translation>A visszavonás nem sikerült; automatikusan újraindítja a beállított gyökeret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4473,7 +4473,7 @@
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: a megrendezett %1 gyökeret alapértelmezésként újra előléptették; a megrendezett visszaállítás érvényben marad.</translation>
+        <translation>PASS: a beállított %1 gyökeret alapértelmezésként újra előléptették; a beállított visszaállítás érvényben marad.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
@@ -4489,12 +4489,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBack CANCEL COMPLETE: a megrendezett %1 gyökér nem volt megrendezett; a javítási cél indítja el az eredeti gyökeret, amikor legközelebb csizma.</translation>
+        <translation>TARGET ROLLBack CANCEL COMPLETE: a beállított %1 gyökér nem volt beállított; a javítási cél indítja el az eredeti gyökeret, amikor legközelebb csizma.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBack CANCEL: a beállított tekercs már nem volt megrendezett - a restaurált eredeti %1 gyökér a btrfs alapértelmezett gyökér újra; semmi nem függött, és semmi sem változott.</translation>
+        <translation>TARGET ROLLBack CANCEL: a beállított tekercs már nem volt beállított - a restaurált eredeti %1 gyökér a btrfs alapértelmezett gyökér újra; semmi nem függött, és semmi sem változott.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: a /home swapot nem lehetett visszaállítani az un- stage alatt; a megtartott /home visszaforgatási pont %1 marad a lemezen, és a /home marad csere. Az eredeti /home visszafordítási pont helyreállítható.</translation>
+        <translation>WARN: a /home swapot nem lehetett visszaállítani a visszavonás alatt; a megtartott /home visszaforgatási pont %1 marad a lemezen, és a /home marad csere. Az eredeti /home visszafordítási pont helyreállítható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -5161,7 +5161,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4397"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
-        <translation>KRITIKUS: a Btrfs felső szintű fájlrendszer újraírása nem sikerült a visszafordítás során.</translation>
+        <translation>KRITIKUS: a legfelső szintű Btrfs fájlrendszert nem sikerült írható-olvasható módba újracsatolni a visszaállítás során.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4400"/>
@@ -5206,7 +5206,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4408"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
-        <translation>FIGYELEMBE VÉVE: a megrendezett %1-jelöltet nem sikerült eltávolítani; az ismert -new-staging név alatt marad, amelyet a pillanatfelvétel felfedezés soha nem fogad el gyökérként.</translation>
+        <translation>FIGYELEMBE VÉVE: a beállított %1-jelöltet nem sikerült eltávolítani; az ismert -new-staging név alatt marad, amelyet a pillanatfelvétel felfedezés soha nem fogad el gyökérként.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4409"/>
@@ -5421,17 +5421,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Az otthoni visszaállítás visszavonja a tervet: a megőrzött otthon, a %1 visszatér, mint a subvolume %2; a megrendezett otthon egy időbélyegzővel ellátott, hibásan beállított név alatt marad.</translation>
+        <translation>Az otthoni visszaállítás visszavonja a tervet: a megőrzött otthon, a %1 visszatér, mint a subvolume %2; a beállított otthon egy időbélyegzővel ellátott, hibásan beállított név alatt marad.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>A HOME ROLLBack CANCEL SKIPPED: a visszaigazolást elutasították vagy lejárták; a megrendezett otthoni visszaigazolás érvényben marad.</translation>
+        <translation>A HOME ROLLBack CANCEL SKIPPED: a visszaigazolást elutasították vagy lejárták; a beállított otthoni visszaigazolás érvényben marad.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>HOME ROLLBack CANCELLED: a megőrzött otthon subvolume %1 helyreáll; a megrendezett otthoni visszaállítás NEM lép érvénybe.</translation>
+        <translation>HOME ROLLBack CANCELLED: a megőrzött otthon subvolume %1 helyreáll; a beállított otthoni visszaállítás NEM lép érvénybe.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
@@ -5451,12 +5451,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>HOME ROLLBack CANCEL RESTAGE: újra-reklámozza a megrendezett otthon subvolume így a megrendezett tekercs áll.</translation>
+        <translation>HOME ROLLBack CANCEL RESTAGE: újra-reklámozza a beállított otthon subvolume így a beállított tekercs áll.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: a megrendezett otthon subvolume %1 újra elő van léptetve, a megrendezett otthoni hátvéd áll.</translation>
+        <translation>PASS: a beállított otthon subvolume %1 újra elő van léptetve, a beállított otthoni hátvéd áll.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -7428,7 +7428,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
         <translation>A boot menü újraindítása nem sikerült:
 %1
 
-A megrendezett nézeteit megtartották, hogy újra próbálkozhasson. Teljes kimenet elérhető a Logs.</translation>
+A beállított nézeteit megtartották, hogy újra próbálkozhasson. Teljes kimenet elérhető a Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14751"/>
@@ -7548,7 +7548,7 @@ A megrendezett nézeteit megtartották, hogy újra próbálkozhasson. Teljes kim
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Újra megoldottuk a %1 beállított javítás- cél visszaállítását: a pillanatfelvétel %2 a következő gyökér és a megőrzött visszavezető pont a %3. A megrendezett transzparens és a lemondás helyreállt.</translation>
+        <translation>Újra megoldottuk a %1 beállított javítás- cél visszaállítását: a pillanatfelvétel %2 a következő gyökér és a megőrzött visszavezető pont a %3. A beállított transzparens és a lemondás helyreállt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -8290,13 +8290,13 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un- stage the függőben lévő /home roll back: the contained pre- rollback home subvolume return as /home, so the next reboot start the original home.</translation>
+        <translation>A függőben lévő /home visszagörgetés visszavonása: the contained pre- rollback home subvolume return as /home, so the next reboot start the original home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un- stage a függőben lévő cél /home tekercs: a tartósított pre- rollback home subvolume visszatér /home, így a javítási cél indul az eredeti otthon a következő alkalommal csizma.</translation>
+        <translation>A függőben lévő cél /home visszagörgetés visszavonása: a tartósított pre- rollback home subvolume visszatér /home, így a javítási cél indul az eredeti otthon a következő alkalommal csizma.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -10183,7 +10183,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10833"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
-        <translation>Reboot emlékeztető elrejtve; a futtató-host visszaállítás megrendezett marad, amíg a gazdatest újraindul.</translation>
+        <translation>Reboot emlékeztető elrejtve; a futtató-host visszaállítás beállított marad, amíg a gazdatest újraindul.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10888"/>
@@ -11839,7 +11839,7 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
         <location filename="../src/MainWindow.cpp" line="21856"/>
         <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rollback already staged</source>
-        <translation>A Rollback már megrendezett.</translation>
+        <translation>A Rollback már beállított.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22887"/>
@@ -11894,7 +11894,7 @@ Csak akkor folytassa, ha ki akarja cserélni a beállított hátteret.</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Running-host roll back megrendezett</translation>
+        <translation>Running-host roll back beállított</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
@@ -11970,7 +11970,7 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>A futó host nem ütemezte újra. A megrendezett hátraszaltó és emlékeztetője érvényben marad.</translation>
+        <translation>A futó host nem ütemezte újra. A beállított hátraszaltó és emlékeztetője érvényben marad.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -13256,7 +13256,7 @@ Nézd át a naplót.</translation>
         <location filename="../src/MainWindow.cpp" line="22193"/>
         <location filename="../src/MainWindow.cpp" line="22195"/>
         <source>Home snapshot rollback staged</source>
-        <translation>Otthoni pillanatfelvétel háttérkép megrendezett</translation>
+        <translation>Otthoni pillanatfelvétel háttérkép beállított</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
@@ -13627,7 +13627,7 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Lemondani a megrendezett futás- host visszaszámlálást</translation>
+        <translation>Lemondani a beállított futás- host visszaszámlálást</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
@@ -13642,7 +13642,7 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>A beállított rounning-host visszaállítás nem volt megrendezett: a tartósított pre- rollback root ismét az alapértelmezett gyökér, az újraindítási emlékeztető törölve volt, és a pillanatfelvétel leltár újratöltve.</translation>
+        <translation>A beállított rounning-host visszaállítás nem volt beállított: a tartósított pre- rollback root ismét az alapértelmezett gyökér, az újraindítási emlékeztető törölve volt, és a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13660,7 +13660,7 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>A megrendezett futást nem rendezték meg.
+        <translation>A beállított futást nem rendezték meg.
 
 A tartósított pre- rollback gyökeret visszaállították, mivel az alapértelmezett gyökér és a boot stack átment a megbékélésen; a következő újraindítás az ORIGERAL gyökeret indítja. A beállított pillanatfelvétel a lemezen időbélyegző néven marad.</translation>
     </message>
@@ -13693,7 +13693,7 @@ A tartósított pre- rollback gyökeret visszaállították, mivel az alapértel
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>A megrendezett rounning-host tekercs nem lehetett törölni; a pillanatfelvétel leltár újratöltve. A művelet kimenetének felülvizsgálata a következő javítás vagy újraindítás előtt.</translation>
+        <translation>A beállított rounning-host tekercs nem lehetett törölni; a pillanatfelvétel leltár újratöltve. A művelet kimenetének felülvizsgálata a következő javítás vagy újraindítás előtt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13706,14 +13706,14 @@ A tartósított pre- rollback gyökeret visszaállították, mivel az alapértel
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>A megrendezett futást nem lehetett törölni, és az automatikus helyreállítást sem lehetett bizonyítani. NE REBOOT, amíg át nem nézte a Snapshots kimenetet és naplókat, és ha szükséges, javítsa meg a boot stack-et egy másik rendszerből.
+        <translation>A beállított futást nem lehetett törölni, és az automatikus helyreállítást sem lehetett bizonyítani. NE REBOOT, amíg át nem nézte a Snapshots kimenetet és naplókat, és ha szükséges, javítsa meg a boot stack-et egy másik rendszerből.
 
 A helper output HOST _ ROLLBACK _ CANCEL _ RESION és bármilyen kritikus vonalak szó szerint.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>A megrendezett futást nem lehetett lemondani. A segéd jelenti, hogy a megrendezett gyökeret automatikusan újra előléptették; a megrendezett visszaállítás érvényben marad. Nézd át a Snapshots kimenetet és a naplókat.</translation>
+        <translation>A beállított futást nem lehetett lemondani. A segéd jelenti, hogy a beállított gyökeret automatikusan újra előléptették; a beállított visszaállítás érvényben marad. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13733,7 +13733,7 @@ A helper output HOST _ ROLLBACK _ CANCEL _ RESION és bármilyen kritikus vonala
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>A beállított javítás-cél visszaállítás nem volt megrendezett: a megőrzött pre- roll root az alapértelmezett gyökér újra és a pillanatfelvétel leltár újratöltve.</translation>
+        <translation>A beállított javítás-cél visszaállítás nem volt beállított: a megőrzött pre- roll root az alapértelmezett gyökér újra és a pillanatfelvétel leltár újratöltve.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13745,7 +13745,7 @@ A helper output HOST _ ROLLBACK _ CANCEL _ RESION és bármilyen kritikus vonala
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>A beállított szerviz-célpont visszaállítás nem volt megrendezett.
+        <translation>A beállított szerviz-célpont visszaállítás nem volt beállított.
 
 A tartósított pre- rollback gyökér visszaállt, mint az alapértelmezett gyökér és a boot stack átment megbékélés; a javítási cél indul az ORIGENERAL gyökér a következő alkalommal csizma. A beállított pillanatfelvétel a lemezen időbélyegző néven marad.</translation>
     </message>
@@ -13819,32 +13819,32 @@ A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minde
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>A beállított javításokat nem lehetett törölni. A segéd jelenti, hogy a megrendezett gyökeret automatikusan újra előléptették; a megrendezett visszaállítás érvényben marad. Nézd át a Snapshots kimenetet és a naplókat.</translation>
+        <translation>A beállított javításokat nem lehetett törölni. A segéd jelenti, hogy a beállított gyökeret automatikusan újra előléptették; a beállított visszaállítás érvényben marad. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>A megrendezett Running- host törlése /home visszaállítás</translation>
+        <translation>A beállított Running- host törlése /home visszaállítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Kérjük a megrendezett Running- host /home visszafordítást, hogy ne kerüljön megrendezésre: a megőrzött pre- rollback home subvolume visszatér /home-ként.</translation>
+        <translation>Kérjük a beállított Running- host /home visszafordítást, hogy ne kerüljön megrendezésre: a megőrzött pre- rollback home subvolume visszatér /home-ként.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>A megrendezett Running- host /home visszaállítás törlése</translation>
+        <translation>A beállított Running- host /home visszaállítás törlése</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>A megrendezett /home-es rounting-host-host-ot már nem rendezték meg; semmi sem változott, és a beállított emlékeztetőt tisztázták.</translation>
+        <translation>A beállított /home-es rounting-host-host-ot már nem rendezték meg; semmi sem változott, és a beállított emlékeztetőt tisztázták.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>A megrendezett /home Running- host-ot a visszaigazolás pillanatában elutasították; a beállítás érvényben marad.</translation>
+        <translation>A beállított /home Running- host-ot a visszaigazolás pillanatában elutasították; a beállítás érvényben marad.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13854,7 +13854,7 @@ A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minde
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>A megrendezett Running- host /home visszaállítás nem törölhető; felülvizsgálni a művelet kimenetét a következő javítás vagy újraindítás előtt.</translation>
+        <translation>A beállított Running- host /home visszaállítás nem törölhető; felülvizsgálni a művelet kimenetét a következő javítás vagy újraindítás előtt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25037"/>
@@ -13865,12 +13865,12 @@ A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minde
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>A megrendezett /home-es rounning-host-ot nem lehetett lemondani. Tekintse át a Snapshots output és Logs; a segítő megpróbálja újra-reklámozni a megrendezett /home állapot automatikusan.</translation>
+        <translation>A beállított /home-es rounning-host-ot nem lehetett lemondani. Tekintse át a Snapshots output és Logs; a segítő megpróbálja újra-reklámozni a beállított /home állapot automatikusan.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>A megrendezett cél törlése /home visszaállítás</translation>
+        <translation>A beállított cél törlése /home visszaállítás</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
@@ -13885,7 +13885,7 @@ A segéd kimenete szó szerint hordozza a ROLLBACK _ CANCEL _ RESION-t és minde
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>A megrendezett helyreállítási cél a /home tekercs már nem volt megrendezett; semmi sem változott, és a beállított emlékeztető tisztázódott.</translation>
+        <translation>A beállított helyreállítási cél a /home tekercs már nem volt beállított; semmi sem változott, és a beállított emlékeztető tisztázódott.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
@@ -13914,7 +13914,7 @@ A helper output hordozza HOME _ ROLLBACK _ CANCEL _ RESION és minden kritikus v
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>A /home beállított javítóművét nem lehetett törölni. A segéd jelenti, hogy a megrendezett /home állapotot automatikusan újra előléptették, a megrendezett hátraszaltó továbbra is érvényben van. Nézd át a Snapshots kimenetet és a naplókat.</translation>
+        <translation>A /home beállított javítóművét nem lehetett törölni. A segéd jelenti, hogy a beállított /home állapotot automatikusan újra előléptették, a beállított hátraszaltó továbbra is érvényben van. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16782,13 +16782,13 @@ Az előző gyökér maradt, mint egy időbélyegző visszafordítási pont, és 
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>A beállított futás- host visszaállítás már nem volt megrendezett; az állott újraindítási emlékeztető törölve lett.</translation>
+        <translation>A beállított futás- host visszaállítás már nem volt beállított; az állott újraindítási emlékeztető törölve lett.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Staged roll back already un- stage</translation>
+        <translation>A beállított visszagörgetés már visszavonva</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>
@@ -16802,14 +16802,14 @@ Semmi sem függött, és semmi sem változott. Az állott újraindítási emlék
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>A segítő nem talált megoldható, megrendezett rounning-host goldback; az állott újraindítási emlékeztető és a banner tiszta volt. Nézd át a Snapshots kimenetet és a naplókat.</translation>
+        <translation>A segítő nem talált megoldható, beállított rounning-host goldback; az állott újraindítási emlékeztető és a banner tiszta volt. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>A kiváltságos segítő nem találta meg a megrendezett futást.
+        <translation>A kiváltságos segítő nem találta meg a beállított futást.
 
 Semmi sem változott, és az állott újraindító emlékeztető és a zászló tiszta volt. Nézd át a Snapshots kimenetet és a naplókat.</translation>
     </message>

@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>De un-stage is mislukt; de klaargezete root wordt automatisch opnieuw gepromoveerd.</translation>
+        <translation>Het ongedaan maken is mislukt; de klaargezete root wordt automatisch opnieuw gepromoveerd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITISCH: kon de klaargezete toestand niet herstellen na een mislukte un-stage.</translation>
+        <translation>CRITISCH: kon de klaargezete toestand niet herstellen na een mislukt ongedaan maken.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: de /home swap kon niet hersteld worden tijdens de un-stage; het bewaarde /home undo punt %1 blijft op de schijf en /home blijft verwisseld. De bewaard gebleven undo punt houdt de originele /home herstelbaar.</translation>
+        <translation>WARN: de /home swap kon niet hersteld worden tijdens het ongedaan maken; het bewaarde /home undo punt %1 blijft op de schijf en /home blijft verwisseld. De bewaard gebleven undo punt houdt de originele /home herstelbaar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -5096,12 +5096,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Remounten bevestigde doelbestandssysteem lees-schrijf voor bestand kopiëren</translation>
+        <translation>Bevestigd doelbestandssysteem wordt opnieuw aangekoppeld in lees-schrijfmodus voor het kopiëren van bestanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Remounten van bevestigde doeltekst-lezen-write</translation>
+        <translation>Bevestigde doelroot wordt opnieuw aangekoppeld in lees-schrijfmodus</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
@@ -5436,7 +5436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>De home rollback is al on-staged: het bewaard gebleven thuis %1 is weer de thuis subvolume; er is niets veranderd.</translation>
+        <translation>De home rollback is al ongedaan gemaakt: het bewaard gebleven thuis %1 is weer de thuis subvolume; er is niets veranderd.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>De home rollback un-stage herstel mislukte validatie; re-promoting van de klaargezete thuisstaat.</translation>
+        <translation>Het ongedaan-maken-herstel van de home rollback mislukte de validatie; re-promoting van de klaargezete thuisstaat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -8319,13 +8319,13 @@ Gebruik Nu herstarten om onmiddellijk opnieuw op te starten, of Later om door te
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un-stage de hangende /home rollback: de bewaard gebleven pre-rollback home subvolume keert terug als /home, dus de volgende reboot start het oorspronkelijke huis.</translation>
+        <translation>Maak de hangende /home rollback ongedaan: de bewaard gebleven pre-rollback home subvolume keert terug als /home, dus de volgende reboot start het oorspronkelijke huis.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un-stage de hangende target /home rollback: de bewaard gebleven pre-rollback home subvolume keert terug als /home, dus de reparatie doel start de oorspronkelijke thuis de volgende keer dat het boot.</translation>
+        <translation>Maak de hangende target /home rollback ongedaan: de bewaard gebleven pre-rollback home subvolume keert terug als /home, dus de reparatie doel start de oorspronkelijke thuis de volgende keer dat het boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -10658,7 +10658,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Kopieer en verifieer bestanden in beide richtingen. Host to Repair remounts alleen het geselecteerde doelbestandssysteem lezen-schrijven na veiligheidscontroles; Reparatie aan Host houdt de reparatie doel alleen-lezen. Blader door Target Mappen leest de geselecteerde reparatie boom door middel van tijdelijke alleen-lezen mounts, terwijl overdrachten gebruik maken van rsync zonder --delete, pad inperking, eigendomvalidatie en post-copy verificatie.</translation>
+        <translation>Kopieer en verifieer bestanden in beide richtingen. Host to Repair koppelt alleen het geselecteerde doelbestandssysteem opnieuw aan in lees-schrijfmodus na veiligheidscontroles; Repair to Host houdt het reparatiedoel alleen-lezen. Browse Target Folders leest de geselecteerde reparatieboom via tijdelijke alleen-lezen-koppelingen, terwijl overdrachten rsync gebruiken zonder --delete met padbegrenzing, eigendomsvalidatie en verificatie na het kopiëren.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -13593,7 +13593,7 @@ Gebruik Nu herstarten om onmiddellijk opnieuw op te starten, of Later om door te
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot rollback geënsceneerd de reparatie doel zal beginnen snapshot %1 wanneer het volgende laarzen. De vorige root wordt bewaard als een &quot;timestamped rollback undo point&quot;; herstart het doel normaal wanneer het klaar is (de recovery host herstart het nooit).</translation>
+        <translation type="vanished">Snapshot rollback klaargezet de reparatie doel zal beginnen snapshot %1 wanneer het volgende laarzen. De vorige root wordt bewaard als een &quot;timestamped rollback undo point&quot;; herstart het doel normaal wanneer het klaar is (de recovery host herstart het nooit).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -13839,12 +13839,12 @@ De helper uitvoer draagt ROLLBACK CANCEL RECOVERY en elke criticale lijnen lette
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>De klaargezete running-host /home rollback was al on-staged; er werd niets veranderd en de klaargezete herinnering werd gewist.</translation>
+        <translation>De klaargezete running-host /home rollback was al ongedaan gemaakt; er werd niets veranderd en de klaargezete herinnering werd gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>De klaargezete running-host /home rollback un-stage werd geweigerd bij de bevestiging prompt; de enscenering blijft in werking.</translation>
+        <translation>Het ongedaan maken van de klaargezette running-host /home rollback werd geweigerd bij de bevestigingsprompt; de klaarzetting blijft van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13885,12 +13885,12 @@ De helper uitvoer draagt ROLLBACK CANCEL RECOVERY en elke criticale lijnen lette
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>De klaargezete reparatie-target /home rollback was al on-staged; er werd niets veranderd en de klaargezete herinnering werd gewist.</translation>
+        <translation>De klaargezete reparatie-target /home rollback was al ongedaan gemaakt; er werd niets veranderd en de klaargezete herinnering werd gewist.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>De klaargezete reparatie-doel /home rollback un-stage werd geweigerd bij de bevestiging prompt; de enscenering blijft van kracht.</translation>
+        <translation>Het ongedaan maken van de klaargezette reparatie-doel /home rollback werd geweigerd bij de bevestigingsprompt; de klaarzetting blijft van kracht.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>

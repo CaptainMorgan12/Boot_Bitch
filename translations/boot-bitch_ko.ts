@@ -4440,7 +4440,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
         <source>No staged running-host rollback was detected; nothing was changed.</source>
-        <translation>staged running-host rollback이 발견되지 않았습니다. 아무것도 변경되지 않았습니다.</translation>
+        <translation>준비된 running-host rollback이 발견되지 않았습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
@@ -4456,30 +4456,30 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>un-stage 실패; 자동적으로 staged 루트를 재제작.</translation>
+        <translation>준비 취소 실패; 준비된 루트를 자동으로 다시 승격합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before reboot.</source>
-        <translation>CRITICAL : re-staged root의 boot-stack reconciliation도 실패했습니다. 수동 시동 수리는 재부팅 전에 필요할 수 있습니다.</translation>
+        <translation>CRITICAL : 다시 준비된 루트의 boot-stack reconciliation도 실패했습니다. 수동 시동 수리는 재부팅 전에 필요할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>CRITICAL: 실패한 un-stage 후에 staged 국가를 다시 제안할 수 없었습니다.</translation>
+        <translation>CRITICAL: 실패한 준비 취소 후에 준비된 상태를 다시 입증할 수 없었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: 준비된 %1 루트는 과태로 re-promoted이었습니다; staged rollback는 효력에서 남아 있습니다.</translation>
+        <translation>PASS: 준비된 %1 루트는 과태로 re-promoted이었습니다; 준비된 rollback은 효력이 유지됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: 보존된 pre-rollback 루트 및 그것의 시동 더미는 복원되었습니다; staged rollback는 취소됩니다. %1로 유지되는 준비된 루트.</translation>
+        <translation>PASS: 보존된 pre-rollback 루트 및 그것의 시동 더미는 복원되었습니다; 준비된 rollback은 취소됩니다. %1로 유지되는 준비된 루트.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4504,7 +4504,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
         <source>No staged repair-target rollback was detected; nothing was changed.</source>
-        <translation>staged repair-target rollback이 검출되지 않았습니다; 아무것도 변경되지 않았습니다.</translation>
+        <translation>준비된 repair-target rollback이 감지되지 않았습니다; 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: /home 스왑은 un-stage 동안 복원 할 수 없습니다; 보존 된 /home undo point %1 디스크에 남아 /home 스왑. 보존되지 않은 포인트는 원래 /home 복구를 유지합니다.</translation>
+        <translation>WARN: /home 스왑은 준비 취소 동안 복원 할 수 없습니다; 보존 된 /home undo point %1 디스크에 남아 /home 스왑. 보존되지 않은 포인트는 원래 /home 복구를 유지합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4534,7 +4534,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
         <source>CRITICAL: the re-staged root&apos;s boot-stack reconciliation also failed. Manual boot repair may be required before the target next boots.</source>
-        <translation>CRITICAL : re-staged root의 boot-stack reconciliation도 실패했습니다. 수동 부팅 수리 대상 다음 부츠 전에 필요할 수 있습니다.</translation>
+        <translation>CRITICAL : 다시 준비된 루트의 boot-stack reconciliation도 실패했습니다. 수동 부팅 수리 대상 다음 부츠 전에 필요할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4264"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>집 rollback un-stage restore failed validation; 준비된 홈 상태를 재제작.</translation>
+        <translation>홈 롤백 준비 취소 복원이 검증에 실패했습니다; 준비된 홈 상태를 재제작.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -5711,7 +5711,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1는 삭제할 수 없습니다: 그것은 적극적인 staged rollback 스냅 샷 - 첫 번째 준비된 롤백 취소.</translation>
+        <translation>Snapshot %1는 삭제할 수 없습니다: 그것은 적극적으로 준비된 rollback 스냅샷입니다 — 먼저 준비된 롤백을 취소하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
@@ -11869,7 +11869,7 @@ staged rollback을 대체하려는 경우에만 계속하십시오.</translation
     <message>
         <location filename="../src/MainWindow.cpp" line="22894"/>
         <source>Replace Staged Rollback</source>
-        <translation>Staged 롤백 교체</translation>
+        <translation>준비된 롤백 교체</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22901"/>
@@ -13593,7 +13593,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot rollback staged - 수리 대상은 다음 부츠 때 스냅 샷 %1를 시작합니다. 이전 루트는 타임스탬프 롤백 undo 포인트로 보존됩니다; 일반적으로 준비 될 때 대상을 재부팅 (회복 호스트는 그것을 재부팅하지 않습니다).</translation>
+        <translation type="vanished">Snapshot rollback 준비됨 - 수리 대상은 다음 부츠 때 스냅 샷 %1를 시작합니다. 이전 루트는 타임스탬프 롤백 undo 포인트로 보존됩니다; 일반적으로 준비 될 때 대상을 재부팅 (회복 호스트는 그것을 재부팅하지 않습니다).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -13632,35 +13632,35 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>staged running-host rollback 을 un-staged 로 요청: 보존된 pre-rollback 루트 기본 루트로 복원 하 고 부팅 스택 re-reconciled.</translation>
+        <translation>준비된 running-host rollback의 준비 취소를 요청: 보존된 pre-rollback 루트 기본 루트로 복원 하 고 부팅 스택 re-reconciled.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
         <source>Cancel the staged running-host rollback</source>
-        <translation>staged running-host 롤백을 취소</translation>
+        <translation>준비된 running-host 롤백 취소</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>staged running-host rollback was un-staged: 보존 된 pre-rollback 루트는 다시 기본 루트이며, 재부팅 알림이 명확하고 스냅 샷 재고가 다시로드되었습니다.</translation>
+        <translation>준비된 running-host rollback이 준비 취소되었습니다: 보존 된 pre-rollback 루트는 다시 기본 루트이며, 재부팅 알림이 명확하고 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
-        <translation>staged running-host rollback cancel; 다음 재부팅은 원래 루트를 시작합니다.</translation>
+        <translation>준비된 running-host rollback 취소; 다음 재부팅은 원래 루트를 시작합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Stepd 롤백 취소</translation>
+        <translation>준비된 롤백 취소</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>staged running-host rollback은 무단했다.
+        <translation>준비된 running-host rollback이 준비 취소되었습니다.
 
 보존 된 사전 롤백 루트는 기본 루트로 복원되었으며 부팅 스택은 재구성을 통과했습니다. 다음 재부팅은 ORIGINAL 루트를 시작합니다. staged snapshot root는 타임스탬프된 이름의 밑에 디스크에 체재합니다.</translation>
     </message>
@@ -13673,7 +13673,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>검출되는 staged rollback 없음</translation>
+        <translation>감지된 준비된 rollback 없음</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13683,7 +13683,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>run-host rollback 취소는 변경하기 전에 요청에서 중지되었습니다. staged rollback은 효과에 남아 있습니다.</translation>
+        <translation>run-host rollback 취소는 변경하기 전에 요청에서 중지되었습니다. 준비된 rollback은 효력이 유지됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13693,7 +13693,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24714"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
-        <translation>staged running-host rollback은 취소 할 수 없습니다. 스냅 샷 재고가 다시로드되었습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
+        <translation>준비된 running-host rollback은 취소할 수 없습니다. 스냅샷 재고가 다시로드되었습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24716"/>
@@ -13706,14 +13706,14 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>staged running-host rollback은 취소 할 수 없으며 자동 복구가 입증되지 않을 수 있습니다. Snapshots 출력 및 로그를 검토 할 때까지 REBOOT을하지 않고 필요한 경우 다른 시스템에서 부팅 스택을 수리하십시오.
+        <translation>준비된 running-host rollback은 취소할 수 없으며 자동 복구를 입증할 수 없습니다. Snapshots 출력 및 로그를 검토 할 때까지 REBOOT을하지 않고 필요한 경우 다른 시스템에서 부팅 스택을 수리하십시오.
 
 도우미 마운트출은 HOST ROLLBACK CANCEL RECOVERY 및 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>staged running-host rollback은 취소 할 수 없습니다. 도우미는 준비된 루트가 자동으로 재프로모트되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
+        <translation>준비된 running-host rollback은 취소할 수 없습니다. 도우미는 준비된 루트가 자동으로 재프로모트되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13723,7 +13723,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>staged repair-target rollback 을 unstaged 로 요청: 보존된 pre-rollback 루트 기본 루트로 복원 하 고 부팅 스택 re-reconciled.</translation>
+        <translation>준비된 repair-target rollback의 준비 취소를 요청: 보존된 pre-rollback 루트 기본 루트로 복원 하 고 부팅 스택 re-reconciled.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
@@ -13733,7 +13733,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>staged repair-target rollback은 un-staged: 보존된 pre-rollback 루트는 다시 기본 루트이며 스냅 샷 재고가 다시로드되었습니다.</translation>
+        <translation>준비된 repair-target rollback이 준비 취소되었습니다: 보존된 pre-rollback 루트는 다시 기본 루트이며 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13745,14 +13745,14 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>staged repair-target rollback은 무단했다.
+        <translation>준비된 repair-target rollback이 준비 취소되었습니다.
 
 보존 된 사전 롤백 루트는 기본 루트로 복원되었으며 부팅 스택은 재구성을 통과했습니다. 수리 대상은 ORIGINAL 루트를 다음 번 부츠 시작합니다. staged snapshot root는 타임스탬프된 이름의 밑에 디스크에 체재합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>staged repair-target rollback은 이미 unstaged: 복원 된 원래 루트는 btrfs 기본 루트입니다. 변경되지 않았고 stale Staged 배너가 정리되었습니다.</translation>
+        <translation>준비된 repair-target rollback은 이미 준비 취소되었습니다: 복원 된 원래 루트는 btrfs 기본 루트입니다. 변경되지 않았고 stale 준비된 배너가 정리되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13764,7 +13764,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>staged repair-target rollback은 이미 반전되었다 — 복원 된 원래 루트는 btrfs 기본 루트입니다.
+        <translation>준비된 repair-target rollback은 이미 되돌려졌다 — 복원 된 원래 루트는 btrfs 기본 루트입니다.
 
 아무것도 끝나고 아무것도 변경되지 않았습니다. stale staged 배너가 정리되었습니다.</translation>
     </message>
@@ -13776,14 +13776,14 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>helper는 resolvable staged Repair-target rollback을 발견하지 않았습니다. stale staged 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
+        <translation>helper는 해결 가능한 준비된 Repair-target rollback을 발견하지 않았습니다. stale 준비된 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>특이한 돕는 아무 staged 수선 표적 rollback를 취소하지 않았습니다.
+        <translation>특권 도우미가 취소할 준비된 수리 대상 rollback을 찾지 못했습니다.
 
 아무것도 변경되지 않았고, stale staged 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
@@ -13795,7 +13795,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Repair-target rollback 취소는 변경하기 전에 요청에서 중지되었습니다. staged rollback은 효과에 남아 있습니다.</translation>
+        <translation>Repair-target rollback 취소는 변경하기 전에 요청에서 중지되었습니다. 준비된 rollback은 효력이 유지됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13805,21 +13805,21 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>staged repair-target rollback은 취소 할 수 없습니다. 스냅 샷 재고가 다시로드되었습니다. 다음 수리 전에 작동 출력을 검토합니다.</translation>
+        <translation>준비된 repair-target rollback은 취소할 수 없습니다. 스냅샷 재고가 다시로드되었습니다. 다음 수리 전에 작동 출력을 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>staged repair-target rollback은 취소 할 수 없으며 자동 복구가 입증되지 않을 수 있습니다. Snapshots 출력 및 로그를 검토하고 필요한 경우 다른 시스템에서 부팅 스택을 수리합니다.
+        <translation>준비된 repair-target rollback은 취소할 수 없으며 자동 복구를 입증할 수 없습니다. Snapshots 출력 및 로그를 검토하고 필요한 경우 다른 시스템에서 부팅 스택을 수리합니다.
 
 도우미 마운트출은 ROLLBACK CANCEL RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>staged repair-target rollback은 취소 할 수 없습니다. 도우미는 준비된 루트가 자동으로 재프로모트되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
+        <translation>준비된 repair-target rollback은 취소할 수 없습니다. 도우미는 준비된 루트가 자동으로 재프로모트되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
@@ -13829,7 +13829,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Staged run-host /home rollback을 요청하지 않은 준비된 : 보존 된 사전 롤백 홈 subvolume는 /home로 반환합니다.</translation>
+        <translation>준비된 run-host /home rollback의 준비 취소를 요청: 보존 된 사전 롤백 홈 subvolume는 /home로 반환합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
@@ -13839,22 +13839,22 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Staged running-host /home rollback은 이미 단연되지 않았습니다. 변경되지 않았고 준비된 알림이 명확했습니다.</translation>
+        <translation>준비된 running-host /home rollback은 이미 준비 취소되었습니다. 변경되지 않았고 준비된 알림이 명확했습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Staged run-host /home rollback un-stage는 확인 프롬프트에서 떨어졌다; 효과의 staging stays.</translation>
+        <translation>준비된 run-host /home rollback의 준비 취소가 확인 프롬프트에서 거부되었습니다; 준비 상태는 계속 유효합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>Staged run-host /home 롤백이 감지되지 않았습니다. 아무것도 변경되지 않았습니다.</translation>
+        <translation>준비된 run-host /home 롤백이 감지되지 않았습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Staged running-host /home rollback은 취소 할 수 없습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
+        <translation>준비된 running-host /home rollback은 취소할 수 없습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25037"/>
@@ -13875,7 +13875,7 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Staged Repair-target /home rollback을 요청하지 않은 준비된 : 보존 된 사전 롤백 홈 subvolume는 /home로 반환합니다.</translation>
+        <translation>준비된 Repair-target /home rollback의 준비 취소를 요청: 보존 된 사전 롤백 홈 subvolume는 /home로 반환합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
@@ -13885,36 +13885,36 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>staged repair-target /home rollback은 이미 단연되지 않았습니다. 아무것도 변경되지 않았고 준비된 된 알림이 명확했습니다.</translation>
+        <translation>준비된 repair-target /home rollback은 이미 준비 취소되었습니다. 아무것도 변경되지 않았고 준비된 된 알림이 명확했습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>staged repair-target /home rollback un-stage는 확인 프롬프트에서 떨어졌다; staging stays in effect.</translation>
+        <translation>준비된 repair-target /home rollback의 준비 취소가 확인 프롬프트에서 거부되었습니다; 준비 상태는 계속 유효합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>staged Repair-target /home rollback이 감지되지 않았습니다. 변경되지 않았습니다.</translation>
+        <translation>준비된 Repair-target /home rollback이 감지되지 않았습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>staged repair-target /home rollback은 취소 할 수 없습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
+        <translation>준비된 repair-target /home rollback은 취소할 수 없습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>staged repair-target /home rollback은 취소 및 자동 복구가 입증되지 않을 수 있습니다. Snapshots output and Logs before a Repair target 다음 부츠.
+        <translation>준비된 repair-target /home rollback은 취소할 수 없고 자동 복구를 입증할 수 없습니다. Snapshots output and Logs before a Repair target 다음 부츠.
 
 도우미 출력은 홈 ROLLBACK CANCEL RECOVERY와 어떤 CRITICAL 라인 verbatim를 나릅니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>staged repair-target /home rollback은 취소 할 수 없습니다. 도우미는 준비된 /home 국가가 자동으로 재프로모션되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
+        <translation>준비된 repair-target /home rollback은 취소할 수 없습니다. 도우미는 준비된 /home 상태가 자동으로 재프로모션되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -15135,7 +15135,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 rename staged - 프레스 저장 적용.</translation>
+        <translation>Boot%1 이름 변경 준비됨 — 적용하려면 저장을 누르십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -16777,32 +16777,32 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>staged running-host rollback은 이미 끝나지 않았습니다. 실행 루트는 btrfs 기본 루트입니다. 아무것도 변경하고 stale 재부팅 알림이 정리되었습니다.</translation>
+        <translation>준비된 running-host rollback은 이미 준비 취소되었습니다. 실행 루트는 btrfs 기본 루트입니다. 아무것도 변경하고 stale 재부팅 알림이 정리되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Staged running-host rollback은 이미 무단했다; stale 재부팅 알림이 명확했다.</translation>
+        <translation>준비된 running-host rollback은 이미 준비 취소되었습니다; stale 재부팅 알림이 명확했다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>준비된 롤백 이미 unstaged</translation>
+        <translation>준비된 롤백 이미 준비 취소됨</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>staged running-host rollback은 이미 반전되었다 - 실행 루트는 다시 btrfs 기본 루트입니다.
+        <translation>준비된 running-host rollback은 이미 되돌려졌다 - 실행 루트는 다시 btrfs 기본 루트입니다.
 
 아무것도 끝나고 아무것도 변경되지 않았습니다. stale 재부팅 알림 및 배너가 정리되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>helper는 resolvable staged running-host rollback을 발견하지 않았습니다. stale 재부팅 알림 및 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
+        <translation>helper는 해결 가능한 준비된 running-host rollback을 발견하지 않았습니다. stale 재부팅 알림 및 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>

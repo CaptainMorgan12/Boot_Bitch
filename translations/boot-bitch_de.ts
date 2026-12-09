@@ -3325,7 +3325,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3992"/>
         <source>Affected diagnostic sections refreshed; the walk-through stays open.</source>
-        <translation>Betroffene diagnostische Abschnitte aufgefrischt; der Walk-Through bleibt offen.</translation>
+        <translation>Betroffene Diagnoseabschnitte aktualisiert; der Walk-Through bleibt offen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3993"/>
@@ -4361,7 +4361,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>CRITICAL: konnte das Btrfs-Top-Level-Dateisystem während der Host-Rollback-Wiederherstellung nicht remounten.</translation>
+        <translation>KRITISCH: Das Btrfs-Top-Level-Dateisystem konnte während der Host-Rollback-Wiederherstellung nicht wieder in den Lese-/Schreib-Modus gemountet werden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4221"/>
@@ -5096,7 +5096,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Remounting von bestätigtem Zieldateisystem Read-Write für Dateikopie</translation>
+        <translation>Bestätigtes Zieldateisystem wird für die Dateikopie wieder in den Lese-/Schreib-Modus gemountet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
@@ -5106,12 +5106,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Remounting Zieldatendateisystem %1 Read-Write</translation>
+        <translation>Zieldatendateisystem %1 wird wieder in den Lese-/Schreib-Modus gemountet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4384"/>
         <source>Remounting target %1 read-write</source>
-        <translation>Remounting Ziel %1 Read-Write</translation>
+        <translation>Ziel %1 wird wieder in den Lese-/Schreib-Modus gemountet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
@@ -5161,7 +5161,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4397"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
-        <translation>CRITICAL: konnte das Btrfs-Top-Level-Dateisystem während der Rollback-Wiederherstellung nicht erneut lesen und schreiben.</translation>
+        <translation>KRITISCH: Das Btrfs-Top-Level-Dateisystem konnte während der Rollback-Wiederherstellung nicht wieder in den Lese-/Schreib-Modus gemountet werden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4400"/>
@@ -5876,7 +5876,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4563"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
-        <translation>Target Root Mount: %1 (Subvolume = %2)</translation>
+        <translation>Ziel-Root-Mount: %1 (Subvolume = %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4564"/>
@@ -10692,7 +10692,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Kopieren und verifizieren Sie Dateien in beide Richtungen. Host to Repair remountet nur das ausgewählte Zieldateisystem nach Sicherheitsüberprüfungen lesen und schreiben; Repair to Host hält das Reparaturziel schreibgeschützt. Zielordner durchsuchen liest den ausgewählten Reparaturbaum durch temporäre Read-Only-Mounts, während Übertragungen rsync ohne --delete, Pfadeindämmung, Eigentumsvalidierung und Nachkopierüberprüfung verwenden.</translation>
+        <translation>Kopieren und verifizieren Sie Dateien in beide Richtungen. Host to Repair mountet nur das ausgewählte Zieldateisystem nach den Sicherheitsprüfungen wieder in den Lese-/Schreib-Modus; Repair to Host hält das Reparaturziel schreibgeschützt. Zielordner durchsuchen liest den ausgewählten Reparaturbaum über temporäre Nur-Lese-Mounts, während Übertragungen rsync ohne --delete mit Pfadeindämmung, Eigentumsvalidierung und Nachkopierüberprüfung verwenden.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -13680,7 +13680,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot Rollback inszeniert - das Reparaturziel startet Snapshot %1, wenn es das nächste Mal startet. Die vorherige Wurzel wird als Zeitstempel-Rollback-Wiederholungspunkt beibehalten; Starten Sie das Ziel normalerweise neu, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
+        <translation type="vanished">Snapshot Rollback bereitgestellt - das Reparaturziel startet Snapshot %1, wenn es das nächste Mal startet. Die vorherige Wurzel wird als Zeitstempel-Rollback-Wiederholungspunkt beibehalten; Starten Sie das Ziel normalerweise neu, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -16668,7 +16668,7 @@ Status: nicht verfügbar — fehlende Diagnose: %1</translation>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot %1 wird als nächste Wurzel des Reparaturziels inszeniert.
+        <translation type="vanished">Snapshot %1 wird als nächste Wurzel des Reparaturziels bereitgestellt.
 
 Die vorherige Wurzel wurde als Zeitstempel-Rollback-Wiederholungspunkt beibehalten und der Boot-Stack hat die Abstimmung durchlaufen. Die geförderte Wurzel wird wirksam, wenn das Reparaturziel als nächstes bootet - das Ziel normal neu starten, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
     </message>

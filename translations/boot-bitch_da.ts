@@ -2112,7 +2112,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3674"/>
         <source>The confirmation was declined or timed out; the stage was skipped and no packages were changed.</source>
-        <translation>Bekræftelsen blev afvist eller timet ud; scenen blev sprunget over, og ingen pakker blev ændret.</translation>
+        <translation>Bekræftelsen blev afvist eller timet ud; stadiet blev sprunget over, og ingen pakker blev ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
@@ -2867,12 +2867,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3896"/>
         <source>SKIP: boot-stack EFI/UKI rebuild skipped because the EFI / UKI bootloader stage already rebuilt and verified this layout in the same run (--post-efi).</source>
-        <translation>SKIP: boot-stack EFI / UKI genopbygge sprunget fordi EFI / UKI bootloader scenen allerede genopbygget og verificeret dette layout i samme løb (-- post-efi).</translation>
+        <translation>SKIP: boot-stack EFI / UKI genopbygge sprunget fordi EFI / UKI bootloader-stadiet allerede genopbygget og verificeret dette layout i samme løb (-- post-efi).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3897"/>
         <source>SKIP: boot-stack GRUB regeneration skipped because the EFI / UKI bootloader stage already regenerated the GRUB configuration in the same run (--post-efi).</source>
-        <translation>SKIP: boot-stack GRUB regenerering sprunget fordi EFI / UKI bootloader scenen allerede regenereret GRUB konfiguration i samme løb (-- post-efi).</translation>
+        <translation>SKIP: boot-stack GRUB regenerering sprunget fordi EFI / UKI bootloader-stadiet allerede regenereret GRUB konfiguration i samme løb (-- post-efi).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
@@ -4235,7 +4235,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4195"/>
         <source>GRUB2 config-only reconciliation requested; the BIOS boot-code reinstall substage is skipped.</source>
-        <translation>GRUB2 configuration - kun afstemning ønsket; BIOS boot-code geninstallere underscenen er sprunget over.</translation>
+        <translation>GRUB2 configuration - kun afstemning ønsket; BIOS boot-code geninstallere understadiet er sprunget over.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4196"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Den un- stage mislykkedes; automatisk gen- fremme den klargjorte rod.</translation>
+        <translation>Afklargøringen mislykkedes; automatisk gen- fremme den klargjorte rod.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>KRITISK: Kunne ikke bevise den klargjorte tilstand efter en mislykket un- stage.</translation>
+        <translation>KRITISK: Kunne ikke bevise den klargjorte tilstand efter en mislykket afklargøring.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: /home swap kunne ikke genoprettes i løbet af un- stage; den bevarede /home undo punkt %1 forbliver på disk og /home forbliver byttet. Det bevarede omgangspunkt holder det originale /home tilbage.</translation>
+        <translation>WARN: /home swap kunne ikke genoprettes i løbet af afklargøringen; den bevarede /home undo punkt %1 forbliver på disk og /home forbliver byttet. Det bevarede omgangspunkt holder det originale /home tilbage.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4951,12 +4951,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
-        <translation>Pakkebagenden %1 rapporterede ikke en ændring status; behandle scenen som ændret.</translation>
+        <translation>Pakkebagenden %1 rapporterede ikke en ændring status; behandle stadiet som ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
-        <translation>SKIP: pakkebackend %1 kan ikke køre på scenen &apos;%2&apos;: %3</translation>
+        <translation>SKIP: pakkebackend %1 kan ikke køre på stadiet &apos;%2&apos;: %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4354"/>
@@ -5096,17 +5096,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Remounting bekræftede mål filsystem read-write for file copy</translation>
+        <translation>Genmonterer bekræftet målfilsystem i læse-skrive-tilstand til filkopiering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Remounting bekræftet mål root read-write</translation>
+        <translation>Genmonterer bekræftet målrod i læse-skrive-tilstand</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Remounting target data filsystem %1 read-write</translation>
+        <translation>Genmonterer måldatafilsystem %1 i læse-skrive-tilstand</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4384"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Hjem rollback un- stage gendannelse mislykkedes validering; gen- fremme den klargjorte hjemstat.</translation>
+        <translation>Hjem rollback afklargøring gendannelse mislykkedes validering; gen- fremme den klargjorte hjemstat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -5806,7 +5806,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4549"/>
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
-        <translation>Den alpine mkinitfs initramfs bærer ingen boot- time hook mekanisme; Num Lock nyttelasten er inkluderet, men initrd- side udførelse har ingen understøttet krog punkt - konsolscenen rider openrc fallback i stedet.</translation>
+        <translation>Den alpine mkinitfs initramfs bærer ingen boot- time hook mekanisme; Num Lock nyttelasten er inkluderet, men initrd- side udførelse har ingen understøttet krog punkt - konsolstadiet rider openrc fallback i stedet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4550"/>
@@ -6408,7 +6408,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
-        <translation>Pakke-muterende fase %1 (%2): bekræftelse faldt eller timet ud; scenen blev sprunget over og planen fortsætter</translation>
+        <translation>Pakke-muterende fase %1 (%2): bekræftelse faldt eller timet ud; stadiet blev sprunget over og planen fortsætter</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4680"/>
@@ -7177,13 +7177,13 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Un- stage den verserende rollback: den bevarede præ-rollback root er genoprettet som standard root, så den næste genstart starter det oprindelige system.</translation>
+        <translation>Afklargør den verserende rollback: den bevarede præ-rollback root er genoprettet som standard root, så den næste genstart starter det oprindelige system.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un- stage den verserende mål rollback: den bevarede præ-rollback root er genoprettet som standard root, så reparation mål starter det oprindelige system næste gang det starter.</translation>
+        <translation>Afklargør den verserende mål rollback: den bevarede præ-rollback root er genoprettet som standard root, så reparation mål starter det oprindelige system næste gang det starter.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -7989,7 +7989,7 @@ Gennemgå logs for resultatet.</translation>
 %1
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
-        <translation>Følgende ændringer iscenesættes og træder i kraft ved næste genstart:
+        <translation>Følgende ændringer er klargjorte og træder i kraft ved næste genstart:
 
 %1
 
@@ -8319,13 +8319,13 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un- stage den verserende /home rollback: den bevarede pre-rollback hjem subvolume vender tilbage som /home, så den næste genstart starter det oprindelige hjem.</translation>
+        <translation>Afklargør den verserende /home rollback: den bevarede pre-rollback hjem subvolume vender tilbage som /home, så den næste genstart starter det oprindelige hjem.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un- stage den verserende mål /home rollback: den bevarede pre-rollback hjem subvolume vender tilbage som /home, så reparation mål starter det oprindelige hjem næste gang det støvler.</translation>
+        <translation>Afklargør den verserende mål /home rollback: den bevarede pre-rollback hjem subvolume vender tilbage som /home, så reparation mål starter det oprindelige hjem næste gang det støvler.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -8950,23 +8950,23 @@ Annullér home-rollback når som helst fra fanen Snapshots (Annullér).</transla
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repareret-system fil sti til Reparation → Host iscenesættelse liste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repareret-system fil sti til Reparation → Host klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25783"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
-        <translation>Tilføjet %1 vært fil (r) til Værten → Reparation iscenesættelse liste. Der er ingen kopi.</translation>
+        <translation>Tilføjet %1 vært fil (r) til Værten → Reparation klargøringsliste. Der er ingen kopi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25734"/>
         <location filename="../src/MainWindow.cpp" line="25817"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet repaired-system mappe sti til Reparation → Host iscenesættelse liste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet repaired-system mappe sti til Reparation → Host klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25830"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
-        <translation>Tilføjet host mappe til vært → Reparation iscenesættelse liste: %1. Der er ingen kopi.</translation>
+        <translation>Tilføjet host mappe til vært → Reparation klargøringsliste: %1. Der er ingen kopi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26251"/>
@@ -10658,7 +10658,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Kopiér og verificer filer i begge retninger. Vært at reparere remounts kun de valgte mål filsystem read-skrive efter sikkerhedskontrol; Reparation til Vært holder reparation mål read-kun. Gennemse Target Mapper læser det valgte reparationstræe gennem midlertidige read-only monts, mens overførsler bruger rsync uden -- delete, sti indeslutning, ejerskab validering og post-kopi verifikation.</translation>
+        <translation>Kopiér og verificer filer i begge retninger. Host to Repair genmonterer kun det valgte målfilsystem i læse-skrive-tilstand efter sikkerhedskontrol; Repair to Host holder reparationsmålet skrivebeskyttet. Browse Target Folders læser det valgte reparationstræ gennem midlertidige skrivebeskyttede mounts, mens overførsler bruger rsync uden --delete med stiinddæmning, ejerskabsvalidering og verifikation efter kopiering.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -12477,9 +12477,7 @@ Kilder:
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
-        <translation>Den valgte reparation filsystem fremmes read-write kun efter vært / mål sikkerhedskontrol. Eksisterende samnavn målfiler kan overskrives.
-
-</translation>
+        <translation>Det valgte reparationsfilsystem overgår til læse-skrive kun efter vært/mål-sikkerhedskontrol. Eksisterende målfiler med samme navn kan blive overskrevet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26510"/>
@@ -13269,7 +13267,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Den tidligere /home subvolume holdes som hjem rollback fortryde punkt; den kørende session holder tjener den aktuelle /home indtil du genstarter.
 
-Un- stage hjemmet rollback når som helst fra Snapshots fanen (Annullér).</translation>
+Afklargør hjemme-rollbacken når som helst fra fanen Snapshots (Annullér).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22195"/>
@@ -13282,7 +13280,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Den tidligere /home subvolume er holdt som hjemmet rollback fortryde punkt. Den forfremmet /home får virkning, når reparation mål næste støvler - genstarte målet normalt, når klar (opsving vært aldrig genstarter det).
 
-Un- stage hjemmet rollback når som helst fra Snapshots fanen (Annullér).</translation>
+Afklargør hjemme-rollbacken når som helst fra fanen Snapshots (Annullér).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13593,7 +13591,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot rollback iscenesat - reparation mål vil starte snapshot %1 når det næste støvler. Den tidligere rod er bevaret som en tidsstemplet rollback fortryde punkt; genstarte målet normalt, når klar (opsving vært aldrig genstarter det).</translation>
+        <translation type="vanished">Snapshot rollback klargjort - reparation mål vil starte snapshot %1 når det næste støvler. Den tidligere rod er bevaret som en tidsstemplet rollback fortryde punkt; genstarte målet normalt, når klar (opsving vært aldrig genstarter det).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -13844,7 +13842,7 @@ Hjælpen output bærer ROLLBACK _ CANCEL _ RECEMY og eventuelle KRITISKE linjer 
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Den klargjorte løbetur /home rollback un- stage blev afvist ved bekræftelsen prompt; iscenesættelse forbliver i kraft.</translation>
+        <translation>Afklargøringen af den klargjorte løbetur /home rollback blev afvist ved bekræftelsen prompt; klargøringen forbliver i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13890,7 +13888,7 @@ Hjælpen output bærer ROLLBACK _ CANCEL _ RECEMY og eventuelle KRITISKE linjer 
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Den klargjorte repair- target /home rollback un- stage blev afvist ved bekræftelsen prompt; iscenesættelsen forbliver i kraft.</translation>
+        <translation>Afklargøringen af den klargjorte repair- target /home rollback blev afvist ved bekræftelsen prompt; klargøringen forbliver i kraft.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
@@ -14678,7 +14676,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>se scenelinjerne for %1</translation>
+        <translation>se stadielinjerne for %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>
@@ -16338,7 +16336,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     <message>
         <location filename="../src/MainWindow.cpp" line="37436"/>
         <source>On a Fedora BIOS target this validates mapper/crypttab, rebuilds the dracut initramfs images and regenerates the GRUB2 configuration (config-only; the guarded bootloader reinstall stays in the GRUB stage).</source>
-        <translation>På et Fedora BIOS mål validerer dette mapper / crypttab, genopbygger dracut initramfs billeder og regenererer GRUB2 konfiguration (configure-only; den bevogtede bootloader geninstallation forbliver i GRUB scenen).</translation>
+        <translation>På et Fedora BIOS mål validerer dette mapper / crypttab, genopbygger dracut initramfs billeder og regenererer GRUB2 konfiguration (configure-only; den bevogtede bootloader geninstallation forbliver i GRUB-stadiet).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38278"/>
@@ -16668,7 +16666,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot %1 iscenesat som reparation måls næste rod.
+        <translation type="vanished">Snapshot %1 klargjort som reparation måls næste rod.
 
 Den tidligere rod blev bevaret som en tidsstemplet rollback fortryde punkt og boot stak bestået forsoning. Den fremmes rod får virkning, når reparation mål næste støvler - genstarte målet normalt, når klar (opsving vært aldrig genstarter det).</translation>
     </message>

@@ -3385,7 +3385,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4005"/>
         <source>The conflicting display-manager template instance %1 was stopped.</source>
-        <translation>Stadionul conflictual de afișare-manager %1 a fost oprit.</translation>
+        <translation>Instanța de șablon conflictuală de manager de afișare %1 a fost oprită.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4006"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Un-stage a eșuat; automat re-promovarea rădăcinii pregătite.</translation>
+        <translation>Anularea pregătirii a eșuat; automat re-promovarea rădăcinii pregătite.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: swap-ul /home nu a putut fi restaurat în timpul nestadionului; %1 rămâne păstrat pe disc și /home rămâne schimbat. Punctul de anulare păstrat păstrează /home original de recuperat.</translation>
+        <translation>WARN: swap-ul /home nu a putut fi restaurat în timpul anulării pregătirii; %1 rămâne păstrat pe disc și /home rămâne schimbat. Punctul de anulare păstrat păstrează /home original de recuperat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -5436,7 +5436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>Home rollback este deja un-staged: %1 acasă conservate este casa subvolume din nou; nimic nu a fost schimbat.</translation>
+        <translation>Rollback-ul home este deja anulat: %1 acasă conservate este casa subvolume din nou; nimic nu a fost schimbat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Home rollback un-stage restaura validarea eșuată; re-promovarea statului de origine pregătit.</translation>
+        <translation>Restaurarea anulării pregătirii rollback-ului home a eșuat la validare; re-promovarea statului de origine pregătit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -7177,13 +7177,13 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Un-stage rollback în curs de desfășurare: rădăcină pre-rollback conservate este restaurat ca rădăcina implicită, astfel încât următoarea repornire începe sistemul original.</translation>
+        <translation>Anularea pregătirii rollback-ului în curs: rădăcină pre-rollback conservate este restaurat ca rădăcina implicită, astfel încât următoarea repornire începe sistemul original.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un-stage rollback țintă în curs de desfășurare: rădăcină pre-rollback conservate este restaurat ca rădăcina implicită, astfel încât ținta de reparații începe sistemul original data viitoare când cizme.</translation>
+        <translation>Anularea pregătirii rollback-ului țintă în curs: rădăcină pre-rollback conservate este restaurat ca rădăcina implicită, astfel încât ținta de reparații începe sistemul original data viitoare când cizme.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -8290,13 +8290,13 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un-stage în curs de desfășurare /home rollback: pre-roll-ul conservate acasă subvolume se întoarce ca /home, astfel următoarea repornire începe acasă originală.</translation>
+        <translation>Anularea pregătirii rollback-ului /home în curs: pre-roll-ul conservate acasă subvolume se întoarce ca /home, astfel următoarea repornire începe acasă originală.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Un-stage ținta în curs /home rollback: pre-roll-ul conservate acasă subvolume se întoarce ca /home, astfel încât ținta de reparații începe acasă original data viitoare când cizme.</translation>
+        <translation>Anularea pregătirii rollback-ului țintă /home în curs: pre-roll-ul conservate acasă subvolume se întoarce ca /home, astfel încât ținta de reparații începe acasă original data viitoare când cizme.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -8777,7 +8777,7 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The running session keeps serving the current /home until you reboot.
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation type="vanished">Instantaneul home %1 este înscenat ca /home al gazdei care rulează pentru următoarea repornire.
+        <translation type="vanished">Instantaneul home %1 este pregătit ca /home al gazdei care rulează pentru următoarea repornire.
 
 subvolume-ul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. Sesiunea care rulează continuă să servească /home-ul curent până la repornire.
 
@@ -8789,7 +8789,7 @@ Anulați rollback-ul home oricând din fila Snapshots (Anulare).</translation>
 The previous /home subvolume was preserved as a timestamped home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation type="vanished">Instantaneul home %1 este înscenat ca /home al țintei de reparații pentru următoarea pornire.
+        <translation type="vanished">Instantaneul home %1 este pregătit ca /home al țintei de reparații pentru următoarea pornire.
 
 subvolume-ul /home anterior a fost păstrat ca punct de anulare a rollback-ului home cu marcaj temporal. /home-ul promovat intră în vigoare la următoarea pornire a țintei de reparații — reporniți ținta normal când este gata (gazda de recuperare nu o repornește niciodată).
 
@@ -13574,7 +13574,7 @@ Folosiți Reporniți acum pentru a reporni imediat, sau Mai târziu pentru a con
     </message>
     <message>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation type="vanished">Rollback-ul instantaneului home înscenat — instantaneul /home restabilit intră în vigoare la următoarea repornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.</translation>
+        <translation type="vanished">Rollback-ul instantaneului home pregătit — instantaneul /home restabilit intră în vigoare la următoarea repornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24274"/>
@@ -13593,11 +13593,11 @@ Folosiți Reporniți acum pentru a reporni imediat, sau Mai târziu pentru a con
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot rollback înscenat — ținta de reparații va porni instantaneul %1 la următoarea pornire. Rădăcina anterioară este păstrată ca punct de desfacere cu timbru temporal; repornește ținta în mod normal când este gata (gazda de recuperare nu o repornește niciodată).</translation>
+        <translation type="vanished">Snapshot rollback pregătit — ținta de reparații va porni instantaneul %1 la următoarea pornire. Rădăcina anterioară este păstrată ca punct de desfacere cu timbru temporal; repornește ținta în mod normal când este gata (gazda de recuperare nu o repornește niciodată).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation type="vanished">Rollback-ul instantaneului home înscenat — ținta de reparații va porni instantaneul home %1 ca /home la următoarea pornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.</translation>
+        <translation type="vanished">Rollback-ul instantaneului home pregătit — ținta de reparații va porni instantaneul home %1 ca /home la următoarea pornire. subvolume-ul /home anterior este păstrat ca punct de anulare a rollback-ului home cu marcaj temporal.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24443"/>
@@ -13632,7 +13632,7 @@ Gazda reporneşte doar după această confirmare separată.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Solicitând ca running-host rollback să fie un-staged: rădăcină pre-rollback conservate este restaurat ca rădăcina implicită și stiva de boot este re-reconciliat.</translation>
+        <translation>Solicitând anularea pregătirii rollback-ului running-host: rădăcină pre-rollback conservate este restaurat ca rădăcina implicită și stiva de boot este re-reconciliat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13642,7 +13642,7 @@ Gazda reporneşte doar după această confirmare separată.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Pregătit running-host rollback a fost un-staged: rădăcină pre-rollback conservate este rădăcina implicită din nou, Reboot memento a fost eliminat și inventarul instantaneu a fost reîncărcat.</translation>
+        <translation>Rollback-ul pregătit running-host a fost anulat: rădăcină pre-rollback conservate este rădăcina implicită din nou, Reboot memento a fost eliminat și inventarul instantaneu a fost reîncărcat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13829,7 +13829,7 @@ Ieșirea ajutor poartă ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verba
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Solicitând ca stadionul de rulare /home rollback să fie ne-stagiat: pre-rollback acasă conservat subvolume se întoarce ca /home.</translation>
+        <translation>Solicitând anularea pregătirii rollback-ului /home al gazdei care rulează: pre-rollback acasă conservat subvolume se întoarce ca /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
@@ -13839,12 +13839,12 @@ Ieșirea ajutor poartă ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verba
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Pregătit running-host /home rollback a fost deja un-staged; nimic nu a fost schimbat și memento pregătit a fost eliminat.</translation>
+        <translation>Rollback-ul /home pregătit al gazdei care rulează a fost deja anulat; nimic nu a fost schimbat și memento pregătit a fost eliminat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Stadionul Running-host /home rollback un-stage a fost refuzat la promptul de confirmare; montarea rămâne în vigoare.</translation>
+        <translation>Anularea pregătirii rollback-ului /home al gazdei care rulează a fost refuzată la promptul de confirmare; pregătirea rămâne în vigoare.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
@@ -13854,7 +13854,7 @@ Ieșirea ajutor poartă ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verba
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Stadionat running-host /home rollback nu a putut fi anulat; revizuiți ieșirea de funcționare înainte de următoarea reparație sau repornire.</translation>
+        <translation>Rollback-ul /home pregătit al gazdei care rulează nu a putut fi anulat; revizuiți ieșirea de funcționare înainte de următoarea reparație sau repornire.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25037"/>
@@ -13865,7 +13865,7 @@ Ieșirea ajutor poartă ROLLBACK CANCEL RECOVERY și orice linii CRITICALE verba
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>Stadionul de rulare-host /home rollback nu a putut fi anulat. Review the Snapshots output and Logs; the helper trys to re-promote the staged /home state automat.</translation>
+        <translation>Rollback-ul /home pregătit al gazdei care rulează nu a putut fi anulat. Examinați ieșirea Snapshots și jurnalele; ajutorul încearcă să re-promoveze automat starea /home pregătită.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
@@ -16668,7 +16668,7 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot %1 este înscenat ca următoarea rădăcină a țintei de reparații.
+        <translation type="vanished">Snapshot %1 este pregătit ca următoarea rădăcină a țintei de reparații.
 
 Rădăcina anterioară a fost păstrată ca punct de desfacere cu timbru temporal, iar stiva de boot a trecut de reconciliere. Rădăcina promovată îşi produce efectul atunci când ţinta de reparaţii urmează să fie repornită în mod normal când este pregătită (gazda de recuperare nu o reporneşte niciodată).</translation>
     </message>
@@ -16777,7 +16777,7 @@ Rădăcina anterioară a fost păstrată ca punct de desfacere cu timbru tempora
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Pregătit running-host rollback a fost deja un-staged: rădăcina de rulare este rădăcina implicită btrfs din nou. Nimic nu s-a schimbat şi amintirea veche a fost eliminată.</translation>
+        <translation>Rollback-ul pregătit running-host a fost deja anulat: rădăcina de rulare este rădăcina implicită btrfs din nou. Nimic nu s-a schimbat şi amintirea veche a fost eliminată.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>

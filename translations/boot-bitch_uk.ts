@@ -2027,7 +2027,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>
         <source>it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>вона є активно схрещеним знімком, — скасовує сценічний зворотний дзвінок.</translation>
+        <translation>вона є активно підготовленим знімком відкату — спочатку скасуйте підготовлений відкат.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3658"/>
@@ -4430,7 +4430,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: поетапний зворотний зв&apos;язок був вже нестерпним — запущений корінь %1 знову є кореневим btrfs за замовчуванням; нічого не було загину і нічого не було змінено.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: поетапний зворотний зв&apos;язок був вже скасованим — запущений корінь %1 знову є кореневим btrfs за замовчуванням; нічого не було загину і нічого не було змінено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Непростачість не вдалося; автоматично перевипромінює поетапний корінь.</translation>
+        <translation>Скасування не вдалося; автоматично перевипромінює поетапний корінь.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,7 +4467,7 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>КРИТИЧНИЙ: не вдалося перепроваджувати стадійний стан після невдалого виходу.</translation>
+        <translation>КРИТИЧНИЙ: не вдалося перепроваджувати поетапний стан після невдалого виходу.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
@@ -4479,7 +4479,7 @@
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: відновлено збережений кореневий і його завантажувального стека; скасовано поетапний зворотний дзвінок. Закінчений корінь зберігають як %1.</translation>
+        <translation>PASS: відновлено збережений кореневий і його завантажувального стека; скасовано поетапний зворотний дзвінок. Поетапний корінь зберігається як %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4494,7 +4494,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: поетапний зворотний зв&apos;язок був вже нестерпним - відновлений оригінальний корінь %1 знову кореня btrfs; нічого не було загину і нічого не було змінено.</translation>
+        <translation>TARGET ROLLBACK CANCEL: поетапний зворотний зв&apos;язок був вже скасованим - відновлений оригінальний корінь %1 знову кореня btrfs; нічого не було загину і нічого не було змінено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARN: не вдалося відновити опцію /home під час скасування постановки; збережена точка скасування /home %1 залишається на диску, а /home залишається заміненим. Збережена точка скасування зберігає оригінальний /home відновлюваним.</translation>
+        <translation>WARN: не вдалося відновити опцію /home під час скасування підготовки; збережена точка скасування /home %1 залишається на диску, а /home залишається заміненим. Збережена точка скасування зберігає оригінальний /home відновлюваним.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -5421,12 +5421,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>План повернення рулону: збережений будинок %1 повертається в якості дому subvolume %2; стадійний будинок зберігають під час загартованого -розміщеного стегновим іменем.</translation>
+        <translation>План повернення рулону: збережений будинок %1 повертається в якості дому subvolume %2; поетапний будинок зберігають під час загартованого -розміщеного стегновим іменем.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>Головна ROLLBACK CANCEL SKIPPED: підтвердження було відхилено або вибухнув; стадійний домашній прокат залишається в ефекті.</translation>
+        <translation>Головна ROLLBACK CANCEL SKIPPED: підтвердження було відхилено або вибухнув; поетапний домашній прокат залишається в ефекті.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>У будинку не вдалося відновити непрохідність, перепромінюючи стадію</translation>
+        <translation>Відновлення при скасуванні домашнього відкату не пройшло перевірку; повторне просування поетапного домашнього стану</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -5456,7 +5456,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: стадійний будинок subvolume %1 перепромінюється; стадійні домашні відкатні стійки.</translation>
+        <translation>PASS: поетапний будинок subvolume %1 перепромінюється; поетапні домашні відкатні стійки.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5711,7 +5711,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4526"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
-        <translation>Snapshot %1 не може бути вилучений: він є активно сценований зворотний знімок — скасовує сценічний зворотний дзвінок.</translation>
+        <translation>Snapshot %1 не може бути вилучений: він є активно підготовленим знімком відкату — спочатку скасуйте підготовлений відкат.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
@@ -5721,7 +5721,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
-        <translation>Сценічний зворотний зв&apos;язок завершений, але його вихідний запис знімку не може бути персистований; поетапний знімок не захищений від видалення до запису письмово.</translation>
+        <translation>Поетапний зворотний зв&apos;язок завершений, але його вихідний запис знімку не може бути персистований; поетапний знімок не захищений від видалення до запису письмово.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4529"/>
@@ -8351,7 +8351,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
-        <translation>File Копіювати напрямок змінено на %1; сценовані шляхи були очищені, щоб уникнути змішування простору назв джерела/визначення.</translation>
+        <translation>File Копіювати напрямок змінено на %1; поетапні шляхи були очищені, щоб уникнути змішування простору назв джерела/визначення.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14697"/>
@@ -8859,7 +8859,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Запуск перезавантаження, анулюється на другому підтвердженні; стадійний зворотний дзвінок залишається в дії.</translation>
+        <translation>Запуск перезавантаження, анулюється на другому підтвердженні; поетапний зворотний дзвінок залишається в дії.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -10012,7 +10012,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10370"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
-        <translation>Запустіть один інструмент ремонту або скористайтеся планом повного ремонту на обраний накопичувач. Виберіть ведення хосту на системах для запуску тих же підтриманих, захищених стадій від захищеного хосту. Виберіть етапи повного ремонту в налаштуваннях. Увімкнути етапи виконання замовлення наведено. Кожна конфігурована сцена також з&apos;являється нижче як окремий інструмент; Повна колонка відновлення відображає її поточний стан налаштувань. Завантажувальні інструменти (EFI / UKI Bootloader, GRUB або extlinux конфігурація, завантажувальну стійку примирення і зробити за замовчуванням) незалежні: запускати їх в будь-якому порядку, а пізніша дія повторює те, що раніше змінено і звітує власний результат. В активному об&apos;ємі відводиться ремонт: обраний ремонтний привід або обслуговування пускових установок.</translation>
+        <translation>Запустіть один інструмент ремонту або скористайтеся планом повного ремонту на обраний накопичувач. Виберіть ведення хосту на системах для запуску тих же підтриманих, захищених стадій від захищеного хосту. Виберіть етапи повного ремонту в налаштуваннях. Увімкнути етапи виконання замовлення наведено. Кожна конфігурована стадія також з&apos;являється нижче як окремий інструмент; Повна колонка відновлення відображає її поточний стан налаштувань. Завантажувальні інструменти (EFI / UKI Bootloader, GRUB або extlinux конфігурація, завантажувальну стійку примирення і зробити за замовчуванням) незалежні: запускати їх в будь-якому порядку, а пізніша дія повторює те, що раніше змінено і звітує власний результат. В активному об&apos;ємі відводиться ремонт: обраний ремонтний привід або обслуговування пускових установок.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10419"/>
@@ -11942,7 +11942,7 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>Знімок згортається, вже стадіяний і бере на себе ефект на наступному завантаженні. Перезавантажити зараз вивіски всіх користувачів і закриває нездійсненну роботу.
+        <translation>Знімок згортається, вже поетапний і бере на себе ефект на наступному завантаженні. Перезавантажити зараз вивіски всіх користувачів і закриває нездійсненну роботу.
 
 Після цього окремого підтвердження ведучий перезавантажує тільки .</translation>
     </message>
@@ -13627,12 +13627,12 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24530"/>
         <source>Cancelling the staged running-host rollback</source>
-        <translation>Скасування сценічних ходових валків</translation>
+        <translation>Скасування поетапних ходових валків</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Заявка на поетапний ходовий відкат, щоб бути нестерпним: збережений корінь попереднього пропуску відновлюється як корінь за замовчуванням, так і завантажувальний стека перезаряджається.</translation>
+        <translation>Заявка на скасування поетапного ходового відкату: збережений корінь попереднього пропуску відновлюється як корінь за замовчуванням, так і завантажувальний стека перезаряджається.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13660,7 +13660,7 @@ The host reboots only after this separate confirmation.</source>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Сценічний біговий вал був непростежений.
+        <translation>Поетапний біговий відкат був скасований.
 
 При збереженні кореневої кореневої форми було відновлено як корінь за замовчуванням, так і її завантажувального стека, що проходив примирення; наступний перезавантаження починається кореня ORIGINAL. На жорсткому диску на жорсткому диску під час застигання.</translation>
     </message>
@@ -13683,7 +13683,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Припинено скасування ходового зворотного зв’язку за запитом до будь-яких змін; стадійний зворотний дзвінок залишається в дії.</translation>
+        <translation>Припинено скасування ходового зворотного зв’язку за запитом до будь-яких змін; поетапний зворотний дзвінок залишається в дії.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13713,7 +13713,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Не може бути скасований. Помічник повідомляє, що поетапний корінь був автоматично перевипущений; стадіяний зворотний дзвінок залишається в ефекті. Огляд Snapshots вихід і журналів.</translation>
+        <translation>Не може бути скасований. Помічник повідомляє, що поетапний корінь був автоматично перевипущений; поетапний зворотний дзвінок залишається в ефекті. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13723,7 +13723,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Заявка на поетапний ремонт-розвантажувальний зворотний дзвінок, щоб бути нестерпним: збережений корінь попереднього прокрутки відновлюється як корінь за замовчуванням, так і завантажувальний стека перезаряджається.</translation>
+        <translation>Заявка на скасування поетапного ремонтно-цільового відкату: збережений корінь попереднього прокрутки відновлюється як корінь за замовчуванням, так і завантажувальний стека перезаряджається.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
@@ -13745,14 +13745,14 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Непростачений ремонт-розвантажувальний ролик.
+        <translation>Поетапний ремонтно-цільовий відкат був скасований.
 
 При збереженні кореневої кореневої форми було відновлено як корінь за замовчуванням, так і її завантажувального стека пропущено реконциляцією, мета ремонту починається кореня ORIGINAL наступного разу, коли він завантажує. На жорсткому диску на жорсткому диску під час застигання.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>На сценічний ремонт-розгортання зуба вже не було: відновлений оригінальний корінь є корінь btrfs знову. Ніщо було змінено, а закріплений стебло.</translation>
+        <translation>Поетапний ремонтно-цільовий відкат уже був скасований: відновлений оригінальний корінь є корінь btrfs знову. Ніщо було змінено, а закріплений стебло.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13764,7 +13764,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>На сценічному ремонтно-розвантаженні було вже зворотно — відновлений оригінальний корінь btrfs знову за замовчуванням.
+        <translation>Поетапний ремонтно-цільовий відкат був уже скасований — відновлений оригінальний корінь btrfs знову за замовчуванням.
 
 Немає нічого не змінено. Виправлено стебло.</translation>
     </message>
@@ -13776,7 +13776,7 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Помічник не вистачало ремонтно-розвантажувального зворотного зв’язку; кріпильний стадіяний банер був очищений. Огляд Snapshots вихід і журналів.</translation>
+        <translation>Помічник не вистачало ремонтно-розвантажувального зворотного зв’язку; кріпильний поетапний банер був очищений. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
@@ -13795,7 +13795,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Припинено ремонтно-розвантажувальну анулювання на Ваш запит до будь-яких змін; стадійний зворотний дзвінок залишається в ефекті.</translation>
+        <translation>Припинено ремонтно-розвантажувальну анулювання на Ваш запит до будь-яких змін; поетапний зворотний дзвінок залишається в ефекті.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13819,12 +13819,12 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Не може бути скасований. Помічник повідомляє, що поетапний корінь був автоматично перевипущений; стадіяний зворотний дзвінок залишається в ефекті. Огляд Snapshots вихід і журналів.</translation>
+        <translation>Не може бути скасований. Помічник повідомляє, що поетапний корінь був автоматично перевипущений; поетапний зворотний дзвінок залишається в ефекті. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Скасування сценічного бігу /home</translation>
+        <translation>Скасування поетапного відкату /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
@@ -13834,12 +13834,12 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Скасування сценічного бігу /home</translation>
+        <translation>Скасування поетапного відкату /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>На сценічний біг-привид /home був вже нестерпним, нічого не змінилося, а на сценічну нагадування було очищено.</translation>
+        <translation>Поетапний відкат /home запущеного хоста був уже скасований; нічого не змінилося, а поетапне нагадування було очищено.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
@@ -13914,7 +13914,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Не може бути скасований. Помічник повідомляє, що засвідчений стан /home був автоматично перезапущений; стадійний зворотний дзвінок залишається в дії. Огляд Snapshots вихід і журналів.</translation>
+        <translation>Не може бути скасований. Помічник повідомляє, що засвідчений стан /home був автоматично перезапущений; поетапний зворотний дзвінок залишається в дії. Огляд Snapshots вихід і журналів.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -16777,7 +16777,7 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Застібка ходових валків була вже непростачена: корінь хода btrfs знову за замовчуванням. Ніщо було змінено, і нагадування про перезавантаження.</translation>
+        <translation>Поетапний відкат запущеного хоста був уже скасований: корінь хода btrfs знову за замовчуванням. Ніщо було змінено, і нагадування про перезавантаження.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
@@ -16795,7 +16795,7 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Сценічний ходовий поворот був вже зворотний — ходовий корінь btrfs знову за замовчуванням.
+        <translation>Поетапний ходовий відкат був уже скасований — ходовий корінь btrfs знову за замовчуванням.
 
 Немає нічого не змінено. Нагадка на перезавантаження і його банер були очищені.</translation>
     </message>
@@ -16809,7 +16809,7 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Привілейований помічник не знайдено стадійного зворотного зв&apos;язку.
+        <translation>Привілейований помічник не знайдено поетапного зворотного зв&apos;язку.
 
 Ніщо було змінено, а нагадка на перезавантаження стебла та її банер. Огляд Snapshots вихід і журналів.</translation>
     </message>

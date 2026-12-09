@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Un-stage epäonnistui; automaattisesti edistää valmisteltu juuri.</translation>
+        <translation>Purkaminen epäonnistui; automaattisesti edistää valmisteltu juuri.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -7177,7 +7177,7 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Un-stage vireillä rollback: säilynyt pre-rollback root palautetaan oletus juuri, joten seuraava uudelleenkäynnistys aloittaa alkuperäisen järjestelmän.</translation>
+        <translation>Pura vireillä oleva rollback: säilynyt pre-rollback root palautetaan oletus juuri, joten seuraava uudelleenkäynnistys aloittaa alkuperäisen järjestelmän.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
@@ -14678,7 +14678,7 @@ Auttimen lähtö kuljettaa HOME ROllBACK CANCEL RECOVERY ja kaikki CRITICAL linj
         <location filename="../src/MainWindow.cpp" line="29943"/>
         <location filename="../src/MainWindow.cpp" line="29957"/>
         <source>see the stage lines for %1</source>
-        <translation>katso %1:n näyttämölinjat</translation>
+        <translation>katso %1:n valmistelurivit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29929"/>

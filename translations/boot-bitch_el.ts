@@ -41,7 +41,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="608"/>
         <source>Upgrade installed packages</source>
-        <translation>Αναβάθμιση εγκατεστημένων πακέτων</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων πακέτων</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="610"/>
@@ -131,7 +131,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="660"/>
         <source>Rebuilds the initramfs images for the installed kernels</source>
-        <translation>Ξαναχτίζει τις εικόνες initramfs για τους εγκατεστημένους πυρήνες</translation>
+        <translation>Ξαναχτίζει τις εικόνες initramfs για τους εγκατεπροετοιμασμένους πυρήνες</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="665"/>
@@ -449,7 +449,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>Reviews graphical.target, the configured display manager (for example SDDM, GDM/GDM3, LightDM, or another systemd manager), installed desktop packages, and recent boot/journal evidence without starting the GUI.</source>
-        <translation>Κριτικές γραφικός.στόχος, ο ρυθμισμένος διαχειριστής οθόνης (για παράδειγμα SDDM, GDM/GDM3, LightDM, ή άλλος συστηματικός διαχειριστής), εγκατεστημένα πακέτα επιφάνειας εργασίας, και πρόσφατα στοιχεία εκκίνησης/διαρκής χωρίς να ξεκινήσει το GUI.</translation>
+        <translation>Κριτικές γραφικός.στόχος, ο ρυθμισμένος διαχειριστής οθόνης (για παράδειγμα SDDM, GDM/GDM3, LightDM, ή άλλος συστηματικός διαχειριστής), εγκατεπροετοιμασμένα πακέτα επιφάνειας εργασίας, και πρόσφατα στοιχεία εκκίνησης/διαρκής χωρίς να ξεκινήσει το GUI.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
@@ -470,7 +470,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>Reviews the kernel GPU driver: detected hardware, the loaded and blacklisted modules, installed driver packages, the expected driver, per-kernel DKMS build status, how far this boot reached and actionable journal driver errors.</source>
-        <translation>Reviews the core GPU driver: Ανιχνευμένο υλικό, οι φορτωμένες και μαύρης λίστας ενότητες, εγκατεστημένα πακέτα οδηγών, ο αναμενόμενος οδηγός, η κατάσταση κατασκευής DKMS ανά πυρήνα, πόσο μακριά έφτασε αυτή η μπότα και εφαρμόσιμα λάθη οδηγού χρονικού.</translation>
+        <translation>Reviews the core GPU driver: Ανιχνευμένο υλικό, οι φορτωμένες και μαύρης λίστας ενότητες, εγκατεπροετοιμασμένα πακέτα οδηγών, ο αναμενόμενος οδηγός, η κατάσταση κατασκευής DKMS ανά πυρήνα, πόσο μακριά έφτασε αυτή η μπότα και εφαρμόσιμα λάθη οδηγού χρονικού.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -654,7 +654,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3364"/>
         <source>akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>Η Preflight akmods δεν βρήκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1· εγκατέστησε τα ίδια πακέτα με τον πυρήνα και ξαναδοκίμασε.</translation>
+        <translation>Η Preflight akmods δεν βρήκε δέντρο κατασκευής για εγκατεπροετοιμασμένο πυρήνα %1· εγκατέστησε τα ίδια πακέτα με τον πυρήνα και ξαναδοκίμασε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3368"/>
@@ -704,12 +704,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3377"/>
         <source>Standalone APK metadata refresh is not available on Alpine; use Upgrade installed packages for one guarded apk transaction.</source>
-        <translation>Αυτόνομη ανανέωση μεταδεδομένων APK δεν είναι διαθέσιμη για Alpine; χρήση Αναβάθμιση εγκατεστημένων πακέτων για μια φυλασσόμενη συναλλαγή apk.</translation>
+        <translation>Αυτόνομη ανανέωση μεταδεδομένων APK δεν είναι διαθέσιμη για Alpine; χρήση Αναβάθμιση εγκατεπροετοιμασμένων πακέτων για μια φυλασσόμενη συναλλαγή apk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3378"/>
         <source>Standalone APT metadata refresh is not available on Arch; use Upgrade installed packages for one full pacman transaction.</source>
-        <translation>Αυτόνομη ανανέωση μεταδεδομένων APT δεν είναι διαθέσιμη στο Arch· χρήση εγκατεστημένων πακέτων αναβάθμισης για μία πλήρη συναλλαγή pacman.</translation>
+        <translation>Αυτόνομη ανανέωση μεταδεδομένων APT δεν είναι διαθέσιμη στο Arch· χρήση εγκατεπροετοιμασμένων πακέτων αναβάθμισης για μία πλήρη συναλλαγή pacman.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3379"/>
@@ -719,7 +719,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3380"/>
         <source>Arch DKMS preflight found no build tree for installed kernel %1; install the matching headers and retry.</source>
-        <translation>Arch DKMS Preflight δεν βρέθηκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1? εγκαταστήστε τις αντιστοιχισμένες κεφαλίδες και επαναπροσπάθεια.</translation>
+        <translation>Arch DKMS Preflight δεν βρέθηκε δέντρο κατασκευής για εγκατεπροετοιμασμένο πυρήνα %1? εγκαταστήστε τις αντιστοιχισμένες κεφαλίδες και επαναπροσπάθεια.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3381"/>
@@ -791,7 +791,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3405"/>
         <source>DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>DKMS preflight δεν βρέθηκε δέντρο κατασκευής για εγκατεστημένο πυρήνα %1? εγκαταστήστε τα ταιριάζουν πακέτα πυρήνα-devel και επανεκκίνηση.</translation>
+        <translation>DKMS preflight δεν βρέθηκε δέντρο κατασκευής για εγκατεπροετοιμασμένο πυρήνα %1? εγκαταστήστε τα ταιριάζουν πακέτα πυρήνα-devel και επανεκκίνηση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
@@ -978,11 +978,11 @@
     </message>
     <message>
         <source>The installed version of %1 is no longer in the enabled repositories; the reinstall cannot restore it. Upgrade the system to the currently available version instead.</source>
-        <translation type="vanished">Η εγκατεστημένη έκδοση του %1 δεν βρίσκεται πλέον στα ενεργοποιημένα αποθετήρια· η επανεγκατάσταση δεν μπορεί να την επαναφέρει. Αναβάθμισε το σύστημα στην τρέχουσα διαθέσιμη έκδοση.</translation>
+        <translation type="vanished">Η εγκατεπροετοιμασμένη έκδοση του %1 δεν βρίσκεται πλέον στα ενεργοποιημένα αποθετήρια· η επανεγκατάσταση δεν μπορεί να την επαναφέρει. Αναβάθμισε το σύστημα στην τρέχουσα διαθέσιμη έκδοση.</translation>
     </message>
     <message>
         <source>The installed version of %1 is no longer in the enabled repositories (newest available: %2); the reinstall cannot restore it. Upgrade the system to the currently available version instead.</source>
-        <translation type="vanished">Η εγκατεστημένη έκδοση του %1 δεν βρίσκεται πλέον στα ενεργοποιημένα αποθετήρια (νεότερα διαθέσιμα: %2)· η επανεγκατάσταση δεν μπορεί να την αποκαταστήσει. Αναβάθμισε το σύστημα στην τρέχουσα διαθέσιμη έκδοση.</translation>
+        <translation type="vanished">Η εγκατεπροετοιμασμένη έκδοση του %1 δεν βρίσκεται πλέον στα ενεργοποιημένα αποθετήρια (νεότερα διαθέσιμα: %2)· η επανεγκατάσταση δεν μπορεί να την αποκαταστήσει. Αναβάθμισε το σύστημα στην τρέχουσα διαθέσιμη έκδοση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3410"/>
@@ -1152,12 +1152,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3447"/>
         <source>No wrong driver package is installed; nothing to purge.</source>
-        <translation>Κανένα λάθος πακέτο οδηγού δεν είναι εγκατεστημένο, τίποτα για καθαρισμό.</translation>
+        <translation>Κανένα λάθος πακέτο οδηγού δεν είναι εγκατεπροετοιμασμένο, τίποτα για καθαρισμό.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3448"/>
         <source>No concrete package set for the expected GPU driver could be derived from the detected package backend and installed-package evidence; the driver swap is refused rather than guessing.</source>
-        <translation>Κανένα σετ πακέτου σκυροδέματος για τον αναμενόμενο οδηγό GPU δεν θα μπορούσε να προκύψει από το ανιχνευμένο σύστημα υποστήριξης πακέτου και το εγκατεστημένο πακέτο αποδεικτικών στοιχείων.</translation>
+        <translation>Κανένα σετ πακέτου σκυροδέματος για τον αναμενόμενο οδηγό GPU δεν θα μπορούσε να προκύψει από το ανιχνευμένο σύστημα υποστήριξης πακέτου και το εγκατεπροετοιμασμένο πακέτο αποδεικτικών στοιχείων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3449"/>
@@ -1182,7 +1182,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3462"/>
         <source>No installed desktop session was found in this scope (no session entries under /usr/share/wayland-sessions or /usr/share/xsessions); refusing the greetd landing (there would be no desktop shell to start after login).</source>
-        <translation>Δεν βρέθηκε εγκατεστημένη συνεδρία επιφάνειας εργασίας σε αυτό το εύρος (καμία καταχώριση συνεδρίας κάτω από /usr/share/wayland-sessions ή /usr/share/xsessions)· απορρίπτεται η μετάβαση στο greetd (δεν θα υπήρχε κέλυφος επιφάνειας εργασίας για εκκίνηση μετά τη σύνδεση).</translation>
+        <translation>Δεν βρέθηκε εγκατεπροετοιμασμένη συνεδρία επιφάνειας εργασίας σε αυτό το εύρος (καμία καταχώριση συνεδρίας κάτω από /usr/share/wayland-sessions ή /usr/share/xsessions)· απορρίπτεται η μετάβαση στο greetd (δεν θα υπήρχε κέλυφος επιφάνειας εργασίας για εκκίνηση μετά τη σύνδεση).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3463"/>
@@ -1272,17 +1272,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3494"/>
         <source>akmods is not installed in the target system.</source>
-        <translation>Το akmods δεν είναι εγκατεστημένο στο σύστημα στόχου.</translation>
+        <translation>Το akmods δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3495"/>
         <source>apk is not installed in the target.</source>
-        <translation>Το apk δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το apk δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3496"/>
         <source>The target apk installed database is missing.</source>
-        <translation>Ο στόχος apk εγκατεστημένη βάση δεδομένων λείπει.</translation>
+        <translation>Ο στόχος apk εγκατεπροετοιμασμένη βάση δεδομένων λείπει.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3497"/>
@@ -1292,42 +1292,42 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3498"/>
         <source>apt-get is not installed in the target.</source>
-        <translation>Το apt-get δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το apt-get δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3499"/>
         <source>btrfs-progs is not installed.</source>
-        <translation>Το btrfs-progs δεν είναι εγκατεστημένο.</translation>
+        <translation>Το btrfs-progs δεν είναι εγκατεπροετοιμασμένο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3500"/>
         <source>DKMS is not installed in the target.</source>
-        <translation>Το DKMS δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το DKMS δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3501"/>
         <source>DKMS is not installed in the Alpine target system.</source>
-        <translation>Το DKMS δεν είναι εγκατεστημένο στο σύστημα στόχων των Άλπεων.</translation>
+        <translation>Το DKMS δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχων των Άλπεων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3502"/>
         <source>DKMS is not installed in the Arch target system.</source>
-        <translation>Το DKMS δεν είναι εγκατεστημένο στο σύστημα στόχων Arch.</translation>
+        <translation>Το DKMS δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχων Arch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3503"/>
         <source>dnf5 is not installed in the target system.</source>
-        <translation>Το dnf5 δεν είναι εγκατεστημένο στο σύστημα στόχου.</translation>
+        <translation>Το dnf5 δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3504"/>
         <source>dpkg is not installed in the target.</source>
-        <translation>Το dpkg δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το dpkg δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3505"/>
         <source>dracut is not installed in the target system.</source>
-        <translation>Το dracut δεν είναι εγκατεστημένο στο σύστημα προορισμού.</translation>
+        <translation>Το dracut δεν είναι εγκατεπροετοιμασμένο στο σύστημα προορισμού.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3506"/>
@@ -1337,7 +1337,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3507"/>
         <source>efibootmgr is not installed; the running host default EFI entry cannot be changed.</source>
-        <translation>Το efibootmgr δεν είναι εγκατεστημένο· η εκτέλεση της προκαθορισμένης καταχώρησης EFI δεν μπορεί να αλλάξει.</translation>
+        <translation>Το efibootmgr δεν είναι εγκατεπροετοιμασμένο· η εκτέλεση της προκαθορισμένης καταχώρησης EFI δεν μπορεί να αλλάξει.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3508"/>
@@ -1372,17 +1372,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3516"/>
         <source>grub2-editenv is not installed in the target.</source>
-        <translation>Το grub2-editenv δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το grub2-editenv δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3517"/>
         <source>grub2-install is not installed in the target.</source>
-        <translation>Η εγκατάσταση grub2-install δεν είναι εγκατεστημένη στο στόχο.</translation>
+        <translation>Η εγκατάσταση grub2-install δεν είναι εγκατεπροετοιμασμένη στο στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3518"/>
         <source>grub2-mkconfig is not installed in the target.</source>
-        <translation>Το grub2-mkconfig δεν είναι εγκατεστημένο στο στόχο.</translation>
+        <translation>Το grub2-mkconfig δεν είναι εγκατεπροετοιμασμένο στο στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3519"/>
@@ -1397,7 +1397,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3521"/>
         <source>grub-efi is not installed in the Alpine target.</source>
-        <translation>Το grub-efi δεν είναι εγκατεστημένο στον στόχο των Άλπεων.</translation>
+        <translation>Το grub-efi δεν είναι εγκατεπροετοιμασμένο στον στόχο των Άλπεων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3522"/>
@@ -1407,7 +1407,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3523"/>
         <source>Neither grub-mkconfig nor update-grub is installed in the target system.</source>
-        <translation>Ούτε το grub-mkconfig ούτε το update-grub είναι εγκατεστημένο στο σύστημα-στόχο.</translation>
+        <translation>Ούτε το grub-mkconfig ούτε το update-grub είναι εγκατεπροετοιμασμένο στο σύστημα-στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3524"/>
@@ -1417,22 +1417,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3525"/>
         <source>grub-install is not installed in the Alpine target.</source>
-        <translation>Το grub-install δεν είναι εγκατεστημένο στον στόχο των Άλπεων.</translation>
+        <translation>Το grub-install δεν είναι εγκατεπροετοιμασμένο στον στόχο των Άλπεων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3526"/>
         <source>The grub package is not installed in the Alpine target.</source>
-        <translation>Το πακέτο δεν είναι εγκατεστημένο στον στόχο των Άλπεων.</translation>
+        <translation>Το πακέτο δεν είναι εγκατεπροετοιμασμένο στον στόχο των Άλπεων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3527"/>
         <source>The GRUB ZFS module (zfs.mod) is not installed in the target.</source>
-        <translation>Η μονάδα GRUB ZFS (zfs.mod) δεν είναι εγκατεστημένη στον στόχο.</translation>
+        <translation>Η μονάδα GRUB ZFS (zfs.mod) δεν είναι εγκατεπροετοιμασμένη στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3528"/>
         <source>update-initramfs/mkinitramfs are not installed in the target.</source>
-        <translation>Τα update-initramfs/mkinitramfs δεν είναι εγκατεστημένα στο στόχο.</translation>
+        <translation>Τα update-initramfs/mkinitramfs δεν είναι εγκατεπροετοιμασμένα στο στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3529"/>
@@ -1442,12 +1442,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3532"/>
         <source>mkinitcpio is not installed in the target system.</source>
-        <translation>Το mkinitcpio δεν είναι εγκατεστημένο στο σύστημα στόχου.</translation>
+        <translation>Το mkinitcpio δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3533"/>
         <source>mkinitfs is not installed in the target system.</source>
-        <translation>Το mkinitfs δεν είναι εγκατεστημένο στο σύστημα στόχου.</translation>
+        <translation>Το mkinitfs δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3534"/>
@@ -1462,7 +1462,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3536"/>
         <source>pacman is not installed in the target.</source>
-        <translation>Το pacman δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το pacman δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3537"/>
@@ -1477,7 +1477,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3539"/>
         <source>rpm is not installed in the target system.</source>
-        <translation>Το rpm δεν είναι εγκατεστημένο στο σύστημα στόχου.</translation>
+        <translation>Το rpm δεν είναι εγκατεπροετοιμασμένο στο σύστημα στόχου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3540"/>
@@ -1487,22 +1487,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3541"/>
         <source>snapper is not installed.</source>
-        <translation>Το snapper δεν είναι εγκατεστημένο.</translation>
+        <translation>Το snapper δεν είναι εγκατεπροετοιμασμένο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3542"/>
         <source>The syslinux package is not installed according to the detected package manager.</source>
-        <translation>Το πακέτο syslinux δεν είναι εγκατεστημένο σύμφωνα με τον επιλεγμένο διαχειριστή πακέτων.</translation>
+        <translation>Το πακέτο syslinux δεν είναι εγκατεπροετοιμασμένο σύμφωνα με τον επιλεγμένο διαχειριστή πακέτων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3543"/>
         <source>TUXEDO UKI builder create_boot_uki_base.sh is not installed in the target.</source>
-        <translation>Το TUXEDO UKI builder create boot uki base.sh δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το TUXEDO UKI builder create boot uki base.sh δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3544"/>
         <source>update-extlinux is not installed in the target.</source>
-        <translation>Το update-extlinux δεν είναι εγκατεστημένο στον στόχο.</translation>
+        <translation>Το update-extlinux δεν είναι εγκατεπροετοιμασμένο στον στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3545"/>
@@ -1512,12 +1512,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3546"/>
         <source>update-extlinux is not installed in the running host.</source>
-        <translation>Το update-extlinux δεν είναι εγκατεστημένο στον τρέχοντα υπολογιστή.</translation>
+        <translation>Το update-extlinux δεν είναι εγκατεπροετοιμασμένο στον τρέχοντα υπολογιστή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3547"/>
         <source>The zfs-initramfs hook is not installed in the target (no /usr/share/initramfs-tools/hooks/zfs).</source>
-        <translation>Το άγκιστρο zfs-initramfs δεν είναι εγκατεστημένο στο στόχο (όχι /usr/share/initramfs-tools/hooks/zfs).</translation>
+        <translation>Το άγκιστρο zfs-initramfs δεν είναι εγκατεπροετοιμασμένο στο στόχο (όχι /usr/share/initramfs-tools/hooks/zfs).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3548"/>
@@ -1547,7 +1547,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3553"/>
         <source>No installed Alpine kernels were found under target /boot.</source>
-        <translation>Δεν βρέθηκαν εγκατεστημένοι αλπικοί πυρήνες κάτω από το στόχο /boot.</translation>
+        <translation>Δεν βρέθηκαν εγκατεπροετοιμασμένοι αλπικοί πυρήνες κάτω από το στόχο /boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3554"/>
@@ -1557,12 +1557,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3555"/>
         <source>No installed versioned kernel packages were found; the newest kernel cannot be identified.</source>
-        <translation>Δεν βρέθηκαν εγκατεστημένα εκδοθέντα πακέτα πυρήνα· ο νεότερος πυρήνας δεν μπορεί να αναγνωριστεί.</translation>
+        <translation>Δεν βρέθηκαν εγκατεπροετοιμασμένα εκδοθέντα πακέτα πυρήνα· ο νεότερος πυρήνας δεν μπορεί να αναγνωριστεί.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3556"/>
         <source>No installed kernel is missing its matching headers.</source>
-        <translation>Δεν λείπει κανένας εγκατεστημένος πυρήνας που να ταιριάζει με τις κεφαλίδες του.</translation>
+        <translation>Δεν λείπει κανένας εγκατεπροετοιμασμένος πυρήνας που να ταιριάζει με τις κεφαλίδες του.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3557"/>
@@ -1582,12 +1582,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3560"/>
         <source>No incomplete kernel packages (an installed image without its on-disk files) were found.</source>
-        <translation>Δεν βρέθηκαν ελλιπή πακέτα πυρήνα (μια εγκατεστημένη εικόνα χωρίς τα αρχεία on-disk της).</translation>
+        <translation>Δεν βρέθηκαν ελλιπή πακέτα πυρήνα (μια εγκατεπροετοιμασμένη εικόνα χωρίς τα αρχεία on-disk της).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3561"/>
         <source>No removable kernels are installed (only the running and newest kernels are present).</source>
-        <translation>Δεν υπάρχουν αποσπώμενοι πυρήνες εγκατεστημένοι (μόνο οι τρέχοντες και οι νεότεροι πυρήνες είναι παρόντες).</translation>
+        <translation>Δεν υπάρχουν αποσπώμενοι πυρήνες εγκατεπροετοιμασμένοι (μόνο οι τρέχοντες και οι νεότεροι πυρήνες είναι παρόντες).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3562"/>
@@ -1642,7 +1642,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3573"/>
         <source>No installed dracut kernels were found under target /boot.</source>
-        <translation>Δεν βρέθηκαν εγκατεστημένοι πυρήνες dracut κάτω από το στόχο /boot.</translation>
+        <translation>Δεν βρέθηκαν εγκατεπροετοιμασμένοι πυρήνες dracut κάτω από το στόχο /boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3574"/>
@@ -1697,17 +1697,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3585"/>
         <source>No installed kernel module directories were found for mkinitcpio.</source>
-        <translation>Δεν βρέθηκαν εγκατεστημένοι κατάλογοι μονάδων πυρήνα για το mkinitcpio.</translation>
+        <translation>Δεν βρέθηκαν εγκατεπροετοιμασμένοι κατάλογοι μονάδων πυρήνα για το mkinitcpio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3586"/>
         <source>No supported OpenRC display manager service is installed in the target.</source>
-        <translation>Καμία υποστηριζόμενη υπηρεσία διαχείρισης οθόνης OpenRC δεν είναι εγκατεστημένη στο στόχο.</translation>
+        <translation>Καμία υποστηριζόμενη υπηρεσία διαχείρισης οθόνης OpenRC δεν είναι εγκατεπροετοιμασμένη στο στόχο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3587"/>
         <source>No guarded package-manager backend that can both answer installed-state and install packages was detected (detected: %1).</source>
-        <translation>Κανένα φυλασσόμενο σύστημα υποστήριξης διαχείρισης πακέτων που μπορεί να απαντήσει εγκατεστημένα-κατάσταση και να εγκαταστήσει πακέτα ανιχνεύθηκε (ανιχνεύθηκε: %1).</translation>
+        <translation>Κανένα φυλασσόμενο σύστημα υποστήριξης διαχείρισης πακέτων που μπορεί να απαντήσει εγκατεπροετοιμασμένα-κατάσταση και να εγκαταστήσει πακέτα ανιχνεύθηκε (ανιχνεύθηκε: %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3588"/>
@@ -1837,7 +1837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3637"/>
         <source>The running kernel %1 has no installed BLS entry.</source>
-        <translation>Ο τρέχοντας πυρήνας %1 δεν έχει εγκατεστημένη είσοδο BLS.</translation>
+        <translation>Ο τρέχοντας πυρήνας %1 δεν έχει εγκατεπροετοιμασμένη είσοδο BLS.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3638"/>
@@ -1967,7 +1967,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3404"/>
         <source>The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.</source>
-        <translation>Η ανακατασκευή ολοκληρώθηκε, αλλά η κατάσταση μετά την επισκευή dkms εξακολουθεί να αναφέρει το δομοστοιχείο(α) %1 σπασμένο ή με διαφορές μεταξύ των ενσωματωμένων και εγκατεστημένων συστοιχιών· η ανακατασκευή δεν τα επιλύει πλήρως.</translation>
+        <translation>Η ανακατασκευή ολοκληρώθηκε, αλλά η κατάσταση μετά την επισκευή dkms εξακολουθεί να αναφέρει το δομοστοιχείο(α) %1 σπασμένο ή με διαφορές μεταξύ των ενσωματωμένων και εγκατεπροετοιμασμένων συστοιχιών· η ανακατασκευή δεν τα επιλύει πλήρως.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3416"/>
@@ -1982,7 +1982,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3485"/>
         <source>Kernel %1 is installed but incomplete: the matching initramfs is missing. Run the Initramfs repair to generate it.</source>
-        <translation>Ο πυρήνας %1 είναι εγκατεστημένος αλλά ελλιπής: λείπει το αντίστοιχο initramfs. Εκτελέστε την επιδιόρθωση initramfs για να το δημιουργήσετε.</translation>
+        <translation>Ο πυρήνας %1 είναι εγκατεπροετοιμασμένος αλλά ελλιπής: λείπει το αντίστοιχο initramfs. Εκτελέστε την επιδιόρθωση initramfs για να το δημιουργήσετε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3491"/>
@@ -2002,7 +2002,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3563"/>
         <source>No installed TUXEDO kernel image was found under /boot (expected vmlinuz-&lt;v&gt;-tuxedo-amd64 or vmlinuz-&lt;v&gt;-txos-amd64); the UKI rebuild does not apply to this state.</source>
-        <translation>Δεν βρέθηκε εγκατεστημένη εικόνα πυρήνα TUXEDO κάτω από το /boot (αναμενόταν: vmlinuz-&lt;v&gt;-tuxedo-amd64 ή vmlinuz-&lt;v&gt;-txos-amd64)· η ανακατασκευή UKI δεν ισχύει για αυτήν την κατάσταση.</translation>
+        <translation>Δεν βρέθηκε εγκατεπροετοιμασμένη εικόνα πυρήνα TUXEDO κάτω από το /boot (αναμενόταν: vmlinuz-&lt;v&gt;-tuxedo-amd64 ή vmlinuz-&lt;v&gt;-txos-amd64)· η ανακατασκευή UKI δεν ισχύει για αυτήν την κατάσταση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3606"/>
@@ -2062,7 +2062,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3664"/>
         <source>Embedded kernel %1 is not installed under /boot.</source>
-        <translation>Το ενσωματωμένο πυρήνα %1 δεν είναι εγκατεστημένο κάτω από το /boot.</translation>
+        <translation>Το ενσωματωμένο πυρήνα %1 δεν είναι εγκατεπροετοιμασμένο κάτω από το /boot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3665"/>
@@ -2097,7 +2097,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3671"/>
         <source>The running host ZFS root pool is not resolvable (zpool is not installed or the pool is not imported).</source>
-        <translation>Το τρεχούμενο host ZFS root pool δεν είναι resolvable (το zpool δεν είναι εγκατεστημένο ή η πισίνα δεν είναι εισαγόμενη).</translation>
+        <translation>Το τρεχούμενο host ZFS root pool δεν είναι resolvable (το zpool δεν είναι εγκατεπροετοιμασμένο ή η πισίνα δεν είναι εισαγόμενη).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3672"/>
@@ -2462,7 +2462,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3815"/>
         <source>The repository-latest kernel install was declined: the installed DKMS module %1 declares a lower highest-compatible kernel version.</source>
-        <translation>Η εγκατάσταση του πιο πρόσφατου πυρήνα από το αποθετήριο απορρίφθηκε: η εγκατεστημένη μονάδα dkms %1 δηλώνει χαμηλότερη ανώτατη συμβατή έκδοση πυρήνα.</translation>
+        <translation>Η εγκατάσταση του πιο πρόσφατου πυρήνα από το αποθετήριο απορρίφθηκε: η εγκατεπροετοιμασμένη μονάδα dkms %1 δηλώνει χαμηλότερη ανώτατη συμβατή έκδοση πυρήνα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3816"/>
@@ -2477,7 +2477,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3818"/>
         <source>No prior repository kernel the module %1 still supports is available (installed kernel %2; the module&apos;s declared ceiling is kernel %3); nothing was changed.</source>
-        <translation>Δεν υπάρχει διαθέσιμος προηγούμενος πυρήνας αποθετηρίου που η μονάδα %1 εξακολουθεί να υποστηρίζει (εγκατεστημένος πυρήνας %2· το δηλωμένο ανώτατο όριο της μονάδας είναι ο πυρήνας %3)· δεν άλλαξε τίποτα.</translation>
+        <translation>Δεν υπάρχει διαθέσιμος προηγούμενος πυρήνας αποθετηρίου που η μονάδα %1 εξακολουθεί να υποστηρίζει (εγκατεπροετοιμασμένος πυρήνας %2· το δηλωμένο ανώτατο όριο της μονάδας είναι ο πυρήνας %3)· δεν άλλαξε τίποτα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3819"/>
@@ -3075,7 +3075,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3940"/>
         <source>WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.</source>
-        <translation>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: η ανακατασκευή του dkms δεν έλυσε πλήρως το %1 — η κατάσταση μετά την επισκευή του dkms εξακολουθεί να το αναφέρει χαλασμένο ή με διαφορές μεταξύ ενσωματωμένων και εγκατεστημένων συστοιχιών.</translation>
+        <translation>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: η ανακατασκευή του dkms δεν έλυσε πλήρως το %1 — η κατάσταση μετά την επισκευή του dkms εξακολουθεί να το αναφέρει χαλασμένο ή με διαφορές μεταξύ ενσωματωμένων και εγκατεπροετοιμασμένων συστοιχιών.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3941"/>
@@ -3450,7 +3450,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4021"/>
         <source>The wlgreet graphical greeter is installed and configured; greetd shows the graphical login screen at the next login/reboot.</source>
-        <translation>Ο γραφικός υποδοχέας wlgreet είναι εγκατεστημένος και ρυθμισμένος· το greetd θα εμφανίσει τη γραφική οθόνη σύνδεσης στην επόμενη σύνδεση/επανεκκίνηση.</translation>
+        <translation>Ο γραφικός υποδοχέας wlgreet είναι εγκατεπροετοιμασμένος και ρυθμισμένος· το greetd θα εμφανίσει τη γραφική οθόνη σύνδεσης στην επόμενη σύνδεση/επανεκκίνηση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4025"/>
@@ -3485,12 +3485,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4038"/>
         <source>The wlgreet configuration carries no fixed post-login command; wlgreet shows the installed-session picker at login (no write needed).</source>
-        <translation>Η διαμόρφωση WLGREET δεν φέρει σταθερή εντολή μετά-login? WILGREET δείχνει την εγκατεστημένη-συνεδρία επιλογέα κατά τη σύνδεση (δεν χρειάζεται εγγραφή).</translation>
+        <translation>Η διαμόρφωση WLGREET δεν φέρει σταθερή εντολή μετά-login? WILGREET δείχνει την εγκατεπροετοιμασμένη-συνεδρία επιλογέα κατά τη σύνδεση (δεν χρειάζεται εγγραφή).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4039"/>
         <source>No installed desktop session was found; the existing wlgreet post-login command (%1) was kept.</source>
-        <translation>Δεν βρέθηκε εγκατεστημένη συνεδρία επιφάνειας εργασίας· διατηρήθηκε η υπάρχουσα εντολή WLGreet post-login (%1).</translation>
+        <translation>Δεν βρέθηκε εγκατεπροετοιμασμένη συνεδρία επιφάνειας εργασίας· διατηρήθηκε η υπάρχουσα εντολή WLGreet post-login (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4043"/>
@@ -3525,7 +3525,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4050"/>
         <source>No vendor default display manager could be derived from installed package evidence; restoring the configured manager %1.</source>
-        <translation>Κανένας προεπιλεγμένος διαχειριστής οθόνης πωλητής δεν θα μπορούσε να προκύψει από εγκατεστημένα στοιχεία πακέτων· αποκατάσταση του ρυθμισμένου διαχειριστή %1.</translation>
+        <translation>Κανένας προεπιλεγμένος διαχειριστής οθόνης πωλητής δεν θα μπορούσε να προκύψει από εγκατεπροετοιμασμένα στοιχεία πακέτων· αποκατάσταση του ρυθμισμένου διαχειριστή %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4051"/>
@@ -3585,7 +3585,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4064"/>
         <source>REFUSED: dnf5 reinstall would replace &apos;%1&apos;, which is not one of the reinstalled packages.</source>
-        <translation>ΑΠΟΡΡΙΨΗ: η επανεγκατάσταση του dnf5 θα αντικαθιστούσε το &apos;%1&apos;, το οποίο δεν είναι ένα από τα επαναεγκατεστημένα πακέτα.</translation>
+        <translation>ΑΠΟΡΡΙΨΗ: η επανεγκατάσταση του dnf5 θα αντικαθιστούσε το &apos;%1&apos;, το οποίο δεν είναι ένα από τα επαναεγκατεπροετοιμασμένα πακέτα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4065"/>
@@ -3620,7 +3620,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4071"/>
         <source>SIMULATE/PREFLIGHT: dracut guarded per-kernel rebuild for %1 installed kernel(s) (single build per kernel; verified before any /boot write)</source>
-        <translation>SIMULATE/PREFLIGHT: dracut φυλασσόμενο ανά πυρήνα ανακατασκευής για εγκατεστημένους πυρήνες %1 (εφάπαξ κατασκευή ανά πυρήνα· επαληθεύτηκε πριν από οποιαδήποτε εγγραφή /boot)</translation>
+        <translation>SIMULATE/PREFLIGHT: dracut φυλασσόμενο ανά πυρήνα ανακατασκευής για εγκατεπροετοιμασμένους πυρήνες %1 (εφάπαξ κατασκευή ανά πυρήνα· επαληθεύτηκε πριν από οποιαδήποτε εγγραφή /boot)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4072"/>
@@ -4420,22 +4420,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Σταδιακή κατάσταση: επαναδιατήρηση της τρέχοντας ρίζας %1 ως %2 και μετακίνηση της προγενέστερης στημένης ρίζας στην άκρη (παραμένει στο δίσκο, όχι πλέον το καταγεγραμμένο σημείο αναίρεσης).</translation>
+        <translation>Προετοιμασμένη κατάσταση: επαναδιατήρηση της τρέχοντας ρίζας %1 ως %2 και μετακίνηση της προγενέστερης προετοιμασμένης ρίζας στην άκρη (παραμένει στο δίσκο, όχι πλέον το καταγεγραμμένο σημείο αναίρεσης).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4232"/>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: η στημένη ρίζα %1 ήταν un-staged? η επόμενη επανεκκίνηση ξεκινά την αρχική ρίζα.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL COMPLETE: η προετοιμασμένη ρίζα %1 ακυρώθηκε; η επόμενη επανεκκίνηση ξεκινά την αρχική ρίζα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4233"/>
         <source>RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL: η σταθερή επιστροφή ήταν ήδη un-staged - η τρέχοντας ρίζα %1 είναι η προεπιλεγμένη ρίζα btrfs και πάλι? τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL: η προετοιμασμένη επιστροφή είχε ήδη ακυρωθεί - η τρέχοντας ρίζα %1 είναι η προεπιλεγμένη ρίζα btrfs και πάλι? τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>RUNNING-HOST ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: η εντολή επιβεβαίωσης είχε μειωθεί ή λήξει? η σταδιακή επιστροφή παραμένει σε ισχύ.</translation>
+        <translation>RUNNING-HOST ROLLBACK CANCEL SKIPPED: η εντολή επιβεβαίωσης είχε μειωθεί ή λήξει? η προετοιμασμένή επιστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
@@ -4445,18 +4445,18 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Running-host rollback cancel plan: η διατηρημένη ρίζα %1 θα αποκατασταθεί ως η προεπιλεγμένη ρίζα %2.Η στημένη ρίζα διατηρείται κάτω από ένα χρονοσφραγισμένο -αποτυχημένο- όνομα.</translation>
+        <translation>Running-host rollback cancel plan: η διατηρημένη ρίζα %1 θα αποκατασταθεί ως η προεπιλεγμένη ρίζα %2.Η προετοιμασμένη ρίζα διατηρείται κάτω από ένα χρονοσφραγισμένο -αποτυχημένο- όνομα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
         <source>HOST ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>Host ROLLBACK CANCEL ΑΝΑΚΤΗΣΗ: εκ νέου προώθηση της στημένης ρίζας.</translation>
+        <translation>Host ROLLBACK CANCEL ΑΝΑΚΤΗΣΗ: εκ νέου προώθηση της προετοιμασμένης ρίζας.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Η μη-στάδιο απέτυχε; αυτόματη εκ νέου προώθηση της στημένης ρίζας.</translation>
+        <translation>Η ακύρωση απέτυχε; αυτόματη εκ νέου προώθηση της προετοιμασμένης ρίζας.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -4467,19 +4467,19 @@
         <location filename="../src/MainWindow.cpp" line="4240"/>
         <location filename="../src/MainWindow.cpp" line="4261"/>
         <source>CRITICAL: could not re-prove the staged state after a failed un-stage.</source>
-        <translation>ΚΡΙΤΙΚΟ: δεν μπόρεσε να ελέγξει εκ νέου τη προετοιμασμένη κατάσταση μετά από μια αποτυχημένη μη-στάδιο.</translation>
+        <translation>ΚΡΙΤΙΚΟ: δεν μπόρεσε να ελέγξει εκ νέου τη προετοιμασμένη κατάσταση μετά από μια αποτυχημένη ακύρωση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <location filename="../src/MainWindow.cpp" line="4262"/>
         <source>PASS: the staged %1 root was re-promoted as the default; the staged rollback remains in effect.</source>
-        <translation>PASS: η στημένη ρίζα %1 επανεκκινήθηκε ως προεπιλεγμένη· η στημένη αναστροφή παραμένει σε ισχύ.</translation>
+        <translation>PASS: η προετοιμασμένη ρίζα %1 επανεκκινήθηκε ως προεπιλεγμένη· η προετοιμασμένη αναστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
         <location filename="../src/MainWindow.cpp" line="4263"/>
         <source>PASS: the preserved pre-rollback root and its boot stack were restored; the staged rollback is cancelled. Staged root retained as %1.</source>
-        <translation>PASS: η συντηρημένη ρίζα προ-rollback και η στοίβα εκκίνησης της αποκαταστάθηκαν· η σταδιακή επιστροφή ακυρώνεται. Σταδιακή ρίζα που διατηρείται ως %1.</translation>
+        <translation>PASS: η συντηρημένη ρίζα προ-rollback και η στοίβα εκκίνησης της αποκαταστάθηκαν· η προετοιμασμένή επιστροφή ακυρώνεται. Προετοιμασμένή ρίζα που διατηρείται ως %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
@@ -4489,17 +4489,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>TARGET ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the repair target starts the original root the next time it boots.</source>
-        <translation>TARGET ROLLBACK CANCEL COMPLETE: η σταθερή ρίζα %1 ήταν un-staged? ο στόχος επισκευής ξεκινά την αρχική ρίζα την επόμενη φορά που θα μπότες.</translation>
+        <translation>TARGET ROLLBACK CANCEL COMPLETE: η προετοιμασμένη ρίζα %1 ακυρώθηκε; ο στόχος επισκευής ξεκινά την αρχική ρίζα την επόμενη φορά που θα μπότες.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
         <source>TARGET ROLLBACK CANCEL: the staged rollback was already un-staged — the restored original %1 root is the Btrfs default root again; nothing was pending and nothing was changed.</source>
-        <translation>TARGET ROLLBACK CANCEL: η σταθερή επιστροφή ήταν ήδη μη-σταδιακή - η αποκαταστημένη αρχική ρίζα %1 είναι η προεπιλεγμένη ρίζα btrfs και πάλι? τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε.</translation>
+        <translation>TARGET ROLLBACK CANCEL: η σταθερή επιστροφή είχε ήδη ακυρωθεί - η αποκαταστημένη αρχική ρίζα %1 είναι η προεπιλεγμένη ρίζα btrfs και πάλι? τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4249"/>
         <source>TARGET ROLLBACK CANCEL SKIPPED: the confirmation prompt was declined or expired; the staged rollback remains in effect.</source>
-        <translation>TARGET ROLLBACK CANCEL SKIPPED: η εντολή επιβεβαίωσης μειώθηκε ή έληξε· η σταδιακή επιστροφή παραμένει σε ισχύ.</translation>
+        <translation>TARGET ROLLBACK CANCEL SKIPPED: η εντολή επιβεβαίωσης μειώθηκε ή έληξε· η προετοιμασμένή επιστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4250"/>
@@ -4514,7 +4514,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>Προειδοποίηση: η ανταλλαγή /home δεν μπόρεσε να αποκατασταθεί κατά τη διάρκεια της μη-στάδιο? το διατηρημένο /home σημείο αναίρεσης %1 παραμένει στο δίσκο και /home παραμένει εναλλάσσεται. Το διατηρημένο σημείο αναίρεσης διατηρεί το αρχικό /home ανακτήσιμο.</translation>
+        <translation>Προειδοποίηση: η ανταλλαγή /home δεν μπόρεσε να αποκατασταθεί κατά τη διάρκεια της ακύρωσης; το διατηρημένο /home σημείο αναίρεσης %1 παραμένει στο δίσκο και /home παραμένει εναλλάσσεται. Το διατηρημένο σημείο αναίρεσης διατηρεί το αρχικό /home ανακτήσιμο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4524,12 +4524,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Επισκευή-στόχος σχέδιο ακύρωσης της επιστροφής: η διατηρημένη ρίζα %1 θα αποκατασταθεί ως η προκαθορισμένη ρίζα %2; η σταθερή ρίζα διατηρείται κάτω από ένα χρονοσφραγισμένο -αποτυχημένο- όνομα στάσης.</translation>
+        <translation>Επισκευή-στόχος σχέδιο ακύρωσης της επιστροφής: η διατηρημένη ρίζα %1 θα αποκατασταθεί ως η προκαθορισμένη ρίζα %2; η προετοιμασμένη ρίζα διατηρείται κάτω από ένα χρονοσφραγισμένο -αποτυχημένο- όνομα στάσης.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
         <source>TARGET ROLLBACK CANCEL RECOVERY: re-promoting the staged root.</source>
-        <translation>ΣΤΟΧΟΣ ROLLBACK CANCEL ΑΝΑΚΤΗΣΗ: εκ νέου προώθηση της στημένης ρίζας.</translation>
+        <translation>ΣΤΟΧΟΣ ROLLBACK CANCEL ΑΝΑΚΤΗΣΗ: εκ νέου προώθηση της προετοιμασμένης ρίζας.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
@@ -4691,7 +4691,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4294"/>
         <source>SIMULATE/PREFLIGHT: initramfs generation for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: Παραγωγή initramfs για εγκατεστημένους πυρήνες %1</translation>
+        <translation>SIMULATE/PREFLIGHT: Παραγωγή initramfs για εγκατεπροετοιμασμένους πυρήνες %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4295"/>
@@ -4856,7 +4856,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4333"/>
         <source>SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: Η δοκιμή mkinitcpio κατασκευάζεται για τον εγκατεστημένο πυρήνα(ες) %1</translation>
+        <translation>SIMULATE/PREFLIGHT: Η δοκιμή mkinitcpio κατασκευάζεται για τον εγκατεπροετοιμασμένο πυρήνα(ες) %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4334"/>
@@ -4866,7 +4866,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4335"/>
         <source>SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: Η δοκιμή mkinitfs κατασκευάζεται για εγκατεστημένους πυρήνες %1</translation>
+        <translation>SIMULATE/PREFLIGHT: Η δοκιμή mkinitfs κατασκευάζεται για εγκατεπροετοιμασμένους πυρήνες %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4336"/>
@@ -5421,22 +5421,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4458"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home rollback cancell plan: το διατηρημένο σπίτι %1 επιστρέφει ως το σπίτι subvolume %2; το στημένο σπίτι διατηρείται με ένα χρονοσφραγισμένο -αποτυχημένο- όνομα.</translation>
+        <translation>Home rollback cancell plan: το διατηρημένο σπίτι %1 επιστρέφει ως το σπίτι subvolume %2; το προετοιμασμένο σπίτι διατηρείται με ένα χρονοσφραγισμένο -αποτυχημένο- όνομα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4459"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
-        <translation>HOME ROLLBACK CANCEL SKIPPED: η επιβεβαίωση είχε μειωθεί ή λήξει; η σταθερή επιστροφή σπίτι παραμένει σε ισχύ.</translation>
+        <translation>HOME ROLLBACK CANCEL SKIPPED: η επιβεβαίωση είχε μειωθεί ή λήξει; η προετοιμασμένη επιστροφή σπίτι παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4460"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
-        <translation>Αρχική ROLLBACK ΑΚΥΡΩΘΗΚΕ: το διατηρημένο σπίτι subvolume %1 αποκαταστάθηκε? η σταθερή επιστροφή σπίτι δεν θα τεθεί σε ισχύ.</translation>
+        <translation>Αρχική ROLLBACK ΑΚΥΡΩΘΗΚΕ: το διατηρημένο σπίτι subvolume %1 αποκαταστάθηκε? η προετοιμασμένη επιστροφή σπίτι δεν θα τεθεί σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4461"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
-        <translation>Η επιστροφή στο σπίτι είναι ήδη un-staged: το διατηρημένο σπίτι %1 είναι το σπίτι subvolume και πάλι? τίποτα δεν άλλαξε.</translation>
+        <translation>Η επιστροφή στο σπίτι είναι ήδη ακυρωμένη: το διατηρημένο σπίτι %1 είναι το σπίτι subvolume και πάλι? τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4462"/>
@@ -5446,17 +5446,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Η επιστροφή στο σπίτι un-stage αποκαθιστά την αποτυχημένη επικύρωση; εκ νέου προώθηση της σταθερής κατάστασης στο σπίτι.</translation>
+        <translation>Η αποκατάσταση της ακύρωσης της επιστροφής στο σπίτι απέτυχε στην επικύρωση; εκ νέου προώθηση της προετοιμασμένης κατάστασης στο σπίτι.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
-        <translation>ΑΡΧΙΚΗ ROLLBACK CANCEL RESTAGE: επαναπροωθούμε το σπίτι που στήθηκε subvolume έτσι ώστε η σταθερή επιστροφή στέκεται.</translation>
+        <translation>ΑΡΧΙΚΗ ROLLBACK CANCEL RESTAGE: επαναπροωθούμε το προετοιμασμένο σπίτι subvolume έτσι ώστε η προετοιμασμένη επιστροφή στέκεται.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
-        <translation>PASS: το στημένο σπίτι subvolume %1 επανεκκινείται? το στημένο σπίτι rollback κερκίδες.</translation>
+        <translation>PASS: το προετοιμασμένο σπίτι subvolume %1 επανεκκινείται? το προετοιμασμένο σπίτι rollback κερκίδες.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4466"/>
@@ -5536,7 +5536,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4483"/>
         <source>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</source>
-        <translation>SELinux status: sestatus/getenforce δεν είναι εγκατεστημένα στο στόχο; καταγράφονται ως μη διαθέσιμα.</translation>
+        <translation>SELinux status: sestatus/getenforce δεν είναι εγκατεπροετοιμασμένα στο στόχο; καταγράφονται ως μη διαθέσιμα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4484"/>
@@ -5716,7 +5716,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4527"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
-        <translation>Μια σταδιακή κατάσταση ανατροπής υπάρχει, αλλά το πηγαίο στιγμιότυπο id του δεν μπορούσε να επιλυθεί.Το στιγμιότυπο δεν προστατεύεται από αυτή τη διαγραφή.</translation>
+        <translation>Μια προετοιμασμένη κατάσταση ανατροπής υπάρχει, αλλά το πηγαίο στιγμιότυπο id του δεν μπορούσε να επιλυθεί.Το στιγμιότυπο δεν προστατεύεται από αυτή τη διαγραφή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4528"/>
@@ -5831,7 +5831,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4554"/>
         <source>The Num Lock payload was placed by the repair (the installed package predates it).</source>
-        <translation>Το ωφέλιμο φορτίο Num Lock τοποθετήθηκε από την επισκευή (το εγκατεστημένο πακέτο προηγείται).</translation>
+        <translation>Το ωφέλιμο φορτίο Num Lock τοποθετήθηκε από την επισκευή (το εγκατεπροετοιμασμένο πακέτο προηγείται).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4555"/>
@@ -6448,7 +6448,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4687"/>
         <source>Upgrade installed packages (%1)</source>
-        <translation>Αναβάθμιση εγκατεστημένων πακέτων (%1)</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων πακέτων (%1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4688"/>
@@ -6493,7 +6493,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4702"/>
         <source>Upgrade installed Alpine packages (apk upgrade)</source>
-        <translation>Αναβάθμιση εγκατεστημένων αλπικών πακέτων (αναβάθμιση apk)</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων αλπικών πακέτων (αναβάθμιση apk)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4703"/>
@@ -6533,7 +6533,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4711"/>
         <source>Upgrade installed Arch packages (pacman -Syu)</source>
-        <translation>Αναβάθμιση εγκατεστημένων πακέτων Arch (pacman -Syu)</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων πακέτων Arch (pacman -Syu)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4712"/>
@@ -6558,7 +6558,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4716"/>
         <source>Upgrade installed RPM packages (dnf5 upgrade)</source>
-        <translation>Αναβάθμιση εγκατεστημένα πακέτα RPM (αναβάθμιση dnf5)</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένα πακέτα RPM (αναβάθμιση dnf5)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4718"/>
@@ -6749,7 +6749,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4761"/>
         <source>PASS: the user-supplied package %1 is now reported installed by the package manager (%2).</source>
-        <translation>PASS: το παρεχόμενο από το χρήστη πακέτο %1 αναφέρεται πλέον εγκατεστημένο από τον διαχειριστή πακέτων (%2).</translation>
+        <translation>PASS: το παρεχόμενο από το χρήστη πακέτο %1 αναφέρεται πλέον εγκατεπροετοιμασμένο από τον διαχειριστή πακέτων (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4762"/>
@@ -6924,12 +6924,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4989"/>
         <source>Installed display managers and OpenRC services:</source>
-        <translation>Εγκατεστημένοι διαχειριστές οθόνης και υπηρεσίες OpenRC:</translation>
+        <translation>Εγκατεπροετοιμασμένοι διαχειριστές οθόνης και υπηρεσίες OpenRC:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4990"/>
         <source>Installed display managers and units:</source>
-        <translation>Εγκατεστημένοι διαχειριστές οθόνης και μονάδες:</translation>
+        <translation>Εγκατεπροετοιμασμένοι διαχειριστές οθόνης και μονάδες:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4991"/>
@@ -7177,13 +7177,13 @@
         <location filename="../src/MainWindow.cpp" line="10820"/>
         <location filename="../src/MainWindow.cpp" line="20149"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
-        <translation>Ξε-στάδιο η εκκρεμούσα αναδρομή: η διατηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα, έτσι η επόμενη επανεκκίνηση ξεκινά το αρχικό σύστημα.</translation>
+        <translation>Ακύρωση της εκκρεμούσας αναδρομής: η διατηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα, έτσι η επόμενη επανεκκίνηση ξεκινά το αρχικό σύστημα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Ξε-στάδιο η εκκρεμούσα επιστροφή στόχου: η συντηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα, έτσι ο στόχος επισκευής ξεκινά το αρχικό σύστημα την επόμενη φορά που θα μπότες.</translation>
+        <translation>Ακύρωση της εκκρεμούσας επιστροφής στόχου: η συντηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα, έτσι ο στόχος επισκευής ξεκινά το αρχικό σύστημα την επόμενη φορά που θα μπότες.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -7548,7 +7548,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="21142"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
-        <translation>Επαναδιαλύθηκε η σταθερή επισκευή-στόχος rollback για %1: το στιγμιότυπο %2 είναι στημένο ως η επόμενη ρίζα και το διατηρημένο σημείο αναίρεσης είναι %3. Το στημένο banner και το Ακύρωση αποκαθίστανται.</translation>
+        <translation>Επαναδιαλύθηκε η σταθερή επισκευή-στόχος rollback για %1: το στιγμιότυπο %2 είναι προετοιμασμένο ως η επόμενη ρίζα και το διατηρημένο σημείο αναίρεσης είναι %3. Το προετοιμασμένο banner και το Ακύρωση αποκαθίστανται.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21574"/>
@@ -7586,7 +7586,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21857"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
-        <translation>Snapshot %1 είναι ήδη στημένο για την επιστροφή — καμία ενέργεια ή αλλαγή είναι απαραίτητη.</translation>
+        <translation>Snapshot %1 είναι ήδη προετοιμασμένο για την επιστροφή — καμία ενέργεια ή αλλαγή είναι απαραίτητη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21871"/>
@@ -7950,7 +7950,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37432"/>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation>Συμφιλιώστε τη ρίζα του τρέχοντα υπολογιστή ή του επιλεγμένου συστήματος επισκευής με τα τεχνουργήματα εκκίνησης του από τα λανθάνοντα διαγνωστικά μόνο ανάγνωσης: επικυρώστε το mapper/crypttab, ανακατασκευάστε τις εγκατεστημένες εικόνες-kernel initramfs, επισκευάστε τη διαδρομή του ανιχνευθέντος φορτωτή εκκίνησης και αναγεννήστε τις ρυθμίσεις του, κάθε συστατικό επαναεπιβεβαιωμένο σε αυτό το παράθυρο. Αυτή είναι η εστιασμένη ανάκτηση για μια αναντιστοιχία root/boot μετά από μια μερική ενημέρωση ή αποκατάσταση στιγμιότυπου.Ποτέ δεν διαγράφει πυρήνες ή άσχετες καταχωρήσεις εκκίνησης.</translation>
+        <translation>Συμφιλιώστε τη ρίζα του τρέχοντα υπολογιστή ή του επιλεγμένου συστήματος επισκευής με τα τεχνουργήματα εκκίνησης του από τα λανθάνοντα διαγνωστικά μόνο ανάγνωσης: επικυρώστε το mapper/crypttab, ανακατασκευάστε τις εγκατεπροετοιμασμένες εικόνες-kernel initramfs, επισκευάστε τη διαδρομή του ανιχνευθέντος φορτωτή εκκίνησης και αναγεννήστε τις ρυθμίσεις του, κάθε συστατικό επαναεπιβεβαιωμένο σε αυτό το παράθυρο. Αυτή είναι η εστιασμένη ανάκτηση για μια αναντιστοιχία root/boot μετά από μια μερική ενημέρωση ή αποκατάσταση στιγμιότυπου.Ποτέ δεν διαγράφει πυρήνες ή άσχετες καταχωρήσεις εκκίνησης.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37439"/>
@@ -8290,13 +8290,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="10824"/>
         <location filename="../src/MainWindow.cpp" line="20151"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
-        <translation>Un-stage το εκκρεμές rollback /home: το διατηρημένο pre-rollback home subvolume επιστρέφει ως /home, οπότε η επόμενη επανεκκίνηση ξεκινά το αρχικό σπίτι.</translation>
+        <translation>Ακύρωση του εκκρεμούς rollback /home: το διατηρημένο pre-rollback home subvolume επιστρέφει ως /home, οπότε η επόμενη επανεκκίνηση ξεκινά το αρχικό σπίτι.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10878"/>
         <location filename="../src/MainWindow.cpp" line="20155"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
-        <translation>Ξε-στάδιο ο εκκρεμής στόχος /home rollback: το διατηρημένο προ-rollback σπίτι subvolume επιστρέφει ως /home, έτσι ο στόχος επισκευής ξεκινά το αρχικό σπίτι την επόμενη φορά που θα μπότες.</translation>
+        <translation>Ακύρωση του εκκρεμούς στόχου /home rollback: το διατηρημένο προ-rollback σπίτι subvolume επιστρέφει ως /home, έτσι ο στόχος επισκευής ξεκινά το αρχικό σπίτι την επόμενη φορά που θα μπότες.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13660"/>
@@ -8859,7 +8859,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24461"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
-        <translation>Η επανεκκίνηση του Running-host ακυρώθηκε με τη δεύτερη επιβεβαίωση· η αναδρομή σε στάδιο παραμένει σε ισχύ.</translation>
+        <translation>Η επανεκκίνηση του Running-host ακυρώθηκε με τη δεύτερη επιβεβαίωση· η προετοιμασμένη αναδρομή παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24493"/>
@@ -8869,7 +8869,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24498"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
-        <translation>Η επανεκκίνηση του Running-host δεν ήταν προγραμματισμένη· η αναδρομή σε στάδιο και η υπενθύμιση του παραμένουν σε ισχύ.</translation>
+        <translation>Η επανεκκίνηση του Running-host δεν ήταν προγραμματισμένη· η προετοιμασμένη αναδρομή και η υπενθύμιση του παραμένουν σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25196"/>
@@ -8887,12 +8887,12 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
-        <translation>Επισκευή σε στάδιο → Προορισμός υποδοχής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
+        <translation>Προετοιμασμένη επισκευή → Προορισμός υποδοχής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25428"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
-        <translation>Σταδιακή υποδοχή → προορισμός επισκευής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
+        <translation>Προετοιμασμένή υποδοχή → προορισμός επισκευής: %1. Δεν έγινε κανένα αντίγραφο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25767"/>
@@ -9206,12 +9206,12 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="36950"/>
         <source>Newest installed kernel: %1.</source>
-        <translation>Νεότερος εγκατεστημένος πυρήνας: %1.</translation>
+        <translation>Νεότερος εγκατεπροετοιμασμένος πυρήνας: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36966"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
-        <translation>Τελευταίος πυρήνας αποθετηρίου: %1 (νεότερος από τον εγκατεστημένο νεότερο).</translation>
+        <translation>Τελευταίος πυρήνας αποθετηρίου: %1 (νεότερος από τον εγκατεπροετοιμασμένο νεότερο).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36970"/>
@@ -9246,7 +9246,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37021"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
-        <translation>Μη πλήρεις πυρήνες (εγκατεστημένο πακέτο χωρίς τα αρχεία on-disk του): %1.</translation>
+        <translation>Μη πλήρεις πυρήνες (εγκατεπροετοιμασμένο πακέτο χωρίς τα αρχεία on-disk του): %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37106"/>
@@ -9301,12 +9301,12 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37293"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
-        <translation>Αυτό χάρτες απευθείας στις Settings → Αναβάθμιση εγκατεστημένα πακέτα.</translation>
+        <translation>Αυτό χάρτες απευθείας στις Settings → Αναβάθμιση εγκατεπροετοιμασμένα πακέτα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37299"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
-        <translation>Επανακατασκευή εκτός δέντρου συστοιχιών πυρήνα για πυρήνες εγκατεστημένους στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χρησιμοποιώντας το ανιχνευμένο σύστημα κατασκευής %1. Ο βοηθός αρνείται αυτή την ενέργεια όταν το ανιχνευμένο σύστημα κατασκευής δεν είναι εγκατεστημένο στο επιλεγμένο σύστημα.</translation>
+        <translation>Επανακατασκευή εκτός δέντρου συστοιχιών πυρήνα για πυρήνες εγκατεπροετοιμασμένους στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χρησιμοποιώντας το ανιχνευμένο σύστημα κατασκευής %1. Ο βοηθός αρνείται αυτή την ενέργεια όταν το ανιχνευμένο σύστημα κατασκευής δεν είναι εγκατεπροετοιμασμένο στο επιλεγμένο σύστημα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37515"/>
@@ -9482,17 +9482,17 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3366"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>Το AKMS Preflight δεν βρήκε δέντρο κατασκευής για εγκατεστημένο kernel %1· εγκαθιστά το αντίστοιχο πακέτο κεφαλίδων %2 (ή εκκινεί ένα kernel που ταιριάζει με τις εγκατεστημένες κεφαλίδες) και επαναπροσδιορίζει.</translation>
+        <translation>Το AKMS Preflight δεν βρήκε δέντρο κατασκευής για εγκατεπροετοιμασμένο kernel %1· εγκαθιστά το αντίστοιχο πακέτο κεφαλίδων %2 (ή εκκινεί ένα kernel που ταιριάζει με τις εγκατεπροετοιμασμένες κεφαλίδες) και επαναπροσδιορίζει.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3367"/>
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>AKMS Preflight δεν βρέθηκε δέντρο κατασκευής για kernel %1: οι εγκατεστημένες κεφαλές %2 είναι νεότερες (έκδοση %3). Επανεκκίνηση στο kernel που ταιριάζει με τις εγκατεστημένες κεφαλίδες, ή εγκατάσταση κεφαλίδων που ταιριάζουν με %1 αν είναι ακόμα διαθέσιμες.</translation>
+        <translation>AKMS Preflight δεν βρέθηκε δέντρο κατασκευής για kernel %1: οι εγκατεπροετοιμασμένες κεφαλές %2 είναι νεότερες (έκδοση %3). Επανεκκίνηση στο kernel που ταιριάζει με τις εγκατεπροετοιμασμένες κεφαλίδες, ή εγκατάσταση κεφαλίδων που ταιριάζουν με %1 αν είναι ακόμα διαθέσιμες.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3444"/>
         <source>The correct GPU driver is already installed; there was nothing to change.</source>
-        <translation>Ο σωστός οδηγός GPU είναι ήδη εγκατεστημένος.</translation>
+        <translation>Ο σωστός οδηγός GPU είναι ήδη εγκατεπροετοιμασμένος.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3471"/>
@@ -9502,12 +9502,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3530"/>
         <source>The LVM userspace tool (lvs) is not installed; LVM volume inspection is unavailable.</source>
-        <translation>Το εργαλείο χώρου χρήστη LVM (lvs) δεν είναι εγκατεστημένο· η επιθεώρηση όγκου LVM δεν είναι διαθέσιμη.</translation>
+        <translation>Το εργαλείο χώρου χρήστη LVM (lvs) δεν είναι εγκατεπροετοιμασμένο· η επιθεώρηση όγκου LVM δεν είναι διαθέσιμη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3531"/>
         <source>mdadm is not installed; software-RAID assembly/inspection is unavailable.</source>
-        <translation>Το mdadm δεν είναι εγκατεστημένο· η συναρμολόγηση/επιθεώρηση λογισμικού-RAID δεν είναι διαθέσιμη.</translation>
+        <translation>Το mdadm δεν είναι εγκατεπροετοιμασμένο· η συναρμολόγηση/επιθεώρηση λογισμικού-RAID δεν είναι διαθέσιμη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3607"/>
@@ -10104,7 +10104,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="37270"/>
         <location filename="../src/MainWindow.cpp" line="39164"/>
         <source>Upgrade installed packages</source>
-        <translation>Αναβάθμιση εγκατεστημένων πακέτων</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων πακέτων</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10583"/>
@@ -10667,7 +10667,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Αφαίρεση των επιλεγμένων στημένων καταχωρήσεων πηγής από αυτή τη λίστα.</translation>
+        <translation>Αφαίρεση των επιλεγμένων προετοιμασμένων καταχωρήσεων πηγής από αυτή τη λίστα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
@@ -10678,7 +10678,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14118"/>
         <source>Clear every staged source entry from this list.</source>
-        <translation>Καθαρίστε κάθε σταδιακή καταχώρηση πηγής από αυτή τη λίστα.</translation>
+        <translation>Καθαρίστε κάθε προετοιμασμένή καταχώρηση πηγής από αυτή τη λίστα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14153"/>
@@ -10887,7 +10887,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="14657"/>
         <location filename="../src/MainWindow.cpp" line="38328"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
-        <translation>Αναβάθμιση εγκατεστημένων πακέτων (προσομοιωτική προσομοίωση APT)</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων πακέτων (προσομοιωτική προσομοίωση APT)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4641"/>
@@ -11549,7 +11549,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4306"/>
         <source>Kernel %1 is still fully installed (the removal removed nothing); leaving it intact for a clean reinstall or removal.</source>
-        <translation>Το kernel %1 είναι ακόμα πλήρως εγκατεστημένο (η αφαίρεση δεν αφαιρέθηκε τίποτα)· αφήνοντάς το ανέπαφο για μια καθαρή επανεγκατάσταση ή αφαίρεση.</translation>
+        <translation>Το kernel %1 είναι ακόμα πλήρως εγκατεπροετοιμασμένο (η αφαίρεση δεν αφαιρέθηκε τίποτα)· αφήνοντάς το ανέπαφο για μια καθαρή επανεγκατάσταση ή αφαίρεση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4309"/>
@@ -11862,7 +11862,7 @@ No snapshot or target file was modified.</source>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Γυρνώντας πίσω διατηρεί και πάλι το τρέχον τρέξιμο ρίζα ως ένα νέο @rollback-πριν-* αντίγραφο ασφαλείας και αντικαθιστά το στημένο στιγμιότυπο. Η προγενέστερη στημένη ρίζα παραμένει στο δίσκο αλλά δεν είναι πλέον το καταγεγραμμένο σημείο αναίρεσης.
+        <translation>Γυρνώντας πίσω διατηρεί και πάλι το τρέχον τρέξιμο ρίζα ως ένα νέο @rollback-πριν-* αντίγραφο ασφαλείας και αντικαθιστά το προετοιμασμένο στιγμιότυπο. Η προγενέστερη προετοιμασμένη ρίζα παραμένει στο δίσκο αλλά δεν είναι πλέον το καταγεγραμμένο σημείο αναίρεσης.
 
 Συνεχίστε μόνο αν σκοπεύετε να αντικαταστήσετε τη σταδιακή επιστροφή.</translation>
     </message>
@@ -11894,7 +11894,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Running-host rollback staged</source>
-        <translation>Running-host rollback σε στάδιο</translation>
+        <translation>Running-host rollback προετοιμασμένη</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23017"/>
@@ -11942,7 +11942,7 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
-        <translation>Το στιγμιότυπο είναι ήδη στημένο και ενεργοποιείται στην επόμενη εκκίνηση. Επανεκκίνηση τώρα υπογράφει όλους τους χρήστες και κλείνει μη αποθηκευμένη εργασία.
+        <translation>Το στιγμιότυπο είναι ήδη προετοιμασμένο και ενεργοποιείται στην επόμενη εκκίνηση. Επανεκκίνηση τώρα υπογράφει όλους τους χρήστες και κλείνει μη αποθηκευμένη εργασία.
 
 Ο υπολογιστής επανεκκινεί μόνο μετά από αυτήν την ξεχωριστή επιβεβαίωση.</translation>
     </message>
@@ -11970,7 +11970,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24501"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
-        <translation>Ο παρουσιαστής δεν προγραμμάτισε επανεκκίνηση. Η σταδιακή αναστροφή και η υπενθύμιση της παραμένουν σε ισχύ.</translation>
+        <translation>Ο παρουσιαστής δεν προγραμμάτισε επανεκκίνηση. Η προετοιμασμένή αναστροφή και η υπενθύμιση της παραμένουν σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25178"/>
@@ -12685,12 +12685,12 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="3581"/>
         <source>No supported file system check tool is installed in the recovery environment (missing: %1).</source>
-        <translation>Δεν υποστηρίζεται εργαλείο ελέγχου συστήματος αρχείων είναι εγκατεστημένο στο περιβάλλον αποκατάστασης (λείπει: %1).</translation>
+        <translation>Δεν υποστηρίζεται εργαλείο ελέγχου συστήματος αρχείων είναι εγκατεπροετοιμασμένο στο περιβάλλον αποκατάστασης (λείπει: %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3621"/>
         <source>The selected Btrfs filesystem has no detectable top-level root subvolume; transactional rollback requires the installed root to be a top-level subvolume.</source>
-        <translation>Το επιλεγμένο σύστημα αρχείων btrfs δεν έχει ανιχνεύσιμο top-level root υποόγκο· η συναλλακτική αναστροφή απαιτεί την εγκατεστημένη ρίζα να είναι ένα top-level subόγκο.</translation>
+        <translation>Το επιλεγμένο σύστημα αρχείων btrfs δεν έχει ανιχνεύσιμο top-level root υποόγκο· η συναλλακτική αναστροφή απαιτεί την εγκατεπροετοιμασμένη ρίζα να είναι ένα top-level subόγκο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3624"/>
@@ -12720,7 +12720,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="4054"/>
         <source>The requested package &apos;%1&apos; is no longer available at the recorded version; the reinstall was re-resolved to the currently installed version of &apos;%2&apos;.</source>
-        <translation>Το ζητούμενο πακέτο &apos;%1&apos; δεν είναι πλέον διαθέσιμο στην καταγεγραμμένη έκδοση· η επανεγκατάσταση επαναδιαλύθηκε στην εγκατεστημένη έκδοση &apos;%2&apos;.</translation>
+        <translation>Το ζητούμενο πακέτο &apos;%1&apos; δεν είναι πλέον διαθέσιμο στην καταγεγραμμένη έκδοση· η επανεγκατάσταση επαναδιαλύθηκε στην εγκατεπροετοιμασμένη έκδοση &apos;%2&apos;.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10586"/>
@@ -12779,7 +12779,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Στιγμιότυπο rollback στημένο. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
+        <translation>Στιγμιότυπο rollback προετοιμασμένο. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10869"/>
@@ -12795,7 +12795,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="3514"/>
         <source>No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module&apos;s declared ceiling is kernel %3); the repositories carry no older compatible candidate.</source>
-        <translation>Δεν υπάρχει διαθέσιμος προηγούμενος πυρήνας αποθετηρίου που η μονάδα %1 εξακολουθεί να υποστηρίζει (εγκατεστημένος πυρήνας %2· το δηλωμένο ανώτατο όριο της μονάδας είναι ο πυρήνας %3)· τα αποθετήρια δεν περιέχουν παλαιότερο συμβατό υποψήφιο.</translation>
+        <translation>Δεν υπάρχει διαθέσιμος προηγούμενος πυρήνας αποθετηρίου που η μονάδα %1 εξακολουθεί να υποστηρίζει (εγκατεπροετοιμασμένος πυρήνας %2· το δηλωμένο ανώτατο όριο της μονάδας είναι ο πυρήνας %3)· τα αποθετήρια δεν περιέχουν παλαιότερο συμβατό υποψήφιο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3798"/>
@@ -13184,7 +13184,7 @@ No snapshot or target file was modified.</source>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation>Το Snapshot %1 είναι στημένο ως επόμενη ρίζα του στόχου επισκευής.
+        <translation>Το Snapshot %1 είναι προετοιμασμένο ως επόμενη ρίζα του στόχου επισκευής.
 
 Η προηγούμενη ρίζα διατηρείται ως το σημείο επαναφοράς και η στοίβα εκκίνησης πέρασε τη συμφιλίωση. Η προωθούμενη ρίζα παράγει αποτελέσματα όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο οικοδεσπότης ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
     </message>
@@ -13250,7 +13250,7 @@ Review the Logs for the outcome.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22190"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
-        <translation>Αρχική στιγμιότυπο rollback στημένο. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
+        <translation>Αρχική στιγμιότυπο rollback προετοιμασμένο. Επανεξέτασε την έξοδο και μετά κλείσε αυτό το παράθυρο.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22193"/>
@@ -13278,7 +13278,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
 
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation>Αρχική εικόνα %1 είναι στημένο ως στόχος επισκευής /home για την επόμενη εκκίνηση του.
+        <translation>Αρχική εικόνα %1 είναι προετοιμασμένο ως στόχος επισκευής /home για την επόμενη εκκίνηση του.
 
 Το προηγούμενο /home subvolume διατηρείται ως το σημείο επιστροφής στο σπίτι. Η προωθούμενη /home αρχίζει να ισχύει όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο φορέας ανάκτησης δεν τον επανεκκινεί ποτέ).
 
@@ -13632,7 +13632,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Αιτώντας το στημένο rollback run-host να είναι μη-σταδιακή: η διατηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα και η στοίβα εκκίνησης επανασυνδέεται.</translation>
+        <translation>Αιτώντας την ακύρωση της προετοιμασμένης rollback run-host: η διατηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα και η στοίβα εκκίνησης επανασυνδέεται.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13642,7 +13642,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24622"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
-        <translation>Η προετοιμασμένη rollback running-host ήταν μη-σταδιακή: η διατηρημένη ρίζα προ-rollback είναι η προεπιλεγμένη ρίζα και πάλι, η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε και η απογραφή στιγμιότυπου φορτώθηκε εκ νέου.</translation>
+        <translation>Η προετοιμασμένη rollback running-host ακυρώθηκε: η διατηρημένη ρίζα προ-rollback είναι η προεπιλεγμένη ρίζα και πάλι, η υπενθύμιση επανεκκίνησης εκκαθαρίστηκε και η απογραφή στιγμιότυπου φορτώθηκε εκ νέου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24624"/>
@@ -13653,27 +13653,27 @@ The host reboots only after this separate confirmation.</source>
         <location filename="../src/MainWindow.cpp" line="24625"/>
         <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>Staged rollback cancelled</source>
-        <translation>Ακυρώθηκε η σταδιακή επιστροφή</translation>
+        <translation>Ακυρώθηκε η προετοιμασμένή επιστροφή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24626"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Η rollback run-host ήταν σε στάδιο.
+        <translation>Η προετοιμασμένη rollback run-host ακυρώθηκε.
 
 Η διατηρημένη ρίζα προ-rollback αποκαταστάθηκε καθώς η προεπιλεγμένη ρίζα και η στοίβα εκκίνησης της πέρασαν τη συμφιλίωση· η επόμενη επανεκκίνηση ξεκινά την αρχική ρίζα. Η στημένη ρίζα στιγμιότυπου παραμένει στο δίσκο με ένα χρονοσφραγισμένο όνομα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24656"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Το rollback running-host ακυρώθηκε με την ειδοποίηση επιβεβαίωσης· η σταδιακή rollback παραμένει σε ισχύ.</translation>
+        <translation>Το rollback running-host ακυρώθηκε με την ειδοποίηση επιβεβαίωσης· η προετοιμασμένή rollback παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24673"/>
         <location filename="../src/MainWindow.cpp" line="24866"/>
         <source>No staged rollback detected</source>
-        <translation>Δεν ανιχνεύθηκε σταθερή αναστροφή</translation>
+        <translation>Δεν ανιχνεύθηκε προετοιμασμένη αναστροφή</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24692"/>
@@ -13683,7 +13683,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Η rollback running-host ακυρώθηκε κατόπιν αιτήματός σας πριν από οποιαδήποτε αλλαγή.Η rollback σε στάδιο παραμένει σε ισχύ.</translation>
+        <translation>Η rollback running-host ακυρώθηκε κατόπιν αιτήματός σας πριν από οποιαδήποτε αλλαγή.Η προετοιμασμένη rollback παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24698"/>
@@ -13713,7 +13713,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Η προετοιμασμένη επιστροφή σε λειτουργία-ξενιστή δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
+        <translation>Η προετοιμασμένη επιστροφή σε λειτουργία-ξενιστή δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η προετοιμασμένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24739"/>
@@ -13723,7 +13723,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24741"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Ζητώντας η σταθερή επισκευή-στόχος rollback να είναι μη-σταδιακή: η διατηρημένη προ-rollback ρίζα αποκαθίσταται ως προεπιλεγμένη ρίζα και η στοίβα εκκίνησης επανασυνδέεται.</translation>
+        <translation>Ζητώντας την ακύρωση της προετοιμασμένης επισκευή-στόχος rollback: η διατηρημένη προ-rollback ρίζα αποκαθίσταται ως προεπιλεγμένη ρίζα και η στοίβα εκκίνησης επανασυνδέεται.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24760"/>
@@ -13733,7 +13733,7 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="24818"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
-        <translation>Η σταθερή επισκευή-στόχος rollback ήταν μη-σταδιακή: η διατηρημένη προ-rollback ρίζα είναι η προεπιλεγμένη ρίζα και πάλι και το στιγμιότυπο απογραφής φορτώθηκε εκ νέου.</translation>
+        <translation>Η προετοιμασμένη επισκευή-στόχος rollback ακυρώθηκε: η διατηρημένη προ-rollback ρίζα είναι η προεπιλεγμένη ρίζα και πάλι και το στιγμιότυπο απογραφής φορτώθηκε εκ νέου.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24820"/>
@@ -13745,14 +13745,14 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
-        <translation>Η επισκευή-στόχος rollback ήταν μη-σταδιακή.
+        <translation>Η προετοιμασμένη επισκευή-στόχος rollback ακυρώθηκε.
 
 Η συντηρημένη ρίζα προ-rollback αποκαταστάθηκε καθώς η προεπιλεγμένη ρίζα και η στοίβα εκκίνησης της πέρασαν τη συμφιλίωση· ο στόχος επισκευής ξεκινά την αρχική ρίζα την επόμενη φορά που θα μπότες. Η στημένη ρίζα στιγμιότυπου παραμένει στο δίσκο με ένα χρονοσφραγισμένο όνομα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
-        <translation>Η σταθερή επισκευή-στόχος rollback ήταν ήδη un-staged: η αποκατασταθεί αρχική ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και το μπαγιάτικο λάβαρο καθαρίστηκε.</translation>
+        <translation>Η προετοιμασμένη επισκευή-στόχος rollback ήταν ήδη ακυρωμένη: η αποκατασταθεί αρχική ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και το μπαγιάτικο λάβαρο καθαρίστηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24841"/>
@@ -13764,26 +13764,26 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
-        <translation>Η σταδιακή επισκευή-στόχος rollback ήταν ήδη αντιστραφεί - η αποκατεστημένη αρχική ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι.
+        <translation>Η προετοιμασμένή επισκευή-στόχος rollback ήταν ήδη αντιστραφεί - η αποκατεστημένη αρχική ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι.
 
 Τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε. Το μπαγιάτικο λάβαρο ήταν καθαρό.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24852"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
-        <translation>Η ακύρωση επιστροφής επιδιόρθωσης-στόχου μειώθηκε με την εντολή επιβεβαίωσης· η σταδιακή επιστροφή παραμένει σε ισχύ.</translation>
+        <translation>Η ακύρωση επιστροφής επιδιόρθωσης-στόχου μειώθηκε με την εντολή επιβεβαίωσης· η προετοιμασμένή επιστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24864"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Ο βοηθός δεν βρήκε λύση στη φάση επισκευής-στόχος rollback? το μπαγιάτικο banner στάδιο εκκαθαρίστηκε. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
+        <translation>Ο βοηθός δεν βρήκε λύση στη φάση επισκευής-στόχος rollback? το μπαγιάτικο προετοιμασμένο banner εκκαθαρίστηκε. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24867"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
-        <translation>Ο προνομιούχος βοηθός δεν βρήκε σταθερή επισκευή-στόχος επιστροφή για να ακυρώσει.
+        <translation>Ο προνομιούχος βοηθός δεν βρήκε προετοιμασμένη επισκευή-στόχος επιστροφή για να ακυρώσει.
 
 Τίποτα δεν άλλαξε, και η μπαγιάτικη σημαία καθαρίστηκε. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
@@ -13795,7 +13795,7 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24888"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
-        <translation>Η ακύρωση επιστροφής επισκευής-στόχος σταμάτησε κατόπιν αιτήματός σας πριν από οποιαδήποτε αλλαγή?Η σταδιακή επιστροφή παραμένει σε ισχύ.</translation>
+        <translation>Η ακύρωση επιστροφής επισκευής-στόχος σταμάτησε κατόπιν αιτήματός σας πριν από οποιαδήποτε αλλαγή?Η προετοιμασμένή επιστροφή παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24891"/>
@@ -13805,51 +13805,51 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
     <message>
         <location filename="../src/MainWindow.cpp" line="24907"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
-        <translation>Η σταδιακή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί· η απογραφή στιγμιότυπων φορτώθηκε εκ νέου. Επανεξέταση της εξόδου λειτουργίας πριν την επόμενη επισκευή.</translation>
+        <translation>Η προετοιμασμένή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί· η απογραφή στιγμιότυπων φορτώθηκε εκ νέου. Επανεξέταση της εξόδου λειτουργίας πριν την επόμενη επισκευή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24911"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Η σταδιακή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί και η αυτόματη ανάκτηση δεν μπορούσε να αποδειχθεί. Επανεξέτασε την έξοδο Snapshots και Logs, και επιδιόρθωσε τη στοίβα εκκίνησης από άλλο σύστημα αν χρειαστεί.
+        <translation>Η προετοιμασμένή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί και η αυτόματη ανάκτηση δεν μπορούσε να αποδειχθεί. Επανεξέτασε την έξοδο Snapshots και Logs, και επιδιόρθωσε τη στοίβα εκκίνησης από άλλο σύστημα αν χρειαστεί.
 
 Η έξοδος βοηθού φέρει ROLLBACK CANCEL RECOVERY και οποιεσδήποτε ΚΡΙΤΙΚΕΣ γραμμές κατά λέξη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24912"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Η σταδιακή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
+        <translation>Η προετοιμασμένή αποκατάσταση-στόχος επισκευής δεν μπορούσε να ακυρωθεί. Ο βοηθός αναφέρει ότι η στημένη ρίζα προωθήθηκε εκ νέου αυτόματα. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24967"/>
         <source>Cancelling the staged running-host /home rollback</source>
-        <translation>Ακύρωση της στημένης rollback running-host /home</translation>
+        <translation>Ακύρωση της προετοιμασμένης rollback running-host /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24969"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Ζητώντας το runing-host /home rollback να είναι un-staged: το διατηρημένο pre-rollback σπίτι subvolume επιστρέφει ως /home.</translation>
+        <translation>Ζητώντας την ακύρωση του runing-host /home rollback: το διατηρημένο pre-rollback σπίτι subvolume επιστρέφει ως /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Cancel the staged running-host /home rollback</source>
-        <translation>Ακύρωση της σταθερής περιστροφής /home</translation>
+        <translation>Ακύρωση της προετοιμασμένης περιστροφής /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25017"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Η προετοιμασμένη running-host /home rollback ήταν ήδη un-staged? τίποτα δεν άλλαξε και η προετοιμασμένη υπενθύμιση εκκαθαρίστηκε.</translation>
+        <translation>Η προετοιμασμένη running-host /home rollback ήταν ήδη ακυρωμένη; τίποτα δεν άλλαξε και η προετοιμασμένη υπενθύμιση εκκαθαρίστηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Η σταθερή run-host /home rollback un-stage μειώθηκε στην εντολή επιβεβαίωσης· η στασιμότητα παραμένει σε ισχύ.</translation>
+        <translation>Η ακύρωση της προετοιμασμένης run-host /home rollback μειώθηκε στην εντολή επιβεβαίωσης· η προετοιμασία παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
         <source>No staged running-host /home rollback was detected; nothing was changed.</source>
-        <translation>Δεν εντοπίστηκε καμία σταθερή run-host rollback /home· τίποτα δεν άλλαξε.</translation>
+        <translation>Δεν εντοπίστηκε καμία προετοιμασμένη run-host rollback /home· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25031"/>
@@ -13865,17 +13865,17 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25038"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
-        <translation>Το rollback /home δεν μπόρεσε να ακυρωθεί. Επανεξέταση της εξόδου Snapshots και Logs; ο βοηθός επιχειρεί να προωθήσει εκ νέου το στάδιο /home κατάσταση αυτόματα.</translation>
+        <translation>Το rollback /home δεν μπόρεσε να ακυρωθεί. Επανεξέταση της εξόδου Snapshots και Logs; ο βοηθός επιχειρεί να προωθήσει εκ νέου την προετοιμασμένη κατάσταση /home αυτόματα.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25048"/>
         <source>Cancelling the staged target /home rollback</source>
-        <translation>Ακύρωση του στημένου στόχου /home</translation>
+        <translation>Ακύρωση του προετοιμασμένου στόχου /home</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25050"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
-        <translation>Αιτώντας η σταθερή επισκευή-στόχος /home rollback να είναι μη-σταδιακή: το διατηρημένο προ-rollback σπίτι subvolume επιστρέφει ως /home.</translation>
+        <translation>Αιτώντας την ακύρωση της προετοιμασμένης επισκευή-στόχος /home rollback: το διατηρημένο προ-rollback σπίτι subvolume επιστρέφει ως /home.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25059"/>
@@ -13885,36 +13885,36 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
-        <translation>Η σταδιακή επισκευή-στόχος /home rollback ήταν ήδη un-staged? τίποτα δεν άλλαξε και η σταδιακή υπενθύμιση εκκαθαριστεί.</translation>
+        <translation>Η προετοιμασμένη επισκευή-στόχος /home rollback ήταν ήδη ακυρωμένη; τίποτα δεν άλλαξε και η προετοιμασμένή υπενθύμιση εκκαθαριστεί.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Η σταδιακή επισκευή-στόχος /home rollback un-stage μειώθηκε με την εντολή επιβεβαίωσης· η στάση παραμένει σε ισχύ.</translation>
+        <translation>Η ακύρωση της προετοιμασμένης επισκευή-στόχος /home rollback μειώθηκε με την εντολή επιβεβαίωσης· η προετοιμασία παραμένει σε ισχύ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25108"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed.</source>
-        <translation>Δεν εντοπίστηκε καμία σταθερή επισκευή-στόχος /home rollback· τίποτα δεν άλλαξε.</translation>
+        <translation>Δεν εντοπίστηκε καμία προετοιμασμένη επισκευή-στόχος /home rollback· τίποτα δεν άλλαξε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25112"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
-        <translation>Η σταδιακή επισκευή-στόχος /home rollback δεν μπορούσε να ακυρωθεί.</translation>
+        <translation>Η προετοιμασμένή επισκευή-στόχος /home rollback δεν μπορούσε να ακυρωθεί.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
-        <translation>Η σταδιακή επισκευή-στόχος /home rollback δεν μπορούσε να ακυρωθεί και η αυτόματη ανάκτηση δεν μπορούσε να αποδειχθεί. Επανεξέτασε την έξοδο Snapshots και Logs πριν την επισκευή στόχο επόμενες μπότες.
+        <translation>Η προετοιμασμένή επισκευή-στόχος /home rollback δεν μπορούσε να ακυρωθεί και η αυτόματη ανάκτηση δεν μπορούσε να αποδειχθεί. Επανεξέτασε την έξοδο Snapshots και Logs πριν την επισκευή στόχο επόμενες μπότες.
 
 Η έξοδος βοηθού φέρει HOME ROLLBACK CANCEL RECOVERY και οποιεσδήποτε ΚΡΙΤΙΚΕΣ γραμμές κατά λέξη.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25122"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
-        <translation>Η επισκευή-στόχος /home rollback δεν μπορεί να ακυρωθεί. Ο βοηθός αναφέρει ότι η σταθερή κατάσταση /home επαναπροωθήθηκε αυτόματα· η σταδιακή επαναφορά παραμένει σε ισχύ. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
+        <translation>Η επισκευή-στόχος /home rollback δεν μπορεί να ακυρωθεί. Ο βοηθός αναφέρει ότι η προετοιμασμένη κατάσταση /home επαναπροωθήθηκε αυτόματα· η προετοιμασμένή επαναφορά παραμένει σε ισχύ. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25370"/>
@@ -15135,7 +15135,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="13781"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
-        <translation>Boot%1 μετονομασία σε στάδιο — πατήστε Αποθήκευση για εφαρμογή.</translation>
+        <translation>Boot%1 μετονομασία προετοιμασμένη — πατήστε Αποθήκευση για εφαρμογή.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13946"/>
@@ -15827,7 +15827,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="37260"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
-        <translation>Ανανέωση μεταδεδομένων Debian/Ubuntu APT στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χωρίς αναβάθμιση εγκατεστημένων πακέτων. Arch και Alpine σκόπιμα αρνούνται μια μερική συναλλαγή μεταδεδομένων-μόνο? φυλασσόμενη αναβάθμιση τους ανανεώνει το ίδιο το δείκτη πακέτο. Αυτό χάρτες απευθείας στις Settings → Ανανέωση μεταδεδομένων πακέτων.</translation>
+        <translation>Ανανέωση μεταδεδομένων Debian/Ubuntu APT στον τρέχοντα υπολογιστή ή επιλεγμένο σύστημα επισκευής χωρίς αναβάθμιση εγκατεπροετοιμασμένων πακέτων. Arch και Alpine σκόπιμα αρνούνται μια μερική συναλλαγή μεταδεδομένων-μόνο? φυλασσόμενη αναβάθμιση τους ανανεώνει το ίδιο το δείκτη πακέτο. Αυτό χάρτες απευθείας στις Settings → Ανανέωση μεταδεδομένων πακέτων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37263"/>
@@ -15961,7 +15961,7 @@ Reuse: the bootloader repair from this session will be reused (the duplicate boo
     <message>
         <location filename="../src/MainWindow.cpp" line="38363"/>
         <source>Upgrade installed packages (all detected package managers)</source>
-        <translation>Αναβάθμιση εγκατεστημένων πακέτων (όλοι οι εντοπιζόμενοι διαχειριστές πακέτων)</translation>
+        <translation>Αναβάθμιση εγκατεπροετοιμασμένων πακέτων (όλοι οι εντοπιζόμενοι διαχειριστές πακέτων)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38370"/>
@@ -16308,7 +16308,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="37363"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
-        <translation>Το ανιχνευμένο σύστημα υποστήριξης dracut ζευγαρώνει το καθένα εγκατεστημένο kernel με την εικόνα /boot vmlinuz και initramfs, επαληθεύει μια δοκιμή κατασκευής με lsinitrd, και υποστηρίζει κάθε εικόνα έτσι ώστε μια αποτυχημένη επαλήθευση να την επαναφέρει.</translation>
+        <translation>Το ανιχνευμένο σύστημα υποστήριξης dracut ζευγαρώνει το καθένα εγκατεπροετοιμασμένο kernel με την εικόνα /boot vmlinuz και initramfs, επαληθεύει μια δοκιμή κατασκευής με lsinitrd, και υποστηρίζει κάθε εικόνα έτσι ώστε μια αποτυχημένη επαλήθευση να την επαναφέρει.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37372"/>
@@ -16596,7 +16596,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="36962"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
-        <translation>Τελευταίος πυρήνας αποθετηρίου: %1 (νεότερος από τον εγκατεστημένο νεότερο; %2).</translation>
+        <translation>Τελευταίος πυρήνας αποθετηρίου: %1 (νεότερος από τον εγκατεπροετοιμασμένο νεότερο; %2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37343"/>
@@ -16621,7 +16621,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="37468"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
-        <translation>Επανεξετάστε την εγκατεστημένη απογραφή του πυρήνα και επιλέξτε μία ενέργεια επισκευής του πυρήνα σκυροδέματος: αφαιρέστε τον παλαιότερο/υπερκατασκευασμένο ή νεότερο πυρήνα, αφαιρέστε ορφανές κεφαλίδες/συστατικά/υποστήριξη κατασκευής, εγκαταστήστε τις ελλείπουσες κεφαλίδες, επανεγκαταστήστε έναν ημιτελή πυρήνα, ή εγκαταστήστε τον πυρήνα αποθετηρίου-τελευταία. Τίποτα δεν αφαιρείται ή τροποποιείται μέχρι να επιλέξετε μια ενέργεια και να το επιβεβαιώσετε. Ο τρέχοντας πυρήνας προστατεύεται πάντα, και οι υπόλοιπες εικόνες initramfs των πυρήνων και η διαμόρφωση του φορτωτή εκκίνησης αναγεννώνται μετά από μια αφαίρεση.</translation>
+        <translation>Επανεξετάστε την εγκατεπροετοιμασμένη απογραφή του πυρήνα και επιλέξτε μία ενέργεια επισκευής του πυρήνα σκυροδέματος: αφαιρέστε τον παλαιότερο/υπερκατασκευασμένο ή νεότερο πυρήνα, αφαιρέστε ορφανές κεφαλίδες/συστατικά/υποστήριξη κατασκευής, εγκαταστήστε τις ελλείπουσες κεφαλίδες, επανεγκαταστήστε έναν ημιτελή πυρήνα, ή εγκαταστήστε τον πυρήνα αποθετηρίου-τελευταία. Τίποτα δεν αφαιρείται ή τροποποιείται μέχρι να επιλέξετε μια ενέργεια και να το επιβεβαιώσετε. Ο τρέχοντας πυρήνας προστατεύεται πάντα, και οι υπόλοιπες εικόνες initramfs των πυρήνων και η διαμόρφωση του φορτωτή εκκίνησης αναγεννώνται μετά από μια αφαίρεση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37584"/>
@@ -16668,7 +16668,7 @@ The running host is independently re-checked and refused by the privileged helpe
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Το Snapshot %1 είναι στημένο ως επόμενη ρίζα του στόχου επισκευής.
+        <translation type="vanished">Το Snapshot %1 είναι προετοιμασμένο ως επόμενη ρίζα του στόχου επισκευής.
 
 Η προηγούμενη ρίζα διατηρήθηκε ως ένα χρονικό σημείο επαναφοράς και η στοίβα εκκίνησης πέρασε τη συμφιλίωση. Η προωθούμενη ρίζα παράγει αποτελέσματα όταν ο στόχος επισκευής επόμενη μπότες — επανεκκινήσει τον στόχο κανονικά όταν είναι έτοιμος (ο οικοδεσπότης ανάκτησης δεν τον επανεκκινεί ποτέ).</translation>
     </message>
@@ -16762,7 +16762,7 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24226"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
-        <translation>Σταδιακή επιστροφή ήδη αντιστραφεί — το τρέξιμο ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι, έτσι τίποτα δεν εκκρεμεί. Ακύρωσε αυτή την μπαγιάτικη υπενθύμιση.</translation>
+        <translation>Προετοιμασμένή επιστροφή ήδη αντιστραφεί — το τρέξιμο ρίζα είναι η προεπιλεγμένη ρίζα btrfs και πάλι, έτσι τίποτα δεν εκκρεμεί. Ακύρωσε αυτή την μπαγιάτικη υπενθύμιση.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24238"/>
@@ -16772,37 +16772,37 @@ The previous root was retained as a timestamped rollback undo point and the boot
     <message>
         <location filename="../src/MainWindow.cpp" line="24359"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
-        <translation>Αρχική στιγμιότυπο rollback σε στάδιο - ο στόχος επισκευής θα ξεκινήσει σπίτι στιγμιότυπο %1 ως /home στην επόμενη εκκίνηση του (το προηγούμενο /home subvolume διατηρείται ως σημείο αναίρεσης).</translation>
+        <translation>Αρχική στιγμιότυπο rollback προετοιμασμένη - ο στόχος επισκευής θα ξεκινήσει σπίτι στιγμιότυπο %1 ως /home στην επόμενη εκκίνηση του (το προηγούμενο /home subvolume διατηρείται ως σημείο αναίρεσης).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24643"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
-        <translation>Η rollback running-host ήταν ήδη μη-σταδιακή: η ρίζα running είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
+        <translation>Η rollback running-host ήταν ήδη ακυρωμένη: η ρίζα running είναι η προεπιλεγμένη ρίζα btrfs και πάλι. Τίποτα δεν άλλαξε και η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
-        <translation>Η αναδρομή σε running-host ήταν ήδη μη-σταδιακή· η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
+        <translation>Η αναδρομή σε running-host ήταν ήδη ακυρωμένη· η μπαγιάτικη υπενθύμιση επανεκκίνησης εκκαθαρίστηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24646"/>
         <location filename="../src/MainWindow.cpp" line="24842"/>
         <source>Staged rollback already un-staged</source>
-        <translation>Σταδιακή επιστροφή ήδη μη-σταδιακή</translation>
+        <translation>Προετοιμασμένη επιστροφή ήδη ακυρωμένη</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24647"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
-        <translation>Η σταθερή rollback running-host είχε ήδη αντιστραφεί — η ρίζα running είναι η προεπιλεγμένη ρίζα btrfs και πάλι.
+        <translation>Η προετοιμασμένη rollback running-host είχε ήδη αντιστραφεί — η ρίζα running είναι η προεπιλεγμένη ρίζα btrfs και πάλι.
 
 Τίποτα δεν εκκρεμούσε και τίποτα δεν άλλαξε. Η μπαγιάτικη υπενθύμιση επανεκκίνησης και το λάβαρό της καθαρίστηκαν.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24671"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
-        <translation>Ο βοηθός δεν βρήκε καμία λύση σταθερή rollback run-host? η μπαγιάτικη υπενθύμιση επανεκκίνησης και το banner του εκκαθαριστεί. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
+        <translation>Ο βοηθός δεν βρήκε καμία λύση προετοιμασμένη rollback run-host; η μπαγιάτικη υπενθύμιση επανεκκίνησης και το banner του εκκαθαριστεί. Επανεξέταση της εξόδου Snapshots και Logs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24674"/>
@@ -16826,7 +16826,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="37309"/>
         <source>Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages&apos; own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.</source>
-        <translation>Περπατήστε μια διαδραστική συνεδρία με γνώμονα τα στοιχεία για την επισκευή της γραφικής σύνδεσης: επαναφέρετε τον προκαθορισμένο διαχειριστή γραφικής σύνδεσης (προερχόμενο από τα στοιχεία εξάρτησης των εγκατεστημένων πακέτων επιφάνειας εργασίας, ποτέ έναν σκληρό-κωδικοποιημένο χάρτη) ή μεταβείτε σε άλλον εγκατεστημένο ή εγκαταστήσιμο διαχειριστή πίσω από μια επιβεβαίωση ότι το όνομα του διακόπτη, κάθε βήμα επαναεπιβεβαιώθηκε σε αυτό το παράθυρο. Όταν η εκκίνηση περιμένει μια προτροπή δίσκου-ξεκλειδώματος η δρομολόγηση κονσόλας επισκευάζεται επίσης (console=tty0 adjected last, η σειριακή κονσόλα παραμένει) έτσι η προτροπή παραμένει στην ορατή οθόνη· ο βοηθός δεν ξεκινά ποτέ μια γραφική συνεδρία η ίδια.</translation>
+        <translation>Περπατήστε μια διαδραστική συνεδρία με γνώμονα τα στοιχεία για την επισκευή της γραφικής σύνδεσης: επαναφέρετε τον προκαθορισμένο διαχειριστή γραφικής σύνδεσης (προερχόμενο από τα στοιχεία εξάρτησης των εγκατεπροετοιμασμένων πακέτων επιφάνειας εργασίας, ποτέ έναν σκληρό-κωδικοποιημένο χάρτη) ή μεταβείτε σε άλλον εγκατεπροετοιμασμένο ή εγκαταστήσιμο διαχειριστή πίσω από μια επιβεβαίωση ότι το όνομα του διακόπτη, κάθε βήμα επαναεπιβεβαιώθηκε σε αυτό το παράθυρο. Όταν η εκκίνηση περιμένει μια προτροπή δίσκου-ξεκλειδώματος η δρομολόγηση κονσόλας επισκευάζεται επίσης (console=tty0 adjected last, η σειριακή κονσόλα παραμένει) έτσι η προτροπή παραμένει στην ορατή οθόνη· ο βοηθός δεν ξεκινά ποτέ μια γραφική συνεδρία η ίδια.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37321"/>
@@ -16886,7 +16886,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39223"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
-        <translation>Δοκιμαστική κατασκευή και ανακατασκευή initramfs για εγκατεστημένους πυρήνες</translation>
+        <translation>Δοκιμαστική κατασκευή και ανακατασκευή initramfs για εγκατεπροετοιμασμένους πυρήνες</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39224"/>
@@ -17109,7 +17109,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39959"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
-        <translation>Το σύστημα αρχείων %1 δεν υποστηρίζεται ή δεν έχει εγκατεστημένο εργαλείο ελέγχου</translation>
+        <translation>Το σύστημα αρχείων %1 δεν υποστηρίζεται ή δεν έχει εγκατεπροετοιμασμένο εργαλείο ελέγχου</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39963"/>

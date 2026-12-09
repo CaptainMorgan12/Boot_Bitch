@@ -4456,7 +4456,7 @@
         <location filename="../src/MainWindow.cpp" line="4238"/>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>The un-stage failed; automatically re-promoting the staged root.</source>
-        <translation>Nestadium selhalo; automaticky re- propaguji připravený kořen.</translation>
+        <translation>Zrušení přípravy selhalo; automaticky re- propaguji připravený kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4239"/>
@@ -5096,22 +5096,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4381"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Odstranění potvrzeného cílového souboru read-write pro kopii souboru</translation>
+        <translation>Znovupřipojení potvrzeného cílového souborového systému pro čtení i zápis kvůli kopírování souborů</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4382"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Odstranění potvrzené cílové root read-write</translation>
+        <translation>Znovupřipojení potvrzeného cílového kořene pro čtení i zápis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4383"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Odstranění souboru cílových dat %1 read-write</translation>
+        <translation>Znovupřipojení cílového datového souborového systému %1 pro čtení i zápis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4384"/>
         <source>Remounting target %1 read-write</source>
-        <translation>Odstranění cíle %1 read-write</translation>
+        <translation>Znovupřipojení cíle %1 pro čtení i zápis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
@@ -5446,7 +5446,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4463"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
-        <translation>Domácí rollback un- stage obnovit neúspěšnou validaci; re-podpora připravený domácí stát.</translation>
+        <translation>Obnovení zrušení přípravy domácího rollbacku selhalo při validaci; re-podpora připravený domácí stát.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
@@ -7183,7 +7183,7 @@
         <location filename="../src/MainWindow.cpp" line="10872"/>
         <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
-        <translation>Un- stage čeká cíl rollback: zachované pre-rollback kořen je obnoven jako výchozí kořen, takže oprava cíl spustí původní systém příště, kdy se obuví.</translation>
+        <translation>Zrušení přípravy čekajícího rollbacku cíle: zachované pre-rollback kořen je obnoven jako výchozí kořen, takže oprava cíl spustí původní systém příště, kdy se obuví.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10974"/>
@@ -10605,7 +10605,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>Kopírovat a ověřovat soubory v obou směrech. Hostitel na opravu po bezpečnostní kontrole remontuje pouze vybraný cílový souborový systém read-write; Opravy na hostitele udržují cíl opravy pouze pro čtení. Procházení Cílové složky čte vybraný strom opravy prostřednictvím dočasných sestav pouze pro čtení, zatímco transfery používají rsync bez -- delete, omezení cesty, ověření vlastnictví a ověření po kopírování.</translation>
+        <translation>Kopírovat a ověřovat soubory v obou směrech. Host to Repair po bezpečnostních kontrolách znovu připojí pouze vybraný cílový souborový systém pro čtení i zápis; Repair to Host udržuje cíl opravy pouze pro čtení. Browse Target Folders čte vybraný opravný strom prostřednictvím dočasných připojení pouze pro čtení, zatímco přenosy používají rsync bez --delete s omezením cest, ověřením vlastnictví a ověřením po kopírování.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -12424,9 +12424,7 @@ Zdroje:
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
-        <translation>Zvolený soubor oprav je podporován read-write pouze po kontrole bezpečnosti hostitele / cíle. Existující soubory se stejným jménem mohou být přepsány.
-
-</translation>
+        <translation>Vybraný opravný souborový systém se přepne do režimu čtení-zápis až po bezpečnostních kontrolách hostitele/cíle. Existující cílové soubory se stejným názvem mohou být přepsány.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26510"/>
@@ -13269,7 +13267,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Předchozí /home subvolume je uchován jako domácí rollback vrátit bod; běžící relace slouží aktuální /home až do restartu.
 
-Un- stage domácí rollback kdykoliv z karty Snapshots (Zrušit).</translation>
+Zrušení přípravy domácího rollbacku kdykoliv z karty Snapshots (Zrušit).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22195"/>
@@ -13282,7 +13280,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 
 Předchozí /home subvolume je udržován jako domácí rollback vrátit bod. Povýšený /home nabude účinku, když oprava cíl další boty - restartovat cíl normálně, když je připraven (recovery hostitel nikdy restartovat).
 
-Un- stage domácí rollback kdykoliv z karty Snapshots (Zrušit).</translation>
+Zrušení přípravy domácího rollbacku kdykoliv z karty Snapshots (Zrušit).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22205"/>
@@ -13593,7 +13591,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snímek rollback zinscenován - oprava cíl spustí snímek %1, když to další boty. Předchozí kořen je zachován jako čas razítko rollback zpět zpět bod; restartovat cíl normálně, když je připraven (hostitel recovery nikdy restartovat).</translation>
+        <translation type="vanished">Snímek rollback připraven - oprava cíl spustí snímek %1, když to další boty. Předchozí kořen je zachován jako čas razítko rollback zpět zpět bod; restartovat cíl normálně, když je připraven (hostitel recovery nikdy restartovat).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
@@ -13632,7 +13630,7 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24532"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
-        <translation>Požadavek na připravený running- host rollback být un- staged: zachovalý předrollback kořen je obnoven jako výchozí kořen a boot stack je znovu smířen.</translation>
+        <translation>Požadavek na zrušení přípravy připraveného running- host rollbacku: zachovalý předrollback kořen je obnoven jako výchozí kořen a boot stack je znovu smířen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24551"/>
@@ -13844,7 +13842,7 @@ Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ l
     <message>
         <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
-        <translation>Zpřipravený running- host /home rollback un- stage byl odmítnut na potvrzovací příkaz, staging zůstává v platnosti.</translation>
+        <translation>Zrušení přípravy připraveného running- host /home rollbacku bylo odmítnuto na potvrzovací výzvě; příprava zůstává v platnosti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25027"/>
