@@ -108,7 +108,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22768"/>
-        <location filename="../src/MainWindow.cpp" line="26641"/>
+        <location filename="../src/MainWindow.cpp" line="26666"/>
         <source>Host</source>
         <translation>Hostitel</translation>
     </message>
@@ -398,7 +398,7 @@
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <location filename="../src/MainWindow.cpp" line="4947"/>
         <location filename="../src/MainWindow.cpp" line="10590"/>
-        <location filename="../src/MainWindow.cpp" line="37521"/>
+        <location filename="../src/MainWindow.cpp" line="37546"/>
         <source>GRUB configuration</source>
         <translation>Konfigurace GRUB</translation>
     </message>
@@ -442,7 +442,7 @@
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <location filename="../src/MainWindow.cpp" line="4949"/>
         <location filename="../src/MainWindow.cpp" line="10584"/>
-        <location filename="../src/MainWindow.cpp" line="37411"/>
+        <location filename="../src/MainWindow.cpp" line="37436"/>
         <source>Graphical login / display manager</source>
         <translation>Správce grafického přihlášení / zobrazení</translation>
     </message>
@@ -632,7 +632,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <location filename="../src/MainWindow.cpp" line="4958"/>
-        <location filename="../src/MainWindow.cpp" line="32092"/>
+        <location filename="../src/MainWindow.cpp" line="32117"/>
         <source>Full diagnostic report</source>
         <translation>Kompletní diagnostická zpráva</translation>
     </message>
@@ -836,7 +836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <location filename="../src/MainWindow.cpp" line="10587"/>
-        <location filename="../src/MainWindow.cpp" line="37562"/>
+        <location filename="../src/MainWindow.cpp" line="37587"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock v raném stádiu startu</translation>
     </message>
@@ -6215,7 +6215,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4638"/>
-        <location filename="../src/MainWindow.cpp" line="33032"/>
+        <location filename="../src/MainWindow.cpp" line="33057"/>
         <source>Rebuild AKMS modules</source>
         <translation>Přestavět moduly AKMS</translation>
     </message>
@@ -6326,7 +6326,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4662"/>
-        <location filename="../src/MainWindow.cpp" line="37228"/>
+        <location filename="../src/MainWindow.cpp" line="37253"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Odstranit podporu pro stavbu osiřelého jádra</translation>
     </message>
@@ -7059,19 +7059,19 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5211"/>
-        <location filename="../src/MainWindow.cpp" line="28767"/>
+        <location filename="../src/MainWindow.cpp" line="28792"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>Nástroj pro opravy %1 není k dispozici.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5217"/>
-        <location filename="../src/MainWindow.cpp" line="28772"/>
+        <location filename="../src/MainWindow.cpp" line="28797"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>Nástroj pro opravy %1 má neznámé nebo nedostupné diagnostické důkazy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5224"/>
-        <location filename="../src/MainWindow.cpp" line="28775"/>
+        <location filename="../src/MainWindow.cpp" line="28800"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>Žádný důkaz o schopnosti opravného nástroje %1 ve zvoleném rozsahu. Nejdřív proveďte diagnostiku.</translation>
     </message>
@@ -7090,7 +7090,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6821"/>
-        <location filename="../src/MainWindow.cpp" line="25443"/>
+        <location filename="../src/MainWindow.cpp" line="25468"/>
         <source>OK</source>
         <translation>Dobře.</translation>
     </message>
@@ -7812,148 +7812,153 @@ Projděte záznamy o výsledku.</translation>
         <translation>Připravený rollback snímku /home — %1 se projeví při příštím restartu (předchozí subvolume /home zůstává jako bod vrácení).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24378"/>
+        <location filename="../src/MainWindow.cpp" line="24391"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>Refreshed running-host snímek důkaz dokazuje, že připravený návrat byl již obrácen, zatuchlé restartování připomínka a jeho banner byl vymazán.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25075"/>
+        <location filename="../src/MainWindow.cpp" line="24403"/>
+        <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the stale home-rollback reminder, its banner and its staged record were cleared.</source>
+        <translation>Refreshed running-host snímek důkaz dokazuje, že připravený home návrat byl již obrácen, zatuchlé home-rollback připomínka, jeho banner a jeho připravený záznam byly vymazány.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="25100"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>Nebyl zjištěn žádný připravený Running-host /home rollback; nic se nezměnilo, a zatuchlý home-rollback připomínka a jeho banner byl vymazán.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25149"/>
+        <location filename="../src/MainWindow.cpp" line="25174"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>Nebyl zjištěn žádný připravený servisní terč /home, nic se nezměnilo a zatuchlý banner byl vyčištěn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26603"/>
+        <location filename="../src/MainWindow.cpp" line="26628"/>
         <source>Installed</source>
         <translation>Instalováno</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26985"/>
-        <location filename="../src/MainWindow.cpp" line="27027"/>
+        <location filename="../src/MainWindow.cpp" line="27010"/>
+        <location filename="../src/MainWindow.cpp" line="27052"/>
         <source>Enable snapshot configuration</source>
         <translation>Povolit nastavení snímku</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26989"/>
+        <location filename="../src/MainWindow.cpp" line="27014"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>Povolit nastavení snímku na spuštěném hostiteli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27000"/>
-        <location filename="../src/MainWindow.cpp" line="27011"/>
-        <location filename="../src/MainWindow.cpp" line="27042"/>
-        <location filename="../src/MainWindow.cpp" line="27053"/>
+        <location filename="../src/MainWindow.cpp" line="27025"/>
+        <location filename="../src/MainWindow.cpp" line="27036"/>
+        <location filename="../src/MainWindow.cpp" line="27067"/>
+        <location filename="../src/MainWindow.cpp" line="27078"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Povolit výstup nastavení snímku
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27002"/>
-        <location filename="../src/MainWindow.cpp" line="27044"/>
+        <location filename="../src/MainWindow.cpp" line="27027"/>
+        <location filename="../src/MainWindow.cpp" line="27069"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Povolit nastavení snímku selhalo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27003"/>
-        <location filename="../src/MainWindow.cpp" line="27045"/>
+        <location filename="../src/MainWindow.cpp" line="27028"/>
+        <location filename="../src/MainWindow.cpp" line="27070"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Vytváření hlídané fotografie selhalo. Prohlédněte si zachycený pomocný výstup v logech.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27031"/>
+        <location filename="../src/MainWindow.cpp" line="27056"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>Povolit nastavení snímku pro cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27089"/>
+        <location filename="../src/MainWindow.cpp" line="27114"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Konfigurace snímku byla odmítnuta; na běžícím hostiteli se nic nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27090"/>
+        <location filename="../src/MainWindow.cpp" line="27115"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Konfigurace snímku byla odmítnuta; v cíli opravy se nic nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27096"/>
+        <location filename="../src/MainWindow.cpp" line="27121"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Konfigurace kořene Snapper již existuje na spuštěném hostiteli; nebyly provedeny žádné změny. Důkazy o způsobilosti jsou přehodnoceny, takže řádek Boot schopnosti odráží současný stav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27097"/>
+        <location filename="../src/MainWindow.cpp" line="27122"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Konfigurace kořene Snapper již existuje v cíli opravy; nebyly provedeny žádné změny. Důkazy o způsobilosti jsou přehodnoceny, takže řádek Boot schopnosti odráží současný stav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27280"/>
-        <location filename="../src/MainWindow.cpp" line="27289"/>
+        <location filename="../src/MainWindow.cpp" line="27305"/>
+        <location filename="../src/MainWindow.cpp" line="27314"/>
         <source>Enable</source>
         <translation>Povolit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29080"/>
+        <location filename="../src/MainWindow.cpp" line="29105"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI nářadí</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29082"/>
+        <location filename="../src/MainWindow.cpp" line="29107"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI stavitel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29084"/>
-        <location filename="../src/MainWindow.cpp" line="29102"/>
+        <location filename="../src/MainWindow.cpp" line="29109"/>
+        <location filename="../src/MainWindow.cpp" line="29127"/>
         <source>GRUB installation tooling</source>
         <translation>Zařízení GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29086"/>
-        <location filename="../src/MainWindow.cpp" line="29106"/>
+        <location filename="../src/MainWindow.cpp" line="29111"/>
+        <location filename="../src/MainWindow.cpp" line="29131"/>
         <source>GRUB configuration tooling</source>
         <translation>Konfigurační nástroje GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29094"/>
+        <location filename="../src/MainWindow.cpp" line="29119"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29096"/>
+        <location filename="../src/MainWindow.cpp" line="29121"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29098"/>
+        <location filename="../src/MainWindow.cpp" line="29123"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29100"/>
+        <location filename="../src/MainWindow.cpp" line="29125"/>
         <source>initramfs-tools</source>
         <translation>initramfs-tools</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29104"/>
+        <location filename="../src/MainWindow.cpp" line="29129"/>
         <source>boot-stack prerequisite</source>
         <translation>boot-stack předpoklad</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29137"/>
+        <location filename="../src/MainWindow.cpp" line="29162"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Chybějící %1: nainstalujte odpovídající balíček (balíky) %2 z tabulky Boot schopností.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29144"/>
+        <location filename="../src/MainWindow.cpp" line="29169"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Chybějící %1: nainstalujte odpovídající balíček z tabulky Boot schopnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30008"/>
+        <location filename="../src/MainWindow.cpp" line="30033"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>- plán byl na vaši žádost zastaven; fáze, které ohlásily změny před zastavením zůstávají v platnosti.</translation>
     </message>
@@ -7962,12 +7967,12 @@ Projděte záznamy o výsledku.</translation>
         <translation type="vanished">Projděte relaci řízenou důkazy pro opravu grafického přihlášení: obnovte výchozího správce přihlášení (odvozeného z důkazů nainstalovaných balíčků, nikdy pevně zakódovanou mapu) nebo přepněte na jiného správce za potvrzením, které přepnutí pojmenuje, každý krok je zde znovu ověřen. Pokud zavádění očekává výzvu k odemknutí disku, opraví se směrování konzoly, aby výzva zůstala viditelná; pomocník nikdy sám nespouští grafickou relaci.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37420"/>
+        <location filename="../src/MainWindow.cpp" line="37445"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Detekovaný backend GDM (pojmenování Fedora): konfigurace v /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37423"/>
+        <location filename="../src/MainWindow.cpp" line="37448"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Detekovaný backend GDM3: konfigurace v /etc/gdm3/daemon.conf.</translation>
     </message>
@@ -7976,52 +7981,52 @@ Projděte záznamy o výsledku.</translation>
         <translation type="vanished">S OpenRC se obnoví výchozí symbolický odkaz runlevel bez spuštění správce.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37448"/>
+        <location filename="../src/MainWindow.cpp" line="37473"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Projděte interaktivním sezením řízeným důkazy pro opravu ovladače GPU; menu se přizpůsobí diagnostickým důkazům, každý hlídaný krok je znovu ověřen v tomto okně před další volbou a jeden-boot nomoodeset pack udržuje konzoli dosažitelnou na rozbitém ovladači.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37458"/>
+        <location filename="../src/MainWindow.cpp" line="37483"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Projděte interaktivní relaci, která se řídí důkazy pro opravu vstupu klávesnice, myši a touchpad; menu se přizpůsobí diagnostickým důkazům, každá akce je znovu ověřena v tomto okně před další volbou a hlídané kroky pokrývají ovladače, moduly, firmware, černé listy, nouzový režim HID a klávesové moduly initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37469"/>
+        <location filename="../src/MainWindow.cpp" line="37494"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Procházka důkaz-řízené interaktivní relaci opravit síť stack; menu se přizpůsobí diagnostickým důkazům, každá akce je znovu ověřena v tomto okně před další volbou, a hlídané kroky pokrývají ovladače, moduly, firmware, černé listy, initramfs NIC moduly, adresování, trasy a DNS. Živé změny konektivity se nikdy nedotknou rozhraní držícího výchozí trasu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37491"/>
+        <location filename="../src/MainWindow.cpp" line="37516"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Opravte zaváděcí cestu pomocí hlídaného instalátoru nebo nástroje dodavatele detekovaného backendu; obnoví se jedna ověřená položka výchozího zavaděče a zachovají se položky firmwaru a BootOrder ostatních ESP.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37494"/>
+        <location filename="../src/MainWindow.cpp" line="37519"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>UKI dodavatele (např. nástroj TUXEDO TUX.EFI): znovu sestaven nebo znovu zaregistrován prostřednictvím svého oficiálního nástroje.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37497"/>
+        <location filename="../src/MainWindow.cpp" line="37522"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: opravuje zaváděcí kód v rozložení BIOS a ponechává /boot/grub2/grub.cfg a položky BLS nedotčené.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37500"/>
+        <location filename="../src/MainWindow.cpp" line="37525"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: opraveno prostřednictvím konfigurace a zaváděcího kódu, nikdy přes EFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37503"/>
+        <location filename="../src/MainWindow.cpp" line="37528"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: hlídaný grub-install na ověřené ESP; obnoví jednu ověřenou položku zavaděče dodavatele, pokud instalátor zapisuje pouze soubory.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37508"/>
+        <location filename="../src/MainWindow.cpp" line="37533"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>Neúspěšná instalace obnoví zálohu ESP; nesouvisející položky na jiných discích se nikdy neodstraňují.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37540"/>
+        <location filename="../src/MainWindow.cpp" line="37565"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Zkontrolujte, zda běžící hostitel nebo vybraný opravárenský systém root, /boot, ESP a /home souborové systémy nejprve pouze pro čtení, pak opravte pouze zařízení, která hlásila chyby pomocí svých zjištěných domácích kontrolních nástrojů, každý výsledek hlášen zpět v tomto okně. Offline opravy odmítá stále instalované souborové systémy, běží hostitelský kořen není nikdy offline, a nepodporované souborové systémy jsou hlášeny spíše než hádat.</translation>
     </message>
@@ -8038,27 +8043,27 @@ Projděte záznamy o výsledku.</translation>
         <translation type="vanished">Projděte si chybnou domácí opravu s forenzními důkazy na obrazovce: každý účet, jehož domovský adresář chybí, je znovu vytvořen z kostry šablony rozsahu se správným vlastnictvím, nebo získané z osvědčeného záložního zdroje (domácí snímek nebo vrátit zpět bod), když existuje. Nic není vytvořeno nebo kopírováno, dokud nepotvrdíte přesnou změnu, a Boot Bitch rollback doložen jako příčinné cesty k domovu rollback místo slepé re-create.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37582"/>
+        <location filename="../src/MainWindow.cpp" line="37607"/>
         <source>Repair Missing Homes</source>
         <translation>Oprava chybějících domovů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37721"/>
+        <location filename="../src/MainWindow.cpp" line="37746"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Procházka znovu vytvořit nebo obnovit chybějící uživatelské domy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39189"/>
+        <location filename="../src/MainWindow.cpp" line="39214"/>
         <source>Reboot required</source>
         <translation>Restartovat nutné</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39190"/>
+        <location filename="../src/MainWindow.cpp" line="39215"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Restartovat potřebné pro dokončení změny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39191"/>
+        <location filename="../src/MainWindow.cpp" line="39216"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8071,27 +8076,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v práci a restartovat ručně.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39571"/>
+        <location filename="../src/MainWindow.cpp" line="39596"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Uživatelské účty odmítnuty: nejprve spusťte diagnostiku %1 (žádný důkaz o zachování životního prostředí).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39573"/>
+        <location filename="../src/MainWindow.cpp" line="39598"/>
         <source>User accounts repair unavailable</source>
         <translation>Uživatelské účty nejsou k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39573"/>
+        <location filename="../src/MainWindow.cpp" line="39598"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Spusťte %1 diagnostiku před zahájením opravy uživatelských účtů.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39739"/>
+        <location filename="../src/MainWindow.cpp" line="39764"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Kompletní plán oprav skončil se selháním. Zkontrolujte per-stage výsledky (%1) v logech, pak zavřete toto okno.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39741"/>
+        <location filename="../src/MainWindow.cpp" line="39766"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Kompletní plán oprav skončil. Zkontrolujte per-stage výsledky (%1) v logech, pak zavřete toto okno.</translation>
     </message>
@@ -8116,8 +8121,8 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8759"/>
-        <location filename="../src/MainWindow.cpp" line="36636"/>
-        <location filename="../src/MainWindow.cpp" line="40151"/>
+        <location filename="../src/MainWindow.cpp" line="36661"/>
+        <location filename="../src/MainWindow.cpp" line="40176"/>
         <source>Repair file system errors</source>
         <translation>Opravit chyby v systému souborů</translation>
     </message>
@@ -8240,8 +8245,8 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10585"/>
-        <location filename="../src/MainWindow.cpp" line="37444"/>
-        <location filename="../src/MainWindow.cpp" line="39476"/>
+        <location filename="../src/MainWindow.cpp" line="37469"/>
+        <location filename="../src/MainWindow.cpp" line="39501"/>
         <source>GPU driver repair</source>
         <translation>Oprava ovladače GPU</translation>
     </message>
@@ -8260,8 +8265,8 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
         <location filename="../src/MainWindow.cpp" line="12306"/>
         <location filename="../src/MainWindow.cpp" line="12345"/>
         <location filename="../src/MainWindow.cpp" line="12527"/>
-        <location filename="../src/MainWindow.cpp" line="27906"/>
-        <location filename="../src/MainWindow.cpp" line="27918"/>
+        <location filename="../src/MainWindow.cpp" line="27931"/>
+        <location filename="../src/MainWindow.cpp" line="27943"/>
         <source>running-host</source>
         <translation>running-host</translation>
     </message>
@@ -8339,7 +8344,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
         <translation>Spuštění privilegovaných změn v zavádění firmwaru na %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30542"/>
+        <location filename="../src/MainWindow.cpp" line="30567"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Záznamy o spuštění firmwaru byly změněny akcí Uložit. Ztuhlé diagnostické sekce: %1. Před další opravou budou automaticky regenerovány.</translation>
     </message>
@@ -8350,8 +8355,8 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10593"/>
-        <location filename="../src/MainWindow.cpp" line="37578"/>
-        <location filename="../src/MainWindow.cpp" line="39584"/>
+        <location filename="../src/MainWindow.cpp" line="37603"/>
+        <location filename="../src/MainWindow.cpp" line="39609"/>
         <source>Missing home repair</source>
         <translation>Chybějící oprava domu</translation>
     </message>
@@ -8406,8 +8411,8 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13891"/>
-        <location filename="../src/MainWindow.cpp" line="26078"/>
-        <location filename="../src/MainWindow.cpp" line="26105"/>
+        <location filename="../src/MainWindow.cpp" line="26103"/>
+        <location filename="../src/MainWindow.cpp" line="26130"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Spusťte příkaz uvnitř vybraného opravárenského systému jako root (sudo není potřeba). Příkazy jsou popraveny jeden po druhém v čerstvém jádru. Když se příkaz zeptá na otázku, objeví se inline ve výstupním okně a vy na ni odpovíte v odpovědi pod výstupem; zrušení (nebo ponechání odpovědi prázdné) zastaví příkaz. Non-interaktivní vlajky, jako je aktualizace dnf -y nebo apt-get -y upgrade i nadále doporučeno pro bezobslužné běhy. Výstup je uložen v tomto okně a v protokolu aplikace.</translation>
     </message>
@@ -8418,8 +8423,8 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14108"/>
-        <location filename="../src/MainWindow.cpp" line="25237"/>
-        <location filename="../src/MainWindow.cpp" line="25315"/>
+        <location filename="../src/MainWindow.cpp" line="25262"/>
+        <location filename="../src/MainWindow.cpp" line="25340"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>Projděte složky opraveného systému pouze pro čtení a nastavte zvolenou složku.</translation>
     </message>
@@ -8507,7 +8512,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15906"/>
-        <location filename="../src/MainWindow.cpp" line="38853"/>
+        <location filename="../src/MainWindow.cpp" line="38878"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Laskavý pomocník nevrátil žádný diagnostický výstup.</translation>
     </message>
@@ -8518,12 +8523,12 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15952"/>
-        <location filename="../src/MainWindow.cpp" line="30263"/>
-        <location filename="../src/MainWindow.cpp" line="30274"/>
-        <location filename="../src/MainWindow.cpp" line="30444"/>
-        <location filename="../src/MainWindow.cpp" line="39788"/>
-        <location filename="../src/MainWindow.cpp" line="40101"/>
-        <location filename="../src/MainWindow.cpp" line="40297"/>
+        <location filename="../src/MainWindow.cpp" line="30288"/>
+        <location filename="../src/MainWindow.cpp" line="30299"/>
+        <location filename="../src/MainWindow.cpp" line="30469"/>
+        <location filename="../src/MainWindow.cpp" line="39813"/>
+        <location filename="../src/MainWindow.cpp" line="40126"/>
+        <location filename="../src/MainWindow.cpp" line="40322"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Nebyly zjištěny žádné systémové změny; cachovaná diagnostika zůstává v platnosti.</translation>
     </message>
@@ -8626,7 +8631,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19463"/>
-        <location filename="../src/MainWindow.cpp" line="30490"/>
+        <location filename="../src/MainWindow.cpp" line="30515"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>zrušená oprava ohlásila změnu před zrušením. Ztuhlé diagnostické sekce: %1. Před další opravou budou automaticky regenerovány.</translation>
     </message>
@@ -8927,234 +8932,234 @@ Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit).</translat
         <translation>Předchozí running-host rollback nabyl účinku při startu %1; reboot připomínka byla odstraněna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24427"/>
+        <location filename="../src/MainWindow.cpp" line="24452"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>Rollback Snapshotu připraven — cíl opravy spustí Snapshot %1 při příštím spuštění (předchozí root je zachován jako bod vrácení).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24546"/>
+        <location filename="../src/MainWindow.cpp" line="24571"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Running-host reboot zrušen při druhém potvrzení, připravený návrat zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24578"/>
+        <location filename="../src/MainWindow.cpp" line="24603"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>Running-host restart naplánován privilegovaným pomocníkem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24583"/>
+        <location filename="../src/MainWindow.cpp" line="24608"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>Running-host reboot nebyl naplánován; připravený návrat a jeho připomenutí zůstávají v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25236"/>
-        <location filename="../src/MainWindow.cpp" line="25314"/>
-        <location filename="../src/MainWindow.cpp" line="25762"/>
+        <location filename="../src/MainWindow.cpp" line="25261"/>
+        <location filename="../src/MainWindow.cpp" line="25339"/>
+        <location filename="../src/MainWindow.cpp" line="25787"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>Před výběrem zdrojové složky v systému zvolte opravárenský disk v systému.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25278"/>
-        <location filename="../src/MainWindow.cpp" line="25906"/>
+        <location filename="../src/MainWindow.cpp" line="25303"/>
+        <location filename="../src/MainWindow.cpp" line="25931"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>Diagnostický běh pro tento rozsah stále probíhá; kopie souboru se automaticky odemyká, když běh dokončí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25368"/>
+        <location filename="../src/MainWindow.cpp" line="25393"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Stagovaná oprava → Místo určení hostitele: %1. Žádná kopie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25468"/>
+        <location filename="../src/MainWindow.cpp" line="25493"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Místo určení: %1. Žádná kopie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25807"/>
+        <location filename="../src/MainWindow.cpp" line="25832"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Přidána cesta k opravě souboru → Hostitel: %1. Žádná kopie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25823"/>
+        <location filename="../src/MainWindow.cpp" line="25848"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Přidal se soubor (soubory) pro hosty %1 do seznamu aktualizací Host →. Žádná kopie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25774"/>
-        <location filename="../src/MainWindow.cpp" line="25857"/>
+        <location filename="../src/MainWindow.cpp" line="25799"/>
+        <location filename="../src/MainWindow.cpp" line="25882"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Přidána oprava-systém cesta složky do seznamu Opravy → Hostitel: %1. Žádná kopie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25870"/>
+        <location filename="../src/MainWindow.cpp" line="25895"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Přidána složka Host → Opravy sestavy seznam: %1. Žádná kopie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26291"/>
+        <location filename="../src/MainWindow.cpp" line="26316"/>
         <source>[running…]</source>
         <translation>[Running…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26307"/>
+        <location filename="../src/MainWindow.cpp" line="26332"/>
         <source>[exit 0]</source>
         <translation>[Východ 0]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26329"/>
+        <location filename="../src/MainWindow.cpp" line="26354"/>
         <source>[command failed]</source>
         <translation>[Příkaz selhal]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26333"/>
+        <location filename="../src/MainWindow.cpp" line="26358"/>
         <source>(no command output)</source>
         <translation>(bez příkazového výstupu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26338"/>
+        <location filename="../src/MainWindow.cpp" line="26363"/>
         <source>%1 output</source>
         <translation>Výstup %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26348"/>
+        <location filename="../src/MainWindow.cpp" line="26373"/>
         <source>%1 command completed: %2</source>
         <translation>Příkaz %1 dokončen: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26352"/>
+        <location filename="../src/MainWindow.cpp" line="26377"/>
         <source>%1 command failed: %2</source>
         <translation>Příkaz %1 selhal: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26390"/>
+        <location filename="../src/MainWindow.cpp" line="26415"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>Změna metadat úložiště %1 akceptovaná pro %2; jednou se znovu pokouším o získání:: AllowReleaseInfoChange = true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26395"/>
+        <location filename="../src/MainWindow.cpp" line="26420"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>Změna metadat úložiště %1 pro %2 nebyla přijata; původní selhání platí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26426"/>
+        <location filename="../src/MainWindow.cpp" line="26451"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>Příkaz Host Shell neprovedl žádnou diagnostickou změnu souborového systému; cachovaná diagnostika hostitele zůstává použitelná.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26427"/>
+        <location filename="../src/MainWindow.cpp" line="26452"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Příkaz Chroot Shell neprovedl žádnou diagnostickou změnu souborového systému; cachovaná diagnostika zůstává použitelná.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26443"/>
+        <location filename="../src/MainWindow.cpp" line="26468"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Příkaz Host Shell byl zrušen poté, co oznámil změnu systému souborů; postižené diagnostické sekce cached hostitele byly zrušeny zrušenou cestou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26444"/>
+        <location filename="../src/MainWindow.cpp" line="26469"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Příkaz Chroot Shell byl zrušen poté, co nahlásil změnu systému souborů; postižené diagnostické sekce byly zrušenou cestou zrušeny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26446"/>
+        <location filename="../src/MainWindow.cpp" line="26471"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Příkaz Host Shell byl zrušen předtím, než nahlásil změnu souborového systému; cachovaná diagnostika hostitele zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26447"/>
+        <location filename="../src/MainWindow.cpp" line="26472"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Příkaz Chroot Shell byl zrušen předtím, než nahlásil změnu souborového systému; cached diagnostics zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26500"/>
+        <location filename="../src/MainWindow.cpp" line="26525"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>Spouštím náhled na kopírování souboru (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26574"/>
+        <location filename="../src/MainWindow.cpp" line="26599"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>Spuštění ověřené kopie souboru (%1) na %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26645"/>
+        <location filename="../src/MainWindow.cpp" line="26670"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Spusťte diagnostiku hostitele v Host Údržba zalidnit tuto tabulku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26649"/>
+        <location filename="../src/MainWindow.cpp" line="26674"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>K vybranému cíli nepatří žádná cached diagnostika. Nejdřív spusťte diagnostiku cíle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26656"/>
+        <location filename="../src/MainWindow.cpp" line="26681"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Spusťte pouze diagnostiku cíle, abyste zalidnili tento stůl.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26677"/>
+        <location filename="../src/MainWindow.cpp" line="26702"/>
         <source>No capability evidence cached</source>
         <translation>Žádný důkaz o způsobilosti není uložen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26797"/>
+        <location filename="../src/MainWindow.cpp" line="26822"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>Důkazy o schopnosti hostitele získané z cached running-host diagnostiky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30756"/>
+        <location filename="../src/MainWindow.cpp" line="30781"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Balíček &apos;%1&apos; byl již nainstalován na spuštěném hostiteli; nebyly provedeny žádné změny balíku. Důkazy o způsobilosti jsou přehodnoceny, takže řádek Boot schopnosti odráží současný stav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30757"/>
+        <location filename="../src/MainWindow.cpp" line="30782"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Balíček &apos;%1&apos; byl již nainstalován do cíle opravy; nebyly provedeny žádné změny. Důkazy o způsobilosti jsou přehodnoceny, takže řádek Boot schopnosti odráží současný stav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26830"/>
-        <location filename="../src/MainWindow.cpp" line="26905"/>
-        <location filename="../src/MainWindow.cpp" line="27280"/>
+        <location filename="../src/MainWindow.cpp" line="26855"/>
+        <location filename="../src/MainWindow.cpp" line="26930"/>
+        <location filename="../src/MainWindow.cpp" line="27305"/>
         <source>Install</source>
         <translation>Instalovat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27317"/>
+        <location filename="../src/MainWindow.cpp" line="27342"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>Nainstalujte %1 do vybraného cíle opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26824"/>
-        <location filename="../src/MainWindow.cpp" line="27024"/>
-        <location filename="../src/MainWindow.cpp" line="27175"/>
+        <location filename="../src/MainWindow.cpp" line="26849"/>
+        <location filename="../src/MainWindow.cpp" line="27049"/>
+        <location filename="../src/MainWindow.cpp" line="27200"/>
         <source>Repair target required</source>
         <translation>Požadovaný cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26828"/>
+        <location filename="../src/MainWindow.cpp" line="26853"/>
         <source>Install into repair target</source>
         <translation>Nainstalovat do cíle opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
+        <location filename="../src/MainWindow.cpp" line="26854"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Nainstalovat balíček &apos;%1&apos; do vybraného cíle opravy přes střežený backend balíčku? To upravuje cíl opravy a znehodnocuje cached diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26834"/>
-        <location filename="../src/MainWindow.cpp" line="26909"/>
+        <location filename="../src/MainWindow.cpp" line="26859"/>
+        <location filename="../src/MainWindow.cpp" line="26934"/>
         <source>Install %1</source>
         <translation>Nainstalovat %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26845"/>
+        <location filename="../src/MainWindow.cpp" line="26870"/>
         <source>Install %1 into the repair target</source>
         <translation>Nainstalujte %1 do cíle opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26862"/>
-        <location filename="../src/MainWindow.cpp" line="26875"/>
-        <location filename="../src/MainWindow.cpp" line="26937"/>
-        <location filename="../src/MainWindow.cpp" line="26950"/>
+        <location filename="../src/MainWindow.cpp" line="26887"/>
+        <location filename="../src/MainWindow.cpp" line="26900"/>
+        <location filename="../src/MainWindow.cpp" line="26962"/>
+        <location filename="../src/MainWindow.cpp" line="26975"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9163,223 +9168,223 @@ Balení: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26864"/>
-        <location filename="../src/MainWindow.cpp" line="26939"/>
+        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26964"/>
         <source>Install failed</source>
         <translation>Instalace selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26864"/>
-        <location filename="../src/MainWindow.cpp" line="26939"/>
+        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26964"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Zabezpečená instalace balíčku selhala. Prohlédněte si zachycený pomocný výstup v logech.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27848"/>
+        <location filename="../src/MainWindow.cpp" line="27873"/>
         <source>Running Host diagnostics</source>
         <translation>Provoz diagnostiky hostitelů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27849"/>
+        <location filename="../src/MainWindow.cpp" line="27874"/>
         <source>Running Host diagnostic</source>
         <translation>Diagnostika spuštěného hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27852"/>
+        <location filename="../src/MainWindow.cpp" line="27877"/>
         <source>Running Target diagnostics</source>
         <translation>Diagnostika cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27853"/>
+        <location filename="../src/MainWindow.cpp" line="27878"/>
         <source>Running Target diagnostic</source>
         <translation>Diagnostika cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28905"/>
-        <location filename="../src/MainWindow.cpp" line="28928"/>
-        <location filename="../src/MainWindow.cpp" line="28929"/>
-        <location filename="../src/MainWindow.cpp" line="37263"/>
-        <location filename="../src/MainWindow.cpp" line="37265"/>
-        <location filename="../src/MainWindow.cpp" line="37651"/>
-        <location filename="../src/MainWindow.cpp" line="37664"/>
-        <location filename="../src/MainWindow.cpp" line="39458"/>
-        <location filename="../src/MainWindow.cpp" line="39460"/>
-        <location filename="../src/MainWindow.cpp" line="39489"/>
-        <location filename="../src/MainWindow.cpp" line="39491"/>
-        <location filename="../src/MainWindow.cpp" line="39512"/>
+        <location filename="../src/MainWindow.cpp" line="28930"/>
+        <location filename="../src/MainWindow.cpp" line="28953"/>
+        <location filename="../src/MainWindow.cpp" line="28954"/>
+        <location filename="../src/MainWindow.cpp" line="37288"/>
+        <location filename="../src/MainWindow.cpp" line="37290"/>
+        <location filename="../src/MainWindow.cpp" line="37676"/>
+        <location filename="../src/MainWindow.cpp" line="37689"/>
+        <location filename="../src/MainWindow.cpp" line="39483"/>
+        <location filename="../src/MainWindow.cpp" line="39485"/>
         <location filename="../src/MainWindow.cpp" line="39514"/>
+        <location filename="../src/MainWindow.cpp" line="39516"/>
+        <location filename="../src/MainWindow.cpp" line="39537"/>
         <location filename="../src/MainWindow.cpp" line="39539"/>
-        <location filename="../src/MainWindow.cpp" line="39541"/>
-        <location filename="../src/MainWindow.cpp" line="39571"/>
-        <location filename="../src/MainWindow.cpp" line="39573"/>
+        <location filename="../src/MainWindow.cpp" line="39564"/>
+        <location filename="../src/MainWindow.cpp" line="39566"/>
+        <location filename="../src/MainWindow.cpp" line="39596"/>
+        <location filename="../src/MainWindow.cpp" line="39598"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29010"/>
+        <location filename="../src/MainWindow.cpp" line="29035"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Chybějící module-build systém (%1): nainstalujte %2 balíček z tabulky Boot schopností.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29041"/>
+        <location filename="../src/MainWindow.cpp" line="29066"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Chybějící jader stavět strom: nainstalujte odpovídající %1 balíček pro toto jádro.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29051"/>
+        <location filename="../src/MainWindow.cpp" line="29076"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Chybějící %1: nainstalujte balíček %2 z tabulky Boot schopností.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32642"/>
+        <location filename="../src/MainWindow.cpp" line="32667"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Vyčistit akční registr a cached diagnostiky?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32643"/>
+        <location filename="../src/MainWindow.cpp" line="32668"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>Také bude vymazána cacheova diagnostika a opravárenské nástroje budou vyřazeny, dokud nebude obnovena diagnostika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32668"/>
+        <location filename="../src/MainWindow.cpp" line="32693"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Zachycená diagnostika vymazána; opravné nástroje jsou zakázány, dokud se neobnoví diagnostika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33029"/>
+        <location filename="../src/MainWindow.cpp" line="33054"/>
         <source>Rebuild akmods modules</source>
         <translation>Přestavět moduly akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33041"/>
+        <location filename="../src/MainWindow.cpp" line="33066"/>
         <source>Rebuild akmods</source>
         <translation>Přestavět akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33044"/>
+        <location filename="../src/MainWindow.cpp" line="33069"/>
         <source>Rebuild AKMS</source>
         <translation>Přestavět AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36866"/>
-        <location filename="../src/MainWindow.cpp" line="36868"/>
-        <location filename="../src/MainWindow.cpp" line="36873"/>
-        <location filename="../src/MainWindow.cpp" line="36875"/>
-        <location filename="../src/MainWindow.cpp" line="37452"/>
-        <location filename="../src/MainWindow.cpp" line="37462"/>
-        <location filename="../src/MainWindow.cpp" line="37474"/>
-        <location filename="../src/MainWindow.cpp" line="37584"/>
-        <location filename="../src/MainWindow.cpp" line="37593"/>
+        <location filename="../src/MainWindow.cpp" line="36891"/>
+        <location filename="../src/MainWindow.cpp" line="36893"/>
+        <location filename="../src/MainWindow.cpp" line="36898"/>
+        <location filename="../src/MainWindow.cpp" line="36900"/>
+        <location filename="../src/MainWindow.cpp" line="37477"/>
+        <location filename="../src/MainWindow.cpp" line="37487"/>
+        <location filename="../src/MainWindow.cpp" line="37499"/>
+        <location filename="../src/MainWindow.cpp" line="37609"/>
+        <location filename="../src/MainWindow.cpp" line="37618"/>
         <source>Interactive tool — run individually</source>
         <translation>Interaktivní nástroj - spustit individuálně</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37053"/>
+        <location filename="../src/MainWindow.cpp" line="37078"/>
         <source>Running kernel: %1.</source>
         <translation>Běžící jádro: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37056"/>
+        <location filename="../src/MainWindow.cpp" line="37081"/>
         <source>Newest installed kernel: %1.</source>
         <translation>Nejnovější instalované jádro: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37072"/>
+        <location filename="../src/MainWindow.cpp" line="37097"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Poslední úložiště jádra: %1 (novější než nainstalovaný nejnovější).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37076"/>
+        <location filename="../src/MainWindow.cpp" line="37101"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Nejsou instalována žádná nahrazovaná (starší) jádra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37078"/>
+        <location filename="../src/MainWindow.cpp" line="37103"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Nahrazené jádra k odstranění: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37091"/>
+        <location filename="../src/MainWindow.cpp" line="37116"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>Přibližně %1 MB bude obnoveno.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37111"/>
+        <location filename="../src/MainWindow.cpp" line="37136"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Chybějící záhlaví (poslední jádro nemá odpovídající záhlaví): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37119"/>
+        <location filename="../src/MainWindow.cpp" line="37144"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Součásti osiřelého jádra (bez vlastnického balíčku): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37123"/>
+        <location filename="../src/MainWindow.cpp" line="37148"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Podpora pro stavbu osiřelého jádra (jádro je pryč): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37127"/>
+        <location filename="../src/MainWindow.cpp" line="37152"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Nekompletní jádra (instalovaný balíček bez jeho on-diskových souborů): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37212"/>
+        <location filename="../src/MainWindow.cpp" line="37237"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>Odstranit nejstarší / nahrazované jádro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37216"/>
+        <location filename="../src/MainWindow.cpp" line="37241"/>
         <source>Remove newest kernel</source>
         <translation>Odstranit nejnovější jádro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37220"/>
+        <location filename="../src/MainWindow.cpp" line="37245"/>
         <source>Remove orphaned headers</source>
         <translation>Odstranit osiřelé hlavičky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37224"/>
+        <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Remove orphaned kernel components</source>
         <translation>Odstranit komponenty osiřelého jádra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37232"/>
+        <location filename="../src/MainWindow.cpp" line="37257"/>
         <source>Install missing headers</source>
         <translation>Nainstalovat chybějící hlavičky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37236"/>
+        <location filename="../src/MainWindow.cpp" line="37261"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Znovu nainstalovat / dokončit jádro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37240"/>
+        <location filename="../src/MainWindow.cpp" line="37265"/>
         <source>Install repository-latest kernel</source>
         <translation>Nainstalovat repozitář - nejnovější jádro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37263"/>
+        <location filename="../src/MainWindow.cpp" line="37288"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Oprava jádra odmítla: nejprve spusťte diagnostiku %1 (žádný důkaz o krytém jádru).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37265"/>
+        <location filename="../src/MainWindow.cpp" line="37290"/>
         <source>Kernel repair unavailable</source>
         <translation>Oprava jádra není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37265"/>
+        <location filename="../src/MainWindow.cpp" line="37290"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Spusťte diagnostiku %1 před zahájením opravy jádra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37399"/>
+        <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Mapy přímo na Nastavení → Upgrade nainstalované balíky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37405"/>
+        <location filename="../src/MainWindow.cpp" line="37430"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Obnovit out-of-tree kernelové moduly pro jádra instalovaná v provozovaném hostitelském nebo zvoleném opravárenském systému pomocí detekovaného systému %1. Pomocník tuto akci odmítá, pokud není do vybraného systému nainstalován detekovaný building systém.</translation>
     </message>
@@ -9388,33 +9393,33 @@ Balení: %1
         <translation type="vanished">Sladte root s jeho zaváděcími artefakty po částečné aktualizaci nebo obnově snímku: ověřte mapper/crypttab, znovu sestavte initramfs obrazy nainstalovaných jader, opravte cestu zavaděče a znovu vygenerujte jeho konfiguraci, každý krok je zde znovu ověřen; oprava EFI / UKI již provedená v této relaci se znovu použije, zatímco ověřování mapper/crypttab a sladění initramfs stále běží. Jádra a nesouvisející zaváděcí položky se nikdy nemažou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37555"/>
+        <location filename="../src/MainWindow.cpp" line="37580"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Cíle Fedora BIOS regenerují pouze obrazy dracut a konfiguraci GRUB2; hlídaná přeinstalace zaváděcího kódu zůstává ve fázi GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37634"/>
-        <location filename="../src/MainWindow.cpp" line="37643"/>
-        <location filename="../src/MainWindow.cpp" line="37672"/>
+        <location filename="../src/MainWindow.cpp" line="37659"/>
+        <location filename="../src/MainWindow.cpp" line="37668"/>
+        <location filename="../src/MainWindow.cpp" line="37697"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Stav: nedostupný - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37666"/>
+        <location filename="../src/MainWindow.cpp" line="37691"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37699"/>
+        <location filename="../src/MainWindow.cpp" line="37724"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Rebudovat moduly %1 kernel.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37719"/>
+        <location filename="../src/MainWindow.cpp" line="37744"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Vyberte si z důkazů opravu jádra.</translation>
     </message>
@@ -9459,102 +9464,102 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <translation>Údržba hostitele je aktivní; pouze kopie souboru a chroot pobyt target-only.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25341"/>
+        <location filename="../src/MainWindow.cpp" line="25366"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Spusťte hlídaný rsync suchý-běh.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33593"/>
+        <location filename="../src/MainWindow.cpp" line="33618"/>
         <source>Entries from this window.</source>
         <translation>Záznamy z tohoto okna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36808"/>
+        <location filename="../src/MainWindow.cpp" line="36833"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Spusťte vybrané fáze pomocí cached diagnostiky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37437"/>
+        <location filename="../src/MainWindow.cpp" line="37462"/>
         <source>The runlevel link is restored.</source>
         <translation>Runlevel link je obnoven.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37450"/>
+        <location filename="../src/MainWindow.cpp" line="37475"/>
         <source>Repair GPU driver</source>
         <translation>Opravit GPU ovladač</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37687"/>
+        <location filename="../src/MainWindow.cpp" line="37712"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Spusťte Preflight pouze pro bezpečnost.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37689"/>
+        <location filename="../src/MainWindow.cpp" line="37714"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Zkontrolujte a opravte zjištěné souborové systémy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37691"/>
+        <location filename="../src/MainWindow.cpp" line="37716"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Kompletní přerušená konfigurace balíku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37693"/>
+        <location filename="../src/MainWindow.cpp" line="37718"/>
         <source>Repair broken package dependencies.</source>
         <translation>Oprava rozbitých závislostí na balení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37695"/>
+        <location filename="../src/MainWindow.cpp" line="37720"/>
         <source>Refresh package metadata.</source>
         <translation>Obnovit metadata balíčku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37697"/>
+        <location filename="../src/MainWindow.cpp" line="37722"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Simulovat a použít bezpečné upgrade balíčku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37701"/>
+        <location filename="../src/MainWindow.cpp" line="37726"/>
         <source>Restore the graphical login manager.</source>
         <translation>Obnovit grafický přihlašovací manažer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37709"/>
+        <location filename="../src/MainWindow.cpp" line="37734"/>
         <source>Rebuild initramfs images.</source>
         <translation>Přebudovat initramfs obrázky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37711"/>
+        <location filename="../src/MainWindow.cpp" line="37736"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Oprava zaváděcí cesty EFI / UKI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37713"/>
+        <location filename="../src/MainWindow.cpp" line="37738"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Obnovte konfiguraci GRUB2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37713"/>
+        <location filename="../src/MainWindow.cpp" line="37738"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Obnovte konfiguraci GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37715"/>
+        <location filename="../src/MainWindow.cpp" line="37740"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Obnovte konfiguraci extlinux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37717"/>
+        <location filename="../src/MainWindow.cpp" line="37742"/>
         <source>Reconcile the boot stack.</source>
         <translation>Uvolněte zásobník.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37723"/>
+        <location filename="../src/MainWindow.cpp" line="37748"/>
         <source>No repair workflow is registered.</source>
         <translation>Není registrován žádný pracovní postup opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37731"/>
+        <location filename="../src/MainWindow.cpp" line="37756"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Znovuje opravu bootloader této relace; mapper / crypttab a initramfs stále běží.</translation>
     </message>
@@ -9687,8 +9692,8 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="9207"/>
         <location filename="../src/MainWindow.cpp" line="13890"/>
-        <location filename="../src/MainWindow.cpp" line="26080"/>
-        <location filename="../src/MainWindow.cpp" line="26124"/>
+        <location filename="../src/MainWindow.cpp" line="26105"/>
+        <location filename="../src/MainWindow.cpp" line="26149"/>
         <source>Chroot Shell</source>
         <translation>Shell chroot</translation>
     </message>
@@ -9764,13 +9769,13 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9673"/>
-        <location filename="../src/MainWindow.cpp" line="35185"/>
+        <location filename="../src/MainWindow.cpp" line="35210"/>
         <source>Using Boot Bitch</source>
         <translation>Použití Boot Bitch</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9676"/>
-        <location filename="../src/MainWindow.cpp" line="35208"/>
+        <location filename="../src/MainWindow.cpp" line="35233"/>
         <source>About Boot Bitch</source>
         <translation>O Boot Bitch</translation>
     </message>
@@ -10022,11 +10027,11 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10096"/>
-        <location filename="../src/MainWindow.cpp" line="31022"/>
-        <location filename="../src/MainWindow.cpp" line="31135"/>
-        <location filename="../src/MainWindow.cpp" line="31222"/>
-        <location filename="../src/MainWindow.cpp" line="32053"/>
-        <location filename="../src/MainWindow.cpp" line="32115"/>
+        <location filename="../src/MainWindow.cpp" line="31047"/>
+        <location filename="../src/MainWindow.cpp" line="31160"/>
+        <location filename="../src/MainWindow.cpp" line="31247"/>
+        <location filename="../src/MainWindow.cpp" line="32078"/>
+        <location filename="../src/MainWindow.cpp" line="32140"/>
         <source>Run All</source>
         <translation>Spustit vše</translation>
     </message>
@@ -10052,20 +10057,20 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10181"/>
-        <location filename="../src/MainWindow.cpp" line="27459"/>
+        <location filename="../src/MainWindow.cpp" line="27484"/>
         <source>Select a diagnostic</source>
         <translation>Vyberte diagnostiku</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10193"/>
-        <location filename="../src/MainWindow.cpp" line="27460"/>
+        <location filename="../src/MainWindow.cpp" line="27485"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Vyberte si diagnostiku ze seznamu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10197"/>
-        <location filename="../src/MainWindow.cpp" line="25943"/>
-        <location filename="../src/MainWindow.cpp" line="38601"/>
+        <location filename="../src/MainWindow.cpp" line="25968"/>
+        <location filename="../src/MainWindow.cpp" line="38626"/>
         <source>Ready</source>
         <translation>Připraven</translation>
     </message>
@@ -10076,10 +10081,10 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10213"/>
-        <location filename="../src/MainWindow.cpp" line="27462"/>
-        <location filename="../src/MainWindow.cpp" line="27536"/>
-        <location filename="../src/MainWindow.cpp" line="27545"/>
-        <location filename="../src/MainWindow.cpp" line="27584"/>
+        <location filename="../src/MainWindow.cpp" line="27487"/>
+        <location filename="../src/MainWindow.cpp" line="27561"/>
+        <location filename="../src/MainWindow.cpp" line="27570"/>
+        <location filename="../src/MainWindow.cpp" line="27609"/>
         <source>Run Diagnostic</source>
         <translation>Diagnostika</translation>
     </message>
@@ -10111,7 +10116,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10431"/>
-        <location filename="../src/MainWindow.cpp" line="36733"/>
+        <location filename="../src/MainWindow.cpp" line="36758"/>
         <source>No stages selected</source>
         <translation>Není vybráno žádné stadium</translation>
     </message>
@@ -10127,7 +10132,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10462"/>
-        <location filename="../src/MainWindow.cpp" line="39637"/>
+        <location filename="../src/MainWindow.cpp" line="39662"/>
         <source>Run Full Repair</source>
         <translation>Kompletní oprava</translation>
     </message>
@@ -10143,79 +10148,79 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10530"/>
-        <location filename="../src/MainWindow.cpp" line="39599"/>
-        <location filename="../src/MainWindow.cpp" line="39699"/>
-        <location filename="../src/MainWindow.cpp" line="39713"/>
+        <location filename="../src/MainWindow.cpp" line="39624"/>
+        <location filename="../src/MainWindow.cpp" line="39724"/>
+        <location filename="../src/MainWindow.cpp" line="39738"/>
         <source>Full Repair</source>
         <translation>Úplné opravy</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10575"/>
-        <location filename="../src/MainWindow.cpp" line="37339"/>
+        <location filename="../src/MainWindow.cpp" line="37364"/>
         <source>Validate environment</source>
         <translation>Potvrdit prostředí</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10576"/>
-        <location filename="../src/MainWindow.cpp" line="37536"/>
-        <location filename="../src/MainWindow.cpp" line="40092"/>
-        <location filename="../src/MainWindow.cpp" line="40123"/>
+        <location filename="../src/MainWindow.cpp" line="37561"/>
+        <location filename="../src/MainWindow.cpp" line="40117"/>
+        <location filename="../src/MainWindow.cpp" line="40148"/>
         <source>File system repair</source>
         <translation>Oprava souborového systému</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10577"/>
-        <location filename="../src/MainWindow.cpp" line="37347"/>
-        <location filename="../src/MainWindow.cpp" line="39271"/>
+        <location filename="../src/MainWindow.cpp" line="37372"/>
+        <location filename="../src/MainWindow.cpp" line="39296"/>
         <source>Complete package configuration</source>
         <translation>Kompletní konfigurace balíku</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10578"/>
-        <location filename="../src/MainWindow.cpp" line="37354"/>
-        <location filename="../src/MainWindow.cpp" line="39275"/>
+        <location filename="../src/MainWindow.cpp" line="37379"/>
+        <location filename="../src/MainWindow.cpp" line="39300"/>
         <source>Repair broken dependencies</source>
         <translation>Opravy porušených závislostí</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10579"/>
         <location filename="../src/MainWindow.cpp" line="14656"/>
-        <location filename="../src/MainWindow.cpp" line="36639"/>
-        <location filename="../src/MainWindow.cpp" line="37365"/>
-        <location filename="../src/MainWindow.cpp" line="38444"/>
-        <location filename="../src/MainWindow.cpp" line="39279"/>
+        <location filename="../src/MainWindow.cpp" line="36664"/>
+        <location filename="../src/MainWindow.cpp" line="37390"/>
+        <location filename="../src/MainWindow.cpp" line="38469"/>
+        <location filename="../src/MainWindow.cpp" line="39304"/>
         <source>Refresh package metadata</source>
         <translation>Obnovit metadata balíčků</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10580"/>
-        <location filename="../src/MainWindow.cpp" line="36640"/>
-        <location filename="../src/MainWindow.cpp" line="37376"/>
-        <location filename="../src/MainWindow.cpp" line="39283"/>
+        <location filename="../src/MainWindow.cpp" line="36665"/>
+        <location filename="../src/MainWindow.cpp" line="37401"/>
+        <location filename="../src/MainWindow.cpp" line="39308"/>
         <source>Upgrade installed packages</source>
         <translation>Aktualizovat nainstalované balíky</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10583"/>
-        <location filename="../src/MainWindow.cpp" line="37476"/>
+        <location filename="../src/MainWindow.cpp" line="37501"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10589"/>
-        <location filename="../src/MainWindow.cpp" line="37488"/>
+        <location filename="../src/MainWindow.cpp" line="37513"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10591"/>
-        <location filename="../src/MainWindow.cpp" line="37529"/>
+        <location filename="../src/MainWindow.cpp" line="37554"/>
         <source>extlinux configuration</source>
         <translation>Konfigurace extlinux</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10592"/>
-        <location filename="../src/MainWindow.cpp" line="37547"/>
+        <location filename="../src/MainWindow.cpp" line="37572"/>
         <source>Boot stack reconciliation</source>
         <translation>Sesouhlasení zásobníků bot</translation>
     </message>
@@ -10226,13 +10231,13 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10641"/>
-        <location filename="../src/MainWindow.cpp" line="37291"/>
+        <location filename="../src/MainWindow.cpp" line="37316"/>
         <source>Select a repair tool</source>
         <translation>Vyberte nástroj pro opravy</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10644"/>
-        <location filename="../src/MainWindow.cpp" line="37294"/>
+        <location filename="../src/MainWindow.cpp" line="37319"/>
         <source>Run Tool</source>
         <translation>Spustit</translation>
     </message>
@@ -10255,9 +10260,9 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10402"/>
         <location filename="../src/MainWindow.cpp" line="10812"/>
         <location filename="../src/MainWindow.cpp" line="23029"/>
-        <location filename="../src/MainWindow.cpp" line="24533"/>
-        <location filename="../src/MainWindow.cpp" line="24545"/>
-        <location filename="../src/MainWindow.cpp" line="39195"/>
+        <location filename="../src/MainWindow.cpp" line="24558"/>
+        <location filename="../src/MainWindow.cpp" line="24570"/>
+        <location filename="../src/MainWindow.cpp" line="39220"/>
         <source>Reboot Now</source>
         <translation>Restartovat</translation>
     </message>
@@ -10265,7 +10270,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <location filename="../src/MainWindow.cpp" line="10404"/>
         <location filename="../src/MainWindow.cpp" line="10814"/>
         <location filename="../src/MainWindow.cpp" line="23030"/>
-        <location filename="../src/MainWindow.cpp" line="39196"/>
+        <location filename="../src/MainWindow.cpp" line="39221"/>
         <source>Later</source>
         <translation>Později</translation>
     </message>
@@ -10653,20 +10658,20 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13884"/>
-        <location filename="../src/MainWindow.cpp" line="26069"/>
-        <location filename="../src/MainWindow.cpp" line="26283"/>
+        <location filename="../src/MainWindow.cpp" line="26094"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>Chroot shell</source>
         <translation>Chroot shell</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13923"/>
-        <location filename="../src/MainWindow.cpp" line="26098"/>
+        <location filename="../src/MainWindow.cpp" line="26123"/>
         <source>Run Command</source>
         <translation>Spustit příkaz</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13925"/>
-        <location filename="../src/MainWindow.cpp" line="26022"/>
+        <location filename="../src/MainWindow.cpp" line="26047"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Proveďte příkaz uvnitř vybraného opravného systému jako root.</translation>
     </message>
@@ -10677,7 +10682,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13893"/>
-        <location filename="../src/MainWindow.cpp" line="26109"/>
+        <location filename="../src/MainWindow.cpp" line="26134"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>Příkazy mohou upravit cílový systém. Před spuštěním každého příkazu.</translation>
     </message>
@@ -10703,7 +10708,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14054"/>
-        <location filename="../src/MainWindow.cpp" line="26557"/>
+        <location filename="../src/MainWindow.cpp" line="26582"/>
         <source>Copy and Verify</source>
         <translation>Kopírovat</translation>
     </message>
@@ -10719,15 +10724,15 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14074"/>
-        <location filename="../src/MainWindow.cpp" line="26501"/>
-        <location filename="../src/MainWindow.cpp" line="26516"/>
+        <location filename="../src/MainWindow.cpp" line="26526"/>
+        <location filename="../src/MainWindow.cpp" line="26541"/>
         <source>Host → Repair</source>
         <translation>Opravy hostitele →</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14075"/>
-        <location filename="../src/MainWindow.cpp" line="26501"/>
-        <location filename="../src/MainWindow.cpp" line="26516"/>
+        <location filename="../src/MainWindow.cpp" line="26526"/>
+        <location filename="../src/MainWindow.cpp" line="26541"/>
         <source>Repair → Host</source>
         <translation>Opravy → Host</translation>
     </message>
@@ -10738,13 +10743,13 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14101"/>
-        <location filename="../src/MainWindow.cpp" line="25245"/>
+        <location filename="../src/MainWindow.cpp" line="25270"/>
         <source>Add Files…</source>
         <translation>Přidat soubory…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14102"/>
-        <location filename="../src/MainWindow.cpp" line="25246"/>
+        <location filename="../src/MainWindow.cpp" line="25271"/>
         <source>Add Folder…</source>
         <translation>Přidat složku…</translation>
     </message>
@@ -10760,7 +10765,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14117"/>
-        <location filename="../src/MainWindow.cpp" line="32646"/>
+        <location filename="../src/MainWindow.cpp" line="32671"/>
         <source>Clear</source>
         <translation>Vyčistit</translation>
     </message>
@@ -10811,7 +10816,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14360"/>
-        <location filename="../src/MainWindow.cpp" line="32641"/>
+        <location filename="../src/MainWindow.cpp" line="32666"/>
         <source>Clear Register</source>
         <translation>Vymazat registr</translation>
     </message>
@@ -10827,7 +10832,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14394"/>
-        <location filename="../src/MainWindow.cpp" line="33851"/>
+        <location filename="../src/MainWindow.cpp" line="33876"/>
         <source>Delete</source>
         <translation>Smazat</translation>
     </message>
@@ -10893,16 +10898,16 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14396"/>
-        <location filename="../src/MainWindow.cpp" line="25549"/>
+        <location filename="../src/MainWindow.cpp" line="25574"/>
         <source>Refresh</source>
         <translation>Obnovit</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14400"/>
-        <location filename="../src/MainWindow.cpp" line="33734"/>
-        <location filename="../src/MainWindow.cpp" line="33745"/>
-        <location filename="../src/MainWindow.cpp" line="33775"/>
-        <location filename="../src/MainWindow.cpp" line="33809"/>
+        <location filename="../src/MainWindow.cpp" line="33759"/>
+        <location filename="../src/MainWindow.cpp" line="33770"/>
+        <location filename="../src/MainWindow.cpp" line="33800"/>
+        <location filename="../src/MainWindow.cpp" line="33834"/>
         <source>Add Note</source>
         <translation>Přidat poznámku</translation>
     </message>
@@ -10959,61 +10964,61 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
         <location filename="../src/MainWindow.cpp" line="14654"/>
-        <location filename="../src/MainWindow.cpp" line="36637"/>
-        <location filename="../src/MainWindow.cpp" line="39617"/>
+        <location filename="../src/MainWindow.cpp" line="36662"/>
+        <location filename="../src/MainWindow.cpp" line="39642"/>
         <source>Complete interrupted package configuration</source>
         <translation>Kompletní přerušení konfigurace balíku</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4666"/>
         <location filename="../src/MainWindow.cpp" line="14655"/>
-        <location filename="../src/MainWindow.cpp" line="36638"/>
-        <location filename="../src/MainWindow.cpp" line="38441"/>
+        <location filename="../src/MainWindow.cpp" line="36663"/>
+        <location filename="../src/MainWindow.cpp" line="38466"/>
         <source>Repair broken package dependencies</source>
         <translation>Opravy porušených závislostí na balení</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14657"/>
-        <location filename="../src/MainWindow.cpp" line="38447"/>
+        <location filename="../src/MainWindow.cpp" line="38472"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Aktualizovat nainstalované balíky (adaptivní APT simulace)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4641"/>
-        <location filename="../src/MainWindow.cpp" line="33034"/>
+        <location filename="../src/MainWindow.cpp" line="33059"/>
         <source>Rebuild DKMS modules</source>
         <translation>Přestavět moduly DKMS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14660"/>
-        <location filename="../src/MainWindow.cpp" line="38455"/>
+        <location filename="../src/MainWindow.cpp" line="38480"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Obnovit detekovaný grafický přihlašovací manažer a grafický. cíl</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14659"/>
-        <location filename="../src/MainWindow.cpp" line="36646"/>
-        <location filename="../src/MainWindow.cpp" line="38458"/>
+        <location filename="../src/MainWindow.cpp" line="36671"/>
+        <location filename="../src/MainWindow.cpp" line="38483"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Znovu sestavit initramfs po validaci mapper / crypttab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14661"/>
-        <location filename="../src/MainWindow.cpp" line="38435"/>
+        <location filename="../src/MainWindow.cpp" line="38460"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Oprava zaváděcí cesty EFI / UKI (explicitní cíl opravy ESP)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14662"/>
-        <location filename="../src/MainWindow.cpp" line="36649"/>
-        <location filename="../src/MainWindow.cpp" line="38438"/>
+        <location filename="../src/MainWindow.cpp" line="36674"/>
+        <location filename="../src/MainWindow.cpp" line="38463"/>
         <source>Update GRUB configuration</source>
         <translation>Aktualizovat konfiguraci GRUB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14663"/>
-        <location filename="../src/MainWindow.cpp" line="36650"/>
-        <location filename="../src/MainWindow.cpp" line="38461"/>
+        <location filename="../src/MainWindow.cpp" line="36675"/>
+        <location filename="../src/MainWindow.cpp" line="38486"/>
         <source>Update extlinux configuration</source>
         <translation>Aktualizovat konfiguraci extlinux</translation>
     </message>
@@ -11173,13 +11178,13 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15852"/>
-        <location filename="../src/MainWindow.cpp" line="28845"/>
+        <location filename="../src/MainWindow.cpp" line="28870"/>
         <source>default boot entry</source>
         <translation>default boot entry</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15853"/>
-        <location filename="../src/MainWindow.cpp" line="28846"/>
+        <location filename="../src/MainWindow.cpp" line="28871"/>
         <source>%1 default boot entry</source>
         <translation>Výchozí vstup do systému %1</translation>
     </message>
@@ -11523,8 +11528,8 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="16775"/>
         <location filename="../src/MainWindow.cpp" line="19643"/>
-        <location filename="../src/MainWindow.cpp" line="38590"/>
-        <location filename="../src/MainWindow.cpp" line="38627"/>
+        <location filename="../src/MainWindow.cpp" line="38615"/>
+        <location filename="../src/MainWindow.cpp" line="38652"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Významný pomocník Boot Bitch nebyl nalezen. Přestavět nebo nainstalovat tento zdrojový strom.</translation>
     </message>
@@ -11668,13 +11673,13 @@ Full helper output is available in Logs.</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13915"/>
-        <location filename="../src/MainWindow.cpp" line="26091"/>
+        <location filename="../src/MainWindow.cpp" line="26116"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Příkaz spustit, například: obnovit metadata balíku</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13916"/>
-        <location filename="../src/MainWindow.cpp" line="26092"/>
+        <location filename="../src/MainWindow.cpp" line="26117"/>
         <source>Command to run, for example: %1</source>
         <translation>Příkaz k spuštění, například: %1</translation>
     </message>
@@ -12020,15 +12025,15 @@ Pomocný výstup přenáší HOST _ ROLLBACK _ REAVERY a všechny KRITICKÉ link
         <translation>Running-host rollback nebyl kompletní. Pomocník hlásí, že zachovaná @ byla obnovena automaticky; nerestartujte, dokud si neprohlédnete výstup Snapshots a záznamy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24526"/>
-        <location filename="../src/MainWindow.cpp" line="24527"/>
-        <location filename="../src/MainWindow.cpp" line="24540"/>
-        <location filename="../src/MainWindow.cpp" line="24541"/>
+        <location filename="../src/MainWindow.cpp" line="24551"/>
+        <location filename="../src/MainWindow.cpp" line="24552"/>
+        <location filename="../src/MainWindow.cpp" line="24565"/>
+        <location filename="../src/MainWindow.cpp" line="24566"/>
         <source>Reboot the running host now?</source>
         <translation>Restartuješ teď toho hostitele?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24542"/>
+        <location filename="../src/MainWindow.cpp" line="24567"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12037,387 +12042,387 @@ The host reboots only after this separate confirmation.</source>
 Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24564"/>
+        <location filename="../src/MainWindow.cpp" line="24589"/>
         <source>Rebooting running host</source>
         <translation>Restartování spuštěného hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24569"/>
+        <location filename="../src/MainWindow.cpp" line="24594"/>
         <source>Reboot the running host</source>
         <translation>Restartovat spuštěný hostitel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24577"/>
+        <location filename="../src/MainWindow.cpp" line="24602"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Running-host reboot naplánován, hostitel restartuje.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24585"/>
-        <location filename="../src/MainWindow.cpp" line="24594"/>
+        <location filename="../src/MainWindow.cpp" line="24610"/>
+        <location filename="../src/MainWindow.cpp" line="24619"/>
         <source>Host reboot not scheduled</source>
         <translation>Restart hostitele není naplánován</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24586"/>
+        <location filename="../src/MainWindow.cpp" line="24611"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>Běžící hostitel nenaplánoval restart. Zpřipravený návrat a jeho připomenutí zůstávají v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25218"/>
+        <location filename="../src/MainWindow.cpp" line="25243"/>
         <source>Repair → Host file copy</source>
         <translation>Opravy → Kopie hostitelského souboru</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25219"/>
+        <location filename="../src/MainWindow.cpp" line="25244"/>
         <source>Host → Repair file copy</source>
         <translation>Host → Opravy souboru kopie</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25223"/>
+        <location filename="../src/MainWindow.cpp" line="25248"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. Vyberte zdrojové cesty z opraveného systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25224"/>
+        <location filename="../src/MainWindow.cpp" line="25249"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Vyberte si cíl na tomto hostiteli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25225"/>
+        <location filename="../src/MainWindow.cpp" line="25250"/>
         <source>Add File Path…</source>
         <translation>Přidat cestu k souboru…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25226"/>
+        <location filename="../src/MainWindow.cpp" line="25251"/>
         <source>Add Folder Path…</source>
         <translation>Přidat cestu ke složce…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25228"/>
-        <location filename="../src/MainWindow.cpp" line="25307"/>
+        <location filename="../src/MainWindow.cpp" line="25253"/>
+        <location filename="../src/MainWindow.cpp" line="25332"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>Zadejte absolutní cestu adresáře, jak se objeví uvnitř opraveného systému.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25239"/>
+        <location filename="../src/MainWindow.cpp" line="25264"/>
         <source>Choose a host destination folder</source>
         <translation>Zvolte adresář pro určení hostitele</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14107"/>
-        <location filename="../src/MainWindow.cpp" line="25240"/>
+        <location filename="../src/MainWindow.cpp" line="25265"/>
         <source>Browse…</source>
         <translation>Browse…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25243"/>
+        <location filename="../src/MainWindow.cpp" line="25268"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Vyberte zdrojové soubory nebo složky z tohoto hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25244"/>
+        <location filename="../src/MainWindow.cpp" line="25269"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. Vyberte si místo určení v opraveném systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25247"/>
-        <location filename="../src/MainWindow.cpp" line="25304"/>
+        <location filename="../src/MainWindow.cpp" line="25272"/>
+        <location filename="../src/MainWindow.cpp" line="25329"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Vyberte jeden nebo více zdrojových souborů z běžícího hostitele.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25248"/>
-        <location filename="../src/MainWindow.cpp" line="25308"/>
+        <location filename="../src/MainWindow.cpp" line="25273"/>
+        <location filename="../src/MainWindow.cpp" line="25333"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Vyberte zdrojovou složku z běžícího hostitele.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25253"/>
+        <location filename="../src/MainWindow.cpp" line="25278"/>
         <source>Select a repair target first</source>
         <translation>Nejprve vyberte cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25254"/>
+        <location filename="../src/MainWindow.cpp" line="25279"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>Vyberte absolutní cílovou cestu uvnitř opraveného systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25255"/>
+        <location filename="../src/MainWindow.cpp" line="25280"/>
         <source>Browse Target Folders…</source>
         <translation>Procházet cíl Folders…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25362"/>
+        <location filename="../src/MainWindow.cpp" line="25387"/>
         <source>Choose host destination folder</source>
         <translation>Vybrat adresář pro určení hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25376"/>
-        <location filename="../src/MainWindow.cpp" line="25762"/>
+        <location filename="../src/MainWindow.cpp" line="25401"/>
+        <location filename="../src/MainWindow.cpp" line="25787"/>
         <source>Select a repair target</source>
         <translation>Vyberte si cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25376"/>
+        <location filename="../src/MainWindow.cpp" line="25401"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>Zvolte opravárenský disk v Systems před výběrem cíle uvnitř.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25386"/>
+        <location filename="../src/MainWindow.cpp" line="25411"/>
         <source>Select repair-system destination</source>
         <translation>Vybrat místo určení opravárenského systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25400"/>
+        <location filename="../src/MainWindow.cpp" line="25425"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>Vyberte cílovou složku uvnitř opraveného systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25423"/>
+        <location filename="../src/MainWindow.cpp" line="25448"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Absolutní cesta uvnitř opraveného systému (např. / doma / uživatel / obnoven)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25425"/>
+        <location filename="../src/MainWindow.cpp" line="25450"/>
         <source>Browse repair folders…</source>
         <translation>Procházet složky pro opravy…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25497"/>
-        <location filename="../src/MainWindow.cpp" line="25687"/>
+        <location filename="../src/MainWindow.cpp" line="25522"/>
+        <location filename="../src/MainWindow.cpp" line="25712"/>
         <source>Browse repaired-system folders</source>
         <translation>Procházet opravené systémové složky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25512"/>
+        <location filename="../src/MainWindow.cpp" line="25537"/>
         <source>Choose a folder from the repaired system</source>
         <translation>Vyberte složku ze opraveného systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25547"/>
+        <location filename="../src/MainWindow.cpp" line="25572"/>
         <source>Up</source>
         <translation>Nahoru</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25548"/>
+        <location filename="../src/MainWindow.cpp" line="25573"/>
         <source>Open Selected</source>
         <translation>Otevřít vybrané</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25550"/>
+        <location filename="../src/MainWindow.cpp" line="25575"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>Zobrazit rodičovskou složku v opraveném systému.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25551"/>
+        <location filename="../src/MainWindow.cpp" line="25576"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Otevřete zvolenou opravnou složku systému.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25552"/>
+        <location filename="../src/MainWindow.cpp" line="25577"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Obnovit tuto opravenou systémovou složku pomocí nového pouze pro čtení montáž.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25559"/>
+        <location filename="../src/MainWindow.cpp" line="25584"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Cílový pohled pouze pro čtení; žádné soubory nejsou upraveny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25566"/>
+        <location filename="../src/MainWindow.cpp" line="25591"/>
         <source>Choose This Folder</source>
         <translation>Vyberte tuto složku</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25619"/>
-        <location filename="../src/MainWindow.cpp" line="25729"/>
+        <location filename="../src/MainWindow.cpp" line="25644"/>
+        <location filename="../src/MainWindow.cpp" line="25754"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>Nelze přečíst tuto opravenou systémovou složku. Zkontrolujte záznamy o chybě pomocníka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25605"/>
-        <location filename="../src/MainWindow.cpp" line="25628"/>
+        <location filename="../src/MainWindow.cpp" line="25630"/>
+        <location filename="../src/MainWindow.cpp" line="25653"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Současná oprava systémové složky: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25620"/>
+        <location filename="../src/MainWindow.cpp" line="25645"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Pouze pro čtení target view; %1 subsložka (y) found. Nic se nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25460"/>
-        <location filename="../src/MainWindow.cpp" line="25800"/>
-        <location filename="../src/MainWindow.cpp" line="25850"/>
+        <location filename="../src/MainWindow.cpp" line="25485"/>
+        <location filename="../src/MainWindow.cpp" line="25825"/>
+        <location filename="../src/MainWindow.cpp" line="25875"/>
         <source>Invalid repair path</source>
         <translation>Neplatná cesta opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25460"/>
-        <location filename="../src/MainWindow.cpp" line="25800"/>
-        <location filename="../src/MainWindow.cpp" line="25850"/>
+        <location filename="../src/MainWindow.cpp" line="25485"/>
+        <location filename="../src/MainWindow.cpp" line="25825"/>
+        <location filename="../src/MainWindow.cpp" line="25875"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>Použijte absolutní cestu uvnitř opraveného systému. Parent-adresář únikové cesty nejsou přijaty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25790"/>
+        <location filename="../src/MainWindow.cpp" line="25815"/>
         <source>Repair-system source file</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25791"/>
+        <location filename="../src/MainWindow.cpp" line="25816"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>Zadejte absolutní cestu souboru uvnitř opraveného systému:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25814"/>
+        <location filename="../src/MainWindow.cpp" line="25839"/>
         <source>Select host files</source>
         <translation>Vybrat soubory</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25840"/>
+        <location filename="../src/MainWindow.cpp" line="25865"/>
         <source>Repair-system source folder</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25841"/>
+        <location filename="../src/MainWindow.cpp" line="25866"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>Zadejte absolutní cestu složky uvnitř opraveného systému:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25864"/>
+        <location filename="../src/MainWindow.cpp" line="25889"/>
         <source>Select host folder</source>
         <translation>Vybrat složku pro hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25916"/>
+        <location filename="../src/MainWindow.cpp" line="25941"/>
         <source>Add at least one source file or folder.</source>
         <translation>Přidejte alespoň jeden zdrojový soubor nebo složku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25920"/>
+        <location filename="../src/MainWindow.cpp" line="25945"/>
         <source>Choose a destination folder.</source>
         <translation>Vyberte cílovou složku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25924"/>
+        <location filename="../src/MainWindow.cpp" line="25949"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync je vyžadován pro ověřené kopírování souboru.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25933"/>
+        <location filename="../src/MainWindow.cpp" line="25958"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>Opravy → Hostitel vyžaduje existující, non-symlink hostitel cílové složky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25938"/>
+        <location filename="../src/MainWindow.cpp" line="25963"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Hostitel → Opravy vyžaduje konkrétní absolutní cestu uvnitř opraveného systému.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26021"/>
-        <location filename="../src/MainWindow.cpp" line="26127"/>
+        <location filename="../src/MainWindow.cpp" line="26046"/>
+        <location filename="../src/MainWindow.cpp" line="26152"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Proveďte příkaz na běžícím hostiteli jako kořen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26069"/>
-        <location filename="../src/MainWindow.cpp" line="26283"/>
+        <location filename="../src/MainWindow.cpp" line="26094"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>Host shell</source>
         <translation>Shell hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26098"/>
+        <location filename="../src/MainWindow.cpp" line="26123"/>
         <source>Run on Host</source>
         <translation>Spustit na hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26108"/>
+        <location filename="../src/MainWindow.cpp" line="26133"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>Příkazy mohou modifikovat běžící hostitele. Před spuštěním každého příkazu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26123"/>
+        <location filename="../src/MainWindow.cpp" line="26148"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26124"/>
+        <location filename="../src/MainWindow.cpp" line="26149"/>
         <source>Host Shell</source>
         <translation>Shell hostitele</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9219"/>
-        <location filename="../src/MainWindow.cpp" line="26128"/>
+        <location filename="../src/MainWindow.cpp" line="26153"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>Provést příkaz uvnitř vybraného systému oprav jako kořen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10581"/>
-        <location filename="../src/MainWindow.cpp" line="37279"/>
-        <location filename="../src/MainWindow.cpp" line="37586"/>
+        <location filename="../src/MainWindow.cpp" line="37304"/>
+        <location filename="../src/MainWindow.cpp" line="37611"/>
         <source>Kernel repair</source>
         <translation>Oprava jádra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26168"/>
+        <location filename="../src/MainWindow.cpp" line="26193"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 změněn z &apos;%3&apos; na &apos;%4&apos;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26233"/>
+        <location filename="../src/MainWindow.cpp" line="26258"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>Diagnostika nebo oprava stále běží; počkejte chvíli a zkuste znovu příkaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26239"/>
+        <location filename="../src/MainWindow.cpp" line="26264"/>
         <source>Host shell unavailable</source>
         <translation>Hostitelská skořápka není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26240"/>
+        <location filename="../src/MainWindow.cpp" line="26265"/>
         <source>Chroot shell unavailable</source>
         <translation>Chroot shell nedostupný</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26255"/>
+        <location filename="../src/MainWindow.cpp" line="26280"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>Totožnost běžce-hostitele není vyřešena; nebyl vyslán žádný příkaz hostitele.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26256"/>
+        <location filename="../src/MainWindow.cpp" line="26281"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>Totožnost cíle opravy je neúplná, nebyl odeslán žádný příkaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26279"/>
+        <location filename="../src/MainWindow.cpp" line="26304"/>
         <source>Running host shell command</source>
         <translation>Spustit příkaz krunýře hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26280"/>
+        <location filename="../src/MainWindow.cpp" line="26305"/>
         <source>Running chroot shell command</source>
         <translation>Spustit příkaz chroot shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26373"/>
+        <location filename="../src/MainWindow.cpp" line="26398"/>
         <source>the affected repository</source>
         <translation>dotčené úložiště</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26386"/>
+        <location filename="../src/MainWindow.cpp" line="26411"/>
         <source>Repository metadata changed</source>
         <translation>Změna metadat úložiště</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26387"/>
+        <location filename="../src/MainWindow.cpp" line="26412"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>Repozitář změnil metadata o uvolnění:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26381"/>
+        <location filename="../src/MainWindow.cpp" line="26406"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -12428,63 +12433,63 @@ Obnovit příkaz:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26389"/>
+        <location filename="../src/MainWindow.cpp" line="26414"/>
         <source>Allow and Retry</source>
         <translation>Povolit a opakovat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26430"/>
         <source>Host shell response incomplete</source>
         <translation>Reakce hostitelské skořápky neúplná</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26430"/>
         <source>Chroot shell response incomplete</source>
         <translation>Odpověď chroot shell neúplná</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26405"/>
+        <location filename="../src/MainWindow.cpp" line="26430"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>Laskavý pomocník neodpověděl na tento příkaz. S žádostí bylo zacházeno jako s neúspěchem; před opětovným pokusem zkontrolujte výstup a záznamy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26483"/>
-        <location filename="../src/MainWindow.cpp" line="26510"/>
+        <location filename="../src/MainWindow.cpp" line="26508"/>
+        <location filename="../src/MainWindow.cpp" line="26535"/>
         <source>File Copy unavailable</source>
         <translation>Kopie souboru není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26492"/>
+        <location filename="../src/MainWindow.cpp" line="26517"/>
         <source>Previewing file copy</source>
         <translation>Prohlížení kopie souboru</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26503"/>
+        <location filename="../src/MainWindow.cpp" line="26528"/>
         <source>Preview File Copy</source>
         <translation>Náhled Kopírování souboru</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26517"/>
+        <location filename="../src/MainWindow.cpp" line="26542"/>
         <source>Smart destination ownership</source>
         <translation>Inteligentní vlastnictví místa určení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26540"/>
+        <location filename="../src/MainWindow.cpp" line="26565"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 více položek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26554"/>
+        <location filename="../src/MainWindow.cpp" line="26579"/>
         <source>Confirm File Copy</source>
         <translation>Potvrdit kopírování souboru</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26555"/>
+        <location filename="../src/MainWindow.cpp" line="26580"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 - kopírovat a ověřovat zdrojovou položku (zdrojové položky) %2?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26543"/>
+        <location filename="../src/MainWindow.cpp" line="26568"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -12501,7 +12506,7 @@ Zdroje:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26546"/>
+        <location filename="../src/MainWindow.cpp" line="26571"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -12510,14 +12515,14 @@ Zdroje:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26548"/>
+        <location filename="../src/MainWindow.cpp" line="26573"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
         <translation>Vybraný opravný souborový systém se přepne do režimu čtení-zápis až po bezpečnostních kontrolách hostitele/cíle. Existující cílové soubory se stejným názvem mohou být přepsány.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26550"/>
+        <location filename="../src/MainWindow.cpp" line="26575"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12526,222 +12531,222 @@ Zdroje:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26553"/>
+        <location filename="../src/MainWindow.cpp" line="26578"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync nepoužívá --delete, takže nesouvisející cílové soubory zůstávají. Druhý kontrolní součet / metadata projít a SHA-256 ověření pravidelných souborů běží po kopii.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26561"/>
+        <location filename="../src/MainWindow.cpp" line="26586"/>
         <source>Copying files</source>
         <translation>Kopírování souborů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26576"/>
+        <location filename="../src/MainWindow.cpp" line="26601"/>
         <source>File Copy — %1</source>
         <translation>Kopie souboru - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26622"/>
+        <location filename="../src/MainWindow.cpp" line="26647"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>K dispozici - KF6 KAuth připojen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26624"/>
+        <location filename="../src/MainWindow.cpp" line="26649"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Nesestaveno - volitelná integrace nedostupná</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26606"/>
+        <location filename="../src/MainWindow.cpp" line="26631"/>
         <source>Available</source>
         <translation>K dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26611"/>
+        <location filename="../src/MainWindow.cpp" line="26636"/>
         <source>Missing</source>
         <translation>Chybějící</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27417"/>
+        <location filename="../src/MainWindow.cpp" line="27442"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Provoz diagnostiky hostitelů vyžaduje údržbu hostitele. Nejprve zvolte Enter Host Údržba na chráněné running-host kartě v Systems.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27514"/>
+        <location filename="../src/MainWindow.cpp" line="27539"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Individuální diagnostika se změnila. Proveďte prosím znovu diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27535"/>
+        <location filename="../src/MainWindow.cpp" line="27560"/>
         <source>Select a repair target in Systems.</source>
         <translation>Vyberte si cíl opravy v Systems.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27563"/>
+        <location filename="../src/MainWindow.cpp" line="27588"/>
         <source>Cached: %1 result</source>
         <translation>Cached: výsledek %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27567"/>
+        <location filename="../src/MainWindow.cpp" line="27592"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Cached: %1 - chráněné running-host výsledek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27583"/>
+        <location filename="../src/MainWindow.cpp" line="27608"/>
         <source>Re-run Diagnostic</source>
         <translation>Respun Diagnostic</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27557"/>
+        <location filename="../src/MainWindow.cpp" line="27582"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Proveďte tuto diagnostiku znovu po poslední opravě nebo změně konfigurace cíle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27571"/>
+        <location filename="../src/MainWindow.cpp" line="27596"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>K dispozici - pouze pro čtení selected servir-system Inspection; autorizace administrátora je již aktivní pro toto okno Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27572"/>
+        <location filename="../src/MainWindow.cpp" line="27597"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>K dispozici - pouze pro čtení selected servir-system Inspection; první root akce bude požadovat autorizaci administrátora.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27558"/>
+        <location filename="../src/MainWindow.cpp" line="27583"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Proveďte tuto diagnostiku po poslední opravě.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27574"/>
+        <location filename="../src/MainWindow.cpp" line="27599"/>
         <source>Available — protected running host</source>
         <translation>Dostupné - chráněný běžící hostitel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27909"/>
+        <location filename="../src/MainWindow.cpp" line="27934"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>Spouštím pouze %1 diagnostiku &apos;%2&apos; na %3 (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27920"/>
+        <location filename="../src/MainWindow.cpp" line="27945"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Pouze %1 diagnostika &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5120"/>
-        <location filename="../src/MainWindow.cpp" line="27922"/>
+        <location filename="../src/MainWindow.cpp" line="27947"/>
         <source>completed</source>
         <translation>dokončeno</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5122"/>
-        <location filename="../src/MainWindow.cpp" line="27922"/>
+        <location filename="../src/MainWindow.cpp" line="27947"/>
         <source>failed</source>
         <translation>selhalo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27960"/>
-        <location filename="../src/MainWindow.cpp" line="28046"/>
+        <location filename="../src/MainWindow.cpp" line="27985"/>
+        <location filename="../src/MainWindow.cpp" line="28071"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 dokončil výstupní kód 0 (úspěch).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27975"/>
-        <location filename="../src/MainWindow.cpp" line="28098"/>
+        <location filename="../src/MainWindow.cpp" line="28000"/>
+        <location filename="../src/MainWindow.cpp" line="28123"/>
         <source>Target diagnostic unavailable</source>
         <translation>Cílová diagnostika nedostupná</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28000"/>
+        <location filename="../src/MainWindow.cpp" line="28025"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>Zrušil jsem pouze diagnostiku cíle &quot;%1&quot;, protože aktivní cíl opravy se během spuštění žádosti změnil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28062"/>
-        <location filename="../src/MainWindow.cpp" line="28097"/>
+        <location filename="../src/MainWindow.cpp" line="28087"/>
+        <location filename="../src/MainWindow.cpp" line="28122"/>
         <source>Host diagnostic unavailable</source>
         <translation>Diagnostika hostitele není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28545"/>
+        <location filename="../src/MainWindow.cpp" line="28570"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Žádný opravářský cíl není připraven k diagnostice.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28548"/>
+        <location filename="../src/MainWindow.cpp" line="28573"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>Zvolený cíl opravy je připraven k diagnostice.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28553"/>
+        <location filename="../src/MainWindow.cpp" line="28578"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Provoz diagnostiky hostitelů vyžaduje údržbu hostitele. Vyberte si Host Údržba na chráněné running-host karty v Systems první.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28559"/>
+        <location filename="../src/MainWindow.cpp" line="28584"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>Běžící hostitel není pro diagnostiku vyřešen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28562"/>
+        <location filename="../src/MainWindow.cpp" line="28587"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>Běžící hostitel je připraven na diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28577"/>
+        <location filename="../src/MainWindow.cpp" line="28602"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>Diagnostika cíle byla zrušena opravou nebo změnou cíle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28581"/>
+        <location filename="../src/MainWindow.cpp" line="28606"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Cílové diagnostické sekce byly znehodnoceny nápravnou akcí a čekají na regeneraci.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28585"/>
+        <location filename="../src/MainWindow.cpp" line="28610"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>K vybranému cíli nepatří žádná cached diagnostika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28589"/>
+        <location filename="../src/MainWindow.cpp" line="28614"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>Pro vybraný cíl neexistuje žádná cached diagnostika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28596"/>
+        <location filename="../src/MainWindow.cpp" line="28621"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Diagnostické sekce Running-host byly zrušeny opravou a čekají na regeneraci.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28600"/>
+        <location filename="../src/MainWindow.cpp" line="28625"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Neexistuje žádná cached running-host diagnostika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28657"/>
+        <location filename="../src/MainWindow.cpp" line="28682"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Automatická diagnostická regenerace je v Nastavení zakázána.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28660"/>
+        <location filename="../src/MainWindow.cpp" line="28685"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>Diagnostická nebo opravárenská operace již probíhá.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28677"/>
-        <location filename="../src/MainWindow.cpp" line="32225"/>
-        <location filename="../src/MainWindow.cpp" line="32227"/>
-        <location filename="../src/MainWindow.cpp" line="32379"/>
+        <location filename="../src/MainWindow.cpp" line="28702"/>
+        <location filename="../src/MainWindow.cpp" line="32250"/>
+        <location filename="../src/MainWindow.cpp" line="32252"/>
+        <location filename="../src/MainWindow.cpp" line="32404"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>Diagnostické důkazy o Currentskopu jsou čerstvé.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28703"/>
+        <location filename="../src/MainWindow.cpp" line="28728"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Neznámý nástroj pro opravy: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28707"/>
-        <location filename="../src/MainWindow.cpp" line="28913"/>
-        <location filename="../src/MainWindow.cpp" line="38570"/>
+        <location filename="../src/MainWindow.cpp" line="28732"/>
+        <location filename="../src/MainWindow.cpp" line="28938"/>
+        <location filename="../src/MainWindow.cpp" line="38595"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Nejprve vyberte opravárenský cíl v systému.</translation>
     </message>
@@ -12750,23 +12755,23 @@ Zdroje:
         <location filename="../src/MainWindow.cpp" line="22431"/>
         <location filename="../src/MainWindow.cpp" line="22580"/>
         <location filename="../src/MainWindow.cpp" line="22646"/>
-        <location filename="../src/MainWindow.cpp" line="28710"/>
-        <location filename="../src/MainWindow.cpp" line="28742"/>
+        <location filename="../src/MainWindow.cpp" line="28735"/>
+        <location filename="../src/MainWindow.cpp" line="28767"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>Diagnostické důkazy patří jinému cíli. Proveďte diagnostiku vybraného cíle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26077"/>
+        <location filename="../src/MainWindow.cpp" line="26102"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Spustit příkaz na spuštěném hostiteli jako root (sudo není potřeba). Příkazy jsou prováděny přímo v aktivním systému. Když se příkaz zeptá na otázku, objeví se inline ve výstupním okně a vy na ni odpovíte v odpovědi pod výstupem; zrušení (nebo ponechání odpovědi prázdné) zastaví příkaz. Non-interaktivní vlajky, jako apt-get -y upgrade i nadále doporučuje pro bezobslužné běhy. Výstup je uložen v tomto okně a v protokolu aplikace.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27318"/>
+        <location filename="../src/MainWindow.cpp" line="27343"/>
         <source>Install %1 on the running host.</source>
         <translation>Nainstalujte %1 na běžícího hostitele.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26903"/>
+        <location filename="../src/MainWindow.cpp" line="26928"/>
         <source>Install on the running host</source>
         <translation>Instalovat na běžící hostitel</translation>
     </message>
@@ -12812,15 +12817,15 @@ Zdroje:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10586"/>
-        <location filename="../src/MainWindow.cpp" line="37454"/>
-        <location filename="../src/MainWindow.cpp" line="39502"/>
+        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="39527"/>
         <source>Input device repair</source>
         <translation>Oprava vstupního zařízení</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10588"/>
-        <location filename="../src/MainWindow.cpp" line="37464"/>
-        <location filename="../src/MainWindow.cpp" line="39525"/>
+        <location filename="../src/MainWindow.cpp" line="37489"/>
+        <location filename="../src/MainWindow.cpp" line="39550"/>
         <source>Network / connectivity repair</source>
         <translation>Oprava sítě / připojení</translation>
     </message>
@@ -13086,7 +13091,7 @@ Zdroje:
     <message>
         <location filename="../src/MainWindow.cpp" line="24057"/>
         <location filename="../src/MainWindow.cpp" line="24265"/>
-        <location filename="../src/MainWindow.cpp" line="24523"/>
+        <location filename="../src/MainWindow.cpp" line="24548"/>
         <source>Reboot required for %1: %2</source>
         <translation>Restart potřebný pro %1: %2</translation>
     </message>
@@ -13688,7 +13693,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
         <translation type="vanished">Rollback Snapshotu /home připraven — cíl opravy spustí home Snapshot %1 jako /home při příštím spuštění. Předchozí /home subvolume je zachován jako časově označený bod vrácení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24528"/>
+        <location filename="../src/MainWindow.cpp" line="24553"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -13703,48 +13708,48 @@ Probíhají následující opravy:
 Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24589"/>
+        <location filename="../src/MainWindow.cpp" line="24614"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>Running- host reboot nebyl naplánován; probíhající opravy a jejich připomenutí zůstávají v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24595"/>
+        <location filename="../src/MainWindow.cpp" line="24620"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>Běžící hostitel nenaplánoval restart. Probíhající opravy a jejich připomenutí zůstávají v platnosti. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24615"/>
+        <location filename="../src/MainWindow.cpp" line="24640"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Zrušení připraveného running- host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24617"/>
+        <location filename="../src/MainWindow.cpp" line="24642"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Požadavek na zrušení přípravy připraveného running- host rollbacku: zachovalý předrollback kořen je obnoven jako výchozí kořen a boot stack je znovu smířen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24636"/>
+        <location filename="../src/MainWindow.cpp" line="24661"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>Zrušit připravený running- host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24690"/>
+        <location filename="../src/MainWindow.cpp" line="24715"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>Zpřipravený Running- host rollback byl nepřipraven: zachovaný předrollback kořen je opět výchozí kořen, restart připomínka byla odstraněna a snímek inventář byl znovu načten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24692"/>
+        <location filename="../src/MainWindow.cpp" line="24717"/>
         <source>Staged running-host rollback cancelled; the next reboot starts the original root.</source>
         <translation>Vyřazený Running- host rollback zrušen, další restart spustí původní kořen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24693"/>
-        <location filename="../src/MainWindow.cpp" line="24877"/>
+        <location filename="../src/MainWindow.cpp" line="24718"/>
+        <location filename="../src/MainWindow.cpp" line="24902"/>
         <source>Staged rollback cancelled</source>
         <translation>Vyřazený zpětný prodej zrušen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24694"/>
+        <location filename="../src/MainWindow.cpp" line="24719"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13753,44 +13758,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Jako výchozí kořen byl obnoven zachovaný předrolový kořen a jeho kořen prošel smířením; další restart začíná Original kořen. Připravený snímek kořene zůstane na disku pod časovým označením.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24724"/>
+        <location filename="../src/MainWindow.cpp" line="24749"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Run-host rollback zrušení byl odmítnut na potvrzení výzvu; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24743"/>
-        <location filename="../src/MainWindow.cpp" line="24928"/>
+        <location filename="../src/MainWindow.cpp" line="24768"/>
+        <location filename="../src/MainWindow.cpp" line="24953"/>
         <source>No staged rollback detected</source>
         <translation>Nebyl zjištěn žádný připravený návrat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24762"/>
+        <location filename="../src/MainWindow.cpp" line="24787"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Run-host zrušení rollback byl zastaven na vaši žádost poté, co mutace začala; snímek inventář byl znovu naložen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24765"/>
+        <location filename="../src/MainWindow.cpp" line="24790"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Run-host rollback zrušení byl zastaven na vaši žádost před jakoukoli změnou; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24768"/>
+        <location filename="../src/MainWindow.cpp" line="24793"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>Running- host rollback zrušit zastavil na vaši žádost.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24784"/>
+        <location filename="../src/MainWindow.cpp" line="24809"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>Nahrané running- host rollback nemohl být zrušen; snímek inventář byl znovu nahrát. Před další opravou nebo restartem zkontrolujte operační výstup.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24786"/>
-        <location filename="../src/MainWindow.cpp" line="24971"/>
+        <location filename="../src/MainWindow.cpp" line="24811"/>
+        <location filename="../src/MainWindow.cpp" line="24996"/>
         <source>Rollback cancel failed</source>
         <translation>Převrácení selhalo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24788"/>
+        <location filename="../src/MainWindow.cpp" line="24813"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13799,37 +13804,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Pomocný výstup přenáší HOST _ ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ linky doslovně.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24789"/>
+        <location filename="../src/MainWindow.cpp" line="24814"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Připravený running- host rollback nemohl být zrušen. Pomocník hlásí, že připravený kořen byl automaticky obnoven; připravený návrat zůstává v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24809"/>
+        <location filename="../src/MainWindow.cpp" line="24834"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Zrušit připravený návrat cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24811"/>
+        <location filename="../src/MainWindow.cpp" line="24836"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Vyžaduje, aby se připravený repair-cíl převrátil, aby se nezastavil: zachovalý předroll je obnoven jako výchozí kořen a stack je znovu-sladěn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24830"/>
+        <location filename="../src/MainWindow.cpp" line="24855"/>
         <source>Cancel the staged target rollback</source>
         <translation>Zrušit připravený cíl rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24874"/>
+        <location filename="../src/MainWindow.cpp" line="24899"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>Připravený repair-target rollback byl nepřipraven: zachovalý předrollback kořen je opět výchozí kořen a snímek inventář byl znovu načten.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24876"/>
+        <location filename="../src/MainWindow.cpp" line="24901"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>Vyřazený cíl rollback zrušen; cíl začne původní kořen příště, když se boty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24878"/>
+        <location filename="../src/MainWindow.cpp" line="24903"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13838,17 +13843,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Zachovaný předvalovací kořen byl obnoven jako výchozí kořen a jeho boot stack prošel smíření; oprava cíl začíná Original kořen příště, kdy se boty. Připravený snímek kořene zůstane na disku pod časovým označením.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24898"/>
+        <location filename="../src/MainWindow.cpp" line="24923"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>Připravený repair-target rollback byl již nepřipravený: obnovený původní kořen je opět výchozí kořen btrfs. Nic se nezměnilo a zatuchlý banner byl očištěn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24900"/>
+        <location filename="../src/MainWindow.cpp" line="24925"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>Vyřazený cíl byl již nepřipravený, zatuchlý banner byl odstraněn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24902"/>
+        <location filename="../src/MainWindow.cpp" line="24927"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -13857,17 +13862,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Nic se nedělo a nic se nezměnilo. Ten zatuchlý banner byl očištěn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24911"/>
+        <location filename="../src/MainWindow.cpp" line="24936"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Oprava-cíl rollback zrušení byl odmítnut na potvrzení výzvu; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24926"/>
+        <location filename="../src/MainWindow.cpp" line="24951"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>Pomocník nenašel žádný řešitelný připravený opravárenský návrat; zatuchlý banner byl vyčištěn. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24929"/>
+        <location filename="../src/MainWindow.cpp" line="24954"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -13876,27 +13881,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Nic se nezměnilo a zatuchlý banner byl očištěn. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24947"/>
+        <location filename="../src/MainWindow.cpp" line="24972"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Po začátku mutace byl na vaši žádost zastaven repair-target rollback rult; znovu byl načten snímek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24950"/>
+        <location filename="../src/MainWindow.cpp" line="24975"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Oprava-cíl rollback zrušení byla zastavena na vaši žádost před jakoukoli změnou; připravený rollback zůstává v platnosti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24953"/>
+        <location filename="../src/MainWindow.cpp" line="24978"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>Cíl rollback zrušit zastavil na vaši žádost.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24969"/>
+        <location filename="../src/MainWindow.cpp" line="24994"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>Připravený repair-target rollback nemohl být zrušen, snímek inventář byl znovu naložen. Před další opravou zkontrolujte operační výstup.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24973"/>
+        <location filename="../src/MainWindow.cpp" line="24998"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13905,32 +13910,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ linky doslovně.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24974"/>
+        <location filename="../src/MainWindow.cpp" line="24999"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Připravená opravna-cíl rollback nemohl být zrušen. Pomocník hlásí, že připravený kořen byl automaticky obnoven; připravený návrat zůstává v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25020"/>
+        <location filename="../src/MainWindow.cpp" line="25045"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>Zrušení připraveného running- host /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25022"/>
+        <location filename="../src/MainWindow.cpp" line="25047"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Vyžaduje připravený running- host /home rollback, aby se nehrál: zachovalý prerollback home subvolume se vrací jako /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25031"/>
+        <location filename="../src/MainWindow.cpp" line="25056"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>Zrušit připravený running- host /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25056"/>
+        <location filename="../src/MainWindow.cpp" line="25081"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Zpřipravený Running- host /home rollback byl již nepřipravený; nic se nezměnilo a připravená připomínka byla očištěna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25061"/>
+        <location filename="../src/MainWindow.cpp" line="25086"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Zrušení přípravy připraveného running- host /home rollbacku bylo odmítnuto na potvrzovací výzvě; příprava zůstává v platnosti.</translation>
     </message>
@@ -13939,43 +13944,43 @@ Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ l
         <translation type="vanished">Nebylo zjištěno žádné připravené běžecké-hostitel /home rollback; nic se nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25079"/>
+        <location filename="../src/MainWindow.cpp" line="25104"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Provedený running- host /home rollback nemohl být zrušen; zkontrolovat operační výstup před další opravou nebo restartem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25085"/>
-        <location filename="../src/MainWindow.cpp" line="25160"/>
+        <location filename="../src/MainWindow.cpp" line="25110"/>
+        <location filename="../src/MainWindow.cpp" line="25185"/>
         <source>Home rollback cancel failed</source>
         <translation>Domácí rollback zrušit selhání</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25086"/>
+        <location filename="../src/MainWindow.cpp" line="25111"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>Připravený running- host /home rollback nemohl být zrušen. Prohlédněte si výstup Snapshots a Logs; pomocník se pokusí automaticky obnovit stav /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25096"/>
+        <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>Zrušení připraveného cíle /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25098"/>
+        <location filename="../src/MainWindow.cpp" line="25123"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Vyžaduje, aby se připravený opravárenský cíl /home vrátil zpět: zachovalý prerollback home subvolume se vrací jako /home.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25107"/>
+        <location filename="../src/MainWindow.cpp" line="25132"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>Zrušit připravený opravárenský cíl /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25132"/>
+        <location filename="../src/MainWindow.cpp" line="25157"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Připravený opravárenský cíl /home byl již nepřipravený; nic se nezměnilo a připravená připomínka byla očištěna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25137"/>
+        <location filename="../src/MainWindow.cpp" line="25162"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Nastavený servisní cíl /home byl odmítnut na potvrzovací příkaz, staging zůstává v platnosti.</translation>
     </message>
@@ -13984,12 +13989,12 @@ Pomocný výstup přenáší ROLLBACK _ CANCEL _ REAVERY a jakékoli KRITICKÉ l
         <translation type="vanished">Nebyl zjištěn žádný připravený servisní cíl /home, nic se nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25153"/>
+        <location filename="../src/MainWindow.cpp" line="25178"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Nastavený servisní cíl /home nelze zrušit; před další opravou nebo restartem lze zkontrolovat operační výstup.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25162"/>
+        <location filename="../src/MainWindow.cpp" line="25187"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13998,937 +14003,937 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Pomocný výstup přenáší HOME _ ROLLBACK _ CANCEL _ REAVERY a všechny KRITICKÉ linky doslovně.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25163"/>
+        <location filename="../src/MainWindow.cpp" line="25188"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Připravený opravárenský cíl /home nelze zrušit. Pomocník hlásí, že stav /home byl automaticky znovu podporován a že jeho návrat je v platnosti. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25410"/>
+        <location filename="../src/MainWindow.cpp" line="25435"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Projděte složky opraveného systému prostřednictvím dočasných připojení pouze pro čtení. Prohlížení nic nezapisuje a každá kopie znovu ověří zvolenou cestu před zápisem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25426"/>
+        <location filename="../src/MainWindow.cpp" line="25451"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Otevřete zobrazení složky pouze pro čtení; po zavření prohlížeče se připojení uvolní.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25522"/>
+        <location filename="../src/MainWindow.cpp" line="25547"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>Zvolený opravárenský souborový systém je po celou dobu relace prohlížeče připojen pouze pro čtení. Připojení se uvolní, když se prohlížeč zavře; hostitelský souborový systém se nikdy nepoužívá jako strom adresářů.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26323"/>
+        <location filename="../src/MainWindow.cpp" line="26348"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[výstup %1 - klesl; nic se nezměnilo]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26324"/>
+        <location filename="../src/MainWindow.cpp" line="26349"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[Výjezd %1 - selhal; nic se nezměnilo]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26326"/>
+        <location filename="../src/MainWindow.cpp" line="26351"/>
         <source>[declined; nothing was changed]</source>
         <translation>[Odmítl; nic se nezměnilo]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26327"/>
+        <location filename="../src/MainWindow.cpp" line="26352"/>
         <source>[failed; nothing was changed]</source>
         <translation>Nic se nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26350"/>
+        <location filename="../src/MainWindow.cpp" line="26375"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>Příkaz %1 byl odmítnut interaktivně, nic se nezměnilo: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26798"/>
+        <location filename="../src/MainWindow.cpp" line="26823"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>Evidence schopností cíle byla obnovena z diagnostiky cíle v mezipaměti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26904"/>
+        <location filename="../src/MainWindow.cpp" line="26929"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>Nainstalovat balíček &apos;%1&apos; na běžící hostitele přes hlídaný backend balíčku? Tím se mění běžící hostitel a neplatnost cached running-host diagnostika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26920"/>
+        <location filename="../src/MainWindow.cpp" line="26945"/>
         <source>Install %1 on the running host</source>
         <translation>Nainstalujte %1 na spuštěný hostitel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27136"/>
-        <location filename="../src/MainWindow.cpp" line="27178"/>
+        <location filename="../src/MainWindow.cpp" line="27161"/>
+        <location filename="../src/MainWindow.cpp" line="27203"/>
         <source>Enable /home snapshot configuration</source>
         <translation>Povolit konfiguraci snímku /home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27140"/>
+        <location filename="../src/MainWindow.cpp" line="27165"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>Povolit konfiguraci snímku /home na běžícím hostiteli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27151"/>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
-        <location filename="../src/MainWindow.cpp" line="27193"/>
-        <location filename="../src/MainWindow.cpp" line="27204"/>
+        <location filename="../src/MainWindow.cpp" line="27176"/>
+        <location filename="../src/MainWindow.cpp" line="27187"/>
+        <location filename="../src/MainWindow.cpp" line="27218"/>
+        <location filename="../src/MainWindow.cpp" line="27229"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>Povolit konfigurační výstup snímku /home
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27153"/>
-        <location filename="../src/MainWindow.cpp" line="27195"/>
+        <location filename="../src/MainWindow.cpp" line="27178"/>
+        <location filename="../src/MainWindow.cpp" line="27220"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>Povolit nastavení snímku /home selhalo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27154"/>
-        <location filename="../src/MainWindow.cpp" line="27196"/>
+        <location filename="../src/MainWindow.cpp" line="27179"/>
+        <location filename="../src/MainWindow.cpp" line="27221"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Vytváření hlídané konfigurace /home selhalo. Prohlédněte si zachycený pomocný výstup v logech.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27182"/>
+        <location filename="../src/MainWindow.cpp" line="27207"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>Povolit konfiguraci snímku /home pro cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27230"/>
+        <location filename="../src/MainWindow.cpp" line="27255"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>Konfigurace snímku /home byla odmítnuta; na běžícím hostiteli se nic nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27231"/>
+        <location filename="../src/MainWindow.cpp" line="27256"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>Konfigurace snímku /home byla odmítnuta; v cíli opravy se nic nezměnilo.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27237"/>
+        <location filename="../src/MainWindow.cpp" line="27262"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Konfigurace snapper /home již na spuštěném hostiteli existuje; nebyly provedeny žádné změny. Důkazy o způsobilosti jsou přehodnoceny, takže řádek Boot schopnosti odráží současný stav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27238"/>
+        <location filename="../src/MainWindow.cpp" line="27263"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Konfigurace snapper /home již existuje v cíli opravy; nebyly provedeny žádné změny. Důkazy o způsobilosti jsou přehodnoceny, takže řádek Boot schopnosti odráží současný stav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27283"/>
+        <location filename="../src/MainWindow.cpp" line="27308"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>Vytvořte počáteční nastavení Snappera a první snímek pro vybraný cíl opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27284"/>
+        <location filename="../src/MainWindow.cpp" line="27309"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>Vytvořte počáteční nastavení Snapper a první snímek na spuštěném hostiteli.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27291"/>
+        <location filename="../src/MainWindow.cpp" line="27316"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>Vytvořte počáteční konfiguraci snapper /home, obchod (mimo /home) a první snímek pro vybraný cíl opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27292"/>
+        <location filename="../src/MainWindow.cpp" line="27317"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>Vytvořte počáteční konfiguraci snapper /home, obchod (mimo /home) a první snímek na běžícím hostiteli.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27298"/>
+        <location filename="../src/MainWindow.cpp" line="27323"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Nainstalujte chybějící Snapper předpoklady do cíle opravy, pak vytvořit počáteční snímek konfigurace a první snímek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27299"/>
+        <location filename="../src/MainWindow.cpp" line="27324"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Nainstalujte chybějící Snapper předpoklady na běžící hostitel, pak vytvořte počáteční snímek konfigurace a první snímek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27305"/>
+        <location filename="../src/MainWindow.cpp" line="27330"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Nainstalujte chybějící snapper předpoklady do cíle opravy, poté vytvořte počáteční konfiguraci /home snímek, obchod (mimo /home) a první snímek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27306"/>
+        <location filename="../src/MainWindow.cpp" line="27331"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Nainstalujte chybějící snapper předpoklady na běžící hostitel, poté vytvořte počáteční konfiguraci /home snímek, obchod (mimo /home) a první snímek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27311"/>
+        <location filename="../src/MainWindow.cpp" line="27336"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>Nainstalujte %1 na spuštěný hostitel (prostředí pro obnovu, které spouští nástroje pro kontrolu souborů).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27590"/>
+        <location filename="../src/MainWindow.cpp" line="27615"/>
         <source>Run diagnostic — %1</source>
         <translation>Spustit diagnostiku - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27906"/>
-        <location filename="../src/MainWindow.cpp" line="27918"/>
+        <location filename="../src/MainWindow.cpp" line="27931"/>
+        <location filename="../src/MainWindow.cpp" line="27943"/>
         <source>target</source>
         <translation>cíl</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28493"/>
-        <location filename="../src/MainWindow.cpp" line="30182"/>
-        <location filename="../src/MainWindow.cpp" line="30470"/>
+        <location filename="../src/MainWindow.cpp" line="28518"/>
+        <location filename="../src/MainWindow.cpp" line="30207"/>
+        <location filename="../src/MainWindow.cpp" line="30495"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Zobrazit průchod: postižené diagnostické sekce byly regenerovány na místě (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28497"/>
-        <location filename="../src/MainWindow.cpp" line="30184"/>
-        <location filename="../src/MainWindow.cpp" line="30472"/>
+        <location filename="../src/MainWindow.cpp" line="28522"/>
+        <location filename="../src/MainWindow.cpp" line="30209"/>
+        <location filename="../src/MainWindow.cpp" line="30497"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Interaktivní opravy: postižené diagnostické sekce byly regenerovány na místě (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28718"/>
+        <location filename="../src/MainWindow.cpp" line="28743"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>Cílový stav se změnil po poslední diagnostice nebo opravě. Před zahájením další opravy regenerujte diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28722"/>
-        <location filename="../src/MainWindow.cpp" line="28761"/>
+        <location filename="../src/MainWindow.cpp" line="28747"/>
+        <location filename="../src/MainWindow.cpp" line="28786"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Nástroj pro opravy %1 je k dispozici ve zvolené diagnostice cached.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28813"/>
+        <location filename="../src/MainWindow.cpp" line="28838"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Neuznaný důkaz o schopnosti vstupu do letadla: %1. Znovu spusťte diagnostiku hostitele a aktualizujte Boot Bitch, pokud se změní formát pomocníka.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28819"/>
+        <location filename="../src/MainWindow.cpp" line="28844"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>Ověřený implicitní vstup do zavazadlového prostoru může být obnoven nebo podporován.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28825"/>
+        <location filename="../src/MainWindow.cpp" line="28850"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>Diagnostika cached running-host nerozhoduje o tom, zda lze obnovit výchozí vstup hostitele. Regenerovat running-hostitelské diagnostiky v Host Údržba, a aktualizovat Boot Bitch, pokud se formát pomocníka změnil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28826"/>
+        <location filename="../src/MainWindow.cpp" line="28851"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>Žádné runing-host default-entry důkazy nejsou uloženy. Spustit pouze pro čtení running-host diagnostics v Host Údržba před použitím Make Výchozí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28871"/>
+        <location filename="../src/MainWindow.cpp" line="28896"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>Obnovení pozadí, které následuje po dokončené diagnostice, je stále dokončeno; tato oprava se v okamžiku automaticky odemyká.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28885"/>
-        <location filename="../src/MainWindow.cpp" line="37644"/>
+        <location filename="../src/MainWindow.cpp" line="28910"/>
+        <location filename="../src/MainWindow.cpp" line="37669"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Diagnostický běh stále probíhá pro tento rozsah; tato oprava se automaticky odemyká, když běh dokončí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28905"/>
+        <location filename="../src/MainWindow.cpp" line="28930"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Spustit %1 diagnostiku pro chráněný spuštěný hostitel před zahájením této údržby akce.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28908"/>
+        <location filename="../src/MainWindow.cpp" line="28933"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>Požadovaná pouze pro čtení running-host diagnostika jsou uloženy pro tuto údržbu akce.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28917"/>
+        <location filename="../src/MainWindow.cpp" line="28942"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Spusťte před zahájením opravy zvolenou diagnostiku cíle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28928"/>
+        <location filename="../src/MainWindow.cpp" line="28953"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Cílový stav se změnil po poslední diagnostice nebo opravě. Spusťte %1 diagnostiku pro tento cíl před zahájením této opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28929"/>
+        <location filename="../src/MainWindow.cpp" line="28954"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Spusťte %1 diagnostiku pro tento cíl před zahájením této opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28932"/>
+        <location filename="../src/MainWindow.cpp" line="28957"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>Požadovaný diagnostický důkaz pouze pro čtení je uložen pro tento nástroj opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29663"/>
+        <location filename="../src/MainWindow.cpp" line="29688"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>obnovené metadata balíčků - byly použity změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29664"/>
+        <location filename="../src/MainWindow.cpp" line="29689"/>
         <source>package metadata already current — no changes</source>
         <translation>již aktuální metadata balíčků - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29665"/>
+        <location filename="../src/MainWindow.cpp" line="29690"/>
         <source>package metadata refresh failed</source>
         <translation>obnova metadat balíčku selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29666"/>
+        <location filename="../src/MainWindow.cpp" line="29691"/>
         <source>package metadata refresh not checked</source>
         <translation>Obnovení metadat balíčků není kontrolováno</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29667"/>
+        <location filename="../src/MainWindow.cpp" line="29692"/>
         <source>package metadata refresh did not run</source>
         <translation>refresh metadat balíčku nebyl spuštěn</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29669"/>
+        <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>package configuration completed — changes were applied</source>
         <translation>konfigurace balíčku dokončena - byly použity změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29670"/>
+        <location filename="../src/MainWindow.cpp" line="29695"/>
         <source>nothing to configure</source>
         <translation>není co konfigurovat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29671"/>
+        <location filename="../src/MainWindow.cpp" line="29696"/>
         <source>package configuration failed</source>
         <translation>konfigurace balíčku selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29672"/>
+        <location filename="../src/MainWindow.cpp" line="29697"/>
         <source>package configuration not checked</source>
         <translation>konfigurace balíčku není kontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29673"/>
+        <location filename="../src/MainWindow.cpp" line="29698"/>
         <source>package configuration did not run</source>
         <translation>konfigurace balíčku nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29675"/>
+        <location filename="../src/MainWindow.cpp" line="29700"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>porušené závislosti opraveny - byly provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29676"/>
+        <location filename="../src/MainWindow.cpp" line="29701"/>
         <source>no broken dependencies</source>
         <translation>žádné porušené závislosti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29677"/>
+        <location filename="../src/MainWindow.cpp" line="29702"/>
         <source>broken dependency repair failed</source>
         <translation>rozbitá oprava závislosti selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29678"/>
+        <location filename="../src/MainWindow.cpp" line="29703"/>
         <source>broken dependency repair not checked</source>
         <translation>poškozená oprava závislosti nekontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29679"/>
+        <location filename="../src/MainWindow.cpp" line="29704"/>
         <source>broken dependency repair did not run</source>
         <translation>porušená oprava závislosti neproběhla</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29681"/>
+        <location filename="../src/MainWindow.cpp" line="29706"/>
         <source>packages upgraded — changes were applied</source>
         <translation>aktualizované balíčky - byly uplatněny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29682"/>
+        <location filename="../src/MainWindow.cpp" line="29707"/>
         <source>no packages to upgrade</source>
         <translation>žádné balíky pro upgrade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29683"/>
+        <location filename="../src/MainWindow.cpp" line="29708"/>
         <source>package upgrade failed</source>
         <translation>upgrade balíčku selhalo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29684"/>
+        <location filename="../src/MainWindow.cpp" line="29709"/>
         <source>package upgrade not checked</source>
         <translation>upgrade balíčku nekontrolováno</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29685"/>
+        <location filename="../src/MainWindow.cpp" line="29710"/>
         <source>package upgrade did not run</source>
         <translation>upgrade balíčku nebyl spuštěn</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29687"/>
+        <location filename="../src/MainWindow.cpp" line="29712"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>Přestavěné moduly DKMS - byly provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29688"/>
+        <location filename="../src/MainWindow.cpp" line="29713"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS moduly již aktuální - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29689"/>
+        <location filename="../src/MainWindow.cpp" line="29714"/>
         <source>DKMS rebuild failed</source>
         <translation>Přestavba DKMS selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29690"/>
+        <location filename="../src/MainWindow.cpp" line="29715"/>
         <source>DKMS rebuild not checked</source>
         <translation>Přestavba DKMS není kontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29691"/>
+        <location filename="../src/MainWindow.cpp" line="29716"/>
         <source>DKMS rebuild did not run</source>
         <translation>Přestavba DKMS nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29693"/>
+        <location filename="../src/MainWindow.cpp" line="29718"/>
         <source>display manager repaired — changes were applied</source>
         <translation>správce displeje opraven - provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29694"/>
+        <location filename="../src/MainWindow.cpp" line="29719"/>
         <source>display manager already correct — no changes</source>
         <translation>displej manažer již správně - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29695"/>
+        <location filename="../src/MainWindow.cpp" line="29720"/>
         <source>display manager repair failed</source>
         <translation>Oprava správce displeje selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29696"/>
+        <location filename="../src/MainWindow.cpp" line="29721"/>
         <source>display manager repair not checked</source>
         <translation>Oprava správce displeje není kontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29697"/>
+        <location filename="../src/MainWindow.cpp" line="29722"/>
         <source>display manager repair did not run</source>
         <translation>Oprava správce displeje nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29699"/>
+        <location filename="../src/MainWindow.cpp" line="29724"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>Přestavěné initramfs - regenerované snímky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29700"/>
+        <location filename="../src/MainWindow.cpp" line="29725"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs již aktuální - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29701"/>
+        <location filename="../src/MainWindow.cpp" line="29726"/>
         <source>initramfs rebuild failed</source>
         <translation>Přestavba initramfs selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29702"/>
+        <location filename="../src/MainWindow.cpp" line="29727"/>
         <source>initramfs rebuild not checked</source>
         <translation>Přestavba initramfs není kontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29703"/>
+        <location filename="../src/MainWindow.cpp" line="29728"/>
         <source>initramfs rebuild did not run</source>
         <translation>Přestavba initramfs nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29705"/>
+        <location filename="../src/MainWindow.cpp" line="29730"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>Oprava zaváděcí cesty EFI - provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29706"/>
+        <location filename="../src/MainWindow.cpp" line="29731"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>Trasa startu EFI je již správná - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29707"/>
+        <location filename="../src/MainWindow.cpp" line="29732"/>
         <source>EFI boot path repair failed</source>
         <translation>Oprava zaváděcí cesty EFI selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29708"/>
+        <location filename="../src/MainWindow.cpp" line="29733"/>
         <source>EFI boot path repair not checked</source>
         <translation>Oprava bootové dráhy EFI nebyla zkontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29709"/>
+        <location filename="../src/MainWindow.cpp" line="29734"/>
         <source>EFI boot path repair did not run</source>
         <translation>Oprava boot path EFI nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29711"/>
+        <location filename="../src/MainWindow.cpp" line="29736"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>Konfigurace GRUB regenerována - provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29712"/>
+        <location filename="../src/MainWindow.cpp" line="29737"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>Konfigurace GRUB již aktuální - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29713"/>
+        <location filename="../src/MainWindow.cpp" line="29738"/>
         <source>GRUB regeneration failed</source>
         <translation>Regenerace GRUB selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29714"/>
+        <location filename="../src/MainWindow.cpp" line="29739"/>
         <source>GRUB regeneration not checked</source>
         <translation>Regenerace GRUB nekontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29715"/>
+        <location filename="../src/MainWindow.cpp" line="29740"/>
         <source>GRUB regeneration did not run</source>
         <translation>Regenerace GRUB nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29717"/>
+        <location filename="../src/MainWindow.cpp" line="29742"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>Konfigurace extlinux regenerována - provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29718"/>
+        <location filename="../src/MainWindow.cpp" line="29743"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>Konfigurace extlinux již aktuální - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29719"/>
+        <location filename="../src/MainWindow.cpp" line="29744"/>
         <source>extlinux regeneration failed</source>
         <translation>Regenerace extlinux selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29720"/>
+        <location filename="../src/MainWindow.cpp" line="29745"/>
         <source>extlinux regeneration not checked</source>
         <translation>Regenerace extlinux nekontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29721"/>
+        <location filename="../src/MainWindow.cpp" line="29746"/>
         <source>extlinux regeneration did not run</source>
         <translation>Regenerace extlinux nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29723"/>
+        <location filename="../src/MainWindow.cpp" line="29748"/>
         <source>file system repaired — changes were applied</source>
         <translation>opravený souborový systém - byly provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29724"/>
+        <location filename="../src/MainWindow.cpp" line="29749"/>
         <source>no file system errors found — no changes</source>
         <translation>žádné chyby v systému souboru - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29725"/>
+        <location filename="../src/MainWindow.cpp" line="29750"/>
         <source>file system repair failed</source>
         <translation>oprava souborového systému selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29726"/>
+        <location filename="../src/MainWindow.cpp" line="29751"/>
         <source>not all filesystems were checked</source>
         <translation>ne všechny soubory byly zkontrolovány</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29727"/>
+        <location filename="../src/MainWindow.cpp" line="29752"/>
         <source>file system repair did not run</source>
         <translation>oprava souborového systému nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29729"/>
+        <location filename="../src/MainWindow.cpp" line="29754"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>boot stack sladěn - byly použity změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29730"/>
+        <location filename="../src/MainWindow.cpp" line="29755"/>
         <source>boot stack already current — no changes</source>
         <translation>stack již aktuální - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29731"/>
+        <location filename="../src/MainWindow.cpp" line="29756"/>
         <source>boot stack repair failed</source>
         <translation>Oprava zavazadlového prostoru selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29732"/>
+        <location filename="../src/MainWindow.cpp" line="29757"/>
         <source>boot stack not checked</source>
         <translation>bootstack nekontrolován</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29733"/>
+        <location filename="../src/MainWindow.cpp" line="29758"/>
         <source>boot stack repair did not run</source>
         <translation>oprava zavazadlového prostoru nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29735"/>
+        <location filename="../src/MainWindow.cpp" line="29760"/>
         <source>validation completed — changes were applied</source>
         <translation>validace dokončena - byly uplatněny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29736"/>
+        <location filename="../src/MainWindow.cpp" line="29761"/>
         <source>validation is read-only — no changes</source>
         <translation>validace je pouze pro čtení - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29737"/>
+        <location filename="../src/MainWindow.cpp" line="29762"/>
         <source>validation failed</source>
         <translation>validace selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29738"/>
+        <location filename="../src/MainWindow.cpp" line="29763"/>
         <source>validation not checked</source>
         <translation>validace nebyla ověřena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29739"/>
+        <location filename="../src/MainWindow.cpp" line="29764"/>
         <source>validation did not run</source>
         <translation>validace nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29741"/>
+        <location filename="../src/MainWindow.cpp" line="29766"/>
         <source>host boot default updated — changes were applied</source>
         <translation>defaultně aktualizovaný boot hostitele - byly uplatněny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29742"/>
+        <location filename="../src/MainWindow.cpp" line="29767"/>
         <source>host boot default already correct — no changes</source>
         <translation>default hostingName</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29743"/>
+        <location filename="../src/MainWindow.cpp" line="29768"/>
         <source>host boot default update failed</source>
         <translation>defaultní aktualizace serveru selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29744"/>
+        <location filename="../src/MainWindow.cpp" line="29769"/>
         <source>host boot default not checked</source>
         <translation>default hostingName</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29745"/>
+        <location filename="../src/MainWindow.cpp" line="29770"/>
         <source>host boot default update did not run</source>
         <translation>defaultní aktualizace hostitele nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29747"/>
+        <location filename="../src/MainWindow.cpp" line="29772"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>Zavedení firmwaru aktualizováno - byly provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29748"/>
+        <location filename="../src/MainWindow.cpp" line="29773"/>
         <source>firmware boot order already current — no changes</source>
         <translation>Startovací příkaz firmwaru již běží - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29749"/>
+        <location filename="../src/MainWindow.cpp" line="29774"/>
         <source>firmware boot order update failed</source>
         <translation>Zavedení firmwaru selhalo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29750"/>
+        <location filename="../src/MainWindow.cpp" line="29775"/>
         <source>firmware boot order not checked</source>
         <translation>firmware boot order not checked</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29751"/>
+        <location filename="../src/MainWindow.cpp" line="29776"/>
         <source>firmware boot order update did not run</source>
         <translation>firmware boot order aktualizace nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29753"/>
+        <location filename="../src/MainWindow.cpp" line="29778"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>Zavedení firmwaru smazáno - byly provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29754"/>
+        <location filename="../src/MainWindow.cpp" line="29779"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>Začátek startování firmwaru již nebyl přítomen - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29755"/>
+        <location filename="../src/MainWindow.cpp" line="29780"/>
         <source>firmware boot entry delete failed</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29756"/>
-        <location filename="../src/MainWindow.cpp" line="29762"/>
+        <location filename="../src/MainWindow.cpp" line="29781"/>
+        <location filename="../src/MainWindow.cpp" line="29787"/>
         <source>firmware boot entry not checked</source>
         <translation>Zapnutí firmwaru není zaškrtnuto</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29757"/>
+        <location filename="../src/MainWindow.cpp" line="29782"/>
         <source>firmware boot entry delete did not run</source>
         <translation>Vymazání záznamu firmwaru nebylo spuštěno</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29759"/>
+        <location filename="../src/MainWindow.cpp" line="29784"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>Zavedení firmwaru přejmenováno - byly uplatněny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29760"/>
+        <location filename="../src/MainWindow.cpp" line="29785"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>Stavební štítek firmwaru je již správný - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29761"/>
+        <location filename="../src/MainWindow.cpp" line="29786"/>
         <source>firmware boot entry rename failed</source>
         <translation>Name</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29763"/>
+        <location filename="../src/MainWindow.cpp" line="29788"/>
         <source>firmware boot entry rename did not run</source>
         <translation>firmware boot entry rename nespouštěl</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29765"/>
+        <location filename="../src/MainWindow.cpp" line="29790"/>
         <source>repair successful — changes were applied</source>
         <translation>opravy úspěšné - provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29766"/>
+        <location filename="../src/MainWindow.cpp" line="29791"/>
         <source>no repair needed — no changes were detected</source>
         <translation>žádná oprava - nebyly zjištěny žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29767"/>
+        <location filename="../src/MainWindow.cpp" line="29792"/>
         <source>repair failed</source>
         <translation>Oprava selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29768"/>
+        <location filename="../src/MainWindow.cpp" line="29793"/>
         <source>not checked — no repair was attempted</source>
         <translation>nekontrolováno - nebyla provedena žádná oprava</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29769"/>
+        <location filename="../src/MainWindow.cpp" line="29794"/>
         <source>repair did not run</source>
         <translation>Oprava nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29781"/>
+        <location filename="../src/MainWindow.cpp" line="29806"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>Přestavěné moduly %1 - provedeny změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29782"/>
+        <location filename="../src/MainWindow.cpp" line="29807"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1 moduly již aktuální - žádné změny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29783"/>
+        <location filename="../src/MainWindow.cpp" line="29808"/>
         <source>%1 rebuild failed</source>
         <translation>Přestavba %1 selhala.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29784"/>
+        <location filename="../src/MainWindow.cpp" line="29809"/>
         <source>%1 rebuild not checked</source>
         <translation>Přestavba %1 není kontrolována</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29785"/>
+        <location filename="../src/MainWindow.cpp" line="29810"/>
         <source>%1 rebuild did not run</source>
         <translation>Přestavba %1 nebyla spuštěna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29841"/>
-        <location filename="../src/MainWindow.cpp" line="29895"/>
+        <location filename="../src/MainWindow.cpp" line="29866"/>
+        <location filename="../src/MainWindow.cpp" line="29920"/>
         <source>aborted — stopped at your request</source>
         <translation>přerušeno - zastaveno na vaši žádost</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29857"/>
+        <location filename="../src/MainWindow.cpp" line="29882"/>
         <source>the privileged helper reported a failure</source>
         <translation>privilegovaný pomocník nahlásil selhání</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29880"/>
-        <location filename="../src/MainWindow.cpp" line="29965"/>
-        <location filename="../src/MainWindow.cpp" line="29980"/>
-        <location filename="../src/MainWindow.cpp" line="29994"/>
+        <location filename="../src/MainWindow.cpp" line="29905"/>
+        <location filename="../src/MainWindow.cpp" line="29990"/>
+        <location filename="../src/MainWindow.cpp" line="30005"/>
+        <location filename="../src/MainWindow.cpp" line="30019"/>
         <source>unknown</source>
         <translation>neznámý</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29953"/>
+        <location filename="../src/MainWindow.cpp" line="29978"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 úspěšný · ✗ %2 selhal · ▪ %3 není potřeba žádná oprava</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29969"/>
-        <location filename="../src/MainWindow.cpp" line="29984"/>
-        <location filename="../src/MainWindow.cpp" line="29998"/>
+        <location filename="../src/MainWindow.cpp" line="29994"/>
+        <location filename="../src/MainWindow.cpp" line="30009"/>
+        <location filename="../src/MainWindow.cpp" line="30023"/>
         <source>see the %1 stage line</source>
         <translation>viz fáze %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29970"/>
-        <location filename="../src/MainWindow.cpp" line="29985"/>
-        <location filename="../src/MainWindow.cpp" line="29999"/>
+        <location filename="../src/MainWindow.cpp" line="29995"/>
+        <location filename="../src/MainWindow.cpp" line="30010"/>
+        <location filename="../src/MainWindow.cpp" line="30024"/>
         <source>see the stage lines for %1</source>
         <translation>viz jevištní čáry pro %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29971"/>
+        <location filename="../src/MainWindow.cpp" line="29996"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>· ▪ %1 nekontrolováno - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29986"/>
+        <location filename="../src/MainWindow.cpp" line="30011"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· ▪ %1 není spuštěn - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30004"/>
+        <location filename="../src/MainWindow.cpp" line="30029"/>
         <source> — review the failed stages in Logs.</source>
         <translation>- přezkoumat neúspěšné etapy v Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30010"/>
+        <location filename="../src/MainWindow.cpp" line="30035"/>
         <source> — the plan was stopped at your request.</source>
         <translation>- plán byl zastaven na vaši žádost.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30012"/>
+        <location filename="../src/MainWindow.cpp" line="30037"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>- plán se zastavil ještě před dokončením jakékoliv fáze.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30014"/>
+        <location filename="../src/MainWindow.cpp" line="30039"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>- nebyly provedeny žádné změny, některé kontroly byly přeskočeny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30016"/>
+        <location filename="../src/MainWindow.cpp" line="30041"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>- nebyla nutná žádná oprava; cached diagnostics i nadále platí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30018"/>
+        <location filename="../src/MainWindow.cpp" line="30043"/>
         <source> — changes were applied.</source>
         <translation>- byly provedeny změny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30210"/>
+        <location filename="../src/MainWindow.cpp" line="30235"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>Oprava selhala po modifikaci. Před další opravou obnovte diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30212"/>
-        <location filename="../src/MainWindow.cpp" line="39820"/>
+        <location filename="../src/MainWindow.cpp" line="30237"/>
+        <location filename="../src/MainWindow.cpp" line="39845"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>vybraný systém byl upraven opravou. Před další opravou obnovte diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30214"/>
-        <location filename="../src/MainWindow.cpp" line="30582"/>
-        <location filename="../src/MainWindow.cpp" line="30686"/>
-        <location filename="../src/MainWindow.cpp" line="30722"/>
-        <location filename="../src/MainWindow.cpp" line="39821"/>
+        <location filename="../src/MainWindow.cpp" line="30239"/>
+        <location filename="../src/MainWindow.cpp" line="30607"/>
+        <location filename="../src/MainWindow.cpp" line="30711"/>
+        <location filename="../src/MainWindow.cpp" line="30747"/>
+        <location filename="../src/MainWindow.cpp" line="39846"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>vybraný systém byl upraven opravou. Ztuhlé diagnostické sekce: %1. Před další opravou budou automaticky regenerovány.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30216"/>
+        <location filename="../src/MainWindow.cpp" line="30241"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>Schopnost důkaz přezkoumal po instalaci balíčku, který neprovedl žádné změny balíčku. Ztuhlé diagnostické sekce: %1. Budou regenerovány automaticky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30589"/>
-        <location filename="../src/MainWindow.cpp" line="30693"/>
+        <location filename="../src/MainWindow.cpp" line="30614"/>
+        <location filename="../src/MainWindow.cpp" line="30718"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>připravený rollback byl již zrušen; diagnostické sekce snímků (%1) jsou znovu ověřeny proti skutečnému stavu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30728"/>
+        <location filename="../src/MainWindow.cpp" line="30753"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>připravený rollback /home byl již zrušen; diagnostické sekce snímků (%1) jsou znovu ověřeny proti skutečnému stavu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30798"/>
+        <location filename="../src/MainWindow.cpp" line="30823"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>vybraný systém byl upraven příkazem Shell. Ztuhlé diagnostické sekce: %1. Před další opravou budou automaticky regenerovány.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30881"/>
+        <location filename="../src/MainWindow.cpp" line="30906"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Automatická diagnostická regenerace running-host přeskočena: Hostitelská údržba není aktivní.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30910"/>
+        <location filename="../src/MainWindow.cpp" line="30935"/>
         <source>Regenerating target diagnostics</source>
         <translation>Obnovení cílové diagnostiky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30911"/>
+        <location filename="../src/MainWindow.cpp" line="30936"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Regenerační diagnostika running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30925"/>
-        <location filename="../src/MainWindow.cpp" line="31864"/>
+        <location filename="../src/MainWindow.cpp" line="30950"/>
+        <location filename="../src/MainWindow.cpp" line="31889"/>
         <source>Running…</source>
         <translation>Running…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18720"/>
-        <location filename="../src/MainWindow.cpp" line="30927"/>
-        <location filename="../src/MainWindow.cpp" line="31946"/>
+        <location filename="../src/MainWindow.cpp" line="30952"/>
+        <location filename="../src/MainWindow.cpp" line="31971"/>
         <source>Running Target diagnostics…</source>
         <translation>Spuštění cílové diagnostiky…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18719"/>
-        <location filename="../src/MainWindow.cpp" line="30927"/>
-        <location filename="../src/MainWindow.cpp" line="31946"/>
+        <location filename="../src/MainWindow.cpp" line="30952"/>
+        <location filename="../src/MainWindow.cpp" line="31971"/>
         <source>Running Host diagnostics…</source>
         <translation>Běžící diagnostika hostitele …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31010"/>
-        <location filename="../src/MainWindow.cpp" line="31127"/>
-        <location filename="../src/MainWindow.cpp" line="31361"/>
-        <location filename="../src/MainWindow.cpp" line="32040"/>
+        <location filename="../src/MainWindow.cpp" line="31035"/>
+        <location filename="../src/MainWindow.cpp" line="31152"/>
+        <location filename="../src/MainWindow.cpp" line="31386"/>
+        <location filename="../src/MainWindow.cpp" line="32065"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Diagnostika vypnutého %1, protože aktivní rozsah se během spuštění žádosti změnil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31019"/>
-        <location filename="../src/MainWindow.cpp" line="31132"/>
-        <location filename="../src/MainWindow.cpp" line="31366"/>
-        <location filename="../src/MainWindow.cpp" line="32050"/>
+        <location filename="../src/MainWindow.cpp" line="31044"/>
+        <location filename="../src/MainWindow.cpp" line="31157"/>
+        <location filename="../src/MainWindow.cpp" line="31391"/>
+        <location filename="../src/MainWindow.cpp" line="32075"/>
         <source>scope changed during diagnostics</source>
         <translation>rozsah změněný během diagnostiky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31040"/>
-        <location filename="../src/MainWindow.cpp" line="31154"/>
+        <location filename="../src/MainWindow.cpp" line="31065"/>
+        <location filename="../src/MainWindow.cpp" line="31179"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Diagnostika, kterou uživatel zrušil; důkaz tohoto rozsahu byl neplatný. Spusťte diagnostiku znovu před jakoukoli opravou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31051"/>
+        <location filename="../src/MainWindow.cpp" line="31076"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>Regenerace multisekcí selhala; požadované úseky zůstávají statické.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31083"/>
-        <location filename="../src/MainWindow.cpp" line="31214"/>
-        <location filename="../src/MainWindow.cpp" line="31554"/>
+        <location filename="../src/MainWindow.cpp" line="31108"/>
+        <location filename="../src/MainWindow.cpp" line="31239"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
         <source>%1 diagnostic run: %2</source>
         <translation>Diagnostický běh %1: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13295"/>
         <location filename="../src/MainWindow.cpp" line="13598"/>
-        <location filename="../src/MainWindow.cpp" line="31011"/>
-        <location filename="../src/MainWindow.cpp" line="31084"/>
-        <location filename="../src/MainWindow.cpp" line="31128"/>
-        <location filename="../src/MainWindow.cpp" line="31215"/>
-        <location filename="../src/MainWindow.cpp" line="31320"/>
-        <location filename="../src/MainWindow.cpp" line="31362"/>
-        <location filename="../src/MainWindow.cpp" line="31554"/>
-        <location filename="../src/MainWindow.cpp" line="32041"/>
-        <location filename="../src/MainWindow.cpp" line="32088"/>
-        <location filename="../src/MainWindow.cpp" line="32300"/>
+        <location filename="../src/MainWindow.cpp" line="31036"/>
+        <location filename="../src/MainWindow.cpp" line="31109"/>
+        <location filename="../src/MainWindow.cpp" line="31153"/>
+        <location filename="../src/MainWindow.cpp" line="31240"/>
+        <location filename="../src/MainWindow.cpp" line="31345"/>
+        <location filename="../src/MainWindow.cpp" line="31387"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
+        <location filename="../src/MainWindow.cpp" line="32066"/>
+        <location filename="../src/MainWindow.cpp" line="32113"/>
+        <location filename="../src/MainWindow.cpp" line="32325"/>
         <source>Target</source>
         <translation>Cíl</translation>
     </message>
@@ -15160,16 +15165,16 @@ Každá změna běží přes ověřený pomocník, který re-kontroluje vstup, n
         <location filename="../src/MainWindow.cpp" line="13295"/>
         <location filename="../src/MainWindow.cpp" line="13598"/>
         <location filename="../src/MainWindow.cpp" line="14727"/>
-        <location filename="../src/MainWindow.cpp" line="31011"/>
-        <location filename="../src/MainWindow.cpp" line="31084"/>
-        <location filename="../src/MainWindow.cpp" line="31128"/>
-        <location filename="../src/MainWindow.cpp" line="31215"/>
-        <location filename="../src/MainWindow.cpp" line="31320"/>
-        <location filename="../src/MainWindow.cpp" line="31362"/>
-        <location filename="../src/MainWindow.cpp" line="31554"/>
-        <location filename="../src/MainWindow.cpp" line="32041"/>
-        <location filename="../src/MainWindow.cpp" line="32088"/>
-        <location filename="../src/MainWindow.cpp" line="32300"/>
+        <location filename="../src/MainWindow.cpp" line="31036"/>
+        <location filename="../src/MainWindow.cpp" line="31109"/>
+        <location filename="../src/MainWindow.cpp" line="31153"/>
+        <location filename="../src/MainWindow.cpp" line="31240"/>
+        <location filename="../src/MainWindow.cpp" line="31345"/>
+        <location filename="../src/MainWindow.cpp" line="31387"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
+        <location filename="../src/MainWindow.cpp" line="32066"/>
+        <location filename="../src/MainWindow.cpp" line="32113"/>
+        <location filename="../src/MainWindow.cpp" line="32325"/>
         <source>Host</source>
         <translation>Hostitel</translation>
     </message>
@@ -15241,7 +15246,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14058"/>
-        <location filename="../src/MainWindow.cpp" line="25342"/>
+        <location filename="../src/MainWindow.cpp" line="25367"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Kopírovat nahrané položky a ověřit je; same-name destinations jsou přepsány.</translation>
     </message>
@@ -15336,705 +15341,705 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>Snímek # %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25227"/>
-        <location filename="../src/MainWindow.cpp" line="25303"/>
+        <location filename="../src/MainWindow.cpp" line="25252"/>
+        <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>Absolutní cesta uvnitř opraveného systému, např. /home / user / document.txt</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25256"/>
-        <location filename="../src/MainWindow.cpp" line="25322"/>
+        <location filename="../src/MainWindow.cpp" line="25281"/>
+        <location filename="../src/MainWindow.cpp" line="25347"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Projděte si pouze pro čtení a vyberte absolutní cílovou cestu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26017"/>
+        <location filename="../src/MainWindow.cpp" line="26042"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>Příkazy zůstanou zakázány, dokud nebude dokončena výroba diagnostiky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28848"/>
+        <location filename="../src/MainWindow.cpp" line="28873"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Obnovit hostitelský %1 a umístit ji jako první v BootOrder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28849"/>
+        <location filename="../src/MainWindow.cpp" line="28874"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Obnovit hostitelův %1 a udělat z něj výchozí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31269"/>
+        <location filename="../src/MainWindow.cpp" line="31294"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>Již probíhá privilegovaná operace, diagnostika nebyla zahájena. Zkus to znovu, až to skončí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31285"/>
-        <location filename="../src/MainWindow.cpp" line="31814"/>
+        <location filename="../src/MainWindow.cpp" line="31310"/>
+        <location filename="../src/MainWindow.cpp" line="31839"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Hostitelská diagnostika zamítnuta: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26899"/>
-        <location filename="../src/MainWindow.cpp" line="26982"/>
-        <location filename="../src/MainWindow.cpp" line="27133"/>
-        <location filename="../src/MainWindow.cpp" line="31289"/>
-        <location filename="../src/MainWindow.cpp" line="31818"/>
+        <location filename="../src/MainWindow.cpp" line="26924"/>
+        <location filename="../src/MainWindow.cpp" line="27007"/>
+        <location filename="../src/MainWindow.cpp" line="27158"/>
+        <location filename="../src/MainWindow.cpp" line="31314"/>
+        <location filename="../src/MainWindow.cpp" line="31843"/>
         <source>Host Maintenance required</source>
         <translation>Hostitelská údržba nutná</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31571"/>
-        <location filename="../src/MainWindow.cpp" line="31828"/>
+        <location filename="../src/MainWindow.cpp" line="31596"/>
+        <location filename="../src/MainWindow.cpp" line="31853"/>
         <source>No repair target selected</source>
         <translation>Není vybrán žádný cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31578"/>
+        <location filename="../src/MainWindow.cpp" line="31603"/>
         <source>Read target configuration</source>
         <translation>Přečíst konfiguraci cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31582"/>
+        <location filename="../src/MainWindow.cpp" line="31607"/>
         <source>Configuration unavailable</source>
         <translation>Nastavení není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31593"/>
+        <location filename="../src/MainWindow.cpp" line="31618"/>
         <source>Edit target %1</source>
         <translation>Upravit cíl %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31596"/>
+        <location filename="../src/MainWindow.cpp" line="31621"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>Upravit tento cílový soubor pomocí stráženého administrátora. Úspěšné uložení znehodnocuje cached diagnostiku; znovu diagnostiku před opravou. Generované soubory jako /boot/grub / grub.cfg mohou být nahrazeny další aktualizací bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31612"/>
+        <location filename="../src/MainWindow.cpp" line="31637"/>
         <source>Save Target File</source>
         <translation>Uložit cílový soubor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31616"/>
-        <location filename="../src/MainWindow.cpp" line="31655"/>
+        <location filename="../src/MainWindow.cpp" line="31641"/>
+        <location filename="../src/MainWindow.cpp" line="31680"/>
         <source>Write target configuration</source>
         <translation>Napsat konfiguraci cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31617"/>
+        <location filename="../src/MainWindow.cpp" line="31642"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Napsat upravený obsah na %1? To upravuje cíl opravy a znehodnocuje cached diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31628"/>
+        <location filename="../src/MainWindow.cpp" line="31653"/>
         <source>Configuration write refused</source>
         <translation>Konfigurační zápis odmítnut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31628"/>
+        <location filename="../src/MainWindow.cpp" line="31653"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>Upravený obsah obsahuje NUL bytes; hlídaný text jej odmítá.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31633"/>
+        <location filename="../src/MainWindow.cpp" line="31658"/>
         <source>File too large</source>
         <translation>Soubor příliš velký</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31633"/>
+        <location filename="../src/MainWindow.cpp" line="31658"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>Editovaný soubor je větší než 1 MiB; hlídané písmo jej odmítá. Upravit soubor z konzole.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31638"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>Configuration write unavailable</source>
         <translation>Konfigurace není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31638"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>Upravený obsah nemohl být zapsán do soukromého dočasného souboru v adresáři záznamu aplikací; zápis nebyl spuštěn.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31666"/>
+        <location filename="../src/MainWindow.cpp" line="31691"/>
         <source>Configuration write failed</source>
         <translation>Konfigurace selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31674"/>
+        <location filename="../src/MainWindow.cpp" line="31699"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>nastavena konfigurace cíle: %1. Před další opravou obnovte diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31687"/>
+        <location filename="../src/MainWindow.cpp" line="31712"/>
         <source>Configuration saved</source>
         <translation>Nastavení uloženo</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31795"/>
+        <location filename="../src/MainWindow.cpp" line="31820"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>Kompletní diagnostická zpráva již běží; výsledky se objeví, když dokončí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31799"/>
+        <location filename="../src/MainWindow.cpp" line="31824"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Kompletní diagnostika bude probíhat po současné diagnostické dokončení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31828"/>
+        <location filename="../src/MainWindow.cpp" line="31853"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Vyberte si cíl opravy v Systems, nebo zadejte Host Údržba pro running-host diagnostiky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32090"/>
+        <location filename="../src/MainWindow.cpp" line="32115"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Spouštím veškerou dostupnou diagnostiku pouze pro čtení (rozsah %1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32111"/>
+        <location filename="../src/MainWindow.cpp" line="32136"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Všechny dostupné pouze diagnostické souhrny generované a cached pomocí diagnostiky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32112"/>
+        <location filename="../src/MainWindow.cpp" line="32137"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Spustit Všechna diagnostika selhala; neúspěšný výstup nebyl cached jako úspěšná diagnostická data.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32261"/>
+        <location filename="../src/MainWindow.cpp" line="32286"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Automatická regenerace diagnostiky pouze pro čtení je odložena, dokud běh privilegovaný provoz dokončí (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32291"/>
+        <location filename="../src/MainWindow.cpp" line="32316"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Automatická regenerace diagnostiky pouze pro čtení je až do spuštění autorizace administrátora (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32299"/>
+        <location filename="../src/MainWindow.cpp" line="32324"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 diagnostika - čeká na administrátora autorization…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32316"/>
+        <location filename="../src/MainWindow.cpp" line="32341"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>Automatická regenerace diagnostiky pouze pro čtení naplánována po %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32402"/>
+        <location filename="../src/MainWindow.cpp" line="32427"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Automaticky regenerovat diagnostiku pouze pro čtení (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32403"/>
+        <location filename="../src/MainWindow.cpp" line="32428"/>
         <source>stale evidence</source>
         <translation>Zatuchlé důkazy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32406"/>
+        <location filename="../src/MainWindow.cpp" line="32431"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Regenerace diagnostiky pouze pro čtení…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32444"/>
+        <location filename="../src/MainWindow.cpp" line="32469"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>Diagnostika pouze pro čtení regenerována automaticky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32445"/>
+        <location filename="../src/MainWindow.cpp" line="32470"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Automatická regenerace diagnostiky nebyla dokončena; opravy zůstávají zakázány až do regenerace diagnostiky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32449"/>
+        <location filename="../src/MainWindow.cpp" line="32474"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Automatická regenerace diagnostiky pouze pro čtení dokončena.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32450"/>
+        <location filename="../src/MainWindow.cpp" line="32475"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Automatická regenerace pouze pro čtení selhala; důkaz zůstává zatuchlý.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32571"/>
+        <location filename="../src/MainWindow.cpp" line="32596"/>
         <source>Diagnostic results copied</source>
         <translation>Diagnostické výsledky zkopírovány</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32572"/>
+        <location filename="../src/MainWindow.cpp" line="32597"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>Diagnostické výsledky zkopírovány do schránky.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32596"/>
+        <location filename="../src/MainWindow.cpp" line="32621"/>
         <source>Unable to save diagnostics</source>
         <translation>Nelze uložit diagnostiku</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32602"/>
+        <location filename="../src/MainWindow.cpp" line="32627"/>
         <source>Diagnostics saved to %1</source>
         <translation>Diagnostika uložená na %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32611"/>
+        <location filename="../src/MainWindow.cpp" line="32636"/>
         <source>Save application log</source>
         <translation>Uložit záznam aplikace</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32620"/>
+        <location filename="../src/MainWindow.cpp" line="32645"/>
         <source>Unable to save log</source>
         <translation>Nelze uložit záznam</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32628"/>
+        <location filename="../src/MainWindow.cpp" line="32653"/>
         <source>Log saved to %1</source>
         <translation>Záznam uložen do %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32667"/>
+        <location filename="../src/MainWindow.cpp" line="32692"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Akční rejstřík povolen. Žádné trvalé cílové protokoly nebyly upraveny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32733"/>
-        <location filename="../src/MainWindow.cpp" line="33588"/>
+        <location filename="../src/MainWindow.cpp" line="32758"/>
+        <location filename="../src/MainWindow.cpp" line="33613"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32761"/>
+        <location filename="../src/MainWindow.cpp" line="32786"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33514"/>
+        <location filename="../src/MainWindow.cpp" line="33539"/>
         <source>Session log %1 generated %2</source>
         <translation>Session log %1 generovaný %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33580"/>
+        <location filename="../src/MainWindow.cpp" line="33605"/>
         <source>Current session</source>
         <translation>Aktuální zasedání</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33584"/>
+        <location filename="../src/MainWindow.cpp" line="33609"/>
         <source>Current session — not started</source>
         <translation>Aktuální relace - nezahájena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29856"/>
-        <location filename="../src/MainWindow.cpp" line="29865"/>
-        <location filename="../src/MainWindow.cpp" line="29870"/>
-        <location filename="../src/MainWindow.cpp" line="33586"/>
+        <location filename="../src/MainWindow.cpp" line="29881"/>
+        <location filename="../src/MainWindow.cpp" line="29890"/>
+        <location filename="../src/MainWindow.cpp" line="29895"/>
+        <location filename="../src/MainWindow.cpp" line="33611"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24566"/>
+        <location filename="../src/MainWindow.cpp" line="24591"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Žádám o explicitní restart hostitele.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30001"/>
+        <location filename="../src/MainWindow.cpp" line="30026"/>
         <source>%1 aborted — %2</source>
         <translation>%1 přerušen - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33653"/>
+        <location filename="../src/MainWindow.cpp" line="33678"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Zobrazení předchozí session log %1 - generovaný %2 - pouze ke čtení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33678"/>
+        <location filename="../src/MainWindow.cpp" line="33703"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Spustil jsem nový záznam relace; starší soubory zůstávají dostupné v seznamu relace.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33754"/>
+        <location filename="../src/MainWindow.cpp" line="33779"/>
         <source>Note:</source>
         <translation>Poznámka:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33793"/>
-        <location filename="../src/MainWindow.cpp" line="33806"/>
+        <location filename="../src/MainWindow.cpp" line="33818"/>
+        <location filename="../src/MainWindow.cpp" line="33831"/>
         <source>NOTE: %1</source>
         <translation>POZNÁMKA: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33849"/>
-        <location filename="../src/MainWindow.cpp" line="33886"/>
-        <location filename="../src/MainWindow.cpp" line="33910"/>
+        <location filename="../src/MainWindow.cpp" line="33874"/>
+        <location filename="../src/MainWindow.cpp" line="33911"/>
+        <location filename="../src/MainWindow.cpp" line="33935"/>
         <source>Delete session log</source>
         <translation>Smazat záznam zasedání</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33850"/>
+        <location filename="../src/MainWindow.cpp" line="33875"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>Smazat %1 natrvalo? To se nedá odčinit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33912"/>
+        <location filename="../src/MainWindow.cpp" line="33937"/>
         <source>Unable to delete %1.</source>
         <translation>Nelze smazat %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33916"/>
+        <location filename="../src/MainWindow.cpp" line="33941"/>
         <source>Deleted prior session log %1.</source>
         <translation>Vymazáno předchozí relace %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33969"/>
-        <location filename="../src/MainWindow.cpp" line="34030"/>
+        <location filename="../src/MainWindow.cpp" line="33994"/>
+        <location filename="../src/MainWindow.cpp" line="34055"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Retence retence retence session odstraní starší soubor (starší soubory) %1; uchová se maximálně 20 souborů / 10 MB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34820"/>
+        <location filename="../src/MainWindow.cpp" line="34845"/>
         <source>(no matching entries for this filter)</source>
         <translation>(žádné odpovídající položky pro tento filtr)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34917"/>
+        <location filename="../src/MainWindow.cpp" line="34942"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>Záloha kořenové složky odmítnuta: vyřešená složka %1 podporuje chráněný běžecký systém; udržuje %2 jako přidělenou součást.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34927"/>
+        <location filename="../src/MainWindow.cpp" line="34952"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Kořenová součástka je odmítnuta: vyřešená část %1 není prokazatelně na stejném zařízení nejvyšší úrovně jako %2; drží %2 jako přiřazenou součást.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34936"/>
+        <location filename="../src/MainWindow.cpp" line="34961"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>Cílová kořenová složka potvrzena výsadními důkazy: %1 (byl %2). Zadaný cíl nyní používá vyřešenou složku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35186"/>
+        <location filename="../src/MainWindow.cpp" line="35211"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch musí běžet z jiného prostředí Linux, než je opravené zařízení. Na jiný fyzický disk použijte USB nebo jinou instalaci Linux. Běžící hostitel je chráněn před běžným výběrem opravárenských cílů, ale může být explicitně vybrán prostřednictvím Host Maintenance pro hlídané rodné diagnostiky a podporované etapy údržby. Diagnostika se řídí záložkou Systems: zvolený opravárenský disk během vypnutí Host Maintenance, nebo chráněný běžící hostitel, když je aktivní. První root akce žádá administrátora o autorizaci jednou pro toto okno Boot Bitch; Soubor → Lock Administrator Session ukončí tuto pomocnou relaci okamžitě.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35201"/>
+        <location filename="../src/MainWindow.cpp" line="35226"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt; h3 &gt; Boot Bitch %1 &lt; / h3 &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35202"/>
+        <location filename="../src/MainWindow.cpp" line="35227"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt; p &gt; &lt; b &gt; Developer: &lt; / b &gt; CaptainMorgan12 &lt; / p &gt; &lt; p &gt; A native Qt 6 Linux recovery and boot-repair utility. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35204"/>
+        <location filename="../src/MainWindow.cpp" line="35229"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt; p &gt; &lt; b &gt; Zajištěný režim opravy: &lt; / b &gt; diagnostika pouze pro čtení může kontrolovat buď chráněného hostitele nebo výslovně vybraný opravárenský pohon. Debian / Ubuntu-family opravy mohou probíhat přes privilegovaný pomocník po potvrzení; Host Maintenance umožňuje stejné podporované etapy nativně na aktivním systému po opakování hostitelské identity a boot-montážní kontroly. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35205"/>
+        <location filename="../src/MainWindow.cpp" line="35230"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt; p &gt; Arch-family systémy odhalují backend profilovací a hlídané balíčky, initramfs, GRUB a konvenční EFI opravy, když jejich transakční-specifické Preflighty projít. Fedora / RPM-rodinné systémy odhalují střežené transakce dnf balíčků, přestavby dracut initramfs, konfiguraci GRUB2 a opravu boot-code a cestu k zobrazení systému GDM ze stejného důkazu sondy; ostatní RPM-rodinné systémy zůstávají diagnostickými až do zavedení jejich záloh transakcí. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35206"/>
+        <location filename="../src/MainWindow.cpp" line="35231"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt; p &gt; První privilegovaná akce opravňuje k jednomu úzkému pomocnému sezení pro aktuální okno Boot Bitch, zatímco Qt GUI zůstává neprivilegovaný. Může být kdykoliv ukončen z File → Lock Administrator Session. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35207"/>
+        <location filename="../src/MainWindow.cpp" line="35232"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt; p &gt; LUKS cíl odemknout, ověřený obousměrný soubor Kopírovat, pouze pro čtení host / repair diagnostics, transakční Btrfs snímek rollback, offline grafické přihlašovací recovery, distribution-aware EFI / UKI opravy a boot-stack sesouhlasení jsou povoleny prostřednictvím hlídaného pomocníka. Snímek rollback uchovává předchozí @ a automaticky jej obnovuje, pokud kritické sesouhlasení po přepnutí selže. &lt; / p &gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36647"/>
-        <location filename="../src/MainWindow.cpp" line="39556"/>
+        <location filename="../src/MainWindow.cpp" line="36672"/>
+        <location filename="../src/MainWindow.cpp" line="39581"/>
         <source>Restore detected graphical login manager</source>
         <translation>Obnovit detekovaný grafický přihlašovací správce</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36648"/>
+        <location filename="../src/MainWindow.cpp" line="36673"/>
         <source>Reinstall EFI bootloader</source>
         <translation>Znovu nainstalovat EFI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36662"/>
-        <location filename="../src/MainWindow.cpp" line="38496"/>
+        <location filename="../src/MainWindow.cpp" line="36687"/>
+        <location filename="../src/MainWindow.cpp" line="38521"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Znovu nainstalovat Alpine GRUB EFI nakladač</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36664"/>
-        <location filename="../src/MainWindow.cpp" line="38499"/>
+        <location filename="../src/MainWindow.cpp" line="36689"/>
+        <location filename="../src/MainWindow.cpp" line="38524"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regenerovat konfiguraci Alpine GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36674"/>
-        <location filename="../src/MainWindow.cpp" line="38469"/>
+        <location filename="../src/MainWindow.cpp" line="36699"/>
+        <location filename="../src/MainWindow.cpp" line="38494"/>
         <source>Update GRUB2 configuration</source>
         <translation>Aktualizovat konfiguraci GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36676"/>
-        <location filename="../src/MainWindow.cpp" line="38472"/>
+        <location filename="../src/MainWindow.cpp" line="36701"/>
+        <location filename="../src/MainWindow.cpp" line="38497"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Znovu nainstalovat bootloader GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36683"/>
-        <location filename="../src/MainWindow.cpp" line="38543"/>
+        <location filename="../src/MainWindow.cpp" line="36708"/>
+        <location filename="../src/MainWindow.cpp" line="38568"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Přestavět initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36726"/>
+        <location filename="../src/MainWindow.cpp" line="36751"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36728"/>
+        <location filename="../src/MainWindow.cpp" line="36753"/>
         <source>Execution order %1: %2</source>
         <translation>Příkaz k provedení %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36741"/>
+        <location filename="../src/MainWindow.cpp" line="36766"/>
         <source>1 stage selected</source>
         <translation>1 zvolená etapa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36742"/>
+        <location filename="../src/MainWindow.cpp" line="36767"/>
         <source>%1 stages selected</source>
         <translation>Vybrané fáze %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36786"/>
+        <location filename="../src/MainWindow.cpp" line="36811"/>
         <source>No selected stages are available. %1</source>
         <translation>Nejsou k dispozici žádné vybrané fáze. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36793"/>
+        <location filename="../src/MainWindow.cpp" line="36818"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Před zahájením další opravy regenerujte diagnostiku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36796"/>
+        <location filename="../src/MainWindow.cpp" line="36821"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Připravena: pro vybrané etapy je k dispozici požadovaná diagnostika pouze pro čtení. Před potvrzením si je prohlédněte v diagnostice nebo logech.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36802"/>
-        <location filename="../src/MainWindow.cpp" line="39599"/>
+        <location filename="../src/MainWindow.cpp" line="36827"/>
+        <location filename="../src/MainWindow.cpp" line="39624"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Nejsou vybrány žádné fáze plné opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36831"/>
+        <location filename="../src/MainWindow.cpp" line="36856"/>
         <source>Disabled in Settings</source>
         <translation>Zakázáno v Nastavení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36838"/>
+        <location filename="../src/MainWindow.cpp" line="36863"/>
         <source>Enabled in Settings</source>
         <translation>Povoleno v Nastavení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36839"/>
+        <location filename="../src/MainWindow.cpp" line="36864"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Zakázáno v Nastavení - umožní zahrnout tuto fázi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36843"/>
+        <location filename="../src/MainWindow.cpp" line="36868"/>
         <source>Always preflight</source>
         <translation>Vždy před Preflightem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36885"/>
-        <location filename="../src/MainWindow.cpp" line="36887"/>
-        <location filename="../src/MainWindow.cpp" line="36893"/>
+        <location filename="../src/MainWindow.cpp" line="36910"/>
+        <location filename="../src/MainWindow.cpp" line="36912"/>
+        <location filename="../src/MainWindow.cpp" line="36918"/>
         <source>Manual recovery tool</source>
         <translation>Ruční nástroj pro obnovu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36898"/>
+        <location filename="../src/MainWindow.cpp" line="36923"/>
         <source>Unavailable: %1</source>
         <translation>Nedostupný: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37115"/>
+        <location filename="../src/MainWindow.cpp" line="37140"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Osiřelé hlavičky (bez odpovídajícího jádra): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37292"/>
+        <location filename="../src/MainWindow.cpp" line="37317"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Vyberte nástroj pro přezkoumání jeho pracovního postupu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37340"/>
+        <location filename="../src/MainWindow.cpp" line="37365"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Před jakoukoli akcí v oblasti oprav zkontrolujte spouštěcí hostitele nebo vybraný opravárenský systém, metadata souborového systému, zaváděcí soubory, konzistenci mapu a připravenost na závislost. Jedná se o nezávislý bezpečnostní Preflight spíše než volitelné Fall Opravy fáze.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37343"/>
+        <location filename="../src/MainWindow.cpp" line="37368"/>
         <source>Validate</source>
         <translation>Potvrdit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37345"/>
+        <location filename="../src/MainWindow.cpp" line="37370"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Úplná oprava: automatický bezpečnostní Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37348"/>
+        <location filename="../src/MainWindow.cpp" line="37373"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Kompletní přerušená konfigurace balíku dpkg v provozovaném hostitelském nebo zvoleném opravném systému. Toto je stejná etapa řízená nastavením → Plný plán oprav → Kompletní přerušená konfigurace balíku, ale může být spuštěna i nezávisle zde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37350"/>
+        <location filename="../src/MainWindow.cpp" line="37375"/>
         <source>Complete Configuration</source>
         <translation>Kompletní konfigurace</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37352"/>
-        <location filename="../src/MainWindow.cpp" line="37363"/>
-        <location filename="../src/MainWindow.cpp" line="37374"/>
-        <location filename="../src/MainWindow.cpp" line="37402"/>
-        <location filename="../src/MainWindow.cpp" line="37409"/>
-        <location filename="../src/MainWindow.cpp" line="37442"/>
-        <location filename="../src/MainWindow.cpp" line="37485"/>
-        <location filename="../src/MainWindow.cpp" line="37512"/>
-        <location filename="../src/MainWindow.cpp" line="37527"/>
-        <location filename="../src/MainWindow.cpp" line="37534"/>
-        <location filename="../src/MainWindow.cpp" line="37545"/>
+        <location filename="../src/MainWindow.cpp" line="37377"/>
+        <location filename="../src/MainWindow.cpp" line="37388"/>
+        <location filename="../src/MainWindow.cpp" line="37399"/>
+        <location filename="../src/MainWindow.cpp" line="37427"/>
+        <location filename="../src/MainWindow.cpp" line="37434"/>
+        <location filename="../src/MainWindow.cpp" line="37467"/>
+        <location filename="../src/MainWindow.cpp" line="37510"/>
+        <location filename="../src/MainWindow.cpp" line="37537"/>
+        <location filename="../src/MainWindow.cpp" line="37552"/>
+        <location filename="../src/MainWindow.cpp" line="37559"/>
+        <location filename="../src/MainWindow.cpp" line="37570"/>
         <source>Full Repair plan: %1</source>
         <translation>Kompletní plán oprav: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37355"/>
+        <location filename="../src/MainWindow.cpp" line="37380"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Opravy balíčků závislostí v provozovaném hostiteli nebo zvoleném systému oprav po povinném Preflightu bezpečnosti. Debian / Ubuntu používá APT; Arch používá jeden sandbox-prefliced plný pacman transakce; Alpine používá apk opravu s simulací nejprve. Mapy přímo na Nastavení → Opravy rozbitých závislostí na balíčku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37358"/>
+        <location filename="../src/MainWindow.cpp" line="37383"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora / RPM obnovuje chybějící nebo poškozené soubory balíků prostřednictvím jedné simulované transakce dnf reinstalovat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37361"/>
+        <location filename="../src/MainWindow.cpp" line="37386"/>
         <source>Repair Dependencies</source>
         <translation>Opravy závislostí</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37366"/>
+        <location filename="../src/MainWindow.cpp" line="37391"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Refresh Debian / Ubuntu APT metadata v spuštěném hostiteli nebo vybraný opravárenský systém bez modernizace nainstalovaných balíčků. Arch a Alpine záměrně odmítají částečnou transakci pouze s metadatou; jejich hlídaná aktualizace obnovuje samotný index balíčku. Mapy přímo na Nastavení → Obnovit metadata balíčků.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37369"/>
+        <location filename="../src/MainWindow.cpp" line="37394"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora používá dnf makecache jako samostatný metadata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37372"/>
+        <location filename="../src/MainWindow.cpp" line="37397"/>
         <source>Refresh Metadata</source>
         <translation>Obnovit metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37400"/>
+        <location filename="../src/MainWindow.cpp" line="37425"/>
         <source>Simulate and Upgrade</source>
         <translation>Simulovat a aktualizovat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33046"/>
+        <location filename="../src/MainWindow.cpp" line="33071"/>
         <source>Rebuild DKMS</source>
         <translation>Přestavět DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37440"/>
+        <location filename="../src/MainWindow.cpp" line="37465"/>
         <source>Restore Graphical Login</source>
         <translation>Obnovit grafické přihlášení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37477"/>
+        <location filename="../src/MainWindow.cpp" line="37502"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Obnovit snímky initramfs pro běžící hostitele nebo vybraný opravárenský systém až poté, co projde kontrola konzistence map a krypttab. Pomocník používá update-initramfs na Debianu / Ubuntu, transakční-specifické mkinitcpio zkoušky na Arch a mkinitfs zkoušky na Alpine.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37483"/>
+        <location filename="../src/MainWindow.cpp" line="37508"/>
         <source>Rebuild Initramfs</source>
         <translation>Přestavět Inlitramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37510"/>
+        <location filename="../src/MainWindow.cpp" line="37535"/>
         <source>Repair EFI / UKI</source>
         <translation>Opravy EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37515"/>
+        <location filename="../src/MainWindow.cpp" line="37540"/>
         <source>GRUB2 configuration</source>
         <translation>Konfigurace GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37519"/>
+        <location filename="../src/MainWindow.cpp" line="37544"/>
         <source>Regenerate GRUB2</source>
         <translation>Regenerovat GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37522"/>
+        <location filename="../src/MainWindow.cpp" line="37547"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Po povinném Preflightu bezpečnosti obnovte nabídku GRUB / konfiguraci spuštěného hostitele nebo vybraného servisního systému. Debian / Ubuntu používá update-grub; Arch a Alpine použití grub-mkconfig s izolovaným zkušebním výstupem, entry-conservation guard a rollback, když předchozí záznam v menu bude ztracen. Tím se neobnovují soubory EFI loader; používá se EFI / UKI bootloader, když je třeba opravit samotný firmware loader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37524"/>
+        <location filename="../src/MainWindow.cpp" line="37549"/>
         <source>Regenerate GRUB</source>
         <translation>Regenerovat GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37530"/>
+        <location filename="../src/MainWindow.cpp" line="37555"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Po povinném Preflightu bezpečnosti obnovte konfiguraci bootloatoru extlinux spuštěného hostitele nebo vybraného servisního systému. Zjištěný backend syslinux / extlinux využívá update-extlinux s ochranným krytem a zálohou boot-artefaktu; stávající položky boot se nikdy nestáhnou. To regeneruje pouze konfiguraci a nereinstaluje soubory bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37532"/>
+        <location filename="../src/MainWindow.cpp" line="37557"/>
         <source>Regenerate extlinux</source>
         <translation>Regenerovat extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37543"/>
+        <location filename="../src/MainWindow.cpp" line="37568"/>
         <source>Check File Systems</source>
         <translation>Zkontrolujte souborové systémy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37558"/>
+        <location filename="../src/MainWindow.cpp" line="37583"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37560"/>
-        <location filename="../src/MainWindow.cpp" line="37568"/>
+        <location filename="../src/MainWindow.cpp" line="37585"/>
+        <location filename="../src/MainWindow.cpp" line="37593"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Kompletní plán oprav: ruční nástroj pro obnovu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37591"/>
+        <location filename="../src/MainWindow.cpp" line="37616"/>
         <source>Repair kernels</source>
         <translation>Opravy jader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37595"/>
+        <location filename="../src/MainWindow.cpp" line="37620"/>
         <source>Unknown repair tool</source>
         <translation>Neznámý nástroj opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37596"/>
+        <location filename="../src/MainWindow.cpp" line="37621"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Pro tuto položku není registrován žádný pracovní postup oprav.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26609"/>
-        <location filename="../src/MainWindow.cpp" line="37597"/>
+        <location filename="../src/MainWindow.cpp" line="26634"/>
+        <location filename="../src/MainWindow.cpp" line="37622"/>
         <source>Unavailable</source>
         <translation>Nedostupné</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37416"/>
+        <location filename="../src/MainWindow.cpp" line="37441"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Projděte relaci řízenou důkazy pro opravu grafického přihlášení: obnovte výchozího správce přihlášení (odvozeného z důkazů nainstalovaných balíčků, nikdy pevně zakódovanou mapu) nebo přepněte na jiného správce za potvrzením, které přepnutí pojmenuje, každý krok je zde znovu ověřen. Očekávaná výzva k odemknutí disku dostane opravené směrování konzoly, aby zůstala viditelná; pomocník nikdy sám nespouští grafickou relaci.</translation>
     </message>
@@ -16043,155 +16048,155 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation type="vanished">Na openrc, runlevel link je obnoven bez spuštění manažera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37551"/>
+        <location filename="../src/MainWindow.cpp" line="37576"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Sladte root s jeho zaváděcími artefakty po částečné aktualizaci nebo obnově snímku: ověřte mapper/crypttab, znovu sestavte initramfs obrazy nainstalovaných jader, opravte cestu zavaděče a znovu vygenerujte jeho konfiguraci, každý krok je zde znovu ověřen; oprava EFI / UKI již provedená v této relaci se znovu použije. Jádra a nesouvisející zaváděcí položky se nikdy nemažou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37579"/>
+        <location filename="../src/MainWindow.cpp" line="37604"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Projděte opravu chybějících domovských adresářů s forenzními důkazy na obrazovce: každý účet bez domovského adresáře se znovu vytvoří ze šablony kostry se správným vlastnictvím, nebo se obnoví z prokázané zálohy (snímku /home nebo bodu vrácení), pokud existuje. Nic se nevytvoří ani nezkopíruje, dokud nepotvrdíte změnu; rollback Boot Bitch prokázaný jako příčina směřuje k vrácení /home místo slepého znovuvytvoření.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37599"/>
+        <location filename="../src/MainWindow.cpp" line="37624"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Kompletní plán oprav: není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37623"/>
+        <location filename="../src/MainWindow.cpp" line="37648"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Opakované použití: bude znovu použita oprava bootloader z této relace (přeskočení duplikátu bootloader a regenerace GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38402"/>
+        <location filename="../src/MainWindow.cpp" line="38427"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Tato etapa je ve výchozím nastavení vypnuta: vyberte ji zde, aby byla zařazena do Kompletní opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38479"/>
+        <location filename="../src/MainWindow.cpp" line="38504"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Oprava rozbitých závislostí na balíku (všechny zjištěné správce balíčku)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38482"/>
+        <location filename="../src/MainWindow.cpp" line="38507"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Aktualizovat nainstalované balíky (všechny detekované správce balíků)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38489"/>
+        <location filename="../src/MainWindow.cpp" line="38514"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Oprava alpských obalů (oprava apk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38492"/>
+        <location filename="../src/MainWindow.cpp" line="38517"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Aktualizace alpských balíčků (upgrade apk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38508"/>
+        <location filename="../src/MainWindow.cpp" line="38533"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Opravy závislostí na balíčku oblouku (plná transakce pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38511"/>
+        <location filename="../src/MainWindow.cpp" line="38536"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Upgrade Arch balíčků (plná transakce pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38519"/>
+        <location filename="../src/MainWindow.cpp" line="38544"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Oprava balení Fedora (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38522"/>
+        <location filename="../src/MainWindow.cpp" line="38547"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Obnovit metadata balíčků (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38525"/>
+        <location filename="../src/MainWindow.cpp" line="38550"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Upgrade Fedora balíčků (dnf upgrade)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38530"/>
+        <location filename="../src/MainWindow.cpp" line="38555"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Obnovit detekovaný grafický přihlašovací manažer (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38538"/>
+        <location filename="../src/MainWindow.cpp" line="38563"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Obnovit detekovaný grafický přihlašovací manažer (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38547"/>
+        <location filename="../src/MainWindow.cpp" line="38572"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Přestavět initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38551"/>
+        <location filename="../src/MainWindow.cpp" line="38576"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Přestavět initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38556"/>
-        <location filename="../src/MainWindow.cpp" line="39324"/>
+        <location filename="../src/MainWindow.cpp" line="38581"/>
+        <location filename="../src/MainWindow.cpp" line="39349"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Regenerovat konfiguraci extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38577"/>
+        <location filename="../src/MainWindow.cpp" line="38602"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Běžící hostitel je chráněn a nemůže být opraven sám od sebe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38581"/>
+        <location filename="../src/MainWindow.cpp" line="38606"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Zvolený Linux root je stále LUKS- šifrován. Odemknout, obnovit zařízení a pak vybrat mapovaný souborový systém.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38585"/>
+        <location filename="../src/MainWindow.cpp" line="38610"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Na zvoleném cíli nebyl identifikován žádný instalovatelný kořenový souborový systém Linux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38596"/>
+        <location filename="../src/MainWindow.cpp" line="38621"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec / Polkit je povinen povolit opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38616"/>
+        <location filename="../src/MainWindow.cpp" line="38641"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Běžící hostitelský disk a kořenová složka nebylo možné vyřešit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38623"/>
+        <location filename="../src/MainWindow.cpp" line="38648"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Zvolená identita hostitele již není označena jako chráněný běžecký systém. Obnovte zařízení, než se znovu pokusíte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38633"/>
+        <location filename="../src/MainWindow.cpp" line="38658"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec / Polkit je povinen povolit údržbu hostitele.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38638"/>
+        <location filename="../src/MainWindow.cpp" line="38663"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Běžící hostitel je připraven k explicitní hlídané údržbě.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38646"/>
+        <location filename="../src/MainWindow.cpp" line="38671"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Nejprve vyberte Host Údržba na chráněné running-host karty.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38656"/>
+        <location filename="../src/MainWindow.cpp" line="38681"/>
         <source>Confirm changes to the running host</source>
         <translation>Potvrdit změny spuštěného hostitele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38657"/>
+        <location filename="../src/MainWindow.cpp" line="38682"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -16208,12 +16213,12 @@ Následující hlídané změny budou probíhat nativně na aktivním systému:
 Pomocník nezávisle re-kontroluje, zda vybraný disk zálohuje /, /boot a /boot/efi, a používá stejný balíček, mapper, EFI / NVRAM a GRUB ochranné prostředky používané pro opravy cílů.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38665"/>
+        <location filename="../src/MainWindow.cpp" line="38690"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Potvrdit změny vybraného systému oprav</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38666"/>
+        <location filename="../src/MainWindow.cpp" line="38691"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -16230,46 +16235,46 @@ Provedou se tyto změny cílového systému:
 Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným pomocníkem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38663"/>
-        <location filename="../src/MainWindow.cpp" line="38672"/>
+        <location filename="../src/MainWindow.cpp" line="38688"/>
+        <location filename="../src/MainWindow.cpp" line="38697"/>
         <source>Run Repair</source>
         <translation>Spustit opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38690"/>
+        <location filename="../src/MainWindow.cpp" line="38715"/>
         <source>Repair unavailable</source>
         <translation>Oprava není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39098"/>
+        <location filename="../src/MainWindow.cpp" line="39123"/>
         <source>%1 failed</source>
         <translation>%1 selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39098"/>
+        <location filename="../src/MainWindow.cpp" line="39123"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Oprava selhala. Recenze zachyceného pomocného výstupu v logech pro selhání fáze a jeho důvod.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39218"/>
+        <location filename="../src/MainWindow.cpp" line="39243"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>Kontrola a oprava souborového systému už běží. Počkejte, až to skončí před zahájením další opravy; tato žádost nebyla fronta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39222"/>
+        <location filename="../src/MainWindow.cpp" line="39247"/>
         <source>File system repair in progress</source>
         <translation>Probíhá oprava souborového systému</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39240"/>
-        <location filename="../src/MainWindow.cpp" line="39606"/>
+        <location filename="../src/MainWindow.cpp" line="39265"/>
+        <location filename="../src/MainWindow.cpp" line="39631"/>
         <source>Repair diagnostics required</source>
         <translation>Požadovaná oprava diagnostiky</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13844"/>
-        <location filename="../src/MainWindow.cpp" line="39244"/>
-        <location filename="../src/MainWindow.cpp" line="39397"/>
+        <location filename="../src/MainWindow.cpp" line="39269"/>
+        <location filename="../src/MainWindow.cpp" line="39422"/>
         <source>Repair tool unavailable</source>
         <translation>Nástroj pro opravy není k dispozici</translation>
     </message>
@@ -16296,7 +16301,7 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10214"/>
-        <location filename="../src/MainWindow.cpp" line="27445"/>
+        <location filename="../src/MainWindow.cpp" line="27470"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Spusťte vybranou diagnostiku pouze pro aktuální rozsah.</translation>
     </message>
@@ -16361,47 +16366,47 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
         <translation>Zadaný cíl opravy: Opravy, diagnostika, Snapshoty a Kopírování souboru cíl tento disk, dokud Vyberte cíl vybere jiný. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27566"/>
+        <location filename="../src/MainWindow.cpp" line="27591"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 výsledek; použít Re-run pro čerstvé údaje.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31384"/>
+        <location filename="../src/MainWindow.cpp" line="31409"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Diagnostika zrušená uživatelem; částečný výsledek byl vyřazen a důkaz pro tento rozsah byl neplatný. Spusťte diagnostiku znovu před jakoukoli opravou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31388"/>
+        <location filename="../src/MainWindow.cpp" line="31413"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>Diagnostické zrušené uživatelem; částečný výsledek byl vyřazen a tato diagnostická sekce byla zrušena. Projeď to znovu, než se to opraví.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37380"/>
+        <location filename="../src/MainWindow.cpp" line="37405"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Nejprve simulujte transakci balíčku, zkontrolujte navrhované odstranění a poté použijte bezpečné upgrade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37383"/>
+        <location filename="../src/MainWindow.cpp" line="37408"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian / Ubuntu vybere režim apt (upgrade nebo full-upgrade) ze zpětné vazby simulace.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37386"/>
+        <location filename="../src/MainWindow.cpp" line="37411"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Zjištěný backend apk běží také svou vlastní střeženou upgrade transakcí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37390"/>
+        <location filename="../src/MainWindow.cpp" line="37415"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch provede jeden plný pacman transakce po pískovišti ke stažení před Preflightem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37393"/>
+        <location filename="../src/MainWindow.cpp" line="37418"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine provozuje po simulaci jednu střeženou transakci apk upgrade.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37396"/>
+        <location filename="../src/MainWindow.cpp" line="37421"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora provádí jednu střeženou transakci s upgradem dnf po removal-a downgrade-free, signature-checked simulaci.</translation>
     </message>
@@ -16414,13 +16419,13 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
         <translation type="vanished">Detekovaný backend je GDM3; jeho konfigurace je v / etc / gdm3 / daemon.confjord.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37426"/>
-        <location filename="../src/MainWindow.cpp" line="37506"/>
+        <location filename="../src/MainWindow.cpp" line="37451"/>
+        <location filename="../src/MainWindow.cpp" line="37531"/>
         <source>The detected backend is %1.</source>
         <translation>Zjištěný backend je %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37480"/>
+        <location filename="../src/MainWindow.cpp" line="37505"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Detekovány dracut backend páry každý nainstalovaný kernel s jeho /boot vmlinuz a initramfs obraz, ověřuje zkušební stavět s lsinitrd, a zálohuje každý obrázek, takže neúspěšné ověření obnoví.</translation>
     </message>
@@ -16449,236 +16454,236 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
         <translation type="vanished">Na cíli Fedora BIOS toto validuje mapper / crypttab, přestaví obrázky dracut initramfs a regeneruje konfiguraci GRUB2 (pouze konfigurační; hlídaný bootloader přeinstaluje zůstává ve fázi GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38397"/>
+        <location filename="../src/MainWindow.cpp" line="38422"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Zatím žádný důkaz o schopnosti cached; váš uložený výběr je veden a znovu kontrolován po diagnostice.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39249"/>
+        <location filename="../src/MainWindow.cpp" line="39274"/>
         <source>Validate running host</source>
         <translation>Potvrdit spuštěný hostitel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39254"/>
+        <location filename="../src/MainWindow.cpp" line="39279"/>
         <source>Validate repair target</source>
         <translation>Potvrdit cíl opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39268"/>
-        <location filename="../src/MainWindow.cpp" line="39613"/>
-        <location filename="../src/MainWindow.cpp" line="40027"/>
+        <location filename="../src/MainWindow.cpp" line="39293"/>
+        <location filename="../src/MainWindow.cpp" line="39638"/>
+        <location filename="../src/MainWindow.cpp" line="40052"/>
         <source>running host</source>
         <translation>spuštěný hostitel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39269"/>
-        <location filename="../src/MainWindow.cpp" line="39614"/>
-        <location filename="../src/MainWindow.cpp" line="40028"/>
+        <location filename="../src/MainWindow.cpp" line="39294"/>
+        <location filename="../src/MainWindow.cpp" line="39639"/>
+        <location filename="../src/MainWindow.cpp" line="40053"/>
         <source>selected repair system</source>
         <translation>vybraný systém oprav</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39273"/>
+        <location filename="../src/MainWindow.cpp" line="39298"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Kompletní přerušená konfigurace balíku v %1 s dpkg --konfigurační -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39277"/>
+        <location filename="../src/MainWindow.cpp" line="39302"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Oprava rozbitých závislostí APT balíčku v %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39281"/>
+        <location filename="../src/MainWindow.cpp" line="39306"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Obnovit metadata balíčků APT v %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39285"/>
+        <location filename="../src/MainWindow.cpp" line="39310"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Spustit distribuci-konkrétní transakce Preflight, pak vyberte bezpečné upgrade pro %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39307"/>
+        <location filename="../src/MainWindow.cpp" line="39332"/>
         <source>Rebuild initramfs</source>
         <translation>Přestavět initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39309"/>
+        <location filename="../src/MainWindow.cpp" line="39334"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Trial-build and then reset all initramfs images for the %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39311"/>
+        <location filename="../src/MainWindow.cpp" line="39336"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Oprava bootloader EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39315"/>
-        <location filename="../src/MainWindow.cpp" line="39339"/>
+        <location filename="../src/MainWindow.cpp" line="39340"/>
+        <location filename="../src/MainWindow.cpp" line="39364"/>
         <source>detected bootloader</source>
         <translation>detekovaný bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39317"/>
+        <location filename="../src/MainWindow.cpp" line="39342"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Opravy zaváděcí cesty %1 %2 přes jeho hlídaný instalátor nebo prodejce stavitel, zachování všech ostatních boot vstup</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39318"/>
+        <location filename="../src/MainWindow.cpp" line="39343"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Obnovit jeden ověřený default-loader vstup, když hlídaný instalátor pouze napsal soubory</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4653"/>
-        <location filename="../src/MainWindow.cpp" line="39320"/>
+        <location filename="../src/MainWindow.cpp" line="39345"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Regenerovat konfiguraci GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31321"/>
-        <location filename="../src/MainWindow.cpp" line="31329"/>
+        <location filename="../src/MainWindow.cpp" line="31346"/>
+        <location filename="../src/MainWindow.cpp" line="31354"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>Běžící diagnostika %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31839"/>
+        <location filename="../src/MainWindow.cpp" line="31864"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>Automaticky regenerovat diagnostiku hostitelů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31840"/>
+        <location filename="../src/MainWindow.cpp" line="31865"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>Regenerování diagnostiky cíle automaticky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31842"/>
+        <location filename="../src/MainWindow.cpp" line="31867"/>
         <source>Running all Host diagnostics</source>
         <translation>Spustit veškerou diagnostiku hostitelů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31843"/>
+        <location filename="../src/MainWindow.cpp" line="31868"/>
         <source>Running all Target diagnostics</source>
         <translation>Spustit veškerou diagnostiku cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30994"/>
-        <location filename="../src/MainWindow.cpp" line="32388"/>
+        <location filename="../src/MainWindow.cpp" line="31019"/>
+        <location filename="../src/MainWindow.cpp" line="32413"/>
         <source>Regenerating Host diagnostics</source>
         <translation>Regenerování diagnostiky hostitelů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26389"/>
+        <location filename="../src/MainWindow.cpp" line="26414"/>
         <source>No</source>
         <translation>Ne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30993"/>
-        <location filename="../src/MainWindow.cpp" line="32389"/>
+        <location filename="../src/MainWindow.cpp" line="31018"/>
+        <location filename="../src/MainWindow.cpp" line="32414"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Obnovení cílové diagnostiky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31618"/>
+        <location filename="../src/MainWindow.cpp" line="31643"/>
         <source>Write</source>
         <translation>Zapsat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32139"/>
+        <location filename="../src/MainWindow.cpp" line="32164"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>automatická diagnostická regenerace povolena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32142"/>
+        <location filename="../src/MainWindow.cpp" line="32167"/>
         <source>running-host maintenance deselected</source>
         <translation>running-hostitelská údržba vyřazena</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32145"/>
+        <location filename="../src/MainWindow.cpp" line="32170"/>
         <source>running-host maintenance selected</source>
         <translation>výběr running-host údržby</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32148"/>
+        <location filename="../src/MainWindow.cpp" line="32173"/>
         <source>running-host default boot entry changed</source>
         <translation>running-host default boot entry changed</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32151"/>
+        <location filename="../src/MainWindow.cpp" line="32176"/>
         <source>repair target selection changed</source>
         <translation>Změna výběru cíle opravy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32154"/>
+        <location filename="../src/MainWindow.cpp" line="32179"/>
         <source>diagnostic cancelled by the user</source>
         <translation>diagnostika zrušena uživatelem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32157"/>
+        <location filename="../src/MainWindow.cpp" line="32182"/>
         <source>snapshot rollback completed</source>
         <translation>Snímek ukončen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32160"/>
+        <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>snapshot rollback failed</source>
         <translation>Snímek se nezdařil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32163"/>
+        <location filename="../src/MainWindow.cpp" line="32188"/>
         <source>target diagnostic identity changed</source>
         <translation>změna cílové diagnostické identity</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32166"/>
+        <location filename="../src/MainWindow.cpp" line="32191"/>
         <source>target configuration edited</source>
         <translation>editovaná konfigurace cíle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32169"/>
+        <location filename="../src/MainWindow.cpp" line="32194"/>
         <source>administrator authorization became active</source>
         <translation>autorizace správce stala aktivní</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32172"/>
+        <location filename="../src/MainWindow.cpp" line="32197"/>
         <source>Full Repair plan completed</source>
         <translation>Kompletní plán oprav dokončen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32175"/>
+        <location filename="../src/MainWindow.cpp" line="32200"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>instalace balíku, která neprovedla žádné změny balíku (resonda důkazů o způsobilosti)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33635"/>
+        <location filename="../src/MainWindow.cpp" line="33660"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>Chyba: nelze přečíst protokol sezení %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33735"/>
+        <location filename="../src/MainWindow.cpp" line="33760"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>Zvolený záznam záznamu není platný záznam session; poznámka nebyla zapsána.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33760"/>
+        <location filename="../src/MainWindow.cpp" line="33785"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Tato poznámka bude připojena k zvolenému protokolu sezení %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33769"/>
+        <location filename="../src/MainWindow.cpp" line="33794"/>
         <source>Enter the note text</source>
         <translation>Zadejte text poznámky</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33810"/>
+        <location filename="../src/MainWindow.cpp" line="33835"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>Zvolený záznam relace %1 není zapisovatelný; poznámka nebyla přidána.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33820"/>
+        <location filename="../src/MainWindow.cpp" line="33845"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>POZNÁMKA k předchozímu protokolu sezení %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33913"/>
+        <location filename="../src/MainWindow.cpp" line="33938"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -16687,22 +16692,22 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34003"/>
+        <location filename="../src/MainWindow.cpp" line="34028"/>
         <source>Session log retention</source>
         <translation>Zachování záznamu zasedání</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36735"/>
+        <location filename="../src/MainWindow.cpp" line="36760"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Žádné volitelné fáze Úplné opravy - použijte Nastavit plán nebo Nastavení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36785"/>
+        <location filename="../src/MainWindow.cpp" line="36810"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>Nejsou vybrány žádné fáze opravy. Použijte Konfigurační plán pro volbu fází Plné opravy poběží.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37068"/>
+        <location filename="../src/MainWindow.cpp" line="37093"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Poslední úložiště jádra: %1 (novější než nainstalovaný nejnovější; %2).</translation>
     </message>
@@ -16711,12 +16716,12 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
         <translation type="vanished">Na openrc je obnoven runlevel link.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37460"/>
+        <location filename="../src/MainWindow.cpp" line="37485"/>
         <source>Repair input devices</source>
         <translation>Opravy vstupních zařízení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37472"/>
+        <location filename="../src/MainWindow.cpp" line="37497"/>
         <source>Repair network</source>
         <translation>Opravy sítě</translation>
     </message>
@@ -16725,42 +16730,42 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
         <translation type="vanished">Neúspěšná instalace obnovuje zálohování ESP; dekódované položky si uchovávají štítek distribuce / prodejce a model pohonu a nesouvisející položky na jiných diskech nejsou nikdy odstraněny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37516"/>
+        <location filename="../src/MainWindow.cpp" line="37541"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regenerovat spuštěný hostitel nebo vybraná konfigurace systému opravy GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg se zachovanými záznamy BLS) po povinném Preflightu bezpečnosti, za použití ochranného ochranného krytu a zpětného převrácení, takže není ztraceno žádné menu nebo záznam BLS. Když sonda boot-code pouze pro čtení zjistí, že bootovací oddíl MBR nebo BIOS je rozbitý, provede stejná etapa hlídaný grub2-install --target = i386-pc boot-code reinstall s zálohou a rollback; nikdy nenapíše firmware NVRAM nebo obnoví soubory EFI loader - použijte EFI / UKI bootloader, když firmware loader sám potřebuje opravit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37587"/>
+        <location filename="../src/MainWindow.cpp" line="37612"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Prohlédněte si nainstalovaný inventář jádra a zvolte jednu akci na opravu betonu: odstraňte nejstarší / nahrazované nebo nejnovější jádro, odstraňte osiřelé hlavičky / komponenty / build podporu, nainstalujte chybějící záhlaví, znovu nainstalujte nekompletní jádro, nebo nainstalujte repozitář-nejnovější jádro. Nic není odstraněno nebo upraveno, dokud nevyberete akci a nepotvrdíte ji. Běžící jádro je vždy chráněno a po odstranění se regenerují obrázky zbývajících jader initramfs a konfigurace bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37703"/>
+        <location filename="../src/MainWindow.cpp" line="37728"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Vyberte si z důkazů opravu GPU ovladače.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37705"/>
+        <location filename="../src/MainWindow.cpp" line="37730"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Vyberte si akci na opravu vstupního zařízení z důkazů.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37707"/>
+        <location filename="../src/MainWindow.cpp" line="37732"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Vyberte si akci na opravu sítě z důkazů.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38758"/>
+        <location filename="../src/MainWindow.cpp" line="38783"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Zahájení výsadní akce: %1 na %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38788"/>
+        <location filename="../src/MainWindow.cpp" line="38813"/>
         <source>Running Host repair: %1…</source>
         <translation>Opravy běžících hostitelů: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38789"/>
+        <location filename="../src/MainWindow.cpp" line="38814"/>
         <source>Running Target repair: %1…</source>
         <translation>Opravy běžícího cíle: %1…</translation>
     </message>
@@ -16880,28 +16885,28 @@ Předchozí kořen byl zachován jako časový razítko rollback vrátit bod a b
         <translation type="vanished">Rollback domácího snímku připraven — vrácený /home snímek se projeví při příštím restartu (předchozí /home subvolume zůstává jako bod vrácení).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24431"/>
+        <location filename="../src/MainWindow.cpp" line="24456"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Rollback domácího snímku připraven — cíl opravy spustí při příštím spuštění domácí snímek %1 jako /home (předchozí /home subvolume zůstává jako bod vrácení).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24711"/>
+        <location filename="../src/MainWindow.cpp" line="24736"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Zpřipravený running- host rollback byl již nepřipraven: běžící kořen je opět výchozí kořen btrfs. Nic se nezměnilo a ta zatuchlá připomínka byla očištěna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24713"/>
+        <location filename="../src/MainWindow.cpp" line="24738"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>Zpřipravený Running- host rollback byl již nepřipraven, stacionární restart připomínka byla odstraněna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24714"/>
-        <location filename="../src/MainWindow.cpp" line="24901"/>
+        <location filename="../src/MainWindow.cpp" line="24739"/>
+        <location filename="../src/MainWindow.cpp" line="24926"/>
         <source>Staged rollback already un-staged</source>
         <translation>Vyřazený zpětný válec již neobsazený</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24715"/>
+        <location filename="../src/MainWindow.cpp" line="24740"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -16910,12 +16915,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Nic se nedělo a nic se nezměnilo. Ta zatuchlá připomínka a její prapor byly vyčištěny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24741"/>
+        <location filename="../src/MainWindow.cpp" line="24766"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>Pomocník nenašel žádné řešení připravené Running- host rollback; zatuchlé restartování připomínka a jeho banner byly vymazány. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24744"/>
+        <location filename="../src/MainWindow.cpp" line="24769"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -16924,12 +16929,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zkontrolujte výstup Snapshots a Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37063"/>
+        <location filename="../src/MainWindow.cpp" line="37088"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Sestavovač pro sestavení jádra: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37105"/>
+        <location filename="../src/MainWindow.cpp" line="37130"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (záhlaví nelze instalovat: %2)</translation>
     </message>
@@ -16942,12 +16947,12 @@ Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zko
         <translation type="vanished">S openrc walk- through obnoví výchozí manažerův runlevel symlink bez jeho spuštění.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37563"/>
+        <location filename="../src/MainWindow.cpp" line="37588"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Přidejte boot- fena Num Lock modul k detekovanému initramfs a obnovte initrd obrázek (y), takže Num Lock je zapnutý z nejranějšího bodu startu: button-dešifrování okamžitě (kde jeden existuje), pak grafické přihlášení a konzole přihlášení zdědí stav. Změna nabude účinku při dalším startu, vlastní nastavení Num Lock na ploše se nikdy nezmění.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37566"/>
+        <location filename="../src/MainWindow.cpp" line="37591"/>
         <source>Enable Num Lock</source>
         <translation>Povolit num zámek</translation>
     </message>
@@ -16956,310 +16961,310 @@ Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zko
         <translation type="vanished">Projděte opravu chybějících domovských adresářů s forenzními důkazy na obrazovce: každý účet bez domovského adresáře se znovu vytvoří ze šablony kostry se správným vlastnictvím, nebo se obnoví z prokázané zálohy (snímku /home nebo bodu vrácení), pokud existuje. Nic se nevytvoří ani nezkopíruje, dokud nepotvrdíte přesnou změnu; rollback Boot Bitch prokázaný jako příčina směřuje k vrácení /home místo slepého znovuvytvoření.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38858"/>
+        <location filename="../src/MainWindow.cpp" line="38883"/>
         <source>Repair output</source>
         <translation>Opravit výstup</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39115"/>
+        <location filename="../src/MainWindow.cpp" line="39140"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Soubor Kopírovat neprovedl žádnou diagnostickou-relevantní změnu souborového systému; cached diagnostika zůstává použitelná.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39220"/>
+        <location filename="../src/MainWindow.cpp" line="39245"/>
         <source>%1 refused: %2</source>
         <translation>%1 odmítl: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39289"/>
+        <location filename="../src/MainWindow.cpp" line="39314"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39322"/>
+        <location filename="../src/MainWindow.cpp" line="39347"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Trial-generovat a pak regenerovat konfiguraci %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39326"/>
+        <location filename="../src/MainWindow.cpp" line="39351"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Regenerovat konfiguraci bootloader %1 extlinux s ochranným krytem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39328"/>
+        <location filename="../src/MainWindow.cpp" line="39353"/>
         <source>Reconcile boot stack</source>
         <translation>Reconcile boot stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39341"/>
+        <location filename="../src/MainWindow.cpp" line="39366"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Validovat mapper / crypttab proti %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39342"/>
+        <location filename="../src/MainWindow.cpp" line="39367"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-build a restartovat initramfs pro instalovaná jádra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39343"/>
+        <location filename="../src/MainWindow.cpp" line="39368"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Oprava zjištěné zaváděcí cesty %1, odstranění pouze duplicitních výchozích destinací</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39344"/>
+        <location filename="../src/MainWindow.cpp" line="39369"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Regenerovat zjištěnou konfiguraci bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39346"/>
+        <location filename="../src/MainWindow.cpp" line="39371"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Znovu použít bootloader opravy již dokončen pro tento %1: vynechat duplikát bootloader regenerace a GRUB regenerace</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39393"/>
+        <location filename="../src/MainWindow.cpp" line="39418"/>
         <source>Enable Num Lock early boot</source>
         <translation>Povolit předčasný start Num Lock</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39397"/>
+        <location filename="../src/MainWindow.cpp" line="39422"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Pro vybraný nástroj není registrován žádný pracovní postup opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39404"/>
+        <location filename="../src/MainWindow.cpp" line="39429"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>Použití cached pouze pro čtení diagnostic evidence for %1 (%2 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39408"/>
-        <location filename="../src/MainWindow.cpp" line="39635"/>
+        <location filename="../src/MainWindow.cpp" line="39433"/>
+        <location filename="../src/MainWindow.cpp" line="39660"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Dokončena pouze diagnostika; před potvrzením opravy prostudujte veškeré důkazy v záznamech.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39458"/>
+        <location filename="../src/MainWindow.cpp" line="39483"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>Opravy ovladačů GPU odmítly: nejdříve spusťte diagnostiku %1 (žádný důkaz GPU v pouzdře).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39460"/>
+        <location filename="../src/MainWindow.cpp" line="39485"/>
         <source>GPU driver repair unavailable</source>
         <translation>Opravy GPU ovladačů nejsou k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39460"/>
+        <location filename="../src/MainWindow.cpp" line="39485"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Spusťte před zahájením opravy GPU diagnostiku %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39489"/>
+        <location filename="../src/MainWindow.cpp" line="39514"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Oprava vstupního zařízení zamítnuta: nejdříve spusťte diagnostiku %1 (žádný důkaz v pouzdře).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39491"/>
+        <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Input device repair unavailable</source>
         <translation>Oprava vstupního zařízení není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39491"/>
+        <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Spusťte diagnostiku %1 před zahájením opravy vstupního zařízení.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39512"/>
+        <location filename="../src/MainWindow.cpp" line="39537"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Opravy sítě odmítly: nejprve spusťte diagnostiku %1 (žádný důkaz o uzavřené síti).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39514"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
         <source>Network repair unavailable</source>
         <translation>Oprava sítě není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39514"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Spusťte diagnostiku %1 před zahájením opravy sítě.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39539"/>
+        <location filename="../src/MainWindow.cpp" line="39564"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Grafická přihlašovací oprava zamítnuta: nejdříve spusťte diagnostiku %1 (žádný důkaz cached display).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39541"/>
+        <location filename="../src/MainWindow.cpp" line="39566"/>
         <source>Graphical login repair unavailable</source>
         <translation>Grafické přihlášení není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39541"/>
+        <location filename="../src/MainWindow.cpp" line="39566"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Spusťte diagnostiku %1 před zahájením grafické přihlašovací opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39616"/>
+        <location filename="../src/MainWindow.cpp" line="39641"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Spustit kontrolu souborového systému pouze pro čtení a pak opravit vybraná zařízení</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39618"/>
+        <location filename="../src/MainWindow.cpp" line="39643"/>
         <source>Repair broken APT dependencies</source>
         <translation>Oprava rozbitých závislostí APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39619"/>
+        <location filename="../src/MainWindow.cpp" line="39644"/>
         <source>Refresh APT package metadata</source>
         <translation>Obnovit metadata balíčku APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39620"/>
+        <location filename="../src/MainWindow.cpp" line="39645"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Nejprve simulovat APT, poté zvolit bezpečnou upgrade / full-upgrade / dist-upgrade transakci</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39622"/>
+        <location filename="../src/MainWindow.cpp" line="39647"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Obnovit detekovaný displej správce a grafické. cíl bez spuštění GUI uvnitř chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39623"/>
+        <location filename="../src/MainWindow.cpp" line="39648"/>
         <source>Rebuild all initramfs images</source>
         <translation>Přestavět všechny obrázky initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39624"/>
+        <location filename="../src/MainWindow.cpp" line="39649"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Oprava zaváděcí cesty %1 EFI / UKI pomocí validované cesty ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39625"/>
+        <location filename="../src/MainWindow.cpp" line="39650"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Regenerovat konfiguraci %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39626"/>
+        <location filename="../src/MainWindow.cpp" line="39651"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Regenerovat konfiguraci %1 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39632"/>
+        <location filename="../src/MainWindow.cpp" line="39657"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Použití cached pouze pro čtení diagnostic evidence for Full Opravy (%1 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39721"/>
+        <location filename="../src/MainWindow.cpp" line="39746"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Plný plán opravy běží. Prvním krokem je kontrola souboru pouze pro čtení, pak zvolené fáze opravy; výstupní proudy každé fáze zde, jak je dokončen.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39953"/>
+        <location filename="../src/MainWindow.cpp" line="39978"/>
         <source>File system check unavailable</source>
         <translation>Kontrola souborového systému není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39968"/>
+        <location filename="../src/MainWindow.cpp" line="39993"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Spouštím kontrolu systému pouze pro čtení (Plné opravy pre-stage) na %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39970"/>
+        <location filename="../src/MainWindow.cpp" line="39995"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Spouštím manuální kontrolu souborového systému pouze pro čtení (samostatný, není součástí plánu plné opravy) na %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39979"/>
+        <location filename="../src/MainWindow.cpp" line="40004"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Zkontrolujte souborové systémy (kompletní oprava před etapou)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39980"/>
+        <location filename="../src/MainWindow.cpp" line="40005"/>
         <source>Check File Systems (manual)</source>
         <translation>Zkontrolujte souborové systémy (manuál)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39987"/>
+        <location filename="../src/MainWindow.cpp" line="40012"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Významný pomocník nevrátil žádný výstup kontroly souborového systému.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39989"/>
+        <location filename="../src/MainWindow.cpp" line="40014"/>
         <source>File system check output
 %1</source>
         <translation>Kontrola systému souborů výstup
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39994"/>
+        <location filename="../src/MainWindow.cpp" line="40019"/>
         <source>File system check failed</source>
         <translation>Kontrola souborového systému selhala.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39994"/>
+        <location filename="../src/MainWindow.cpp" line="40019"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Kontrola systému pouze pro čtení selhala. Z tohoto důvodu zkontrolujte zachycený pomocný výstup v logech.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40010"/>
+        <location filename="../src/MainWindow.cpp" line="40035"/>
         <source>File system repair unavailable</source>
         <translation>Oprava souborového systému není k dispozici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40023"/>
+        <location filename="../src/MainWindow.cpp" line="40048"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Kontrola a opravy souborových systémů (Kompletní opravy)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40024"/>
+        <location filename="../src/MainWindow.cpp" line="40049"/>
         <source>Checking and repairing file systems</source>
         <translation>Kontrola a opravy souborových systémů</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40074"/>
+        <location filename="../src/MainWindow.cpp" line="40099"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 připojený(ch) souborový(ch) systém(ů) bylo přeskočeno, protože jejich kontrolní nástroje fungují pouze offline</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40078"/>
+        <location filename="../src/MainWindow.cpp" line="40103"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1 souborový(ch) systém(ů) není podporováno nebo nemá nainstalovaný kontrolní nástroj</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40082"/>
+        <location filename="../src/MainWindow.cpp" line="40107"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Na kořenech %1, /boot, ESP nebo / domovské soubory nebyly zjištěny žádné chyby v systému souborů. Žádná oprava neproběhla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40084"/>
+        <location filename="../src/MainWindow.cpp" line="40109"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>Na kořenovém, /boot, ESP ani /home souborovém systému %1 nebyly zjištěny žádné opravitelné chyby, ale %2. Žádná oprava nebyla spuštěna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40116"/>
+        <location filename="../src/MainWindow.cpp" line="40141"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Kontrola pouze pro čtení nalezla problémy na %1 připojeném(ch) souborovém(ch) systému(ech), které z tohoto prostředí nemají bezpečný režim opravy. Odpojte souborový systém a zkontrolujte jej znovu, nebo jej opravte ze živého systému, který jej nepoužívá.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40137"/>
+        <location filename="../src/MainWindow.cpp" line="40162"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Oprava souborového systému byla zrušena před provedením opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40149"/>
+        <location filename="../src/MainWindow.cpp" line="40174"/>
         <source>Run %1 repair on %2</source>
         <translation>Spustit opravu %1 na %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40170"/>
+        <location filename="../src/MainWindow.cpp" line="40195"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Nebezpečná oprava Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40171"/>
+        <location filename="../src/MainWindow.cpp" line="40196"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check -- oprava je poslední resort nástroj</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40172"/>
+        <location filename="../src/MainWindow.cpp" line="40197"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -17270,49 +17275,49 @@ Spustit btrfs zkontrolovat -- opravit na:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40176"/>
+        <location filename="../src/MainWindow.cpp" line="40201"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Spustit nebezpečné opravy Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40178"/>
+        <location filename="../src/MainWindow.cpp" line="40203"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>Kontrola btrfs -- oprava zrušena při dodatečném potvrzení nebezpečí.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40213"/>
+        <location filename="../src/MainWindow.cpp" line="40238"/>
         <source>File system repair (%1)</source>
         <translation>Oprava souborového systému (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40214"/>
+        <location filename="../src/MainWindow.cpp" line="40239"/>
         <source>File system repair (%1, manual)</source>
         <translation>Oprava souborového systému (%1, manuál)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40218"/>
+        <location filename="../src/MainWindow.cpp" line="40243"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Laskavý pomocník nevrátil žádný výkon opravy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40220"/>
+        <location filename="../src/MainWindow.cpp" line="40245"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Opravy souborového systému pro %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40255"/>
+        <location filename="../src/MainWindow.cpp" line="40280"/>
         <source>File system repair failed</source>
         <translation>Oprava souborového systému selhala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40255"/>
+        <location filename="../src/MainWindow.cpp" line="40280"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Jedna nebo více oprav souborového systému selhalo. Recenze zachyceného pomocného výstupu v logech pro selhávající zařízení a jeho důvod.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40482"/>
+        <location filename="../src/MainWindow.cpp" line="40507"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Zařízení sloupky autovelikost. Přetáhněte hlavičky do jemných šířek.</translation>
     </message>

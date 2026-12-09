@@ -24372,12 +24372,37 @@ bool MainWindow::homeRebootRecordStaleAgainstEvidence() const
 // canonical running root while the record claims staged.  The clear is the
 // ROOT reminder only — the home-rollback entry is the sibling's and is never
 // touched here.
+// F1 close-out (the stale-record self-clear, the home twin): the persisted
+// home-rollback record claims a staged home rollback; the fresh
+// running-home evidence (the helper's host_home_staged_state probe — the
+// `running home` fact homeRebootRecordStaleAgainstEvidence consumes) names a
+// CANONICAL running home (no -rollback-before- marker), so the staging was
+// already reversed on disk and the record is stale.  The self-clear removes
+// the home reminder AND the staged record argument (the snapshot id /
+// undo-point name the Cancel verb re-offers) — a stale record can never
+// re-offer an un-stage after the refresh (the F1 target-twin corner: a
+// leftover undo plus the stale record argument is on-disk indistinguishable
+// from a pending name-requested home rollback, so the GUI must stop
+// re-offering it once the evidence proves the staged state gone).  The
+// helper protocol stays unchanged.
 void MainWindow::reconcileStaleHostRollbackReminder()
 {
     if (m_hostRebootRequired && hostRebootRecordStaleAgainstEvidence()) {
         appendLog(tr("The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         clearHostRebootRequired();
+    }
+    bool homeRollbackRecordPending = !m_hostHomeRollbackSnapshotId.isEmpty();
+    for (const PendingRebootEntry &entry : m_pendingReboots) {
+        if (entry.key == QStringLiteral("home-rollback")) {
+            homeRollbackRecordPending = true;
+            break;
+        }
+    }
+    if (homeRollbackRecordPending && homeRebootRecordStaleAgainstEvidence()) {
+        appendLog(tr("The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the stale home-rollback reminder, its banner and its staged record were cleared."),
+                  QStringLiteral("INFO"), LogEntryKind::Snapshot);
+        clearHostHomeRollbackStaged();
     }
     updateHostRebootBanner();
 }

@@ -15855,6 +15855,38 @@ snapshot_store_shape()
     return 0
 }
 
+# F3 (the alignment ruling's residue): the ROOT store-state staged
+# tolerance probe — the round-152.3 staged signature resolved from the LIVE
+# root mount, never a helper top-level mount (the store-state line runs
+# inside the capability preamble, where no SNAPSHOT_TOP exists; the round-234
+# mount-idempotence contract also stays untouched — a read-only probe, no
+# mount).  Returns 0 when the running root carries the
+# <name>-rollback-before-<stamp> name AND the Btrfs default resolves to a
+# usable promoted non-staging root (the host_snapshot_staged_state rigor,
+# the live-mount twin); 1 otherwise (not staged or unverifiable — both fail
+# closed, never a false staged claim).
+host_snapshot_store_staged_state_live()
+{
+    local running default_line default_id promoted list_out="" default_rc=0 list_rc=0
+    running="$(host_snapshot_running_path 2>/dev/null || true)"
+    [[ -n "$running" ]] || return 1
+    host_snapshot_target_is_undo "$running" || return 1
+    set +e
+    default_line="$(btrfs subvolume get-default / 2>/dev/null)"
+    default_rc=$?
+    list_out="$(btrfs subvolume list / 2>/dev/null)"
+    list_rc=$?
+    set -e
+    (( default_rc == 0 && list_rc == 0 )) || return 1
+    default_id="$(sed -n 's/^ID[[:space:]]\+\([0-9][0-9]*\).*/\1/p' <<< "$default_line" | head -1)"
+    [[ -n "$default_id" && "$default_id" != "5" ]] || return 1
+    promoted="$(sed -n "s/^ID[[:space:]]\+${default_id}[[:space:]].*[[:space:]]path[[:space:]]\+\(.*\)$/\1/p" <<< "$list_out" | head -n1)"
+    snapshot_root_name_usable "$promoted" || return 1
+    host_snapshot_target_is_undo "$promoted" && return 1
+    [[ "$promoted" != "$running" ]] || return 1
+    return 0
+}
+
 # Round 230 (ITEM ...): the ROOT store-state single-truth probe — the
 # SNAPSHOT_HOME_INVENTORY_STATE-class facts for the ROOT store: the config
 # present / the store present-or-missing, probed READ-ONLY from the scope's
@@ -15877,6 +15909,17 @@ snapshot_root_store_state()
     fi
     if ! snapshot_config_file_ok "$root"; then
         printf 'reason:no-snapper-root-config\n'
+        return 0
+    fi
+    # F3 (the staged tolerance, the HOME twin's host_home_staged_state
+    # pattern): while a ROOT rollback is staged the nested .snapshots store
+    # rode the promote into the promoted root, so the live store proof is
+    # gone BY DESIGN — the staged signature resolves from the live mount and
+    # the rollback transaction itself proved the store migration, so the
+    # state reports ok (the HOME twin's staged-window shape).
+    if (( RUNNING_HOST_MODE == 1 )) && [[ -z "$root" ]] \
+        && host_snapshot_store_staged_state_live; then
+        printf 'ok\n'
         return 0
     fi
     if snapshot_store_subvolume_ok "$root/.snapshots"; then
@@ -51610,7 +51653,7 @@ snapshot_rollback_cancel()
     local record_ref="${1:-}" stamp failed_name preserved_name root_name
     local default_line default_id default_name root_id record_ok=0
     local home_rc=0 home_undo="" home_name="" home_ok=0
-    local preserved_rc=0 current_stamp=""
+    local preserved_rc=0 current_stamp="" pending=0
 
     # The classic PENDING staged state: an anchored preserved
     # <name>-rollback-before-<stamp> subvolume exists on the top level AND
@@ -51649,7 +51692,22 @@ snapshot_rollback_cancel()
         preserved_name=""
     fi
 
-    if [[ -n "$preserved_name" ]] && snapshot_root_name_usable "$root_name"; then
+    # F1 (the non-pending misclassification, the root twin): a leftover
+    # preserved-root undo (the undo history a completed un-stage or a
+    # name-requested rollback legitimately leaves behind) beside the GENUINE
+    # canonical root is on-disk identical to a pending staging, so the
+    # pending truth is the tool's own transaction evidence — the persisted
+    # staged-source record (the numeric-id rollback's single source of
+    # truth, the round-227 record) or the GUI's record argument naming this
+    # exact preserved undo (the name-requested rollback's transcript record,
+    # the round-189 shape).  Without it the cancel never enters the
+    # un-stage; the shape answers ALREADY_UNSTAGED below (no mutation, no
+    # mount touched).
+    pending=0
+    snapshot_staged_source_resolve "${ROOT_CANONICAL:-}" >/dev/null 2>&1 && pending=1
+    [[ -n "$record_ref" && "$record_ref" == "$preserved_name" ]] && pending=1
+
+    if (( pending == 1 )) && [[ -n "$preserved_name" ]] && snapshot_root_name_usable "$root_name"; then
         SNAPSHOT_ROOT_NAME="$root_name"
         stamp="$(date +%Y%m%d-%H%M%S)"
         failed_name="$(snapshot_staging_prefix)-failed-$stamp"
@@ -51818,9 +51876,16 @@ snapshot_rollback_cancel()
                 | head -n1)"
         fi
         root_id="$(btrfs_subvol_id "$SNAPSHOT_TOP/$root_name" 2>/dev/null || true)"
+        # F1: the already-un-staged truth covers BOTH the consumed-undo
+        # shape and the non-pending-with-undo shape (a preserved undo beside
+        # the GENUINE canonical root — no pending transaction), so a
+        # leftover undo with no pending truth can never read as a staging to
+        # mutate; the record/artifact recognition keeps the plain healthy
+        # target from reading as already un-staged.
         if [[ "$default_id" =~ ^[0-9]+$ && "$root_id" =~ ^[0-9]+$ \
             && "$default_id" == "$root_id" \
-            && -n "$default_name" && "$default_name" == "$root_name" ]]; then
+            && -n "$default_name" && "$default_name" == "$root_name" ]] \
+            && { [[ -z "$preserved_name" ]] || (( pending != 1 )); }; then
             if (( record_ok == 1 )) || host_snapshot_cancel_recognizable_artifacts; then
                 msg_log rollback-cancel-already-unstaged "$root_name"
                 # Round 227 (plan §1 item 21): nothing was pending — the
@@ -52851,8 +52916,13 @@ create_snapshot_host_staged()
         fail "Could not remount the Btrfs top level writable for the staged snapshot creation; no snapshot was created."
     fi
 
+    # F2 (the round-201 silent-death guard, the root twin): an EMPTY store
+    # numbering (no numeric snapshot dirs) fails the pipeline under
+    # `set -Eeuo pipefail` and the bare assignment killed the helper
+    # silently.  The `|| true` guard tolerates the empty result; the honest
+    # next-id default below (new_num=1) is the empty-store behavior.
     max_id="$(find "$store" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null \
-        | grep -E '^[0-9]+$' | sort -n | tail -n1)"
+        | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
     [[ -z "$max_id" || "$max_id" =~ ^[0-9]+$ ]] \
         || fail "The snapshot store's numbering is not parseable; refusing staged host snapshot creation."
     if [[ -n "$max_id" ]]; then
@@ -52932,8 +53002,18 @@ create_snapshot_host()
         :
     else
         mount_snapshot_top
+        # F2 (the D10 sibling-store geometry, the root twin): the staged-arm
+        # gate proves a REAL store — subvolume-proof AND numeric snapshot
+        # entries, never `-d` alone (the top-level-store geometry's promoted
+        # root carries an EMPTY .snapshots mountpoint dir, not a store;
+        # routing the staged arm there died silently on the empty-store
+        # numbering).  On that shape the gate fails and the live ladder
+        # below serves the creation — the auto-enable machinery replaces the
+        # missing/plain-directory live store (the round-230 route) — never
+        # the staged arm on a non-store.
         if host_snapshot_staged_state 2>/dev/null \
-            && [[ -d "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_PROMOTED_NAME/.snapshots" ]]; then
+            && snapshot_store_subvolume_ok "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_PROMOTED_NAME/.snapshots" \
+            && [[ "$(snapshot_store_snapshot_count "$SNAPSHOT_TOP/$SNAPSHOT_STAGED_PROMOTED_NAME")" -ge 1 ]]; then
             staged=1
         elif (( auto_enable == 0 )); then
             auto_enable=1
@@ -53158,8 +53238,13 @@ create_snapshot_host_home_staged()
         fail "Could not remount the Btrfs top level writable for the staged home snapshot creation; no snapshot was created."
     fi
 
+    # F2 (the round-201 silent-death guard): an EMPTY store numbering (no
+    # numeric snapshot dirs) fails the pipeline under `set -Eeuo pipefail`
+    # and the bare assignment killed the helper silently.  The `|| true`
+    # guard tolerates the empty result; the honest next-id default below
+    # (new_num=1) is the empty-store behavior.
     max_id="$(find "$store" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null \
-        | grep -E '^[0-9]+$' | sort -n | tail -n1)"
+        | grep -E '^[0-9]+$' | sort -n | tail -n1 || true)"
     [[ -z "$max_id" || "$max_id" =~ ^[0-9]+$ ]] \
         || fail "The home snapshot store's numbering is not parseable; refusing staged host home snapshot creation."
     if [[ -n "$max_id" ]]; then
@@ -53236,8 +53321,16 @@ create_snapshot_host_home()
         # the creation routes through the staged arm (a read-only btrfs
         # snapshot of the RUNNING home written into the active store).  Any
         # other missing-store state keeps the auto-enable below.
+        # F2 (the D10 sibling-store geometry): the staged-arm gate proves a
+        # REAL store — subvolume-proof AND numeric snapshot entries, never
+        # `-d` alone (the sibling geometry's promoted home carries an EMPTY
+        # .snapshots mountpoint dir, not a store; routing the staged arm
+        # there died silently on the empty-store numbering).  On that shape
+        # the live path below serves the creation and the sibling store
+        # stays mounted and healthy.
         if host_home_staged_state 2>/dev/null \
-            && [[ -d "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME/.snapshots" ]]; then
+            && snapshot_store_subvolume_ok "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME/.snapshots" \
+            && [[ "$(snapshot_store_snapshot_count "$SNAPSHOT_TOP/$HOME_STAGED_HOME_NAME")" -ge 1 ]]; then
             create_snapshot_host_home_staged
             return 0
         fi
@@ -53912,12 +54005,20 @@ run_snapshots_modern()
     # Round 220 (ITEM 1): the guarded snapshot deletion runs through the
     # target's own snapper in the repair chroot, like the creation.
     # F5 B1 (P4): the home scope deletes natively against the home config.
+    # F5 close-out (the --scope root arg shift): the flag-shifted branch
+    # shifts ALL THREE consumed arguments (the action, --scope and the
+    # scope) so `--scope root` never lands in the id list — the home branch
+    # always shifted three, the root branch shifted only the action and fed
+    # `--scope` into the numeric-id validation.
     if [[ "$action" == "delete" ]]; then
-        if [[ "$snapshot_action_scope" == "home" ]]; then
+        if [[ "${2:-}" == "--scope" ]]; then
             shift 3
-            delete_snapshot_target_home "$@"
         else
             shift
+        fi
+        if [[ "$snapshot_action_scope" == "home" ]]; then
+            delete_snapshot_target_home "$@"
+        else
             delete_snapshot_target "$@"
         fi
         return 0
@@ -54541,9 +54642,17 @@ host_snapshot_rollback_unavailable_reason()
 # HOME_STAGED_HOME_NAME = the fstab canonical name), 1 otherwise (not staged
 # or unverifiable — both fail closed to the pre-existing refusal, never a
 # false staged claim).  Read-only: no mount, no mutation.
+# F4 (the transaction-less staged claim): the signature additionally requires
+# the canonical-name subvol to EXIST at the top level (the root twin verifies
+# the default resolves to a promoted root — mirror that rigor).  A pure
+# rename + remount (the canonical name renamed away and that subvol mounted
+# at /home, fstab still canonical — no promoted home, no pending
+# transaction) never claims staged.  The proof enumerates the LIVE root
+# mount's subvolume list (the home subvolume lives on the root device; the
+# same filesystem's top level — never a helper mount).
 host_home_staged_state()
 {
-    local running fstab stem
+    local running fstab stem list_out="" list_rc=0
     HOME_STAGED_RUNNING_NAME=""
     HOME_STAGED_HOME_NAME=""
     running="$(snapshot_home_name_from_live_mount 2>/dev/null || true)"
@@ -54553,6 +54662,15 @@ host_home_staged_state()
     stem="${running%-rollback-before-*}"
     [[ -n "$stem" && "$stem" == "$fstab" ]] || return 1
     snapshot_root_name_usable "$stem" || return 1
+    set +e
+    list_out="$(btrfs subvolume list / 2>/dev/null)"
+    list_rc=$?
+    set -e
+    (( list_rc == 0 )) || return 1
+    awk -v want="$fstab" '
+        NF >= 2 && $(NF - 1) == "path" && $NF == want { found = 1 }
+        END { exit(found ? 0 : 1) }
+    ' <<< "$list_out" || return 1
     HOME_STAGED_RUNNING_NAME="$running"
     HOME_STAGED_HOME_NAME="$fstab"
     return 0
@@ -56065,7 +56183,7 @@ confirm_home_rollback_cancel()
 # shape guess), then the un-stage above.
 home_rollback_cancel_target()
 {
-    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0
+    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0 pending=0
     CURRENT_STAGE="cancel target home rollback"
     prepare_target ro
     mount_snapshot_top
@@ -56082,10 +56200,24 @@ home_rollback_cancel_target()
         fail "Multiple preserved home undo points share the newest rollback stamp on the target's top level; the staged home rollback cannot be resolved safely. The staged rollback was NOT cancelled."
     fi
 
+    # F1 (the non-pending misclassification, the target twin): a leftover
+    # preserved-home undo (the round-150 /home opt-in undo history the root
+    # rollbacks legitimately accumulate) beside the GENUINE canonical home is
+    # on-disk identical to a pending staging, so the pending truth is the
+    # tool's own transaction evidence — the persisted HOME staged-source
+    # record (the numeric-id rollback's single source of truth, the round-227
+    # record) or the GUI's record argument naming this exact preserved undo
+    # (the name-requested rollback's transcript record, the round-189 shape).
+    # Without it the cancel never enters the un-stage; the shape answers
+    # ALREADY_UNSTAGED below (no mutation, no mount touched).
+    pending=0
+    snapshot_staged_source_resolve "${ROOT_CANONICAL:-}" home >/dev/null 2>&1 && pending=1
+    [[ -n "$record_ref" && "$record_ref" == "$undo_name" ]] && pending=1
+
     # The classic PENDING staged state: the preserved home undo exists AND
     # the home name resolves as a subvolume (the promoted home).  E9-B (the
     # bare-host-btrfs sweep): the proof resolves the TOP-LEVEL scope tool.
-    if [[ -n "$undo_name" ]] && snapshot_root_name_usable "$home_name" \
+    if (( pending == 1 )) && [[ -n "$undo_name" ]] && snapshot_root_name_usable "$home_name" \
         && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
         && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$home_name"; then
         stamp="$(date +%Y%m%d-%H%M%S)"
@@ -56141,10 +56273,13 @@ home_rollback_cancel_target()
         fi
     fi
     # E9-B (the bare-host-btrfs sweep): the already-un-staged proof resolves
-    # the TOP-LEVEL scope tool.
+    # the TOP-LEVEL scope tool.  F1: a preserved undo beside a RUNNING
+    # canonical home (no pending transaction) is the already-un-staged truth
+    # too — the record/artifact recognition below keeps the plain healthy
+    # target from reading as already un-staged.
     if snapshot_root_name_usable "$home_name" && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
         && scope_top_btrfs_subvolume_proven "$SNAPSHOT_TOP/$home_name" \
-        && [[ -z "$undo_name" ]]; then
+        && { [[ -z "$undo_name" ]] || (( pending != 1 )); }; then
         if (( record_ok == 1 )) || snapshot_home_cancel_recognizable_artifacts "$home_name"; then
             msg_log home-rollback-cancel-already-unstaged "$home_name"
             snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
@@ -56166,7 +56301,7 @@ home_rollback_cancel_target()
 # body, the running-host CONFIRM wording).
 host_home_rollback_cancel()
 {
-    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0
+    local record_ref="${1:-}" home_name undo_name failed_name stamp home_rc=0 record_ok=0 staged=0
     CURRENT_STAGE="cancel host home rollback"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
@@ -56185,7 +56320,18 @@ host_home_rollback_cancel()
         fail "Multiple preserved home undo points share the newest rollback stamp on the running host's top level; the staged home rollback cannot be resolved safely. The staged rollback was NOT cancelled."
     fi
 
-    if [[ -n "$undo_name" ]] && snapshot_root_name_usable "$home_name" \
+    # F1 (the non-pending misclassification): the classic un-stage fires ONLY
+    # while the live /home mount resolves the preserved undo name — the
+    # RUNNING home IS the undo subvol (the staged signature
+    # host_home_staged_state computes, the root cancel's round-152.3
+    # discriminator).  A preserved undo beside a RUNNING canonical home
+    # (nothing pending) never enters the un-stage; it is the
+    # already-un-staged truth below (no mount is touched, no swap offered).
+    staged=0
+    host_home_staged_state 2>/dev/null || staged=$?
+
+    if (( staged == 0 )) && [[ "${HOME_STAGED_RUNNING_NAME}" == "$undo_name" ]] \
+        && snapshot_root_name_usable "$home_name" \
         && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
         && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1; then
         stamp="$(date +%Y%m%d-%H%M%S)"
@@ -56230,9 +56376,12 @@ host_home_rollback_cancel()
             record_ok=1
         fi
     fi
+    # F1: the already-un-staged truth covers BOTH the consumed-undo shape
+    # and the non-pending-with-undo shape (a preserved undo beside the
+    # RUNNING canonical home — the live mount never resolved the undo name).
     if snapshot_root_name_usable "$home_name" && [[ -d "$SNAPSHOT_TOP/$home_name" ]] \
         && btrfs subvolume show "$SNAPSHOT_TOP/$home_name" >/dev/null 2>&1 \
-        && [[ -z "$undo_name" ]]; then
+        && { [[ -z "$undo_name" ]] || (( staged != 0 )); }; then
         if (( record_ok == 1 )) || snapshot_home_cancel_recognizable_artifacts "$home_name"; then
             msg_log home-rollback-cancel-already-unstaged "$home_name"
             snapshot_staged_source_clear "${ROOT_CANONICAL:-}" home
@@ -56714,12 +56863,20 @@ run_host_snapshots_modern()
     # Round 220 (ITEM 1): the guarded snapshot deletion runs natively on the
     # running host, like the creation.
     # F5 B1 (P4): the home scope deletes natively against the home config.
+    # F5 close-out (the --scope root arg shift): the flag-shifted branch
+    # shifts ALL THREE consumed arguments (the action, --scope and the
+    # scope) so `--scope root` never lands in the id list — the home branch
+    # always shifted three, the root branch shifted only the action and fed
+    # `--scope` into the numeric-id validation.
     if [[ "$action" == "delete" ]]; then
-        if [[ "$snapshot_action_scope" == "home" ]]; then
+        if [[ "${2:-}" == "--scope" ]]; then
             shift 3
-            delete_snapshot_host_home "$@"
         else
             shift
+        fi
+        if [[ "$snapshot_action_scope" == "home" ]]; then
+            delete_snapshot_host_home "$@"
+        else
             delete_snapshot_host "$@"
         fi
         return 0

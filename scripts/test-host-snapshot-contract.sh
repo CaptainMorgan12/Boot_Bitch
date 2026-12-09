@@ -2672,12 +2672,18 @@ build_home_cancel_fixture() {
     printf '2\n' > "$sandbox/state/staged-rollback-source._dev_test-root.home"
 }
 home_cancel_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL=@home'
+# F1 (the non-pending misclassification close-out): the genuinely STAGED
+# shape models the FULL staged signature — the live /home mount resolves
+# the preserved undo name AND the promoted home owns the canonical name on
+# the top level (the round-152.3 discriminator the cancel now consults).
+home_cancel_staged_env='FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home-rollback-before-20260920-120000; FAKE_HOME_FSTAB_SUBVOL=@home; export FAKE_SUBVOLUME_LIST="ID 295 gen 1 top level 5 path @home
+ID 999 gen 800 top level 5 path @home-rollback-before-20260920-120000"'
 
 # 2i-1: the staged un-stage — the CONFIRM (no channel -> proceed), the
 # pre-apply change evidence, the restored preserved home, the tombstone,
 # the record clear + the reboot-required clear.
 build_home_cancel_fixture
-home_cancel="$(run_harness "$home_cancel_env; run_host_snapshots cancel --scope home")"
+home_cancel="$(run_harness "$home_cancel_staged_env; run_host_snapshots cancel --scope home")"
 grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=SUCCESS' <<<"$home_cancel" \
     || { echo 'FAIL: the host home cancel did not succeed' >&2; printf '%s\n' "$home_cancel" >&2; exit 1; }
 grep -Fq 'Repair change status snapshot-rollback-home: changed' <<<"$home_cancel" \
@@ -2699,7 +2705,7 @@ fi
 
 # 2i-2: the decline — the staging stays in effect, nothing moved.
 build_home_cancel_fixture
-home_cancel_decline="$(run_harness "$home_cancel_env; confirm_home_rollback_cancel() { return 1; }; run_host_snapshots cancel --scope home")"
+home_cancel_decline="$(run_harness "$home_cancel_staged_env; confirm_home_rollback_cancel() { return 1; }; run_host_snapshots cancel --scope home")"
 grep -Fq 'HOME_ROLLBACK_CANCEL_RESULT=DECLINED' <<<"$home_cancel_decline" \
     || { echo 'FAIL: the host home cancel decline was not reported' >&2; printf '%s\n' "$home_cancel_decline" >&2; exit 1; }
 [[ -d "$sandbox/top/@home-rollback-before-20260920-120000" ]] \

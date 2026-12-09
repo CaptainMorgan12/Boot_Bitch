@@ -3623,6 +3623,7 @@ Un-stage the pending target /home rollback: the preserved pre-rollback home subv
 No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.
 No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.
 The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.
+The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the stale home-rollback reminder, its banner and its staged record were cleared.
 # The 2026-12-08 sweep sources (the rollback-family popups/banners/reboot
 # notice — modern-only surfaces, the legacy GUI carries none of them):
 Home snapshot %1 is staged as the repair target's /home for its next boot.\n\nThe previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).\n\nUn-stage the home rollback any time from the Snapshots tab (Cancel).
