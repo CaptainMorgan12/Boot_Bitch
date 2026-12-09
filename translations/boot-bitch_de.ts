@@ -4425,7 +4425,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4231"/>
         <source>Staged state: re-preserving the running %1 root as %2 and moving the earlier staged root aside (it stays on disk, no longer the recorded undo point).</source>
-        <translation>Bereitstellungsstatus: Die laufende %1-Root wird erneut als %2 erhalten und die frühere Staging-Root wird beiseite geschoben (sie bleibt erhalten, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt).</translation>
+        <translation>Bereitstellungsstatus: Die laufende %1-Root wird erneut als %2 erhalten und die frühere Staging-Root wird beiseite geschoben (sie bleibt auf dem Laufwerk erhalten, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt).</translation>
     </message>
     <message>
         <source>RUNNING-HOST ROLLBACK CANCEL COMPLETE: the staged %1 root was un-staged; the next reboot starts the original root.</source>
@@ -4449,7 +4449,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4236"/>
         <source>Running-host rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Running-Host-Rollback-Abbruchplan: Die erhaltene %1-Root wird als Standard-%2-Root wiederhergestellt; die Staging-Root bleibt unter einem zeitgestempelten -failed-Staging-Namen erhalten.</translation>
+        <translation>Running-Host-Rollback-Abbruchplan: Die erhaltene %1-Root wird als Standard-%2-Root wiederhergestellt; die Staging-Root bleibt unter einem datierten -failed-Staging-Namen erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4237"/>
@@ -4518,7 +4518,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
         <source>WARN: the /home swap could not be restored during the un-stage; the preserved /home undo point %1 remains on disk and /home stays swapped. The preserved undo point keeps the original /home recoverable.</source>
-        <translation>WARNUNG: Der /home-Tausch konnte während des Zurücksetzens nicht wiederhergestellt werden; der erhaltene /home-Rücksetzpunkt %1 bleibt erhalten und /home bleibt getauscht. Der erhaltene Rücksetzpunkt hält das ursprüngliche /home wiederherstellbar.</translation>
+        <translation>WARNUNG: Der /home-Tausch konnte während des Zurücksetzens nicht wiederhergestellt werden; der erhaltene /home-Rücksetzpunkt %1 bleibt auf dem Laufwerk erhalten und /home bleibt getauscht. Der erhaltene Rücksetzpunkt hält das ursprüngliche /home wiederherstellbar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
@@ -4528,7 +4528,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
         <source>Repair-target rollback cancel plan: the preserved %1 root will be restored as the default %2 root; the staged root is retained under a timestamped -failed- staging name.</source>
-        <translation>Reparaturziel-Rollback-Abbruchplan: Die erhaltene %1-Root wird als Standard-%2-Root wiederhergestellt; die Staging-Root bleibt unter einem zeitgestempelten -failed-Staging-Namen erhalten.</translation>
+        <translation>Reparaturziel-Rollback-Abbruchplan: Die erhaltene %1-Root wird als Standard-%2-Root wiederhergestellt; die Staging-Root bleibt unter einem datierten -failed-Staging-Namen erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4258"/>
@@ -5425,7 +5425,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4464"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
-        <translation>Home-Rollback-Abbruchplan: Das erhaltene Home %1 kehrt als Home-Subvolume %2 zurück; das bereitgestellte Home bleibt unter einem zeitgestempelten -failed-Staging-Namen erhalten.</translation>
+        <translation>Home-Rollback-Abbruchplan: Das erhaltene Home %1 kehrt als Home-Subvolume %2 zurück; das bereitgestellte Home bleibt unter einem datierten -failed-Staging-Namen erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4465"/>
@@ -8864,7 +8864,7 @@ The previous /home subvolume was preserved as a timestamped home rollback undo p
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="vanished">Home-Snapshot %1 ist als /home des laufenden Hosts für den nächsten Neustart bereitgestellt.
 
-Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Die laufende Sitzung stellt bis zum Neustart weiterhin das aktuelle /home bereit.
+Das vorherige /home-Subvolume wurde als datierter Home-Rollback-Wiederherstellungspunkt erhalten. Die laufende Sitzung stellt bis zum Neustart weiterhin das aktuelle /home bereit.
 
 Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen).</translation>
     </message>
@@ -8876,7 +8876,7 @@ The previous /home subvolume was preserved as a timestamped home rollback undo p
 Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="vanished">Home-Snapshot %1 ist als /home des Reparaturziels für dessen nächsten Start bereitgestellt.
 
-Das vorherige /home-Subvolume wurde als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten. Das übernommene /home wird wirksam, wenn das Reparaturziel das nächste Mal startet — starten Sie das Ziel bei Bedarf normal neu (der Recovery-Host startet es nie neu).
+Das vorherige /home-Subvolume wurde als datierter Home-Rollback-Wiederherstellungspunkt erhalten. Das übernommene /home wird wirksam, wenn das Reparaturziel das nächste Mal startet — starten Sie das Ziel bei Bedarf normal neu (der Recovery-Host startet es nie neu).
 
 Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen).</translation>
     </message>
@@ -11001,7 +11001,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14426"/>
         <source>Append a timestamped NOTE entry to the current session log.</source>
-        <translation>Fügen Sie einen zeitgestempelten NOTE-Eintrag zum aktuellen Sitzungsprotokoll hinzu.</translation>
+        <translation>Fügen Sie einen datierten NOTE-Eintrag zum aktuellen Sitzungsprotokoll hinzu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14443"/>
@@ -12046,7 +12046,7 @@ Keine Snapshot-oder Zieldatei wurde geändert.</translation>
         <source>Rolling back again preserves the currently running root as a new @rollback-before-* backup and replaces the staged snapshot. The earlier staged root remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation type="vanished">Erneutes Zurückrollen erhält die aktuell laufende Root als neues @rollback-before-*-Backup und ersetzt den bereitgestellten Snapshot. Die frühere Staging-Root bleibt erhalten, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
+        <translation type="vanished">Erneutes Zurückrollen erhält die aktuell laufende Root als neues @rollback-before-*-Backup und ersetzt den bereitgestellten Snapshot. Die frühere Staging-Root bleibt auf dem Laufwerk erhalten, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
 
 Fahren Sie nur fort, wenn Sie das bereitgestellte Rollback ersetzen möchten.</translation>
     </message>
@@ -13758,7 +13758,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
     </message>
     <message>
         <source>Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation type="vanished">Home-Snapshot-Rollback bereitgestellt — der zurückgerollte /home-Snapshot wird beim nächsten Neustart wirksam. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.</translation>
+        <translation type="vanished">Home-Snapshot-Rollback bereitgestellt — der zurückgerollte /home-Snapshot wird beim nächsten Neustart wirksam. Das vorherige /home-Subvolume ist als datierter Home-Rollback-Wiederherstellungspunkt erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24578"/>
@@ -13777,11 +13777,11 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
     </message>
     <message>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 when it next boots. The previous root is preserved as a timestamped rollback undo point; reboot the target normally when ready (the recovery host never reboots it).</source>
-        <translation type="vanished">Snapshot Rollback bereitgestellt - das Reparaturziel startet Snapshot %1, wenn es das nächste Mal startet. Die vorherige Wurzel wird als Zeitstempel-Rollback-Wiederholungspunkt beibehalten; Starten Sie das Ziel normalerweise neu, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
+        <translation type="vanished">Snapshot Rollback bereitgestellt - das Reparaturziel startet Snapshot %1, wenn es das nächste Mal startet. Die vorherige Wurzel wird als datierter Rollback-Wiederherstellungspunkt beibehalten; Starten Sie das Ziel normalerweise neu, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
     </message>
     <message>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home when it next boots. The previous /home subvolume is preserved as a timestamped home rollback undo point.</source>
-        <translation type="vanished">Home-Snapshot-Rollback bereitgestellt — das Reparaturziel startet beim nächsten Start den Home-Snapshot %1 als /home. Das vorherige /home-Subvolume ist als zeitgestempelter Home-Rollback-Wiederherstellungspunkt erhalten.</translation>
+        <translation type="vanished">Home-Snapshot-Rollback bereitgestellt — das Reparaturziel startet beim nächsten Start den Home-Snapshot %1 als /home. Das vorherige /home-Subvolume ist als datierter Home-Rollback-Wiederherstellungspunkt erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24839"/>
@@ -13846,7 +13846,7 @@ Der Host startet erst nach dieser separaten Bestätigung neu.</translation>
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the next reboot starts the ORIGINAL root. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation type="vanished">Das bereitgestellte Running-Host-Rollback wurde zurückgesetzt.
 
-Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; der nächste Neustart startet die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Staging-Namen erhalten.</translation>
+Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; der nächste Neustart startet die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem datierten Staging-Namen auf dem Laufwerk erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25098"/>
@@ -13931,7 +13931,7 @@ Die Helfer-Ausgabe enthält HOST_ROLLBACK_CANCEL_RECOVERY und alle KRITISCH-Zeil
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation>Das bereitgestellte Reparaturziel-Rollback wurde zurückgesetzt.
 
-Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; das Reparaturziel startet beim nächsten Boot die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Staging-Namen erhalten.</translation>
+Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt und ihr Boot-Stack hat den Abgleich bestanden; das Reparaturziel startet beim nächsten Boot die ORIGINAL-Root. Die bereitgestellte Snapshot-Root bleibt unter einem datierten Staging-Namen auf dem Laufwerk erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25272"/>
@@ -15700,7 +15700,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
         <source>Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
-        <translation>Erneutes Zurückrollen erhält das aktuell laufende %1-System als neues %2-Backup und ersetzt den bereitgestellten Snapshot. Das frühere bereitgestellte %1-System bleibt erhalten, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
+        <translation>Erneutes Zurückrollen erhält das aktuell laufende %1-System als neues %2-Backup und ersetzt den bereitgestellten Snapshot. Das frühere bereitgestellte %1-System bleibt auf dem Laufwerk erhalten, ist aber nicht mehr der aufgezeichnete Rücksetzpunkt.
 
 Fahren Sie nur fort, wenn Sie das bereitgestellte Rollback ersetzen möchten.</translation>
     </message>
@@ -15728,7 +15728,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation>Das bereitgestellte Running-Host-Rollback wurde zurückgesetzt: Die erhaltene Pre-Rollback-Root wurde als Standard-Root wiederhergestellt, und ihr Boot-Stack hat die Abstimmung bestanden; das laufende System ist bereits die ursprüngliche Root, daher ist kein Neustart erforderlich.
 
-Der bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Staging-Namen erhalten.</translation>
+Der bereitgestellte Snapshot-Root bleibt unter einem datierten Staging-Namen auf dem Laufwerk erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25437"/>
@@ -15743,7 +15743,7 @@ Der bereitgestellte Snapshot-Root bleibt unter einem zeitgestempelten Staging-Na
 The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
         <translation>Das bereitgestellte /home-Rollback wurde zurückgesetzt.
 
-Das erhaltene Pre-Rollback-Home-Subvolume wurde als /home wiederhergestellt — das ursprüngliche /home ist sofort wiederhergestellt und kein Neustart ist erforderlich. Der bereitgestellte Home-Inhalt bleibt unter einem zeitgestempelten Staging-Namen erhalten.</translation>
+Das erhaltene Pre-Rollback-Home-Subvolume wurde als /home wiederhergestellt — das ursprüngliche /home ist sofort wiederhergestellt und kein Neustart ist erforderlich. Der bereitgestellte Home-Inhalt bleibt unter einem datierten Staging-Namen auf dem Laufwerk erhalten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="30458"/>
@@ -16842,7 +16842,7 @@ Status: nicht verfügbar — fehlende Diagnose: %1</translation>
 The previous root was retained as a timestamped rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
         <translation type="vanished">Snapshot %1 wird als nächste Wurzel des Reparaturziels bereitgestellt.
 
-Die vorherige Wurzel wurde als Zeitstempel-Rollback-Wiederholungspunkt beibehalten und der Boot-Stack hat die Abstimmung durchlaufen. Die geförderte Wurzel wird wirksam, wenn das Reparaturziel als nächstes bootet - das Ziel normal neu starten, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
+Die vorherige Wurzel wurde als datierter Rollback-Wiederherstellungspunkt beibehalten und der Boot-Stack hat die Abstimmung durchlaufen. Die geförderte Wurzel wird wirksam, wenn das Reparaturziel als nächstes bootet - das Ziel normal neu starten, wenn es bereit ist (der Wiederherstellungshost startet es nie neu).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="23597"/>
