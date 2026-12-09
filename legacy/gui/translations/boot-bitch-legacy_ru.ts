@@ -672,12 +672,8 @@
         <translation>Примирить багажник.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Согласуйте загрузочный стек выбранной системы ремонта в одном защищенном пропуске: валидация Mapper /crypttab, восстановление initramfs и регенерация конфигурации GRUB-legacy с неизменными резервными копиями компонентов и предполетами. Это эквивалент Etch современного согласования загрузочного стека и не входит в план полного ремонта.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Обновите метаданные APT в выбранной системе ремонта без обновления установленных пакетов. Эти карты непосредственно к настройкам -&gt; Обновить метаданные пакета.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Согласуйте загрузочный стек выбранной системы ремонта в одном защищенном пропуске: валидация Mapper /crypttab, восстановление initramfs и регенерация конфигурации GRUB-legacy с неизменными резервными копиями компонентов и предполетами. Ядра и несвязанные загрузочные записи никогда не удаляются.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Восстановите графический менеджер входа.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Восстановление устаревшего дисплея sysv, настроенного для выбранной системы: запись /etc/X11/default-display-manager и отсутствующий S-symlink на уровне выполнения с резервным копированием и откатом, никогда не запускающий графический интерфейс. Когда загрузка ожидает подсказку разблокировки диска, маршрутизация консоли также восстанавливается: консоль = tty0 прилагается последней к командной строке загрузчика (menu.lst на этом устаревшем GRUB; серийная консоль остается), поэтому подсказка остается на видимом экране вместо того, чтобы становиться черной. Доступен для бегущего хоста и выбранной цели ремонта.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Восстановление настроенного дисплея и его стартовой ссылки без запуска GUI</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Восстановление устаревшего дисплея sysv, настроенного для выбранной системы: запись /etc/X11/default-display-manager и отсутствующий S-symlink на уровне выполнения с резервным копированием и откатом, никогда не запускающий графический интерфейс. Ожидаемая подсказка разблокировки диска получает исправленную маршрутизацию консоли, чтобы подсказка оставалась видимой.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Пройдитесь по воссозданию или восстановлению пропавших домов пользователей.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Пройдитесь по ремонту пропавшего дома с судебными доказательствами на экране: каждая учетная запись, чей домашний каталог отсутствует, воссоздается из шаблона скелета прицела с правильным владением или восстановлена из проверенного резервного источника (снимок дома или точка отката), когда он существует. Ничто не создается и не копируется до тех пор, пока вы не подтвердите точное изменение, и откат Boot Bitch не будет воссоздан вслепую.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Да.</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Пройдитесь по ремонту пропавшего дома с судебными доказательствами на экране: каждая учетная запись, чей дом отсутствует, воссоздается из шаблона скелета с правильным владением или восстановлена из проверенной резервной копии (снимок дома или точка отката), когда он существует. Ничто не создается и не копируется до тех пор, пока вы не подтвердите изменение; откат Boot Bitch, подтвержденный как причина, направляет к откату дома вместо слепого воссоздания.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

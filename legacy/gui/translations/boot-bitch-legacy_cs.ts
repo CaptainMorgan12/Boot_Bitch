@@ -672,12 +672,8 @@
         <translation>Uvolněte zásobník.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Reconcile zvoleného zavazadlového zásobníku opravárenského systému v jednom hlídaném vstupním průsmyku: validace mapper / crypttab, obnova initramfs a regenerace konfigurace GRUB- dědictví, přičemž zálohy komponent a předlety nezměněny. Toto je Etch ekvivalent moderního boot- stack usmíření a zůstane mimo Full Opravy plánu.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Obnovit metadata APT ve zvoleném systému oprav bez modernizace instalovaných balíčků. Mapy přímo na Nastavení - &gt; Obnovit metadata balíčku.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Reconcile zvoleného zavazadlového zásobníku opravárenského systému v jednom hlídaném vstupním průsmyku: validace mapper / crypttab, obnova initramfs a regenerace konfigurace GRUB- dědictví, přičemž zálohy komponent a předlety nezměněny. Jádra a nesouvisející zaváděcí položky nejsou nikdy smazány.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Obnovit grafický přihlašovací manažer.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Obnovit odkaz sysv displej správce nakonfigurován pro vybraný systém: / etc / X11 / default-display-manager vstup a chybějící runlevel S-symlink, se zálohou a rollback, nikdy spuštění GUI. Když bota očekává příkaz k odemykání disků, směrování konzole je také opraveno: konzole = tty0 je přiložen poslední k příkazové řádce bootloader (menu.lst na tomto odkazu GRUB; sériová konzole zůstává), takže příznak zůstává na viditelné obrazovce místo černé. K dispozici pro běžící hostitele a odhodlaný cíl opravy.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Obnovuje nakonfigurovaný správce displeje a jeho spouštěcí odkaz bez spuštění GUI</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Obnovit odkaz sysv displej správce nakonfigurován pro vybraný systém: / etc / X11 / default-display-manager vstup a chybějící runlevel S-symlink, se zálohou a rollback, nikdy spuštění GUI. Očekávaný příkaz k odemknutí disku dostane opravené směrování konzole, takže příkaz zůstane viditelný.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Procházka znovu vytvořit nebo obnovit chybějící uživatelské domy.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Projděte si chybnou domácí opravu s forenzními důkazy na obrazovce: každý účet, jehož domovský adresář chybí, je znovu vytvořen z kostry šablony rozsahu se správným vlastnictvím, nebo získané z osvědčeného záložního zdroje (domácí snímek nebo vrátit zpět bod), když existuje. Nic není vytvořeno nebo kopírováno, dokud nepotvrdíte přesnou změnu, a Boot Bitch rollback doložen jako příčinné cesty k domovu rollback místo slepé re-create.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Ano.</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Projděte si chybnou domácí opravu s forenzními důkazy na obrazovce: každý účet, jehož domov chybí, je znovu vytvořen z kostry šablony se správným vlastnictvím, nebo získané z osvědčené zálohy (domácí snímek nebo vrátit zpět bod), když existuje. Nic není vytvořeno nebo kopírováno, dokud nepotvrdíte změnu; Boot Bitch rollback doložen jako příčinné cesty k domovu rollback místo slepé re-create.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

@@ -672,12 +672,8 @@
         <translation>Reconcile støvlestakken.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Reconcile det valgte reparationssystems boot stack i en bevogtet arv pass: mapper / crypttab validering, initramfs genopbygge og GRUB- nedarvede konfiguration regenerering, med komponenten sikkerhedskopier og præ-flyvninger uændret. Dette er Etch svarer til den moderne boot- stack forsoning og forbliver ude af fuld reparation plan.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Genopfrisk APT metadata i det valgte reparationssystem uden opgradering af installerede pakker. Dette kort direkte til Indstillinger - &gt; Genopfrisk pakkemetadata.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Reconcile det valgte reparationssystems boot stack i en bevogtet arv pass: mapper / crypttab validering, initramfs genopbygge og GRUB- nedarvede konfiguration regenerering, med komponenten sikkerhedskopier og præ-flyvninger uændret. Kerner og ikke-relaterede boot-poster slettes aldrig.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Gendan den grafiske login manager.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Gendan den gamle sysv display manager indstillet til det valgte system: / etc / X11 / default- display- manager indgang og den manglende runlevel S- symlink, med en backup og rollback, aldrig starte GUI. Når boot forventer en disk- loop prompt, er konsol routing også repareret: konsol = tty0 er vedhæftet sidst til bootloader kommandolinjen (menu.lst på denne arv GRUB; den serielle konsol forbliver), så prompten forbliver på den synlige skærm i stedet for at gå sort. Fås til den løbende vært og et valgt reparationsmål.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Gendanner den konfigurerede skærmhåndtering og dens opstart link uden at starte GUI</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Gendan den gamle sysv display manager indstillet til det valgte system: / etc / X11 / default- display- manager indgang og den manglende runlevel S- symlink, med en backup og rollback, aldrig starte GUI. En forventet disk-låse-prompt får sin konsol-routing repareret, så prompten forbliver synlig.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Gå gennem re- skabe eller inddrive de manglende brugerhjem.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Gå gennem missing- home reparation med retsmedicinske beviser på skærmen: hver konto, hvis hjem mappe mangler er genoprettet fra omfanget skelettet skabelon med den korrekte ejerskab, eller gendannes fra en dokumenteret backup kilde (et hjem snapshot eller rollback fortryde punkt), når man eksisterer. Intet er skabt eller kopieret indtil du bekræfter den nøjagtige ændring, og en Boot Bitch rollback dokumenteret som årsagen ruter til hjemmet rollback i stedet for en blind re-create.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Ja</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Gå gennem missing-home reparation med retsmedicinske beviser på skærmen: hver konto, hvis hjem mangler, er genoprettet fra skelettet skabelon med den korrekte ejerskab, eller gendannes fra en dokumenteret backup (et hjem snapshot eller rollback fortryde punkt), når man eksisterer. Intet er skabt eller kopieret indtil du bekræfter ændringen; en Boot Bitch rollback dokumenteret som årsagen ruter til hjemmet rollback i stedet for en blind re-create.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

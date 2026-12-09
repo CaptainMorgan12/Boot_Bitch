@@ -49,19 +49,10 @@
 # round 66: the modern Add Note memo placeholder (the legacy Qt3 dialog keeps
 # the QInputDialog flow with no in-field placeholder).
 Enter the note text
-Restore the display manager detected from the running host or selected repair system's boot evidence and configuration, set graphical.target as the default and repair display-manager.service, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.
 Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.
 Fedora uses dnf makecache as its standalone metadata stage.
 Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.
 The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.
-The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.
-On a Fedora BIOS target this validates mapper/crypttab, rebuilds the dracut initramfs images and regenerates the GRUB2 configuration (config-only; the guarded bootloader reinstall stays in the GRUB stage).
-The detected GRUB EFI layout uses a guarded grub-install on the validated ESP and restores one verified vendor-loader firmware entry if the installer only writes files.
-The detected vendor UKI layout (for example the TUXEDO TUX.EFI builder) is rebuilt or re-registered through its official builder.
-The detected syslinux/extlinux layout is repaired through its configuration and boot code, never through EFI.
-Repair the running host or selected repair system's boot path with the detected backend's guarded installer or vendor builder, restoring one verified default-loader entry and preserving every other ESP's firmware entries and BootOrder.
-Reconcile the running host or selected repair system's root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.
-Restore the display manager detected from the running host or selected repair system's boot evidence and configuration, set graphical.target as the default and repair display-manager.service, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.
 %1 boot menu entries loaded read-only.
 %1 boot menu viewing is available. Load Menu to list the boot menu read-only.
 %1 default boot entry
@@ -72,7 +63,6 @@ Restore the display manager detected from the running host or selected repair sy
 <p>Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.</p>
 <p>LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.</p>
 A blank boot entry label is not allowed. The previous label was kept.
-A failed install restores the ESP backup; decoded entries keep their distribution/vendor label and drive model, and unrelated entries on other disks are never removed.
 A running-host rollback to %1 is already staged and takes effect on the next reboot.
 # Modern-only persistent Repair-tab reboot banner; Qt3 has no equivalent banner.
 The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.\n\nThe following repairs are pending:\n%1\n\nThe host reboots only after this separate confirmation.
@@ -295,7 +285,6 @@ Rebuild initramfs images for the running host or selected repair system only aft
 Rebuild initramfs images.
 Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.
 Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system
-Reconcile the running host or selected repair system's root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.
 Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.
 Refresh package metadata (dnf makecache)
 Regenerate Alpine GRUB configuration
@@ -336,7 +325,6 @@ Repair package dependencies in the running host or selected repair system after 
 Repair the %1 EFI / UKI boot path using its validated ESP
 Repair the %1's %2 boot path through its guarded installer or vendor builder, preserving every other boot entry
 Repair the EFI / UKI boot path.
-Repair the running host or selected repair system's boot path with the detected backend's guarded installer or vendor builder, restoring one verified default-loader entry and preserving every other ESP's firmware entries and BootOrder. 
 Replace Staged Rollback
 Repository latest kernel: %1 (newer than the installed newest).
 Restore / regenerate boot entries
@@ -348,7 +336,6 @@ Restore detected graphical login manager (OpenRC runlevel)
 Restore detected graphical login manager and graphical.target
 Restore one verified default-loader entry when the guarded installer only wrote files
 Restore the detected display manager and graphical.target without starting the GUI inside chroot
-Restore the display manager detected from the running host or selected repair system's boot evidence and configuration, set graphical.target as the default and repair display-manager.service, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.
 Restore the graphical login manager.
 Restore the host's %1 and make it the default.
 Restore the host's %1 and place it first in BootOrder.
@@ -425,12 +412,6 @@ Switch the view selector to Boot menu to list the current scope's boot menu read
 Switch to the EFI/UKI entries view and load it to list this disk's firmware entries.
 The boot menu could not be loaded. See Logs for details.
 The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.
-The detected Fedora GRUB2/BLS backend repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact. 
-The detected GRUB EFI layout uses a guarded grub-install on the validated ESP and restores one verified vendor-loader firmware entry if the installer only writes files. 
-The detected backend is GDM (Fedora naming); its configuration lives in /etc/gdm/custom.conf.
-The detected backend is GDM3; its configuration lives in /etc/gdm3/daemon.conf.
-The detected syslinux/extlinux layout is repaired through its configuration and boot code, never through EFI. 
-The detected vendor UKI layout (for example the TUXEDO TUX.EFI builder) is rebuilt or re-registered through its official builder. 
 The helper did not identify a bootable running-host default entry.
 The host default operation failed: %1\n\nFull helper output is available in Logs.
 The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.
@@ -462,8 +443,6 @@ Validate a rollback plan, promote a writable copy to @, and reconcile the boot s
 Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.
 Verify kernel files and matching initramfs images read-only.
 What booting this firmware entry does.
-With OpenRC the action restores the manager's default runlevel symlink without starting it.
-When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.
 \nReuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).
 an earlier snapshot
 btrfs check --repair is a last-resort tool
@@ -2710,8 +2689,6 @@ The graphical login walk-through was cancelled; no changes were made.
 Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).
 Graphical login repair unavailable
 Run the %1 diagnostic before starting the graphical login repair.
-Walk an evidence-driven interactive session to repair the graphical login: restore the default graphical login manager (derived from the installed desktop packages' own dependency evidence, never a hardcoded map) or switch to another installed or installable manager behind a confirmation that names the switch, each step re-verified in this window. When the boot expects a disk-unlock prompt the console routing is repaired too (console=tty0 appended last, the serial console stays) so the prompt remains on the visible screen; the helper never starts a graphical session itself.
-With OpenRC the walk-through restores the manager's default runlevel symlink without starting it.
 # --- Round 200 (the walk-through Fedora hardening): the alias-replacement
 # enable dance, the honest no-change restore/switch verdict, and the
 # at-marker scoped regeneration.  Buckets (the round-193 precedent): the
@@ -3640,3 +3617,21 @@ Home snapshot rollback staged — the repair target will start home snapshot %1 
 Home snapshot rollback staged — the rolled-back /home snapshot takes effect at the next reboot (the previous /home subvolume is kept as an undo point).
 Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.\n\nUse Reboot Now to reboot immediately, or Later to keep working and reboot manually.
 Snapshot %1 is staged as the repair target's next root.\n\nThe previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
+# --- Description-conciseness re-pass (modern 8df5ee5): the bootstack/efi/
+# display/accounts repair-tool descriptions were shortened on the modern
+# pane.  Mirrored to the legacy pane with legacy wordings (the accounts
+# description adopted verbatim); the modern per-backend clauses below have
+# no legacy surface (Etch is BIOS/GRUB-legacy: no EFI action, no
+# Fedora/dracut/GDM) — [feature] bucket. ---
+Repair the boot path with the detected backend's guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs' firmware entries and BootOrder.
+Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.
+Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.
+syslinux/extlinux: repaired through its configuration and boot code, never through EFI.
+GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.
+A failed install restores the ESP backup; unrelated entries on other disks are never removed.
+Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels' initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.
+Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.
+Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.
+Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.
+Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.
+On OpenRC, the default runlevel symlink is restored without starting the manager.

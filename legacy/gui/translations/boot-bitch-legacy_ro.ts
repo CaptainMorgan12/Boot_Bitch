@@ -672,12 +672,8 @@
         <translation>Reconcile stiva de boot.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Reconciliați stiva de boot a sistemului de reparații selectat într-un singur permis de moștenire păzit: validarea mapper/cripttab, reconstruirea initramfs și regenerarea configurației GRUB-legatery, cu componentele de rezervă și prezblând neschimbat. Acesta este echivalentul Etch al reconcilierii moderne boot-stack și rămâne în afara planului de reparații complete.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Reîmprospătați metadatele APT în sistemul de reparații selectat fără modernizarea pachetelor instalate. Această hartă direct către Setări - &gt; Reîmprospătează metadatele pachetului.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Reconciliați stiva de boot a sistemului de reparații selectat într-un singur permis de moștenire păzit: validarea mapper/cripttab, reconstruirea initramfs și regenerarea configurației GRUB-legatery, cu componentele de rezervă și prezblând neschimbat. Nucleele și intrările de boot nelegate nu sunt niciodată șterse.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Restaurați managerul grafic de autentificare.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Restaurați moștenirea managerului de afișare sysv configurată pentru sistemul selectat: intrarea /etc/X11/default-display-manager și veriga lipsă S-simlink, cu o copie de rezervă și rollback, fără a porni GUI. Atunci când boot-ul se așteaptă la un prompt disk-unlock, rutarea consolei este, de asemenea, reparată: consolă=ty0 este anexată ultima pe linia de comandă bootloader (menu.lst pe acest GRUB moștenirea; consola serială rămâne) astfel încât prompt rămâne pe ecranul vizibil în loc de a merge negru. Disponibil pentru gazda care rulează și o țintă de reparații selectate.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Restaurează managerul de afișare configurat și link-ul de pornire fără a porni GUI</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Restaurați moștenirea managerului de afișare sysv configurată pentru sistemul selectat: intrarea /etc/X11/default-display-manager și veriga lipsă S-simlink, cu o copie de rezervă și rollback, fără a porni GUI. Un prompt așteptat de deblocare a discului are rutarea consolei reparată, astfel încât promptul rămâne vizibil.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Mergi prin re-crearea sau recuperarea caselor de utilizatori lipsă.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Plimbați-vă prin repararea lipsă-casă cu dovezile medico-legale pe ecran: fiecare cont al cărui director de origine lipsește este re-creat din șablonul scheletului domeniului de aplicare cu dreptul de proprietate corectă, sau recuperate dintr-o sursă de rezervă dovedită (un instantaneu acasă sau punctul de anulare rollback) atunci când există. Nimic nu este creat sau copiat până când nu confirmați schimbarea exactă, și un Boot Bitch rollback dovedit ca traseele cauza la rollback acasă în loc de un orb re-crea.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Da.</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Plimbați-vă prin repararea lipsă-casă cu dovezile medico-legale pe ecran: fiecare cont al cărui acasă lipsește este re-creat din șablonul scheletului cu dreptul de proprietate corectă, sau recuperate dintr-o rezervă dovedită (un instantaneu acasă sau punctul de anulare rollback) atunci când există. Nimic nu este creat sau copiat până când nu confirmați schimbarea; un Boot Bitch rollback dovedit ca traseele cauza la rollback acasă în loc de un orb re-crea.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

@@ -672,12 +672,8 @@
         <translation>Visszaszerezni a bakancsot.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>A kiválasztott javítórendszer bakancskészletének rekonstruálása egy őrzött öröklődésben: mapper / crypttab validálás, initramfs újjáépítés és GRUB- restate konfigurációs regeneráció, a komponens mentések és a preflights változatlanul. Ez az Etch megfelelője a modern boot- stack megbékélésnek, és kimarad a teljes javítási tervből.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Az APT metaadatok frissítése a kiválasztott javítási rendszerben a telepített csomagok korszerűsítése nélkül. Ez a térkép közvetlenül a Beállítások - &gt; Csomagmetaadatok frissítése.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>A kiválasztott javítórendszer bakancskészletének rekonstruálása egy őrzött öröklődésben: mapper / crypttab validálás, initramfs újjáépítés és GRUB- restate konfigurációs regeneráció, a komponens mentések és a preflights változatlanul. A kernelek és a nem kapcsolódó rendszerindítási bejegyzések soha nem törlődnek.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>A grafikus bejelentkezési menedzser visszaállítása.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>A kijelölt rendszerre konfigurált sysv kijelző manager visszaállítása: az / etc / X11 / default- display- manager bejegyzés és a hiányzó Runlevel S- szimlink mentéssel és visszafordítással, a GUI elindítása nélkül. Amikor a boot egy disk-display prompt-ot vár, a konzol routing is javításra kerül: konzol = tty0 van csatolva utoljára a bootloader parancssorhoz (menu.lst ezen a hagyatékon GRUB; a soros konzol marad), így a prompt a látható képernyőn marad a fekete helyett. Elérhető a futó host és egy kiválasztott javítási cél.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Visszaállítja a beállított kijelző kezelőjét és indító linkjét a GUI elindítása nélkül</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>A kijelölt rendszerre konfigurált sysv kijelző manager visszaállítása: az / etc / X11 / default- display- manager bejegyzés és a hiányzó Runlevel S- szimlink mentéssel és visszafordítással, a GUI elindítása nélkül. Egy várt lemezfeloldási prompt konzolútvonalát javítják, így a prompt látható marad.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Sétáljon végig az eltűnt lakások újjáépítésén vagy visszaszerzésén.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Sétáljon át a hibajavító-otthon javítás a törvényszéki bizonyíték a képernyőn: minden számla, amelynek otthoni könyvtár hiányzik újra létre a scope sablon a megfelelő tulajdonosi, vagy visszaszerzett egy bizonyított biztonsági forrás (egy otthon pillanatfelvétel vagy a visszafordító pont), amikor egy létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíted a pontos változást, és egy Boot Bitch visszacsatolást bizonyítanak, mint ok-útvonalakat az otthoni visszaforduláshoz, nem pedig egy vakok újraalkotását.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Igen.</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Sétáljon át a hibajavító-otthon javítás a törvényszéki bizonyíték a képernyőn: minden számla, amelynek otthona hiányzik újra létre a sablon a megfelelő tulajdonosi, vagy visszaszerzett egy bizonyított biztonsági mentés (egy otthon pillanatfelvétel vagy a visszafordító pont), amikor egy létezik. Semmi sem jön létre vagy másolódik, amíg meg nem erősíted a változást; egy Boot Bitch visszacsatolást bizonyítanak, mint ok-útvonalakat az otthoni visszaforduláshoz, nem pedig egy vakok újraalkotását.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

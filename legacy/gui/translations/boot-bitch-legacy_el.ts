@@ -672,12 +672,8 @@
         <translation>Συμφιλιώστε τη στοίβα εκκίνησης.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Συνδέστε τη στοίβα εκκίνησης του επιλεγμένου συστήματος επισκευής σε ένα φυλασσόμενο κληροδοτημένο πάσο: mapper/crypttab validation, initramfs ανακατασκευή και αναγέννηση διαμόρφωσης legacy GRUB, με το εξάρτημα backups και preflights αμετάβλητα. Αυτό είναι το ισοδύναμο Etch της σύγχρονης συμφιλίωσης μποτών-stack και μένει έξω από το σχέδιο πλήρους επισκευής.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Ανανέωση μεταδεδομένων APT στο επιλεγμένο σύστημα επισκευής χωρίς αναβάθμιση εγκατεστημένων πακέτων. Αυτό χάρτες απευθείας στις Settings -&gt; Ανανέωση μεταδεδομένων πακέτου.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Συνδέστε τη στοίβα εκκίνησης του επιλεγμένου συστήματος επισκευής σε ένα φυλασσόμενο κληροδοτημένο πάσο: mapper/crypttab validation, initramfs ανακατασκευή και αναγέννηση διαμόρφωσης legacy GRUB, με το εξάρτημα backups και preflights αμετάβλητα. Οι πυρήνες και οι μη σχετικές καταχωρήσεις εκκίνησης δεν διαγράφονται ποτέ.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Επαναφορά του διαχειριστή γραφικής σύνδεσης.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Επαναφορά της κληρονομιάς του διαχειριστή εμφάνισης sysv που έχει ρυθμιστεί για το επιλεγμένο σύστημα: η καταχώρηση /etc/X11/default-display-manager και το χαμένο runlevel S-symlink, με ένα αντίγραφο ασφαλείας και rollback, δεν ξεκινά ποτέ το GUI. Όταν η εκκίνηση περιμένει μια προτροπή διαγραφής δίσκου, η δρομολόγηση κονσόλας επιδιορθώνεται επίσης: η κονσόλα=tty0 προσαρτάται τελευταία στη γραμμή εντολών bootloader (menu.lst σε αυτή την κληρονομιά GRUB; η σειριακή κονσόλα παραμένει) έτσι η προτροπή παραμένει στην ορατή οθόνη αντί να γίνει μαύρη. Διατίθεται για τον τρέχοντα ξενιστή και έναν επιλεγμένο στόχο επισκευής.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Επαναφέρει τον ρυθμισμένο διαχειριστή οθόνης και τον σύνδεσμο εκκίνησης του χωρίς εκκίνηση του GUI</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Επαναφορά της κληρονομιάς του διαχειριστή εμφάνισης sysv που έχει ρυθμιστεί για το επιλεγμένο σύστημα: η καταχώρηση /etc/X11/default-display-manager και το χαμένο runlevel S-symlink, με ένα αντίγραφο ασφαλείας και rollback, δεν ξεκινά ποτέ το GUI. Μια αναμενόμενη προτροπή ξεκλειδώματος δίσκου αποκτά τη δρομολόγηση της κονσόλας της επισκευασμένη, ώστε η προτροπή να παραμένει ορατή.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Περπατήστε μέσα από την αναδημιουργία ή την ανάκτηση των χαμένων σπιτιών χρηστών.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Περπατήστε μέσα από την επισκευή λείπει-σπίτι με τα ιατροδικαστικά αποδεικτικά στοιχεία στην οθόνη: κάθε λογαριασμός του οποίου λείπει ο κατάλογος σπίτι είναι εκ νέου δημιουργήθηκε από το πρότυπο σκελετό του πεδίου εφαρμογής με τη σωστή ιδιοκτησία, ή ανακτήθηκε από μια αποδεδειγμένη πηγή αντιγράφων ασφαλείας (ένα στιγμιότυπο σπίτι ή το σημείο επαναφοράς) όταν υπάρχει. Τίποτα δεν δημιουργείται ή αντιγράφεται μέχρι να επιβεβαιώσετε την ακριβή αλλαγή, και μια επαναφορά Boot Bitch αποδεικνύεται ως η αιτία διαδρομές προς την επιστροφή στο σπίτι αντί για μια τυφλή επαναδημιουργία.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Ναι.</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Περπατήστε μέσα από την επισκευή λείπει-σπίτι με τα ιατροδικαστικά αποδεικτικά στοιχεία στην οθόνη: κάθε λογαριασμός του οποίου λείπει το σπίτι είναι εκ νέου δημιουργήθηκε από το πρότυπο σκελετό με τη σωστή ιδιοκτησία, ή ανακτήθηκε από ένα αποδεδειγμένο αντίγραφο ασφαλείας (ένα στιγμιότυπο σπίτι ή το σημείο επαναφοράς) όταν υπάρχει. Τίποτα δεν δημιουργείται ή αντιγράφεται μέχρι να επιβεβαιώσετε την αλλαγή, και μια επαναφορά Boot Bitch αποδεικνύεται ως η αιτία διαδρομές προς την επιστροφή στο σπίτι αντί για μια τυφλή επαναδημιουργία.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

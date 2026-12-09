@@ -672,12 +672,8 @@
         <translation>Tutkikaa saappaat.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Reconcile valitun korjausjärjestelmän boot pino yhdessä vartioidussa perintöpassissa: mapper/cryptab validointi, initramfs uudelleenrakentaminen ja GRUB-legacy kokoonpanon uudistaminen, komponentti varmuuskopioita ja esilentoja muuttumaton. Tämä on Etch vastaa modernia boot-stack sovintoa ja pysyy pois Full Repair suunnitelma.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Päivitä APT-metatiedot valitussa korjausjärjestelmässä päivittämättä asennettuja paketteja. Tämä kartta suoraan Asetukset -&gt; Päivitä paketin metatiedot.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Reconcile valitun korjausjärjestelmän boot pino yhdessä vartioidussa perintöpassissa: mapper/cryptab validointi, initramfs uudelleenrakentaminen ja GRUB-legacy kokoonpanon uudistaminen, komponentti varmuuskopioita ja esilentoja muuttumaton. Ytimiä ja asiaan kuulumattomia käynnistysmerkintöjä ei koskaan poisteta.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Palauta graafinen kirjautumishallinta.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Palauta valitulle järjestelmälle määritetty perintö-SysV-näytönhallinta: /etc/X11/default-display-manager-merkintä ja puuttuva runlevel-S-symlinkki, varmuuskopioineen ja palautuksineen, käynnistämättä GUI:ta. Kun käynnistys odottaa levyn avauskehottetta, myös konsolin ohjaus korjataan: console=tty0 lisätään viimeiseksi käynnistyslataajan komentoriville (menu.lst tässä perintö-GRUBissa; sarjakonsoli säilyy), jotta kehote pysyy näkyvällä ruudulla eikä mene mustaksi. Saatavilla käynnissä olevalle isännälle ja valitulle korjauskohteelle.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Palauttaa konfiguroidun näytönhallinnan ja sen startup-linkin käynnistämättä käyttöliittymää</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Palauta valitulle järjestelmälle määritetty perintö-SysV-näytönhallinta: /etc/X11/default-display-manager-merkintä ja puuttuva runlevel-S-symlinkki, varmuuskopioineen ja palautuksineen, käynnistämättä GUI:ta. Odotettu levyn avauskehote saa konsolin ohjauksensa korjattua, jotta kehote pysyy näkyvissä.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Kävele läpi luoda uudelleen tai palauttaa puuttuvat käyttäjäkotia.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Kävele puuttuvan kotikorjauksen läpi rikosteknisen todistusaineiston kanssa näytöllä: jokainen tili, jonka kotihakemisto puuttuu, luodaan uudelleen soveltamisalan luurankomallista, jossa on oikea omistusoikeus, tai palautetaan todistetulta varmuuskopiointilähteeltä (kotikuva tai varauksen mitätöintipiste), kun sellainen on olemassa. Mitään ei luoda tai kopioida ennen kuin olet vahvistanut tarkan muutoksen, ja Boot Bitch-käännös osoittaa syy reitit kotiin rollback sijaan sokea uudelleenluoda.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Kyllä</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Kävele puuttuvan kotikorjauksen läpi rikosteknisen todistusaineiston kanssa näytöllä: jokainen tili, jonka koti puuttuu, luodaan uudelleen luurankomallista, jossa on oikea omistusoikeus, tai palautetaan todistetusta varmuuskopiosta (kotikuva tai varauksen mitätöintipiste), kun sellainen on olemassa. Mitään ei luoda tai kopioida ennen kuin olet vahvistanut muutoksen; Boot Bitch-käännös osoittaa syy reitit kotiin rollback sijaan sokea uudelleenluoda.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

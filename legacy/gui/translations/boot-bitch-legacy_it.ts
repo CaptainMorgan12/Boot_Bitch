@@ -672,12 +672,8 @@
         <translation>Riconciliare lo stack di avvio.</translation>
     </message>
     <message>
-        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. This is the Etch equivalent of the modern boot-stack reconciliation and stays out of the Full Repair plan.</source>
-        <translation>Riconciliare lo stack di avvio del sistema di riparazione selezionato in un unico passaggio di legacy custodito: la validazione di mapper/crypttab, la ricostruzione initramfs e la rigenerazione della configurazione di GRUB-legacy, con i backup dei componenti e preflights invariati. Questo è l&apos;equivalente di Etch della riconciliazione moderna di boot-stack e rimane fuori dal piano Full Repair.</translation>
-    </message>
-    <message>
-        <source>Refresh APT metadata in the selected repair system without upgrading installed packages. This maps directly to Settings -&gt; Refresh package metadata.</source>
-        <translation>Aggiornare i metadati APT nel sistema di riparazione selezionato senza aggiornare i pacchetti installati. Questa mappa direttamente a Impostazioni -&gt; metadati di pacchetto rinfrescante.</translation>
+        <source>Reconcile the selected repair system&apos;s boot stack in one guarded legacy pass: mapper/crypttab validation, initramfs rebuild and GRUB-legacy configuration regeneration, with the component backups and preflights unchanged. Kernels and unrelated boot entries are never deleted.</source>
+        <translation>Riconciliare lo stack di avvio del sistema di riparazione selezionato in un unico passaggio di legacy custodito: la validazione di mapper/crypttab, la ricostruzione initramfs e la rigenerazione della configurazione di GRUB-legacy, con i backup dei componenti e preflights invariati. I kernel e le voci di avvio non correlate non vengono mai eliminati.</translation>
     </message>
     <message>
         <source>Refresh Metadata</source>
@@ -852,12 +848,8 @@
         <translation>Ripristinare il login manager grafico.</translation>
     </message>
     <message>
-        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. When the boot expects a disk-unlock prompt, the console routing is also repaired: console=tty0 is appended last to the bootloader command line (menu.lst on this legacy GRUB; the serial console stays) so the prompt remains on the visible screen instead of going black. Available for the running host and a committed repair target.</source>
-        <translation>Ripristina il gestore di visualizzazione sysv legacy configurato per il sistema selezionato: l&apos;ingresso /etc/X11/default-display-manager e il runlevel S-symlink mancante, con un backup e rollback, non avvia mai la GUI. Quando il boot si aspetta un prompt disco-sbloccante, il routing della console viene anche riparato: console=tty0 viene aggiunta ultima alla riga di comando bootloader (menu.lst su questo GRUB legacy; la console seriale rimane) quindi il prompt rimane sulla schermata visibile invece di andare nero. Disponibile per l&apos;host in esecuzione e un obiettivo di riparazione selezionato.</translation>
-    </message>
-    <message>
-        <source>Restores the configured display manager and its startup link without starting the GUI</source>
-        <translation>Ripristina il display manager configurato e il suo link di avvio senza avviare la GUI</translation>
+        <source>Restore the legacy SysV display manager configured for the selected system: the /etc/X11/default-display-manager entry and the missing runlevel S-symlink, with a backup and rollback, never starting the GUI. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible.</source>
+        <translation>Ripristina il gestore di visualizzazione sysv legacy configurato per il sistema selezionato: l&apos;ingresso /etc/X11/default-display-manager e il runlevel S-symlink mancante, con un backup e rollback, non avvia mai la GUI. Un prompt di sblocco disco previsto ottiene il routing della console riparato in modo che il prompt rimanga visibile.</translation>
     </message>
     <message>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
@@ -1200,12 +1192,8 @@
         <translation>Camminare attraverso la ricreazione o il recupero delle case degli utenti mancanti.</translation>
     </message>
     <message>
-        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope&apos;s skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
-        <translation>Passare attraverso la riparazione di casa mancante con le prove forensi sullo schermo: ogni account la cui home directory manca è ri-creato dal modello di scheletro del campo con la corretta proprietà, o recuperato da una fonte di backup comprovata (una snapshot di casa o il punto di annullamento rollback) quando si esiste. Nulla viene creato o copiato fino a confermare il cambiamento esatto, e un rollback Boot Bitch evidenziato come la causa percorsi per il rollback casa invece di una ri-creazione cieca.</translation>
-    </message>
-    <message>
-        <source>Yes</source>
-        <translation>Sì.</translation>
+        <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
+        <translation>Passare attraverso la riparazione di casa mancante con le prove forensi sullo schermo: ogni account la cui home manca è ri-creato dal modello di scheletro con la corretta proprietà, o recuperato da un backup comprovato (una snapshot di casa o il punto di annullamento rollback) quando si esiste. Nulla viene creato o copiato fino a confermare il cambiamento; un rollback Boot Bitch evidenziato come la causa percorsi per il rollback casa invece di una ri-creazione cieca.</translation>
     </message>
     <message>
         <source>akmods is not installed in the target system.</source>

@@ -961,15 +961,16 @@ const ToolSpec toolSpecs[] = {
     { "display", "display-manager",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Graphical login / display manager"),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Restore Graphical Login"),
+      // Conciseness mirror (the modern display description re-pass): the
+      // action first, the console-routing mechanics compressed to the
+      // visible-prompt outcome, and the never-start-GUI safety as one
+      // clause; the scope sentence lives in the pane's status line.
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Restore the legacy SysV display manager configured for the selected "
       "system: the /etc/X11/default-display-manager entry and the missing "
       "runlevel S-symlink, with a backup and rollback, never starting the "
-      "GUI. When the boot expects a disk-unlock prompt, the console routing "
-      "is also repaired: console=tty0 is appended last to the bootloader "
-      "command line (menu.lst on this legacy GRUB; the serial console stays) "
-      "so the prompt remains on the visible screen instead of going black. "
-      "Available for the running host and a committed repair target."),
+      "GUI. An expected disk-unlock prompt gets its console routing "
+      "repaired so the prompt stays visible."),
       "display-manager", "", true, true, false,
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Restore the graphical login configuration for the selected system? The helper backs up /etc/X11/default-display-manager and the runlevel symlink state, restores the configured entry and the missing S-symlink, rolls back on any failure, and never starts the display manager."),
@@ -1009,6 +1010,13 @@ const ToolSpec toolSpecs[] = {
     { "efi", "",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "EFI / UKI bootloader"),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Repair EFI / UKI"),
+      // Conciseness re-pass evaluation (mirror contract): NOT-APPLICABLE —
+      // the legacy frontend exposes no EFI action (stage-less display-only
+      // row; the Etch target is a BIOS/GRUB-legacy system), so the modern
+      // per-backend clauses (UKI builder, Fedora BLS, syslinux/extlinux,
+      // GRUB EFI install, the ESP backup restore) have no legacy surface.
+      // The two-sentence honest text below already meets the conciseness
+      // contract and stays unchanged.
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Repair the selected system's EFI / UKI boot path. This legacy frontend "
       "exposes no EFI action; the Etch target is a BIOS/GRUB-legacy system."),
@@ -1036,12 +1044,17 @@ const ToolSpec toolSpecs[] = {
     { "bootstack", "boot-stack",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Boot stack reconciliation"),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Reconcile Boot Stack"),
+      // Conciseness mirror (the modern bootstack description re-pass): the
+      // action first, the never-delete safety as one clause; the
+      // EFI/UKI-reuse and Fedora clauses have no legacy surface (no EFI
+      // action, no dracut/GRUB2 on Etch) and the plan membership stays in
+      // the plan-status line below.
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Reconcile the selected repair system's boot stack in one guarded "
       "legacy pass: mapper/crypttab validation, initramfs rebuild and "
       "GRUB-legacy configuration regeneration, with the component backups "
-      "and preflights unchanged. This is the Etch equivalent of the modern "
-      "boot-stack reconciliation and stays out of the Full Repair plan."),
+      "and preflights unchanged. Kernels and unrelated boot entries are "
+      "never deleted."),
       "", QT_TRANSLATE_NOOP("LegacyMainWindow", "Full Repair plan: Manual recovery tool"), true, true, false,
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "Run the guarded boot-stack reconciliation? The helper runs the mapper/crypttab validation, the initramfs rebuild and the GRUB-legacy regeneration in one pass with every component preflight and backup."),
@@ -1052,13 +1065,16 @@ const ToolSpec toolSpecs[] = {
     // the Found block renders from the cached environment evidence, the
     // backup recovery is offered first whenever a proven source exists, and
     // every mutation rides the one terminal CONFIRM naming the forensic
-    // verdict.  Never a Full Repair plan stage (D9).
+    // verdict.  Never a Full Repair plan stage (D9).  The description is
+    // adopted VERBATIM from the modern pane (the conciseness re-pass: the
+    // action first, the confirm-before-create and rollback-routing
+    // boundaries as short clauses).
     { "accounts", "accounts",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Missing home repair"),
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Repair Missing Homes"),
       QT_TRANSLATE_NOOP("LegacyMainWindow",
-      "Walk through the missing-home repair with the forensic evidence on screen: each account whose home directory is missing is re-created from the scope's skeleton template with the correct ownership, or recovered from a proven backup source (a home snapshot or the rollback undo point) when one exists. "
-      "Nothing is created or copied until you confirm the exact change, and a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create."),
+      "Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. "
+      "Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create."),
       "", QT_TRANSLATE_NOOP("LegacyMainWindow", "Interactive tool - run individually"), true, false, false, 0,
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Walk through re-creating or recovering the missing user homes.") },
 
