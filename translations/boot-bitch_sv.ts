@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Read-only preflight: fästen, filsystem, startfiler</translation>
+        <translation>Skrivskyddad preflight: fästen, filsystem, startfiler</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -308,7 +308,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>Read-only distribution och boot backend profilering</translation>
+        <translation>Skrivskyddad distribution och boot backend profilering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
@@ -410,7 +410,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Granska GRUB konfiguration och /etc/default/grub read-only.</translation>
+        <translation>Granska GRUB konfiguration och /etc/default/grub skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>Read-only display manager review</translation>
+        <translation>Skrivskyddad display manager review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -480,7 +480,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>read-only GPU driver stack review</source>
-        <translation>Read-only GPU driver Stack Review</translation>
+        <translation>Skrivskyddad GPU driver Stack Review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>Read-only boot error journal läs</translation>
+        <translation>Skrivskyddad boot error journal läs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>read-only disk usage summary</source>
-        <translation>Read-only disk användning sammanfattning</translation>
+        <translation>Skrivskyddad disk användning sammanfattning</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -564,7 +564,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>read-only fstab display</source>
-        <translation>Read-only fstab display</translation>
+        <translation>Skrivskyddad fstab display</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>Read-only device-mapper State Review</translation>
+        <translation>Skrivskyddad device-mapper State Review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
@@ -806,7 +806,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <source>Review keyboard, mouse and touchpad devices, modules and layout read-only.</source>
-        <translation>Granska tangentbord, mus och touchpad enheter, moduler och layout read-only.</translation>
+        <translation>Granska tangentbord, mus och touchpad enheter, moduler och layout skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
@@ -853,7 +853,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>Read-only Num Lock tidig boot state inspektion</translation>
+        <translation>Skrivskyddad Num Lock tidig boot state inspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3351"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Boot-stack Arch EFI skrivskyddad preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI skrivskyddad preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -4245,12 +4245,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Värd boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Värd boot-stack Arch EFI skrivskyddad preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Värd boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Värd boot-stack TUXEDO UKI skrivskyddad preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Värd EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Värd EFI skrivskyddad preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Värd Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Värd Alpine EFI-stub skrivskyddad preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Värd TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Värd TUXEDO UKI skrivskyddad preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>RPM-paketfilverifiering (rpm -Va -nofiledigest, read-only)</translation>
+        <translation>RPM-paketfilverifiering (rpm -Va -nofiledigest, skrivskyddat)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -6824,7 +6824,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4969"/>
         <source>Boot evidence (read-only):</source>
-        <translation>Boot evidens (read-only):</translation>
+        <translation>Boot evidens (skrivskyddat):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4970"/>
@@ -8281,7 +8281,7 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
     <message>
         <location filename="../src/MainWindow.cpp" line="12304"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
-        <translation>Loaded %1 %2 firmware start entr%3 read-only.</translation>
+        <translation>Loaded %1 %2 firmware start entr%3 skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12320"/>
@@ -8306,7 +8306,7 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
     <message>
         <location filename="../src/MainWindow.cpp" line="12462"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
-        <translation>Loaded %1 extlinux menyn entr%2 read-only.</translation>
+        <translation>Loaded %1 extlinux menyn entr%2 skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12486"/>
@@ -8316,17 +8316,17 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
     <message>
         <location filename="../src/MainWindow.cpp" line="12494"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
-        <translation>Loaded %1 GRUB äldre meny entr%2 read-only.</translation>
+        <translation>Loaded %1 GRUB äldre meny entr%2 skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
-        <translation>Loaded 0 boot meny poster read-only (ingen GRUB, extlinux eller GRUB legacy config).</translation>
+        <translation>Loaded 0 boot meny poster skrivskyddat (ingen GRUB, extlinux eller GRUB legacy config).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
-        <translation>Loaded %1 %2 GRUB menyn entr%3 read-only.</translation>
+        <translation>Loaded %1 %2 GRUB menyn entr%3 skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13214"/>
@@ -8789,7 +8789,7 @@ Använd Starta om nu för att starta om omedelbart, eller Senare för att forts�
     <message>
         <location filename="../src/MainWindow.cpp" line="20795"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Loading running-host btrfs snapshots read-only för %1 (%2).</translation>
+        <translation>Loading running-host btrfs snapshots skrivskyddat för %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20797"/>
@@ -11832,7 +11832,7 @@ Ingen snapshot laddades och målet ändrades inte.</translation>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 running-host Btrfs root snapshot(s) read-only på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 running-host Btrfs root snapshot(s) skrivskyddat på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
@@ -11841,7 +11841,7 @@ Ingen snapshot eller värdfil ändrades.</translation>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 Btrfs root snapshot(s) read-only på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 Btrfs root snapshot(s) skrivskyddat på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
@@ -13091,7 +13091,7 @@ Källor:
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) read-only på %4. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) skrivskyddat på %4. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
@@ -13100,7 +13100,7 @@ Ingen snapshot eller värdfil ändrades.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) read-only på %4. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) skrivskyddat på %4. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
@@ -13109,7 +13109,7 @@ Ingen snapshot eller målfil ändrades.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) read-only på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) skrivskyddat på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
@@ -13118,7 +13118,7 @@ Ingen snapshot eller värdfil ändrades.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) read-only på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) skrivskyddat på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
@@ -13127,7 +13127,7 @@ Ingen snapshot eller målfil ändrades.</translation>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) read-only på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) skrivskyddat på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
@@ -13136,7 +13136,7 @@ Ingen snapshot eller värdfil ändrades.</translation>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) read-only på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
+        <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) skrivskyddat på %3. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för snapshot-specifik validering.
 
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
@@ -13145,7 +13145,7 @@ Ingen snapshot eller målfil ändrades.</translation>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 rollback backup(s) read-only på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för backupspecifik validering.
+        <translation>Loaded %1 rollback backup(s) skrivskyddat på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för backupspecifik validering.
 
 Ingen snapshot eller värdfil ändrades.</translation>
     </message>
@@ -13154,14 +13154,14 @@ Ingen snapshot eller värdfil ändrades.</translation>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 rollback backup(s) read-only på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för backupspecifik validering.
+        <translation>Loaded %1 rollback backup(s) skrivskyddat på %2. Välj en rad och välj Inspect Selected eller dubbelklicka på en rad, för backupspecifik validering.
 
 Ingen snapshot eller målfil ändrades.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21028"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
-        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) read-only.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) + %3 återgång backup(s) skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21029"/>
@@ -13171,7 +13171,7 @@ Ingen snapshot eller målfil ändrades.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21033"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
-        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) read-only.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 hem snapshot(s) skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21034"/>
@@ -13181,7 +13181,7 @@ Ingen snapshot eller målfil ändrades.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21039"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
-        <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) read-only.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 återgång backup(s) skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21040"/>
@@ -15271,7 +15271,7 @@ I väntan på förändringar hölls så att du kan retry. Full helper output fin
     <message>
         <location filename="../src/MainWindow.cpp" line="20198"/>
         <source>List host root snapshots read-only.</source>
-        <translation>List host root ögonblickshots read-only.</translation>
+        <translation>List host root ögonblickshots skrivskyddat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20199"/>

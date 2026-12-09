@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>Read-Only Display Manager Обзор</translation>
+        <translation>Обзор Display Manager только для чтения</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>Read-only boot error journal (только для чтения)</translation>
+        <translation>boot error journal (только для чтения)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>Read-only device-mapper State Review (недоступная ссылка)</translation>
+        <translation>Обзор состояния device-mapper только для чтения (недоступная ссылка)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>

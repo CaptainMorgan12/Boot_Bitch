@@ -168,12 +168,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Read- only preflight: mounts, filesystms, boot files</translation>
+        <translation>Skrivebeskyttet preflight: mounts, filesystms, boot files</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
         <source>Checks root and /boot read-only; repairs only devices with errors</source>
-        <translation>Kontrol root og /boot read- only; reparationer kun enheder med fejl</translation>
+        <translation>Kontrol root og /boot skrivebeskyttet; reparationer kun enheder med fejl</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="654"/>
@@ -287,7 +287,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2655"/>
         <source>read-only environment and protection-state inspection</source>
-        <translation>read-only environment and protection-state inspection</translation>
+        <translation>skrivebeskyttet environment and protection-state inspection</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
@@ -308,7 +308,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>read-only distribution and boot backend profilering</translation>
+        <translation>skrivebeskyttet distribution and boot backend profilering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
@@ -324,12 +324,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
         <source>Summarize pending configuration and broken dependency state read-only.</source>
-        <translation>Opsummere verserende konfiguration og brudt afhængighed tilstand read-kun.</translation>
+        <translation>Opsummere verserende konfiguration og brudt afhængighed tilstand skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
         <source>read-only package state inspection</source>
-        <translation>read-only pakkestatskontrol</translation>
+        <translation>skrivebeskyttet pakkestatskontrol</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
@@ -345,12 +345,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>Show boot mounts, /boot and EFI contents read-only.</source>
-        <translation>Vis boot ophæng, /boot og EFI indhold read-only.</translation>
+        <translation>Vis boot ophæng, /boot og EFI indhold skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>read-only boot mounts and /boot indholdsinspektion</translation>
+        <translation>skrivebeskyttet boot mounts and /boot indholdsinspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
@@ -371,7 +371,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read-only boot chain and unlock evidence korrelation</translation>
+        <translation>skrivebeskyttet boot chain and unlock evidence korrelation</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
@@ -382,17 +382,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
         <source>Reviews kernel files and verifies matching initramfs images through a read-only inspection.</source>
-        <translation>Anmeldelser kerne filer og verificerer matchende initramfs billeder gennem en read-only inspektion.</translation>
+        <translation>Anmeldelser kerne filer og verificerer matchende initramfs billeder gennem en skrivebeskyttet inspektion.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
         <source>Verify kernel files and matching initramfs images read-only.</source>
-        <translation>Verificér kernefiler og matchende initramfs-aftryk read-only.</translation>
+        <translation>Verificér kernefiler og matchende initramfs-aftryk skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
         <source>read-only kernel and initramfs inspection</source>
-        <translation>read-only kernel and initramfs inspection</translation>
+        <translation>skrivebeskyttet kernel and initramfs inspection</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -410,12 +410,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Gennemgå GRUB konfiguration og / etc / standard / grub read-only.</translation>
+        <translation>Gennemgå GRUB konfiguration og / etc / standard / grub skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>read-only GRUB configuration review</source>
-        <translation>read-only GRUB configuration review</translation>
+        <translation>skrivebeskyttet GRUB configuration review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
@@ -436,7 +436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
         <source>read-only ESP, UKI and firmware entry inspection</source>
-        <translation>read-only ESP, UKI og firmware indgangsinspektion</translation>
+        <translation>skrivebeskyttet ESP, UKI og firmware indgangsinspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>read-only display manager review</translation>
+        <translation>skrivebeskyttet display manager review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -475,12 +475,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>Review the kernel GPU driver and per-kernel DKMS build status read-only.</source>
-        <translation>Gennemgå kernen GPU driver og per-kerne DKMS bygge status read-kun.</translation>
+        <translation>Gennemgå kernen GPU driver og per-kerne DKMS bygge status skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>read-only GPU driver stack review</source>
-        <translation>read-only GPU driver stack review</translation>
+        <translation>skrivebeskyttet GPU driver stack review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error journal read</translation>
+        <translation>skrivebeskyttet boot error journal read</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -512,7 +512,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>Summarizes filesystem capacity/free space for the running host or read-only repair target.</source>
-        <translation>Sammenfatter filsystem kapacitet / ledig plads til den kørende vært eller read-only reparation mål.</translation>
+        <translation>Sammenfatter filsystem kapacitet / ledig plads til den kørende vært eller skrivebeskyttet reparation mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>read-only disk usage summary</source>
-        <translation>read-only disk use summary</translation>
+        <translation>skrivebeskyttet disk use summary</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -533,17 +533,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>Runs the read-only file system check for the running host or selected repair system&apos;s root, /boot, ESP and /home filesystems and reports each device&apos;s check tool and result without changing anything.</source>
-        <translation>Kører den read-only filsystem check for den kørende vært eller valgte reparation systemets root, /boot, ESP og /home filsystemer og rapporterer hver enheds check værktøj og resultat uden at ændre noget.</translation>
+        <translation>Kører den skrivebeskyttede filsystem check for den kørende vært eller valgte reparation systemets root, /boot, ESP og /home filsystemer og rapporterer hver enheds check værktøj og resultat uden at ændre noget.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>Run the read-only file system check and report each device&apos;s result.</source>
-        <translation>Kør read-only filsystem check og rapportere hver enheds resultat.</translation>
+        <translation>Kør skrivebeskyttet filsystem check og rapportere hver enheds resultat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>read-only file system check</source>
-        <translation>read-only filsystem check</translation>
+        <translation>skrivebeskyttet filsystem check</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -554,17 +554,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>Viser den kørende vært eller det valgte reparationssystems fstab; inspektion af reparationssystemet er kun monteret read-only.</translation>
+        <translation>Viser den kørende vært eller det valgte reparationssystems fstab; inspektion af reparationssystemet er kun monteret skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Display the selected system&apos;s fstab read-only.</source>
-        <translation>Vis det valgte systems fstab read-only.</translation>
+        <translation>Vis det valgte systems fstab skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>read-only fstab display</source>
-        <translation>read-only fstab display</translation>
+        <translation>skrivebeskyttet fstab display</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
@@ -585,7 +585,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
         <source>read-only Btrfs status inspection</source>
-        <translation>read-kun btrfs statusinspektion</translation>
+        <translation>skrivebeskyttet btrfs statusinspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>read-only device-mapper state review</translation>
+        <translation>skrivebeskyttet device-mapper state review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
@@ -627,7 +627,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read-only LUKS and crypttab review</translation>
+        <translation>skrivebeskyttet LUKS and crypttab review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -639,17 +639,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <source>Combines all read-only diagnostics for the selected scope in one privileged inspection session.</source>
-        <translation>Kombinerer alle read-only diagnostik for det valgte omfang i en privilegeret inspektion session.</translation>
+        <translation>Kombinerer alle skrivebeskyttet diagnostik for det valgte omfang i en privilegeret inspektion session.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <source>Combine every read-only diagnostic for the selected scope.</source>
-        <translation>Kombiner hver read-only diagnose for det valgte anvendelsesområde.</translation>
+        <translation>Kombiner hver skrivebeskyttet diagnose for det valgte anvendelsesområde.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <source>combined read-only diagnostic report</source>
-        <translation>kombineret read-only diagnostisk rapport</translation>
+        <translation>kombineret skrivebeskyttet diagnostisk rapport</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3364"/>
@@ -781,7 +781,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3961"/>
         <source>The effective kernel command line could not be determined read-only; the console routing was not changed.</source>
-        <translation>Den effektive kernel kommandolinje kunne ikke bestemmes read-only; konsolruten blev ikke ændret.</translation>
+        <translation>Den effektive kernel kommandolinje kunne ikke bestemmes skrivebeskyttet; konsolruten blev ikke ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3962"/>
@@ -806,12 +806,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <source>Review keyboard, mouse and touchpad devices, modules and layout read-only.</source>
-        <translation>Gennemgå tastatur, mus og touchpad enheder, moduler og layout read-kun.</translation>
+        <translation>Gennemgå tastatur, mus og touchpad enheder, moduler og layout skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>read-only input-enhed og initramfs tastaturinspektion</translation>
+        <translation>skrivebeskyttet input-enhed og initramfs tastaturinspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
@@ -826,12 +826,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>Review adapters, drivers, firmware and the live route/DNS state read-only.</source>
-        <translation>Gennemgå adaptere, drivere, firmware og den levende rute / DNS tilstand read-kun.</translation>
+        <translation>Gennemgå adaptere, drivere, firmware og den levende rute / DNS tilstand skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>read-only network adapter and connectivity inspection</source>
-        <translation>read-only netværksadapter og konnektivitet</translation>
+        <translation>skrivebeskyttet netværksadapter og konnektivitet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
@@ -853,7 +853,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>read- only Num Lock tidlig boot state inspektion</translation>
+        <translation>skrivebeskyttet Num Lock tidlig boot state inspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3351"/>
@@ -1082,7 +1082,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3430"/>
         <source>The read-only check reported no errors.</source>
-        <translation>Den read-only check rapporterede ingen fejl.</translation>
+        <translation>Den skrivebeskyttede check rapporterede ingen fejl.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3431"/>
@@ -1767,7 +1767,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3620"/>
         <source>The selected scope has no supported file system type for a read-only check.</source>
-        <translation>Det valgte anvendelsesområde har ingen understøttet filsystemtype for en read-only check.</translation>
+        <translation>Det valgte anvendelsesområde har ingen understøttet filsystemtype for en skrivebeskyttet check.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3623"/>
@@ -1827,7 +1827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3635"/>
         <source>The running host root filesystem is read-only.</source>
-        <translation>Den kørende vært root filsystem er read-only.</translation>
+        <translation>Den kørende vært root filsystem er skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3636"/>
@@ -2592,7 +2592,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3841"/>
         <source>Writable UEFI efivars/efibootmgr are unavailable; Alpine GRUB EFI repair will update loader files and the fallback copy only (read-only firmware-variable mode).</source>
-        <translation>Skriverbar UEFI efivars / efiboumgr er ikke tilgængelige; Alpine GRUB EFI reparation vil opdatere loader filer og fallback kopi kun (read-only firmware-variabel tilstand).</translation>
+        <translation>Skriverbar UEFI efivars / efiboumgr er ikke tilgængelige; Alpine GRUB EFI reparation vil opdatere loader filer og fallback kopi kun (skrivebeskyttet firmware-variabel tilstand).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3842"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Boot-stack Arch EFI skrivebeskyttet preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,12 +2877,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI skrivebeskyttet preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
         <source>Bound recovery-host resolver into target chroot (temporary, read-only)</source>
-        <translation>Bound recovery-host resolver i target chromot (midlertidig, read-only)</translation>
+        <translation>Bound recovery-host resolver i target chromot (midlertidig, skrivebeskyttet)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3900"/>
@@ -2993,7 +2993,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3922"/>
         <source>WARNING: could not mount target %1 from %2; the read-only diagnostic proceeds without it.</source>
-        <translation>ADVARSEL: kunne ikke montere mål %1 fra %2; den read-only diagnostiske fortsætter uden det.</translation>
+        <translation>ADVARSEL: kunne ikke montere mål %1 fra %2; den skrivebeskyttede diagnostiske fortsætter uden det.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3923"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI reparation read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>EFI reparation skrivebeskyttet preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpine EFI-stub reparation read-kun Preflight: PASS (%1, %2)</translation>
+        <translation>Alpine EFI-stub reparation skrivebeskyttet Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4020,7 +4020,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4151"/>
         <source>Released the helper&apos;s read-only mount(s) of %1 before offline repair.</source>
-        <translation>Frigiver hjælperens read-only mount (s) af %1 før offline reparation.</translation>
+        <translation>Frigiver hjælperens skrivebeskyttet mount (s) af %1 før offline reparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4152"/>
@@ -4060,7 +4060,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4159"/>
         <source>File system inspection started (read-only; no repair tool is invoked).</source>
-        <translation>Filsysteminspektion startet (read-only; ingen reparation værktøj er påberåbt).</translation>
+        <translation>Filsysteminspektion startet (skrivebeskyttet; ingen reparation værktøj er påberåbt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4160"/>
@@ -4245,17 +4245,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Vært boot-stack Arch EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Vært boot-stack Arch EFI skrivebeskyttet preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Vært boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Vært boot-stack TUXEDO UKI skrivebeskyttet preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
         <source>Host command guard: firmware variables are read-only to package/kernel/vendor hooks; the helper owns explicit firmware registration.</source>
-        <translation>Vært kommando vagt: firmware variabler er read-kun til pakke / kerne / sælger kroge; hjælperen ejer eksplicitte firmware registrering.</translation>
+        <translation>Vært kommando vagt: firmware variabler er skrivebeskyttet til pakke / kerne / sælger kroge; hjælperen ejer eksplicitte firmware registrering.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4200"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Vært EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Vært EFI skrivebeskyttet preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-stub skrivebeskyttet preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Vært TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Vært TUXEDO UKI skrivebeskyttet preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -5481,7 +5481,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>Målroot %1 er allerede monteret på %2; det eksisterende mount blev vedtaget read-kun ind i sessionen (ingen anden mount blev forsøgt).</translation>
+        <translation>Målroot %1 er allerede monteret på %2; det eksisterende mount blev vedtaget skrivebeskyttet ind i sessionen (ingen anden mount blev forsøgt).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -5496,7 +5496,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4475"/>
         <source>RPM missing-file detection: no missing package files; recording read-only dnf5 dependency-check evidence.</source>
-        <translation>RPM missing-file detection: ingen manglende pakkefiler; optagelse read-only dnf5 afhængige-check beviser.</translation>
+        <translation>RPM missing-file detection: ingen manglende pakkefiler; optagelse skrivebeskyttedednf5 afhængige-check beviser.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
@@ -5606,12 +5606,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4497"/>
         <source>Target has snapper apt hooks; guarding the chroot shell against snapshots (temporary, read-only)</source>
-        <translation>Målet har snapper apt kroge; bevogtning af chromot skal mod snapshots (midlertidig, read-only)</translation>
+        <translation>Målet har snapper apt kroge; bevogtning af chromot skal mod snapshots (midlertidig, skrivebeskyttet)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4498"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
-        <translation>ADVARSEL: Kunne ikke binde den read-only snapper guard over %1; kromatskallen fortsætter uden snapshot kill-switch.</translation>
+        <translation>ADVARSEL: Kunne ikke binde den skrivebeskyttede snapper guard over %1; kromatskallen fortsætter uden snapshot kill-switch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4499"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI reparation read-only preflight: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI reparation skrivebeskyttet preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>RPM pakkefil verifikation (rpm - Va -- nofiledigest, read-only)</translation>
+        <translation>RPM pakkefil verifikation (rpm - Va -- nofiledigest, skrivebeskyttet)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -6824,7 +6824,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4969"/>
         <source>Boot evidence (read-only):</source>
-        <translation>Boot evidence (read-only):</translation>
+        <translation>Boot evidence (skrivebeskyttet):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4970"/>
@@ -6859,7 +6859,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Detected boot chain (read-only):</source>
-        <translation>Detekteret bootkæde (read-only):</translation>
+        <translation>Detekteret bootkæde (skrivebeskyttet):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4977"/>
@@ -6934,7 +6934,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4991"/>
         <source>Initramfs backend switchover evidence (read-only):</source>
-        <translation>initramfs backend switch over evidence (read-only):</translation>
+        <translation>initramfs backend switch over evidence (skrivebeskyttet):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4992"/>
@@ -6954,12 +6954,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4995"/>
         <source>Repair capability evidence (read-only):</source>
-        <translation>Repair kapacitet bevis (read-only):</translation>
+        <translation>Repair kapacitet bevis (skrivebeskyttet):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4996"/>
         <source>Repair capability probes (read-only, selected target):</source>
-        <translation>Reparation kapacitet prober (read-only, valgt mål):</translation>
+        <translation>Reparation kapacitet prober (skrivebeskyttet, valgt mål):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4997"/>
@@ -6989,7 +6989,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="5002"/>
         <source>Unlock prompt visibility / console routing (read-only):</source>
-        <translation>Lås hurtig sigtbarhed / konsolrouting (read-only):</translation>
+        <translation>Lås hurtig sigtbarhed / konsolrouting (skrivebeskyttet):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5003"/>
@@ -7269,7 +7269,7 @@ Distribution loaders: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/grubx64
 
 Boot menu:
 Use the view selector above to switch between the UEFI/UKI firmware entries and the boot menu. The boot menu lists the kernels/OS entries of the system&apos;s bootloader exactly as they appear in its configuration, in file order, with the current default entry marked with ✓. On GRUB systems this is the GRUB menu (grub.cfg); on BIOS/extlinux systems it is the extlinux/syslinux menu (/boot/extlinux.conf or a syslinux.cfg); on Debian Etch (GRUB legacy 0.97) it is the menu.lst menu (/boot/grub/menu.lst). On a GRUB menu, Move Up / Move Down reorder the top-level entries and Save commits the order through the verified helper (the first entry becomes the boot default); extlinux and GRUB legacy menus stay read-only.</source>
-        <translation>Administrer UEFI firmware boot indgange. Entries er listet read- only; Flyt op / Flyt ned reorder dem kun i tabellen, Slet markerede en indgang til sletning og dobbeltklik på Label kolonne faser et omdøb. Gem forpligter alle klargjorte ændringer (ombestille, slette og omdøbe) gennem den verificerede hjælper. Den aktive (BootCurrent) post kan aldrig slettes eller omdøbes. Ændringer verificeres og rulles tilbage på enhver mismatch.
+        <translation>Administrer UEFI firmware boot indgange. Entries er listet skrivebeskyttet; Flyt op / Flyt ned reorder dem kun i tabellen, Slet markerede en indgang til sletning og dobbeltklik på Label kolonne faser et omdøb. Gem forpligter alle klargjorte ændringer (ombestille, slette og omdøbe) gennem den verificerede hjælper. Den aktive (BootCurrent) post kan aldrig slettes eller omdøbes. Ændringer verificeres og rulles tilbage på enhver mismatch.
 
 Firmware boot poster live i den kørende værts UEFI NVRAM (der er kun én firmware). I Vært Vedligeholdelse du styre den kørende værts egne poster; med en reparation mål valgt du styre, at drevets poster, som er de NVRAM poster, hvis PARTUUID peger på, at drevet er EFI systempartition. En reparation mål har ingen firmware af sin egen.
 
@@ -7290,7 +7290,7 @@ Almindeligt anvendt navn på læsser:
 Distributionslæssere: Arch EFI / arch / rhox64.EFI, Alpine (EFI) EFI / alpine / rhox64.EFI, Fedora EFI / fedora / shimx64.EFI (derefter grub64.EFI), Ubuntu / Debian EFI / ubuntu / shimx64.EFI; shim * .EFI er Secure- Boot shim. Debian 4.0 &quot;Etch&quot; er kun BIOS- og har ingen. EFI boot-indgange.
 
 Boot- menu:
-Brug ovenstående visningsvælger til at skifte mellem UEFI / UKI firmware- indgange og boot- menuen. Boot menuen viser kernel / OS indgange af systemets bootloader præcis som de vises i sin konfiguration, i filrækkefølge, med den aktuelle standard indgang markeret med ✓. På GRUB-systemer er dette GRUB-menuen (grub.cfg); på BIOS / extlinux-systemer er det extlinux / syslinux-menuen (/boot / extlinux.conf eller en syslinux.cfg); på Debian Etch (GRUB arvet 0,97) er det menu.lst-menuen (/boot / GRUB / menu.lst). På en GRUB menu, Flyt op / Flyt ned ombestille top- niveau indgange og Gem begår ordren gennem den verificerede hjælper (den første post bliver boot standard); extlinux og GRUB arv menuer forblive read- only.</translation>
+Brug ovenstående visningsvælger til at skifte mellem UEFI / UKI firmware- indgange og boot- menuen. Boot menuen viser kernel / OS indgange af systemets bootloader præcis som de vises i sin konfiguration, i filrækkefølge, med den aktuelle standard indgang markeret med ✓. På GRUB-systemer er dette GRUB-menuen (grub.cfg); på BIOS / extlinux-systemer er det extlinux / syslinux-menuen (/boot / extlinux.conf eller en syslinux.cfg); på Debian Etch (GRUB arvet 0,97) er det menu.lst-menuen (/boot / GRUB / menu.lst). På en GRUB menu, Flyt op / Flyt ned ombestille top- niveau indgange og Gem begår ordren gennem den verificerede hjælper (den første post bliver boot standard); extlinux og GRUB arv menuer forblive skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11925"/>
@@ -7994,11 +7994,11 @@ Gennemgå logs for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Tjek den kørende vært eller valgte reparation systemets root, /boot, ESP og / hjem filsystemer read-kun først, derefter reparere kun de enheder, der rapporterede fejl med deres opdagede indfødte check værktøjer, hvert resultat rapporteret tilbage i dette vindue. Offline reparation nægter still-monteret filsystemer, kører vært root er aldrig repareret offline, og ikke-understøttede filsystemer er rapporteret snarere end gættet om.</translation>
+        <translation>Tjek den kørende vært eller valgte reparation systemets root, /boot, ESP og / hjem filsystemer skrivebeskyttet først, derefter reparere kun de enheder, der rapporterede fejl med deres opdagede indfødte check værktøjer, hvert resultat rapporteret tilbage i dette vindue. Offline reparation nægter still-monteret filsystemer, kører vært root er aldrig repareret offline, og ikke-understøttede filsystemer er rapporteret snarere end gættet om.</translation>
     </message>
     <message>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation type="vanished">Reconcile den kørende vært eller valgte reparation systems rod med sin boot artefakter fra cached read-only diagnostik: validere mapper / crypttab, genopbygge installations-kernel initramfs billeder, reparere den detekterede bootloader sti og regenerere sin konfiguration, hver komponent re-verificeret i dette vindue. Dette er den fokuserede recovery for en root /boot mismatch efter en delvis opdatering eller snapshot gendannelse; det aldrig sletter kerner eller uafhængige boot poster.</translation>
+        <translation type="vanished">Reconcile den kørende vært eller valgte reparation systems rod med sin boot artefakter fra cached skrivebeskyttet diagnostik: validere mapper / crypttab, genopbygge installations-kernel initramfs billeder, reparere den detekterede bootloader sti og regenerere sin konfiguration, hver komponent re-verificeret i dette vindue. Dette er den fokuserede recovery for en root /boot mismatch efter en delvis opdatering eller snapshot gendannelse; det aldrig sletter kerner eller uafhængige boot poster.</translation>
     </message>
     <message>
         <source>When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.</source>
@@ -8110,7 +8110,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Den read-kun kontrollere fundet fil system fejl i %1. Vælg de enheder der skal repareres og den tilstand der skal bruges. Hver reparation kører separat, efter at hjælperen gentager sit omfang, mountstate og værktøj Preflighter.</translation>
+        <translation>Den skrivebeskyttede kontrollere fundet fil system fejl i %1. Vælg de enheder der skal repareres og den tilstand der skal bruges. Hver reparation kører separat, efter at hjælperen gentager sit omfang, mountstate og værktøj Preflighter.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8148,7 +8148,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="9215"/>
         <source>Run read-only diagnostics for the current scope.</source>
-        <translation>Kør read-only diagnostik for det aktuelle omfang.</translation>
+        <translation>Kør skrivebeskyttet diagnostik for det aktuelle omfang.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9216"/>
@@ -8253,7 +8253,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="12212"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
-        <translation>Indlæser %1 UEFI firmware boot poster read-kun til %2 (%3).</translation>
+        <translation>Indlæser %1 UEFI firmware boot poster skrivebeskyttet til %2 (%3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12213"/>
@@ -8281,7 +8281,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="12304"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
-        <translation>Indlæser %1 %2 firmware boot entr%3 read-only.</translation>
+        <translation>Indlæser %1 %2 firmware boot entr%3 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12320"/>
@@ -8291,7 +8291,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="12344"/>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
-        <translation>Indlæser %1 boot menu read-kun til %2 (%3).</translation>
+        <translation>Indlæser %1 boot menu skrivebeskyttet til %2 (%3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12406"/>
@@ -8306,7 +8306,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="12462"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
-        <translation>Indlæser %1 extlinux menu entr%2 read-only.</translation>
+        <translation>Indlæser %1 extlinux menu entr%2 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12486"/>
@@ -8316,17 +8316,17 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="12494"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
-        <translation>Indlæst %1 GRUB arv menu entr%2 read-kun.</translation>
+        <translation>Indlæst %1 GRUB arv menu entr%2 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
-        <translation>Indlæste 0 boot menupunkter read-only (ingen GRUB, extlinux eller GRUB arv config).</translation>
+        <translation>Indlæste 0 boot menupunkter skrivebeskyttet (ingen GRUB, extlinux eller GRUB arv config).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
-        <translation>Indlæser %1 %2 GRUB menu entr%3 read-only.</translation>
+        <translation>Indlæser %1 %2 GRUB menu entr%3 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13214"/>
@@ -8622,7 +8622,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="19353"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
-        <translation>Den read-only diagnostiske &apos;%1&apos; blev stoppet, fordi programmet lukker.</translation>
+        <translation>Den skrivebeskyttede diagnostiske &apos;%1&apos; blev stoppet, fordi programmet lukker.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19362"/>
@@ -8719,7 +8719,7 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="20263"/>
         <source>Inspect the selected home snapshot read-only.</source>
-        <translation>Undersøg den valgte hjem snapshot read- only.</translation>
+        <translation>Undersøg den valgte hjem snapshot skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20266"/>
@@ -8789,12 +8789,12 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="20795"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Indlæser running-host btrfs snapshots read-kun til %1 (%2).</translation>
+        <translation>Indlæser running-host btrfs snapshots skrivebeskyttet til %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20797"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Indlæser btrfs snapshots read-kun til %1 (%2).</translation>
+        <translation>Indlæser btrfs snapshots skrivebeskyttet til %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20830"/>
@@ -8814,37 +8814,37 @@ Brug Genstart nu at genstarte med det samme, eller senere at holde arbejder og g
     <message>
         <location filename="../src/MainWindow.cpp" line="21049"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
-        <translation>Indlæser %1 running-host btrfs snapshot (s) read-only.</translation>
+        <translation>Indlæser %1 running-host btrfs snapshot (s) skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21050"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
-        <translation>Indlæser %1 btrfs snapshot (s) read-kun for den valgte reparation mål.</translation>
+        <translation>Indlæser %1 btrfs snapshot (s) skrivebeskyttet for den valgte reparation mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21467"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting running-host btrfs snapshot %1 read-only.</translation>
+        <translation>Inspecting running-host btrfs snapshot %1 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21470"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting btrfs snapshot %1 read-only.</translation>
+        <translation>Inspecting btrfs snapshot %1 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21495"/>
         <source>Snapshot %1 read-only inspection completed.</source>
-        <translation>Snapshot %1 read-kun inspektion afsluttet.</translation>
+        <translation>Snapshot %1 skrivebeskyttet inspektion afsluttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21496"/>
         <source>Snapshot %1 read-only inspection failed.</source>
-        <translation>Snapshot %1 read-only inspektion mislykkedes.</translation>
+        <translation>Snapshot %1 skrivebeskyttet inspektion mislykkedes.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21884"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
-        <translation>Forberedelse read-only transactional rollback plan for btrfs snapshot %1.</translation>
+        <translation>Forberedelse skrivebeskyttet transactional rollback plan for btrfs snapshot %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
@@ -8912,7 +8912,7 @@ Annullér home-rollback når som helst fra fanen Snapshots (Annullér).</transla
         <location filename="../src/MainWindow.cpp" line="22604"/>
         <location filename="../src/MainWindow.cpp" line="22721"/>
         <source>Run read-only diagnostics for the selected target first.</source>
-        <translation>Kør read-only diagnostik til det valgte mål først.</translation>
+        <translation>Kør skrivebeskyttet diagnostik til det valgte mål først.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22363"/>
@@ -8927,7 +8927,7 @@ Annullér home-rollback når som helst fra fanen Snapshots (Annullér).</transla
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
-        <translation>Klargøring read-only running-host rollback plan for snapshot %1.</translation>
+        <translation>Klargøring skrivebeskyttet running-host rollback plan for snapshot %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
@@ -9112,7 +9112,7 @@ Annullér home-rollback når som helst fra fanen Snapshots (Annullér).</transla
     <message>
         <location filename="../src/MainWindow.cpp" line="26616"/>
         <source>Run read-only target diagnostics to populate this table.</source>
-        <translation>Kør read-kun mål diagnostik til at befolke dette bord.</translation>
+        <translation>Kør skrivebeskyttet mål diagnostik til at befolke dette bord.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26637"/>
@@ -9470,7 +9470,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13153"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
-        <translation>Read-kun; skift til EFI / UKI visning for at gendanne.</translation>
+        <translation>Skrivebeskyttet; skift til EFI / UKI visning for at gendanne.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17474"/>
@@ -9505,7 +9505,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37571"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Kør den read-kun sikkerhed Preflight.</translation>
+        <translation>Kør den skrivebeskyttede sikkerhed Preflight.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37573"/>
@@ -9986,7 +9986,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
-        <translation>Den valgte komponent %1 (%2) er allerede monteret på %3. Read-only billede filsystemer er ikke Linux installere diske, så den eksisterende mount er aldrig vedtaget i reparation session.</translation>
+        <translation>Den valgte komponent %1 (%2) er allerede monteret på %3. Skrivebeskyttet billede filsystemer er ikke Linux installere diske, så den eksisterende mount er aldrig vedtaget i reparation session.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
@@ -10026,7 +10026,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10082"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
-        <translation>Diagnostikkerne følger siden Systemer: den valgte reparation drev, mens Vært Vedligeholdelse er slukket, eller den beskyttede kører vært, mens Vært Vedligeholdelse er aktiv. Running Host diagnostik er kun tilgængelige inden for den eksplicitte Vært Vedligeholdelse omfang: indtaste Vært Vedligeholdelse på den beskyttede running-host kort i Systems først. Begge skoper giver read-only diagnostik; vært EFI / UKI kontrol inspicere de aktive ESP og firmware poster, mens repair-drev kontrol montere kun, at systemet read-only.</translation>
+        <translation>Diagnostikkerne følger siden Systemer: den valgte reparation drev, mens Vært Vedligeholdelse er slukket, eller den beskyttede kører vært, mens Vært Vedligeholdelse er aktiv. Running Host diagnostik er kun tilgængelige inden for den eksplicitte Vært Vedligeholdelse omfang: indtaste Vært Vedligeholdelse på den beskyttede running-host kort i Systems først. Begge skoper giver skrivebeskyttet diagnostik; vært EFI / UKI kontrol inspicere de aktive ESP og firmware poster, mens repair-drev kontrol montere kun, at systemet skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10091"/>
@@ -10052,7 +10052,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10097"/>
         <source>Run All — run every available read-only diagnostic for the current scope.</source>
-        <translation>Kør All - kør alle tilgængelige read-only diagnostik for det aktuelle anvendelsesområde.</translation>
+        <translation>Kør All - kør alle tilgængelige skrivebeskyttet diagnostik for det aktuelle anvendelsesområde.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10136"/>
@@ -10137,7 +10137,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10437"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
-        <translation>Kør Alle diagnostik for det valgte mål eller kørende vært, før du starter Fuld Reparation. Rapporten er read-kun beviser bruges til at vælge og bekræfte reparationsstadier.</translation>
+        <translation>Kør Alle diagnostik for det valgte mål eller kørende vært, før du starter Fuld Reparation. Rapporten er skrivebeskyttedebeviser bruges til at vælge og bekræfte reparationsstadier.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10453"/>
@@ -10316,7 +10316,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10941"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
-        <translation>Indlæs snapshots for at inspicere gendannelsespunkter. Snapshot opdagelse kører gennem bevogtet read-only helper, så root-ejede Snapper metadata behøver ikke at blive læsbar af desktop-brugeren.</translation>
+        <translation>Indlæs snapshots for at inspicere gendannelsespunkter. Snapshot opdagelse kører gennem bevogtet skrivebeskyttet helper, så root-ejede Snapper metadata behøver ikke at blive læsbar af desktop-brugeren.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10953"/>
@@ -10515,7 +10515,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="11780"/>
         <source>Select Host Maintenance on the protected running-host card, or a repair target in Systems, to manage firmware boot entries. Load Entries lists the current scope&apos;s UEFI entries read-only.</source>
-        <translation>Vælg Vært Vedligeholdelse på den beskyttede running-host kort, eller en reparation mål i systemer, til at styre firmware boot poster. Indlæs poster viser det aktuelle anvendelsesområde er UEFI poster read-kun.</translation>
+        <translation>Vælg Vært Vedligeholdelse på den beskyttede running-host kort, eller en reparation mål i systemer, til at styre firmware boot poster. Indlæs poster viser det aktuelle anvendelsesområde er UEFI poster skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11791"/>
@@ -10617,7 +10617,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13028"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
-        <translation>Indlæs %1 UEFI firmware boot poster read-only.</translation>
+        <translation>Indlæs %1 UEFI firmware boot poster skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13029"/>
@@ -10973,7 +10973,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14651"/>
         <source>Repair file system errors (read-only check first)</source>
-        <translation>Reparer fil system fejl (read-kun tjek først)</translation>
+        <translation>Reparer fil system fejl (skrivebeskyttet tjek først)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
@@ -11039,7 +11039,7 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14625"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
-        <translation>Automatisk regenerere read-only diagnostik efter reparationer eller mål ændringer</translation>
+        <translation>Automatisk regenerere skrivebeskyttet diagnostik efter reparationer eller mål ændringer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14898"/>
@@ -11310,7 +11310,7 @@ Fuld hjælp output er tilgængelig i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="16086"/>
         <source>Live / installer media is read-only boot media and cannot be selected as a repair target.</source>
-        <translation>Live / installer medier er read-only boot medier og kan ikke vælges som en reparation mål.</translation>
+        <translation>Live / installer medier er skrivebeskyttedeboot medier og kan ikke vælges som en reparation mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16088"/>
@@ -11376,7 +11376,7 @@ Fuld hjælp output er tilgængelig i Logs.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="16173"/>
         <source>This drive carries read-only live/installer media. Insert or select a data drive instead; the boot media itself is never a repair target.</source>
-        <translation>Dette drev indeholder read-kun live / installer medier. Indsæt eller vælg et datadrev i stedet; selve boot media er aldrig en reparation mål.</translation>
+        <translation>Dette drev indeholder skrivebeskyttedelive / installer medier. Indsæt eller vælg et datadrev i stedet; selve boot media er aldrig en reparation mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16187"/>
@@ -11832,7 +11832,7 @@ Intet øjebliksbillede blev indlæst, og målet blev ikke ændret.</translation>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Indlæser %1 running-host Btrfs root snapshot (s) read-kun på %2. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot-specifik validering.
+        <translation>Indlæser %1 running-host Btrfs root snapshot (s) skrivebeskyttet på %2. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot-specifik validering.
 
 Intet øjebliksbillede eller værtsfil blev ændret.</translation>
     </message>
@@ -11841,7 +11841,7 @@ Intet øjebliksbillede eller værtsfil blev ændret.</translation>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Indlæst %1 Btrfs root snapshot (s) read-kun på %2. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot-specifik validering.
+        <translation>Indlæst %1 Btrfs root snapshot (s) skrivebeskyttet på %2. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot-specifik validering.
 
 Intet øjebliksbillede eller målfil blev ændret.</translation>
     </message>
@@ -12234,12 +12234,12 @@ Værten genstarter først efter denne separate bekræftelse.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25512"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Genindlæs denne repaired-system mappe gennem en frisk read-only mount.</translation>
+        <translation>Genindlæs denne repaired-system mappe gennem en frisk skrivebeskyttet mount.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25519"/>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read-only target view; ingen filer er ændret.</translation>
+        <translation>Skrivebeskyttet target view; ingen filer er ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25526"/>
@@ -12261,7 +12261,7 @@ Værten genstarter først efter denne separate bekræftelse.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25580"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
-        <translation>Read-only target view; %1 undermappe (r) fundet. Intet blev ændret.</translation>
+        <translation>Skrivebeskyttet target view; %1 undermappe (r) fundet. Intet blev ændret.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25420"/>
@@ -12616,12 +12616,12 @@ Kilder:
     <message>
         <location filename="../src/MainWindow.cpp" line="27531"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
-        <translation>Tilgængelig - read-only selected repair-system inspektion; administrator godkendelse er allerede aktiv for dette Boot Bitch vindue.</translation>
+        <translation>Tilgængelig - skrivebeskyttet selected repair-system inspektion; administrator godkendelse er allerede aktiv for dette Boot Bitch vindue.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27532"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
-        <translation>Tilgængelig - read-only selected repair-system inspektion; den første root handling vil anmode administrator godkendelse.</translation>
+        <translation>Tilgængelig - skrivebeskyttet selected repair-system inspektion; den første root handling vil anmode administrator godkendelse.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27518"/>
@@ -12636,7 +12636,7 @@ Kilder:
     <message>
         <location filename="../src/MainWindow.cpp" line="27869"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
-        <translation>Starter read-only %1 diagnostiske &apos;%2&apos; på %3 (%4).</translation>
+        <translation>Starter skrivebeskyttet %1 diagnostiske &apos;%2&apos; på %3 (%4).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27880"/>
@@ -12670,7 +12670,7 @@ Kilder:
     <message>
         <location filename="../src/MainWindow.cpp" line="27960"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
-        <translation>Kasserede den read-only target diagnostic &apos;%1&apos; fordi den aktive reparation mål ændret mens anmodningen var kørende.</translation>
+        <translation>Kasserede den skrivebeskyttede target diagnostic &apos;%1&apos; fordi den aktive reparation mål ændret mens anmodningen var kørende.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28022"/>
@@ -12821,12 +12821,12 @@ Kilder:
     <message>
         <location filename="../src/MainWindow.cpp" line="14611"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
-        <translation>Når slukket, skjuler read-only squashfs container volumener (snap-stil), der ikke kan være Linux installere mål.</translation>
+        <translation>Når slukket, skjuler skrivebeskyttedesquashfs container volumener (snap-stil), der ikke kan være Linux installere mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16090"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
-        <translation>Read-only squashfs container volumener (snap-style) er ikke Linux-installeringsmål; aktivér Vis squashfs loop-enheder i Indstillinger for at inspicere dette volumen.</translation>
+        <translation>Skrivebeskyttet squashfs container volumener (snap-style) er ikke Linux-installeringsmål; aktivér Vis squashfs loop-enheder i Indstillinger for at inspicere dette volumen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16181"/>
@@ -12836,7 +12836,7 @@ Kilder:
     <message>
         <location filename="../src/MainWindow.cpp" line="16181"/>
         <source>This loop device carries a read-only squashfs container volume (snap-style) and is not a Linux install target. Enable “Show squashfs loop devices” in Settings to inspect it.</source>
-        <translation>Denne loop-enhed har en read-only squashfs container volumen (snap-stil) og er ikke et Linux-installationsmål. Aktivér &quot;Vis squashfs loop-enheder&quot; i Indstillinger for at inspicere det.</translation>
+        <translation>Denne loop-enhed har en skrivebeskyttet squashfs container volumen (snap-stil) og er ikke et Linux-installationsmål. Aktivér &quot;Vis squashfs loop-enheder&quot; i Indstillinger for at inspicere det.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
@@ -13089,7 +13089,7 @@ Kilder:
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) + %3 rollback backup (s) read- only at %4. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
+        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) + %3 rollback backup (s) skrivebeskyttet at %4. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
 
 Intet øjebliksbillede eller værtsfil blev ændret.</translation>
     </message>
@@ -13098,7 +13098,7 @@ Intet øjebliksbillede eller værtsfil blev ændret.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) + %3 rollback backup (s) read- only at %4. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
+        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) + %3 rollback backup (s) skrivebeskyttet at %4. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
 
 Intet øjebliksbillede eller målfil blev ændret.</translation>
     </message>
@@ -13107,7 +13107,7 @@ Intet øjebliksbillede eller målfil blev ændret.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) read- only at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
+        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) skrivebeskyttet at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
 
 Intet øjebliksbillede eller værtsfil blev ændret.</translation>
     </message>
@@ -13116,7 +13116,7 @@ Intet øjebliksbillede eller værtsfil blev ændret.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) read- only at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
+        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) skrivebeskyttet at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
 
 Intet øjebliksbillede eller målfil blev ændret.</translation>
     </message>
@@ -13125,7 +13125,7 @@ Intet øjebliksbillede eller målfil blev ændret.</translation>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (s) read- only at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
+        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (s) skrivebeskyttet at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
 
 Intet øjebliksbillede eller værtsfil blev ændret.</translation>
     </message>
@@ -13134,7 +13134,7 @@ Intet øjebliksbillede eller værtsfil blev ændret.</translation>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (s) read- only at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
+        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (s) skrivebeskyttet at %3. Vælg en række og vælg Inspect Valgt, eller dobbeltklik på en række, for snapshot- specifik validering.
 
 Intet øjebliksbillede eller målfil blev ændret.</translation>
     </message>
@@ -13159,37 +13159,37 @@ Intet øjebliksbillede eller målfil blev ændret.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21028"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 hjem snapshot (s) + %3 rollback backup (s) read- only.</translation>
+        <translation>Indlæser %1 snapshot (s) + %2 hjem snapshot (s) + %3 rollback backup (s) skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21029"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 hjem snapshot (s) + %3 rollback backup (er) read- only for den valgte reparation mål.</translation>
+        <translation>Indlæser %1 snapshot (s) + %2 hjem snapshot (s) + %3 rollback backup (er) skrivebeskyttet for den valgte reparation mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21033"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) read- only.</translation>
+        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21034"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) read- only for the selected reparation target.</translation>
+        <translation>Indlæser %1 snapshot (s) + %2 home snapshot (s) skrivebeskyttet for the selected reparation target.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21039"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (er) read- only.</translation>
+        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (er) skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21040"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
-        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (er) read- only for den valgte reparation mål.</translation>
+        <translation>Indlæser %1 snapshot (s) + %2 rollback backup (er) skrivebeskyttet for den valgte reparation mål.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21044"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
-        <translation>Indlæser %1 rollback backup (er) read- only.</translation>
+        <translation>Indlæser %1 rollback backup (er) skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21045"/>
@@ -13224,12 +13224,12 @@ Intet øjebliksbillede eller målfil blev ændret.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21466"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting running- host /home btrfs snapshot %1 read- only.</translation>
+        <translation>Inspecting running- host /home btrfs snapshot %1 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21469"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting /home btrfs snapshot %1 read- only.</translation>
+        <translation>Inspecting /home btrfs snapshot %1 skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21481"/>
@@ -14181,7 +14181,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="28784"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
-        <translation>Ingen løbet-host default-adgang bevis er cachet. Kør read-only running-host diagnostik i Vært Vedligeholdelse, før du bruger Make Standard.</translation>
+        <translation>Ingen løbet-host default-adgang bevis er cachet. Kør skrivebeskyttet running-host diagnostik i Vært Vedligeholdelse, før du bruger Make Standard.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28829"/>
@@ -14202,7 +14202,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="28866"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
-        <translation>Krævet read-only running-host diagnostik er cachet for denne vedligeholdelse handling.</translation>
+        <translation>Krævet skrivebeskyttet running-host diagnostik er cachet for denne vedligeholdelse handling.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28875"/>
@@ -14222,7 +14222,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="28890"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
-        <translation>Krævet read-only diagnostiske beviser er cachet for denne reparation værktøj.</translation>
+        <translation>Krævet skrivebeskyttedediagnostiske beviser er cachet for denne reparation værktøj.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29621"/>
@@ -14532,7 +14532,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>validation is read-only — no changes</source>
-        <translation>validering er read-only - ingen ændringer</translation>
+        <translation>validering er skrivebeskyttet - ingen ændringer</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29695"/>
@@ -14943,7 +14943,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
-        <translation>Kør en read-only rollback preflight, derefter fremme en skrivbar kopi til @.</translation>
+        <translation>Kør en skrivebeskyttet rollback preflight, derefter fremme en skrivbar kopi til @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11229"/>
@@ -14972,7 +14972,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="11710"/>
         <source>Switch between the UEFI/UKI firmware entries and the read-only boot menu.</source>
-        <translation>Skift mellem UEFI / UKI firmware indgange og den read-only boot menu.</translation>
+        <translation>Skift mellem UEFI / UKI firmware indgange og den skrivebeskyttede boot menu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11804"/>
@@ -14985,7 +14985,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="11930"/>
         <source>Switch the view selector to Boot menu to list the current scope&apos;s boot menu read-only.</source>
-        <translation>Skift visningsvælgeren til Boot-menuen for at angive det aktuelle anvendelsesområde &apos;s boot-menu read-only.</translation>
+        <translation>Skift visningsvælgeren til Boot-menuen for at angive det aktuelle anvendelsesområde &apos;s boot-menu skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12300"/>
@@ -15035,12 +15035,12 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="12989"/>
         <source>%1 boot menu entries loaded read-only.</source>
-        <translation>%1 boot-menupunkter indlæst kun read-only.</translation>
+        <translation>%1 boot-menupunkter indlæst kun skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12992"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
-        <translation>%1 boot menu visning er tilgængelig. Indlæs menu for at liste boot menuen read-only.</translation>
+        <translation>%1 boot menu visning er tilgængelig. Indlæs menu for at liste boot menuen skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13002"/>
@@ -15050,7 +15050,7 @@ Den hjælper output bærer HOME _ ROLLBACK _ CANCEL _ OPSVING og eventuelle KRIT
     <message>
         <location filename="../src/MainWindow.cpp" line="13035"/>
         <source>Load the %1 boot menu read-only.</source>
-        <translation>Indlæs %1 boot-menuen read-only.</translation>
+        <translation>Indlæs %1 boot-menuen skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13129"/>
@@ -15244,7 +15244,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="14652"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
-        <translation>Read-kun kontrol af root, /boot, ESP og / hjem, derefter per-enhed reparation.</translation>
+        <translation>Skrivebeskyttet kontrol af root, /boot, ESP og / hjem, derefter per-enhed reparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14626"/>
@@ -15269,12 +15269,12 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="20198"/>
         <source>List host root snapshots read-only.</source>
-        <translation>Liste vært root snapshots read-only.</translation>
+        <translation>Liste vært root snapshots skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20199"/>
         <source>List root snapshots read-only.</source>
-        <translation>Liste root snapshots read-only.</translation>
+        <translation>Liste root snapshots skrivebeskyttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20381"/>
@@ -15301,7 +15301,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
         <location filename="../src/MainWindow.cpp" line="25216"/>
         <location filename="../src/MainWindow.cpp" line="25282"/>
         <source>Browse read-only and choose an absolute destination path.</source>
-        <translation>Gennemse read-only og vælg en absolut destination sti.</translation>
+        <translation>Gennemse skrivebeskyttet og vælg en absolut destination sti.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25977"/>
@@ -15443,12 +15443,12 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="31984"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
-        <translation>Start alle tilgængelige read-only diagnostik (%1 scope).</translation>
+        <translation>Start alle tilgængelige skrivebeskyttet diagnostik (%1 scope).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32005"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
-        <translation>Alle tilgængelige read-only diagnostiske resuméer genereret og cache ved diagnosticering.</translation>
+        <translation>Alle tilgængelige skrivebeskyttedediagnostiske resuméer genereret og cache ved diagnosticering.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32006"/>
@@ -15458,12 +15458,12 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="32155"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
-        <translation>Automatisk read-only diagnostik regenerering udskydes indtil den kører privilegeret operation er afsluttet (%1).</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering udskydes indtil den kører privilegeret operation er afsluttet (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
-        <translation>Automatisk read-only diagnostik regenerering er under behandling, indtil administrator godkendelse er aktiv (%1).</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering er under behandling, indtil administrator godkendelse er aktiv (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32193"/>
@@ -15473,12 +15473,12 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="32210"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
-        <translation>Automatisk read-only diagnostik regenerering planlagt efter %1.</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering planlagt efter %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32296"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
-        <translation>Automatisk regenerering readonly diagnostik (%1).</translation>
+        <translation>Automatisk regenerering skrivebeskyttet diagnostik (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32297"/>
@@ -15488,12 +15488,12 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="32300"/>
         <source>Regenerating read-only diagnostics…</source>
-        <translation>Regenerering read-only diagnostics…</translation>
+        <translation>Regenerering skrivebeskyttet diagnostics…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32338"/>
         <source>Read-only diagnostics regenerated automatically.</source>
-        <translation>Read-kun diagnostik regenereret automatisk.</translation>
+        <translation>Skrivebeskyttet diagnostik regenereret automatisk.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32339"/>
@@ -15503,12 +15503,12 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="32343"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
-        <translation>Automatisk read-only diagnostik regenerering afsluttet.</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering afsluttet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32344"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
-        <translation>Automatisk read-only diagnostik regenerering mislykkedes; cached beviser forbliver gamle.</translation>
+        <translation>Automatisk skrivebeskyttet diagnostik regenerering mislykkedes; cached beviser forbliver gamle.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32465"/>
@@ -15681,7 +15681,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="35098"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; &lt; b &gt; Bevogtet reparation tilstand: &lt; / b &gt; read-only diagnostik kan inspicere enten den beskyttede Running Host eller en eksplicit valgt reparation drev. Debian / Ubuntu-familie reparationer kan køre gennem en privilegeret hjælper efter bekræftelse; Host Maintenance muliggør de samme understøttede faser indbygget i det aktive system efter at have gentaget værtsidentitet og boot-mount checks. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; &lt; b &gt; Bevogtet reparation tilstand: &lt; / b &gt; skrivebeskyttet diagnostik kan inspicere enten den beskyttede Running Host eller en eksplicit valgt reparation drev. Debian / Ubuntu-familie reparationer kan køre gennem en privilegeret hjælper efter bekræftelse; Host Maintenance muliggør de samme understøttede faser indbygget i det aktive system efter at have gentaget værtsidentitet og boot-mount checks. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
@@ -15696,7 +15696,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="35101"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; LUKS mål låse, verificeret bidirectional File Copy, read-only host / reparation diagnostik, Transactional Btrfs snapshot rollback, offline grafisk login opsving, distribution-aware EFI / UKI reparation og boot-stack forsoning er aktiveret gennem den bevogtede hjælper. Snapshot rollback bevarer det forrige @ og genopretter det automatisk, hvis kritisk post-switch afstemning mislykkes. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; LUKS mål låse, verificeret bidirectional File Copy, skrivebeskyttet host / reparation diagnostik, Transactional Btrfs snapshot rollback, offline grafisk login opsving, distribution-aware EFI / UKI reparation og boot-stack forsoning er aktiveret gennem den bevogtede hjælper. Snapshot rollback bevarer det forrige @ og genopretter det automatisk, hvis kritisk post-switch afstemning mislykkes. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36541"/>
@@ -15772,7 +15772,7 @@ Indtil ændringerne blev holdt, så du kan prøve igen. Fuld hjælp output er ti
     <message>
         <location filename="../src/MainWindow.cpp" line="36690"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
-        <translation>Klar: krævede cache read-only diagnostik er tilgængelige for de valgte trin. Gennemgå dem i Diagnostik eller Logs før bekræftelse.</translation>
+        <translation>Klar: krævede cache skrivebeskyttet diagnostik er tilgængelige for de valgte trin. Gennemgå dem i Diagnostik eller Logs før bekræftelse.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36696"/>
@@ -16250,7 +16250,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
         <location filename="../src/MainWindow.cpp" line="10214"/>
         <location filename="../src/MainWindow.cpp" line="27405"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
-        <translation>Kør den valgte read-only diagnose for det aktuelle anvendelsesområde.</translation>
+        <translation>Kør den valgte skrivebeskyttede diagnose for det aktuelle anvendelsesområde.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11255"/>
@@ -16675,7 +16675,7 @@ Den løbende vært bliver uafhængigt genkontrolleret og afvist af den privilege
     <message>
         <location filename="../src/MainWindow.cpp" line="37400"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerér den kørende vært eller valgte reparation systemets GRUB2- konfiguration (grub2- mkconfig -- no-grubeng-update, /boot/gru2 / gru.cfg med BLS indgange bevaret) efter den obligatoriske sikkerhed Preflight, ved hjælp af en entry-conservation vagt og en rollback så ingen menu eller BLS indgang er tabt. Når read-only boot-code sonden finder MBR eller BIOS boot partition brudt, den samme fase udfører en bevogtet grub2- install -- target = i386- pc boot-code geninstall med backup og rollback; det aldrig skriver firmware NVRAM eller genindfører EFI loader filer - brug EFI / UKI bootloader, når firmware loader selv har brug for reparation.</translation>
+        <translation>Regenerér den kørende vært eller valgte reparation systemets GRUB2- konfiguration (grub2- mkconfig -- no-grubeng-update, /boot/gru2 / gru.cfg med BLS indgange bevaret) efter den obligatoriske sikkerhed Preflight, ved hjælp af en entry-conservation vagt og en rollback så ingen menu eller BLS indgang er tabt. Når den skrivebeskyttede boot-code-sonde finder MBR eller BIOS boot partition brudt, den samme fase udfører en bevogtet grub2- install -- target = i386- pc boot-code geninstall med backup og rollback; det aldrig skriver firmware NVRAM eller genindfører EFI loader filer - brug EFI / UKI bootloader, når firmware loader selv har brug for reparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37471"/>
@@ -16977,13 +16977,13 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39288"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
-        <translation>Brug cache read-only diagnostisk evidens for %1 (%2 bytes).</translation>
+        <translation>Brug cache skrivebeskyttet diagnostisk evidens for %1 (%2 bytes).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39292"/>
         <location filename="../src/MainWindow.cpp" line="39519"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read-kun diagnostik afsluttet; gennemgå de fulde beviser i Logs før bekræftelse reparation.</translation>
+        <translation>Skrivebeskyttet diagnostik afsluttet; gennemgå de fulde beviser i Logs før bekræftelse reparation.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39342"/>
@@ -17048,7 +17048,7 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39500"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
-        <translation>Kør den read-only filsystem check, derefter reparere de valgte enheder</translation>
+        <translation>Kør den skrivebeskyttede filsystem check, derefter reparere de valgte enheder</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39502"/>
@@ -17093,12 +17093,12 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
-        <translation>Brug cache read-only diagnostisk bevis for fuld reparation (%1 bytes).</translation>
+        <translation>Brug cache skrivebeskyttet diagnostisk bevis for fuld reparation (%1 bytes).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>Den fulde reparationsplan kører. Den read-only filsystem check pre-stage kører først, så de valgte reparation faser; hvert stadie output streams her som det fuldender.</translation>
+        <translation>Den fulde reparationsplan kører. Den skrivebeskyttede filsystem check pre-stage kører først, så de valgte reparation faser; hvert stadie output streams her som det fuldender.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39837"/>
@@ -17108,12 +17108,12 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39852"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
-        <translation>Start read-only filsystem check (Full Repair pre-stage) på %1 (%2).</translation>
+        <translation>Start skrivebeskyttet filsystem check (Full Repair pre-stage) på %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39854"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
-        <translation>Start manuel read-only filsystem check (standalone, ikke en del af en fuld reparation plan) på %1 (%2).</translation>
+        <translation>Start manuel skrivebeskyttet filsystem check (standalone, ikke en del af en fuld reparation plan) på %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39863"/>
@@ -17145,7 +17145,7 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39878"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
-        <translation>Afkrydsningen af read-only filsystem mislykkedes. Gennemgå den optagne hjælper output i Logs af den grund.</translation>
+        <translation>Afkrydsningen af skrivebeskyttet filsystem mislykkedes. Gennemgå den optagne hjælper output i Logs af den grund.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39894"/>
@@ -17185,7 +17185,7 @@ Intet blev ændret, og den gamle reboot påmindelse og dens banner blev ryddet. 
     <message>
         <location filename="../src/MainWindow.cpp" line="40000"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>Den read-only kontrollere fundet problemer på %1 monteret filsystem (er), der ikke har nogen sikker reparation tilstand fra dette miljø. Afmontere filsystemet og kontrollere igen, eller reparere det fra et levende system, der ikke bruger det.</translation>
+        <translation>Den skrivebeskyttede kontrollere fundet problemer på %1 monteret filsystem (er), der ikke har nogen sikker reparation tilstand fra dette miljø. Afmontere filsystemet og kontrollere igen, eller reparere det fra et levende system, der ikke bruger det.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40021"/>

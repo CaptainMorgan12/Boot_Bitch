@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI preflight de solo lectura: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -4250,7 +4250,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host boot-stack TUXEDO UKI preflight de solo lectura: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-stub preflight de solo lectura: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -8785,7 +8785,7 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
     <message>
         <location filename="../src/MainWindow.cpp" line="21470"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting btrfs snapshot %1 read-only.</translation>
+        <translation>Inspecting btrfs snapshot %1 de solo lectura.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21495"/>
@@ -13177,7 +13177,7 @@ No se modificó ninguna instantánea ni archivo del objetivo.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>%1 snapshot(s) + %2 home snapshot(s) read-only en %3. Seleccione una fila y seleccione Inspeccionar Seleccione, o haga doble clic en una fila, para la validación específica de instantáneas.
+        <translation>%1 snapshot(s) + %2 home snapshot(s) de solo lectura en %3. Seleccione una fila y seleccione Inspeccionar Seleccione, o haga doble clic en una fila, para la validación específica de instantáneas.
 
 No se modificó ninguna instantánea o archivo host.</translation>
     </message>
@@ -13186,7 +13186,7 @@ No se modificó ninguna instantánea o archivo host.</translation>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>%1 snapshot(s) + %2 home snapshot(s) read-only en %3. Seleccione una fila y seleccione Inspeccionar Seleccione, o haga doble clic en una fila, para la validación específica de instantáneas.
+        <translation>%1 snapshot(s) + %2 home snapshot(s) de solo lectura en %3. Seleccione una fila y seleccione Inspeccionar Seleccione, o haga doble clic en una fila, para la validación específica de instantáneas.
 
 No se modificó ninguna instantánea o archivo de destino.</translation>
     </message>
@@ -13239,7 +13239,7 @@ No se modificó ninguna instantánea o archivo de destino.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21033"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
-        <translation>%1 snapshot(s) + %2 home snapshot(s) read-only.</translation>
+        <translation>%1 snapshot(s) + %2 home snapshot(s) de solo lectura.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21034"/>
@@ -13299,7 +13299,7 @@ No se modificó ninguna instantánea o archivo de destino.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21469"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
-        <translation>Inspecting /home btrfs snapshot %1 read-only.</translation>
+        <translation>Inspecting /home btrfs snapshot %1 de solo lectura.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21481"/>
@@ -15318,12 +15318,12 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="20198"/>
         <source>List host root snapshots read-only.</source>
-        <translation>List host root snapshots read-only.</translation>
+        <translation>List host root snapshots de solo lectura.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20199"/>
         <source>List root snapshots read-only.</source>
-        <translation>List root snapshots read-only.</translation>
+        <translation>List root snapshots de solo lectura.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20381"/>
@@ -15646,7 +15646,7 @@ Se guardaron cambios pendientes para que puedas volver a entrar. La salida compl
     <message>
         <location filename="../src/MainWindow.cpp" line="33547"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
-        <translation>Viewing prior session log %1 — generated %2 — read only</translation>
+        <translation>Viewing prior session log %1 — generated %2 — solo lectura</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="33572"/>

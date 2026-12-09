@@ -168,12 +168,12 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Read- only preflight: pools, filesystars, boot files</translation>
+        <translation>Csak olvasható preflight: pools, filesystars, boot files</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
         <source>Checks root and /boot read-only; repairs only devices with errors</source>
-        <translation>A root és a /boot read- only ellenőrzése; csak hibás javítások</translation>
+        <translation>A root és a /boot csak olvasható ellenőrzése; csak hibás javítások</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="654"/>
@@ -308,7 +308,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>read-only distribution and boot backend profilaxis</translation>
+        <translation>csak olvasható distribution and boot backend profilaxis</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
@@ -350,7 +350,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>read-csak boot mounts és /boot tartalom ellenőrzés</translation>
+        <translation>csak olvasható boot mounts és /boot tartalom ellenőrzés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
@@ -371,7 +371,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read-only boot chain és feloldja bizonyíték korreláció</translation>
+        <translation>csak olvasható boot chain és feloldja bizonyíték korreláció</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
@@ -392,7 +392,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
         <source>read-only kernel and initramfs inspection</source>
-        <translation>Read-only kernel és initramfs ellenőrzés</translation>
+        <translation>Csak olvasható kernel és initramfs ellenőrzés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -410,12 +410,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>A GRUB konfiguráció és / etc / default / grub read-only.</translation>
+        <translation>A GRUB konfiguráció és / etc / default / grub csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>read-only GRUB configuration review</source>
-        <translation>read-only GRUB konfiguráció felülvizsgálata</translation>
+        <translation>csak olvasható GRUB konfiguráció felülvizsgálata</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
@@ -436,7 +436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
         <source>read-only ESP, UKI and firmware entry inspection</source>
-        <translation>Read-only ESP, UKI és firmware belépési ellenőrzés</translation>
+        <translation>Csak olvasható ESP, UKI és firmware belépési ellenőrzés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>read-only display manager review</translation>
+        <translation>csak olvasható display manager review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -475,12 +475,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>Review the kernel GPU driver and per-kernel DKMS build status read-only.</source>
-        <translation>Tekintse át a kernel GPU meghajtó és per-kernel DKMS építeni status read-csak.</translation>
+        <translation>Tekintse át a kernel GPU meghajtó és per-kernel DKMS építeni status csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>read-only GPU driver stack review</source>
-        <translation>read-only GPU driver stack felülvizsgálat</translation>
+        <translation>csak olvasható GPU driver stack felülvizsgálat</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error journal read</translation>
+        <translation>csak olvasható boot error journal read</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -512,7 +512,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>Summarizes filesystem capacity/free space for the running host or read-only repair target.</source>
-        <translation>Összefoglalja a fájlrendszer kapacitását / szabad helyét a futó gazdatest vagy csak read-javítási cél.</translation>
+        <translation>Összefoglalja a fájlrendszer kapacitását / szabad helyét a futó gazdatest vagy csak olvasható javítási cél.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>read-only disk usage summary</source>
-        <translation>read-only lemezhasználat összefoglaló</translation>
+        <translation>csak olvasható lemezhasználat összefoglaló</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -543,7 +543,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>read-only file system check</source>
-        <translation>read-only file system check</translation>
+        <translation>csak olvasható file system check</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -554,17 +554,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Displays the running host or selected repair system&apos;s fstab; repair-system inspection is mounted read-only.</source>
-        <translation>Megjeleníti a futtató gazdatest vagy a kiválasztott javítórendszer fstab; javítás-rendszer ellenőrzés telepített read-csak.</translation>
+        <translation>Megjeleníti a futtató gazdatest vagy a kiválasztott javítórendszer fstab; javítás-rendszer ellenőrzés telepített csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Display the selected system&apos;s fstab read-only.</source>
-        <translation>A kijelölt rendszer fstab read-only megjelenítése.</translation>
+        <translation>A kijelölt rendszer fstab csak olvasható megjelenítése.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>read-only fstab display</source>
-        <translation>read-only fstab kijelző</translation>
+        <translation>csak olvasható fstab kijelző</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>read-only device-mapper state review</translation>
+        <translation>csak olvasható device-mapper state review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
@@ -627,7 +627,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read-only LUKS and crypttab review</translation>
+        <translation>csak olvasható LUKS and crypttab review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -639,7 +639,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <source>Combines all read-only diagnostics for the selected scope in one privileged inspection session.</source>
-        <translation>A kiválasztott alkalmazási terület összes &quot;read-only&quot; diagnózisát kombinálja egy kiemelt vizsgálati szakaszban.</translation>
+        <translation>A kiválasztott alkalmazási terület összes &quot;csak olvasható&quot; diagnózisát kombinálja egy kiemelt vizsgálati szakaszban.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -806,12 +806,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <source>Review keyboard, mouse and touchpad devices, modules and layout read-only.</source>
-        <translation>Áttekintés billentyűzet, egér és touchpad eszközök, modulok és elrendezés read-csak.</translation>
+        <translation>Áttekintés billentyűzet, egér és touchpad eszközök, modulok és elrendezés csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <source>read-only input device and initramfs keyboard inspection</source>
-        <translation>read-only input eszköz és initramfs billentyűzet ellenőrzés</translation>
+        <translation>csak olvasható input eszköz és initramfs billentyűzet ellenőrzés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
@@ -826,7 +826,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>Review adapters, drivers, firmware and the live route/DNS state read-only.</source>
-        <translation>Áttekintés adapterek, meghajtók, firmware és az élő útvonal / DNS állam read-csak.</translation>
+        <translation>Áttekintés adapterek, meghajtók, firmware és az élő útvonal / DNS állam csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
@@ -848,12 +848,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>Review the per-stage Num Lock state and mechanisms read-only.</source>
-        <translation>Tekintse át a perstage Num Lock állapot és mechanizmusok read- csak.</translation>
+        <translation>Tekintse át a perstage Num Lock állapot és mechanizmusok csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>read- only Num Lock early boot state ellenőrzés</translation>
+        <translation>csak olvasható Num Lock early boot state ellenőrzés</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3351"/>
@@ -2592,7 +2592,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3841"/>
         <source>Writable UEFI efivars/efibootmgr are unavailable; Alpine GRUB EFI repair will update loader files and the fallback copy only (read-only firmware-variable mode).</source>
-        <translation>Írható UEFI efivars / efibootmgr nem áll rendelkezésre; az Alpine GRUB EFI javítás frissíti a betöltő fájlokat és csak a visszacsatolási másolatot (read-only firmware-változó üzemmód).</translation>
+        <translation>Írható UEFI efivars / efibootmgr nem áll rendelkezésre; az Alpine GRUB EFI javítás frissíti a betöltő fájlokat és csak a visszacsatolási másolatot (csak olvasható firmware-változó üzemmód).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3842"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Boot-stack Arch EFI csak olvasható preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI csak olvasható preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>EFI csak olvasható preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -4060,7 +4060,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4159"/>
         <source>File system inspection started (read-only; no repair tool is invoked).</source>
-        <translation>Fájl rendszer ellenőrzés megkezdődött (read-only; nincs javítási eszköz hivatkoznak).</translation>
+        <translation>Fájl rendszer ellenőrzés megkezdődött (csak olvasható; nincs javítási eszköz hivatkoznak).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4160"/>
@@ -4245,12 +4245,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Host boot-stack Arch EFI csak olvasható preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host boot-stack TUXEDO UKI csak olvasható preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Host EFI csak olvasható preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-stub csak olvasható preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>RPM csomag fájl ellenőrzése (rpm -Va -- nofiledigt, read-only)</translation>
+        <translation>RPM csomag fájl ellenőrzése (rpm -Va -- nofiledigt, csak olvasható)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -6859,7 +6859,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Detected boot chain (read-only):</source>
-        <translation>Detected boot chain (read-only):</translation>
+        <translation>Detected boot chain (csak olvasható):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4977"/>
@@ -7994,11 +7994,11 @@ Nézd át a naplót.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Először ellenőrizze a futtató host vagy a kiválasztott javítórendszer root, /boot, ESP és /home file rendszerek read-csak először, majd javítsa csak azokat az eszközöket, amelyek az észlelt anyanyelvi ellenőrzési eszközök, minden eredmény jelentett vissza az ablakban. Offline javítás elutasítja a halvaszerelt fájlrendszereket, a futó gazdatest root soha nem javított offline, és nem támogatott fájlrendszereket jelentenek ahelyett, hogy kitalálnák.</translation>
+        <translation>Először ellenőrizze a futtató host vagy a kiválasztott javítórendszer root, /boot, ESP és /home file rendszerek csak olvasható először, majd javítsa csak azokat az eszközöket, amelyek az észlelt anyanyelvi ellenőrzési eszközök, minden eredmény jelentett vissza az ablakban. Offline javítás elutasítja a halvaszerelt fájlrendszereket, a futó gazdatest root soha nem javított offline, és nem támogatott fájlrendszereket jelentenek ahelyett, hogy kitalálnák.</translation>
     </message>
     <message>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation type="vanished">Reconcile the running host or selected pair system &apos;s root with its boot articles from the cacted read-only diagnostics: validate mapper / crypttab, resolution the instald-kernel initramfs images, breach the indicated bootloader path and regenerate its configuration, each komponens re-chected in this window. Ez a fókuszált visszanyerés egy root /boot hibához részleges frissítés vagy pillanatfelvétel után; soha nem törli a kerneleket vagy a hozzá nem kapcsolódó boot bejegyzéseket.</translation>
+        <translation type="vanished">Reconcile the running host or selected pair system &apos;s root with its boot articles from the cacted csak olvasható diagnostics: validate mapper / crypttab, resolution the instald-kernel initramfs images, breach the indicated bootloader path and regenerate its configuration, each komponens re-chected in this window. Ez a fókuszált visszanyerés egy root /boot hibához részleges frissítés vagy pillanatfelvétel után; soha nem törli a kerneleket vagy a hozzá nem kapcsolódó boot bejegyzéseket.</translation>
     </message>
     <message>
         <source>When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.</source>
@@ -8095,7 +8095,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>A read-only check talált fájlrendszer hibák a %1. Válassza ki a javítandó eszközöket és a használni kívánt módot. Minden javítás külön-külön fut, miután a segítő megismétli a hatókörét, a hegyállapotát és a szerszám preferenciáit.</translation>
+        <translation>A csak olvasható check talált fájlrendszer hibák a %1. Válassza ki a javítandó eszközöket és a használni kívánt módot. Minden javítás külön-külön fut, miután a segítő megismétli a hatókörét, a hegyállapotát és a szerszám preferenciáit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8277,7 +8277,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="12462"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
-        <translation>Betöltött %1 extlinux menü entr%2 read-only.</translation>
+        <translation>Betöltött %1 extlinux menü entr%2 csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12486"/>
@@ -8287,12 +8287,12 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="12494"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
-        <translation>Betöltött %1 GRUB hagyaték menü entr%2 read-only.</translation>
+        <translation>Betöltött %1 GRUB hagyaték menü entr%2 csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
-        <translation>A 0 boot menü bejegyzéseinek betöltése csak read-only (nincs GRUB, extlinux vagy GRUB hagyaték konfig).</translation>
+        <translation>A 0 boot menü bejegyzéseinek betöltése csak olvasható módban (nincs GRUB, extlinux vagy GRUB hagyaték konfig).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
@@ -8770,7 +8770,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="21049"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
-        <translation>Töltött %1 Running-host btrfs pillanatfelvétel (k) csak read-read.</translation>
+        <translation>Töltött %1 Running-host btrfs pillanatfelvétel (k) csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21050"/>
@@ -8780,7 +8780,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="21467"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
-        <translation>Ellenőrzés futó-host btrfs pillanatfelvétel %1 read-csak.</translation>
+        <translation>Ellenőrzés futó-host btrfs pillanatfelvétel %1 csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21470"/>
@@ -8800,7 +8800,7 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
     <message>
         <location filename="../src/MainWindow.cpp" line="21884"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
-        <translation>Read-only transactional rollback terv előkészítése a btrfs pillanatfelvételhez %1.</translation>
+        <translation>Csak olvasható transactional rollback terv előkészítése a btrfs pillanatfelvételhez %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21898"/>
@@ -9417,7 +9417,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13153"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
-        <translation>Read-only; váltás a EFI / UKI nézetre a helyreállításhoz.</translation>
+        <translation>Csak olvasható; váltás a EFI / UKI nézetre a helyreállításhoz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17474"/>
@@ -9973,7 +9973,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10082"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
-        <translation>Diagnosztika követi a Systems oldalt: a kiválasztott javítási meghajtó, amíg a Host Maintenance kikapcsolt, vagy a védett futó host, amíg a Host Maintenance aktív. A Running Host diagnosztika csak az explicit Host Maintenance hatókörön belül érhető el: először írja be a Host Maintenance-t a Systems védett Running-host kártyáján. Mindkét távcső csak read-only diagnosztikát biztosít; a EFI / UKI ellenőrző rendszer ellenőrzi az aktív ESP és firmware bejegyzéseket, míg a javítás-meghajtó ellenőrző szerelvényeket csak a rendszer read-csak.</translation>
+        <translation>Diagnosztika követi a Systems oldalt: a kiválasztott javítási meghajtó, amíg a Host Maintenance kikapcsolt, vagy a védett futó host, amíg a Host Maintenance aktív. A Running Host diagnosztika csak az explicit Host Maintenance hatókörön belül érhető el: először írja be a Host Maintenance-t a Systems védett Running-host kártyáján. Mindkét távcső csak olvasható diagnosztikát biztosít; a EFI / UKI ellenőrző rendszer ellenőrzi az aktív ESP és firmware bejegyzéseket, míg a javítás-meghajtó ellenőrző szerelvényeket a rendszert csak olvasható módban csatolja.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10091"/>
@@ -9999,7 +9999,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10097"/>
         <source>Run All — run every available read-only diagnostic for the current scope.</source>
-        <translation>Run All - futtassa le az összes elérhető read-only diagnosztika a jelenlegi alkalmazási kör.</translation>
+        <translation>Run All - futtassa le az összes elérhető csak olvasható diagnosztika a jelenlegi alkalmazási kör.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10136"/>
@@ -10263,7 +10263,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10941"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
-        <translation>Töltsön pillanatképeket, hogy ellenőrizze a helyreállítási pontokat. Promóciós disszemináció fut keresztül az őrzött read-only helper, így a root-tube Snapper metaadatok nem kell olvasni az asztali felhasználó.</translation>
+        <translation>Töltsön pillanatképeket, hogy ellenőrizze a helyreállítási pontokat. Promóciós disszemináció fut keresztül az őrzött csak olvasható helper, így a root-tube Snapper metaadatok nem kell olvasni az asztali felhasználó.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10953"/>
@@ -10564,7 +10564,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13028"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
-        <translation>Töltse be a %1 UEFI firmware boot bejegyzéseket read-only.</translation>
+        <translation>Töltse be a %1 UEFI firmware boot bejegyzéseket csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13029"/>
@@ -10660,7 +10660,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14041"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
-        <translation>A fájlok másolása és ellenőrzése mindkét irányban. A javításhoz csak a kijelölt célfájlrendszer leolvasása szükséges biztonsági ellenőrzések után; Javítás Host tartja a javítási cél read-csak. Böngészés A Cél mappák a kiválasztott javítófát ideiglenes olvasás-csak állományokon keresztül olvassák, míg az adatátvitelek rsync-et használnak a --delete, path containation, ownership validation és postcopy hitelesítés nélkül.</translation>
+        <translation>A fájlok másolása és ellenőrzése mindkét irányban. A javításhoz csak a kijelölt célfájlrendszer leolvasása szükséges biztonsági ellenőrzések után; Javítás Host tartja a javítási cél csak olvasható. Böngészés A Cél mappák a kiválasztott javítófát ideiglenes olvasás-csak állományokon keresztül olvassák, míg az adatátvitelek rsync-et használnak a --delete, path containation, ownership validation és postcopy hitelesítés nélkül.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14053"/>
@@ -10920,7 +10920,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14651"/>
         <source>Repair file system errors (read-only check first)</source>
-        <translation>Javítás fájlrendszer hibák (read-only check first)</translation>
+        <translation>Javítás fájlrendszer hibák (csak olvasható check first)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4622"/>
@@ -11779,7 +11779,7 @@ Nem töltöttek be pillanatképet, és a célpontot nem módosították.</transl
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Töltött %1 Running-host Btrfs root snapshot (s) read-only at %2. Válasszon ki egy sort, és válassza a Megválasztott Megvizsgálót, vagy kattintson duplán egy sorra, a snapshot-specifikus validáláshoz.
+        <translation>Töltött %1 Running-host Btrfs root snapshot (s) csak olvasható at %2. Válasszon ki egy sort, és válassza a Megválasztott Megvizsgálót, vagy kattintson duplán egy sorra, a snapshot-specifikus validáláshoz.
 
 Nem módosítottak pillanatképet vagy gazdatestet.</translation>
     </message>
@@ -12186,7 +12186,7 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="25519"/>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read-only target view; semmilyen fájl sem módosítható.</translation>
+        <translation>Csak olvasható target view; semmilyen fájl sem módosítható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25526"/>
@@ -12208,7 +12208,7 @@ A házigazda csak ezután a külön megerősítés után indul újra.</translati
     <message>
         <location filename="../src/MainWindow.cpp" line="25580"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
-        <translation>Read-only target view; %1 almappák találhatók. Semmi sem változott.</translation>
+        <translation>Csak olvasható target view; %1 almappák találhatók. Semmi sem változott.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25420"/>
@@ -12565,12 +12565,12 @@ Forrás:
     <message>
         <location filename="../src/MainWindow.cpp" line="27531"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
-        <translation>Elérhető - read-only selected repair-system monitor; a rendszergazdai engedély már aktív erre a Boot Bitch ablakra.</translation>
+        <translation>Elérhető - csak olvasható selected repair-system monitor; a rendszergazdai engedély már aktív erre a Boot Bitch ablakra.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27532"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
-        <translation>Rendelkezésre álló - read-only selected repair-system inspection; the first root action will request adminisztrator authority.</translation>
+        <translation>Rendelkezésre álló - csak olvasható selected repair-system inspection; the first root action will request adminisztrator authority.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27518"/>
@@ -12619,7 +12619,7 @@ Forrás:
     <message>
         <location filename="../src/MainWindow.cpp" line="27960"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
-        <translation>A &quot;%1&quot; read-only céldiagnosztika kikapcsolása, mert az aktív javítási cél a kérés lefutása közben megváltozott.</translation>
+        <translation>A &quot;%1&quot; csak olvasható céldiagnosztika kikapcsolása, mert az aktív javítási cél a kérés lefutása közben megváltozott.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28022"/>
@@ -12799,7 +12799,7 @@ Forrás:
     <message>
         <location filename="../src/MainWindow.cpp" line="14611"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
-        <translation>Amikor ki, elrejti a Read-only squashfs konténer kötetek (snap-style), hogy nem lehet Linux telepíteni célokat.</translation>
+        <translation>Amikor ki, elrejti a Csak olvasható squashfs konténer kötetek (snap-style), hogy nem lehet Linux telepíteni célokat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15977"/>
@@ -12819,7 +12819,7 @@ Forrás:
     <message>
         <location filename="../src/MainWindow.cpp" line="16090"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
-        <translation>Read-only squashfs konténer kötetei (snap-style) nem Linux telepítési célok; lehetővé teszi, hogy a Beállítások a squashfs loop eszközök megjelenítését.</translation>
+        <translation>Csak olvasható squashfs konténer kötetei (snap-style) nem Linux telepítési célok; lehetővé teszi, hogy a Beállítások a squashfs loop eszközök megjelenítését.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16181"/>
@@ -12829,7 +12829,7 @@ Forrás:
     <message>
         <location filename="../src/MainWindow.cpp" line="16181"/>
         <source>This loop device carries a read-only squashfs container volume (snap-style) and is not a Linux install target. Enable “Show squashfs loop devices” in Settings to inspect it.</source>
-        <translation>Ez a hurok eszköz egy Read-only squashfs konténer kötet (snap-style) és nem Linux telepítő cél. A &quot;squashfs hurok megjelenítésének&quot; engedélyezése a Beállítások között.</translation>
+        <translation>Ez a hurok eszköz egy Csak olvasható squashfs konténer kötet (snap-style) és nem Linux telepítő cél. A &quot;squashfs hurok megjelenítésének&quot; engedélyezése a Beállítások között.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21979"/>
@@ -13172,7 +13172,7 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21039"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
-        <translation>Töltött %1 pillanatfelvétel (k) + %2 visszacsatolási mentés (k) csak read- read.</translation>
+        <translation>Töltött %1 pillanatfelvétel (k) + %2 visszacsatolási mentés (k) csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21040"/>
@@ -13217,12 +13217,12 @@ Nem módosítottak pillanatképet vagy célfájlt.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21466"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
-        <translation>Ellenőrzöm a Running- host /home btrfs pillanatfelvétel %1 read- only.</translation>
+        <translation>Ellenőrzöm a Running- host /home btrfs pillanatfelvétel %1 csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21469"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
-        <translation>Ellenőrzés /home btrfs pillanatfelvétel %1 read- csak.</translation>
+        <translation>Ellenőrzés /home btrfs pillanatfelvétel %1 csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21481"/>
@@ -14987,7 +14987,7 @@ A helper output hordozza HOME _ ROLLBACK _ CANCEL _ RESION és minden kritikus v
     <message>
         <location filename="../src/MainWindow.cpp" line="11930"/>
         <source>Switch the view selector to Boot menu to list the current scope&apos;s boot menu read-only.</source>
-        <translation>Váltás a nézet beállító Boot menüre, hogy felsorolja az aktuális szkóp boot menü read-csak.</translation>
+        <translation>Váltás a nézet beállító Boot menüre, hogy felsorolja az aktuális szkóp boot menü csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12300"/>
@@ -15246,7 +15246,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="14652"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
-        <translation>Read-only check of root, /boot, ESP and /home, then per-device repair.</translation>
+        <translation>Csak olvasható check of root, /boot, ESP and /home, then per-device repair.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14626"/>
@@ -15271,12 +15271,12 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="20198"/>
         <source>List host root snapshots read-only.</source>
-        <translation>Lista host root snapshots read-only.</translation>
+        <translation>Lista host root snapshots csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20199"/>
         <source>List root snapshots read-only.</source>
-        <translation>Lista root snapshots read-only.</translation>
+        <translation>Lista root snapshots csak olvasható.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20381"/>
@@ -15303,7 +15303,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
         <location filename="../src/MainWindow.cpp" line="25216"/>
         <location filename="../src/MainWindow.cpp" line="25282"/>
         <source>Browse read-only and choose an absolute destination path.</source>
-        <translation>Böngésszen csak a read-be és válasszon egy abszolút rendeltetési útvonalat.</translation>
+        <translation>Böngésszen csak olvasható módban, és válasszon egy abszolút rendeltetési útvonalat.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25977"/>
@@ -15465,7 +15465,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
-        <translation>Automatikus read-only diagnosztika regeneráció van függőben, amíg rendszergazdai engedély aktív (%1).</translation>
+        <translation>Automatikus csak olvasható diagnosztika regeneráció van függőben, amíg rendszergazdai engedély aktív (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32193"/>
@@ -15490,7 +15490,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="32300"/>
         <source>Regenerating read-only diagnostics…</source>
-        <translation>Read-only diagnostics… visszaállítása</translation>
+        <translation>Csak olvasható diagnostics… visszaállítása</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32338"/>
@@ -15693,7 +15693,7 @@ A változtatásokat megtartották, hogy újra megpróbálhasd. Teljes kimenet el
     <message>
         <location filename="../src/MainWindow.cpp" line="35101"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; LUKS cél kinyit, ellenőrzött kétirányú File Másolás, csak read-host / javítási diagnosztika, tranzakciós Btrfs pillanatfelvétel visszaállítás, offline grafikus login helyreállítás, disztribúció-aware EFI / UKI javítás és boot-stack egyeztetés engedélyezve az őrzött helperen keresztül. A Prevention roll back megőrzi az előző @ -t, és automatikusan visszaállítja, ha a kritikus utókapcsoló megbékélés nem sikerül. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; LUKS cél kinyit, ellenőrzött kétirányú File Másolás, csak olvasható host / javítási diagnosztika, tranzakciós Btrfs pillanatfelvétel visszaállítás, offline grafikus login helyreállítás, disztribúció-aware EFI / UKI javítás és boot-stack egyeztetés engedélyezve az őrzött helperen keresztül. A Prevention roll back megőrzi az előző @ -t, és automatikusan visszaállítja, ha a kritikus utókapcsoló megbékélés nem sikerül. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36541"/>
@@ -16985,7 +16985,7 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
         <location filename="../src/MainWindow.cpp" line="39292"/>
         <location filename="../src/MainWindow.cpp" line="39519"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read-only diagnostics befejeződött; vizsgálja át a teljes bizonyítékot a Logs, mielőtt megerősíti javítás.</translation>
+        <translation>Csak olvasható diagnostics befejeződött; vizsgálja át a teljes bizonyítékot a Logs, mielőtt megerősíti javítás.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39342"/>
@@ -17100,7 +17100,7 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>A teljes javítási terv folyamatban van. A read-only file system check pre-stage fut először, majd a kiválasztott javítási szakaszok; minden szakasz kimeneti folyamai itt befejeződik.</translation>
+        <translation>A teljes javítási terv folyamatban van. A csak olvasható file system check pre-stage fut először, majd a kiválasztott javítási szakaszok; minden szakasz kimeneti folyamai itt befejeződik.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39837"/>
@@ -17110,12 +17110,12 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
     <message>
         <location filename="../src/MainWindow.cpp" line="39852"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
-        <translation>A read-only fájlrendszer ellenőrzése (Full Repair pre-stage) a %1 (%2) rendszeren.</translation>
+        <translation>A csak olvasható fájlrendszer ellenőrzése (Full Repair pre-stage) a %1 (%2) rendszeren.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39854"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
-        <translation>Kézi read-only fájlrendszer ellenőrzése (önálló, nem része a teljes javítási terv) a %1 (%2).</translation>
+        <translation>Kézi csak olvasható fájlrendszer ellenőrzése (önálló, nem része a teljes javítási terv) a %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39863"/>
@@ -17147,7 +17147,7 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
     <message>
         <location filename="../src/MainWindow.cpp" line="39878"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
-        <translation>A read-only fájlrendszer ellenőrzése nem sikerült. Nézd át az elfogott segítői kimenetet a Logs-ban az ok miatt.</translation>
+        <translation>A csak olvasható fájlrendszer ellenőrzése nem sikerült. Nézd át az elfogott segítői kimenetet a Logs-ban az ok miatt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39894"/>
@@ -17187,7 +17187,7 @@ Semmi sem változott, és az állott újraindító emlékeztető és a zászló 
     <message>
         <location filename="../src/MainWindow.cpp" line="40000"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>A read-only check talált problémákat %1 szerelt fájlrendszer (ok), amelyek nem biztonságos javítási mód ebből a környezetből. Vegye le a fájlrendszert, és ellenőrizze újra, vagy javítsa ki egy élő rendszer, amely nem használja.</translation>
+        <translation>A csak olvasható check talált problémákat %1 szerelt fájlrendszer (ok), amelyek nem biztonságos javítási mód ebből a környezetből. Vegye le a fájlrendszert, és ellenőrizze újra, vagy javítsa ki egy élő rendszer, amely nem használja.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40021"/>

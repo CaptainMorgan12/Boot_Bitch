@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>jurnal de eroare de boot doar-read</translation>
+        <translation>jurnal de eroare de boot numai pentru citire</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -627,7 +627,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
         <source>read-only LUKS and crypttab review</source>
-        <translation>Read-only LUKS și criptattab review</translation>
+        <translation>numai pentru citire LUKS și criptattab review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -7994,7 +7994,7 @@ Revizuiți jurnalele pentru rezultat.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Verificați mai întâi gazda care rulează sau sistemul de reparații selectat, /boot, ESP și /home file systems read-only first, apoi reparați numai dispozitivele care au raportat erori cu instrumentele de verificare native detectate, fiecare rezultat raportat înapoi în această fereastră. Reparația offline refuză sistemele de fișiere încă montate, rădăcina gazdei care rulează nu este niciodată reparată offline, și sistemele de fișiere nesusținute sunt raportate mai degrabă decât ghicit despre.</translation>
+        <translation>Verificați mai întâi gazda care rulează sau sistemul de reparații selectat, /boot, ESP și /home file systems numai pentru citire first, apoi reparați numai dispozitivele care au raportat erori cu instrumentele de verificare native detectate, fiecare rezultat raportat înapoi în această fereastră. Reparația offline refuză sistemele de fișiere încă montate, rădăcina gazdei care rulează nu este niciodată reparată offline, și sistemele de fișiere nesusținute sunt raportate mai degrabă decât ghicit despre.</translation>
     </message>
     <message>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
@@ -12590,7 +12590,7 @@ Surse:
     <message>
         <location filename="../src/MainWindow.cpp" line="27880"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
-        <translation>Numai-read %1 diagnostic &apos;%2&apos; %3.</translation>
+        <translation>Diagnostic %1 numai pentru citire &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5120"/>
@@ -13187,7 +13187,7 @@ Nu a fost modificat niciun instantaneu sau fișier țintă.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21045"/>
         <source>Loaded %1 rollback backup(s) read-only for the selected repair target.</source>
-        <translation>Încarcat %1 rollback backup (s) numai-read pentru ținta de reparații selectată.</translation>
+        <translation>Încarcat %1 rollback backup (s) numai pentru citire pentru ținta de reparații selectată.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21335"/>
@@ -14183,7 +14183,7 @@ Ieșirea ajutorului conține HOME_ROLLBACK_CANCEL_RECOVERY și orice linii CRITI
     <message>
         <location filename="../src/MainWindow.cpp" line="28784"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
-        <translation>Nicio dovadă a capacităţii de intrare implicită a gazdei nu este blocată. Rulați numai citi-read running-host diagnostics in Host Mentainance înainte de a utiliza Make Implicit.</translation>
+        <translation>Nicio dovadă a capacităţii de intrare implicită a gazdei nu este blocată. Rulați running-host diagnostics numai pentru citire in Host Mentainance înainte de a utiliza Make Implicit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28829"/>
@@ -16985,7 +16985,7 @@ Nimic nu s-a schimbat, iar amintirea şi bannerul vechi au fost eliminate. Revie
         <location filename="../src/MainWindow.cpp" line="39292"/>
         <location filename="../src/MainWindow.cpp" line="39519"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Diagnostice doar-read completat; revizuiți dovezile complete în jurnale înainte de a confirma repararea.</translation>
+        <translation>Diagnostice numai pentru citire completat; revizuiți dovezile complete în jurnale înainte de a confirma repararea.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39342"/>

@@ -329,7 +329,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
         <source>read-only package state inspection</source>
-        <translation>read-only 패키지 상태 검사</translation>
+        <translation>읽기 전용 패키지 상태 검사</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>read-only display manager 리뷰</translation>
+        <translation>읽기 전용 display manager 리뷰</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot 오류 저널 읽기</translation>
+        <translation>읽기 전용 boot 오류 저널 읽기</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>read-only disk usage summary</source>
-        <translation>read-only 디스크 사용 요약</translation>
+        <translation>읽기 전용 디스크 사용 요약</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -538,12 +538,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>Run the read-only file system check and report each device&apos;s result.</source>
-        <translation>read-only file system check를 실행하고 각 디바이스의 결과를 보고합니다.</translation>
+        <translation>읽기 전용 file system check를 실행하고 각 디바이스의 결과를 보고합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>read-only file system check</source>
-        <translation>read-only 파일 시스템 체크</translation>
+        <translation>읽기 전용 파일 시스템 체크</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>read-only device-mapper 상태 검토</translation>
+        <translation>읽기 전용 device-mapper 상태 검토</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
@@ -1082,7 +1082,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3430"/>
         <source>The read-only check reported no errors.</source>
-        <translation>read-only check는 오류가 없습니다.</translation>
+        <translation>읽기 전용 check는 오류가 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3431"/>
@@ -4020,7 +4020,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4151"/>
         <source>Released the helper&apos;s read-only mount(s) of %1 before offline repair.</source>
-        <translation>오프라인 수리 전에 %1의 read-only mount(s)를 출시했습니다.</translation>
+        <translation>오프라인 수리 전에 %1의 읽기 전용 mount(s)를 출시했습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4152"/>
@@ -6859,7 +6859,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Detected boot chain (read-only):</source>
-        <translation>탐지된 시동 사슬 (read-only):</translation>
+        <translation>탐지된 시동 사슬 (읽기 전용):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4977"/>
@@ -6989,7 +6989,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="5002"/>
         <source>Unlock prompt visibility / console routing (read-only):</source>
-        <translation>신속한 가시성 / 콘솔 라우팅 잠금 해제 (read-only) :</translation>
+        <translation>신속한 가시성 / 콘솔 라우팅 잠금 해제 (읽기 전용) :</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5003"/>
@@ -8095,7 +8095,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>read-only check는 %1에서 파일 시스템 오류를 발견했습니다. 수리 및 모드를 선택하여 사용할 수 있습니다. 각 수리는 도우미가 범위, 마운트 스테이트 및 공구 preflights를 반복한 후 별도로 실행됩니다.</translation>
+        <translation>읽기 전용 check는 %1에서 파일 시스템 오류를 발견했습니다. 수리 및 모드를 선택하여 사용할 수 있습니다. 각 수리는 도우미가 범위, 마운트 스테이트 및 공구 preflights를 반복한 후 별도로 실행됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8578,7 +8578,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="19353"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
-        <translation>read-only 진단 &apos;%1&apos;는 응용 프로그램이 닫히기 때문에 중지되었습니다.</translation>
+        <translation>읽기 전용 진단 &apos;%1&apos;는 응용 프로그램이 닫히기 때문에 중지되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19362"/>
@@ -9452,7 +9452,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="37571"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>read-only 안전 preflight를 실행하십시오.</translation>
+        <translation>읽기 전용 안전 preflight를 실행하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37573"/>
@@ -9778,7 +9778,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9788"/>
         <source>Show read-only details for the protected running host.</source>
-        <translation>보호 된 실행 호스트에 대한 read-only 세부 사항을 표시합니다.</translation>
+        <translation>보호 된 실행 호스트에 대한 읽기 전용 세부 사항을 표시합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9792"/>
@@ -10263,7 +10263,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10941"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
-        <translation>복구 포인트를 검사하는로드 스냅 샷. Snapshot discovery는 guarded read-only helper를 통해 실행되므로 root-owned Snapper metadata는 데스크톱 사용자에 의해 읽을 필요가 없습니다.</translation>
+        <translation>복구 포인트를 검사하는로드 스냅 샷. Snapshot discovery는 guarded 읽기 전용 helper를 통해 실행되므로 root-owned Snapper metadata는 데스크톱 사용자에 의해 읽을 필요가 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10953"/>
@@ -11323,7 +11323,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="16173"/>
         <source>This drive carries read-only live/installer media. Insert or select a data drive instead; the boot media itself is never a repair target.</source>
-        <translation>이 드라이브는 read-only live/installer 매체를 나릅니다. 대신 데이터 드라이브를 삽입하거나 선택; 부팅 미디어 자체는 수리 대상이 아닙니다.</translation>
+        <translation>이 드라이브는 읽기 전용 live/installer 매체를 나릅니다. 대신 데이터 드라이브를 삽입하거나 선택; 부팅 미디어 자체는 수리 대상이 아닙니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16187"/>
@@ -12565,12 +12565,12 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="27531"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
-        <translation>사용 가능한 — read-only selected Repair-system inspection; 관리자 권한은 이미이 Boot Bitch 창에서 활성화됩니다.</translation>
+        <translation>사용 가능한 — 읽기 전용 selected Repair-system inspection; 관리자 권한은 이미이 Boot Bitch 창에서 활성화됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27532"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
-        <translation>사용 가능한 — read-only selected Repair-system Inspection; 첫번째 루트 작업은 관리자 권한이 부여됩니다.</translation>
+        <translation>사용 가능한 — 읽기 전용 selected Repair-system Inspection; 첫번째 루트 작업은 관리자 권한이 부여됩니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27518"/>
@@ -14534,7 +14534,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>validation is read-only — no changes</source>
-        <translation>validation is read-only — 변경 없음</translation>
+        <translation>validation은 읽기 전용 — 변경 없음</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29695"/>
@@ -14945,7 +14945,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
-        <translation>read-only rollback preflight를 실행하고, @에 writable 사본을 승진시킵니다.</translation>
+        <translation>읽기 전용 rollback preflight를 실행하고, @에 writable 사본을 승진시킵니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11229"/>
@@ -17100,7 +17100,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>전체 수리 계획이 실행됩니다. read-only file system check pre-stage run first, then the selected Repair stages; 각 스테이지의 출력 스트림은 여기에 완료.</translation>
+        <translation>전체 수리 계획이 실행됩니다. 읽기 전용 file system check pre-stage run first, then the selected Repair stages; 각 스테이지의 출력 스트림은 여기에 완료.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39837"/>
@@ -17187,7 +17187,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="40000"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>read-only check는 이 환경에서 안전한 수리 모드가 없는 %1 마운트 파일시스템(s)에 대한 문제점을 발견했습니다. filesystem을 마운트하고 다시 확인하거나, 그것을 사용하지 않는 라이브 시스템에서 복구.</translation>
+        <translation>읽기 전용 check는 이 환경에서 안전한 수리 모드가 없는 %1 마운트 파일시스템(s)에 대한 문제점을 발견했습니다. filesystem을 마운트하고 다시 확인하거나, 그것을 사용하지 않는 라이브 시스템에서 복구.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40021"/>

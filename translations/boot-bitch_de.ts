@@ -324,7 +324,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
         <source>Summarize pending configuration and broken dependency state read-only.</source>
-        <translation>Fassen Sie die ausstehende Konfiguration und den gebrochenen Abhängigkeitszustand read-only zusammen.</translation>
+        <translation>Fassen Sie die ausstehende Konfiguration und den gebrochenen Abhängigkeitszustand schreibgeschützt zusammen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
@@ -410,7 +410,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Überprüfen Sie die GRUB-Konfiguration und /etc/default/grub read-only.</translation>
+        <translation>Überprüfen Sie die GRUB-Konfiguration und /etc/default/grub schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -559,7 +559,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>Display the selected system&apos;s fstab read-only.</source>
-        <translation>Anzeige des ausgewählten Systems fstab read-only.</translation>
+        <translation>Anzeige des ausgewählten Systems fstab schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -848,12 +848,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>Review the per-stage Num Lock state and mechanisms read-only.</source>
-        <translation>Überprüfen Sie die pro-Stufe Num Lock Zustand und Mechanismen read-only.</translation>
+        <translation>Überprüfen Sie die pro-Stufe Num Lock Zustand und Mechanismen schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>Read-Only Num Lock Frühe Boot State Inspektion</translation>
+        <translation>Schreibgeschützte Num Lock Frühe Boot State Inspektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3351"/>
@@ -1082,7 +1082,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3430"/>
         <source>The read-only check reported no errors.</source>
-        <translation>Der Read-Only-Check meldete keine Fehler.</translation>
+        <translation>Der schreibgeschützte Check meldete keine Fehler.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3431"/>
@@ -2117,7 +2117,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3675"/>
         <source>Validation is read-only.</source>
-        <translation>Die Validierung ist read-only.</translation>
+        <translation>Die Validierung ist schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3676"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-Stack Arch EFI Read-Only Preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Boot-Stack Arch EFI Schreibgeschützter Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI Reparatur Read-Only Preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>EFI Reparatur Schreibgeschützter Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -4020,7 +4020,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4151"/>
         <source>Released the helper&apos;s read-only mount(s) of %1 before offline repair.</source>
-        <translation>Die Read-Only-Mount(en) des Helfers von %1 vor der Offline-Reparatur freigegeben.</translation>
+        <translation>Die schreibgeschützten Mount(s) des Helfers von %1 vor der Offline-Reparatur freigegeben.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4152"/>
@@ -4060,7 +4060,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4159"/>
         <source>File system inspection started (read-only; no repair tool is invoked).</source>
-        <translation>Dateisystem-Inspektion gestartet (read-only; es wird kein Reparatur-Tool aufgerufen).</translation>
+        <translation>Dateisystem-Inspektion gestartet (schreibgeschützt; es wird kein Reparatur-Tool aufgerufen).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4160"/>
@@ -4245,12 +4245,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host Boot-Stack Arch EFI Read-Only Preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Host Boot-Stack Arch EFI Schreibgeschützter Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Boot-Stack TUXEDO UKI Read-Only Preflight: PASS (%1, %2)</translation>
+        <translation>Host Boot-Stack TUXEDO UKI Schreibgeschützter Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host EFI Read-Only Preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Host EFI Schreibgeschützter Preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-Stub Read-Only Preflight: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-Stub Schreibgeschützter Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -5606,7 +5606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4497"/>
         <source>Target has snapper apt hooks; guarding the chroot shell against snapshots (temporary, read-only)</source>
-        <translation>Ziel hat Schnapper apt Haken; Schutz der chroot Shell gegen Snapshots (temporär, read-only)</translation>
+        <translation>Ziel hat Schnapper apt Haken; Schutz der chroot Shell gegen Snapshots (temporär, schreibgeschützt)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4498"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI Reparatur Read-Only Preflight: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI Reparatur Schreibgeschützter Preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6151,7 +6151,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4625"/>
         <source>dnf5 dependency check (read-only evidence)</source>
-        <translation>dnf5-Abhängigkeitsprüfung (Read-Only-Beweis)</translation>
+        <translation>dnf5-Abhängigkeitsprüfung (schreibgeschützter Beweis)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4626"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>Überprüfung der RPM-Paketdatei (rpm -Va --nofiledigest, read-only)</translation>
+        <translation>Überprüfung der RPM-Paketdatei (rpm -Va --nofiledigest, schreibgeschützt)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -6824,7 +6824,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4969"/>
         <source>Boot evidence (read-only):</source>
-        <translation>Boot-Beweis (read-only):</translation>
+        <translation>Boot-Beweis (schreibgeschützt):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4970"/>
@@ -6859,7 +6859,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Detected boot chain (read-only):</source>
-        <translation>Detektierte Boot-Kette (read-only):</translation>
+        <translation>Detektierte Boot-Kette (schreibgeschützt):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4977"/>
@@ -6954,7 +6954,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4995"/>
         <source>Repair capability evidence (read-only):</source>
-        <translation>Nachweis der Reparaturfähigkeit (Read-only):</translation>
+        <translation>Nachweis der Reparaturfähigkeit (schreibgeschützt):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4996"/>
@@ -8133,7 +8133,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
     <message>
         <location filename="../src/MainWindow.cpp" line="9215"/>
         <source>Run read-only diagnostics for the current scope.</source>
-        <translation>Führen Sie Read-Only-Diagnose für den aktuellen Umfang aus.</translation>
+        <translation>Führen Sie die schreibgeschützte Diagnose für den aktuellen Umfang aus.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9216"/>
@@ -8675,7 +8675,7 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
     <message>
         <location filename="../src/MainWindow.cpp" line="20263"/>
         <source>Inspect the selected home snapshot read-only.</source>
-        <translation>Überprüfen Sie den ausgewählten Home Snapshot Read-only.</translation>
+        <translation>Überprüfen Sie den ausgewählten Home-Snapshot schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20266"/>
@@ -8785,17 +8785,17 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
     <message>
         <location filename="../src/MainWindow.cpp" line="21470"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
-        <translation>Überprüfung von btrfs Snapshot %1 Read-only.</translation>
+        <translation>Überprüfung von btrfs Snapshot %1 schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21495"/>
         <source>Snapshot %1 read-only inspection completed.</source>
-        <translation>Snapshot %1 Read-Only Inspektion abgeschlossen.</translation>
+        <translation>Die schreibgeschützte Inspektion von Snapshot %1 wurde abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21496"/>
         <source>Snapshot %1 read-only inspection failed.</source>
-        <translation>Snapshot %1 Read-Only Inspektion fehlgeschlagen.</translation>
+        <translation>Die schreibgeschützte Inspektion von Snapshot %1 ist fehlgeschlagen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21884"/>
@@ -8859,7 +8859,7 @@ Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen).</
         <location filename="../src/MainWindow.cpp" line="22604"/>
         <location filename="../src/MainWindow.cpp" line="22721"/>
         <source>Run read-only diagnostics for the selected target first.</source>
-        <translation>Führen Sie zuerst eine Read-Only-Diagnose für das ausgewählte Ziel aus.</translation>
+        <translation>Führen Sie zuerst eine schreibgeschützte Diagnose für das ausgewählte Ziel aus.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22363"/>
@@ -8874,7 +8874,7 @@ Heben Sie das Home-Rollback jederzeit über den Snapshots-Tab auf (Abbrechen).</
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
-        <translation>Vorbereitung eines Read-only Running-Host-Rollback-Plans für Snapshot %1.</translation>
+        <translation>Vorbereitung eines schreibgeschützten Running-Host-Rollback-Plans für Snapshot %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
@@ -9529,7 +9529,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="37571"/>
         <source>Run the read-only safety preflight.</source>
-        <translation>Führen Sie den Read-Only Safety Preflight aus.</translation>
+        <translation>Führen Sie den schreibgeschützten Safety-Preflight aus.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37573"/>
@@ -9604,7 +9604,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="8837"/>
         <source>The read-only check reported issues.</source>
-        <translation>Der Read-Only-Check meldete Probleme.</translation>
+        <translation>Der schreibgeschützte Check meldete Probleme.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3365"/>
@@ -10010,7 +10010,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
-        <translation>Die ausgewählte Komponente %1 (%2) ist bereits bei %3 montiert. Read-Only-Image-Dateisysteme sind keine Linux-Installationsdisketten, so dass das vorhandene Mount niemals in die Reparatursitzung übernommen wird.</translation>
+        <translation>Die ausgewählte Komponente %1 (%2) ist bereits bei %3 montiert. Schreibgeschützte Image-Dateisysteme sind keine Linux-Installationsdisketten, so dass das vorhandene Mount niemals in die Reparatursitzung übernommen wird.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
@@ -10340,7 +10340,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="10941"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
-        <translation>Laden Sie Snapshots, um Wiederherstellungspunkte zu inspizieren. Snapshot Discovery läuft durch den geschützten Read-Only-Helfer, so dass root-eigene Snapper-Metadaten vom Desktop-Benutzer nicht lesbar sein müssen.</translation>
+        <translation>Laden Sie Snapshots, um Wiederherstellungspunkte zu inspizieren. Snapshot Discovery läuft durch den abgesicherten, schreibgeschützten Helfer, so dass root-eigene Snapper-Metadaten vom Desktop-Benutzer nicht lesbar sein müssen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10953"/>
@@ -11063,7 +11063,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="14625"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
-        <translation>Automatische Regeneration der Read-Only-Diagnose nach Reparaturen oder Zieländerungen</translation>
+        <translation>Automatische Regeneration der schreibgeschützten Diagnose nach Reparaturen oder Zieländerungen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14898"/>
@@ -11676,7 +11676,7 @@ Die vollständige Helferausgabe ist in Logs verfügbar.</translation>
         <location filename="../src/MainWindow.cpp" line="10995"/>
         <location filename="../src/MainWindow.cpp" line="20353"/>
         <source>Inspect the selected snapshot read-only.</source>
-        <translation>Überprüfen Sie den ausgewählten Snapshot Read-only.</translation>
+        <translation>Überprüfen Sie den ausgewählten Snapshot schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4306"/>
@@ -11865,19 +11865,19 @@ Es wurden kein Snapshot und keine Host-Datei verändert.</translation>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Geladen %1 Btrfs root snapshot(s) read-only bei %2. Wählen Sie eine Zeile und wählen Sie Inspect Selected, oder doppelklicken Sie auf eine Zeile, für Snapshot-spezifische Validierung.
+        <translation>Geladen %1 Btrfs root snapshot(s) schreibgeschützt bei %2. Wählen Sie eine Zeile und wählen Sie Inspect Selected, oder doppelklicken Sie auf eine Zeile, für Snapshot-spezifische Validierung.
 
 Keine Snapshot-oder Zieldatei wurde geändert.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21021"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
-        <translation>Es wurden keine Btrfs-Root-Snapshots oder Boot Bitch-Rollback-Backups im laufenden Host gefunden. Der Scan war read-only.</translation>
+        <translation>Es wurden keine Btrfs-Root-Snapshots oder Boot Bitch-Rollback-Backups im laufenden Host gefunden. Der Scan war schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21022"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
-        <translation>Es wurden keine Snapper-artigen Btrfs-Root-Snapshots auf dem ausgewählten Ziel gefunden. Der Scan war read-only.</translation>
+        <translation>Es wurden keine Snapper-artigen Btrfs-Root-Snapshots auf dem ausgewählten Ziel gefunden. Der Scan war schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21458"/>
@@ -12258,7 +12258,7 @@ Der Host startet erst nach dieser separaten Bestätigung neu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25512"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Laden Sie diesen reparierten Systemordner durch ein neues Read-Only-Halter.</translation>
+        <translation>Laden Sie diesen reparierten Systemordner durch einen neuen schreibgeschützten Mount.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25519"/>
@@ -13294,12 +13294,12 @@ Keine Snapshot- oder Zieldatei wurde geändert.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21466"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
-        <translation>Prüfung von Running-Host /home btrfs Snapshot %1 Read-only.</translation>
+        <translation>Prüfung von Running-Host /home btrfs Snapshot %1 schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21469"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
-        <translation>Überprüfung /home btrfs Snapshot %1 Read-only.</translation>
+        <translation>Überprüfung /home btrfs Snapshot %1 schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21481"/>
@@ -15084,12 +15084,12 @@ Die Helfer-Ausgabe enthält HOME_ROLLBACK_CANCEL_RECOVERY und alle KRITISCH-Zeil
     <message>
         <location filename="../src/MainWindow.cpp" line="12989"/>
         <source>%1 boot menu entries loaded read-only.</source>
-        <translation>%1-Boot-Menüeinträge geladen read-only.</translation>
+        <translation>%1-Boot-Menüeinträge geladen schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12992"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
-        <translation>%1 Boot Menu Viewing ist verfügbar. Laden Sie das Menü, um das Bootmenü read-only aufzulisten.</translation>
+        <translation>%1 Boot Menu Viewing ist verfügbar. Laden Sie das Menü, um das Bootmenü schreibgeschützt aufzulisten.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13002"/>
@@ -15293,7 +15293,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="14652"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
-        <translation>Read-only Überprüfung von root, /boot, ESP und /home, dann pro Gerät Reparatur.</translation>
+        <translation>Schreibgeschützte Überprüfung von root, /boot, ESP und /home, dann pro Gerät Reparatur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14626"/>
@@ -15318,12 +15318,12 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="20198"/>
         <source>List host root snapshots read-only.</source>
-        <translation>List host root snapshots read-only.</translation>
+        <translation>List host root snapshots schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20199"/>
         <source>List root snapshots read-only.</source>
-        <translation>Liste root snapshots read-only.</translation>
+        <translation>Liste root snapshots schreibgeschützt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20381"/>
@@ -15350,7 +15350,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
         <location filename="../src/MainWindow.cpp" line="25216"/>
         <location filename="../src/MainWindow.cpp" line="25282"/>
         <source>Browse read-only and choose an absolute destination path.</source>
-        <translation>Durchsuchen Sie read-only und wählen Sie einen absoluten Zielpfad.</translation>
+        <translation>Durchsuchen Sie schreibgeschützt und wählen Sie einen absoluten Zielpfad.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25977"/>
@@ -15507,12 +15507,12 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="32155"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
-        <translation>Die automatische Read-Only-Diagnose-Regeneration wird aufgeschoben, bis der laufende privilegierte Betrieb beendet ist (%1).</translation>
+        <translation>Die automatische Regeneration der schreibgeschützten Diagnose wird aufgeschoben, bis der laufende privilegierte Betrieb beendet ist (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
-        <translation>Die automatische Read-Only-Diagnose-Regeneration steht aus, bis die Administratorautorisierung aktiv ist (%1).</translation>
+        <translation>Die automatische Regeneration der schreibgeschützten Diagnose steht aus, bis die Administratorautorisierung aktiv ist (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32193"/>
@@ -15522,12 +15522,12 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="32210"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
-        <translation>Automatische Read-Only-Diagnose-Regeneration nach %1 geplant.</translation>
+        <translation>Automatische Regeneration der schreibgeschützten Diagnose nach %1 geplant.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32296"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
-        <translation>Automatische Regeneration der Read-Only-Diagnose (%1).</translation>
+        <translation>Automatische Regeneration der schreibgeschützten Diagnose (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32297"/>
@@ -15537,12 +15537,12 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="32300"/>
         <source>Regenerating read-only diagnostics…</source>
-        <translation>Regeneration Read-Only-Diagnostik…</translation>
+        <translation>Regeneration der schreibgeschützten Diagnostik…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32338"/>
         <source>Read-only diagnostics regenerated automatically.</source>
-        <translation>Read-only Diagnose automatisch regeneriert.</translation>
+        <translation>Schreibgeschützte Diagnose automatisch regeneriert.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32339"/>
@@ -15552,12 +15552,12 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="32343"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
-        <translation>Automatische Read-Only-Diagnose-Regeneration abgeschlossen.</translation>
+        <translation>Automatische Regeneration der schreibgeschützten Diagnose abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32344"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
-        <translation>Automatische Read-Only-Diagnose-Regeneration fehlgeschlagen; zwischengespeicherte Beweise bleiben veraltet.</translation>
+        <translation>Automatische Regeneration der schreibgeschützten Diagnose fehlgeschlagen; zwischengespeicherte Beweise bleiben veraltet.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32465"/>
@@ -15730,7 +15730,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="35098"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only Diagnose kann entweder den geschützten Running Host oder ein explizit ausgewähltes Reparaturlaufwerk inspizieren. Debian/Ubuntu-Familienreparaturen können nach Bestätigung durch einen privilegierten Helfer ausgeführt werden; Host Maintenance ermöglicht die gleichen unterstützten Phasen nativ auf dem aktiven System nach Wiederholung der Host-Identität und Boot-Mount-Prüfungen.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; schreibgeschützte Diagnose kann entweder den geschützten Running Host oder ein explizit ausgewähltes Reparaturlaufwerk inspizieren. Debian/Ubuntu-Familienreparaturen können nach Bestätigung durch einen privilegierten Helfer ausgeführt werden; Host Maintenance ermöglicht die gleichen unterstützten Phasen nativ auf dem aktiven System nach Wiederholung der Host-Identität und Boot-Mount-Prüfungen.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
@@ -15821,7 +15821,7 @@ Ausstehende Änderungen wurden beibehalten, damit Sie es erneut versuchen könne
     <message>
         <location filename="../src/MainWindow.cpp" line="36690"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
-        <translation>Ready: Die erforderliche zwischengespeicherte Read-Only-Diagnose ist für die ausgewählten Phasen verfügbar. Überprüfen Sie sie in Diagnose oder Protokolle, bevor Sie bestätigen.</translation>
+        <translation>Ready: Die erforderliche zwischengespeicherte schreibgeschützte Diagnose ist für die ausgewählten Phasen verfügbar. Überprüfen Sie sie in Diagnose oder Protokolle, bevor Sie bestätigen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36696"/>
@@ -16985,7 +16985,7 @@ Nichts wurde geändert und die veraltete Neustart-Erinnerung und ihr Banner wurd
         <location filename="../src/MainWindow.cpp" line="39292"/>
         <location filename="../src/MainWindow.cpp" line="39519"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read-only Diagnose abgeschlossen; überprüfen Sie den vollständigen Nachweis in Logs, bevor Sie die Reparatur bestätigen.</translation>
+        <translation>Schreibgeschützte Diagnose abgeschlossen; überprüfen Sie den vollständigen Nachweis in Logs, bevor Sie die Reparatur bestätigen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39342"/>
@@ -17100,7 +17100,7 @@ Nichts wurde geändert und die veraltete Neustart-Erinnerung und ihr Banner wurd
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>Der Full Repair Plan läuft. Die Read-Only-Dateisystem-Check-Vorstufe läuft zuerst, dann die ausgewählten Reparaturstufen; die Ausgabeströme jeder Stufe werden hier nach Abschluss angezeigt.</translation>
+        <translation>Der Full Repair Plan läuft. Die schreibgeschützte Dateisystem-Check-Vorstufe läuft zuerst, dann die ausgewählten Reparaturstufen; die Ausgabeströme jeder Stufe werden hier nach Abschluss angezeigt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39837"/>
@@ -17147,7 +17147,7 @@ Nichts wurde geändert und die veraltete Neustart-Erinnerung und ihr Banner wurd
     <message>
         <location filename="../src/MainWindow.cpp" line="39878"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
-        <translation>Der Read-Only-Dateisystem-Check ist fehlgeschlagen. Überprüfen Sie die erfasste Helferausgabe in Logs für den Grund.</translation>
+        <translation>Der schreibgeschützte Dateisystem-Check ist fehlgeschlagen. Überprüfen Sie die erfasste Helferausgabe in Logs für den Grund.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39894"/>

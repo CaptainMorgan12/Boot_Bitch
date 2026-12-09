@@ -5611,7 +5611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4498"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
-        <translation>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: δεν μπορούσε να δέσει το read-only snapper guard πάνω από %1; το κέλυφος chroot συνεχίζεται χωρίς το στιγμιότυπο kill-switch.</translation>
+        <translation>ΠΡΟΕΙΔΟΠΟΙΗΣΗ: δεν μπορούσε να δέσει το snapper guard μόνο για ανάγνωση πάνω από %1; το κέλυφος chroot συνεχίζεται χωρίς το στιγμιότυπο kill-switch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4499"/>
@@ -14183,7 +14183,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="28784"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
-        <translation>Δεν υπάρχουν στοιχεία προεπιλεγμένης εισόδου σε λειτουργία. Εκτελέστε τα διαγνωστικά read-only running-host στη συντήρηση host πριν χρησιμοποιήσετε το Make Default.</translation>
+        <translation>Δεν υπάρχουν στοιχεία προεπιλεγμένης εισόδου σε λειτουργία. Εκτελέστε τα διαγνωστικά running-host μόνο για ανάγνωση στη συντήρηση host πριν χρησιμοποιήσετε το Make Default.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28829"/>

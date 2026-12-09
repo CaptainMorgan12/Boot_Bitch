@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Read- only preflight: montuje, system plików, pliki startowe</translation>
+        <translation>Preflight tylko do odczytu: montuje, system plików, pliki startowe</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -350,7 +350,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>tylko read-boot mounts i /boot content inspection</translation>
+        <translation>boot mounts tylko do odczytu i /boot content inspection</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
@@ -410,7 +410,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Przegląd konfiguracji GRUB i / etc / default / gub read-only.</translation>
+        <translation>Przegląd konfiguracji GRUB i / etc / default / gub tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -475,7 +475,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>Review the kernel GPU driver and per-kernel DKMS build status read-only.</source>
-        <translation>Przejrzyj sterownik jądra GPU i per-kernel DKMS build status read-only.</translation>
+        <translation>Przejrzyj sterownik jądra GPU i per-kernel DKMS build status tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -512,7 +512,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>Summarizes filesystem capacity/free space for the running host or read-only repair target.</source>
-        <translation>Summaryzuje pojemność systemu plików / wolne miejsce dla działającego hosta lub tylko read-celu naprawy.</translation>
+        <translation>Summaryzuje pojemność systemu plików / wolne miejsce dla działającego hosta lub celu naprawy tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -585,7 +585,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
         <source>read-only Btrfs status inspection</source>
-        <translation>tylko read-kontrola statusu btrfs</translation>
+        <translation>kontrola statusu btrfs tylko do odczytu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>read-only device-mapper state review</translation>
+        <translation>tylko do odczytu device-mapper state review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
@@ -627,7 +627,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read-tylko LUKS i krypttab przeglądu</translation>
+        <translation>przegląd LUKS i crypttab tylko do odczytu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -831,7 +831,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>read-only network adapter and connectivity inspection</source>
-        <translation>tylko read-adapter sieciowy i kontrola połączeń</translation>
+        <translation>adapter sieciowy i kontrola połączeń tylko do odczytu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
@@ -853,7 +853,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>Read- only Num Lock wczesna kontrola stanu rozruchu</translation>
+        <translation>Tylko do odczytu Num Lock wczesna kontrola stanu rozruchu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3351"/>
@@ -1082,7 +1082,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3430"/>
         <source>The read-only check reported no errors.</source>
-        <translation>Kontrola tylko read-nie zgłosił żadnych błędów.</translation>
+        <translation>Kontrola tylko do odczytu nie zgłosiła żadnych błędów.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3431"/>
@@ -2592,7 +2592,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3841"/>
         <source>Writable UEFI efivars/efibootmgr are unavailable; Alpine GRUB EFI repair will update loader files and the fallback copy only (read-only firmware-variable mode).</source>
-        <translation>Zapisywalne efivars UEFI / efibootmgr są niedostępne; Alpine GRUB EFI naprawa będzie aktualizować pliki ładowarki i tylko kopii zapasowej (tylko read-firmware-zmienna tryb).</translation>
+        <translation>Zapisywalne efivars UEFI / efibootmgr są niedostępne; Alpine GRUB EFI naprawa będzie aktualizować pliki ładowarki i tylko kopii zapasowej (tryb zmiennych firmware tylko do odczytu).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3842"/>
@@ -2993,7 +2993,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3922"/>
         <source>WARNING: could not mount target %1 from %2; the read-only diagnostic proceeds without it.</source>
-        <translation>UWAGA: nie można zamontować celu %1 z %2; tylko read-diagnostyka przebiega bez niego.</translation>
+        <translation>UWAGA: nie można zamontować celu %1 z %2; diagnostyka tylko do odczytu przebiega bez niego.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3923"/>
@@ -4020,7 +4020,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4151"/>
         <source>Released the helper&apos;s read-only mount(s) of %1 before offline repair.</source>
-        <translation>Wydany helper &apos;s read-only monta (s) %1 przed offline naprawy.</translation>
+        <translation>Wydany helper &apos;s monta tylko do odczytu (s) %1 przed offline naprawy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4152"/>
@@ -5611,7 +5611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4498"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
-        <translation>OSTRZEŻENIE: nie można powiązać strażnika read-only snapper nad %1; powłoka chroot kontynuuje bez migawki kill-switch.</translation>
+        <translation>OSTRZEŻENIE: nie można powiązać strażnika snapper tylko do odczytu nad %1; powłoka chroot kontynuuje bez migawki kill-switch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4499"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>Weryfikacja pliku pakietu RPM (rpm -Va -- nofiledigest, tylko read-only)</translation>
+        <translation>Weryfikacja pliku pakietu RPM (rpm -Va -- nofiledigest, tylko do odczytu)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -7290,7 +7290,7 @@ Wspólne nazwy ładowarek:
 Ładowarki dystrybucyjne: Arch EFI / arch / grubx64.EFI, Alpine (EFI) EFI / alpine / grubx64.EFI, Fedora EFI / fedora / shimx64.EFI (następnie Grubx64.EFI), Ubuntu / Debian EFI / ubuntu / shimx64.EFI; shim * .EFI - skrót od Secure- Boot shim. Debian 4.0 &quot;Etch&quot; to tylko BIOS- i nie posiada żadnych wpisów do bootów EFI.
 
 Menu boot:
-Aby przełączać się pomiędzy wpisami oprogramowania firmowego UEFI / UKI i menu startowym, użyj powyższej opcji widoku. Menu startowe zawiera listę wpisów jądra / systemu operacyjnego bootloadera systemu dokładnie tak, jak to jest widoczne w jego konfiguracji, w kolejności plików, z aktualnym domyślnym wpisem oznaczonym ✓. W systemach GRUB jest to menu GRUB (grub.cfg); w systemach BIOS / extlinux jest to menu extlinux / syslinux (/boot / extlinux.conf lub syslinux.cfg); w systemie Debian Etch (GRUB spuścizna 0.97) jest to menu .lst (/boot / GRUB / menu.lst). W menu GRUB, Move Up / Move Down reorder the top- level engments and Save commits the order through the certified helper (the first entry becomes the boot default); extlinux and GRUB legage menus stay read- only.</translation>
+Aby przełączać się pomiędzy wpisami oprogramowania firmowego UEFI / UKI i menu startowym, użyj powyższej opcji widoku. Menu startowe zawiera listę wpisów jądra / systemu operacyjnego bootloadera systemu dokładnie tak, jak to jest widoczne w jego konfiguracji, w kolejności plików, z aktualnym domyślnym wpisem oznaczonym ✓. W systemach GRUB jest to menu GRUB (grub.cfg); w systemach BIOS / extlinux jest to menu extlinux / syslinux (/boot / extlinux.conf lub syslinux.cfg); w systemie Debian Etch (GRUB spuścizna 0.97) jest to menu .lst (/boot / GRUB / menu.lst). W menu GRUB, Move Up / Move Down reorder the top- level engments and Save commits the order through the certified helper (the first entry becomes the boot default); extlinux and GRUB legage menus stay tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11925"/>
@@ -7994,7 +7994,7 @@ Sprawdź wyniki.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Sprawdź uruchomiony host lub wybrany system naprawy root, /boot, ESP i /home file system read-tylko najpierw, a następnie napraw tylko urządzenia, które zgłaszały błędy za pomocą wykrytych natywnych narzędzi kontrolnych, każdy wynik zgłoszony w tym oknie. Naprawa offline odmawia zainstalowanych na stałe systemów plików, uruchomiony root hosta nigdy nie jest naprawiany offline, a nieobsługiwane systemy plików są zgłaszane raczej niż odgadane.</translation>
+        <translation>Sprawdź uruchomiony host lub wybrany system naprawy root, /boot, ESP i /home file system tylko do odczytu najpierw, a następnie napraw tylko urządzenia, które zgłaszały błędy za pomocą wykrytych natywnych narzędzi kontrolnych, każdy wynik zgłoszony w tym oknie. Naprawa offline odmawia zainstalowanych na stałe systemów plików, uruchomiony root hosta nigdy nie jest naprawiany offline, a nieobsługiwane systemy plików są zgłaszane raczej niż odgadane.</translation>
     </message>
     <message>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
@@ -8095,7 +8095,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Sprawdź tylko read-znaleziono błędy systemu plików w %1. Wybierz urządzenia do naprawy i tryb użytkowania. Każda naprawa działa oddzielnie po tym, jak pomocnik powtarza swój zakres, stan mount-i przedlotach narzędzi.</translation>
+        <translation>Kontrola tylko do odczytu wykryła błędy systemu plików w %1. Wybierz urządzenia do naprawy i tryb użytkowania. Każda naprawa działa oddzielnie po tym, jak pomocnik powtarza swój zakres, stan mount-i przedlotach narzędzi.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8224,7 +8224,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="12212"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
-        <translation>Wczytywanie wpisów %1 UEFI firmware boot read-tylko dla %2 (%3).</translation>
+        <translation>Wczytywanie wpisów %1 UEFI firmware boot tylko do odczytu dla %2 (%3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12213"/>
@@ -8252,7 +8252,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="12304"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
-        <translation>Załadowany %1 %2 firmware boot entr%3 read-only.</translation>
+        <translation>Załadowany %1 %2 firmware boot entr%3 tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12320"/>
@@ -8287,12 +8287,12 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="12494"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
-        <translation>Wczytane %1 GRUB menu historyczne entr%2 read-tylko.</translation>
+        <translation>Wczytane %1 GRUB menu historyczne entr%2 tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
-        <translation>Wczytane wpisy z menu 0 startów tylko read-only (no GRUB, extlinux or GRUB legage config).</translation>
+        <translation>Wczytane wpisy z menu 0 startów tylko do odczytu (no GRUB, extlinux or GRUB legage config).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
@@ -8578,7 +8578,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="19353"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
-        <translation>Read-only diagnostic &apos;%1&apos; został zatrzymany, ponieważ aplikacja jest zamykana.</translation>
+        <translation>Diagnostyka tylko do odczytu &apos;%1&apos; został zatrzymany, ponieważ aplikacja jest zamykana.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="19362"/>
@@ -8745,7 +8745,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="20795"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Ładowanie running-host btrfs migawki read-tylko dla %1 (%2).</translation>
+        <translation>Ładowanie running-host btrfs migawki tylko do odczytu dla %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20797"/>
@@ -8795,7 +8795,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="21496"/>
         <source>Snapshot %1 read-only inspection failed.</source>
-        <translation>Myślenie %1 tylko read-kontrola nie powiodła się.</translation>
+        <translation>Inspekcja migawki %1 tylko do odczytu nie powiodła się.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21884"/>
@@ -9417,7 +9417,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="13153"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
-        <translation>Read-only; przełącz na widok EFI / UKI, aby przywrócić.</translation>
+        <translation>Tylko do odczytu; przełącz na widok EFI / UKI, aby przywrócić.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="17474"/>
@@ -9973,7 +9973,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10082"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
-        <translation>Diagnostyka postępuje zgodnie ze stroną systemową: wybrany napęd naprawczy, podczas gdy obsługa techniczna hosta jest wyłączona, lub chroniony host, podczas gdy obsługa techniczna hosta jest aktywna. Diagnostyka Hosta Bieżącego dostępna jest tylko w zakresie obsługi technicznej Hosta: najpierw wprowadź Maintenance Hosta na chronionej karcie hosta w Systemach. Oba zakresy zapewniają diagnostykę tylko do odczytu; kontrola EFI / UKI sprawdza aktywne wpisy ESP i firmware, podczas gdy kontrola napraw-napędu montuje tylko ten system tylko read-tylko.</translation>
+        <translation>Diagnostyka postępuje zgodnie ze stroną systemową: wybrany napęd naprawczy, podczas gdy obsługa techniczna hosta jest wyłączona, lub chroniony host, podczas gdy obsługa techniczna hosta jest aktywna. Diagnostyka Hosta Bieżącego dostępna jest tylko w zakresie obsługi technicznej Hosta: najpierw wprowadź Maintenance Hosta na chronionej karcie hosta w Systemach. Oba zakresy zapewniają diagnostykę tylko do odczytu; kontrola EFI / UKI sprawdza aktywne wpisy ESP i firmware, podczas gdy kontrola napraw-napędu montuje tylko ten system tylko do odczytu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10091"/>
@@ -11779,7 +11779,7 @@ Nie załadowano migawki i cel nie został zmodyfikowany.</translation>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Wczytane %1 running-host Btrfs root migawka (s) read-tylko w %2. Wybierz wiersz i wybierz opcję Sprawdź zaznaczone, lub dwukrotnie kliknij na wiersz, dla potwierdzenia specyficznego zdjęcia.
+        <translation>Wczytane %1 running-host Btrfs root migawka (s) tylko do odczytu w %2. Wybierz wiersz i wybierz opcję Sprawdź zaznaczone, lub dwukrotnie kliknij na wiersz, dla potwierdzenia specyficznego zdjęcia.
 
 Nie zmodyfikowano migawki ani pliku hosta.</translation>
     </message>
@@ -11788,7 +11788,7 @@ Nie zmodyfikowano migawki ani pliku hosta.</translation>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Wczytane %1 Btrfs root snapshot (s) read-tylko w %2. Wybierz wiersz i wybierz opcję Sprawdź zaznaczone, lub dwukrotnie kliknij na wiersz, dla potwierdzenia specyficznego zdjęcia.
+        <translation>Wczytane %1 Btrfs root snapshot (s) tylko do odczytu w %2. Wybierz wiersz i wybierz opcję Sprawdź zaznaczone, lub dwukrotnie kliknij na wiersz, dla potwierdzenia specyficznego zdjęcia.
 
 Nie zmodyfikowano migawki ani pliku docelowego.</translation>
     </message>
@@ -12186,7 +12186,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25519"/>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read-only target view; żadne pliki nie są modyfikowane.</translation>
+        <translation>Widok docelowy tylko do odczytu; żadne pliki nie są modyfikowane.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25526"/>
@@ -12208,7 +12208,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25580"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
-        <translation>Read-only target view; %1 subfolder (s) found. Nic nie zostało zmodyfikowane.</translation>
+        <translation>Widok docelowy tylko do odczytu; %1 subfolder (s) found. Nic nie zostało zmodyfikowane.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25420"/>
@@ -12565,12 +12565,12 @@ Własność: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="27531"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
-        <translation>Dostępny - tylko w trybie read-wyboru kontroli systemu naprawy; autoryzacja administratora jest już aktywna dla tego okna Boot Bitch.</translation>
+        <translation>Dostępny - kontrola wybranego systemu naprawy tylko do odczytu; autoryzacja administratora jest już aktywna dla tego okna Boot Bitch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27532"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
-        <translation>Dostępna - tylko w trybie read-wyboru kontroli systemu naprawy; pierwsza akcja root będzie wymagać autoryzacji administratora.</translation>
+        <translation>Dostępna - kontrola wybranego systemu naprawy tylko do odczytu; pierwsza akcja root będzie wymagać autoryzacji administratora.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27518"/>
@@ -12590,7 +12590,7 @@ Własność: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="27880"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
-        <translation>Read-only %1 diagnostic &apos;%2&apos; %3.</translation>
+        <translation>Diagnostyka %1 tylko do odczytu &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5120"/>
@@ -14534,7 +14534,7 @@ Wyjście helper posiada HOME _ ROLLBACK _ CANCEL _ REQUEVERY i wszelkie linie kr
     <message>
         <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>validation is read-only — no changes</source>
-        <translation>walidacja jest tylko read-bez zmian</translation>
+        <translation>walidacja jest tylko do odczytu — bez zmian</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29695"/>
@@ -15246,7 +15246,7 @@ Czekając na zmiany, można spróbować ponownie. Pełne wyjście pomocnika jest
     <message>
         <location filename="../src/MainWindow.cpp" line="14652"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
-        <translation>Read-tylko sprawdzić root, /boot, ESP i / dom, a następnie per-device naprawy.</translation>
+        <translation>Kontrola tylko do odczytu root, /boot, ESP i /home, a następnie naprawy per-urządzenie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14626"/>
@@ -15303,7 +15303,7 @@ Czekając na zmiany, można spróbować ponownie. Pełne wyjście pomocnika jest
         <location filename="../src/MainWindow.cpp" line="25216"/>
         <location filename="../src/MainWindow.cpp" line="25282"/>
         <source>Browse read-only and choose an absolute destination path.</source>
-        <translation>Przeglądaj read-tylko i wybierz bezwzględną ścieżkę docelową.</translation>
+        <translation>Przeglądaj tylko do odczytu i wybierz bezwzględną ścieżkę docelową.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25977"/>
@@ -15450,7 +15450,7 @@ Czekając na zmiany, można spróbować ponownie. Pełne wyjście pomocnika jest
     <message>
         <location filename="../src/MainWindow.cpp" line="32005"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
-        <translation>Wszystkie dostępne tylko read-podsumowania diagnostyczne generowane i buforowane przez diagnostykę.</translation>
+        <translation>Wszystkie dostępne podsumowania diagnostyczne tylko do odczytu generowane i buforowane przez diagnostykę.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32006"/>
@@ -15495,7 +15495,7 @@ Czekając na zmiany, można spróbować ponownie. Pełne wyjście pomocnika jest
     <message>
         <location filename="../src/MainWindow.cpp" line="32338"/>
         <source>Read-only diagnostics regenerated automatically.</source>
-        <translation>Diagnostyka read-only regenerowana automatycznie.</translation>
+        <translation>Diagnostyka tylko do odczytu regenerowana automatycznie.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32339"/>
@@ -15698,7 +15698,7 @@ Czekając na zmiany, można spróbować ponownie. Pełne wyjście pomocnika jest
     <message>
         <location filename="../src/MainWindow.cpp" line="35101"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; LUKS docelowy odblokować, zweryfikowane dwukierunkowe kopiowanie plików, tylko read-host / repair diagnostyka, transactional Btrfs microshot rollback, offline graficzny odzysk logowania, dystrybucja-świadomy EFI / UKI naprawy i godzenie stos boot-są włączone przez strzeżonego pomocnika. Snapshot rollback zachowuje poprzedni @ i automatycznie przywraca go, jeśli krytyczne po-przełącznik pojednania nie powiodło. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; LUKS docelowy odblokować, zweryfikowane dwukierunkowe kopiowanie plików, host / repair diagnostyka tylko do odczytu, transactional Btrfs microshot rollback, offline graficzny odzysk logowania, dystrybucja-świadomy EFI / UKI naprawy i godzenie stos boot-są włączone przez strzeżonego pomocnika. Snapshot rollback zachowuje poprzedni @ i automatycznie przywraca go, jeśli krytyczne po-przełącznik pojednania nie powiodło. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36541"/>
@@ -16677,7 +16677,7 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
     <message>
         <location filename="../src/MainWindow.cpp" line="37400"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regeneruj bieżącą konfigurację hosta lub wybranego systemu naprawczego GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg z zachowanymi wpisami BLS) po obowiązkowym przedlocie bezpieczeństwa, przy użyciu osłony chroniącej wlot i rollback, więc nie zostanie utracone żadne menu lub wpis BLS. Gdy sonda z kodem read-only boot-kod znajdzie uszkodzoną partycję startową MBR lub BIOS, ten sam etap wykonuje strzeżoną grub2- install -- target = i386- pc boot-code reinstall with backup and rollback; nigdy nie pisze firmware NVRAM ani nie przywraca plików EFI loader - używaj EFI / UKI bootloadera, gdy firmware loader sam potrzebuje naprawy.</translation>
+        <translation>Regeneruj bieżącą konfigurację hosta lub wybranego systemu naprawczego GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg z zachowanymi wpisami BLS) po obowiązkowym przedlocie bezpieczeństwa, przy użyciu osłony chroniącej wlot i rollback, więc nie zostanie utracone żadne menu lub wpis BLS. Gdy sonda z kodem boot-kod tylko do odczytu znajdzie uszkodzoną partycję startową MBR lub BIOS, ten sam etap wykonuje strzeżoną grub2- install -- target = i386- pc boot-code reinstall with backup and rollback; nigdy nie pisze firmware NVRAM ani nie przywraca plików EFI loader - używaj EFI / UKI bootloadera, gdy firmware loader sam potrzebuje naprawy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37471"/>
@@ -16985,7 +16985,7 @@ Nic się nie zmieniło, a nieświeże przypomnienie i jego baner zostały oczysz
         <location filename="../src/MainWindow.cpp" line="39292"/>
         <location filename="../src/MainWindow.cpp" line="39519"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
-        <translation>Read-tylko diagnostyka zakończona; przejrzeć pełne dowody w logach przed potwierdzeniem naprawy.</translation>
+        <translation>Diagnostyka tylko do odczytu zakończona; przejrzeć pełne dowody w logach przed potwierdzeniem naprawy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39342"/>
@@ -17095,12 +17095,12 @@ Nic się nie zmieniło, a nieświeże przypomnienie i jego baner zostały oczysz
     <message>
         <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
-        <translation>Korzystanie z buforowanych tylko read-dowodów diagnostycznych do pełnej naprawy (%1 bajtów).</translation>
+        <translation>Korzystanie z buforowanych dowodów diagnostycznych tylko do odczytu do pełnej naprawy (%1 bajtów).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>Cały plan naprawy działa. System plików tylko read-sprawdzić przed-etap działa najpierw, następnie wybrane etapy naprawy; każdy etap strumieni wyjściowych tutaj, gdy kończy.</translation>
+        <translation>Cały plan naprawy działa. System plików tylko do odczytu — etap sprawdzenia przed-etap działa najpierw, następnie wybrane etapy naprawy; każdy etap strumieni wyjściowych tutaj, gdy kończy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39837"/>
@@ -17187,7 +17187,7 @@ Nic się nie zmieniło, a nieświeże przypomnienie i jego baner zostały oczysz
     <message>
         <location filename="../src/MainWindow.cpp" line="40000"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>Kontrola tylko read-znaleziono problemy na %1 montowanych systemów plików, które nie mają bezpieczny tryb naprawy z tego środowiska. Odmontować system plików i sprawdzić ponownie, lub naprawić go z systemu live, który go nie używa.</translation>
+        <translation>Kontrola tylko do odczytu wykryła problemy na %1 montowanych systemów plików, które nie mają bezpieczny tryb naprawy z tego środowiska. Odmontować system plików i sprawdzić ponownie, lub naprawić go z systemu live, który go nie używa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40021"/>

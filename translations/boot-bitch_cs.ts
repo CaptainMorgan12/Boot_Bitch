@@ -168,7 +168,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
         <source>Read-only preflight: mounts, filesystems, boot files</source>
-        <translation>Read- only preflight: monts, filesystem, boot files</translation>
+        <translation>Pouze pro čtení preflight: monts, filesystem, boot files</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="653"/>
@@ -287,7 +287,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2655"/>
         <source>read-only environment and protection-state inspection</source>
-        <translation>read-only environment and protection-state inspekce</translation>
+        <translation>pouze pro čtení environment and protection-state inspekce</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
@@ -308,7 +308,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2656"/>
         <source>read-only distribution and boot backend profiling</source>
-        <translation>read-only distribution and boot backend profilling</translation>
+        <translation>pouze pro čtení distribution and boot backend profilling</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
@@ -350,7 +350,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
         <source>read-only boot mounts and /boot contents inspection</source>
-        <translation>read-only boot monts and /boot content control</translation>
+        <translation>pouze pro čtení boot monts and /boot content control</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
@@ -371,7 +371,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read-only boot chain a odemknout korelaci důkazů</translation>
+        <translation>pouze pro čtení boot chain a odemknout korelaci důkazů</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
@@ -392,7 +392,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
         <source>read-only kernel and initramfs inspection</source>
-        <translation>read-only kernel and initramfs control</translation>
+        <translation>pouze pro čtení kernel and initramfs control</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -410,12 +410,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Recenze konfigurace GRUB a / etc / default / grub read-only.</translation>
+        <translation>Recenze konfigurace GRUB a / etc / default / grub pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>read-only GRUB configuration review</source>
-        <translation>read-only GRUB configuration review</translation>
+        <translation>pouze pro čtení GRUB configuration review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
@@ -436,7 +436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2662"/>
         <source>read-only ESP, UKI and firmware entry inspection</source>
-        <translation>read-only ESP, UKI a firmware entry Inspection</translation>
+        <translation>pouze pro čtení ESP, UKI a firmware entry Inspection</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>read-only displej manager review</translation>
+        <translation>pouze pro čtení displej manager review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -475,12 +475,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>Review the kernel GPU driver and per-kernel DKMS build status read-only.</source>
-        <translation>Recenze jádra GPU ovladač a per-jádra DKMS build status read-only.</translation>
+        <translation>Recenze jádra GPU ovladač a per-jádra DKMS build status pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>read-only GPU driver stack review</source>
-        <translation>read-only GPU driver stack review</translation>
+        <translation>pouze pro čtení GPU driver stack review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error Journal read</translation>
+        <translation>pouze pro čtení boot error Journal read</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -512,7 +512,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>Summarizes filesystem capacity/free space for the running host or read-only repair target.</source>
-        <translation>Shrnuje kapacitu souborového systému / volný prostor pro běh hostitele nebo read-pouze opravit cíl.</translation>
+        <translation>Shrnuje kapacitu souborového systému / volný prostor pro běh hostitele nebo pouze pro čtení opravit cíl.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>read-only disk usage summary</source>
-        <translation>read-only disk use summary</translation>
+        <translation>pouze pro čtení disk use summary</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -533,7 +533,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>Runs the read-only file system check for the running host or selected repair system&apos;s root, /boot, ESP and /home filesystems and reports each device&apos;s check tool and result without changing anything.</source>
-        <translation>Spustí kontrolu systému pouze pro read-only souborového systému pro běžící hostitele nebo vybraný základ opravného systému, /boot, ESP a /home filesystem a hlásí kontrolní nástroj a výsledek každého zařízení bez změny.</translation>
+        <translation>Spustí kontrolu souborového systému pouze pro čtení pro běžící hostitele nebo vybraný základ opravného systému, /boot, ESP a /home filesystem a hlásí kontrolní nástroj a výsledek každého zařízení bez změny.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -543,7 +543,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
         <source>read-only file system check</source>
-        <translation>read-only souborový systém kontrola</translation>
+        <translation>pouze pro čtení souborový systém kontrola</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
@@ -564,7 +564,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2676"/>
         <source>read-only fstab display</source>
-        <translation>read-only fstab displej</translation>
+        <translation>pouze pro čtení fstab displej</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2677"/>
@@ -606,7 +606,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2678"/>
         <source>read-only device-mapper state review</source>
-        <translation>read-only device-mapper state review</translation>
+        <translation>pouze pro čtení device-mapper state review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
@@ -627,7 +627,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2679"/>
         <source>read-only LUKS and crypttab review</source>
-        <translation>read-only LUKS and crypttab review</translation>
+        <translation>pouze pro čtení LUKS and crypttab review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -826,7 +826,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>Review adapters, drivers, firmware and the live route/DNS state read-only.</source>
-        <translation>Review adaptéry, ovladače, firmware a živá trasa / DNS stav read-pouze.</translation>
+        <translation>Review adaptéry, ovladače, firmware a živá trasa / DNS stav pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
@@ -853,7 +853,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2671"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>read- only Num Lock early boot state Inspection</translation>
+        <translation>pouze pro čtení Num Lock early boot state Inspection</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3351"/>
@@ -2592,7 +2592,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3841"/>
         <source>Writable UEFI efivars/efibootmgr are unavailable; Alpine GRUB EFI repair will update loader files and the fallback copy only (read-only firmware-variable mode).</source>
-        <translation>Writable UEFI efivars / efibootmgr nejsou k dispozici; oprava Alpine GRUB EFI aktualizuje soubory nakladače a pouze záložní kopii (read-only firmware-variable mode).</translation>
+        <translation>Writable UEFI efivars / efibootmgr nejsou k dispozici; oprava Alpine GRUB EFI aktualizuje soubory nakladače a pouze záložní kopii (pouze pro čtení firmware-variable mode).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3842"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Boot-stack Arch EFI pouze pro čtení preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,12 +2877,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI pouze pro čtení preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
         <source>Bound recovery-host resolver into target chroot (temporary, read-only)</source>
-        <translation>Pouta recovery-host resolver do cílového chroot (dočasné, read-only)</translation>
+        <translation>Pouta recovery-host resolver do cílového chroot (dočasné, pouze pro čtení)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3900"/>
@@ -2993,7 +2993,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3922"/>
         <source>WARNING: could not mount target %1 from %2; the read-only diagnostic proceeds without it.</source>
-        <translation>VAROVÁNÍ: nemohl připojit cíl %1 z %2; read-pouze diagnostika pokračuje bez něj.</translation>
+        <translation>VAROVÁNÍ: nemohl připojit cíl %1 z %2; pouze pro čtení diagnostika pokračuje bez něj.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3923"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI read-only prelease: PASS (%1, %2, id = %3)</translation>
+        <translation>EFI pouze pro čtení prelease: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpský EFI-stub opravy read-only preflight: PASS (%1, %2)</translation>
+        <translation>Alpský EFI-stub opravy pouze pro čtení preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4245,17 +4245,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id = %3)</translation>
+        <translation>Host boot-stack Arch EFI pouze pro čtení preflight: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host boot-stack TUXEDO UKI pouze pro čtení preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
         <source>Host command guard: firmware variables are read-only to package/kernel/vendor hooks; the helper owns explicit firmware registration.</source>
-        <translation>Hostitelský příkazový kryt: proměnné firmware jsou read-pouze pro balící / jádrové / prodejní háky; pomocník vlastní explicitní registraci firmwaru.</translation>
+        <translation>Hostitelský příkazový kryt: proměnné firmware jsou pouze pro čtení pro balící / jádrové / prodejní háky; pomocník vlastní explicitní registraci firmwaru.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4200"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Hostitel EFI read-only prelease: PASS (%1, %2, id = %3)</translation>
+        <translation>Hostitel EFI pouze pro čtení prelease: PASS (%1, %2, id = %3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Hostitel Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Hostitel Alpine EFI-stub pouze pro čtení preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -5481,7 +5481,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4470"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
-        <translation>Cílový kořen %1 je již namontován na %2; stávající montáž byla přijata až do read-read-read-read-read-do relace (žádná druhá montáž nebyla pokušena).</translation>
+        <translation>Cílový kořen %1 je již namontován na %2; stávající montáž byla přijata do relace pouze pro čtení (žádná druhá montáž nebyla pokušena).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4473"/>
@@ -7290,7 +7290,7 @@ Společné názvy nakladačů:
 Distribuční nakladače: Arch EFI / arch / grubx64.EFI, Alpine (EFI) EFI / alpine / grubx64.EFI, Fedora EFI / fedora / shimx64.EFI (then grubx64.EFI), Ubuntu / Debian EFI / ubuntu / shimx64.EFI; shim * .EFI is the Secure-Boot shim. Debian 4.0 &quot;Etch&quot; is BIOS-only and has no .EFI boot entry.
 
 Boot menu:
-Pro přepnutí mezi položkami firmwaru UEFI / UKI a menu boot použijte výše zvolený pohled. Boot menu uvádí položky jádra / OS systému bootloader přesně tak, jak se objevují v jeho konfiguraci, v pořadí souborů, s aktuální výchozí položku označenou ✓. Na systémech GRUB je to menu GRUB (grub.cfg); na systémech BIOS / extlinux je menu extlinux / syslinux (/boot / extlinux.conf nebo syslinux.cfg); na Debianu Etch (GRUB odkaz 0.97) je menu menu /boot / GRUB / menu.lst. V nabídce GRUB, Move Up / Move Down reorder the top- level entry and Save ends the order through the verified helper (the first entry will the boot default); extlinux and GRUB value menu stay read- only.</translation>
+Pro přepnutí mezi položkami firmwaru UEFI / UKI a menu boot použijte výše zvolený pohled. Boot menu uvádí položky jádra / OS systému bootloader přesně tak, jak se objevují v jeho konfiguraci, v pořadí souborů, s aktuální výchozí položku označenou ✓. Na systémech GRUB je to menu GRUB (grub.cfg); na systémech BIOS / extlinux je menu extlinux / syslinux (/boot / extlinux.conf nebo syslinux.cfg); na Debianu Etch (GRUB odkaz 0.97) je menu menu /boot / GRUB / menu.lst. V nabídce GRUB, Move Up / Move Down reorder the top- level entry and Save ends the order through the verified helper (the first entry will the boot default); extlinux and GRUB value menu stay pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11925"/>
@@ -7994,11 +7994,11 @@ Projděte záznamy o výsledku.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="37424"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
-        <translation>Zkontrolujte, zda běžící hostitel nebo vybraný opravárenský systém root, /boot, ESP a /home souborové systémy read-only first, pak opravte pouze zařízení, která hlásila chyby pomocí svých zjištěných domácích kontrolních nástrojů, každý výsledek hlášen zpět v tomto okně. Offline opravy odmítá stále instalované souborové systémy, běží hostitelský kořen není nikdy offline, a nepodporované souborové systémy jsou hlášeny spíše než hádat.</translation>
+        <translation>Zkontrolujte, zda běžící hostitel nebo vybraný opravárenský systém root, /boot, ESP a /home souborové systémy nejprve pouze pro čtení, pak opravte pouze zařízení, která hlásila chyby pomocí svých zjištěných domácích kontrolních nástrojů, každý výsledek hlášen zpět v tomto okně. Offline opravy odmítá stále instalované souborové systémy, běží hostitelský kořen není nikdy offline, a nepodporované souborové systémy jsou hlášeny spíše než hádat.</translation>
     </message>
     <message>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation type="vanished">Reconcile spuštěný hostitel nebo vybraný opravárenský systém kořen s jeho boot artefakty z cached read-only diagnostics: validovat mapper / crypttab, restartovat instaled-kernel initramfs obrázky, opravit detekovatelný bootloader cestu a regenerovat jeho konfiguraci, každá složka znovu ověřené v tomto okně. Toto je cílené zotavení nesouladu kořenů /boot po částečné aktualizaci nebo obnově snímků; nikdy neodstraňuje jádra nebo nesouvisející položky boot.</translation>
+        <translation type="vanished">Reconcile spuštěný hostitel nebo vybraný opravárenský systém kořen s jeho boot artefakty z cached pouze pro čtení diagnostics: validovat mapper / crypttab, restartovat instaled-kernel initramfs obrázky, opravit detekovatelný bootloader cestu a regenerovat jeho konfiguraci, každá složka znovu ověřené v tomto okně. Toto je cílené zotavení nesouladu kořenů /boot po částečné aktualizaci nebo obnově snímků; nikdy neodstraňuje jádra nebo nesouvisející položky boot.</translation>
     </message>
     <message>
         <source>When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.</source>
@@ -8095,7 +8095,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="8769"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
-        <translation>Read-pouze zkontrolovat nalezené chyby souborového systému v %1. Vyberte zařízení pro opravy a režim, který budete používat. Každá oprava probíhá samostatně poté, co pomocník opakuje svůj rozsah, stav montáže a Preflighty nástrojů.</translation>
+        <translation>Kontrola pouze pro čtení zjistila chyby souborového systému v %1. Vyberte zařízení pro opravy a režim, který budete používat. Každá oprava probíhá samostatně poté, co pomocník opakuje svůj rozsah, stav montáže a Preflighty nástrojů.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8782"/>
@@ -8262,7 +8262,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="12344"/>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
-        <translation>Nahrávání programu %1 boot read-only for %2 (%3).</translation>
+        <translation>Nahrávání programu %1 boot pouze pro čtení for %2 (%3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12406"/>
@@ -8297,7 +8297,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
-        <translation>Načteno %1 %2 GRUB menu entr%3 read-only.</translation>
+        <translation>Načteno %1 %2 GRUB menu entr%3 pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13214"/>
@@ -8745,7 +8745,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="20795"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Načítání running-host btrfs snímků read-pouze pro %1 (%2).</translation>
+        <translation>Načítání running-host btrfs snímků pouze pro čtení pro %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20797"/>
@@ -8770,12 +8770,12 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="21049"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
-        <translation>Načteno %1 running-host btrfs snímek (y) read-only.</translation>
+        <translation>Načteno %1 running-host btrfs snímek (y) pouze pro čtení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21050"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
-        <translation>Načteno %1 btrfs snímek (y) read-pouze pro vybraný cíl opravy.</translation>
+        <translation>Načteno %1 btrfs snímek (y) pouze pro čtení pro vybraný cíl opravy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21467"/>
@@ -8790,7 +8790,7 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
     <message>
         <location filename="../src/MainWindow.cpp" line="21495"/>
         <source>Snapshot %1 read-only inspection completed.</source>
-        <translation>Snímek %1 read-pouze kontrola dokončena.</translation>
+        <translation>Snímek %1 pouze pro čtení kontrola dokončena.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21496"/>
@@ -8874,7 +8874,7 @@ Rollback /home můžete kdykoli zrušit na kartě Snapshots (Zrušit).</translat
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
-        <translation>Příprava read-only running-host rollback plán pro snímek %1.</translation>
+        <translation>Příprava pouze pro čtení running-host rollback plán pro snímek %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
@@ -9933,7 +9933,7 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="4471"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
-        <translation>Vybraná složka %1 (%2) je již namontována na %3. Read-pouze obrazové soubory nejsou Linux instalovat disků, takže stávající montáž není nikdy přijata do opravy relace.</translation>
+        <translation>Vybraná složka %1 (%2) je již namontována na %3. Obrazové soubory pouze pro čtení nejsou Linux instalovat disků, takže stávající montáž není nikdy přijata do opravy relace.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4472"/>
@@ -11779,7 +11779,7 @@ No snapshot was loaded and the target was not modified.</source>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Načteno %1 running-host Btrfs root snímek (y) read-pouze na %2. Vyberte řádek a vyberte kontrolu zvolenou, nebo dvakrát klepněte na řádek, pro konkrétní ověření.
+        <translation>Načteno %1 running-host Btrfs root snímek (y) pouze pro čtení na %2. Vyberte řádek a vyberte kontrolu zvolenou, nebo dvakrát klepněte na řádek, pro konkrétní ověření.
 
 Žádný snímek nebo hostitelský soubor nebyl upraven.</translation>
     </message>
@@ -12181,12 +12181,12 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25512"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
-        <translation>Obnovit tuto opravenou systémovou složku pomocí nového read-pouze montáž.</translation>
+        <translation>Obnovit tuto opravenou systémovou složku pomocí nového pouze pro čtení montáž.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25519"/>
         <source>Read-only target view; no files are modified.</source>
-        <translation>Read-pouze cílový pohled; žádné soubory nejsou upraveny.</translation>
+        <translation>Cílový pohled pouze pro čtení; žádné soubory nejsou upraveny.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25526"/>
@@ -12208,7 +12208,7 @@ Hostitel se restartuje až po tomto samostatném potvrzení.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="25580"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
-        <translation>Read-only target view; %1 subsložka (y) found. Nic se nezměnilo.</translation>
+        <translation>Pouze pro čtení target view; %1 subsložka (y) found. Nic se nezměnilo.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25420"/>
@@ -12563,12 +12563,12 @@ Zdroje:
     <message>
         <location filename="../src/MainWindow.cpp" line="27531"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
-        <translation>K dispozici - read-only selected servir-system Inspection; autorizace administrátora je již aktivní pro toto okno Boot Bitch.</translation>
+        <translation>K dispozici - pouze pro čtení selected servir-system Inspection; autorizace administrátora je již aktivní pro toto okno Boot Bitch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27532"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
-        <translation>K dispozici - read-only selected servir-system Inspection; první root akce bude požadovat autorizaci administrátora.</translation>
+        <translation>K dispozici - pouze pro čtení selected servir-system Inspection; první root akce bude požadovat autorizaci administrátora.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27518"/>
@@ -12797,7 +12797,7 @@ Zdroje:
     <message>
         <location filename="../src/MainWindow.cpp" line="14611"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
-        <translation>Po vypnutí, skrývá read-pouze squashfs objem kontejneru (snap-style), který nemůže být Linux instalovat cíle.</translation>
+        <translation>Po vypnutí, skrývá pouze pro čtení squashfs objem kontejneru (snap-style), který nemůže být Linux instalovat cíle.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15977"/>
@@ -12817,7 +12817,7 @@ Zdroje:
     <message>
         <location filename="../src/MainWindow.cpp" line="16090"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
-        <translation>Read-pouze objem kontejneru squashfs (snap-style) nejsou cíle Linux instalovat; možnost Zobrazit squashfs smyčky zařízení v Nastavení kontrolovat tento objem.</translation>
+        <translation>Objem kontejneru squashfs pouze pro čtení (snap-style) nejsou cíle Linux instalovat; možnost Zobrazit squashfs smyčky zařízení v Nastavení kontrolovat tento objem.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16181"/>
@@ -13134,7 +13134,7 @@ No snapshot or target file was modified.</source>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Načteno %1 running-host Btrfs rollback zálohování read-pouze na %2. Vyberte řádek a vyberte kontrolu zvolenou, nebo dvakrát klepněte na řádek, pro konkrétní ověření.
+        <translation>Načteno %1 running-host Btrfs rollback zálohování pouze pro čtení na %2. Vyberte řádek a vyberte kontrolu zvolenou, nebo dvakrát klepněte na řádek, pro konkrétní ověření.
 
 Žádný snímek nebo hostitelský soubor nebyl upraven.</translation>
     </message>
@@ -13180,7 +13180,7 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21044"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
-        <translation>Načteno pouze zálohování (read- only) v režimu %1.</translation>
+        <translation>Načteno pouze zálohování (pouze pro čtení) v režimu %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21045"/>
@@ -14181,7 +14181,7 @@ Pomocný výstup přenáší HOME _ ROLLBACK _ CANCEL _ REAVERY a všechny KRITI
     <message>
         <location filename="../src/MainWindow.cpp" line="28784"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
-        <translation>Žádné runing-host default-entry důkazy nejsou uloženy. Spustit read-only running-host diagnostics v Host Údržba před použitím Make Výchozí.</translation>
+        <translation>Žádné runing-host default-entry důkazy nejsou uloženy. Spustit pouze pro čtení running-host diagnostics v Host Údržba před použitím Make Výchozí.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28829"/>
@@ -14202,7 +14202,7 @@ Pomocný výstup přenáší HOME _ ROLLBACK _ CANCEL _ REAVERY a všechny KRITI
     <message>
         <location filename="../src/MainWindow.cpp" line="28866"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
-        <translation>Požadovaná read-only running-host diagnostika jsou uloženy pro tuto údržbu akce.</translation>
+        <translation>Požadovaná pouze pro čtení running-host diagnostika jsou uloženy pro tuto údržbu akce.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28875"/>
@@ -14943,7 +14943,7 @@ Pomocný výstup přenáší HOME _ ROLLBACK _ CANCEL _ REAVERY a všechny KRITI
     <message>
         <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
-        <translation>Spusťte read-only rollback preflight, a pak propagace písemné kopie na @.</translation>
+        <translation>Spusťte pouze pro čtení rollback preflight, a pak propagace písemné kopie na @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11229"/>
@@ -15244,7 +15244,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="14652"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
-        <translation>Read-pouze kontrola kořene, /boot, ESP a /home, pak per-zařízení opravy.</translation>
+        <translation>Kontrola kořene, /boot, ESP a /home pouze pro čtení, pak opravy podle zařízení.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14626"/>
@@ -15301,7 +15301,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <location filename="../src/MainWindow.cpp" line="25216"/>
         <location filename="../src/MainWindow.cpp" line="25282"/>
         <source>Browse read-only and choose an absolute destination path.</source>
-        <translation>Projděte si pouze read-a vyberte absolutní cílovou cestu.</translation>
+        <translation>Projděte si pouze pro čtení a vyberte absolutní cílovou cestu.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25977"/>
@@ -15458,12 +15458,12 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32155"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
-        <translation>Automatická read-only diagnostika regenerace je odložena, dokud běh privilegovaný provoz dokončí (%1).</translation>
+        <translation>Automatická regenerace diagnostiky pouze pro čtení je odložena, dokud běh privilegovaný provoz dokončí (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
-        <translation>Automatická read-only diagnostika regenerace je až do spuštění autorizace administrátora (%1).</translation>
+        <translation>Automatická regenerace diagnostiky pouze pro čtení je až do spuštění autorizace administrátora (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32193"/>
@@ -15473,7 +15473,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32210"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
-        <translation>Automatická read-pouze diagnostická regenerace naplánována po %1.</translation>
+        <translation>Automatická regenerace diagnostiky pouze pro čtení naplánována po %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32296"/>
@@ -15488,12 +15488,12 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32300"/>
         <source>Regenerating read-only diagnostics…</source>
-        <translation>Regenerační read-only diagnostics…</translation>
+        <translation>Regenerace diagnostiky pouze pro čtení…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32338"/>
         <source>Read-only diagnostics regenerated automatically.</source>
-        <translation>Read-pouze diagnostika regenerována automaticky.</translation>
+        <translation>Diagnostika pouze pro čtení regenerována automaticky.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32339"/>
@@ -15503,7 +15503,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32343"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
-        <translation>Automatická read-pouze diagnostická regenerace dokončena.</translation>
+        <translation>Automatická regenerace diagnostiky pouze pro čtení dokončena.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32344"/>
@@ -15681,7 +15681,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="35098"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; &lt; b &gt; Zajištěný režim opravy: &lt; / b &gt; pouze diagnostika read-může kontrolovat buď chráněného hostitele nebo výslovně vybraný opravárenský pohon. Debian / Ubuntu-family opravy mohou probíhat přes privilegovaný pomocník po potvrzení; Host Maintenance umožňuje stejné podporované etapy nativně na aktivním systému po opakování hostitelské identity a boot-montážní kontroly. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; &lt; b &gt; Zajištěný režim opravy: &lt; / b &gt; diagnostika pouze pro čtení může kontrolovat buď chráněného hostitele nebo výslovně vybraný opravárenský pohon. Debian / Ubuntu-family opravy mohou probíhat přes privilegovaný pomocník po potvrzení; Host Maintenance umožňuje stejné podporované etapy nativně na aktivním systému po opakování hostitelské identity a boot-montážní kontroly. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>
@@ -15696,7 +15696,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="35101"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
-        <translation>&lt; p &gt; LUKS cíl odemknout, ověřený obousměrný soubor Kopírovat, read-only host / repair diagnostics, transakční Btrfs snímek rollback, offline grafické přihlašovací recovery, distribution-aware EFI / UKI opravy a boot-stack sesouhlasení jsou povoleny prostřednictvím hlídaného pomocníka. Snímek rollback uchovává předchozí @ a automaticky jej obnovuje, pokud kritické sesouhlasení po přepnutí selže. &lt; / p &gt;</translation>
+        <translation>&lt; p &gt; LUKS cíl odemknout, ověřený obousměrný soubor Kopírovat, pouze pro čtení host / repair diagnostics, transakční Btrfs snímek rollback, offline grafické přihlašovací recovery, distribution-aware EFI / UKI opravy a boot-stack sesouhlasení jsou povoleny prostřednictvím hlídaného pomocníka. Snímek rollback uchovává předchozí @ a automaticky jej obnovuje, pokud kritické sesouhlasení po přepnutí selže. &lt; / p &gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="36541"/>
@@ -16675,7 +16675,7 @@ Běžící hostitel je nezávisle znovu kontrolován a zamítnut privilegovaným
     <message>
         <location filename="../src/MainWindow.cpp" line="37400"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
-        <translation>Regenerovat spuštěný hostitel nebo vybraná konfigurace systému opravy GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg se zachovanými záznamy BLS) po povinném Preflightu bezpečnosti, za použití ochranného ochranného krytu a zpětného převrácení, takže není ztraceno žádné menu nebo záznam BLS. Když sonda read-only boot-code zjistí, že bootovací oddíl MBR nebo BIOS je rozbitý, provede stejná etapa hlídaný grub2-install --target = i386-pc boot-code reinstall s zálohou a rollback; nikdy nenapíše firmware NVRAM nebo obnoví soubory EFI loader - použijte EFI / UKI bootloader, když firmware loader sám potřebuje opravit.</translation>
+        <translation>Regenerovat spuštěný hostitel nebo vybraná konfigurace systému opravy GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg se zachovanými záznamy BLS) po povinném Preflightu bezpečnosti, za použití ochranného ochranného krytu a zpětného převrácení, takže není ztraceno žádné menu nebo záznam BLS. Když sonda boot-code pouze pro čtení zjistí, že bootovací oddíl MBR nebo BIOS je rozbitý, provede stejná etapa hlídaný grub2-install --target = i386-pc boot-code reinstall s zálohou a rollback; nikdy nenapíše firmware NVRAM nebo obnoví soubory EFI loader - použijte EFI / UKI bootloader, když firmware loader sám potřebuje opravit.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="37471"/>
@@ -16977,7 +16977,7 @@ Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zko
     <message>
         <location filename="../src/MainWindow.cpp" line="39288"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
-        <translation>Použití cached read-only diagnostic evidence for %1 (%2 bytes).</translation>
+        <translation>Použití cached pouze pro čtení diagnostic evidence for %1 (%2 bytes).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39292"/>
@@ -17093,7 +17093,7 @@ Nic se nezměnilo a zatuchlá připomínka a její prapor byly vyčištěny. Zko
     <message>
         <location filename="../src/MainWindow.cpp" line="39516"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
-        <translation>Použití cached read-only diagnostic evidence for Full Opravy (%1 bytes).</translation>
+        <translation>Použití cached pouze pro čtení diagnostic evidence for Full Opravy (%1 bytes).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>

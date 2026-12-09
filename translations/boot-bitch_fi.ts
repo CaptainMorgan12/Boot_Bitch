@@ -410,7 +410,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Tarkista GRUB-asetukset ja /etc/default/grub read-only.</translation>
+        <translation>Tarkista GRUB-asetukset ja /etc/default/grub vain luku -tilassa.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>

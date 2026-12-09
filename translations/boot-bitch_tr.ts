@@ -459,7 +459,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2663"/>
         <source>read-only display manager review</source>
-        <translation>read-only display manager review</translation>
+        <translation>salt okunur display manager review</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
@@ -480,7 +480,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2664"/>
         <source>read-only GPU driver stack review</source>
-        <translation>read-only GPU sürücüsü</translation>
+        <translation>salt okunur GPU sürücüsü</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error magazine read-only</translation>
+        <translation>salt okunur boot error magazine salt okunur</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -2882,7 +2882,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
         <source>Bound recovery-host resolver into target chroot (temporary, read-only)</source>
-        <translation>Bound recovery-host resolver into Target chroot (temporary, read-only)</translation>
+        <translation>Bound recovery-host resolver into Target chroot (temporary, salt okunur)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3900"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>RPM paketi dosya doğrulama (rpm -Va – nofiledigest, read-only)</translation>
+        <translation>RPM paketi dosya doğrulama (rpm -Va – nofiledigest, salt okunur)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -8292,7 +8292,7 @@ Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya deva
     <message>
         <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
-        <translation>Loaded 0 boot menu entries read-only (no GRUB, extlinux veya GRUB mirası yapılandırıldı).</translation>
+        <translation>Loaded 0 boot menu entries salt okunur (no GRUB, extlinux veya GRUB mirası yapılandırıldı).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
@@ -8770,7 +8770,7 @@ Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya deva
     <message>
         <location filename="../src/MainWindow.cpp" line="21049"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
-        <translation>Loaded %1 running-host btrfs snapshot(s) read-only.</translation>
+        <translation>Loaded %1 running-host btrfs snapshot(s) salt okunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21050"/>
@@ -13162,7 +13162,7 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="21033"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
-        <translation>Loaded %1 snapshot(s) + %2 ev snapshot(s) read-only.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 ev snapshot(s) salt okunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21034"/>
@@ -15042,7 +15042,7 @@ Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
     <message>
         <location filename="../src/MainWindow.cpp" line="12992"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
-        <translation>%1 boot menüsü görüntüleme mevcuttur. Load Menu to list the boot menu read-only.</translation>
+        <translation>%1 boot menüsü görüntüleme mevcuttur. Load Menu to list the boot menu salt okunur.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13002"/>
@@ -15683,7 +15683,7 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
     <message>
         <location filename="../src/MainWindow.cpp" line="35098"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
-        <translation>&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; read-only tanılar ya korumalı Run Host ya da açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Debian/Ubuntu-aile onarımları onay aldıktan sonra ayrıcalıklı bir yardımcı aracılığıyla çalıştırılabilir; Host Bakım, host kimliği ve ön kontrolleri tekrar ettikten sonra aynı destekleyici aşamalara olanak sağlar.&lt;/p&gt;</translation>
+        <translation>&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; salt okunur tanılar ya korumalı Run Host ya da açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Debian/Ubuntu-aile onarımları onay aldıktan sonra ayrıcalıklı bir yardımcı aracılığıyla çalıştırılabilir; Host Bakım, host kimliği ve ön kontrolleri tekrar ettikten sonra aynı destekleyici aşamalara olanak sağlar.&lt;/p&gt;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35099"/>

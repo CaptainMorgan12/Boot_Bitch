@@ -826,7 +826,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <source>Review adapters, drivers, firmware and the live route/DNS state read-only.</source>
-        <translation>Перегляньте адаптери, драйвери, прошивку та інформаційний маршрут / DNS State Read-only.</translation>
+        <translation>Перегляньте адаптери, драйвери, прошивку та інформаційний маршрут / DNS State лише для читання.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2672"/>

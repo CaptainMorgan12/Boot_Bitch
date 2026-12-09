@@ -329,7 +329,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
         <source>read-only package state inspection</source>
-        <translation>read-only pakket state inspectie</translation>
+        <translation>alleen-lezen pakket state inspectie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2658"/>
@@ -371,7 +371,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2659"/>
         <source>read-only boot chain and unlock evidence correlation</source>
-        <translation>read-only boot chain en ontgrendel bewijs correlatie</translation>
+        <translation>alleen-lezen boot chain en ontgrendel bewijs correlatie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
@@ -501,7 +501,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2673"/>
         <source>read-only boot error journal read</source>
-        <translation>read-only boot error journal gelezen</translation>
+        <translation>alleen-lezen boot error journal gelezen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>read-only disk usage summary</source>
-        <translation>read-only disk use samenvatting</translation>
+        <translation>alleen-lezen disk use samenvatting</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2675"/>
@@ -644,7 +644,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <source>Combine every read-only diagnostic for the selected scope.</source>
-        <translation>Combineer elke read-only diagnose voor de geselecteerde scope.</translation>
+        <translation>Combineer elke alleen-lezen diagnose voor de geselecteerde scope.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Boot-stack Arch EFI alleen-lezen preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI alleen-lezen preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI reparatie read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>EFI reparatie alleen-lezen preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpine EFI-stub reparatie read-only preflight: PASS (%1, %2)</translation>
+        <translation>Alpine EFI-stub reparatie alleen-lezen preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4245,12 +4245,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4197"/>
         <source>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Host boot-stack Arch EFI alleen-lezen preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4198"/>
         <source>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host boot-stack TUXEDO UKI alleen-lezen preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4199"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Host EFI alleen-lezen preflight: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-stub alleen-lezen preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host TUXEDO UKI alleen-lezen preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -5611,7 +5611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4498"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
-        <translation>WAARSCHUWING: de read-only snapper guard kon niet over %1 worden gebonden; de chroot shell gaat verder zonder de snapshot kill-switch.</translation>
+        <translation>WAARSCHUWING: de alleen-lezen snapper guard kon niet over %1 worden gebonden; de chroot shell gaat verder zonder de snapshot kill-switch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4499"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI reparatie read-only preflight: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI reparatie alleen-lezen preflight: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>RPM pakketbestandscontrole (rpm -Va --nofiledigest, read-only)</translation>
+        <translation>RPM pakketbestandscontrole (rpm -Va --nofiledigest, alleen-lezen)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -7998,7 +7998,7 @@ Bekijk de Logs voor het resultaat.</translation>
     </message>
     <message>
         <source>Reconcile the running host or selected repair system&apos;s root with its boot artifacts from the cached read-only diagnostics: validate mapper/crypttab, rebuild the installed-kernel initramfs images, repair the detected bootloader path and regenerate its configuration, each component re-verified in this window. This is the focused recovery for a root/boot mismatch after a partial update or snapshot restore; it never deletes kernels or unrelated boot entries.</source>
-        <translation type="vanished">Vergelijk de root van de draaiende host of geselecteerde reparatiesysteem met de boot artefacten van de cache read-only diagnostics: valideren mapper/crypttab, herbouw de geïnstalleerde-kernel initramfs beelden, reparatie van de gedetecteerde bootloader pad en regenereren zijn configuratie, elk onderdeel opnieuw geverifieerd in dit venster. Dit is het gerichte herstel voor een root/boot mismatch na een gedeeltelijke update of snapshot herstel; het verwijdert nooit kernels of niet-gerelateerde boot items.</translation>
+        <translation type="vanished">Vergelijk de root van de draaiende host of geselecteerde reparatiesysteem met de boot artefacten van de cache alleen-lezen diagnostics: valideren mapper/crypttab, herbouw de geïnstalleerde-kernel initramfs beelden, reparatie van de gedetecteerde bootloader pad en regenereren zijn configuratie, elk onderdeel opnieuw geverifieerd in dit venster. Dit is het gerichte herstel voor een root/boot mismatch na een gedeeltelijke update of snapshot herstel; het verwijdert nooit kernels of niet-gerelateerde boot items.</translation>
     </message>
     <message>
         <source>When the EFI / UKI bootloader repair already ran for this system in this session, it is reused here while mapper/crypttab validation and initramfs reconciliation still run.</source>
@@ -8789,7 +8789,7 @@ Gebruik Nu herstarten om onmiddellijk opnieuw op te starten, of Later om door te
     <message>
         <location filename="../src/MainWindow.cpp" line="20795"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
-        <translation>Loading running-host btrfs snapshots read-only for %1 (%2).</translation>
+        <translation>Loading running-host btrfs snapshots alleen-lezen for %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20797"/>
@@ -8839,7 +8839,7 @@ Gebruik Nu herstarten om onmiddellijk opnieuw op te starten, of Later om door te
     <message>
         <location filename="../src/MainWindow.cpp" line="21496"/>
         <source>Snapshot %1 read-only inspection failed.</source>
-        <translation>Snapshot %1 read-only inspectie is mislukt.</translation>
+        <translation>Snapshot %1 alleen-lezen inspectie is mislukt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21884"/>
@@ -8927,7 +8927,7 @@ Maak de home-terugdraaiing op elk moment ongedaan via het tabblad Snapshots (Ann
     <message>
         <location filename="../src/MainWindow.cpp" line="22921"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
-        <translation>Voorbereiden read-only running-host rollback plan voor snapshot %1.</translation>
+        <translation>Voorbereiden alleen-lezen running-host rollback plan voor snapshot %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22935"/>
@@ -11039,7 +11039,7 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="14625"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
-        <translation>Automatisch read-only diagnostiek regenereren na reparaties of doelwijzigingen</translation>
+        <translation>Automatisch alleen-lezen diagnostiek regenereren na reparaties of doelwijzigingen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14898"/>
@@ -14945,7 +14945,7 @@ De helper uitvoer draagt HOME ROLLBACK CANCEL RECOVERY en elke kritische lijnen 
     <message>
         <location filename="../src/MainWindow.cpp" line="10996"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
-        <translation>Voer een read-only rollback preflight, dan bevorderen een schrijfbare kopie naar @.</translation>
+        <translation>Voer een alleen-lezen rollback preflight, dan bevorderen een schrijfbare kopie naar @.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11229"/>
@@ -15465,7 +15465,7 @@ In afwachting van veranderingen werden gehouden zodat u kunt opnieuw proberen. V
     <message>
         <location filename="../src/MainWindow.cpp" line="32185"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
-        <translation>Automatische read-only diagnostics regeneratie is in afwachting totdat de beheerder toestemming is actief (%1).</translation>
+        <translation>Automatische alleen-lezen diagnostics regeneratie is in afwachting totdat de beheerder toestemming is actief (%1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32193"/>
@@ -17100,7 +17100,7 @@ Er werd niets veranderd, en de oude reboot herinnering en de banner werden gewis
     <message>
         <location filename="../src/MainWindow.cpp" line="39605"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
-        <translation>Het volledige reparatieplan loopt. De read-only bestandssysteem controle pre-stage draait eerst, dan de geselecteerde reparatie stadia; de uitvoer van elke fase stroomt hier als het voltooid.</translation>
+        <translation>Het volledige reparatieplan loopt. De alleen-lezen bestandssysteem controle pre-stage draait eerst, dan de geselecteerde reparatie stadia; de uitvoer van elke fase stroomt hier als het voltooid.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39837"/>

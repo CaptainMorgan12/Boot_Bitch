@@ -324,7 +324,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
         <source>Summarize pending configuration and broken dependency state read-only.</source>
-        <translation>Summarize pending formation and broken dependency state read-only.</translation>
+        <translation>Summarize pending formation and broken dependency state للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2657"/>
@@ -382,7 +382,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
         <source>Reviews kernel files and verifies matching initramfs images through a read-only inspection.</source>
-        <translation>Reviews kernel files and verifies matching initramfs images through a read-only inspection.</translation>
+        <translation>Reviews kernel files and verifies matching initramfs images through an inspection للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2660"/>
@@ -410,7 +410,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
         <source>Review GRUB configuration and /etc/default/grub read-only.</source>
-        <translation>Review GRUB composition and /etc/default/grub read-only.</translation>
+        <translation>Review GRUB composition and /etc/default/grub للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2661"/>
@@ -512,7 +512,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
         <source>Summarizes filesystem capacity/free space for the running host or read-only repair target.</source>
-        <translation>Summarizes filesystem capacity/free space for the running host or read-only repair target.</translation>
+        <translation>Summarizes filesystem capacity/free space for the running host or repair target للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2674"/>
@@ -1767,7 +1767,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3620"/>
         <source>The selected scope has no supported file system type for a read-only check.</source>
-        <translation>The selected scope has no supported file system type for a read-only check.</translation>
+        <translation>The selected scope has no supported file system type for a check للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3623"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3890"/>
         <source>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Boot-stack Arch EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Boot-stack Arch EFI preflight للقراءة فقط: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3891"/>
@@ -2877,7 +2877,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3898"/>
         <source>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Boot-stack TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Boot-stack TUXEDO UKI preflight للقراءة فقط: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3899"/>
@@ -2993,7 +2993,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3922"/>
         <source>WARNING: could not mount target %1 from %2; the read-only diagnostic proceeds without it.</source>
-        <translation>WARNING: could not mount target %1 from %2; the read-only diagnostic proceeds without it.</translation>
+        <translation>WARNING: could not mount target %1 from %2; the diagnostic للقراءة فقط proceeds without it.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3923"/>
@@ -3815,7 +3815,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>EFI repair read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>EFI repair read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>EFI repair preflight للقراءة فقط: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
@@ -3850,7 +3850,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4117"/>
         <source>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</source>
-        <translation>Alpine EFI-stub repair read-only preflight: PASS (%1, %2)</translation>
+        <translation>Alpine EFI-stub repair preflight للقراءة فقط: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
@@ -4290,7 +4290,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4206"/>
         <source>Host EFI read-only preflight: PASS (%1, %2, id=%3)</source>
-        <translation>Host EFI read-only preflight: PASS (%1, %2, id=%3)</translation>
+        <translation>Host EFI preflight للقراءة فقط: PASS (%1, %2, id=%3)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4207"/>
@@ -4305,7 +4305,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4209"/>
         <source>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</source>
-        <translation>Host Alpine EFI-stub read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host Alpine EFI-stub preflight للقراءة فقط: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4210"/>
@@ -4656,7 +4656,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4287"/>
         <source>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</source>
-        <translation>Host TUXEDO UKI read-only preflight: PASS (%1, %2)</translation>
+        <translation>Host TUXEDO UKI preflight للقراءة فقط: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4288"/>
@@ -5496,7 +5496,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4475"/>
         <source>RPM missing-file detection: no missing package files; recording read-only dnf5 dependency-check evidence.</source>
-        <translation>RPM missing-file detection: no missing package files; recording read-only dnf5 dependency-check evidence.</translation>
+        <translation>RPM missing-file detection: no missing package files; recording dnf5 dependency-check evidence للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4476"/>
@@ -5611,7 +5611,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4498"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
-        <translation>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</translation>
+        <translation>WARNING: could not bind the snapper guard للقراءة فقط over %1; the chroot shell continues without the snapshot kill-switch.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4499"/>
@@ -5981,7 +5981,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4584"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
-        <translation>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</translation>
+        <translation>TUXEDO UKI repair preflight للقراءة فقط: PASS (%1, %2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
@@ -6151,7 +6151,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4625"/>
         <source>dnf5 dependency check (read-only evidence)</source>
-        <translation>dnf5 dependency check (read-only evidence)</translation>
+        <translation>dnf5 dependency check (evidence للقراءة فقط)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4626"/>
@@ -6388,7 +6388,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
-        <translation>التحقق من ملفات مجموعة RPM (rpm -Va --nofiledigest, read-only)</translation>
+        <translation>التحقق من ملفات مجموعة RPM (rpm -Va --nofiledigest, للقراءة فقط)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
@@ -6934,7 +6934,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4991"/>
         <source>Initramfs backend switchover evidence (read-only):</source>
-        <translation>initramfs backend exchangeover evidence (read-only):</translation>
+        <translation>initramfs backend exchangeover evidence (للقراءة فقط):</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4992"/>
@@ -8224,7 +8224,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="12212"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
-        <translation>Loading %1 UEFI firmware bootries read-only for %2 (%3).</translation>
+        <translation>Loading %1 UEFI firmware bootries للقراءة فقط for %2 (%3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12213"/>
@@ -8292,7 +8292,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="12514"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
-        <translation>Loaded 0 boot menuries read-only (no GRUB, extlinux or GRUB legacy config).</translation>
+        <translation>Loaded 0 boot menuries للقراءة فقط (no GRUB, extlinux or GRUB legacy config).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12525"/>
@@ -8770,7 +8770,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="21049"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
-        <translation>Loaded %1 running-host btrfs snapshot (s) read-only.</translation>
+        <translation>Loaded %1 running-host btrfs snapshot (s) للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21050"/>
@@ -9510,7 +9510,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="8837"/>
         <source>The read-only check reported issues.</source>
-        <translation>The read-only check reported issues.</translation>
+        <translation>The check للقراءة فقط reported issues.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3365"/>
@@ -10542,12 +10542,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13004"/>
         <source>%1 firmware entry management is available. Load Entries to list the UEFI entries read-only.</source>
-        <translation>%1 firmware entry management is available. Load Entries to list the UEFI entries read-only.</translation>
+        <translation>%1 firmware entry management is available. Load Entries to list the UEFI entries للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13028"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
-        <translation>Load the %1 UEFI firmware bootries read-only.</translation>
+        <translation>Load the %1 UEFI firmware bootries للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13029"/>
@@ -11762,7 +11762,7 @@ No snapshot was loaded and the target was not modified.</source>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
+        <translation>Loaded %1 running-host Btrfs root snapshot(s) للقراءة فقط at %2. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
 
 لم يعدل أي ملف أو ملف مضيف.</translation>
     </message>
@@ -11771,7 +11771,7 @@ No snapshot or host file was modified.</source>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 Btrfs root snapshot(s) read-only at %2. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
+        <translation>Loaded %1 Btrfs root snapshot(s) للقراءة فقط at %2. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
 
 لم يتم تعديل ملف التصوير أو الهدف</translation>
     </message>
@@ -13083,7 +13083,7 @@ No snapshot or target file was modified.</source>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
+        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) للقراءة فقط at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
 
 لم يعدل أي ملف أو ملف مضيف.</translation>
     </message>
@@ -13092,7 +13092,7 @@ No snapshot or host file was modified.</source>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
+        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) للقراءة فقط at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
 
 لم يتم تعديل ملف التصوير أو الهدف</translation>
     </message>
@@ -13101,7 +13101,7 @@ No snapshot or target file was modified.</source>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) read-only at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
+        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) للقراءة فقط at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
 
 لم يعدل أي ملف أو ملف مضيف.</translation>
     </message>
@@ -13110,7 +13110,7 @@ No snapshot or host file was modified.</source>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) read-only at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
+        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) للقراءة فقط at %3. نختار صفاً ونختار &quot;مُنتقِد&quot; أو نُقّع صفّاً مزدوجاً، للتحقّق من المُحقّقات المحددة.
 
 لم يتم تعديل ملف التصوير أو الهدف</translation>
     </message>
@@ -13119,7 +13119,7 @@ No snapshot or target file was modified.</source>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
-        <translation>Loaded %1 rollback Support(s) read-only at %2. نختار صفاً ونختار تفتيشاً مختاراً، أو صفاً مزدوجاً، من أجل التثبت الاحتياطي.
+        <translation>Loaded %1 rollback Support(s) للقراءة فقط at %2. نختار صفاً ونختار تفتيشاً مختاراً، أو صفاً مزدوجاً، من أجل التثبت الاحتياطي.
 
 لم يعدل أي ملف أو ملف مضيف.</translation>
     </message>
@@ -13128,19 +13128,19 @@ No snapshot or host file was modified.</source>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or target file was modified.</source>
-        <translation>Loaded %1 rollback Support(s) read-only at %2. نختار صفاً ونختار تفتيشاً مختاراً، أو صفاً مزدوجاً، من أجل التثبت الاحتياطي.
+        <translation>Loaded %1 rollback Support(s) للقراءة فقط at %2. نختار صفاً ونختار تفتيشاً مختاراً، أو صفاً مزدوجاً، من أجل التثبت الاحتياطي.
 
 لم يتم تعديل ملف التصوير أو الهدف</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21028"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
-        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback Support(s) read-only.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback Support(s) للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21029"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.</source>
-        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 re rollback Support(s) read-only for the selected repair target.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 re rollback Support(s) للقراءة فقط for the selected repair target.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21033"/>
@@ -13150,17 +13150,17 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21034"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.</source>
-        <translation>Loaded %1 snapshot(s) + %2 home snapshot (s) read-only for the selected repair target.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 home snapshot (s) للقراءة فقط for the selected repair target.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21039"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
-        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) read-only.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21040"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
-        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) read-only for the selected repair target.</translation>
+        <translation>Loaded %1 snapshot(s) + %2 re rollback (s) للقراءة فقط for the selected repair target.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21044"/>
@@ -14964,7 +14964,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="11710"/>
         <source>Switch between the UEFI/UKI firmware entries and the read-only boot menu.</source>
-        <translation>Switch between the UEFI/UKI firmware entries and the read-only boot menu.</translation>
+        <translation>Switch between the UEFI/UKI firmware entries and the boot menu للقراءة فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11804"/>
@@ -15440,7 +15440,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32005"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
-        <translation>All available read-only diagnostic summaries generated and cached by diagnostic.</translation>
+        <translation>All available diagnostic summaries للقراءة فقط generated and cached by diagnostic.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32006"/>
@@ -15480,7 +15480,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="32300"/>
         <source>Regenerating read-only diagnostics…</source>
-        <translation>Regenerating read-only diagnostics…</translation>
+        <translation>Regenerating diagnostics للقراءة فقط…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32338"/>
@@ -17168,7 +17168,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="40000"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
-        <translation>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. فك الملفات وتفقدها ثانية أو إصلاحها من نظام حي لا يستخدمها</translation>
+        <translation>The check للقراءة فقط found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. فك الملفات وتفقدها ثانية أو إصلاحها من نظام حي لا يستخدمها</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40021"/>
