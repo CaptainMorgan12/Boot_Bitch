@@ -3860,6 +3860,7 @@ trap 'cleanup_f6_census; cleanup_f6_verdict; cleanup_f6b; cleanup_d10' EXIT
 d10_top_root="$(mktemp -d)"
 d10_root="$d10_top_root/root"
 d10_top="$d10_top_root/top"
+d10_home_store_rel="home/.snapshots"
 
 # The shared target-scope stub environment for the enable/cancel verbs (the
 # chroot transport is the F6 prologue pattern: run_selected_chroot dispatches
@@ -3897,7 +3898,7 @@ d10_env()
     home_scope_fstab() { [[ -n "${D10_SCOPE_FSTAB:-}" ]] && printf '%s\n' "$D10_SCOPE_FSTAB"; return "${D10_SCOPE_FSTAB_RC:-1}"; }
     home_enable_fstab_file() { printf '%s\n' "$d10_root/etc/fstab"; }
     home_enable_config_file() { printf '%s\n' "$d10_root/etc/snapper/configs/home"; }
-    home_enable_store_mount_path() { printf '%s\n' "$d10_root/home/.snapshots"; }
+    home_enable_store_mount_path() { printf '%s\n' "$d10_root/$d10_home_store_rel"; }
     home_snapshot_snapper_config_ok() {
         if [[ -n "${D10_HOME_CONFIG_RC:-}" && "$D10_HOME_CONFIG_RC" != 0 ]]; then
             [[ -f "$d10_root/etc/snapper/configs/home" ]] && return 0
@@ -3922,7 +3923,7 @@ d10_env()
     snapper() {
         if [[ "${*}" == *"-c home create-config"* ]]; then
             local cfg="$d10_root/etc/snapper/configs/home"
-            mkdir -p "$(dirname -- "$cfg")" "$d10_root/home/.snapshots"
+            mkdir -p "$(dirname -- "$cfg")" "$d10_root/$d10_home_store_rel"
             {
                 printf 'SUBVOLUME="/home"\n'
                 printf 'FSTYPE="btrfs"\n'
@@ -3931,7 +3932,7 @@ d10_env()
             return "${D10_CREATE_CONFIG_RC:-0}"
         fi
         if [[ "${*}" == *"-c home create"* ]]; then
-            local store="$d10_root/home/.snapshots"
+            local store="$d10_root/$d10_home_store_rel"
             [[ -d "$d10_top/@home-snapshots" ]] && store="$d10_top/@home-snapshots"
             local max=0 next
             mkdir -p "$store"
@@ -3986,7 +3987,7 @@ grep -Fq 'SUBVOLUME="/home"' "$d10_root/etc/snapper/configs/home" \
     || { echo 'FAIL: the target home enable did not write the home config' >&2; exit 1; }
 [[ -f "$d10_top/@home-snapshots/1/info.xml" && -d "$d10_top/@home-snapshots/1/snapshot" ]] \
     || { echo 'FAIL: the target home enable did not create the sibling store with the first snapshot' >&2; exit 1; }
-[[ ! -e "$d10_root/home/.snapshots"/1 ]] \
+[[ ! -e "$d10_root/$d10_home_store_rel"/1 ]] \
     || { echo 'FAIL: the target home enable left the nested store populated' >&2; exit 1; }
 grep -Fq 'subvol=@home-snapshots' "$d10_root/etc/fstab" \
     || { echo 'FAIL: the target home enable fstab entry does not name the sibling store' >&2; exit 1; }

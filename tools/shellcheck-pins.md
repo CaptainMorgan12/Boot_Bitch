@@ -121,5 +121,5 @@ file) now reports zero findings at `-S warning` — verified file-by-file.
 
 | Finding | Sites | Triage |
 | --- | --- | --- |
-| SC2140 (`"A"B"C"`) | the D10 home-store fixture paths (5 sites) | FIXED — the mixed-quoting forms rewritten to the single-quoted-path form `"$d10_root/home/.snapshots"` (the same value, shellcheck-clean). |
+| SC2140 (`"A"B"C"`) | the D10 home-store fixture paths (5 sites) | FIXED — the mixed-quoting forms rewritten to the relative-suffix-variable form `"$d10_root/$d10_home_store_rel"` (the same value, shellcheck-clean). |
 | SC2294 (`eval "$@"`) | the d10_run/d10_cancel_run dispatch helpers (2 sites) | PINNED with the inline disable + the rationale: the fixture callers construct env-prefixed compound command strings (`'D10_HOME_FSTAB=@home; …; enable_home_snapshot_config'`) — arrays cannot carry that shell syntax, so the eval is the deliberate dispatch mechanism. |
