@@ -107,8 +107,8 @@
         <translation>수리 대상</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23131"/>
-        <location filename="../src/MainWindow.cpp" line="27302"/>
+        <location filename="../src/MainWindow.cpp" line="23157"/>
+        <location filename="../src/MainWindow.cpp" line="27329"/>
         <source>Host</source>
         <translation>호스트</translation>
     </message>
@@ -398,7 +398,7 @@
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <location filename="../src/MainWindow.cpp" line="4966"/>
         <location filename="../src/MainWindow.cpp" line="10634"/>
-        <location filename="../src/MainWindow.cpp" line="38267"/>
+        <location filename="../src/MainWindow.cpp" line="38587"/>
         <source>GRUB configuration</source>
         <translation>GRUB 구성</translation>
     </message>
@@ -442,7 +442,7 @@
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <location filename="../src/MainWindow.cpp" line="4968"/>
         <location filename="../src/MainWindow.cpp" line="10628"/>
-        <location filename="../src/MainWindow.cpp" line="38157"/>
+        <location filename="../src/MainWindow.cpp" line="38477"/>
         <source>Graphical login / display manager</source>
         <translation>그래픽 로그인 / 디스플레이 관리자</translation>
     </message>
@@ -632,7 +632,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2689"/>
         <location filename="../src/MainWindow.cpp" line="4977"/>
-        <location filename="../src/MainWindow.cpp" line="32838"/>
+        <location filename="../src/MainWindow.cpp" line="32885"/>
         <source>Full diagnostic report</source>
         <translation>가득 차있는 진단 보고</translation>
     </message>
@@ -836,7 +836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <location filename="../src/MainWindow.cpp" line="10631"/>
-        <location filename="../src/MainWindow.cpp" line="38308"/>
+        <location filename="../src/MainWindow.cpp" line="38628"/>
         <source>Num Lock at early boot stages</source>
         <translation>초기 부팅 스테이지에서 Num Lock</translation>
     </message>
@@ -6223,7 +6223,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4657"/>
-        <location filename="../src/MainWindow.cpp" line="33778"/>
+        <location filename="../src/MainWindow.cpp" line="33861"/>
         <source>Rebuild AKMS modules</source>
         <translation>AKMS 모듈 재건</translation>
     </message>
@@ -6334,7 +6334,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4681"/>
-        <location filename="../src/MainWindow.cpp" line="37974"/>
+        <location filename="../src/MainWindow.cpp" line="38294"/>
         <source>Remove orphaned kernel build support</source>
         <translation>orphaned 커널 빌드 지원 제거</translation>
     </message>
@@ -7067,19 +7067,19 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5230"/>
-        <location filename="../src/MainWindow.cpp" line="29492"/>
+        <location filename="../src/MainWindow.cpp" line="29519"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>수리 도구 %1 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5236"/>
-        <location filename="../src/MainWindow.cpp" line="29497"/>
+        <location filename="../src/MainWindow.cpp" line="29524"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>수리 도구 %1는 알 수 없거나 사용할 수 없는 진단 증거가 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5243"/>
-        <location filename="../src/MainWindow.cpp" line="29500"/>
+        <location filename="../src/MainWindow.cpp" line="29527"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>선택된 범위에 있는 수리 공구 %1를 위한 기능 증거 없음. 진단을 첫째로 실행하십시오.</translation>
     </message>
@@ -7098,7 +7098,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6840"/>
-        <location filename="../src/MainWindow.cpp" line="26104"/>
+        <location filename="../src/MainWindow.cpp" line="26131"/>
         <source>OK</source>
         <translation>확인</translation>
     </message>
@@ -7110,7 +7110,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="7618"/>
         <location filename="../src/MainWindow.cpp" line="16133"/>
-        <location filename="../src/MainWindow.cpp" line="20088"/>
+        <location filename="../src/MainWindow.cpp" line="20112"/>
         <source>Linux detected — %1</source>
         <translation>리눅스 검출 — %1</translation>
     </message>
@@ -7183,15 +7183,15 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10864"/>
-        <location filename="../src/MainWindow.cpp" line="20316"/>
-        <location filename="../src/MainWindow.cpp" line="24778"/>
+        <location filename="../src/MainWindow.cpp" line="20340"/>
+        <location filename="../src/MainWindow.cpp" line="24805"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>구부리기 롤백 : 보존 된 사전 롤백 루트는 기본 루트로 복원되므로 다음 재부팅은 원래 시스템을 시작합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10929"/>
-        <location filename="../src/MainWindow.cpp" line="20320"/>
-        <location filename="../src/MainWindow.cpp" line="24977"/>
+        <location filename="../src/MainWindow.cpp" line="20344"/>
+        <location filename="../src/MainWindow.cpp" line="25004"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
         <translation>종료 대상 롤백 : 보존 된 사전 롤백 루트는 기본 루트로 복원되므로 수리 대상은 다음 번 부츠를 시작합니다.</translation>
     </message>
@@ -7247,13 +7247,13 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11108"/>
-        <location filename="../src/MainWindow.cpp" line="23265"/>
+        <location filename="../src/MainWindow.cpp" line="23291"/>
         <source>Root</source>
         <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11109"/>
-        <location filename="../src/MainWindow.cpp" line="22427"/>
+        <location filename="../src/MainWindow.cpp" line="22452"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
@@ -7517,63 +7517,63 @@ Your reordered view was kept so you can retry. Full helper output is available i
         <translation>%1 스테이지 (s)는 정지의 앞에 변화를 보고했습니다; 그 변화는 적용되고 영향 받은 진단은 재생되었습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20228"/>
+        <location filename="../src/MainWindow.cpp" line="20252"/>
         <source>A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.</source>
         <translation>특권한 가동(Snapshot 로드 또는 진단 재생)이 아직 실행 중입니다; 완료되면 버튼이 다시 활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20571"/>
+        <location filename="../src/MainWindow.cpp" line="20595"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the running host after the confirmation prompt.</source>
         <translation>확인 프롬프트 후 실행 호스트에서 하나의 단일 유형 &apos;Boot Bitch 수동 스냅 샷&apos;을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20572"/>
+        <location filename="../src/MainWindow.cpp" line="20596"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target after the confirmation prompt.</source>
         <translation>확인 프롬프트 후 수리 대상에서 단일 타입 &apos;Boot Bitch 수동 스냅 샷&apos;을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20500"/>
-        <location filename="../src/MainWindow.cpp" line="20620"/>
+        <location filename="../src/MainWindow.cpp" line="20524"/>
+        <location filename="../src/MainWindow.cpp" line="20644"/>
         <source>Rollback undo points are recovery artifacts and cannot be deleted.</source>
         <translation>Rollback undo 점은 회복 artifacts이고 삭제될 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20621"/>
+        <location filename="../src/MainWindow.cpp" line="20645"/>
         <source>Select one or more snapshots first.</source>
         <translation>하나 이상의 스냅샷을 먼저 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20629"/>
+        <location filename="../src/MainWindow.cpp" line="20653"/>
         <source>Delete %1 snapshot(s)…</source>
         <translation>%1 스냅샷 삭제(s)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21044"/>
+        <location filename="../src/MainWindow.cpp" line="21068"/>
         <source>Snapshot inventory failed: %1</source>
         <translation>스냅 샷 재고 실패 : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21052"/>
+        <location filename="../src/MainWindow.cpp" line="21076"/>
         <source>Btrfs snapshot inventory failed: %1</source>
         <translation>btrfs 스냅 샷 재고 실패 : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21275"/>
+        <location filename="../src/MainWindow.cpp" line="21299"/>
         <source>Resolve the staged target rollback state</source>
         <translation>준비된 대상 롤백 상태 해결</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21316"/>
+        <location filename="../src/MainWindow.cpp" line="21340"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
         <translation>Re-resolved Repair-target rollback for %1: snapshot %2는 다음 루트로 진행되며 보존되지 않은 지점은 %3입니다. 준비된 배너와 취소는 복원됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21849"/>
+        <location filename="../src/MainWindow.cpp" line="21873"/>
         <source>The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.</source>
         <translation>snapshot %1의 자동 검사는 완료하지 않았습니다; 재시험에 선정된 검사를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22200"/>
+        <location filename="../src/MainWindow.cpp" line="22225"/>
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7582,7 +7582,7 @@ Review the Logs for the outcome.</source>
 결과에 대한 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23311"/>
+        <location filename="../src/MainWindow.cpp" line="23338"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7591,230 +7591,230 @@ Review the Logs for the outcome.</source>
 결과에 대한 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23648"/>
+        <location filename="../src/MainWindow.cpp" line="23675"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>새로운 스냅 샷은 재로드 된 재고로 식별 할 수 없습니다. 스냅 샷 목록에서 선택하고 선택한 Inspect를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23649"/>
+        <location filename="../src/MainWindow.cpp" line="23676"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>새로운 스냅 샷의 자동 검사가 완료되지 않았습니다. 스냅 샷 목록에서 선택하고 선택된 검사를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22155"/>
+        <location filename="../src/MainWindow.cpp" line="22179"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
         <translation>Snapshot %1는 이미 롤백을 위해 준비됩니다. - 동작이나 변경이 필요하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22169"/>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Snapshot rollback</source>
         <translation>Snapshot 롤백</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22173"/>
+        <location filename="../src/MainWindow.cpp" line="22197"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>거래 롤백 계획은 준비됩니다. 이 플랜은 다음과 같습니다. 확인 프롬프트는 변경되기 전에이 창에 응답됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22198"/>
+        <location filename="../src/MainWindow.cpp" line="22223"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
         <translation>rollback preflight 실패; 대상 데이터가 변경되지 않았습니다. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22300"/>
+        <location filename="../src/MainWindow.cpp" line="22325"/>
         <source>Snapshot %1 rollback was declined at the confirmation prompt; no target data was changed.</source>
         <translation>Snapshot %1 롤백은 확인 프롬프트에서 감소했습니다. 대상 데이터가 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22302"/>
+        <location filename="../src/MainWindow.cpp" line="22327"/>
         <source>Snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Snapshot 롤백 건너뛰기 — 확인이 쇠퇴 또는 만료되었습니다; 변경이 이루어지지 않았습니다. 이 창을 계속 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22340"/>
+        <location filename="../src/MainWindow.cpp" line="22365"/>
         <source>Snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Snapshot %1 rollback은 mutation intent가 설정 한 후 귀하의 요청에 중단되었습니다. 영향을받은 캐시 진단은 유효하지 않았으며 스냅 샷 재고가 정리되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22343"/>
+        <location filename="../src/MainWindow.cpp" line="22368"/>
         <source>Snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot %1 rollback은 변경 전 취소되었습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22347"/>
+        <location filename="../src/MainWindow.cpp" line="22372"/>
         <source>Snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Snapshot 롤백 취소. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22349"/>
+        <location filename="../src/MainWindow.cpp" line="22374"/>
         <source>Snapshot rollback stopped at your request.</source>
         <translation>Snapshot 롤백은 귀하의 요청에 달려 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22350"/>
+        <location filename="../src/MainWindow.cpp" line="22375"/>
         <source>Snapshot rollback cancelled</source>
         <translation>Snapshot 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22352"/>
+        <location filename="../src/MainWindow.cpp" line="22377"/>
         <source>The snapshot rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>스냅 샷 롤백은 뮤테이션이 시작된 후 귀하의 요청에 중단되었습니다. 영향을받은 캐시 된 진단은 무효화되었고 자동으로 재생됩니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22353"/>
+        <location filename="../src/MainWindow.cpp" line="22378"/>
         <source>The snapshot rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>snapshot rollback은 변경하기 전에 요청에서 중지되었습니다. 수정되지 않았습니다; 스냅 샷 재고 및 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22383"/>
+        <location filename="../src/MainWindow.cpp" line="22408"/>
         <source>The snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>스냅 샷 롤백은 성공적으로 완료되지 않았습니다. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22796"/>
-        <location filename="../src/MainWindow.cpp" line="22839"/>
+        <location filename="../src/MainWindow.cpp" line="22822"/>
+        <location filename="../src/MainWindow.cpp" line="22865"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>수동 스냅 샷은 확인 후 실행 호스트에 만들 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22797"/>
-        <location filename="../src/MainWindow.cpp" line="22840"/>
+        <location filename="../src/MainWindow.cpp" line="22823"/>
+        <location filename="../src/MainWindow.cpp" line="22866"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>수동 스냅 샷은 확인 후 수리 대상에 만들 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22856"/>
+        <location filename="../src/MainWindow.cpp" line="22882"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>run-host 스냅 샷 생성은 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22857"/>
+        <location filename="../src/MainWindow.cpp" line="22883"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>Snapshot 생성은 선택한 대상에 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23280"/>
+        <location filename="../src/MainWindow.cpp" line="23306"/>
         <source>Running-host snapshot rollback</source>
         <translation>실행 호스트 스냅 샷 롤백</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23284"/>
+        <location filename="../src/MainWindow.cpp" line="23310"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>실행 호스트 롤백 계획이 준비됩니다. 이 플랜은 다음과 같습니다. 확인 프롬프트는 변경되기 전에이 창에 응답됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23309"/>
+        <location filename="../src/MainWindow.cpp" line="23336"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>run-host rollback preflight failed; 호스트 데이터가 변경되지 않았습니다. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23383"/>
+        <location filename="../src/MainWindow.cpp" line="23410"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>실행 호스트 롤백 준비된. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23407"/>
+        <location filename="../src/MainWindow.cpp" line="23434"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>실행 호스트 스냅 샷 %1 롤백은 확인 프롬프트에서 감소했다; 호스트 데이터가 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23409"/>
+        <location filename="../src/MainWindow.cpp" line="23436"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>run-host rollback Skipped - 확인이 쇠퇴 또는 만료되었습니다. 변경이 이루어지지 않았습니다. 이 창을 계속 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23447"/>
+        <location filename="../src/MainWindow.cpp" line="23474"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>실행 호스트 스냅 샷 %1 롤백은 mutation intent가 설정 한 후 귀하의 요청에 중단되었습니다. 영향을받는 캐시 호스트 진단이 유효하지 않았고 스냅 샷 재고가 명확했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23450"/>
+        <location filename="../src/MainWindow.cpp" line="23477"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>실행 호스트 스냅 샷 %1 롤백은 변경 전에 취소되었습니다. 아무것도 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23454"/>
+        <location filename="../src/MainWindow.cpp" line="23481"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>run-host 롤백 취소. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23456"/>
+        <location filename="../src/MainWindow.cpp" line="23483"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>run-host 롤백은 귀하의 요청에 달려 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23457"/>
+        <location filename="../src/MainWindow.cpp" line="23484"/>
         <source>Running-host rollback cancelled</source>
         <translation>Run-host 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23459"/>
+        <location filename="../src/MainWindow.cpp" line="23486"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>실행 호스트 롤백은 mutation이 시작된 후 요청에서 중지되었습니다. 영향을받은 캐시 호스트 진단이 유효하지 않았고 자동으로 재생됩니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23460"/>
+        <location filename="../src/MainWindow.cpp" line="23487"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>run-host rollback은 변경 전에 요청에서 중지되었습니다. 수정되지 않았습니다; 스냅 샷 재고 및 캐시 된 호스트 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23491"/>
+        <location filename="../src/MainWindow.cpp" line="23518"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>실행 호스트 롤백은 성공적으로 완료하지 않았다. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23517"/>
-        <location filename="../src/MainWindow.cpp" line="23522"/>
+        <location filename="../src/MainWindow.cpp" line="23544"/>
+        <location filename="../src/MainWindow.cpp" line="23549"/>
         <source>Snapshot creation unavailable</source>
         <translation>Snapshot 생성 사용 가능</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23532"/>
+        <location filename="../src/MainWindow.cpp" line="23559"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>실행 호스트에서 수동 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23535"/>
+        <location filename="../src/MainWindow.cpp" line="23562"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>수리 대상에서 수동 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23542"/>
+        <location filename="../src/MainWindow.cpp" line="23569"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>실행 호스트 %1 (%2)에서 하나의 단일 타입 &apos;Boot Bitch 수동 스냅 샷 만들기.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23547"/>
+        <location filename="../src/MainWindow.cpp" line="23574"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>수리 대상 %1 (%2)에서 하나의 단일 타입 &apos;Boot Bitch 수동 스냅 샷 만들기.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23559"/>
+        <location filename="../src/MainWindow.cpp" line="23586"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>실행 호스트에서 수동 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23562"/>
+        <location filename="../src/MainWindow.cpp" line="23589"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>수리 대상에서 수동 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23667"/>
+        <location filename="../src/MainWindow.cpp" line="23694"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>수동 스냅 샷 생성은 확인 프롬프트에서 감소했다; 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23726"/>
+        <location filename="../src/MainWindow.cpp" line="23753"/>
         <source>The manual snapshot creation failed.</source>
         <translation>수동 스냅 샷 생성 실패.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23728"/>
+        <location filename="../src/MainWindow.cpp" line="23755"/>
         <source>Snapshot creation failed</source>
         <translation>Snapshot 생성 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24736"/>
+        <location filename="../src/MainWindow.cpp" line="24763"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>준비된 /home 롤백은 이미 취소되었습니다 — 실행 중인 /home이 다시 정규 /home 서브볼륨이며 대기 중인 항목이 없습니다. 취소하면 이 오래된 알림이 지워집니다.</translation>
     </message>
@@ -7827,7 +7827,7 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">/home 스냅샷 롤백이 준비되었습니다 — %1은 다음 재부팅 시 적용됩니다 (이전 /home 서브볼륨은 실행 취소 지점으로 유지됩니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24881"/>
+        <location filename="../src/MainWindow.cpp" line="24908"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>새로 고침된 실행 호스트 스냅샷 증거는 준비된 롤백이 이미 반전되었음을 증명했습니다. 오래된 재부팅 알림 및 배너가 지워졌습니다.</translation>
     </message>
@@ -7836,143 +7836,143 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">새로 고침된 실행 호스트 스냅샷 증거는 준비된 홈 롤백이 이미 반전되었음을 증명했습니다. 오래된 홈 롤백 알림, 배너 및 준비된 기록이 지워졌습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25729"/>
+        <location filename="../src/MainWindow.cpp" line="25756"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>준비된 run-host /home rollback가 감지되지 않았습니다. 변경되지 않았고 오래된 home-rollback 알림 및 배너가 지워졌습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25810"/>
+        <location filename="../src/MainWindow.cpp" line="25837"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>준비된 repair-target /home rollback가 감지되지 않았습니다. 변경되지 않았고 오래된 home-rollback 배너가 지워졌습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27264"/>
+        <location filename="../src/MainWindow.cpp" line="27291"/>
         <source>Installed</source>
         <translation>설치하기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27656"/>
-        <location filename="../src/MainWindow.cpp" line="27698"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
+        <location filename="../src/MainWindow.cpp" line="27725"/>
         <source>Enable snapshot configuration</source>
         <translation>Enable snapshot 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27660"/>
+        <location filename="../src/MainWindow.cpp" line="27687"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>실행 호스트에 스냅 샷 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27671"/>
-        <location filename="../src/MainWindow.cpp" line="27682"/>
-        <location filename="../src/MainWindow.cpp" line="27713"/>
-        <location filename="../src/MainWindow.cpp" line="27724"/>
+        <location filename="../src/MainWindow.cpp" line="27698"/>
+        <location filename="../src/MainWindow.cpp" line="27709"/>
+        <location filename="../src/MainWindow.cpp" line="27740"/>
+        <location filename="../src/MainWindow.cpp" line="27751"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Enable snapshot 설정 출력
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27673"/>
-        <location filename="../src/MainWindow.cpp" line="27715"/>
+        <location filename="../src/MainWindow.cpp" line="27700"/>
+        <location filename="../src/MainWindow.cpp" line="27742"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Enable snapshot 구성 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27674"/>
-        <location filename="../src/MainWindow.cpp" line="27716"/>
+        <location filename="../src/MainWindow.cpp" line="27701"/>
+        <location filename="../src/MainWindow.cpp" line="27743"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>guarded snapshot 구성 생성 실패. Logs에서 캡처 된 헬퍼 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27702"/>
+        <location filename="../src/MainWindow.cpp" line="27729"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>수리 대상의 스냅 샷 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27760"/>
+        <location filename="../src/MainWindow.cpp" line="27787"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>스냅 샷 구성이 감소되었습니다; 달리는 호스트에 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27761"/>
+        <location filename="../src/MainWindow.cpp" line="27788"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>스냅 샷 구성이 감소되었습니다. 수리 대상에서 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27767"/>
+        <location filename="../src/MainWindow.cpp" line="27794"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper 루트 구성은 이미 실행 호스트에 존재합니다. 변경 사항이 없습니다. 기능 증거는 재 제공하므로 Boot 기능 행은 현재 상태를 반영합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27768"/>
+        <location filename="../src/MainWindow.cpp" line="27795"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper 루트 구성은 이미 수리 대상에 존재합니다. 변경 사항이 없습니다. 기능 증거는 재 제공하므로 Boot 기능 행은 현재 상태를 반영합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27951"/>
-        <location filename="../src/MainWindow.cpp" line="27960"/>
+        <location filename="../src/MainWindow.cpp" line="27978"/>
+        <location filename="../src/MainWindow.cpp" line="27987"/>
         <source>Enable</source>
         <translation>사용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29805"/>
+        <location filename="../src/MainWindow.cpp" line="29832"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI 툴링</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29807"/>
+        <location filename="../src/MainWindow.cpp" line="29834"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI 빌더</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29809"/>
-        <location filename="../src/MainWindow.cpp" line="29827"/>
+        <location filename="../src/MainWindow.cpp" line="29836"/>
+        <location filename="../src/MainWindow.cpp" line="29854"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB 설치 도구</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29811"/>
-        <location filename="../src/MainWindow.cpp" line="29831"/>
+        <location filename="../src/MainWindow.cpp" line="29838"/>
+        <location filename="../src/MainWindow.cpp" line="29858"/>
         <source>GRUB configuration tooling</source>
         <translation>GRUB 구성 툴링</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29819"/>
+        <location filename="../src/MainWindow.cpp" line="29846"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29821"/>
+        <location filename="../src/MainWindow.cpp" line="29848"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29823"/>
+        <location filename="../src/MainWindow.cpp" line="29850"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29825"/>
+        <location filename="../src/MainWindow.cpp" line="29852"/>
         <source>initramfs-tools</source>
         <translation>initramfs 공구</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29829"/>
+        <location filename="../src/MainWindow.cpp" line="29856"/>
         <source>boot-stack prerequisite</source>
         <translation>bootstack prerequisite의</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29862"/>
+        <location filename="../src/MainWindow.cpp" line="29889"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Missing %1 : 부팅 기능 테이블에서 일치하는 패키지 (s) %2를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29869"/>
+        <location filename="../src/MainWindow.cpp" line="29896"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Missing %1 : 부팅 기능 테이블에서 일치하는 패키지를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30733"/>
+        <location filename="../src/MainWindow.cpp" line="30760"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>— 계획은 귀하의 요청에 중지되었습니다; 정지가 적용되기 전에 변경된 스테이지.</translation>
     </message>
@@ -7981,12 +7981,12 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">증거 기반 세션으로 그래픽 로그인을 복구합니다: 기본 로그인 관리자를 복원하거나(설치된 패키지의 증거에서 파생, 하드코딩된 매핑 아님) 전환을 명시하는 확인 뒤에 다른 관리자로 전환하며, 각 단계는 여기에서 재검증됩니다. 부팅이 디스크 잠금 해제 프롬프트를 기대하면 콘솔 라우팅도 복구되어 프롬프트가 화면에 계속 표시되며, 도우미는 스스로 그래픽 세션을 시작하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38166"/>
+        <location filename="../src/MainWindow.cpp" line="38486"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>감지된 백엔드 GDM(Fedora 명명): 구성은 /etc/gdm/custom.conf에 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38169"/>
+        <location filename="../src/MainWindow.cpp" line="38489"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>감지된 백엔드 GDM3: 구성은 /etc/gdm3/daemon.conf에 있습니다.</translation>
     </message>
@@ -7995,52 +7995,52 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">OpenRC에서는 기본 런레벨 심링크가 관리자를 시작하지 않고 복원됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38194"/>
+        <location filename="../src/MainWindow.cpp" line="38514"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>GPU 드라이버를 복구하는 증거 구동 대화형 세션을 걸어; 메뉴는 진단 증거에 적응, 각 보호 스테이지는 다음 옵션 전에이 창에서 다시 검증, 하나의 부팅 nomodeset fallback 깨진 드라이버에 도달 콘솔을 유지.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38204"/>
+        <location filename="../src/MainWindow.cpp" line="38524"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>키보드, 마우스 및 터치패드 입력을 고치는 증거 중심 상호 작용하는 회의를 걸으십시오; 메뉴는 진단 증거에 적응하고, 각 활동은 다음 선택권의 앞에 이 창에서 재확인되고, 감시된 스테이지 덮개 운전사, 단위, 펌웨어, blacklists, 숨겨지은 fallback 및 initramfs 키보드 단위.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38215"/>
+        <location filename="../src/MainWindow.cpp" line="38535"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>네트워크 스택을 복구하는 증거 중심 대화형 세션을 걸어; 메뉴는 진단 증거에 적응, 각 작업은 다음 옵션 전에이 창에서 재 검증, 감시 스테이지 커버 드라이버, 모듈, 펌웨어, 블랙리스트, initramfs NIC 모듈, 주소링, 경로 및 DNS. 라이브 연결 변경은 기본 경로 유지 인터페이스를 터치하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38237"/>
+        <location filename="../src/MainWindow.cpp" line="38557"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>감지된 백엔드의 보호된 설치 프로그램 또는 공급업체 빌더로 부팅 경로를 복구하여 검증된 기본 로더 항목 하나를 복원하고 다른 ESP의 펌웨어 항목과 BootOrder를 보존합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38240"/>
+        <location filename="../src/MainWindow.cpp" line="38560"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>공급업체 UKI(예: TUXEDO TUX.EFI 빌더): 공식 빌더를 통해 다시 빌드되거나 다시 등록됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38243"/>
+        <location filename="../src/MainWindow.cpp" line="38563"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: BIOS 레이아웃에서 부팅 코드를 복구하며 /boot/grub2/grub.cfg와 BLS 항목은 그대로 둡니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38246"/>
+        <location filename="../src/MainWindow.cpp" line="38566"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: 구성과 부팅 코드를 통해 복구되며 EFI를 통해서는 절대 복구되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38249"/>
+        <location filename="../src/MainWindow.cpp" line="38569"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: 검증된 ESP에서 보호된 grub-install을 사용하며, 설치 프로그램이 파일만 쓸 경우 검증된 공급업체 로더 항목 하나를 복원합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38254"/>
+        <location filename="../src/MainWindow.cpp" line="38574"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>실패한 설치는 ESP 백업을 복원하며, 다른 디스크의 무관한 항목은 절대 제거되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38286"/>
+        <location filename="../src/MainWindow.cpp" line="38606"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>실행 호스트 또는 선택된 수리 시스템의 루트, /boot, ESP 및 /home 파일 시스템 읽기 전용 먼저, 그런 다음 감지 된 기본 검사 도구로 오류를보고하는 장치 만 수리, 각 결과가이 창에서 다시보고. 오프라인 수리는 여전히 마운트 된 파일 시스템을 거부하며, 실행 호스트 루트는 오프라인을 수리하지 않으며 지원되지 않은 파일 시스템은 추측보다 오히려보고됩니다.</translation>
     </message>
@@ -8057,30 +8057,30 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">화면에 대한 법정 증거로 누락 된 집 수리를 통해 걸어 : 홈 디렉토리가 누락 된 각 계정은 올바른 소유권을 가진 범위의 골격 템플릿에서 다시 생성하거나 입증 된 백업 소스에서 복구 (집 스냅 샷 또는 롤백 undo point) 한 존재 때. 아무것도 만들거나 복사 할 때까지 정확한 변경을 확인하고 Boot Bitch 롤백은 블라인드 재 작성 대신 홈 롤백으로 증거.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38328"/>
+        <location filename="../src/MainWindow.cpp" line="38648"/>
         <source>Repair Missing Homes</source>
         <translation>수리 미스 홈</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38467"/>
+        <location filename="../src/MainWindow.cpp" line="38813"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>재조정을 통해 마운트책하거나 누락 된 사용자 가정을 복구.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24461"/>
-        <location filename="../src/MainWindow.cpp" line="39935"/>
+        <location filename="../src/MainWindow.cpp" line="24488"/>
+        <location filename="../src/MainWindow.cpp" line="40281"/>
         <source>Reboot required</source>
         <translation>관련 상품</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24462"/>
-        <location filename="../src/MainWindow.cpp" line="39936"/>
+        <location filename="../src/MainWindow.cpp" line="24489"/>
+        <location filename="../src/MainWindow.cpp" line="40282"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>완료된 변경에 필요한 재부팅 효과.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24463"/>
-        <location filename="../src/MainWindow.cpp" line="39937"/>
+        <location filename="../src/MainWindow.cpp" line="24490"/>
+        <location filename="../src/MainWindow.cpp" line="40283"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8093,27 +8093,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 지금 재부팅하려면 「지금 재부팅」을, 작업을 계속하고 수동으로 재부팅하려면 「나중에」를 사용하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40317"/>
+        <location filename="../src/MainWindow.cpp" line="40663"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>사용자 계정 복구 거부 : %1 진단을 먼저 실행 (현금 환경 증거 없음).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40319"/>
+        <location filename="../src/MainWindow.cpp" line="40665"/>
         <source>User accounts repair unavailable</source>
         <translation>사용자 계정 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40319"/>
+        <location filename="../src/MainWindow.cpp" line="40665"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>사용자 계정 복구를 시작하기 전에 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40485"/>
+        <location filename="../src/MainWindow.cpp" line="40837"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>실패로 끝나는 가득 차있는 수리 계획. Logs의 per-stage result (%1)를 검토한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40487"/>
+        <location filename="../src/MainWindow.cpp" line="40839"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>완성되는 가득 차있는 수리 계획. Logs의 per-stage result (%1)를 검토한 다음이 창을 닫습니다.</translation>
     </message>
@@ -8127,7 +8127,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="10928"/>
         <location filename="../src/MainWindow.cpp" line="14015"/>
         <location filename="../src/MainWindow.cpp" line="17496"/>
-        <location filename="../src/MainWindow.cpp" line="19392"/>
+        <location filename="../src/MainWindow.cpp" line="19411"/>
         <source>Cancel</source>
         <translation>취소</translation>
     </message>
@@ -8138,8 +8138,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8792"/>
-        <location filename="../src/MainWindow.cpp" line="37382"/>
-        <location filename="../src/MainWindow.cpp" line="40897"/>
+        <location filename="../src/MainWindow.cpp" line="37465"/>
+        <location filename="../src/MainWindow.cpp" line="41249"/>
         <source>Repair file system errors</source>
         <translation>수리 파일 시스템 오류</translation>
     </message>
@@ -8188,7 +8188,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9249"/>
-        <location filename="../src/MainWindow.cpp" line="23239"/>
+        <location filename="../src/MainWindow.cpp" line="23265"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>UEFI 펌웨어 부팅 항목을 관리하고 부팅 메뉴를 볼 수 있습니다.</translation>
     </message>
@@ -8199,7 +8199,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9251"/>
-        <location filename="../src/MainWindow.cpp" line="23242"/>
+        <location filename="../src/MainWindow.cpp" line="23268"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>검사 및 롤 다시 Btrfs 루트 스냅 샷.</translation>
     </message>
@@ -8262,8 +8262,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10629"/>
-        <location filename="../src/MainWindow.cpp" line="38190"/>
-        <location filename="../src/MainWindow.cpp" line="40222"/>
+        <location filename="../src/MainWindow.cpp" line="38510"/>
+        <location filename="../src/MainWindow.cpp" line="40568"/>
         <source>GPU driver repair</source>
         <translation>GPU 드라이버 수리</translation>
     </message>
@@ -8282,8 +8282,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="12371"/>
         <location filename="../src/MainWindow.cpp" line="12410"/>
         <location filename="../src/MainWindow.cpp" line="12592"/>
-        <location filename="../src/MainWindow.cpp" line="28577"/>
-        <location filename="../src/MainWindow.cpp" line="28589"/>
+        <location filename="../src/MainWindow.cpp" line="28604"/>
+        <location filename="../src/MainWindow.cpp" line="28616"/>
         <source>running-host</source>
         <translation>공유하기</translation>
     </message>
@@ -8361,7 +8361,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>%1 (%2)에 특화된 펌웨어 부팅 항목 변경 시작</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31267"/>
+        <location filename="../src/MainWindow.cpp" line="31294"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>펌웨어 부팅 항목은 Save action에 의해 변경되었습니다. Stale는 진단 단면도를 시동했습니다: %1. 다음 수리 전에 자동으로 재생됩니다.</translation>
     </message>
@@ -8372,8 +8372,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10637"/>
-        <location filename="../src/MainWindow.cpp" line="38324"/>
-        <location filename="../src/MainWindow.cpp" line="40330"/>
+        <location filename="../src/MainWindow.cpp" line="38644"/>
+        <location filename="../src/MainWindow.cpp" line="40676"/>
         <source>Missing home repair</source>
         <translation>홈 수리</translation>
     </message>
@@ -8385,15 +8385,15 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10870"/>
-        <location filename="../src/MainWindow.cpp" line="20318"/>
-        <location filename="../src/MainWindow.cpp" line="24777"/>
+        <location filename="../src/MainWindow.cpp" line="20342"/>
+        <location filename="../src/MainWindow.cpp" line="24804"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
         <translation>종료되지 않은 /home 롤백 : 보존 된 사전 롤백 홈 subvolume는 /home로 반환, 그래서 다음 재부팅은 원래 집을 시작합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10938"/>
-        <location filename="../src/MainWindow.cpp" line="20322"/>
-        <location filename="../src/MainWindow.cpp" line="24976"/>
+        <location filename="../src/MainWindow.cpp" line="20346"/>
+        <location filename="../src/MainWindow.cpp" line="25003"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
         <translation>종료 대상 /home rollback: 보존된 사전 롤백 홈 subvolume 반환으로 /home, 그래서 수리 대상 시작 원래 집 다음 시간 부츠.</translation>
     </message>
@@ -8430,8 +8430,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13976"/>
-        <location filename="../src/MainWindow.cpp" line="26739"/>
         <location filename="../src/MainWindow.cpp" line="26766"/>
+        <location filename="../src/MainWindow.cpp" line="26793"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>선택된 수리 시스템 내부의 명령을 root(sudo가 필요하지 않음)로 실행합니다. 명령은 신선한 루트에서 한 번에 실행됩니다. 명령이 질문을 할 때, 출력 창에서 인라인으로 나타나며 출력 아래 응답 줄에 응답합니다. 취소 (또는 답을 빈 상태로 남겨) 명령을 중지합니다. dnf 업데이트 -y 또는 apt-get -y 업그레이드와 같은 비동기적인 플래그는 무인 상태 실행을 위해 권장됩니다. 출력은 이 창에서 유지되고 응용 프로그램 로그에서.</translation>
     </message>
@@ -8442,8 +8442,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14193"/>
-        <location filename="../src/MainWindow.cpp" line="25898"/>
-        <location filename="../src/MainWindow.cpp" line="25976"/>
+        <location filename="../src/MainWindow.cpp" line="25925"/>
+        <location filename="../src/MainWindow.cpp" line="26003"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>수리된 시스템의 폴더를 읽기 전용으로 찾아보고 선택한 폴더를 지정합니다.</translation>
     </message>
@@ -8531,7 +8531,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
-        <location filename="../src/MainWindow.cpp" line="39599"/>
+        <location filename="../src/MainWindow.cpp" line="39945"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>특권한 돕는 진단 마운트출을 반환하지 않습니다.</translation>
     </message>
@@ -8542,12 +8542,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16043"/>
-        <location filename="../src/MainWindow.cpp" line="30988"/>
-        <location filename="../src/MainWindow.cpp" line="30999"/>
-        <location filename="../src/MainWindow.cpp" line="31169"/>
-        <location filename="../src/MainWindow.cpp" line="40534"/>
-        <location filename="../src/MainWindow.cpp" line="40847"/>
-        <location filename="../src/MainWindow.cpp" line="41043"/>
+        <location filename="../src/MainWindow.cpp" line="31015"/>
+        <location filename="../src/MainWindow.cpp" line="31026"/>
+        <location filename="../src/MainWindow.cpp" line="31196"/>
+        <location filename="../src/MainWindow.cpp" line="40886"/>
+        <location filename="../src/MainWindow.cpp" line="41199"/>
+        <location filename="../src/MainWindow.cpp" line="41395"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>시스템 변경이 감지되지 않았습니다. 캐시 된 진단은 유효하다.</translation>
     </message>
@@ -8623,255 +8623,255 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>계속 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19232"/>
-        <location filename="../src/MainWindow.cpp" line="19521"/>
+        <location filename="../src/MainWindow.cpp" line="19237"/>
+        <location filename="../src/MainWindow.cpp" line="19540"/>
         <source>The privileged operation was stopped at your request. Review the output before closing; the affected cached diagnostic sections were invalidated.</source>
         <translation>특권 작업은 요청에 따라 중단되었습니다. 닫기 전에 출력을 검토; 영향을받은 캐시 된 진단 섹션은 유효하지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19476"/>
+        <location filename="../src/MainWindow.cpp" line="19495"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
         <translation>읽기 전용 진단 &apos;%1&apos;는 응용 프로그램이 닫히기 때문에 중지되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19485"/>
+        <location filename="../src/MainWindow.cpp" line="19504"/>
         <source>%1: aborted because the application is closing.</source>
         <translation>%1: 신청이 닫기 때문에 낙관.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19503"/>
+        <location filename="../src/MainWindow.cpp" line="19522"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted mid-run: some of its changes may already have been applied. The affected cached diagnostic sections were invalidated; run the diagnostics again before retrying any repair.</source>
         <translation>권한 작업 &apos;%1&apos; 귀하의 요청에 중지되었습니다. 그것은 낙관 된 중간 실행이었다: 그것의 변경의 일부는 이미 적용 될 수있다. 영향을받은 캐시 진단 섹션이 유효했습니다. 복구 전에 진단을 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19517"/>
+        <location filename="../src/MainWindow.cpp" line="19536"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
         <translation>%1 : 사용자 중간 실행 (helper Exit code %2); 스테이지가 변경을보고했기 때문에 영향을받은 진단 섹션이 잘못되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19578"/>
-        <location filename="../src/MainWindow.cpp" line="31215"/>
+        <location filename="../src/MainWindow.cpp" line="19597"/>
+        <location filename="../src/MainWindow.cpp" line="31242"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>취소된 수리는 abort 전에 변경 사항을 보고했습니다. Stale는 진단 단면도를 시동했습니다: %1. 다음 수리 전에 자동으로 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19586"/>
+        <location filename="../src/MainWindow.cpp" line="19605"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); no stage reported a change before the stop, so cached diagnostics were kept.</source>
         <translation>%1: 사용자 중간에 의해 중지 (작동자 출구 부호 %2); 정지의 앞에 변화 보고해, 그래서 시동된 진단은 지켜졌습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19607"/>
+        <location filename="../src/MainWindow.cpp" line="19626"/>
         <source>%1: the privileged helper did not return a protocol DONE record; treating the request as failed.</source>
         <translation>%1: 특권한 도우미는 프로토콜 DONE 레코드를 반환하지 않았다; 실패로 요청을 대우.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19615"/>
+        <location filename="../src/MainWindow.cpp" line="19634"/>
         <source>%1 finished with exit code %2 (success).</source>
         <translation>%1 종료 코드 %2 (교육) 완료.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19616"/>
+        <location filename="../src/MainWindow.cpp" line="19635"/>
         <source>%1 finished with exit code %2 (error).</source>
         <translation>%1 종료 코드 %2 완료 (오류).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19655"/>
+        <location filename="../src/MainWindow.cpp" line="19679"/>
         <source>Retained protocol status lines (the earlier output was truncated for the log):</source>
         <translation>Retained 프로토콜 상태 줄 (이전 출력은 로그에 대해 truncated):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19698"/>
+        <location filename="../src/MainWindow.cpp" line="19722"/>
         <source>Unlocking the LUKS target — queued behind the running operation</source>
         <translation>LUKS 대상 잠금 해제 — 실행 작업 뒤에 누락</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19896"/>
+        <location filename="../src/MainWindow.cpp" line="19920"/>
         <source>Starting privileged LUKS unlock for %1 on %2. Passphrase is not logged.</source>
         <translation>%2에서 %1에 대한 권한 있는 LUKS 잠금 해제를 시작합니다. 암호는 기록되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19927"/>
+        <location filename="../src/MainWindow.cpp" line="19951"/>
         <source>LUKS passphrase was not accepted for %1; offering retry without re-authorizing the administrator session.</source>
         <translation>LUKS passphrase는 %1를 위해 허용되지 않았습니다; 관리자 세션을 재조립하지 않고 재조치를 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19932"/>
+        <location filename="../src/MainWindow.cpp" line="19956"/>
         <source>Try Again</source>
         <translation>다시 시도</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19939"/>
+        <location filename="../src/MainWindow.cpp" line="19963"/>
         <source>LUKS unlock did not complete for %1.</source>
         <translation>LUKS 잠금 해제 %1에 대 한 완료 하지 않았다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19945"/>
+        <location filename="../src/MainWindow.cpp" line="19969"/>
         <source>LUKS volume unlocked for %1; refreshing device topology.</source>
         <translation>%1를 위해 자물쇠로 여는 LUKS 양; 상쾌한 장치 topology.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20391"/>
-        <location filename="../src/MainWindow.cpp" line="20434"/>
+        <location filename="../src/MainWindow.cpp" line="20415"/>
+        <location filename="../src/MainWindow.cpp" line="20458"/>
         <source>Select a home snapshot row first.</source>
         <translation>홈 스냅 샷 행을 먼저 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20400"/>
+        <location filename="../src/MainWindow.cpp" line="20424"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
         <translation>/home 롤백 계획을 검증하고 /home subvolume를 선택한 홈 스냅 샷으로 교환하고 다음 재부팅을 진행합니다. 부팅 스택과 루트는 결코 터치되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20401"/>
+        <location filename="../src/MainWindow.cpp" line="20425"/>
         <source>Validate a /home rollback plan and swap the repair target&apos;s /home subvolume to the selected home snapshot. The boot stack and the root are never touched.</source>
         <translation>/home 롤백 플랜을 유효하며, 지정된 홈 스냅 샷으로 수리 대상의 /home subvolume를 교환하십시오. 부팅 스택과 루트는 결코 터치되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20430"/>
+        <location filename="../src/MainWindow.cpp" line="20454"/>
         <source>Inspect the selected home snapshot read-only.</source>
         <translation>선택한 홈 스냅 샷 읽기 전용 검사.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20433"/>
+        <location filename="../src/MainWindow.cpp" line="20457"/>
         <source>Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.</source>
         <translation>홈 롤백 백업은 복구 artifacts입니다; 롤백을 사용하여 복원 한, 결코 검사.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20452"/>
+        <location filename="../src/MainWindow.cpp" line="20476"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host /home after the confirmation prompt.</source>
         <translation>확인 프롬프트 후 실행 호스트 /home에서 하나의 단일 유형 &apos;Boot Bitch 수동 홈 스냅 샷&apos;을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20453"/>
+        <location filename="../src/MainWindow.cpp" line="20477"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target /home after the confirmation prompt.</source>
         <translation>확인 프롬프트 후 복구 대상 /home에서 하나의 단일 유형 &apos;Boot Bitch 수동 홈 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20502"/>
+        <location filename="../src/MainWindow.cpp" line="20526"/>
         <source>Select one or more home snapshots first.</source>
         <translation>1개 이상의 홈 스냅샷을 먼저 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20511"/>
+        <location filename="../src/MainWindow.cpp" line="20535"/>
         <source>Delete %1 home snapshot(s)…</source>
         <translation>%1 홈 Snapshot 삭제…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20687"/>
+        <location filename="../src/MainWindow.cpp" line="20711"/>
         <source>The queued Btrfs snapshot load was resolved without a new request: %1</source>
         <translation>queued btrfs 스냅 샷로드는 새로운 요청없이 해결되었습니다 : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20734"/>
+        <location filename="../src/MainWindow.cpp" line="20758"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
         <translation>수리 범위가 최선을 다하고 있으므로로드에 스냅 샷 재고가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20749"/>
+        <location filename="../src/MainWindow.cpp" line="20773"/>
         <source>the snapshot inventory for this scope is already loaded.</source>
         <translation>이 범위의 스냅 샷 재고는 이미로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20757"/>
+        <location filename="../src/MainWindow.cpp" line="20781"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
         <translation>이 범위의 스냅 샷 재고 요청은 이미 진행 중입니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20834"/>
+        <location filename="../src/MainWindow.cpp" line="20858"/>
         <source>The deferred Btrfs snapshot load was not dispatched because the scope is not ready: %1.</source>
         <translation>deferred btrfs 스냅 샷로드는 범위가 준비되지 않기 때문에 파견되지 않았습니다. %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20864"/>
+        <location filename="../src/MainWindow.cpp" line="20888"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs 스냅 샷 재고는 실행 호스트에 적용되지 않습니다 : 루트 파일 시스템은 %1, btrfs하지 않습니다. 스냅샷이 로드되지 않고 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20865"/>
+        <location filename="../src/MainWindow.cpp" line="20889"/>
         <source>Btrfs snapshot inventory is not applicable for %1: the selected target filesystem is %2, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs 스냅 샷 재고는 %1에 적용되지 않습니다 : 선택한 대상 파일 시스템은 %2, btrfs가 아닙니다. 스냅샷이 로드되지 않고 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20932"/>
+        <location filename="../src/MainWindow.cpp" line="20956"/>
         <source>Loading Btrfs snapshots — queued behind the running operation</source>
         <translation>btrfs 스냅 샷로드 - 실행 작업 뒤에 누락</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20962"/>
+        <location filename="../src/MainWindow.cpp" line="20986"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
         <translation>로드 실행 호스트 btrfs 스냅샷 읽기 전용 %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20964"/>
+        <location filename="../src/MainWindow.cpp" line="20988"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
         <translation>선적 btrfs 스냅샷은 %1 (%2)에서만 읽습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20997"/>
+        <location filename="../src/MainWindow.cpp" line="21021"/>
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
         <translation>%1 (%2)에 대한 btrfs 스냅 샷 재고를 요청이 실행되었기 때문에.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21019"/>
+        <location filename="../src/MainWindow.cpp" line="21043"/>
         <source>the completed snapshot inventory request for this scope already covers it.</source>
         <translation>이 범위에 대한 완성 된 스냅 샷 재고 요청은 이미 커버합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21051"/>
+        <location filename="../src/MainWindow.cpp" line="21075"/>
         <source>Btrfs snapshot inventory failed.</source>
         <translation>btrfs 스냅 샷 재고가 실패했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21216"/>
+        <location filename="../src/MainWindow.cpp" line="21240"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
         <translation>로드 %1 실행 호스트 btrfs 스냅샷(s) 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21217"/>
+        <location filename="../src/MainWindow.cpp" line="21241"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 btrfs snapshot(s) 선택된 수리 대상에 대해서만 읽어 보세요.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21500"/>
+        <location filename="../src/MainWindow.cpp" line="21524"/>
         <source>Snapshot ID %1 · %2</source>
         <translation>스냅샷 ID %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21742"/>
+        <location filename="../src/MainWindow.cpp" line="21766"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
         <translation>실행 호스트 btrfs 스냅 샷 %1 읽기 전용 검사.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21745"/>
+        <location filename="../src/MainWindow.cpp" line="21769"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
         <translation>검사 btrfs 스냅 샷 %1 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21770"/>
+        <location filename="../src/MainWindow.cpp" line="21794"/>
         <source>Snapshot %1 read-only inspection completed.</source>
         <translation>Snapshot %1 읽기 전용 검사 완료.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21771"/>
+        <location filename="../src/MainWindow.cpp" line="21795"/>
         <source>Snapshot %1 read-only inspection failed.</source>
         <translation>Snapshot %1 읽기 전용 검사 실패.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22182"/>
+        <location filename="../src/MainWindow.cpp" line="22207"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
         <translation>btrfs 스냅 샷 %1에 대한 읽기 전용 거래 롤백 계획 준비.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22196"/>
+        <location filename="../src/MainWindow.cpp" line="22221"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
         <translation>Snapshot %1 rollback preflight 실패; 대상 데이터가 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22205"/>
+        <location filename="../src/MainWindow.cpp" line="22230"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
         <translation>거래 btrfs 롤백을 시작으로 %1를 고정 대상 %2에 스냅 샷.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22381"/>
+        <location filename="../src/MainWindow.cpp" line="22406"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>스냅 샷 %1 롤백 완료하지 않았다; 캐시 된 진단 및 스냅 샷은 유효하지 않았다. 진단을 재생하고 다음 수리 또는 재부팅 전에 작동 출력을 검토합니다.</translation>
     </message>
@@ -8900,291 +8900,291 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Snapshots 탭에서 언제든지 홈 롤백을 취소할 수 있습니다(취소).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22695"/>
-        <location filename="../src/MainWindow.cpp" line="22704"/>
+        <location filename="../src/MainWindow.cpp" line="22721"/>
+        <location filename="../src/MainWindow.cpp" line="22730"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>Snapshot 롤백은 선택한 대상에 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22698"/>
-        <location filename="../src/MainWindow.cpp" line="22851"/>
+        <location filename="../src/MainWindow.cpp" line="22724"/>
+        <location filename="../src/MainWindow.cpp" line="22877"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>Snapshot 롤백에는 알 수없는 기능 증거가 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22705"/>
-        <location filename="../src/MainWindow.cpp" line="22860"/>
-        <location filename="../src/MainWindow.cpp" line="22949"/>
-        <location filename="../src/MainWindow.cpp" line="23066"/>
+        <location filename="../src/MainWindow.cpp" line="22731"/>
+        <location filename="../src/MainWindow.cpp" line="22886"/>
+        <location filename="../src/MainWindow.cpp" line="22975"/>
+        <location filename="../src/MainWindow.cpp" line="23092"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>선택된 표적을 위한 읽기 전용 진단을 첫째로 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22708"/>
+        <location filename="../src/MainWindow.cpp" line="22734"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>Snapshot 롤백은 선택한 대상에 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22429"/>
-        <location filename="../src/MainWindow.cpp" line="23267"/>
+        <location filename="../src/MainWindow.cpp" line="22454"/>
+        <location filename="../src/MainWindow.cpp" line="23293"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>런닝 호스트 롤백 교체 경고에서 취소; 이전 준비된 롤백 효과에 남아.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23293"/>
+        <location filename="../src/MainWindow.cpp" line="23320"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>읽기 전용 실행 호스트 롤백 계획 스냅 샷 %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23307"/>
+        <location filename="../src/MainWindow.cpp" line="23334"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>실행 호스트 스냅 샷 %1 롤백 preflight 실패; 호스트 데이터가 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23316"/>
+        <location filename="../src/MainWindow.cpp" line="23343"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>실행 호스트 btrfs 롤백을 시작으로 %2에 %1를 스냅 샷.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23489"/>
+        <location filename="../src/MainWindow.cpp" line="23516"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>실행 호스트 스냅 샷 %1 롤백 완료하지 않았다; 캐시 호스트 진단 및 스냅 샷은 유효하지 않았다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24566"/>
         <location filename="../src/MainWindow.cpp" line="24593"/>
+        <location filename="../src/MainWindow.cpp" line="24620"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>이전 실행 호스트 롤백 부팅 %1에 효과 했다; 재부팅 알림 명확 했다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24957"/>
+        <location filename="../src/MainWindow.cpp" line="24984"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>Snapshot 롤백 준비됨 — 수리 대상은 다음 부팅 시 Snapshot %1을 시작합니다 (이전 루트는 undo 지점으로 보존됩니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25094"/>
+        <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>실행 호스트 재부팅은 두 번째 확인에서 취소; 준비된 롤백 효과에 남아.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25126"/>
+        <location filename="../src/MainWindow.cpp" line="25153"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>런닝 호스트 재부팅은 특권의 헬퍼가 예약했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25131"/>
+        <location filename="../src/MainWindow.cpp" line="25158"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>런닝 호스트 재부팅은 예정되지 않았습니다. 준비된 롤백과 그 알림은 효과에 남아 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25897"/>
-        <location filename="../src/MainWindow.cpp" line="25975"/>
-        <location filename="../src/MainWindow.cpp" line="26423"/>
+        <location filename="../src/MainWindow.cpp" line="25924"/>
+        <location filename="../src/MainWindow.cpp" line="26002"/>
+        <location filename="../src/MainWindow.cpp" line="26450"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>소스 폴더를 선택하기 전에 시스템의 수리 드라이브를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25939"/>
-        <location filename="../src/MainWindow.cpp" line="26567"/>
+        <location filename="../src/MainWindow.cpp" line="25966"/>
+        <location filename="../src/MainWindow.cpp" line="26594"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>진단 실행은 여전히이 범위의 진행 중입니다. 파일 복사는 실행 완료시 자동으로 잠금 해제됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26029"/>
+        <location filename="../src/MainWindow.cpp" line="26056"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>준비된 수리 → 호스트 대상: %1. 복사가 발생하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26129"/>
+        <location filename="../src/MainWindow.cpp" line="26156"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>준비된 호스트 → 수리 대상 : %1. 복사가 발생하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26468"/>
+        <location filename="../src/MainWindow.cpp" line="26495"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>복구 → 호스트 staging 목록에 수리 시스템 파일 경로 추가: %1. 복사가 발생하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26484"/>
+        <location filename="../src/MainWindow.cpp" line="26511"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>Host → Repair staging list에 %1 호스트 파일 추가. 복사가 발생하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26435"/>
-        <location filename="../src/MainWindow.cpp" line="26518"/>
+        <location filename="../src/MainWindow.cpp" line="26462"/>
+        <location filename="../src/MainWindow.cpp" line="26545"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>복구 → 호스트 staging 목록에 수리 시스템 폴더 경로 추가: %1. 복사가 발생하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26531"/>
+        <location filename="../src/MainWindow.cpp" line="26558"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Host → Repair staging list에 호스트 폴더 추가 : %1. 복사가 발생하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26952"/>
+        <location filename="../src/MainWindow.cpp" line="26979"/>
         <source>[running…]</source>
         <translation>[런닝…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26968"/>
+        <location filename="../src/MainWindow.cpp" line="26995"/>
         <source>[exit 0]</source>
         <translation>[예 0]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26990"/>
+        <location filename="../src/MainWindow.cpp" line="27017"/>
         <source>[command failed]</source>
         <translation>[본사 실패]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26994"/>
+        <location filename="../src/MainWindow.cpp" line="27021"/>
         <source>(no command output)</source>
         <translation>( 명령 출력 없음)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26999"/>
+        <location filename="../src/MainWindow.cpp" line="27026"/>
         <source>%1 output</source>
         <translation>%1 마운트출</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27009"/>
+        <location filename="../src/MainWindow.cpp" line="27036"/>
         <source>%1 command completed: %2</source>
         <translation>%1 명령 완료: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27013"/>
+        <location filename="../src/MainWindow.cpp" line="27040"/>
         <source>%1 command failed: %2</source>
         <translation>%1 명령 실패: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27051"/>
+        <location filename="../src/MainWindow.cpp" line="27078"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1 저장소 메타데이터 변경은 %2에 대해 허용; 한 번 취득:AllowReleaseInfoChange=true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27056"/>
+        <location filename="../src/MainWindow.cpp" line="27083"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>%1 저장소 메타 데이터 변경은 %2 허용되지 않았다; 원래 실패는 서.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27087"/>
+        <location filename="../src/MainWindow.cpp" line="27114"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>주인 Shell 명령은 진단 relevant filesystem 변화 없음을 만들었습니다; 캐시된 주인 진단은 usable 남아 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27088"/>
+        <location filename="../src/MainWindow.cpp" line="27115"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Chroot Shell 명령은 진단 relevant filesystem 변경이 없었다; 캐시된 진단은 쓸모 남아 있다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27104"/>
+        <location filename="../src/MainWindow.cpp" line="27131"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Host Shell 명령은 파일 시스템 변경을보고 한 후 취소되었습니다. 영향을받은 캐시 호스트 진단 섹션은 취소 경로에 의해 무효화되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27105"/>
+        <location filename="../src/MainWindow.cpp" line="27132"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Chroot Shell 명령은 파일 시스템 변경을보고 한 후 취소되었습니다. 영향을받은 캐시 된 진단 섹션은 취소 경로에 의해 무효화되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27107"/>
+        <location filename="../src/MainWindow.cpp" line="27134"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Host Shell 명령은 filesystem 변경 전에 취소되었습니다. 캐시 된 호스트 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27108"/>
+        <location filename="../src/MainWindow.cpp" line="27135"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Chroot Shell 명령은 파일 시스템 변경 전에 취소되었습니다. 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27161"/>
+        <location filename="../src/MainWindow.cpp" line="27188"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>파일 복사 미리보기 시작 (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27235"/>
+        <location filename="../src/MainWindow.cpp" line="27262"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>확인된 파일 복사 (%1)를 %2로 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27306"/>
+        <location filename="../src/MainWindow.cpp" line="27333"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Host Maintenance에서 실행 호스트 진단을 실행하여이 테이블을 팝업합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27310"/>
+        <location filename="../src/MainWindow.cpp" line="27337"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>캐시된 진단은 선택한 대상에 속하지 않습니다. 표적 진단을 첫째로 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27317"/>
+        <location filename="../src/MainWindow.cpp" line="27344"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>읽기 전용 대상 진단을 실행하여이 테이블을 팝업합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27338"/>
+        <location filename="../src/MainWindow.cpp" line="27365"/>
         <source>No capability evidence cached</source>
         <translation>기능 증거 캐시 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27468"/>
+        <location filename="../src/MainWindow.cpp" line="27495"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>호스트 기능 증거는 캐시 된 실행 호스트 진단에서 새로 고침.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31481"/>
+        <location filename="../src/MainWindow.cpp" line="31508"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>패키지 &apos;%1&apos;는 이미 실행 호스트에 설치되었습니다. 패키지 변경 사항이 없습니다. 기능 증거는 재 제공하므로 Boot 기능 행은 현재 상태를 반영합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31482"/>
+        <location filename="../src/MainWindow.cpp" line="31509"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>패키지 &apos;%1&apos;는 이미 수리 대상에 설치되었습니다. 패키지 변경 사항이 없습니다. 기능 증거는 재 제공하므로 Boot 기능 행은 현재 상태를 반영합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27501"/>
-        <location filename="../src/MainWindow.cpp" line="27576"/>
-        <location filename="../src/MainWindow.cpp" line="27951"/>
+        <location filename="../src/MainWindow.cpp" line="27528"/>
+        <location filename="../src/MainWindow.cpp" line="27603"/>
+        <location filename="../src/MainWindow.cpp" line="27978"/>
         <source>Install</source>
         <translation>설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27988"/>
+        <location filename="../src/MainWindow.cpp" line="28015"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>선택된 수리 대상에 %1를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27495"/>
-        <location filename="../src/MainWindow.cpp" line="27695"/>
-        <location filename="../src/MainWindow.cpp" line="27846"/>
+        <location filename="../src/MainWindow.cpp" line="27522"/>
+        <location filename="../src/MainWindow.cpp" line="27722"/>
+        <location filename="../src/MainWindow.cpp" line="27873"/>
         <source>Repair target required</source>
         <translation>자주 묻는 질문</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27499"/>
+        <location filename="../src/MainWindow.cpp" line="27526"/>
         <source>Install into repair target</source>
         <translation>수리 대상 설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27500"/>
+        <location filename="../src/MainWindow.cpp" line="27527"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>&apos;%1&apos; 패키지를 가드 패키지를 통해 선택한 수리 대상에 설치합니까? 이 수리 대상을 수정하고 캐시 된 진단을 비활성화합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27505"/>
-        <location filename="../src/MainWindow.cpp" line="27580"/>
+        <location filename="../src/MainWindow.cpp" line="27532"/>
+        <location filename="../src/MainWindow.cpp" line="27607"/>
         <source>Install %1</source>
         <translation>%1 설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27516"/>
+        <location filename="../src/MainWindow.cpp" line="27543"/>
         <source>Install %1 into the repair target</source>
         <translation>%1를 수리 대상에 설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27533"/>
-        <location filename="../src/MainWindow.cpp" line="27546"/>
-        <location filename="../src/MainWindow.cpp" line="27608"/>
-        <location filename="../src/MainWindow.cpp" line="27621"/>
+        <location filename="../src/MainWindow.cpp" line="27560"/>
+        <location filename="../src/MainWindow.cpp" line="27573"/>
+        <location filename="../src/MainWindow.cpp" line="27635"/>
+        <location filename="../src/MainWindow.cpp" line="27648"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9193,223 +9193,223 @@ Package: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27535"/>
-        <location filename="../src/MainWindow.cpp" line="27610"/>
+        <location filename="../src/MainWindow.cpp" line="27562"/>
+        <location filename="../src/MainWindow.cpp" line="27637"/>
         <source>Install failed</source>
         <translation>설치 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27535"/>
-        <location filename="../src/MainWindow.cpp" line="27610"/>
+        <location filename="../src/MainWindow.cpp" line="27562"/>
+        <location filename="../src/MainWindow.cpp" line="27637"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>감시된 포장은 실패했습니다. Logs에서 캡처 된 헬퍼 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28519"/>
+        <location filename="../src/MainWindow.cpp" line="28546"/>
         <source>Running Host diagnostics</source>
         <translation>호스트 진단 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28520"/>
+        <location filename="../src/MainWindow.cpp" line="28547"/>
         <source>Running Host diagnostic</source>
         <translation>운영하는 주인 진단</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28523"/>
+        <location filename="../src/MainWindow.cpp" line="28550"/>
         <source>Running Target diagnostics</source>
         <translation>목표 진단을 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28524"/>
+        <location filename="../src/MainWindow.cpp" line="28551"/>
         <source>Running Target diagnostic</source>
         <translation>실행 대상 진단</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29630"/>
-        <location filename="../src/MainWindow.cpp" line="29653"/>
-        <location filename="../src/MainWindow.cpp" line="29654"/>
-        <location filename="../src/MainWindow.cpp" line="38009"/>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
-        <location filename="../src/MainWindow.cpp" line="38397"/>
-        <location filename="../src/MainWindow.cpp" line="38410"/>
-        <location filename="../src/MainWindow.cpp" line="40204"/>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
-        <location filename="../src/MainWindow.cpp" line="40235"/>
-        <location filename="../src/MainWindow.cpp" line="40237"/>
-        <location filename="../src/MainWindow.cpp" line="40258"/>
-        <location filename="../src/MainWindow.cpp" line="40260"/>
-        <location filename="../src/MainWindow.cpp" line="40285"/>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
-        <location filename="../src/MainWindow.cpp" line="40317"/>
-        <location filename="../src/MainWindow.cpp" line="40319"/>
+        <location filename="../src/MainWindow.cpp" line="29657"/>
+        <location filename="../src/MainWindow.cpp" line="29680"/>
+        <location filename="../src/MainWindow.cpp" line="29681"/>
+        <location filename="../src/MainWindow.cpp" line="38329"/>
+        <location filename="../src/MainWindow.cpp" line="38331"/>
+        <location filename="../src/MainWindow.cpp" line="38743"/>
+        <location filename="../src/MainWindow.cpp" line="38756"/>
+        <location filename="../src/MainWindow.cpp" line="40550"/>
+        <location filename="../src/MainWindow.cpp" line="40552"/>
+        <location filename="../src/MainWindow.cpp" line="40581"/>
+        <location filename="../src/MainWindow.cpp" line="40583"/>
+        <location filename="../src/MainWindow.cpp" line="40604"/>
+        <location filename="../src/MainWindow.cpp" line="40606"/>
+        <location filename="../src/MainWindow.cpp" line="40631"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
+        <location filename="../src/MainWindow.cpp" line="40663"/>
+        <location filename="../src/MainWindow.cpp" line="40665"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29735"/>
+        <location filename="../src/MainWindow.cpp" line="29762"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>모듈 빌드 시스템 (%1) : 부팅 기능 테이블에서 %2 패키지를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29766"/>
+        <location filename="../src/MainWindow.cpp" line="29793"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>미스 커널 빌드 트리: 이 커널에 맞는 %1 패키지를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29776"/>
+        <location filename="../src/MainWindow.cpp" line="29803"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Missing %1 : 부팅 기능 테이블에서 %2 패키지를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33388"/>
+        <location filename="../src/MainWindow.cpp" line="33471"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>행동 등록 및 캐시 진단을 취소합니까?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33389"/>
+        <location filename="../src/MainWindow.cpp" line="33472"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>처방된 진단도 명확하게 될 것이며, 수리 도구는 진단이 재생 될 때까지 비활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33414"/>
+        <location filename="../src/MainWindow.cpp" line="33497"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>처방된 진단; 수리 도구는 진단이 재생 될 때까지 비활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33775"/>
+        <location filename="../src/MainWindow.cpp" line="33858"/>
         <source>Rebuild akmods modules</source>
         <translation>akmods 모듈 재건</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33787"/>
+        <location filename="../src/MainWindow.cpp" line="33870"/>
         <source>Rebuild akmods</source>
         <translation>akmods를 재건</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33790"/>
+        <location filename="../src/MainWindow.cpp" line="33873"/>
         <source>Rebuild AKMS</source>
         <translation>재건 AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37612"/>
-        <location filename="../src/MainWindow.cpp" line="37614"/>
-        <location filename="../src/MainWindow.cpp" line="37619"/>
-        <location filename="../src/MainWindow.cpp" line="37621"/>
-        <location filename="../src/MainWindow.cpp" line="38198"/>
-        <location filename="../src/MainWindow.cpp" line="38208"/>
-        <location filename="../src/MainWindow.cpp" line="38220"/>
-        <location filename="../src/MainWindow.cpp" line="38330"/>
-        <location filename="../src/MainWindow.cpp" line="38339"/>
+        <location filename="../src/MainWindow.cpp" line="37695"/>
+        <location filename="../src/MainWindow.cpp" line="37697"/>
+        <location filename="../src/MainWindow.cpp" line="37702"/>
+        <location filename="../src/MainWindow.cpp" line="37704"/>
+        <location filename="../src/MainWindow.cpp" line="38518"/>
+        <location filename="../src/MainWindow.cpp" line="38528"/>
+        <location filename="../src/MainWindow.cpp" line="38540"/>
+        <location filename="../src/MainWindow.cpp" line="38650"/>
+        <location filename="../src/MainWindow.cpp" line="38659"/>
         <source>Interactive tool — run individually</source>
         <translation>Interactive 도구 — 개별적으로 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37799"/>
+        <location filename="../src/MainWindow.cpp" line="37882"/>
         <source>Running kernel: %1.</source>
         <translation>커널 실행: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37802"/>
+        <location filename="../src/MainWindow.cpp" line="37885"/>
         <source>Newest installed kernel: %1.</source>
         <translation>가장 새로운 설치된 커널: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37818"/>
+        <location filename="../src/MainWindow.cpp" line="37901"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>저장소 최신 커널: %1 (설치된 최신보다 더 새로운).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37822"/>
+        <location filename="../src/MainWindow.cpp" line="37905"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>superseded (older) 커널이 설치되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37824"/>
+        <location filename="../src/MainWindow.cpp" line="37907"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>제거를 위해 유효한 Supersed 커널 (s): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37837"/>
+        <location filename="../src/MainWindow.cpp" line="37920"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>대략 %1 MB는 복원될 것입니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37857"/>
+        <location filename="../src/MainWindow.cpp" line="37940"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>납땜 헤더 (최신 커널은 일치 헤더가 없습니다) : %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37865"/>
+        <location filename="../src/MainWindow.cpp" line="37948"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Orphaned 커널 구성 요소 (패키지 없음) : %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37869"/>
+        <location filename="../src/MainWindow.cpp" line="37952"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Orphaned 커널 빌드 지원 (커널 사라) : %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37873"/>
+        <location filename="../src/MainWindow.cpp" line="37956"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Incomplete 커널 (위 디스크 파일없이 패키지 설치) : %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37958"/>
+        <location filename="../src/MainWindow.cpp" line="38278"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>가장 오래된/superseded 커널 제거(s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37962"/>
+        <location filename="../src/MainWindow.cpp" line="38282"/>
         <source>Remove newest kernel</source>
         <translation>새로운 커널 제거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37966"/>
+        <location filename="../src/MainWindow.cpp" line="38286"/>
         <source>Remove orphaned headers</source>
         <translation>orphaned 머리 제거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37970"/>
+        <location filename="../src/MainWindow.cpp" line="38290"/>
         <source>Remove orphaned kernel components</source>
         <translation>orphaned 커널 컴포넌트 제거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37978"/>
+        <location filename="../src/MainWindow.cpp" line="38298"/>
         <source>Install missing headers</source>
         <translation>누락된 헤더 설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37982"/>
+        <location filename="../src/MainWindow.cpp" line="38302"/>
         <source>Reinstall/complete a kernel</source>
         <translation>재설치 / 완료 커널</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37986"/>
+        <location filename="../src/MainWindow.cpp" line="38306"/>
         <source>Install repository-latest kernel</source>
         <translation>저장소-latest 커널 설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38009"/>
+        <location filename="../src/MainWindow.cpp" line="38329"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Kernel 수리 거부 : %1 진단을 먼저 실행 (현금 커널 증거 없음).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="38331"/>
         <source>Kernel repair unavailable</source>
         <translation>Kernel 수리 가능</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="38331"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>커널 수리를 시작하기 전에 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38145"/>
+        <location filename="../src/MainWindow.cpp" line="38465"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>설정 → 업그레이드 설치 패키지에 직접이지도.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38151"/>
+        <location filename="../src/MainWindow.cpp" line="38471"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>검출된 %1 빌드 시스템을 사용하여 실행 호스트 또는 선택된 수리 시스템에 설치된 커널을 위한 out-of-tree 커널 모듈을 재구성합니다. 검색된 빌드 시스템이 선택된 시스템에 설치되지 않을 때 helper는 이 작업을 거부합니다.</translation>
     </message>
@@ -9418,33 +9418,33 @@ Package: %1
         <translation type="vanished">부분 업데이트 또는 스냅샷 복원 후 루트를 해당 부팅 아티팩트와 재조정합니다: mapper/crypttab을 검증하고, 설치된 커널의 initramfs 이미지를 다시 빌드하고, 부트로더 경로를 복구하고 구성을 다시 생성하며, 각 단계는 여기에서 재검증됩니다. 이 세션에서 이미 실행된 EFI / UKI 복구는 재사용되며 mapper/crypttab 검증과 initramfs 조정은 계속 실행됩니다. 커널과 무관한 부팅 항목은 절대 삭제되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38301"/>
+        <location filename="../src/MainWindow.cpp" line="38621"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Fedora BIOS 대상은 dracut 이미지와 GRUB2 구성만 다시 생성하며, 보호된 부팅 코드 재설치는 GRUB 스테이지에 남습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38380"/>
-        <location filename="../src/MainWindow.cpp" line="38389"/>
-        <location filename="../src/MainWindow.cpp" line="38418"/>
+        <location filename="../src/MainWindow.cpp" line="38726"/>
+        <location filename="../src/MainWindow.cpp" line="38735"/>
+        <location filename="../src/MainWindow.cpp" line="38764"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 상태: 사용 불가 — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38412"/>
+        <location filename="../src/MainWindow.cpp" line="38758"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 상태: 사용 불가 — 누락된 진단: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38445"/>
+        <location filename="../src/MainWindow.cpp" line="38791"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>%1 커널 모듈을 재구성합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38465"/>
+        <location filename="../src/MainWindow.cpp" line="38811"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>증거에서 커널 수리 작업을 선택하십시오.</translation>
     </message>
@@ -9484,107 +9484,107 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>인증 요청은 이미 실행됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20042"/>
+        <location filename="../src/MainWindow.cpp" line="20066"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
         <translation>호스트 유지 보수는 활성; 파일 복사 및 chroot는 대상 만 유지.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26002"/>
+        <location filename="../src/MainWindow.cpp" line="26029"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>보호된 rsync 건조한 달리기.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34339"/>
+        <location filename="../src/MainWindow.cpp" line="34422"/>
         <source>Entries from this window.</source>
         <translation>이 창에서 항목.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37554"/>
+        <location filename="../src/MainWindow.cpp" line="37637"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>캐시된 진단을 사용하여 선택한 스테이지를 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38183"/>
+        <location filename="../src/MainWindow.cpp" line="38503"/>
         <source>The runlevel link is restored.</source>
         <translation>runlevel 링크가 복원되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38196"/>
+        <location filename="../src/MainWindow.cpp" line="38516"/>
         <source>Repair GPU driver</source>
         <translation>수리 GPU 드라이버</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38433"/>
+        <location filename="../src/MainWindow.cpp" line="38779"/>
         <source>Run the read-only safety preflight.</source>
         <translation>읽기 전용 안전 preflight를 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38435"/>
+        <location filename="../src/MainWindow.cpp" line="38781"/>
         <source>Check and repair the detected file systems.</source>
         <translation>검출된 파일 시스템을 검사하고 수리합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38437"/>
+        <location filename="../src/MainWindow.cpp" line="38783"/>
         <source>Complete interrupted package configuration.</source>
         <translation>완전한 중단된 포장 윤곽.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38439"/>
+        <location filename="../src/MainWindow.cpp" line="38785"/>
         <source>Repair broken package dependencies.</source>
         <translation>수리 부서진 패키지 의존성.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38441"/>
+        <location filename="../src/MainWindow.cpp" line="38787"/>
         <source>Refresh package metadata.</source>
         <translation>패키지 메타데이터를 새로 고침</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38443"/>
+        <location filename="../src/MainWindow.cpp" line="38789"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>안전 패키지 업그레이드를 시뮬레이션하고 적용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38447"/>
+        <location filename="../src/MainWindow.cpp" line="38793"/>
         <source>Restore the graphical login manager.</source>
         <translation>그래픽 로그인 관리자를 복원합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38455"/>
+        <location filename="../src/MainWindow.cpp" line="38801"/>
         <source>Rebuild initramfs images.</source>
         <translation>initramfs 이미지를 재구성합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38457"/>
+        <location filename="../src/MainWindow.cpp" line="38803"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>EFI / UKI 부팅 경로를 복구합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38459"/>
+        <location filename="../src/MainWindow.cpp" line="38805"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>GRUB2 구성을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38459"/>
+        <location filename="../src/MainWindow.cpp" line="38805"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>GRUB 구성을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38461"/>
+        <location filename="../src/MainWindow.cpp" line="38807"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>extlinux 구성을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38463"/>
+        <location filename="../src/MainWindow.cpp" line="38809"/>
         <source>Reconcile the boot stack.</source>
         <translation>부팅 스택을 재구성합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38469"/>
+        <location filename="../src/MainWindow.cpp" line="38815"/>
         <source>No repair workflow is registered.</source>
         <translation>수리 작업 흐름이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38477"/>
+        <location filename="../src/MainWindow.cpp" line="38823"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>이 세션의 bootloader 수리를 재사용; mapper/crypttab 및 initramfs는 여전히 실행됩니다.</translation>
     </message>
@@ -9697,7 +9697,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11742"/>
         <location filename="../src/MainWindow.cpp" line="11744"/>
         <location filename="../src/MainWindow.cpp" line="12137"/>
-        <location filename="../src/MainWindow.cpp" line="23238"/>
+        <location filename="../src/MainWindow.cpp" line="23264"/>
         <source>EFI boot entries</source>
         <translation>EFI 부팅 항목</translation>
     </message>
@@ -9710,15 +9710,15 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9239"/>
         <location filename="../src/MainWindow.cpp" line="10792"/>
-        <location filename="../src/MainWindow.cpp" line="23241"/>
+        <location filename="../src/MainWindow.cpp" line="23267"/>
         <source>Snapshots</source>
         <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9240"/>
         <location filename="../src/MainWindow.cpp" line="13975"/>
-        <location filename="../src/MainWindow.cpp" line="26741"/>
-        <location filename="../src/MainWindow.cpp" line="26785"/>
+        <location filename="../src/MainWindow.cpp" line="26768"/>
+        <location filename="../src/MainWindow.cpp" line="26812"/>
         <source>Chroot Shell</source>
         <translation>Chroot 셸</translation>
     </message>
@@ -9794,13 +9794,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9717"/>
-        <location filename="../src/MainWindow.cpp" line="35931"/>
+        <location filename="../src/MainWindow.cpp" line="36014"/>
         <source>Using Boot Bitch</source>
         <translation>Boot Bitch 사용</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9720"/>
-        <location filename="../src/MainWindow.cpp" line="35954"/>
+        <location filename="../src/MainWindow.cpp" line="36037"/>
         <source>About Boot Bitch</source>
         <translation>Boot Bitch 소개</translation>
     </message>
@@ -9914,7 +9914,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="15629"/>
         <location filename="../src/MainWindow.cpp" line="16220"/>
         <location filename="../src/MainWindow.cpp" line="17492"/>
-        <location filename="../src/MainWindow.cpp" line="19867"/>
+        <location filename="../src/MainWindow.cpp" line="19891"/>
         <source>Unlock</source>
         <translation>잠금 해제</translation>
     </message>
@@ -9931,7 +9931,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9962"/>
-        <location filename="../src/MainWindow.cpp" line="20039"/>
+        <location filename="../src/MainWindow.cpp" line="20063"/>
         <source>Committed target: none</source>
         <translation>선택된 대상: 없음</translation>
     </message>
@@ -10046,17 +10046,17 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11768"/>
         <location filename="../src/MainWindow.cpp" line="13981"/>
         <location filename="../src/MainWindow.cpp" line="14129"/>
-        <location filename="../src/MainWindow.cpp" line="19981"/>
+        <location filename="../src/MainWindow.cpp" line="20005"/>
         <source>Target: none selected</source>
         <translation>대상: 선택 없음</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10140"/>
-        <location filename="../src/MainWindow.cpp" line="31756"/>
-        <location filename="../src/MainWindow.cpp" line="31882"/>
-        <location filename="../src/MainWindow.cpp" line="31963"/>
-        <location filename="../src/MainWindow.cpp" line="32799"/>
-        <location filename="../src/MainWindow.cpp" line="32861"/>
+        <location filename="../src/MainWindow.cpp" line="31783"/>
+        <location filename="../src/MainWindow.cpp" line="31909"/>
+        <location filename="../src/MainWindow.cpp" line="31990"/>
+        <location filename="../src/MainWindow.cpp" line="32846"/>
+        <location filename="../src/MainWindow.cpp" line="32908"/>
         <source>Run All</source>
         <translation>모두 실행</translation>
     </message>
@@ -10082,20 +10082,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10225"/>
-        <location filename="../src/MainWindow.cpp" line="28130"/>
+        <location filename="../src/MainWindow.cpp" line="28157"/>
         <source>Select a diagnostic</source>
         <translation>진단 선택</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10237"/>
-        <location filename="../src/MainWindow.cpp" line="28131"/>
+        <location filename="../src/MainWindow.cpp" line="28158"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>목록에서 진단을 선택하십시오.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10241"/>
-        <location filename="../src/MainWindow.cpp" line="26604"/>
-        <location filename="../src/MainWindow.cpp" line="39347"/>
+        <location filename="../src/MainWindow.cpp" line="26631"/>
+        <location filename="../src/MainWindow.cpp" line="39693"/>
         <source>Ready</source>
         <translation>준비됨</translation>
     </message>
@@ -10106,10 +10106,10 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10257"/>
-        <location filename="../src/MainWindow.cpp" line="28133"/>
-        <location filename="../src/MainWindow.cpp" line="28207"/>
-        <location filename="../src/MainWindow.cpp" line="28216"/>
-        <location filename="../src/MainWindow.cpp" line="28255"/>
+        <location filename="../src/MainWindow.cpp" line="28160"/>
+        <location filename="../src/MainWindow.cpp" line="28234"/>
+        <location filename="../src/MainWindow.cpp" line="28243"/>
+        <location filename="../src/MainWindow.cpp" line="28282"/>
         <source>Run Diagnostic</source>
         <translation>진단 실행</translation>
     </message>
@@ -10141,7 +10141,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10475"/>
-        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="37562"/>
         <source>No stages selected</source>
         <translation>선택 없음</translation>
     </message>
@@ -10157,7 +10157,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10506"/>
-        <location filename="../src/MainWindow.cpp" line="40383"/>
+        <location filename="../src/MainWindow.cpp" line="40729"/>
         <source>Run Full Repair</source>
         <translation>전체 수리</translation>
     </message>
@@ -10173,79 +10173,79 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10574"/>
-        <location filename="../src/MainWindow.cpp" line="40345"/>
-        <location filename="../src/MainWindow.cpp" line="40445"/>
-        <location filename="../src/MainWindow.cpp" line="40459"/>
+        <location filename="../src/MainWindow.cpp" line="40691"/>
+        <location filename="../src/MainWindow.cpp" line="40791"/>
+        <location filename="../src/MainWindow.cpp" line="40805"/>
         <source>Full Repair</source>
         <translation>풀 수리</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10619"/>
-        <location filename="../src/MainWindow.cpp" line="38085"/>
+        <location filename="../src/MainWindow.cpp" line="38405"/>
         <source>Validate environment</source>
         <translation>검증된 환경</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10620"/>
-        <location filename="../src/MainWindow.cpp" line="38282"/>
-        <location filename="../src/MainWindow.cpp" line="40838"/>
-        <location filename="../src/MainWindow.cpp" line="40869"/>
+        <location filename="../src/MainWindow.cpp" line="38602"/>
+        <location filename="../src/MainWindow.cpp" line="41190"/>
+        <location filename="../src/MainWindow.cpp" line="41221"/>
         <source>File system repair</source>
         <translation>파일 시스템 수리</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10621"/>
-        <location filename="../src/MainWindow.cpp" line="38093"/>
-        <location filename="../src/MainWindow.cpp" line="40017"/>
+        <location filename="../src/MainWindow.cpp" line="38413"/>
+        <location filename="../src/MainWindow.cpp" line="40363"/>
         <source>Complete package configuration</source>
         <translation>완전한 포장 윤곽</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10622"/>
-        <location filename="../src/MainWindow.cpp" line="38100"/>
-        <location filename="../src/MainWindow.cpp" line="40021"/>
+        <location filename="../src/MainWindow.cpp" line="38420"/>
+        <location filename="../src/MainWindow.cpp" line="40367"/>
         <source>Repair broken dependencies</source>
         <translation>부서지는 종속성</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10623"/>
         <location filename="../src/MainWindow.cpp" line="14741"/>
-        <location filename="../src/MainWindow.cpp" line="37385"/>
-        <location filename="../src/MainWindow.cpp" line="38111"/>
-        <location filename="../src/MainWindow.cpp" line="39190"/>
-        <location filename="../src/MainWindow.cpp" line="40025"/>
+        <location filename="../src/MainWindow.cpp" line="37468"/>
+        <location filename="../src/MainWindow.cpp" line="38431"/>
+        <location filename="../src/MainWindow.cpp" line="39536"/>
+        <location filename="../src/MainWindow.cpp" line="40371"/>
         <source>Refresh package metadata</source>
         <translation>패키지 메타데이터</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10624"/>
-        <location filename="../src/MainWindow.cpp" line="37386"/>
-        <location filename="../src/MainWindow.cpp" line="38122"/>
-        <location filename="../src/MainWindow.cpp" line="40029"/>
+        <location filename="../src/MainWindow.cpp" line="37469"/>
+        <location filename="../src/MainWindow.cpp" line="38442"/>
+        <location filename="../src/MainWindow.cpp" line="40375"/>
         <source>Upgrade installed packages</source>
         <translation>업그레이드된 패키지</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10627"/>
-        <location filename="../src/MainWindow.cpp" line="38222"/>
+        <location filename="../src/MainWindow.cpp" line="38542"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10633"/>
-        <location filename="../src/MainWindow.cpp" line="38234"/>
+        <location filename="../src/MainWindow.cpp" line="38554"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI 부트 로더</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10635"/>
-        <location filename="../src/MainWindow.cpp" line="38275"/>
+        <location filename="../src/MainWindow.cpp" line="38595"/>
         <source>extlinux configuration</source>
         <translation>extlinux 구성</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10636"/>
-        <location filename="../src/MainWindow.cpp" line="38293"/>
+        <location filename="../src/MainWindow.cpp" line="38613"/>
         <source>Boot stack reconciliation</source>
         <translation>부트 스택 reconciliation</translation>
     </message>
@@ -10256,13 +10256,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10685"/>
-        <location filename="../src/MainWindow.cpp" line="38037"/>
+        <location filename="../src/MainWindow.cpp" line="38357"/>
         <source>Select a repair tool</source>
         <translation>수리 도구 선택</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10688"/>
-        <location filename="../src/MainWindow.cpp" line="38040"/>
+        <location filename="../src/MainWindow.cpp" line="38360"/>
         <source>Run Tool</source>
         <translation>도구 실행</translation>
     </message>
@@ -10284,20 +10284,20 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10446"/>
         <location filename="../src/MainWindow.cpp" line="10856"/>
-        <location filename="../src/MainWindow.cpp" line="22105"/>
-        <location filename="../src/MainWindow.cpp" line="24467"/>
-        <location filename="../src/MainWindow.cpp" line="25081"/>
-        <location filename="../src/MainWindow.cpp" line="25093"/>
-        <location filename="../src/MainWindow.cpp" line="39941"/>
+        <location filename="../src/MainWindow.cpp" line="22129"/>
+        <location filename="../src/MainWindow.cpp" line="24494"/>
+        <location filename="../src/MainWindow.cpp" line="25108"/>
+        <location filename="../src/MainWindow.cpp" line="25120"/>
+        <location filename="../src/MainWindow.cpp" line="40287"/>
         <source>Reboot Now</source>
         <translation>다시 시작</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10448"/>
         <location filename="../src/MainWindow.cpp" line="10858"/>
-        <location filename="../src/MainWindow.cpp" line="22106"/>
-        <location filename="../src/MainWindow.cpp" line="24468"/>
-        <location filename="../src/MainWindow.cpp" line="39942"/>
+        <location filename="../src/MainWindow.cpp" line="22130"/>
+        <location filename="../src/MainWindow.cpp" line="24495"/>
+        <location filename="../src/MainWindow.cpp" line="40288"/>
         <source>Later</source>
         <translation>나중에</translation>
     </message>
@@ -10684,20 +10684,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13969"/>
-        <location filename="../src/MainWindow.cpp" line="26730"/>
-        <location filename="../src/MainWindow.cpp" line="26944"/>
+        <location filename="../src/MainWindow.cpp" line="26757"/>
+        <location filename="../src/MainWindow.cpp" line="26971"/>
         <source>Chroot shell</source>
         <translation>Chroot 포탄</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14008"/>
-        <location filename="../src/MainWindow.cpp" line="26759"/>
+        <location filename="../src/MainWindow.cpp" line="26786"/>
         <source>Run Command</source>
         <translation>명령 실행</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14010"/>
-        <location filename="../src/MainWindow.cpp" line="26683"/>
+        <location filename="../src/MainWindow.cpp" line="26710"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>선택된 수리 시스템 내부의 명령을 root로 실행합니다.</translation>
     </message>
@@ -10708,7 +10708,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13978"/>
-        <location filename="../src/MainWindow.cpp" line="26770"/>
+        <location filename="../src/MainWindow.cpp" line="26797"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>명령은 대상 시스템을 수정할 수 있습니다. 실행하기 전에 각 명령을 검토합니다.</translation>
     </message>
@@ -10734,7 +10734,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14139"/>
-        <location filename="../src/MainWindow.cpp" line="27218"/>
+        <location filename="../src/MainWindow.cpp" line="27245"/>
         <source>Copy and Verify</source>
         <translation>복사</translation>
     </message>
@@ -10750,15 +10750,15 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14159"/>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
-        <location filename="../src/MainWindow.cpp" line="27177"/>
+        <location filename="../src/MainWindow.cpp" line="27189"/>
+        <location filename="../src/MainWindow.cpp" line="27204"/>
         <source>Host → Repair</source>
         <translation>→ 수리</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14160"/>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
-        <location filename="../src/MainWindow.cpp" line="27177"/>
+        <location filename="../src/MainWindow.cpp" line="27189"/>
+        <location filename="../src/MainWindow.cpp" line="27204"/>
         <source>Repair → Host</source>
         <translation>수리 → 호스트</translation>
     </message>
@@ -10769,13 +10769,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14186"/>
-        <location filename="../src/MainWindow.cpp" line="25906"/>
+        <location filename="../src/MainWindow.cpp" line="25933"/>
         <source>Add Files…</source>
         <translation>파일 추가…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14187"/>
-        <location filename="../src/MainWindow.cpp" line="25907"/>
+        <location filename="../src/MainWindow.cpp" line="25934"/>
         <source>Add Folder…</source>
         <translation>폴더 추가…</translation>
     </message>
@@ -10791,7 +10791,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14202"/>
-        <location filename="../src/MainWindow.cpp" line="33392"/>
+        <location filename="../src/MainWindow.cpp" line="33475"/>
         <source>Clear</source>
         <translation>지우기</translation>
     </message>
@@ -10842,7 +10842,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14445"/>
-        <location filename="../src/MainWindow.cpp" line="33387"/>
+        <location filename="../src/MainWindow.cpp" line="33470"/>
         <source>Clear Register</source>
         <translation>레지스터 지우기</translation>
     </message>
@@ -10858,7 +10858,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14479"/>
-        <location filename="../src/MainWindow.cpp" line="34597"/>
+        <location filename="../src/MainWindow.cpp" line="34680"/>
         <source>Delete</source>
         <translation>삭제</translation>
     </message>
@@ -10924,16 +10924,16 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14481"/>
-        <location filename="../src/MainWindow.cpp" line="26210"/>
+        <location filename="../src/MainWindow.cpp" line="26237"/>
         <source>Refresh</source>
         <translation>새로 고침</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14485"/>
-        <location filename="../src/MainWindow.cpp" line="34480"/>
-        <location filename="../src/MainWindow.cpp" line="34491"/>
-        <location filename="../src/MainWindow.cpp" line="34521"/>
-        <location filename="../src/MainWindow.cpp" line="34555"/>
+        <location filename="../src/MainWindow.cpp" line="34563"/>
+        <location filename="../src/MainWindow.cpp" line="34574"/>
+        <location filename="../src/MainWindow.cpp" line="34604"/>
+        <location filename="../src/MainWindow.cpp" line="34638"/>
         <source>Add Note</source>
         <translation>메모 추가</translation>
     </message>
@@ -10990,61 +10990,61 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4641"/>
         <location filename="../src/MainWindow.cpp" line="14739"/>
-        <location filename="../src/MainWindow.cpp" line="37383"/>
-        <location filename="../src/MainWindow.cpp" line="40363"/>
+        <location filename="../src/MainWindow.cpp" line="37466"/>
+        <location filename="../src/MainWindow.cpp" line="40709"/>
         <source>Complete interrupted package configuration</source>
         <translation>완전한 중단된 포장 윤곽</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4685"/>
         <location filename="../src/MainWindow.cpp" line="14740"/>
-        <location filename="../src/MainWindow.cpp" line="37384"/>
-        <location filename="../src/MainWindow.cpp" line="39187"/>
+        <location filename="../src/MainWindow.cpp" line="37467"/>
+        <location filename="../src/MainWindow.cpp" line="39533"/>
         <source>Repair broken package dependencies</source>
         <translation>수리 파손된 포장 Dependencies</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14742"/>
-        <location filename="../src/MainWindow.cpp" line="39193"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>업그레이드된 패키지(APT 시뮬레이션)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4660"/>
-        <location filename="../src/MainWindow.cpp" line="33780"/>
+        <location filename="../src/MainWindow.cpp" line="33863"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS 모듈 구축</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14745"/>
-        <location filename="../src/MainWindow.cpp" line="39201"/>
+        <location filename="../src/MainWindow.cpp" line="39547"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Restore 검출된 그래픽 로그인 관리자 및 그래픽. 이름 *</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14744"/>
-        <location filename="../src/MainWindow.cpp" line="37392"/>
-        <location filename="../src/MainWindow.cpp" line="39204"/>
+        <location filename="../src/MainWindow.cpp" line="37475"/>
+        <location filename="../src/MainWindow.cpp" line="39550"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>mapper/crypttab validation 후에 initramfs를 재건하십시오</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14746"/>
-        <location filename="../src/MainWindow.cpp" line="39181"/>
+        <location filename="../src/MainWindow.cpp" line="39527"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>수리 EFI / UKI 부팅 경로 (확장 대상 ESP 수리)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14747"/>
-        <location filename="../src/MainWindow.cpp" line="37395"/>
-        <location filename="../src/MainWindow.cpp" line="39184"/>
+        <location filename="../src/MainWindow.cpp" line="37478"/>
+        <location filename="../src/MainWindow.cpp" line="39530"/>
         <source>Update GRUB configuration</source>
         <translation>GRUB 설정 업데이트</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14748"/>
-        <location filename="../src/MainWindow.cpp" line="37396"/>
-        <location filename="../src/MainWindow.cpp" line="39207"/>
+        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="39553"/>
         <source>Update extlinux configuration</source>
         <translation>extlinux 설정 업데이트</translation>
     </message>
@@ -11204,13 +11204,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15943"/>
-        <location filename="../src/MainWindow.cpp" line="29570"/>
+        <location filename="../src/MainWindow.cpp" line="29597"/>
         <source>default boot entry</source>
         <translation>기본 부팅 항목</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15944"/>
-        <location filename="../src/MainWindow.cpp" line="29571"/>
+        <location filename="../src/MainWindow.cpp" line="29598"/>
         <source>%1 default boot entry</source>
         <translation>%1 기본 부팅 항목</translation>
     </message>
@@ -11438,7 +11438,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18186"/>
-        <location filename="../src/MainWindow.cpp" line="19687"/>
+        <location filename="../src/MainWindow.cpp" line="19711"/>
         <source>another privileged operation</source>
         <translation>다른 특권 작업</translation>
     </message>
@@ -11501,7 +11501,7 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
         <translation>%1 안전 한계를 초과하는 특권한 가동은 낙관되었습니다. retrying 전에 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18941"/>
+        <location filename="../src/MainWindow.cpp" line="18946"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
         <translation>ERROR : 권한 요청은 대화형 신속한 예마운트을 초과했습니다. 프로토콜 실패로 요청을 처리하십시오.</translation>
     </message>
@@ -11511,158 +11511,158 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
         <translation>답변 (예 : y, n, Y, I, N, Z 또는 단어)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19236"/>
+        <location filename="../src/MainWindow.cpp" line="19241"/>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this Boot Bitch window.</source>
         <translation>Privileged 작업이 성공적으로 완료되었습니다. Administrator 승인은이 Boot Bitch 창에서 활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19237"/>
+        <location filename="../src/MainWindow.cpp" line="19242"/>
         <source>Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing.</source>
         <translation>Privileged 작업이 오류로 중단되었습니다. Administrator 승인은 활성 유지; 닫는 전에 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19299"/>
+        <location filename="../src/MainWindow.cpp" line="19311"/>
         <source>The privileged helper session ended unexpectedly. The next root action will require authorization again.</source>
         <translation>특권의 헬퍼 세션이 예기치 않게 종료되었습니다. 다음 루트 동작은 다시 권한이 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19463"/>
+        <location filename="../src/MainWindow.cpp" line="19482"/>
         <source>ERROR: Privileged request &apos;%1&apos; exceeded the %2 safety limit; the request was aborted and the unresponsive helper session was closed. The operation may not have completed.</source>
         <translation>ERROR: Privileged request &apos;%1&apos;는 %2 안전 제한을 초과했습니다. 요청은 낙관되고 응답하지 않는 헬퍼 세션이 닫혔습니다. 작업이 완료되지 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19749"/>
+        <location filename="../src/MainWindow.cpp" line="19773"/>
         <source>Unlock not required</source>
         <translation>자주 묻는 질문</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19750"/>
+        <location filename="../src/MainWindow.cpp" line="19774"/>
         <source>This drive already has an unlocked Linux filesystem. Boot Bitch will reuse the existing mapper.</source>
         <translation>이 드라이브는 이미 잠금 해제 된 Linux 파일 시스템을 가지고 있습니다. Boot Bitch는 기존 mapper를 재사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19751"/>
+        <location filename="../src/MainWindow.cpp" line="19775"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
         <translation>선택한 드라이브는 현재 열릴 필요가있는 고정 LUKS 구성 요소를 포함하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19758"/>
-        <location filename="../src/MainWindow.cpp" line="19781"/>
+        <location filename="../src/MainWindow.cpp" line="19782"/>
+        <location filename="../src/MainWindow.cpp" line="19805"/>
         <source>Unlock unavailable</source>
         <translation>자주 묻는 질문</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16871"/>
-        <location filename="../src/MainWindow.cpp" line="19758"/>
-        <location filename="../src/MainWindow.cpp" line="39336"/>
-        <location filename="../src/MainWindow.cpp" line="39373"/>
+        <location filename="../src/MainWindow.cpp" line="19782"/>
+        <location filename="../src/MainWindow.cpp" line="39682"/>
+        <location filename="../src/MainWindow.cpp" line="39719"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>특이한 Boot Bitch 도우미는 발견되지 않았습니다. 이 소스 트리를 재건하거나 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19765"/>
+        <location filename="../src/MainWindow.cpp" line="19789"/>
         <source>Unlocking %1</source>
         <translation>%1 잠금 해제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19791"/>
+        <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Unlock LUKS repair target</source>
         <translation>LUKS 수리 대상 잠금 해제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19822"/>
+        <location filename="../src/MainWindow.cpp" line="19846"/>
         <source>LUKS volume:</source>
         <translation>LUKS 양:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19842"/>
+        <location filename="../src/MainWindow.cpp" line="19866"/>
         <source>Enter the passphrase to unlock this volume.</source>
         <translation>이 볼륨을 잠금 해제하기 위해 passphrase를 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19849"/>
+        <location filename="../src/MainWindow.cpp" line="19873"/>
         <source>LUKS passphrase</source>
         <translation>LUKS 패스phrase</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19854"/>
+        <location filename="../src/MainWindow.cpp" line="19878"/>
         <source>Administrator authorization is already active. The passphrase is sent only to cryptsetup over the privileged helper pipe and is never logged or placed on a command line.</source>
         <translation>Administrator 권한은 이미 활성화되어 있습니다. passphrase는 특권화된 헬퍼 파이프를 통해 cryptsetup만 보내지며, 절대로 로그인하거나 명령줄에 두지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19888"/>
+        <location filename="../src/MainWindow.cpp" line="19912"/>
         <source>Passphrase required</source>
         <translation>Passphrase 필수</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19888"/>
+        <location filename="../src/MainWindow.cpp" line="19912"/>
         <source>An empty passphrase was not submitted. Enter the LUKS passphrase or choose Cancel.</source>
         <translation>빈 passphrase는 제출되지 않았습니다. LUKS passphrase를 입력하거나 취소를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19900"/>
+        <location filename="../src/MainWindow.cpp" line="19924"/>
         <source>Unlock LUKS target</source>
         <translation>LUKS 대상 잠금 해제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19929"/>
+        <location filename="../src/MainWindow.cpp" line="19953"/>
         <source>Passphrase not accepted</source>
         <translation>Passphrase 허용되지 않음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19930"/>
+        <location filename="../src/MainWindow.cpp" line="19954"/>
         <source>The LUKS passphrase was not accepted.</source>
         <translation>LUKS passphrase는 허용되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19931"/>
+        <location filename="../src/MainWindow.cpp" line="19955"/>
         <source>Try again? Administrator authorization remains active, so only the disk passphrase will be requested again.</source>
         <translation>다시 시도? Administrator 승인은 활성을 유지하므로 디스크 passphrase 만 다시 요청됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19970"/>
+        <location filename="../src/MainWindow.cpp" line="19994"/>
         <source>Encrypted target unlocked — select or reselect the repair target</source>
         <translation>Encrypted Target Unlocked - 수리 대상을 선택하거나 다시 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19985"/>
-        <location filename="../src/MainWindow.cpp" line="20037"/>
+        <location filename="../src/MainWindow.cpp" line="20009"/>
+        <location filename="../src/MainWindow.cpp" line="20061"/>
         <source>Host maintenance: %1</source>
         <translation>주인 정비: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19990"/>
+        <location filename="../src/MainWindow.cpp" line="20014"/>
         <source>Target: %1</source>
         <translation>표적: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19991"/>
+        <location filename="../src/MainWindow.cpp" line="20015"/>
         <source>Selected physical repair drive: %1</source>
         <translation>선택된 물리적 수리 드라이브: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20040"/>
+        <location filename="../src/MainWindow.cpp" line="20064"/>
         <source>Committed target: %1</source>
         <translation>선택된 대상: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20129"/>
+        <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>✓ SELECTED TARGET  •  %1</source>
         <translation>✓ 선택된 대상 • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20333"/>
+        <location filename="../src/MainWindow.cpp" line="20357"/>
         <source>The running host root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>실행 호스트 루트는 Btrfs, 그래서 Btrfs 스냅샷을 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20334"/>
+        <location filename="../src/MainWindow.cpp" line="20358"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>선택한 Linux 루트는 Btrfs가 아니라 Btrfs 스냅샷을 사용할 수 없습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11060"/>
-        <location filename="../src/MainWindow.cpp" line="20520"/>
+        <location filename="../src/MainWindow.cpp" line="20544"/>
         <source>Inspect the selected snapshot read-only.</source>
         <translation>선택한 스냅 샷 읽기 전용 검사.</translation>
     </message>
@@ -11699,13 +11699,13 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14000"/>
-        <location filename="../src/MainWindow.cpp" line="26752"/>
+        <location filename="../src/MainWindow.cpp" line="26779"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>실행 명령, 예를 들면: 패키지 메타데이터를 새로 고침</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14001"/>
-        <location filename="../src/MainWindow.cpp" line="26753"/>
+        <location filename="../src/MainWindow.cpp" line="26780"/>
         <source>Command to run, for example: %1</source>
         <translation>실행 명령, 예를 들면: %1</translation>
     </message>
@@ -11730,59 +11730,59 @@ Full helper 출력은 로그에서 사용할 수 있습니다.</translation>
         <translation>ERROR : Privileged 요청 &apos;%1&apos;는 %2였습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18881"/>
+        <location filename="../src/MainWindow.cpp" line="18886"/>
         <source>Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.</source>
         <translation>프로토콜 노트: PROMPT 레코드는 16384 바이트 페이로드 경계를 초과하고 떨어졌다; 객관은 빈 ANSWER 레코드에 응답했다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19233"/>
-        <location filename="../src/MainWindow.cpp" line="19590"/>
+        <location filename="../src/MainWindow.cpp" line="19238"/>
+        <location filename="../src/MainWindow.cpp" line="19609"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
         <translation>지정된 작업은 어떤 스테이지가 변경을보고하기 전에 요청에서 중지되었습니다. 닫기 전에 출력을 검토; 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19505"/>
+        <location filename="../src/MainWindow.cpp" line="19524"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
         <translation>권한 작업 &apos;%1&apos; 귀하의 요청에 중지되었습니다. 그것은 어떤 스테이지가 변경을보고하기 전에 낙관되었다, 그래서 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19699"/>
+        <location filename="../src/MainWindow.cpp" line="19723"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; is waiting for the running &apos;%1&apos; to finish and will start as soon as it does.</source>
         <translation>Privileged 요청 &apos;Unlock LUKS 대상&apos; 실행에 대 한 기다리고 있습니다 &apos;%1&apos; 완료 하 고 곧 그것을 시작 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19708"/>
+        <location filename="../src/MainWindow.cpp" line="19732"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
         <translation>Privileged 요청 &apos;Unlock LUKS 대상&apos; 실행에 대 한 대기 &apos;%1&apos; 하지만 그것은 시간에 완료 하지 않았다; 요청 거부.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19711"/>
+        <location filename="../src/MainWindow.cpp" line="19735"/>
         <source>Unlock refused: another privileged operation is still running.</source>
         <translation>해제 거부 : 또 다른 권한 작업은 여전히 실행됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20521"/>
+        <location filename="../src/MainWindow.cpp" line="20545"/>
         <source>Select a snapshot row first.</source>
         <translation>스냅 샷 행을 먼저 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20530"/>
-        <location filename="../src/MainWindow.cpp" line="20543"/>
+        <location filename="../src/MainWindow.cpp" line="20554"/>
+        <location filename="../src/MainWindow.cpp" line="20567"/>
         <source>Select a valid Linux root snapshot first.</source>
         <translation>먼저 유효한 Linux 루트 스냅 샷을 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20766"/>
+        <location filename="../src/MainWindow.cpp" line="20790"/>
         <source>Btrfs snapshot preload for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>%1에 대한 Btrfs 스냅 샷 사전로드는 실행 권한 작업이 완료 될 때까지 중단됩니다. 요청은 누락되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20784"/>
+        <location filename="../src/MainWindow.cpp" line="20808"/>
         <source>Loading Btrfs snapshots in the background…</source>
         <translation>로딩 Btrfs 스냅샷에서 배경…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20860"/>
+        <location filename="../src/MainWindow.cpp" line="20884"/>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
@@ -11791,7 +11791,7 @@ No snapshot was loaded and the running host was not modified.</source>
 스냅샷이 로드되지 않았으며 실행 호스트가 수정되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20861"/>
+        <location filename="../src/MainWindow.cpp" line="20885"/>
         <source>Btrfs snapshot inventory is not applicable: the selected target filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the target was not modified.</source>
@@ -11800,47 +11800,47 @@ No snapshot was loaded and the target was not modified.</source>
 스냅 샷이로드되지 않았고 대상이 수정되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20885"/>
+        <location filename="../src/MainWindow.cpp" line="20909"/>
         <source>Snapshot inventory unavailable</source>
         <translation>Snapshot 재고 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20914"/>
+        <location filename="../src/MainWindow.cpp" line="20938"/>
         <source>Btrfs snapshot inventory for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>%1에 대한 Btrfs 스냅 샷 재고는 실행 권한 작업 마감까지 중단됩니다. 요청은 누락되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20924"/>
+        <location filename="../src/MainWindow.cpp" line="20948"/>
         <source>Loading Btrfs snapshots after the running operation finishes…</source>
         <translation>Btrfs 스냅 샷을 실행 작업 끝… 후</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20942"/>
+        <location filename="../src/MainWindow.cpp" line="20966"/>
         <source>Loading running-host Btrfs snapshots</source>
         <translation>로드 실행 호스트 Btrfs 스냅샷</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20943"/>
+        <location filename="../src/MainWindow.cpp" line="20967"/>
         <source>Loading Btrfs snapshots</source>
         <translation>Btrfs 스냅 샷로드</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20968"/>
+        <location filename="../src/MainWindow.cpp" line="20992"/>
         <source>Load running-host Btrfs snapshots</source>
         <translation>로드 실행 호스트 Btrfs 스냅샷</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20969"/>
+        <location filename="../src/MainWindow.cpp" line="20993"/>
         <source>Load Btrfs snapshots</source>
         <translation>로드 Btrfs 스냅샷</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21041"/>
+        <location filename="../src/MainWindow.cpp" line="21065"/>
         <source>Snapshot inventory failed. See Logs for details.</source>
         <translation>Snapshot 재고가 실패했습니다. 자주 묻는 질문</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21181"/>
+        <location filename="../src/MainWindow.cpp" line="21205"/>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -11849,7 +11849,7 @@ No snapshot or host file was modified.</source>
 snapshot 또는 host 파일이 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21183"/>
+        <location filename="../src/MainWindow.cpp" line="21207"/>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -11858,37 +11858,37 @@ No snapshot or target file was modified.</source>
 스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21188"/>
+        <location filename="../src/MainWindow.cpp" line="21212"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
         <translation>Snapper-style Btrfs 루트 스냅 샷 또는 Boot Bitch 롤백 백업은 실행 호스트에서 찾을 수 없습니다. 스캔은 읽기 전용이었다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21189"/>
+        <location filename="../src/MainWindow.cpp" line="21213"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Snapper-style Btrfs 루트 스냅샷이 선택된 대상에서 찾을 수 없습니다. 스캔은 읽기 전용이었다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21733"/>
+        <location filename="../src/MainWindow.cpp" line="21757"/>
         <source>Inspecting running-host snapshot %1</source>
         <translation>실행 호스트 스냅 샷 %1 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21736"/>
+        <location filename="../src/MainWindow.cpp" line="21760"/>
         <source>Inspecting snapshot %1</source>
         <translation>검사 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21757"/>
+        <location filename="../src/MainWindow.cpp" line="21781"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
         <translation>실행 호스트 Btrfs 스냅 샷 %1 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21760"/>
+        <location filename="../src/MainWindow.cpp" line="21784"/>
         <source>Inspect Btrfs snapshot %1</source>
         <translation>검사 Btrfs 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21715"/>
+        <location filename="../src/MainWindow.cpp" line="21739"/>
         <source>Captured: %1
 
 %2</source>
@@ -11897,87 +11897,87 @@ No snapshot or target file was modified.</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22161"/>
+        <location filename="../src/MainWindow.cpp" line="22185"/>
         <source>Rolling back snapshot %1</source>
         <translation>회전 뒤 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22185"/>
+        <location filename="../src/MainWindow.cpp" line="22210"/>
         <source>Preflight snapshot rollback %1</source>
         <translation>Preflight 스냅 샷 롤백 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22200"/>
+        <location filename="../src/MainWindow.cpp" line="22225"/>
         <source>Rollback preflight failed</source>
         <translation>롤백 preflight 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22217"/>
+        <location filename="../src/MainWindow.cpp" line="22242"/>
         <source>Roll back to Btrfs snapshot %1</source>
         <translation>Btrfs 스냅 샷 %1로 다시 롤</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22385"/>
+        <location filename="../src/MainWindow.cpp" line="22410"/>
         <source>Snapshot rollback failed</source>
         <translation>Snapshot 롤백 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22385"/>
+        <location filename="../src/MainWindow.cpp" line="22410"/>
         <source>The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.</source>
         <translation>롤백은 성공적으로 완료하지 않았다. Snapshots 출력 및 로그를 검토 할 때까지 재부팅하지 마십시오. 후 스위치 유효성 검사가 실패했을 때 보존 된 @ 자동으로 복원하는 돕는 시도.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22625"/>
+        <location filename="../src/MainWindow.cpp" line="22651"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>Running-host snapshot rollback은 Host Maintenance에서만 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22642"/>
-        <location filename="../src/MainWindow.cpp" line="22651"/>
+        <location filename="../src/MainWindow.cpp" line="22668"/>
+        <location filename="../src/MainWindow.cpp" line="22677"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>run-host 스냅샷 롤백은 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22645"/>
+        <location filename="../src/MainWindow.cpp" line="22671"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>run-host 스냅 샷 롤백은 알 수없는 기능 증거가 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22652"/>
-        <location filename="../src/MainWindow.cpp" line="22859"/>
-        <location filename="../src/MainWindow.cpp" line="22948"/>
-        <location filename="../src/MainWindow.cpp" line="23065"/>
+        <location filename="../src/MainWindow.cpp" line="22678"/>
+        <location filename="../src/MainWindow.cpp" line="22885"/>
+        <location filename="../src/MainWindow.cpp" line="22974"/>
+        <location filename="../src/MainWindow.cpp" line="23091"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>Host Maintenance의 실행 호스트 진단을 먼저 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22655"/>
+        <location filename="../src/MainWindow.cpp" line="22681"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Run-host 스냅 샷 롤백을 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22154"/>
-        <location filename="../src/MainWindow.cpp" line="22419"/>
-        <location filename="../src/MainWindow.cpp" line="23257"/>
+        <location filename="../src/MainWindow.cpp" line="22178"/>
+        <location filename="../src/MainWindow.cpp" line="22444"/>
+        <location filename="../src/MainWindow.cpp" line="23283"/>
         <source>Rollback already staged</source>
         <translation>Rollback 이미 준비된</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22420"/>
-        <location filename="../src/MainWindow.cpp" line="23258"/>
+        <location filename="../src/MainWindow.cpp" line="22445"/>
+        <location filename="../src/MainWindow.cpp" line="23284"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>%1에 실행 호스트 롤백은 이미 진행되고 다음 재부팅에 효과가 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22422"/>
-        <location filename="../src/MainWindow.cpp" line="23260"/>
+        <location filename="../src/MainWindow.cpp" line="22447"/>
+        <location filename="../src/MainWindow.cpp" line="23286"/>
         <source>an earlier snapshot</source>
         <translation>이전 Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22423"/>
-        <location filename="../src/MainWindow.cpp" line="23261"/>
-        <location filename="../src/MainWindow.cpp" line="24710"/>
+        <location filename="../src/MainWindow.cpp" line="22448"/>
+        <location filename="../src/MainWindow.cpp" line="23287"/>
+        <location filename="../src/MainWindow.cpp" line="24737"/>
         <source>snapshot %1</source>
         <translation>Snapshot %1</translation>
     </message>
@@ -11990,38 +11990,38 @@ Continue only if you intend to replace the staged rollback.</source>
 staged rollback을 대체하려는 경우에만 계속하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22428"/>
-        <location filename="../src/MainWindow.cpp" line="23266"/>
+        <location filename="../src/MainWindow.cpp" line="22453"/>
+        <location filename="../src/MainWindow.cpp" line="23292"/>
         <source>Replace Staged Rollback</source>
         <translation>준비된 롤백 교체</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23273"/>
+        <location filename="../src/MainWindow.cpp" line="23299"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>롤링 백 실행 호스트 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23296"/>
+        <location filename="../src/MainWindow.cpp" line="23323"/>
         <source>Preflight running-host rollback %1</source>
         <translation>Preflight 운영 호스트 롤백 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23311"/>
+        <location filename="../src/MainWindow.cpp" line="23338"/>
         <source>Host rollback preflight failed</source>
         <translation>호스트 롤백 preflight 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23328"/>
+        <location filename="../src/MainWindow.cpp" line="23355"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>실행 호스트를 눌러 %1를 스냅</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23392"/>
+        <location filename="../src/MainWindow.cpp" line="23419"/>
         <source>Running-host rollback staged</source>
         <translation>실행 호스트 롤백 준비된</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23393"/>
+        <location filename="../src/MainWindow.cpp" line="23420"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Snapshot %1는 실행 호스트의 다음 루트로 준비됩니다.</translation>
     </message>
@@ -12034,13 +12034,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅을 수동으로 유지하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23494"/>
-        <location filename="../src/MainWindow.cpp" line="23496"/>
+        <location filename="../src/MainWindow.cpp" line="23521"/>
+        <location filename="../src/MainWindow.cpp" line="23523"/>
         <source>Host rollback failed</source>
         <translation>호스트 롤백 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23494"/>
+        <location filename="../src/MainWindow.cpp" line="23521"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12049,20 +12049,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 도우미 마운트출은 HOST ROLLBACK RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23496"/>
+        <location filename="../src/MainWindow.cpp" line="23523"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>실행 호스트 롤백 완료하지 않았다. helper는 보존 된 @가 자동으로 복원되었습니다. Snapshots 출력 및 로그를 검토 할 때까지 재부팅하지 마십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25074"/>
-        <location filename="../src/MainWindow.cpp" line="25075"/>
-        <location filename="../src/MainWindow.cpp" line="25088"/>
-        <location filename="../src/MainWindow.cpp" line="25089"/>
+        <location filename="../src/MainWindow.cpp" line="25101"/>
+        <location filename="../src/MainWindow.cpp" line="25102"/>
+        <location filename="../src/MainWindow.cpp" line="25115"/>
+        <location filename="../src/MainWindow.cpp" line="25116"/>
         <source>Reboot the running host now?</source>
         <translation>지금 실행 호스트를 재부팅?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25090"/>
+        <location filename="../src/MainWindow.cpp" line="25117"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12071,387 +12071,387 @@ The host reboots only after this separate confirmation.</source>
 이 별도의 확인 후만 호스트 재부팅.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25112"/>
+        <location filename="../src/MainWindow.cpp" line="25139"/>
         <source>Rebooting running host</source>
         <translation>Rebooting 실행 호스트</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25117"/>
+        <location filename="../src/MainWindow.cpp" line="25144"/>
         <source>Reboot the running host</source>
         <translation>실행 호스트 재부팅</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25125"/>
+        <location filename="../src/MainWindow.cpp" line="25152"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>실행 호스트 재부팅 예정; 호스트가 재시작.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25133"/>
-        <location filename="../src/MainWindow.cpp" line="25142"/>
+        <location filename="../src/MainWindow.cpp" line="25160"/>
+        <location filename="../src/MainWindow.cpp" line="25169"/>
         <source>Host reboot not scheduled</source>
         <translation>호스트 재부팅 예정</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25134"/>
+        <location filename="../src/MainWindow.cpp" line="25161"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>실행 호스트는 재부팅을 계획하지 않았다. 준비된 롤백과 그 알림은 효과에 남아있다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25879"/>
+        <location filename="../src/MainWindow.cpp" line="25906"/>
         <source>Repair → Host file copy</source>
         <translation>수리 → Host 파일 복사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25880"/>
+        <location filename="../src/MainWindow.cpp" line="25907"/>
         <source>Host → Repair file copy</source>
         <translation>Host → 수리 파일 복사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25884"/>
+        <location filename="../src/MainWindow.cpp" line="25911"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. 수리 시스템에서 소스 경로 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25885"/>
+        <location filename="../src/MainWindow.cpp" line="25912"/>
         <source>2. Choose destination on this host</source>
         <translation>2. 이 호스트의 목적지를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25886"/>
+        <location filename="../src/MainWindow.cpp" line="25913"/>
         <source>Add File Path…</source>
         <translation>파일 Path… 추가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25887"/>
+        <location filename="../src/MainWindow.cpp" line="25914"/>
         <source>Add Folder Path…</source>
         <translation>폴더 Path… 추가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25889"/>
-        <location filename="../src/MainWindow.cpp" line="25968"/>
+        <location filename="../src/MainWindow.cpp" line="25916"/>
+        <location filename="../src/MainWindow.cpp" line="25995"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>수리된 시스템 안에 나타나는 것처럼 절대 폴더 경로에 입력하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25900"/>
+        <location filename="../src/MainWindow.cpp" line="25927"/>
         <source>Choose a host destination folder</source>
         <translation>호스트 대상 폴더 선택</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
-        <location filename="../src/MainWindow.cpp" line="25901"/>
+        <location filename="../src/MainWindow.cpp" line="25928"/>
         <source>Browse…</source>
         <translation>탐색…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25904"/>
+        <location filename="../src/MainWindow.cpp" line="25931"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. 이 호스트에서 소스 파일 또는 폴더 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25905"/>
+        <location filename="../src/MainWindow.cpp" line="25932"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. 수리된 체계에 있는 목적지를 선택하십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25908"/>
-        <location filename="../src/MainWindow.cpp" line="25965"/>
+        <location filename="../src/MainWindow.cpp" line="25935"/>
+        <location filename="../src/MainWindow.cpp" line="25992"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>실행 호스트에서 하나 이상의 소스 파일을 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25909"/>
-        <location filename="../src/MainWindow.cpp" line="25969"/>
+        <location filename="../src/MainWindow.cpp" line="25936"/>
+        <location filename="../src/MainWindow.cpp" line="25996"/>
         <source>Choose a source folder from the running host.</source>
         <translation>실행 호스트에서 소스 폴더를 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25914"/>
+        <location filename="../src/MainWindow.cpp" line="25941"/>
         <source>Select a repair target first</source>
         <translation>수리 대상 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25915"/>
+        <location filename="../src/MainWindow.cpp" line="25942"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>수리된 시스템 내부의 절대 대상 경로 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25916"/>
+        <location filename="../src/MainWindow.cpp" line="25943"/>
         <source>Browse Target Folders…</source>
         <translation>검색 대상 폴더…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26023"/>
+        <location filename="../src/MainWindow.cpp" line="26050"/>
         <source>Choose host destination folder</source>
         <translation>호스트 대상 폴더 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26037"/>
-        <location filename="../src/MainWindow.cpp" line="26423"/>
+        <location filename="../src/MainWindow.cpp" line="26064"/>
+        <location filename="../src/MainWindow.cpp" line="26450"/>
         <source>Select a repair target</source>
         <translation>수리 대상 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26037"/>
+        <location filename="../src/MainWindow.cpp" line="26064"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>시스템의 수리 드라이브를 선택하기 전에 목적지를 선택.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26047"/>
+        <location filename="../src/MainWindow.cpp" line="26074"/>
         <source>Select repair-system destination</source>
         <translation>수리 시스템 목적지 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26061"/>
+        <location filename="../src/MainWindow.cpp" line="26088"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>수리 시스템 내부의 대상 폴더를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26084"/>
+        <location filename="../src/MainWindow.cpp" line="26111"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>수리 시스템 내부의 절대 경로 (예를 들면 /home/user/Recovered)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26086"/>
+        <location filename="../src/MainWindow.cpp" line="26113"/>
         <source>Browse repair folders…</source>
         <translation>검색 수리 폴더…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26158"/>
-        <location filename="../src/MainWindow.cpp" line="26348"/>
+        <location filename="../src/MainWindow.cpp" line="26185"/>
+        <location filename="../src/MainWindow.cpp" line="26375"/>
         <source>Browse repaired-system folders</source>
         <translation>수리 시스템 폴더 검색</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26173"/>
+        <location filename="../src/MainWindow.cpp" line="26200"/>
         <source>Choose a folder from the repaired system</source>
         <translation>수리 시스템에서 폴더를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26208"/>
+        <location filename="../src/MainWindow.cpp" line="26235"/>
         <source>Up</source>
         <translation>위로</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26209"/>
+        <location filename="../src/MainWindow.cpp" line="26236"/>
         <source>Open Selected</source>
         <translation>선택 항목 열기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26211"/>
+        <location filename="../src/MainWindow.cpp" line="26238"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>수리 시스템에 부모 폴더를 표시합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26212"/>
+        <location filename="../src/MainWindow.cpp" line="26239"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>선택한 수리 시스템 폴더를 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26213"/>
+        <location filename="../src/MainWindow.cpp" line="26240"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>이 수리 시스템 폴더를 신선한 읽기 전용 마운트로 다시로드하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26220"/>
+        <location filename="../src/MainWindow.cpp" line="26247"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>읽기 전용 대상보기; 파일이 수정되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26227"/>
+        <location filename="../src/MainWindow.cpp" line="26254"/>
         <source>Choose This Folder</source>
         <translation>이 폴더를 선택하십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26280"/>
-        <location filename="../src/MainWindow.cpp" line="26390"/>
+        <location filename="../src/MainWindow.cpp" line="26307"/>
+        <location filename="../src/MainWindow.cpp" line="26417"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>이 수리 시스템 폴더를 읽을 수 없습니다. 도우미 오류에 대한 로그를 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26266"/>
-        <location filename="../src/MainWindow.cpp" line="26289"/>
+        <location filename="../src/MainWindow.cpp" line="26293"/>
+        <location filename="../src/MainWindow.cpp" line="26316"/>
         <source>Current repaired-system folder: %1</source>
         <translation>현재 수리 시스템 폴더: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26281"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>읽기 전용 대상보기; %1 하위 폴더 (s) 발견. 수정되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26121"/>
-        <location filename="../src/MainWindow.cpp" line="26461"/>
-        <location filename="../src/MainWindow.cpp" line="26511"/>
+        <location filename="../src/MainWindow.cpp" line="26148"/>
+        <location filename="../src/MainWindow.cpp" line="26488"/>
+        <location filename="../src/MainWindow.cpp" line="26538"/>
         <source>Invalid repair path</source>
         <translation>잘못된 수리 경로</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26121"/>
-        <location filename="../src/MainWindow.cpp" line="26461"/>
-        <location filename="../src/MainWindow.cpp" line="26511"/>
+        <location filename="../src/MainWindow.cpp" line="26148"/>
+        <location filename="../src/MainWindow.cpp" line="26488"/>
+        <location filename="../src/MainWindow.cpp" line="26538"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>수리 시스템 내부의 절대 경로를 사용합니다. 육아 간접 탈출 경로는 허용되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26451"/>
+        <location filename="../src/MainWindow.cpp" line="26478"/>
         <source>Repair-system source file</source>
         <translation>Repair-system 소스 파일</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26479"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>수리된 시스템 내부의 절대 파일 경로 입력:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26475"/>
+        <location filename="../src/MainWindow.cpp" line="26502"/>
         <source>Select host files</source>
         <translation>호스트 파일</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26501"/>
+        <location filename="../src/MainWindow.cpp" line="26528"/>
         <source>Repair-system source folder</source>
         <translation>수리 시스템 소스 폴더</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26502"/>
+        <location filename="../src/MainWindow.cpp" line="26529"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>수리 된 시스템 내부의 절대 폴더 경로 입력 :</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26525"/>
+        <location filename="../src/MainWindow.cpp" line="26552"/>
         <source>Select host folder</source>
         <translation>호스트 폴더 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26577"/>
+        <location filename="../src/MainWindow.cpp" line="26604"/>
         <source>Add at least one source file or folder.</source>
         <translation>적어도 하나의 소스 파일 또는 폴더를 추가합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26581"/>
+        <location filename="../src/MainWindow.cpp" line="26608"/>
         <source>Choose a destination folder.</source>
         <translation>대상 폴더를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26585"/>
+        <location filename="../src/MainWindow.cpp" line="26612"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync는 확인된 파일 복사를 위해 요구됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26594"/>
+        <location filename="../src/MainWindow.cpp" line="26621"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>수리 → 호스트는 기존, non-symlink 호스트 대상 폴더가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26599"/>
+        <location filename="../src/MainWindow.cpp" line="26626"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Host → Repair는 수리 시스템 내부의 특정 절대 경로가 필요합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26682"/>
-        <location filename="../src/MainWindow.cpp" line="26788"/>
+        <location filename="../src/MainWindow.cpp" line="26709"/>
+        <location filename="../src/MainWindow.cpp" line="26815"/>
         <source>Execute a command on the running host as root.</source>
         <translation>실행 호스트의 명령을 root로 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26730"/>
-        <location filename="../src/MainWindow.cpp" line="26944"/>
+        <location filename="../src/MainWindow.cpp" line="26757"/>
+        <location filename="../src/MainWindow.cpp" line="26971"/>
         <source>Host shell</source>
         <translation>호스트 쉘</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26759"/>
+        <location filename="../src/MainWindow.cpp" line="26786"/>
         <source>Run on Host</source>
         <translation>공유하기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26769"/>
+        <location filename="../src/MainWindow.cpp" line="26796"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>명령은 실행 호스트를 수정할 수 있습니다. 실행하기 전에 각 명령을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26784"/>
+        <location filename="../src/MainWindow.cpp" line="26811"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26785"/>
+        <location filename="../src/MainWindow.cpp" line="26812"/>
         <source>Host Shell</source>
         <translation>호스트 셸</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9252"/>
-        <location filename="../src/MainWindow.cpp" line="26789"/>
+        <location filename="../src/MainWindow.cpp" line="26816"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>선택된 수리 시스템 내부의 명령을 root로 실행합니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10625"/>
-        <location filename="../src/MainWindow.cpp" line="38025"/>
-        <location filename="../src/MainWindow.cpp" line="38332"/>
+        <location filename="../src/MainWindow.cpp" line="38345"/>
+        <location filename="../src/MainWindow.cpp" line="38652"/>
         <source>Kernel repair</source>
         <translation>Kernel 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
+        <location filename="../src/MainWindow.cpp" line="26856"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1 : %2는 &apos;%3&apos;에서 &apos;%4&apos;로 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26894"/>
+        <location filename="../src/MainWindow.cpp" line="26921"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>진단 또는 수리는 여전히 실행됩니다. 순간을 기다립니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26900"/>
+        <location filename="../src/MainWindow.cpp" line="26927"/>
         <source>Host shell unavailable</source>
         <translation>호스트 쉘 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26901"/>
+        <location filename="../src/MainWindow.cpp" line="26928"/>
         <source>Chroot shell unavailable</source>
         <translation>Chroot 포탄 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26916"/>
+        <location filename="../src/MainWindow.cpp" line="26943"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>run-host identity는 해결되지 않습니다. 호스트 쉘 명령이 전송되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26917"/>
+        <location filename="../src/MainWindow.cpp" line="26944"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>수리 대상 정체성은 불완전합니다. chroot shell 명령이 전송되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26940"/>
+        <location filename="../src/MainWindow.cpp" line="26967"/>
         <source>Running host shell command</source>
         <translation>호스트 쉘 명령</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26941"/>
+        <location filename="../src/MainWindow.cpp" line="26968"/>
         <source>Running chroot shell command</source>
         <translation>실행 chroot 쉘 명령</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27034"/>
+        <location filename="../src/MainWindow.cpp" line="27061"/>
         <source>the affected repository</source>
         <translation>영향을받는 저장소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27047"/>
+        <location filename="../src/MainWindow.cpp" line="27074"/>
         <source>Repository metadata changed</source>
         <translation>Repository 메타데이터 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27048"/>
+        <location filename="../src/MainWindow.cpp" line="27075"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>저장소는 릴리스 메타 데이터를 변경:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27042"/>
+        <location filename="../src/MainWindow.cpp" line="27069"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -12462,63 +12462,63 @@ Retry 명령:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27050"/>
+        <location filename="../src/MainWindow.cpp" line="27077"/>
         <source>Allow and Retry</source>
         <translation>허용 및 복원</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27066"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>Host shell response incomplete</source>
         <translation>호스트 쉘 응답 incomplete</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27066"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>Chroot shell response incomplete</source>
         <translation>Chroot 포탄 응답 incomplete</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27066"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>특권한 헬퍼는 이 명령에 대한 완전한 응답을 반환하지 않았습니다. 요청은 실패로 처리되었습니다. 재발송하기 전에 출력 및 로그를 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27144"/>
         <location filename="../src/MainWindow.cpp" line="27171"/>
+        <location filename="../src/MainWindow.cpp" line="27198"/>
         <source>File Copy unavailable</source>
         <translation>파일 복사 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27153"/>
+        <location filename="../src/MainWindow.cpp" line="27180"/>
         <source>Previewing file copy</source>
         <translation>파일 복사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27164"/>
+        <location filename="../src/MainWindow.cpp" line="27191"/>
         <source>Preview File Copy</source>
         <translation>미리보기 파일 복사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27178"/>
+        <location filename="../src/MainWindow.cpp" line="27205"/>
         <source>Smart destination ownership</source>
         <translation>Smart Destination 소유권</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27201"/>
+        <location filename="../src/MainWindow.cpp" line="27228"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 더 품목 (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27215"/>
+        <location filename="../src/MainWindow.cpp" line="27242"/>
         <source>Confirm File Copy</source>
         <translation>파일 복사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27216"/>
+        <location filename="../src/MainWindow.cpp" line="27243"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 - 복사 및 %2 소스 항목 확인?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27204"/>
+        <location filename="../src/MainWindow.cpp" line="27231"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -12535,7 +12535,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27207"/>
+        <location filename="../src/MainWindow.cpp" line="27234"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -12544,7 +12544,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27209"/>
+        <location filename="../src/MainWindow.cpp" line="27236"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -12553,7 +12553,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27211"/>
+        <location filename="../src/MainWindow.cpp" line="27238"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12562,247 +12562,247 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27214"/>
+        <location filename="../src/MainWindow.cpp" line="27241"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync는 사용하지 않습니다 --delete, 그래서 관련 대상 파일 남아. 두 번째 체크섬 / 메타데이터 패스 및 일반 파일의 SHA-256 검증은 복사 후 실행됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27222"/>
+        <location filename="../src/MainWindow.cpp" line="27249"/>
         <source>Copying files</source>
         <translation>파일 복사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27237"/>
+        <location filename="../src/MainWindow.cpp" line="27264"/>
         <source>File Copy — %1</source>
         <translation>파일 복사 — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27283"/>
+        <location filename="../src/MainWindow.cpp" line="27310"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>이용 가능 — KF6 KAuth 연결</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27285"/>
+        <location filename="../src/MainWindow.cpp" line="27312"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>컴파일되지 않음 - 옵션 통합 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27267"/>
+        <location filename="../src/MainWindow.cpp" line="27294"/>
         <source>Available</source>
         <translation>사용 가능</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27272"/>
+        <location filename="../src/MainWindow.cpp" line="27299"/>
         <source>Missing</source>
         <translation>누락</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28088"/>
+        <location filename="../src/MainWindow.cpp" line="28115"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Host Diagnostics를 실행하면 Host Maintenance가 필요합니다. 시스템에서 보호 된 실행 호스트 카드에 호스트 유지 보수를 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28185"/>
+        <location filename="../src/MainWindow.cpp" line="28212"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>개별 진단이 변경되었습니다. 모든 진단을 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28206"/>
+        <location filename="../src/MainWindow.cpp" line="28233"/>
         <source>Select a repair target in Systems.</source>
         <translation>시스템의 수리 대상을 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28234"/>
+        <location filename="../src/MainWindow.cpp" line="28261"/>
         <source>Cached: %1 result</source>
         <translation>의논: %1 결과</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28238"/>
+        <location filename="../src/MainWindow.cpp" line="28265"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Cached : %1 - 보호 된 실행 호스트 결과.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28254"/>
+        <location filename="../src/MainWindow.cpp" line="28281"/>
         <source>Re-run Diagnostic</source>
         <translation>Re-run 진단</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28228"/>
+        <location filename="../src/MainWindow.cpp" line="28255"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>마지막 수리 또는 대상 구성 변경 후이 진단을 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28242"/>
+        <location filename="../src/MainWindow.cpp" line="28269"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>사용 가능한 — 읽기 전용 selected Repair-system inspection; 관리자 권한은 이미이 Boot Bitch 창에서 활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28243"/>
+        <location filename="../src/MainWindow.cpp" line="28270"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>사용 가능한 — 읽기 전용 selected Repair-system Inspection; 첫번째 루트 작업은 관리자 권한이 부여됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28229"/>
+        <location filename="../src/MainWindow.cpp" line="28256"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>마지막 수리 작업 후이 진단을 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28245"/>
+        <location filename="../src/MainWindow.cpp" line="28272"/>
         <source>Available — protected running host</source>
         <translation>사용 가능 — 보호된 실행 호스트</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28580"/>
+        <location filename="../src/MainWindow.cpp" line="28607"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>%3 (%4)에 읽기 전용 %1 진단 &apos;%2&apos; 시작.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28591"/>
+        <location filename="../src/MainWindow.cpp" line="28618"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>읽기 전용 %1 진단 &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5139"/>
-        <location filename="../src/MainWindow.cpp" line="28593"/>
+        <location filename="../src/MainWindow.cpp" line="28620"/>
         <source>completed</source>
         <translation>완료됨</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5141"/>
-        <location filename="../src/MainWindow.cpp" line="28593"/>
+        <location filename="../src/MainWindow.cpp" line="28620"/>
         <source>failed</source>
         <translation>실패한</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28631"/>
-        <location filename="../src/MainWindow.cpp" line="28717"/>
+        <location filename="../src/MainWindow.cpp" line="28658"/>
+        <location filename="../src/MainWindow.cpp" line="28744"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 종료 코드 0 (교육) 완료.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28646"/>
-        <location filename="../src/MainWindow.cpp" line="28769"/>
+        <location filename="../src/MainWindow.cpp" line="28673"/>
+        <location filename="../src/MainWindow.cpp" line="28796"/>
         <source>Target diagnostic unavailable</source>
         <translation>표적 진단 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28671"/>
+        <location filename="../src/MainWindow.cpp" line="28698"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>읽기 전용 대상 진단 &apos;%1&apos;를 Discarded the active Repair Target changes while the request was running.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28733"/>
-        <location filename="../src/MainWindow.cpp" line="28768"/>
+        <location filename="../src/MainWindow.cpp" line="28760"/>
+        <location filename="../src/MainWindow.cpp" line="28795"/>
         <source>Host diagnostic unavailable</source>
         <translation>주인 진단 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29270"/>
+        <location filename="../src/MainWindow.cpp" line="29297"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>수리 대상은 진단을 준비하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29273"/>
+        <location filename="../src/MainWindow.cpp" line="29300"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>선택한 수리 대상은 진단을 준비합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29278"/>
+        <location filename="../src/MainWindow.cpp" line="29305"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Host Diagnostics를 실행하면 Host Maintenance가 필요합니다. 시스템에서 보호 된 실행 호스트 카드에 호스트 유지 보수를 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29284"/>
+        <location filename="../src/MainWindow.cpp" line="29311"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>실행 호스트는 진단을 위해 해결되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29287"/>
+        <location filename="../src/MainWindow.cpp" line="29314"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>달리는 주인은 진단을 위해 준비되어 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29302"/>
+        <location filename="../src/MainWindow.cpp" line="29329"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>표적 진단은 수선 또는 표적 변화에 의해 invalidated.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29306"/>
+        <location filename="../src/MainWindow.cpp" line="29333"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>표적 진단 단면도는 수선 활동에 의해 유효하게 하고 재생을 기다립니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29310"/>
+        <location filename="../src/MainWindow.cpp" line="29337"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>캐시된 진단은 선택한 대상에 속하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29314"/>
+        <location filename="../src/MainWindow.cpp" line="29341"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>선택된 목표에 대한 캐시된 진단이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29321"/>
+        <location filename="../src/MainWindow.cpp" line="29348"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>run-host 진단 섹션은 수리 작업에 의해 유효하며 재생을 기다립니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29325"/>
+        <location filename="../src/MainWindow.cpp" line="29352"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>캐시 된 실행 호스트 진단이 존재하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29382"/>
+        <location filename="../src/MainWindow.cpp" line="29409"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>자동 진단 재생은 설정에서 비활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29385"/>
+        <location filename="../src/MainWindow.cpp" line="29412"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>진단 또는 수리 작업은 이미 진행 중입니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29402"/>
-        <location filename="../src/MainWindow.cpp" line="32971"/>
-        <location filename="../src/MainWindow.cpp" line="32973"/>
-        <location filename="../src/MainWindow.cpp" line="33125"/>
+        <location filename="../src/MainWindow.cpp" line="29429"/>
+        <location filename="../src/MainWindow.cpp" line="33018"/>
+        <location filename="../src/MainWindow.cpp" line="33020"/>
+        <location filename="../src/MainWindow.cpp" line="33176"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>현재스코프 진단 증거는 신선합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29428"/>
+        <location filename="../src/MainWindow.cpp" line="29455"/>
         <source>Unknown repair tool: %1.</source>
         <translation>알려진 수리 도구 : %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29432"/>
-        <location filename="../src/MainWindow.cpp" line="29638"/>
-        <location filename="../src/MainWindow.cpp" line="39316"/>
+        <location filename="../src/MainWindow.cpp" line="29459"/>
+        <location filename="../src/MainWindow.cpp" line="29665"/>
+        <location filename="../src/MainWindow.cpp" line="39662"/>
         <source>Select a repair target in Systems first.</source>
         <translation>시스템의 수리 대상을 먼저 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22678"/>
-        <location filename="../src/MainWindow.cpp" line="22768"/>
-        <location filename="../src/MainWindow.cpp" line="22917"/>
-        <location filename="../src/MainWindow.cpp" line="22983"/>
-        <location filename="../src/MainWindow.cpp" line="29435"/>
-        <location filename="../src/MainWindow.cpp" line="29467"/>
+        <location filename="../src/MainWindow.cpp" line="22704"/>
+        <location filename="../src/MainWindow.cpp" line="22794"/>
+        <location filename="../src/MainWindow.cpp" line="22943"/>
+        <location filename="../src/MainWindow.cpp" line="23009"/>
+        <location filename="../src/MainWindow.cpp" line="29462"/>
+        <location filename="../src/MainWindow.cpp" line="29494"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>진단 증거는 다른 표적에 속합니다. 선택된 표적을 위한 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26738"/>
+        <location filename="../src/MainWindow.cpp" line="26765"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>실행 호스트의 명령을 root로 실행하십시오 (sudo는 필요하지 않습니다). 명령은 활성 시스템에 직접 실행됩니다. 명령이 질문을 할 때, 출력 창에서 인라인으로 나타나며 출력 아래 응답 줄에 응답합니다. 취소 (또는 답을 빈 상태로 남겨) 명령을 중지합니다. apt-get -y upgrade와 같은 비-interactive 플래그는 무인 실행을 위해 권장됩니다. 출력은 이 창에서 유지되고 응용 프로그램 로그에서.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27989"/>
+        <location filename="../src/MainWindow.cpp" line="28016"/>
         <source>Install %1 on the running host.</source>
         <translation>실행 호스트에 %1를 설치합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27574"/>
+        <location filename="../src/MainWindow.cpp" line="27601"/>
         <source>Install on the running host</source>
         <translation>실행 호스트에 설치</translation>
     </message>
@@ -12848,15 +12848,15 @@ Sources:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10630"/>
-        <location filename="../src/MainWindow.cpp" line="38200"/>
-        <location filename="../src/MainWindow.cpp" line="40248"/>
+        <location filename="../src/MainWindow.cpp" line="38520"/>
+        <location filename="../src/MainWindow.cpp" line="40594"/>
         <source>Input device repair</source>
         <translation>입력 장치 수선</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10632"/>
-        <location filename="../src/MainWindow.cpp" line="38210"/>
-        <location filename="../src/MainWindow.cpp" line="40271"/>
+        <location filename="../src/MainWindow.cpp" line="38530"/>
+        <location filename="../src/MainWindow.cpp" line="40617"/>
         <source>Network / connectivity repair</source>
         <translation>Network / 연결 수리</translation>
     </message>
@@ -12901,13 +12901,13 @@ Sources:
         <translation>이 루프 장치는 읽기 전용 squashfs 컨테이너 볼륨 (snap-style)을 운반하고 Linux 설치 대상이 아닙니다. 설정에서 &quot;Show squashfs 루프 장치&quot;를 활성화하여 검사합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22280"/>
+        <location filename="../src/MainWindow.cpp" line="22305"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
         <translation>스냅 샷 롤백 준비된. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10927"/>
-        <location filename="../src/MainWindow.cpp" line="22290"/>
+        <location filename="../src/MainWindow.cpp" line="22315"/>
         <source>Snapshot rollback staged</source>
         <translation>Snapshot 롤백 준비됨</translation>
     </message>
@@ -12983,43 +12983,43 @@ Sources:
         <translation>이 항목은 조건 블록 내부에 생성되며 주문할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23625"/>
-        <location filename="../src/MainWindow.cpp" line="23645"/>
+        <location filename="../src/MainWindow.cpp" line="23652"/>
+        <location filename="../src/MainWindow.cpp" line="23672"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>수동 스냅 샷 생성 : %1 - 스냅 샷 재고는 배경에 다시로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23629"/>
+        <location filename="../src/MainWindow.cpp" line="23656"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>수동 스냅 샷이 생성되었습니다. 스냅 샷 재고는 배경에 다시로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23663"/>
+        <location filename="../src/MainWindow.cpp" line="23690"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot 생성 건너뛰기 : %1 - 확인은 쇠퇴 또는 만료되었습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23701"/>
+        <location filename="../src/MainWindow.cpp" line="23728"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot 생성 취소: %1 — 생성은 mutation가 시작된 후 요청에서 중지되었습니다. 영향을받은 캐시 진단이 유효하지 않았고 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23710"/>
+        <location filename="../src/MainWindow.cpp" line="23737"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot 생성 취소 : %1 - 생성은 변경 전에 취소되었습니다. 아무것도 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23723"/>
+        <location filename="../src/MainWindow.cpp" line="23750"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>수동 스냅 샷 생성 실패 : %1 - 생성은 완료하지 않았다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23731"/>
+        <location filename="../src/MainWindow.cpp" line="23758"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>수동 스냅 샷 생성 완료하지 않았다. 결과에 대한 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23940"/>
+        <location filename="../src/MainWindow.cpp" line="23967"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -13028,30 +13028,30 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23953"/>
-        <location filename="../src/MainWindow.cpp" line="24010"/>
+        <location filename="../src/MainWindow.cpp" line="23980"/>
+        <location filename="../src/MainWindow.cpp" line="24037"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>나머지 스냅 샷은 다시로드 된 재고로 식별 할 수 없습니다. 스냅 샷 목록에서 하나를 선택하고 선택한 Inspect를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23954"/>
-        <location filename="../src/MainWindow.cpp" line="24011"/>
+        <location filename="../src/MainWindow.cpp" line="23981"/>
+        <location filename="../src/MainWindow.cpp" line="24038"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>나머지 스냅 샷의 자동 검사가 완료되지 않았습니다. 스냅 샷 목록에서 하나를 선택하고 선택 검사를 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23955"/>
-        <location filename="../src/MainWindow.cpp" line="24012"/>
+        <location filename="../src/MainWindow.cpp" line="23982"/>
+        <location filename="../src/MainWindow.cpp" line="24039"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>스냅 샷은 상점에 남아; 검사에 스냅 샷이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23970"/>
+        <location filename="../src/MainWindow.cpp" line="23997"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot deletion 건너뛰기 : %1 - 확인이 중단되거나 만료되었습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23994"/>
+        <location filename="../src/MainWindow.cpp" line="24021"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -13060,69 +13060,69 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24032"/>
+        <location filename="../src/MainWindow.cpp" line="24059"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot deletion cancel: %1 — deletion은 첫번째 deletion 후에 당신의 요구에 멈추어졌습니다; 영향 받은 cached 진단은 부당하고 스냅샷 재고는 재부하됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24038"/>
+        <location filename="../src/MainWindow.cpp" line="24065"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot deletion 취소 : %1 - 삭제는 변경 전 취소되었습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24053"/>
+        <location filename="../src/MainWindow.cpp" line="24080"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Snapshot deletion failed: %1 — 삭제가 완료되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24068"/>
+        <location filename="../src/MainWindow.cpp" line="24095"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>스냅샷 삭제가 완료되지 않았습니다. 결과에 대한 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24080"/>
+        <location filename="../src/MainWindow.cpp" line="24107"/>
         <source>the Num Lock early-boot repair</source>
         <translation>Num Lock 초기 부팅 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24083"/>
+        <location filename="../src/MainWindow.cpp" line="24110"/>
         <source>the display manager switch</source>
         <translation>디스플레이 관리자 스위치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24086"/>
+        <location filename="../src/MainWindow.cpp" line="24113"/>
         <source>the input-device repair</source>
         <translation>입력장치 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24089"/>
+        <location filename="../src/MainWindow.cpp" line="24116"/>
         <source>the network repair</source>
         <translation>네트워크 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24092"/>
+        <location filename="../src/MainWindow.cpp" line="24119"/>
         <source>the kernel repair</source>
         <translation>커널 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24095"/>
+        <location filename="../src/MainWindow.cpp" line="24122"/>
         <source>the firmware boot-entry change</source>
         <translation>펌웨어 boot-entry 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24098"/>
+        <location filename="../src/MainWindow.cpp" line="24125"/>
         <source>the running-host rollback</source>
         <translation>실행 호스트 롤백</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24622"/>
+        <location filename="../src/MainWindow.cpp" line="24649"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>%1 수리는 부팅 %2에 영향을 줬습니다. 재부팅 알림이 정리되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24442"/>
-        <location filename="../src/MainWindow.cpp" line="24744"/>
-        <location filename="../src/MainWindow.cpp" line="25071"/>
+        <location filename="../src/MainWindow.cpp" line="24469"/>
+        <location filename="../src/MainWindow.cpp" line="24771"/>
+        <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>Reboot required for %1: %2</source>
         <translation>%1에 필요한 재부팅 : %2</translation>
     </message>
@@ -13147,7 +13147,7 @@ Sources:
         <translation>범위의 btrfs 도구가 존재하지만 실행할 수 없습니다. btrfs 스냅 샷 상태는 입증되거나 변경 될 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21156"/>
+        <location filename="../src/MainWindow.cpp" line="21180"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13156,7 +13156,7 @@ No snapshot or host file was modified.</source>
 snapshot 또는 host 파일이 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21158"/>
+        <location filename="../src/MainWindow.cpp" line="21182"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13165,7 +13165,7 @@ No snapshot or target file was modified.</source>
 스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21162"/>
+        <location filename="../src/MainWindow.cpp" line="21186"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13174,7 +13174,7 @@ No snapshot or host file was modified.</source>
 snapshot 또는 host 파일이 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21164"/>
+        <location filename="../src/MainWindow.cpp" line="21188"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13183,128 +13183,128 @@ No snapshot or target file was modified.</source>
 스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21169"/>
+        <location filename="../src/MainWindow.cpp" line="21193"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
         <translation>적재된 %1 스냅 샷 (s) + %2 롤백 백업 (s) %3에서만. 행을 선택하고 선택된 검사를 선택하거나, 스냅 샷 별 검증을 위해 행을 두 번 클릭.
 
 snapshot 또는 host 파일이 수정되었습니다.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="21171"/>
-        <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
-
-No snapshot or target file was modified.</source>
-        <translation>적재된 %1 스냅 샷 (s) + %2 롤백 백업 (s) %3에서만. 행을 선택하고 선택된 검사를 선택하거나, 스냅 샷 별 검증을 위해 행을 두 번 클릭.
-
-스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="21175"/>
-        <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
-
-No snapshot or host file was modified.</source>
-        <translation>적재된 %1 rollback 백업 (s) %2에서만 읽으십시오. 행을 선택하고 선택된 검사를 선택하거나 백업 별 검증을 위해 행을 두 번 클릭.
-
-snapshot 또는 host 파일이 수정되었습니다.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="21177"/>
-        <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
-
-No snapshot or target file was modified.</source>
-        <translation>적재된 %1 rollback 백업 (s) %2에서만 읽으십시오. 행을 선택하고 선택된 검사를 선택하거나 백업 별 검증을 위해 행을 두 번 클릭.
-
-스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21195"/>
+        <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
+
+No snapshot or target file was modified.</source>
+        <translation>적재된 %1 스냅 샷 (s) + %2 롤백 백업 (s) %3에서만. 행을 선택하고 선택된 검사를 선택하거나, 스냅 샷 별 검증을 위해 행을 두 번 클릭.
+
+스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="21199"/>
+        <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
+
+No snapshot or host file was modified.</source>
+        <translation>적재된 %1 rollback 백업 (s) %2에서만 읽으십시오. 행을 선택하고 선택된 검사를 선택하거나 백업 별 검증을 위해 행을 두 번 클릭.
+
+snapshot 또는 host 파일이 수정되었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="21201"/>
+        <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
+
+No snapshot or target file was modified.</source>
+        <translation>적재된 %1 rollback 백업 (s) %2에서만 읽으십시오. 행을 선택하고 선택된 검사를 선택하거나 백업 별 검증을 위해 행을 두 번 클릭.
+
+스냅 샷 또는 대상 파일이 수정되었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="21219"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
         <translation>로드 %1 스냅 샷 (s) + %2 홈 스냅 샷 (s) + %3 롤백 백업 (s) 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21196"/>
+        <location filename="../src/MainWindow.cpp" line="21220"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.</source>
         <translation>적재된 %1 스냅 샷 (s) + %2 홈 스냅 샷 (s) + %3 롤백 백업 (s) 선택된 수리 대상에 대 한 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21200"/>
+        <location filename="../src/MainWindow.cpp" line="21224"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
         <translation>적재된 %1 스냅 샷 (s) + %2 홈 스냅 샷 (s) 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21201"/>
+        <location filename="../src/MainWindow.cpp" line="21225"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 홈 스냅샷(s) 선택된 수리 대상에서만 읽을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21206"/>
+        <location filename="../src/MainWindow.cpp" line="21230"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
         <translation>로드 %1 스냅 샷 (s) + %2 롤백 백업 (s) 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21207"/>
+        <location filename="../src/MainWindow.cpp" line="21231"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 스냅 샷 (s) + %2 롤백 백업 (s) 선택된 수리 대상에 대한 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21211"/>
+        <location filename="../src/MainWindow.cpp" line="21235"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
         <translation>Loaded %1 rollback 백업(s) 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21212"/>
+        <location filename="../src/MainWindow.cpp" line="21236"/>
         <source>Loaded %1 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 rollback 백업(s)는 선택한 수리 대상에서만 읽습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21610"/>
+        <location filename="../src/MainWindow.cpp" line="21634"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
         <translation>홈 Snapshot이 나열되지 않았습니다: %1 스캔은 읽기 전용이었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21615"/>
+        <location filename="../src/MainWindow.cpp" line="21639"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
         <translation>실행 중인 호스트에서 홈 Snapshot을 찾을 수 없습니다. 스캔은 읽기 전용이었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21616"/>
+        <location filename="../src/MainWindow.cpp" line="21640"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
         <translation>선택된 대상에서 홈 Snapshot을 찾을 수 없습니다. 스캔은 읽기 전용이었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21732"/>
+        <location filename="../src/MainWindow.cpp" line="21756"/>
         <source>Inspecting running-host /home snapshot %1</source>
         <translation>실행 호스트 /home 스냅 샷 %1 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21735"/>
+        <location filename="../src/MainWindow.cpp" line="21759"/>
         <source>Inspecting /home snapshot %1</source>
         <translation>검사 /home 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21741"/>
+        <location filename="../src/MainWindow.cpp" line="21765"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
         <translation>실행 호스트 /home btrfs 스냅 샷 %1 읽기 전용 검사.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21744"/>
+        <location filename="../src/MainWindow.cpp" line="21768"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
         <translation>검사 /home btrfs 스냅 샷 %1 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21756"/>
+        <location filename="../src/MainWindow.cpp" line="21780"/>
         <source>Inspect running-host /home Btrfs snapshot %1</source>
         <translation>동작 호스트 /home btrfs 스냅 샷 %1 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21759"/>
+        <location filename="../src/MainWindow.cpp" line="21783"/>
         <source>Inspect /home Btrfs snapshot %1</source>
         <translation>검사 /home btrfs 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22290"/>
+        <location filename="../src/MainWindow.cpp" line="22315"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
@@ -13313,47 +13313,47 @@ The previous root is kept as the rollback undo point and the boot stack passed r
 이전 루트는 롤백 undo 포인트로 유지하고 부팅 스택은 재구성을 통과했습니다. 촉진 된 루트는 수리 대상 다음 부츠가 될 때 효과가 걸립니다 - 일반적으로 대상을 재부팅 (회복 호스트는 그것을 재부팅하지 않습니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22435"/>
+        <location filename="../src/MainWindow.cpp" line="22460"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>회전 뒤 /home를 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22439"/>
+        <location filename="../src/MainWindow.cpp" line="22464"/>
         <source>Home snapshot rollback</source>
         <translation>홈 스냅 샷 롤백</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22443"/>
+        <location filename="../src/MainWindow.cpp" line="22468"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>/home 롤백 플랜 준비 중입니다. 이 플랜은 다음과 같습니다. 확인 프롬프트는 변경되기 전에이 창에 응답됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22456"/>
+        <location filename="../src/MainWindow.cpp" line="22482"/>
         <source>Preparing read-only /home rollback plan for home snapshot %1.</source>
         <translation>홈 스냅 샷 %1에 대한 읽기 전용 /home 롤백 계획 준비.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22459"/>
+        <location filename="../src/MainWindow.cpp" line="22485"/>
         <source>Preflight /home rollback %1</source>
         <translation>Preflight /home 롤백 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22470"/>
+        <location filename="../src/MainWindow.cpp" line="22496"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
         <translation>홈 스냅 샷 %1 롤백 preflight 실패; 데이터가 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22472"/>
+        <location filename="../src/MainWindow.cpp" line="22498"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
         <translation>/home rollback preflight 실패; 데이터가 변경되지 않았습니다. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22474"/>
+        <location filename="../src/MainWindow.cpp" line="22500"/>
         <source>Home rollback preflight failed</source>
         <translation>홈 롤백 preflight 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22474"/>
+        <location filename="../src/MainWindow.cpp" line="22500"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -13362,23 +13362,23 @@ Review the Logs for the outcome.</source>
 결과에 대한 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22479"/>
+        <location filename="../src/MainWindow.cpp" line="22505"/>
         <source>Starting Btrfs /home rollback to home snapshot %1.</source>
         <translation>시작 btrfs /home 롤백 홈 스냅 샷 %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22486"/>
+        <location filename="../src/MainWindow.cpp" line="22512"/>
         <source>Roll back /home to snapshot %1</source>
         <translation>롤백 /home를 스냅 샷 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22521"/>
+        <location filename="../src/MainWindow.cpp" line="22547"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
         <translation>홈 스냅 샷 롤백 준비된. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22531"/>
-        <location filename="../src/MainWindow.cpp" line="22540"/>
+        <location filename="../src/MainWindow.cpp" line="22557"/>
+        <location filename="../src/MainWindow.cpp" line="22566"/>
         <source>Home snapshot rollback staged</source>
         <translation>홈 스냅 샷 롤백 준비된</translation>
     </message>
@@ -13395,7 +13395,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Snapshots 탭 (Cancel)에서 언제든지 홈 롤백을 수행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22540"/>
+        <location filename="../src/MainWindow.cpp" line="22566"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
@@ -13408,127 +13408,127 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Snapshots 탭 (Cancel)에서 언제든지 홈 롤백을 수행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22550"/>
+        <location filename="../src/MainWindow.cpp" line="22576"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>홈 스냅 샷 %1 롤백은 확인 프롬프트에서 감소했습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22552"/>
+        <location filename="../src/MainWindow.cpp" line="22578"/>
         <source>Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>홈 스냅 샷 롤백 건너뛰기 - 확인은 쇠퇴 또는 만료되지 않았습니다. 변경 사항이 없습니다. 이 창을 계속 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22570"/>
+        <location filename="../src/MainWindow.cpp" line="22596"/>
         <source>Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.</source>
         <translation>홈 스냅 샷 %1 롤백은 mutation intent가 설정 한 후 귀하의 요청에 중지되었습니다. 영향을받은 캐시 진단은 유효하지 않았으며 홈 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22573"/>
+        <location filename="../src/MainWindow.cpp" line="22599"/>
         <source>Home snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>홈 스냅 샷 %1 롤백은 변경 전 취소되었습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22577"/>
+        <location filename="../src/MainWindow.cpp" line="22603"/>
         <source>Home snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>홈 스냅 샷 롤백 취소. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22579"/>
+        <location filename="../src/MainWindow.cpp" line="22605"/>
         <source>Home snapshot rollback stopped at your request.</source>
         <translation>홈 스냅 샷 롤백 당신의 요청에 중지.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22580"/>
+        <location filename="../src/MainWindow.cpp" line="22606"/>
         <source>Home snapshot rollback cancelled</source>
         <translation>홈 스냅 샷 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22582"/>
+        <location filename="../src/MainWindow.cpp" line="22608"/>
         <source>The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>/home 롤백은 돌연변이 시작된 후 요청에서 중지되었습니다. 영향을받은 캐시 진단이 유효하지 않았고 자동으로 재생됩니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22583"/>
+        <location filename="../src/MainWindow.cpp" line="22609"/>
         <source>The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>/home 롤백은 변경 전에 귀하의 요청에 중지되었습니다. 수정되지 않았습니다; 홈 스냅 샷 재고 및 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22605"/>
+        <location filename="../src/MainWindow.cpp" line="22631"/>
         <source>the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>/home 롤백이 완료되지 않았습니다. 영향을받은 캐시 진단이 유효하지 않았으며 홈 스냅 샷 재고가 다시로드되었습니다. 진단을 재생하고 다음 수리 또는 재부팅 전에 작동 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22606"/>
+        <location filename="../src/MainWindow.cpp" line="22632"/>
         <source>Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.</source>
         <translation>홈 스냅 샷 %1 롤백 어떤 변경 전에 완료하지 않았다; 아무것도 변경되지 않았고 캐시 된 증거는 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22608"/>
+        <location filename="../src/MainWindow.cpp" line="22634"/>
         <source>The home snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>홈 스냅 샷 롤백은 성공적으로 완료하지 않았다. 출력을 검토 한 다음이 창을 닫습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22610"/>
+        <location filename="../src/MainWindow.cpp" line="22636"/>
         <source>Home snapshot rollback failed</source>
         <translation>홈 스냅 샷 롤백 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22610"/>
+        <location filename="../src/MainWindow.cpp" line="22636"/>
         <source>The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.</source>
         <translation>/home 롤백은 성공적으로 완료되지 않았습니다. Snapshots 출력 및 로그를 검토 할 때까지 재부팅하지 마십시오. 보존 된 /home subvolume를 자동으로 복원하는 돕는 시도는 포스트 스위치 검증이 실패합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22934"/>
-        <location filename="../src/MainWindow.cpp" line="22945"/>
+        <location filename="../src/MainWindow.cpp" line="22960"/>
+        <location filename="../src/MainWindow.cpp" line="22971"/>
         <source>Running-host /home snapshot rollback is unavailable.</source>
         <translation>실행 호스트 /home 스냅 샷 롤백 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22935"/>
-        <location filename="../src/MainWindow.cpp" line="22946"/>
+        <location filename="../src/MainWindow.cpp" line="22961"/>
+        <location filename="../src/MainWindow.cpp" line="22972"/>
         <source>/home snapshot rollback is unavailable for the selected target.</source>
         <translation>/home 스냅 샷 롤백은 선택한 대상에 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22938"/>
-        <location filename="../src/MainWindow.cpp" line="23057"/>
+        <location filename="../src/MainWindow.cpp" line="22964"/>
+        <location filename="../src/MainWindow.cpp" line="23083"/>
         <source>Home snapshot rollback has unknown capability evidence.</source>
         <translation>홈 스냅 샷 롤백은 알 수없는 기능 증거가 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22953"/>
+        <location filename="../src/MainWindow.cpp" line="22979"/>
         <source>Running-host /home snapshot rollback is available.</source>
         <translation>실행 호스트 /home 스냅 샷 롤백 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22954"/>
+        <location filename="../src/MainWindow.cpp" line="22980"/>
         <source>/home snapshot rollback is available for the selected target.</source>
         <translation>/home 스냅 샷 롤백은 선택한 대상에 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23010"/>
-        <location filename="../src/MainWindow.cpp" line="23045"/>
+        <location filename="../src/MainWindow.cpp" line="23036"/>
+        <location filename="../src/MainWindow.cpp" line="23071"/>
         <source>A manual /home snapshot can be created on the running host after the confirmation.</source>
         <translation>수동 /home 스냅 샷 확인 후 실행 호스트에 만들 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23011"/>
-        <location filename="../src/MainWindow.cpp" line="23046"/>
+        <location filename="../src/MainWindow.cpp" line="23037"/>
+        <location filename="../src/MainWindow.cpp" line="23072"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
         <translation>수동 /home 스냅 샷은 확인 후 수리 대상에 만들 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23062"/>
+        <location filename="../src/MainWindow.cpp" line="23088"/>
         <source>Running-host /home snapshot creation is unavailable.</source>
         <translation>실행 호스트 /home 스냅 샷 생성은 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23063"/>
+        <location filename="../src/MainWindow.cpp" line="23089"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home 스냅 샷 생성은 선택한 대상에 사용할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23394"/>
+        <location filename="../src/MainWindow.cpp" line="23421"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -13537,113 +13537,113 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅을 수동으로 유지하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23531"/>
+        <location filename="../src/MainWindow.cpp" line="23558"/>
         <source>Creating a manual /home snapshot on the running host</source>
         <translation>실행 호스트에서 수동 /home 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23534"/>
+        <location filename="../src/MainWindow.cpp" line="23561"/>
         <source>Creating a manual /home snapshot on the repair target</source>
         <translation>수리 대상에서 수동 /home 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23540"/>
+        <location filename="../src/MainWindow.cpp" line="23567"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host %1 (%2 /home).</source>
         <translation>실행 호스트 %1 (%2 /home)에서 하나의 단일 유형 &apos;Boot Bitch 수동 홈 스냅 샷 만들기.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23545"/>
+        <location filename="../src/MainWindow.cpp" line="23572"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
         <translation>수리 대상 %1 (%2 /home)에서 하나의 단일 유형 &apos;Boot Bitch 수동 홈 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23558"/>
+        <location filename="../src/MainWindow.cpp" line="23585"/>
         <source>Create a manual /home snapshot on the running host</source>
         <translation>실행 호스트에서 수동 /home 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23561"/>
+        <location filename="../src/MainWindow.cpp" line="23588"/>
         <source>Create a manual /home snapshot on the repair target</source>
         <translation>수리 대상에서 수동 /home 스냅 샷 만들기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23623"/>
-        <location filename="../src/MainWindow.cpp" line="23643"/>
+        <location filename="../src/MainWindow.cpp" line="23650"/>
+        <location filename="../src/MainWindow.cpp" line="23670"/>
         <source>Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>수동 /home 스냅 샷 생성 : %1 - 스냅 샷 재고는 배경에 다시로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23628"/>
+        <location filename="../src/MainWindow.cpp" line="23655"/>
         <source>The manual /home snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>수동 /home 스냅 샷이 생성되었습니다. 스냅 샷 재고는 배경에 다시로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23661"/>
+        <location filename="../src/MainWindow.cpp" line="23688"/>
         <source>Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>홈 스냅 샷 생성 건너뛰기 : %1 - 확인이 쇠퇴 또는 만료되었습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23666"/>
+        <location filename="../src/MainWindow.cpp" line="23693"/>
         <source>The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>수동 홈 스냅 샷 생성은 확인 프롬프트에서 감소했다; 아무것도 변경되지 않았다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23699"/>
+        <location filename="../src/MainWindow.cpp" line="23726"/>
         <source>Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>홈 스냅 샷 생성 취소 : %1 - 생성은 뮤테이션이 시작된 후 귀하의 요청에 중지되었습니다. 영향을받은 캐시 진단이 유효하지 않았고 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23708"/>
+        <location filename="../src/MainWindow.cpp" line="23735"/>
         <source>Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>홈 스냅 샷 생성 취소 : %1 - 생성은 변경 전에 취소되었습니다; 아무것도 수정되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23722"/>
+        <location filename="../src/MainWindow.cpp" line="23749"/>
         <source>Manual /home snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>수동 /home 스냅 샷 생성 실패: %1 — 생성은 완료하지 않았다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23725"/>
+        <location filename="../src/MainWindow.cpp" line="23752"/>
         <source>The manual /home snapshot creation failed.</source>
         <translation>수동 /home 스냅 샷 생성 실패.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23730"/>
+        <location filename="../src/MainWindow.cpp" line="23757"/>
         <source>The manual /home snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>수동 /home 스냅 샷 생성은 완료되지 않았습니다. 결과에 대한 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23836"/>
+        <location filename="../src/MainWindow.cpp" line="23863"/>
         <source>Deleting running-host /home snapshots</source>
         <translation>종료 실행 호스트 /home 스냅샷</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23839"/>
+        <location filename="../src/MainWindow.cpp" line="23866"/>
         <source>Deleting /home snapshots</source>
         <translation>탈렛 /home 스냅샷</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23852"/>
+        <location filename="../src/MainWindow.cpp" line="23879"/>
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
         <translation>종료 %1 실행 호스트 /home btrfs 스냅 샷 (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23857"/>
+        <location filename="../src/MainWindow.cpp" line="23884"/>
         <source>Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>수리 대상 %1 /home btrfs 스냅 샷 (s) 삭제 : %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23864"/>
+        <location filename="../src/MainWindow.cpp" line="23891"/>
         <source>Delete running-host /home Btrfs snapshots</source>
         <translation>실행 호스트 /home btrfs 스냅 샷 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23867"/>
+        <location filename="../src/MainWindow.cpp" line="23894"/>
         <source>Delete /home Btrfs snapshots</source>
         <translation>/home btrfs 스냅샷 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23939"/>
+        <location filename="../src/MainWindow.cpp" line="23966"/>
         <source>Home snapshot deletion complete: %1
 
 %2</source>
@@ -13652,22 +13652,22 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23944"/>
+        <location filename="../src/MainWindow.cpp" line="23971"/>
         <source>The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>/home snapshot deletion 완료 (%1); 스냅 샷 재고는 배경에 다시로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23969"/>
+        <location filename="../src/MainWindow.cpp" line="23996"/>
         <source>Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>홈 스냅 샷 삭제 건너뛰기 : %1 - 확인이 중단되거나 만료되었습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23972"/>
+        <location filename="../src/MainWindow.cpp" line="23999"/>
         <source>The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>/home 스냅 샷 삭제는 확인 프롬프트에서 감소했습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23993"/>
+        <location filename="../src/MainWindow.cpp" line="24020"/>
         <source>Home snapshot deletion partially completed: %1
 
 %2</source>
@@ -13676,22 +13676,22 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24000"/>
+        <location filename="../src/MainWindow.cpp" line="24027"/>
         <source>The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>/home 스냅샷 삭제 부분적으로 완료: %1. Snapshots 세부 팬티 및 로그에 per-id outcomes를 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24101"/>
+        <location filename="../src/MainWindow.cpp" line="24128"/>
         <source>the /home snapshot rollback</source>
         <translation>/home 스냅 샷 롤백</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24709"/>
+        <location filename="../src/MainWindow.cpp" line="24736"/>
         <source>the rolled-back snapshot</source>
         <translation>롤백된 스냅샷</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24711"/>
+        <location filename="../src/MainWindow.cpp" line="24738"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
         <translation>재부팅 필요 — 실행 중인 호스트는 다음 재부팅 후 %1이(가) 시작됩니다. 현재 루트는 @rollback-before-* 실행 취소 지점으로 보존됩니다.</translation>
     </message>
@@ -13700,17 +13700,17 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
         <translation type="vanished">홈 Snapshot 롤백 준비됨 — 롤백된 /home Snapshot은 다음 재부팅 시 적용됩니다. 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24799"/>
+        <location filename="../src/MainWindow.cpp" line="24826"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>별도 확인 후 실행 중인 호스트를 재부팅합니다. 모든 사용자가 로그아웃됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24800"/>
+        <location filename="../src/MainWindow.cpp" line="24827"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>호스트 유지 관리에 다시 들어갈 때까지 재부팅 알림을 숨깁니다. 준비된 수리는 계속 적용됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24801"/>
+        <location filename="../src/MainWindow.cpp" line="24828"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>창 내 확인 후 실행 중인 호스트의 보류 중인 롤백 준비를 해제합니다. 롤백 전에 보존된 루트가 기본 루트로 복원됩니다.</translation>
     </message>
@@ -13723,7 +13723,7 @@ Reboot를 사용하여 즉시 재부팅하거나 나중에 작업 및 재부팅�
         <translation type="vanished">홈 Snapshot 롤백 준비됨 — 수리 대상은 다음 부팅 시 홈 Snapshot %1을 /home으로 시작합니다. 이전 /home subvolume은 타임스탬프가 찍힌 undo 지점으로 보존됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25076"/>
+        <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -13738,32 +13738,32 @@ The host reboots only after this separate confirmation.</source>
 이 별도의 확인 후만 호스트 재부팅.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25137"/>
+        <location filename="../src/MainWindow.cpp" line="25164"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>런닝 호스트 재부팅은 예정되지 않았습니다. 수리 및 알림은 효과에 남아 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25143"/>
+        <location filename="../src/MainWindow.cpp" line="25170"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>실행 호스트가 재부팅을 예약하지 않았습니다. 대기 중인 복구 및 알림이 그대로 유지됩니다.%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25226"/>
+        <location filename="../src/MainWindow.cpp" line="25253"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>준비된 실행 호스트 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25228"/>
+        <location filename="../src/MainWindow.cpp" line="25255"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>준비된 running-host rollback의 준비 취소를 요청: 보존된 pre-rollback 루트 기본 루트로 복원 하 고 부팅 스택 re-reconciled.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25247"/>
+        <location filename="../src/MainWindow.cpp" line="25274"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>준비된 running-host 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25301"/>
+        <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>준비된 running-host rollback이 준비 취소되었습니다: 보존 된 pre-rollback 루트는 다시 기본 루트이며, 재부팅 알림이 명확하고 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
@@ -13772,10 +13772,10 @@ The host reboots only after this separate confirmation.</source>
         <translation type="vanished">준비된 running-host rollback 취소; 다음 재부팅은 원래 루트를 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25304"/>
-        <location filename="../src/MainWindow.cpp" line="25509"/>
-        <location filename="../src/MainWindow.cpp" line="25702"/>
-        <location filename="../src/MainWindow.cpp" line="25785"/>
+        <location filename="../src/MainWindow.cpp" line="25331"/>
+        <location filename="../src/MainWindow.cpp" line="25536"/>
+        <location filename="../src/MainWindow.cpp" line="25729"/>
+        <location filename="../src/MainWindow.cpp" line="25812"/>
         <source>Staged rollback cancelled</source>
         <translation>준비된 롤백 취소</translation>
     </message>
@@ -13788,44 +13788,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 보존 된 사전 롤백 루트는 기본 루트로 복원되었으며 부팅 스택은 재구성을 통과했습니다. 다음 재부팅은 ORIGINAL 루트를 시작합니다. staged snapshot root는 타임스탬프된 이름의 밑에 디스크에 체재합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25335"/>
+        <location filename="../src/MainWindow.cpp" line="25362"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>실행 호스트 롤백 취소는 확인 프롬프트에서 감소했다; 준비된 롤백 효과에 남아.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25354"/>
-        <location filename="../src/MainWindow.cpp" line="25560"/>
+        <location filename="../src/MainWindow.cpp" line="25381"/>
+        <location filename="../src/MainWindow.cpp" line="25587"/>
         <source>No staged rollback detected</source>
         <translation>감지된 준비된 rollback 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25373"/>
+        <location filename="../src/MainWindow.cpp" line="25400"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>run-host rollback 취소는 mutation이 시작된 후 요청에서 중지되었습니다. 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25376"/>
+        <location filename="../src/MainWindow.cpp" line="25403"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>run-host rollback 취소는 변경하기 전에 요청에서 중지되었습니다. 준비된 rollback은 효력이 유지됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25379"/>
+        <location filename="../src/MainWindow.cpp" line="25406"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>run-host rollback 취소는 요청에 따라 중단됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25395"/>
+        <location filename="../src/MainWindow.cpp" line="25422"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>준비된 running-host rollback은 취소할 수 없습니다. 스냅샷 재고가 다시로드되었습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25397"/>
-        <location filename="../src/MainWindow.cpp" line="25603"/>
+        <location filename="../src/MainWindow.cpp" line="25424"/>
+        <location filename="../src/MainWindow.cpp" line="25630"/>
         <source>Rollback cancel failed</source>
         <translation>롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25399"/>
+        <location filename="../src/MainWindow.cpp" line="25426"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13834,37 +13834,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 도우미 마운트출은 HOST ROLLBACK CANCEL RECOVERY 및 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25400"/>
+        <location filename="../src/MainWindow.cpp" line="25427"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>준비된 running-host rollback은 취소할 수 없습니다. 도우미는 준비된 루트가 자동으로 재프로모트되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25441"/>
+        <location filename="../src/MainWindow.cpp" line="25468"/>
         <source>Cancelling the staged target rollback</source>
         <translation>준비된 대상 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25443"/>
+        <location filename="../src/MainWindow.cpp" line="25470"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>준비된 repair-target rollback의 준비 취소를 요청: 보존된 pre-rollback 루트 기본 루트로 복원 하 고 부팅 스택 re-reconciled.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25462"/>
+        <location filename="../src/MainWindow.cpp" line="25489"/>
         <source>Cancel the staged target rollback</source>
         <translation>준비된 대상 롤백을 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25506"/>
+        <location filename="../src/MainWindow.cpp" line="25533"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>준비된 repair-target rollback이 준비 취소되었습니다: 보존된 pre-rollback 루트는 다시 기본 루트이며 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25508"/>
+        <location filename="../src/MainWindow.cpp" line="25535"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>준비된 대상 롤백 취소; 대상은 다음 번 부츠를 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25510"/>
+        <location filename="../src/MainWindow.cpp" line="25537"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13873,17 +13873,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 보존 된 사전 롤백 루트는 기본 루트로 복원되었으며 부팅 스택은 재구성을 통과했습니다. 수리 대상은 ORIGINAL 루트를 다음 번 부츠 시작합니다. staged snapshot root는 타임스탬프된 이름의 밑에 디스크에 체재합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25530"/>
+        <location filename="../src/MainWindow.cpp" line="25557"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>준비된 repair-target rollback은 이미 준비 취소되었습니다: 복원 된 원래 루트는 btrfs 기본 루트입니다. 변경되지 않았고 stale 준비된 배너가 정리되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25532"/>
+        <location filename="../src/MainWindow.cpp" line="25559"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>준비된 대상 롤백은 이미 단연했다; stale 배너는 명확했다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25534"/>
+        <location filename="../src/MainWindow.cpp" line="25561"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -13892,17 +13892,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 아무것도 끝나고 아무것도 변경되지 않았습니다. stale staged 배너가 정리되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25543"/>
+        <location filename="../src/MainWindow.cpp" line="25570"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Repair-target rollback 취소는 확인 프롬프트에 떨어졌다; 준비된 롤백 효과에 남아.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25558"/>
+        <location filename="../src/MainWindow.cpp" line="25585"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>helper는 해결 가능한 준비된 Repair-target rollback을 발견하지 않았습니다. stale 준비된 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25561"/>
+        <location filename="../src/MainWindow.cpp" line="25588"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -13911,27 +13911,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 아무것도 변경되지 않았고, stale staged 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25579"/>
+        <location filename="../src/MainWindow.cpp" line="25606"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>수리-타겟 롤백 취소가 시작된 후 요청에서 중지되었습니다. 스냅 샷 재고가 다시로드되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25582"/>
+        <location filename="../src/MainWindow.cpp" line="25609"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Repair-target rollback 취소는 변경하기 전에 요청에서 중지되었습니다. 준비된 rollback은 효력이 유지됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25585"/>
+        <location filename="../src/MainWindow.cpp" line="25612"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>대상 롤백 취소는 귀하의 요청에 달려 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25601"/>
+        <location filename="../src/MainWindow.cpp" line="25628"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>준비된 repair-target rollback은 취소할 수 없습니다. 스냅샷 재고가 다시로드되었습니다. 다음 수리 전에 작동 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25605"/>
+        <location filename="../src/MainWindow.cpp" line="25632"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13940,32 +13940,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 도우미 마운트출은 ROLLBACK CANCEL RECOVERY와 어떤 CRITICAL 선 verbatim를 나릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25606"/>
+        <location filename="../src/MainWindow.cpp" line="25633"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>준비된 repair-target rollback은 취소할 수 없습니다. 도우미는 준비된 루트가 자동으로 재프로모트되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25652"/>
+        <location filename="../src/MainWindow.cpp" line="25679"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>준비된 실행 호스트 /home 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25654"/>
+        <location filename="../src/MainWindow.cpp" line="25681"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>준비된 run-host /home rollback의 준비 취소를 요청: 보존 된 사전 롤백 홈 subvolume는 /home로 반환합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25663"/>
+        <location filename="../src/MainWindow.cpp" line="25690"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>준비된 실행 호스트 /home 롤백을 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25710"/>
+        <location filename="../src/MainWindow.cpp" line="25737"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>준비된 running-host /home rollback은 이미 준비 취소되었습니다. 변경되지 않았고 준비된 알림이 명확했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25715"/>
+        <location filename="../src/MainWindow.cpp" line="25742"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>준비된 run-host /home rollback의 준비 취소가 확인 프롬프트에서 거부되었습니다; 준비 상태는 계속 유효합니다.</translation>
     </message>
@@ -13974,43 +13974,43 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation type="vanished">준비된 run-host /home 롤백이 감지되지 않았습니다. 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25733"/>
+        <location filename="../src/MainWindow.cpp" line="25760"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>준비된 running-host /home rollback은 취소할 수 없습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25739"/>
-        <location filename="../src/MainWindow.cpp" line="25821"/>
+        <location filename="../src/MainWindow.cpp" line="25766"/>
+        <location filename="../src/MainWindow.cpp" line="25848"/>
         <source>Home rollback cancel failed</source>
         <translation>홈 롤백 취소 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25740"/>
+        <location filename="../src/MainWindow.cpp" line="25767"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>준비된 실행 호스트 /home 롤백 취소 할 수 없습니다. Snapshots 출력 및 로그를 검토; 돕는 시도는 자동으로 준비된 /home 상태를 다시 시작합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25750"/>
+        <location filename="../src/MainWindow.cpp" line="25777"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>준비된 대상 /home 롤백 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25752"/>
+        <location filename="../src/MainWindow.cpp" line="25779"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>준비된 Repair-target /home rollback의 준비 취소를 요청: 보존 된 사전 롤백 홈 subvolume는 /home로 반환합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25761"/>
+        <location filename="../src/MainWindow.cpp" line="25788"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>준비된 수리-타겟 /home 롤백을 취소</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25793"/>
+        <location filename="../src/MainWindow.cpp" line="25820"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>준비된 repair-target /home rollback은 이미 준비 취소되었습니다. 아무것도 변경되지 않았고 준비된 된 알림이 명확했습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25798"/>
+        <location filename="../src/MainWindow.cpp" line="25825"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>준비된 repair-target /home rollback의 준비 취소가 확인 프롬프트에서 거부되었습니다; 준비 상태는 계속 유효합니다.</translation>
     </message>
@@ -14019,12 +14019,12 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation type="vanished">준비된 Repair-target /home rollback이 감지되지 않았습니다. 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25814"/>
+        <location filename="../src/MainWindow.cpp" line="25841"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>준비된 repair-target /home rollback은 취소할 수 없습니다. 다음 수리 또는 재부팅 전에 작동 출력을 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25823"/>
+        <location filename="../src/MainWindow.cpp" line="25850"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14033,937 +14033,937 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 도우미 출력은 홈 ROLLBACK CANCEL RECOVERY와 어떤 CRITICAL 라인 verbatim를 나릅니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25824"/>
+        <location filename="../src/MainWindow.cpp" line="25851"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>준비된 repair-target /home rollback은 취소할 수 없습니다. 도우미는 준비된 /home 상태가 자동으로 재프로모션되었습니다. 준비된 롤백은 효과에 남아 있습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26071"/>
+        <location filename="../src/MainWindow.cpp" line="26098"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>임시 읽기 전용 마운트를 통해 수리된 시스템의 폴더를 찾아봅니다. 찾아보기는 아무것도 쓰지 않으며, 모든 복사는 쓰기 전에 선택한 경로를 다시 확인합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26087"/>
+        <location filename="../src/MainWindow.cpp" line="26114"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>읽기 전용 폴더보기를 엽니다. 브라우저가 닫을 때 마운트가 릴리스됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26183"/>
+        <location filename="../src/MainWindow.cpp" line="26210"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>선택한 수리 파일 시스템은 전체 탐색 세션 동안 읽기 전용으로 마운트됩니다. 브라우저가 닫히면 마운트가 해제됩니다. 호스트 파일 시스템은 폴더 트리로 사용되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26984"/>
+        <location filename="../src/MainWindow.cpp" line="27011"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[exit %1 - 거부됨; 아무것도 변경되지 않았다]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26985"/>
+        <location filename="../src/MainWindow.cpp" line="27012"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[exit %1 - 실패; 아무것도 변경되지 않았다]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26987"/>
+        <location filename="../src/MainWindow.cpp" line="27014"/>
         <source>[declined; nothing was changed]</source>
         <translation>[거부됨; 변경되지 않았다]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26988"/>
+        <location filename="../src/MainWindow.cpp" line="27015"/>
         <source>[failed; nothing was changed]</source>
         <translation>[관련; 변경되지 않았다]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27011"/>
+        <location filename="../src/MainWindow.cpp" line="27038"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>%1 명령은 대화형 프롬프트에서 거부되었습니다; 아무것도 변경되지 않았습니다: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27469"/>
+        <location filename="../src/MainWindow.cpp" line="27496"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>캐시된 대상 진단에서 대상 기능 증거를 새로 고쳤습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27575"/>
+        <location filename="../src/MainWindow.cpp" line="27602"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>보호 패키지를 통해 실행 호스트에 패키지 &apos;%1&apos;를 설치? 이 실행 호스트를 수정하고 캐시 된 실행 호스트 진단.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27591"/>
+        <location filename="../src/MainWindow.cpp" line="27618"/>
         <source>Install %1 on the running host</source>
         <translation>실행 호스트에 %1 설치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27807"/>
-        <location filename="../src/MainWindow.cpp" line="27849"/>
+        <location filename="../src/MainWindow.cpp" line="27834"/>
+        <location filename="../src/MainWindow.cpp" line="27876"/>
         <source>Enable /home snapshot configuration</source>
         <translation>Enable /home 스냅 샷 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27811"/>
+        <location filename="../src/MainWindow.cpp" line="27838"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>실행 호스트에 /home 스냅 샷 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27822"/>
-        <location filename="../src/MainWindow.cpp" line="27833"/>
-        <location filename="../src/MainWindow.cpp" line="27864"/>
-        <location filename="../src/MainWindow.cpp" line="27875"/>
+        <location filename="../src/MainWindow.cpp" line="27849"/>
+        <location filename="../src/MainWindow.cpp" line="27860"/>
+        <location filename="../src/MainWindow.cpp" line="27891"/>
+        <location filename="../src/MainWindow.cpp" line="27902"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>Enable /home 스냅 샷 구성 출력
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27824"/>
-        <location filename="../src/MainWindow.cpp" line="27866"/>
+        <location filename="../src/MainWindow.cpp" line="27851"/>
+        <location filename="../src/MainWindow.cpp" line="27893"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>Enable /home 스냅 샷 구성 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27825"/>
-        <location filename="../src/MainWindow.cpp" line="27867"/>
+        <location filename="../src/MainWindow.cpp" line="27852"/>
+        <location filename="../src/MainWindow.cpp" line="27894"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>감시된 /home 스냅 샷 구성 생성 실패. Logs에서 캡처 된 헬퍼 출력을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27853"/>
+        <location filename="../src/MainWindow.cpp" line="27880"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>복구 대상을 위한 Enable /home 스냅 샷 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27901"/>
+        <location filename="../src/MainWindow.cpp" line="27928"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>/home 스냅 샷 구성이 감소되었습니다; 달리는 호스트에 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27902"/>
+        <location filename="../src/MainWindow.cpp" line="27929"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>/home 스냅 샷 구성이 감소되었습니다. 수리 대상에서 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27908"/>
+        <location filename="../src/MainWindow.cpp" line="27935"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>snapper /home 구성은 이미 실행중인 호스트에 존재합니다. 변경 사항이 없습니다. 기능 증거는 재 제공하므로 Boot 기능 행은 현재 상태를 반영합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27909"/>
+        <location filename="../src/MainWindow.cpp" line="27936"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>snapper /home 구성은 이미 수리 대상에 존재합니다. 변경 사항이 없습니다. 기능 증거는 재 제공하므로 Boot 기능 행은 현재 상태를 반영합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27954"/>
+        <location filename="../src/MainWindow.cpp" line="27981"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>초기 Snapper 스냅 샷 구성 및 선택한 수리 대상의 첫 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27955"/>
+        <location filename="../src/MainWindow.cpp" line="27982"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>초기 Snapper 스냅 샷 구성 및 첫 스냅 샷을 실행 호스트에 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27962"/>
+        <location filename="../src/MainWindow.cpp" line="27989"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>초기 snapper /home 스냅 샷 구성, 저장 (밖 /home) 및 선택한 수리 대상에 대한 첫 스냅 샷.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27963"/>
+        <location filename="../src/MainWindow.cpp" line="27990"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>초기 snapper /home 스냅 샷 구성, 저장 (밖 /home) 및 실행 호스트의 첫 스냅 샷.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27969"/>
+        <location filename="../src/MainWindow.cpp" line="27996"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>수리 대상에 누락 된 Snapper prerequisites를 설치 한 다음 초기 스냅 샷 구성과 첫 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27970"/>
+        <location filename="../src/MainWindow.cpp" line="27997"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>실행 호스트에 누락 된 Snapper prerequisites를 설치 한 다음 초기 스냅 샷 구성과 첫 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27976"/>
+        <location filename="../src/MainWindow.cpp" line="28003"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>수리 대상에 누락 된 snapper prerequisites를 설치 한 다음 초기 /home 스냅 샷 구성, 저장소 (outside /home) 및 첫 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27977"/>
+        <location filename="../src/MainWindow.cpp" line="28004"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>실행 호스트에 누락 된 snapper prerequisites를 설치 한 다음 초기 /home 스냅 샷 구성, 저장소 (outside /home) 및 첫 스냅 샷을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27982"/>
+        <location filename="../src/MainWindow.cpp" line="28009"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>실행 호스트에 %1 설치 (파일 시스템 체크 도구를 실행하는 복구 환경).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28261"/>
+        <location filename="../src/MainWindow.cpp" line="28288"/>
         <source>Run diagnostic — %1</source>
         <translation>실행 진단 - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28577"/>
-        <location filename="../src/MainWindow.cpp" line="28589"/>
+        <location filename="../src/MainWindow.cpp" line="28604"/>
+        <location filename="../src/MainWindow.cpp" line="28616"/>
         <source>target</source>
         <translation>대상</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29218"/>
-        <location filename="../src/MainWindow.cpp" line="30907"/>
-        <location filename="../src/MainWindow.cpp" line="31195"/>
+        <location filename="../src/MainWindow.cpp" line="29245"/>
+        <location filename="../src/MainWindow.cpp" line="30934"/>
+        <location filename="../src/MainWindow.cpp" line="31222"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>전시 도보를 통해: 영향 받은 진단 단면도는 장소에서 재생되었습니다 (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29222"/>
-        <location filename="../src/MainWindow.cpp" line="30909"/>
-        <location filename="../src/MainWindow.cpp" line="31197"/>
+        <location filename="../src/MainWindow.cpp" line="29249"/>
+        <location filename="../src/MainWindow.cpp" line="30936"/>
+        <location filename="../src/MainWindow.cpp" line="31224"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>대화 형 수리 세션 : 영향을받는 진단 섹션은 장소에서 재생되었습니다 (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29443"/>
+        <location filename="../src/MainWindow.cpp" line="29470"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>표적 상태는 마지막 진단 또는 수선 활동 후에 변화했습니다. 다른 수리를 시작하기 전에 진단을 재생하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29447"/>
-        <location filename="../src/MainWindow.cpp" line="29486"/>
+        <location filename="../src/MainWindow.cpp" line="29474"/>
+        <location filename="../src/MainWindow.cpp" line="29513"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>수리 도구 %1 선택된 범위의 캐시된 진단에서 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29538"/>
+        <location filename="../src/MainWindow.cpp" line="29565"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>실행 호스트 기본 기반 기능 증명: %1. 실행 호스트 진단을 다시 실행하고, 돕기 형식이 변경되는 경우 Boot Bitch을 업데이트합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29544"/>
+        <location filename="../src/MainWindow.cpp" line="29571"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>실행 호스트의 검증된 기본 부팅 항목은 복원되거나 승진 될 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29550"/>
+        <location filename="../src/MainWindow.cpp" line="29577"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>캐시된 실행 호스트 진단은 호스트 기본 항목이 복원 될 수 있는지 결정하지 않습니다. Host Maintenance에서 실행 호스트 진단을 재생하고, Helper 형식이 변경되는 경우 Boot Bitch를 업데이트하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29551"/>
+        <location filename="../src/MainWindow.cpp" line="29578"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>run-host default-entry 함수 증거는 캐시되지 않습니다. Host Maintenance에서 읽기 전용 실행 호스트 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29596"/>
+        <location filename="../src/MainWindow.cpp" line="29623"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>배경은 완료된 진단이 아직도 완료된다는 것을 새로 고침합니다; 이 수선은 순간에서 자동적으로 자물쇠로 엽니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29610"/>
-        <location filename="../src/MainWindow.cpp" line="38390"/>
+        <location filename="../src/MainWindow.cpp" line="29637"/>
+        <location filename="../src/MainWindow.cpp" line="38736"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>진단 실행은 여전히이 범위에 대한 진행 중입니다. 이 수리는 실행 완료시 자동으로 잠금 해제됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29630"/>
+        <location filename="../src/MainWindow.cpp" line="29657"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>이 정비 활동을 시작하기 전에 보호된 달리는 주인을 위한 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29633"/>
+        <location filename="../src/MainWindow.cpp" line="29660"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>필수 읽기 전용 실행 호스트 진단은이 유지 보수 작업을 위해 캐시됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29642"/>
+        <location filename="../src/MainWindow.cpp" line="29669"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>이 수리를 시작하기 전에 선택한 대상 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29653"/>
+        <location filename="../src/MainWindow.cpp" line="29680"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>표적 상태는 마지막 진단 또는 수선 활동 후에 변화했습니다. 이 수리를 시작하기 전에 이 표적을 위한 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29654"/>
+        <location filename="../src/MainWindow.cpp" line="29681"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>이 수리를 시작하기 전에 이 표적을 위한 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29657"/>
+        <location filename="../src/MainWindow.cpp" line="29684"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>필요한 읽기 전용 진단 증거는이 수리 도구에 대 한 캐시.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30388"/>
+        <location filename="../src/MainWindow.cpp" line="30415"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>패키지 메타데이터 새로 고침 — 변경 사항 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30389"/>
+        <location filename="../src/MainWindow.cpp" line="30416"/>
         <source>package metadata already current — no changes</source>
         <translation>패키지 메타데이터 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30390"/>
+        <location filename="../src/MainWindow.cpp" line="30417"/>
         <source>package metadata refresh failed</source>
         <translation>패키지 메타데이터 새로 고침 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30391"/>
+        <location filename="../src/MainWindow.cpp" line="30418"/>
         <source>package metadata refresh not checked</source>
         <translation>포장 metadata는 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30392"/>
+        <location filename="../src/MainWindow.cpp" line="30419"/>
         <source>package metadata refresh did not run</source>
         <translation>패키지 메타데이터 새로 고침하지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30394"/>
+        <location filename="../src/MainWindow.cpp" line="30421"/>
         <source>package configuration completed — changes were applied</source>
         <translation>패키지 구성 완료 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30395"/>
+        <location filename="../src/MainWindow.cpp" line="30422"/>
         <source>nothing to configure</source>
         <translation>아무것도 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30396"/>
+        <location filename="../src/MainWindow.cpp" line="30423"/>
         <source>package configuration failed</source>
         <translation>패키지 구성 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30397"/>
+        <location filename="../src/MainWindow.cpp" line="30424"/>
         <source>package configuration not checked</source>
         <translation>포장 구성을 검사하지 않음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30398"/>
+        <location filename="../src/MainWindow.cpp" line="30425"/>
         <source>package configuration did not run</source>
         <translation>패키지 구성이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30400"/>
+        <location filename="../src/MainWindow.cpp" line="30427"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>수리 된 고장의 의존성 — 변경 사항</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30401"/>
+        <location filename="../src/MainWindow.cpp" line="30428"/>
         <source>no broken dependencies</source>
         <translation>부서지지 않음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30402"/>
+        <location filename="../src/MainWindow.cpp" line="30429"/>
         <source>broken dependency repair failed</source>
         <translation>부서지는 의존성 수선 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30403"/>
+        <location filename="../src/MainWindow.cpp" line="30430"/>
         <source>broken dependency repair not checked</source>
         <translation>끊긴 의존성 수선은 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30404"/>
+        <location filename="../src/MainWindow.cpp" line="30431"/>
         <source>broken dependency repair did not run</source>
         <translation>부서지는 의존성 수리가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30406"/>
+        <location filename="../src/MainWindow.cpp" line="30433"/>
         <source>packages upgraded — changes were applied</source>
         <translation>패키지 업그레이드 - 변경 사항 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30407"/>
+        <location filename="../src/MainWindow.cpp" line="30434"/>
         <source>no packages to upgrade</source>
         <translation>업그레이드</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30408"/>
+        <location filename="../src/MainWindow.cpp" line="30435"/>
         <source>package upgrade failed</source>
         <translation>패키지 업그레이드 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30409"/>
+        <location filename="../src/MainWindow.cpp" line="30436"/>
         <source>package upgrade not checked</source>
         <translation>패키지 업그레이드 체크</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30410"/>
+        <location filename="../src/MainWindow.cpp" line="30437"/>
         <source>package upgrade did not run</source>
         <translation>패키지 업그레이드가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30412"/>
+        <location filename="../src/MainWindow.cpp" line="30439"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>DKMS 모듈 재건 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30413"/>
+        <location filename="../src/MainWindow.cpp" line="30440"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS 모듈 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30414"/>
+        <location filename="../src/MainWindow.cpp" line="30441"/>
         <source>DKMS rebuild failed</source>
         <translation>DKMS 재건 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30415"/>
+        <location filename="../src/MainWindow.cpp" line="30442"/>
         <source>DKMS rebuild not checked</source>
         <translation>DKMS는 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30416"/>
+        <location filename="../src/MainWindow.cpp" line="30443"/>
         <source>DKMS rebuild did not run</source>
         <translation>DKMS 재건이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30418"/>
+        <location filename="../src/MainWindow.cpp" line="30445"/>
         <source>display manager repaired — changes were applied</source>
         <translation>display manager Repaired – 변경 사항 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30419"/>
+        <location filename="../src/MainWindow.cpp" line="30446"/>
         <source>display manager already correct — no changes</source>
         <translation>display manager는 이미 수정되었습니다. 변경 사항 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30420"/>
+        <location filename="../src/MainWindow.cpp" line="30447"/>
         <source>display manager repair failed</source>
         <translation>표시 관리자 수리 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30421"/>
+        <location filename="../src/MainWindow.cpp" line="30448"/>
         <source>display manager repair not checked</source>
         <translation>표시 관리자 수선 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30422"/>
+        <location filename="../src/MainWindow.cpp" line="30449"/>
         <source>display manager repair did not run</source>
         <translation>표시 관리자 수리가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30424"/>
+        <location filename="../src/MainWindow.cpp" line="30451"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs 재건 - 이미지 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30425"/>
+        <location filename="../src/MainWindow.cpp" line="30452"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30426"/>
+        <location filename="../src/MainWindow.cpp" line="30453"/>
         <source>initramfs rebuild failed</source>
         <translation>initramfs 재건 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30427"/>
+        <location filename="../src/MainWindow.cpp" line="30454"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs는 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30428"/>
+        <location filename="../src/MainWindow.cpp" line="30455"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs 재건이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30430"/>
+        <location filename="../src/MainWindow.cpp" line="30457"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI 부팅 경로 수리 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30431"/>
+        <location filename="../src/MainWindow.cpp" line="30458"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI 부팅 경로 이미 수정 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30432"/>
+        <location filename="../src/MainWindow.cpp" line="30459"/>
         <source>EFI boot path repair failed</source>
         <translation>EFI 부팅 경로 수리 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30433"/>
+        <location filename="../src/MainWindow.cpp" line="30460"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI 부팅 경로 수리가 검사되지 않음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30434"/>
+        <location filename="../src/MainWindow.cpp" line="30461"/>
         <source>EFI boot path repair did not run</source>
         <translation>EFI 부팅 경로 수리가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30436"/>
+        <location filename="../src/MainWindow.cpp" line="30463"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>GRUB 구성 재생 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30437"/>
+        <location filename="../src/MainWindow.cpp" line="30464"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>GRUB 구성 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30438"/>
+        <location filename="../src/MainWindow.cpp" line="30465"/>
         <source>GRUB regeneration failed</source>
         <translation>GRUB 재생 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30439"/>
+        <location filename="../src/MainWindow.cpp" line="30466"/>
         <source>GRUB regeneration not checked</source>
         <translation>GRUB 재생은 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30440"/>
+        <location filename="../src/MainWindow.cpp" line="30467"/>
         <source>GRUB regeneration did not run</source>
         <translation>GRUB 재생이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30442"/>
+        <location filename="../src/MainWindow.cpp" line="30469"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>extlinux 구성 재생 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30443"/>
+        <location filename="../src/MainWindow.cpp" line="30470"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>extlinux 구성 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30444"/>
+        <location filename="../src/MainWindow.cpp" line="30471"/>
         <source>extlinux regeneration failed</source>
         <translation>extlinux 재생 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30445"/>
+        <location filename="../src/MainWindow.cpp" line="30472"/>
         <source>extlinux regeneration not checked</source>
         <translation>extlinux 재생은 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30446"/>
+        <location filename="../src/MainWindow.cpp" line="30473"/>
         <source>extlinux regeneration did not run</source>
         <translation>extlinux 재생이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30448"/>
+        <location filename="../src/MainWindow.cpp" line="30475"/>
         <source>file system repaired — changes were applied</source>
         <translation>파일 시스템 수리 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30449"/>
+        <location filename="../src/MainWindow.cpp" line="30476"/>
         <source>no file system errors found — no changes</source>
         <translation>파일 시스템 오류가 발견되지 않았습니다 - 변경 사항 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30450"/>
+        <location filename="../src/MainWindow.cpp" line="30477"/>
         <source>file system repair failed</source>
         <translation>파일 시스템 수리 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30451"/>
+        <location filename="../src/MainWindow.cpp" line="30478"/>
         <source>not all filesystems were checked</source>
         <translation>모든 파일시스템이 검사되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30452"/>
+        <location filename="../src/MainWindow.cpp" line="30479"/>
         <source>file system repair did not run</source>
         <translation>파일 시스템 복구 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30454"/>
+        <location filename="../src/MainWindow.cpp" line="30481"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>boot stack reconciled - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30455"/>
+        <location filename="../src/MainWindow.cpp" line="30482"/>
         <source>boot stack already current — no changes</source>
         <translation>부팅 스택 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30456"/>
+        <location filename="../src/MainWindow.cpp" line="30483"/>
         <source>boot stack repair failed</source>
         <translation>부팅 스택 수리 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30457"/>
+        <location filename="../src/MainWindow.cpp" line="30484"/>
         <source>boot stack not checked</source>
         <translation>부팅 스택 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30458"/>
+        <location filename="../src/MainWindow.cpp" line="30485"/>
         <source>boot stack repair did not run</source>
         <translation>부팅 스택 수리가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30460"/>
+        <location filename="../src/MainWindow.cpp" line="30487"/>
         <source>validation completed — changes were applied</source>
         <translation>유효성 검사 완료 — 변경 사항</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30461"/>
+        <location filename="../src/MainWindow.cpp" line="30488"/>
         <source>validation is read-only — no changes</source>
         <translation>validation은 읽기 전용 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30462"/>
+        <location filename="../src/MainWindow.cpp" line="30489"/>
         <source>validation failed</source>
         <translation>인증 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30463"/>
+        <location filename="../src/MainWindow.cpp" line="30490"/>
         <source>validation not checked</source>
         <translation>유효성 검사</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30464"/>
+        <location filename="../src/MainWindow.cpp" line="30491"/>
         <source>validation did not run</source>
         <translation>유효하지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30466"/>
+        <location filename="../src/MainWindow.cpp" line="30493"/>
         <source>host boot default updated — changes were applied</source>
         <translation>host boot default update - 변경이 적용되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30467"/>
+        <location filename="../src/MainWindow.cpp" line="30494"/>
         <source>host boot default already correct — no changes</source>
         <translation>host boot default 이미 수정 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30468"/>
+        <location filename="../src/MainWindow.cpp" line="30495"/>
         <source>host boot default update failed</source>
         <translation>host boot 기본 업데이트 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30469"/>
+        <location filename="../src/MainWindow.cpp" line="30496"/>
         <source>host boot default not checked</source>
         <translation>host boot default 확인되지 않음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30470"/>
+        <location filename="../src/MainWindow.cpp" line="30497"/>
         <source>host boot default update did not run</source>
         <translation>host boot 기본 업데이트가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30472"/>
+        <location filename="../src/MainWindow.cpp" line="30499"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>펌웨어 부팅 주문 업데이트 — 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30473"/>
+        <location filename="../src/MainWindow.cpp" line="30500"/>
         <source>firmware boot order already current — no changes</source>
         <translation>펌웨어 부팅 순서 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30474"/>
+        <location filename="../src/MainWindow.cpp" line="30501"/>
         <source>firmware boot order update failed</source>
         <translation>펌웨어 부팅 주문 업데이트 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30475"/>
+        <location filename="../src/MainWindow.cpp" line="30502"/>
         <source>firmware boot order not checked</source>
         <translation>펌웨어 부팅 주문 확인</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30476"/>
+        <location filename="../src/MainWindow.cpp" line="30503"/>
         <source>firmware boot order update did not run</source>
         <translation>펌웨어 부팅 주문 업데이트가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30478"/>
+        <location filename="../src/MainWindow.cpp" line="30505"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>펌웨어 부팅 항목 삭제 — 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30479"/>
+        <location filename="../src/MainWindow.cpp" line="30506"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>펌웨어 부팅 항목은 이미 absent - 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30480"/>
+        <location filename="../src/MainWindow.cpp" line="30507"/>
         <source>firmware boot entry delete failed</source>
         <translation>펌웨어 부팅 항목 삭제 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30481"/>
-        <location filename="../src/MainWindow.cpp" line="30487"/>
+        <location filename="../src/MainWindow.cpp" line="30508"/>
+        <location filename="../src/MainWindow.cpp" line="30514"/>
         <source>firmware boot entry not checked</source>
         <translation>펌웨어 부팅 항목 확인</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30482"/>
+        <location filename="../src/MainWindow.cpp" line="30509"/>
         <source>firmware boot entry delete did not run</source>
         <translation>펌웨어 부팅 항목 삭제 실행 하지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30484"/>
+        <location filename="../src/MainWindow.cpp" line="30511"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>펌웨어 부팅 항목 renamed — 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30485"/>
+        <location filename="../src/MainWindow.cpp" line="30512"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>펌웨어 부팅 항목 라벨 이미 올바른 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30486"/>
+        <location filename="../src/MainWindow.cpp" line="30513"/>
         <source>firmware boot entry rename failed</source>
         <translation>펌웨어 부팅 항목 이름 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30488"/>
+        <location filename="../src/MainWindow.cpp" line="30515"/>
         <source>firmware boot entry rename did not run</source>
         <translation>펌웨어 부팅 항목 이름이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30490"/>
+        <location filename="../src/MainWindow.cpp" line="30517"/>
         <source>repair successful — changes were applied</source>
         <translation>성공적으로 수리 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30491"/>
+        <location filename="../src/MainWindow.cpp" line="30518"/>
         <source>no repair needed — no changes were detected</source>
         <translation>수리 필요 없음 — 변경이 감지되지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30492"/>
+        <location filename="../src/MainWindow.cpp" line="30519"/>
         <source>repair failed</source>
         <translation>수리 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30493"/>
+        <location filename="../src/MainWindow.cpp" line="30520"/>
         <source>not checked — no repair was attempted</source>
         <translation>검사되지 않음 - 수리가 시도되지 않았습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30494"/>
+        <location filename="../src/MainWindow.cpp" line="30521"/>
         <source>repair did not run</source>
         <translation>수리가 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30506"/>
+        <location filename="../src/MainWindow.cpp" line="30533"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1 모듈 재건 - 변경 적용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30507"/>
+        <location filename="../src/MainWindow.cpp" line="30534"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1 모듈 이미 현재 — 변경 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30508"/>
+        <location filename="../src/MainWindow.cpp" line="30535"/>
         <source>%1 rebuild failed</source>
         <translation>%1 재건 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30509"/>
+        <location filename="../src/MainWindow.cpp" line="30536"/>
         <source>%1 rebuild not checked</source>
         <translation>%1는 검사하지 않습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30510"/>
+        <location filename="../src/MainWindow.cpp" line="30537"/>
         <source>%1 rebuild did not run</source>
         <translation>%1 재건이 실행되지 않았다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30566"/>
-        <location filename="../src/MainWindow.cpp" line="30620"/>
+        <location filename="../src/MainWindow.cpp" line="30593"/>
+        <location filename="../src/MainWindow.cpp" line="30647"/>
         <source>aborted — stopped at your request</source>
         <translation>aborted — 귀하의 요청에 중지</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30582"/>
+        <location filename="../src/MainWindow.cpp" line="30609"/>
         <source>the privileged helper reported a failure</source>
         <translation>특이한 돕는 실패를 보고했습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30605"/>
-        <location filename="../src/MainWindow.cpp" line="30690"/>
-        <location filename="../src/MainWindow.cpp" line="30705"/>
-        <location filename="../src/MainWindow.cpp" line="30719"/>
+        <location filename="../src/MainWindow.cpp" line="30632"/>
+        <location filename="../src/MainWindow.cpp" line="30717"/>
+        <location filename="../src/MainWindow.cpp" line="30732"/>
+        <location filename="../src/MainWindow.cpp" line="30746"/>
         <source>unknown</source>
         <translation>알 수 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30678"/>
+        <location filename="../src/MainWindow.cpp" line="30705"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 성공 · ✗ %2 실패 · ▪ %3 필요 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30694"/>
-        <location filename="../src/MainWindow.cpp" line="30709"/>
-        <location filename="../src/MainWindow.cpp" line="30723"/>
+        <location filename="../src/MainWindow.cpp" line="30721"/>
+        <location filename="../src/MainWindow.cpp" line="30736"/>
+        <location filename="../src/MainWindow.cpp" line="30750"/>
         <source>see the %1 stage line</source>
         <translation>%1 스테이지 선을 보십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30695"/>
-        <location filename="../src/MainWindow.cpp" line="30710"/>
-        <location filename="../src/MainWindow.cpp" line="30724"/>
+        <location filename="../src/MainWindow.cpp" line="30722"/>
+        <location filename="../src/MainWindow.cpp" line="30737"/>
+        <location filename="../src/MainWindow.cpp" line="30751"/>
         <source>see the stage lines for %1</source>
         <translation>%1를 위한 스테이지 선을 보십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30696"/>
+        <location filename="../src/MainWindow.cpp" line="30723"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>· ▪ %1 검사되지 않음 - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30711"/>
+        <location filename="../src/MainWindow.cpp" line="30738"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· ▪ %1 실행되지 않음 - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30729"/>
+        <location filename="../src/MainWindow.cpp" line="30756"/>
         <source> — review the failed stages in Logs.</source>
         <translation>— 로그에 실패한 스테이지를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30735"/>
+        <location filename="../src/MainWindow.cpp" line="30762"/>
         <source> — the plan was stopped at your request.</source>
         <translation>— 계획은 귀하의 요청에 중지되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30737"/>
+        <location filename="../src/MainWindow.cpp" line="30764"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>— 계획은 완료된 모든 스테이지에서 중단됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30739"/>
+        <location filename="../src/MainWindow.cpp" line="30766"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>- 변경이 적용되지 않았습니다. 일부 체크가 건너 뛰었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30741"/>
+        <location filename="../src/MainWindow.cpp" line="30768"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>- 수리가 필요 없음; 캐시 된 진단은 유효하다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30743"/>
+        <location filename="../src/MainWindow.cpp" line="30770"/>
         <source> — changes were applied.</source>
         <translation>— 변경이 적용되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30935"/>
+        <location filename="../src/MainWindow.cpp" line="30962"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>수정 작업 후 복구 실패. 다음 수리 전에 진단을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30937"/>
-        <location filename="../src/MainWindow.cpp" line="40566"/>
+        <location filename="../src/MainWindow.cpp" line="30964"/>
+        <location filename="../src/MainWindow.cpp" line="40918"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>선택한 시스템은 수리 작업에 의해 수정되었습니다. 다음 수리 전에 진단을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30939"/>
-        <location filename="../src/MainWindow.cpp" line="31307"/>
-        <location filename="../src/MainWindow.cpp" line="31411"/>
-        <location filename="../src/MainWindow.cpp" line="31447"/>
-        <location filename="../src/MainWindow.cpp" line="40567"/>
+        <location filename="../src/MainWindow.cpp" line="30966"/>
+        <location filename="../src/MainWindow.cpp" line="31334"/>
+        <location filename="../src/MainWindow.cpp" line="31438"/>
+        <location filename="../src/MainWindow.cpp" line="31474"/>
+        <location filename="../src/MainWindow.cpp" line="40919"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>선택한 시스템은 수리 작업에 의해 수정되었습니다. Stale는 진단 단면도를 시동했습니다: %1. 다음 수리 전에 자동으로 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30941"/>
+        <location filename="../src/MainWindow.cpp" line="30968"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>기능 증거는 포장이 포장 변경하지 않은 설치 후에 re-probed. Stale는 진단 단면도를 시동했습니다: %1. 그들은 자동으로 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31314"/>
-        <location filename="../src/MainWindow.cpp" line="31418"/>
+        <location filename="../src/MainWindow.cpp" line="31341"/>
+        <location filename="../src/MainWindow.cpp" line="31445"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>준비된 롤백은 이미 취소되었습니다. 스냅샷 진단 섹션(%1)은 실제 상태와 대조하여 다시 확인됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31453"/>
+        <location filename="../src/MainWindow.cpp" line="31480"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>준비된 /home 롤백은 이미 취소되었습니다. 스냅샷 진단 섹션(%1)은 실제 상태와 대조하여 다시 확인됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31523"/>
+        <location filename="../src/MainWindow.cpp" line="31550"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>선택된 시스템은 Shell 명령에 의해 수정되었습니다. Stale는 진단 단면도를 시동했습니다: %1. 다음 수리 전에 자동으로 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
+        <location filename="../src/MainWindow.cpp" line="31633"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>자동 실행 호스트 진단 재생 건너뛰기: 호스트 유지 보수가 활성화되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31635"/>
+        <location filename="../src/MainWindow.cpp" line="31662"/>
         <source>Regenerating target diagnostics</source>
         <translation>표적 진단 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31636"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>실행 호스트 진단 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31650"/>
-        <location filename="../src/MainWindow.cpp" line="32603"/>
+        <location filename="../src/MainWindow.cpp" line="31677"/>
+        <location filename="../src/MainWindow.cpp" line="32650"/>
         <source>Running…</source>
         <translation>실행…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18820"/>
-        <location filename="../src/MainWindow.cpp" line="31652"/>
-        <location filename="../src/MainWindow.cpp" line="32692"/>
+        <location filename="../src/MainWindow.cpp" line="18825"/>
+        <location filename="../src/MainWindow.cpp" line="31679"/>
+        <location filename="../src/MainWindow.cpp" line="32739"/>
         <source>Running Target diagnostics…</source>
         <translation>런닝 대상 진단…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18819"/>
-        <location filename="../src/MainWindow.cpp" line="31652"/>
-        <location filename="../src/MainWindow.cpp" line="32692"/>
+        <location filename="../src/MainWindow.cpp" line="18824"/>
+        <location filename="../src/MainWindow.cpp" line="31679"/>
+        <location filename="../src/MainWindow.cpp" line="32739"/>
         <source>Running Host diagnostics…</source>
         <translation>런닝 호스트 진단…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31744"/>
-        <location filename="../src/MainWindow.cpp" line="31874"/>
-        <location filename="../src/MainWindow.cpp" line="32102"/>
-        <location filename="../src/MainWindow.cpp" line="32786"/>
+        <location filename="../src/MainWindow.cpp" line="31771"/>
+        <location filename="../src/MainWindow.cpp" line="31901"/>
+        <location filename="../src/MainWindow.cpp" line="32149"/>
+        <location filename="../src/MainWindow.cpp" line="32833"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>요청이 실행된 동안 활성 범위가 변경되기 때문에 Discarded %1 진단.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31879"/>
-        <location filename="../src/MainWindow.cpp" line="32107"/>
-        <location filename="../src/MainWindow.cpp" line="32796"/>
+        <location filename="../src/MainWindow.cpp" line="31780"/>
+        <location filename="../src/MainWindow.cpp" line="31906"/>
+        <location filename="../src/MainWindow.cpp" line="32154"/>
+        <location filename="../src/MainWindow.cpp" line="32843"/>
         <source>scope changed during diagnostics</source>
         <translation>진단 도중 변화되는 범위</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31774"/>
-        <location filename="../src/MainWindow.cpp" line="31901"/>
+        <location filename="../src/MainWindow.cpp" line="31801"/>
+        <location filename="../src/MainWindow.cpp" line="31928"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>진단은 사용자가 취소; 이 범위에 대한 캐시 된 증거는 유효하지 않았습니다. 수리 전에 진단을 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31785"/>
+        <location filename="../src/MainWindow.cpp" line="31812"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>다중 영역 진단 재생 실패; 요청된 단면도는 stale를 체재합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31817"/>
-        <location filename="../src/MainWindow.cpp" line="31955"/>
-        <location filename="../src/MainWindow.cpp" line="32293"/>
+        <location filename="../src/MainWindow.cpp" line="31844"/>
+        <location filename="../src/MainWindow.cpp" line="31982"/>
+        <location filename="../src/MainWindow.cpp" line="32340"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1 진단 뛰기: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13365"/>
         <location filename="../src/MainWindow.cpp" line="13681"/>
-        <location filename="../src/MainWindow.cpp" line="31745"/>
-        <location filename="../src/MainWindow.cpp" line="31818"/>
-        <location filename="../src/MainWindow.cpp" line="31875"/>
-        <location filename="../src/MainWindow.cpp" line="31956"/>
-        <location filename="../src/MainWindow.cpp" line="32061"/>
-        <location filename="../src/MainWindow.cpp" line="32103"/>
-        <location filename="../src/MainWindow.cpp" line="32293"/>
-        <location filename="../src/MainWindow.cpp" line="32787"/>
+        <location filename="../src/MainWindow.cpp" line="31772"/>
+        <location filename="../src/MainWindow.cpp" line="31845"/>
+        <location filename="../src/MainWindow.cpp" line="31902"/>
+        <location filename="../src/MainWindow.cpp" line="31983"/>
+        <location filename="../src/MainWindow.cpp" line="32108"/>
+        <location filename="../src/MainWindow.cpp" line="32150"/>
+        <location filename="../src/MainWindow.cpp" line="32340"/>
         <location filename="../src/MainWindow.cpp" line="32834"/>
-        <location filename="../src/MainWindow.cpp" line="33046"/>
+        <location filename="../src/MainWindow.cpp" line="32881"/>
+        <location filename="../src/MainWindow.cpp" line="33093"/>
         <source>Target</source>
         <translation>대상</translation>
     </message>
@@ -15195,16 +15195,16 @@ Each change runs through the verified helper, which re-checks the entry, writes 
         <location filename="../src/MainWindow.cpp" line="13365"/>
         <location filename="../src/MainWindow.cpp" line="13681"/>
         <location filename="../src/MainWindow.cpp" line="14812"/>
-        <location filename="../src/MainWindow.cpp" line="31745"/>
-        <location filename="../src/MainWindow.cpp" line="31818"/>
-        <location filename="../src/MainWindow.cpp" line="31875"/>
-        <location filename="../src/MainWindow.cpp" line="31956"/>
-        <location filename="../src/MainWindow.cpp" line="32061"/>
-        <location filename="../src/MainWindow.cpp" line="32103"/>
-        <location filename="../src/MainWindow.cpp" line="32293"/>
-        <location filename="../src/MainWindow.cpp" line="32787"/>
+        <location filename="../src/MainWindow.cpp" line="31772"/>
+        <location filename="../src/MainWindow.cpp" line="31845"/>
+        <location filename="../src/MainWindow.cpp" line="31902"/>
+        <location filename="../src/MainWindow.cpp" line="31983"/>
+        <location filename="../src/MainWindow.cpp" line="32108"/>
+        <location filename="../src/MainWindow.cpp" line="32150"/>
+        <location filename="../src/MainWindow.cpp" line="32340"/>
         <location filename="../src/MainWindow.cpp" line="32834"/>
-        <location filename="../src/MainWindow.cpp" line="33046"/>
+        <location filename="../src/MainWindow.cpp" line="32881"/>
+        <location filename="../src/MainWindow.cpp" line="33093"/>
         <source>Host</source>
         <translation>호스트</translation>
     </message>
@@ -15276,7 +15276,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14143"/>
-        <location filename="../src/MainWindow.cpp" line="26003"/>
+        <location filename="../src/MainWindow.cpp" line="26030"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>준비된별 항목을 복사하고 확인; 같은 이름의 목적지는 overwritten.</translation>
     </message>
@@ -15341,27 +15341,27 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>행동의 수 (0 = Abort)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20140"/>
+        <location filename="../src/MainWindow.cpp" line="20164"/>
         <source>Committed repair target: %1</source>
         <translation>선택된 수리 대상: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20365"/>
+        <location filename="../src/MainWindow.cpp" line="20389"/>
         <source>List host root snapshots read-only.</source>
         <translation>호스트 루트 스냅샷 읽기 전용 목록.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20366"/>
+        <location filename="../src/MainWindow.cpp" line="20390"/>
         <source>List root snapshots read-only.</source>
         <translation>목록 루트 snapshots 읽기 전용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20548"/>
+        <location filename="../src/MainWindow.cpp" line="20572"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the boot stack.</source>
         <translation>롤백 계획을 검증, @에 writable 복사를 촉진하고 부팅 스택을 재구성합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20549"/>
+        <location filename="../src/MainWindow.cpp" line="20573"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.</source>
         <translation>롤백 계획을 검증, @에 writable 복사를 촉진하고 bootloader를 재구성합니다.</translation>
     </message>
@@ -15370,301 +15370,301 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation type="vanished">스냅샷 #%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25888"/>
-        <location filename="../src/MainWindow.cpp" line="25964"/>
+        <location filename="../src/MainWindow.cpp" line="25915"/>
+        <location filename="../src/MainWindow.cpp" line="25991"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>수리 시스템 내부의 절대 경로, 예를 들어 /home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25917"/>
-        <location filename="../src/MainWindow.cpp" line="25983"/>
+        <location filename="../src/MainWindow.cpp" line="25944"/>
+        <location filename="../src/MainWindow.cpp" line="26010"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>자주 묻는 질문</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26678"/>
+        <location filename="../src/MainWindow.cpp" line="26705"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>명령은 진단 발생이 완료 될 때까지 비활성화됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29573"/>
+        <location filename="../src/MainWindow.cpp" line="29600"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>호스트의 %1를 복원하고 BootOrder에서 먼저 배치하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29574"/>
+        <location filename="../src/MainWindow.cpp" line="29601"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>호스트의 %1를 복원하고 기본값을 만듭니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32010"/>
+        <location filename="../src/MainWindow.cpp" line="32057"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>특권한 가동은 이미 달리고 있습니다; 진단은 시작되지 않았습니다. 끝낼 때 다시 시도하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32026"/>
-        <location filename="../src/MainWindow.cpp" line="32553"/>
+        <location filename="../src/MainWindow.cpp" line="32073"/>
+        <location filename="../src/MainWindow.cpp" line="32600"/>
         <source>Host diagnostic refused: %1</source>
         <translation>호스트 진단 거부 : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27570"/>
-        <location filename="../src/MainWindow.cpp" line="27653"/>
-        <location filename="../src/MainWindow.cpp" line="27804"/>
-        <location filename="../src/MainWindow.cpp" line="32030"/>
-        <location filename="../src/MainWindow.cpp" line="32557"/>
+        <location filename="../src/MainWindow.cpp" line="27597"/>
+        <location filename="../src/MainWindow.cpp" line="27680"/>
+        <location filename="../src/MainWindow.cpp" line="27831"/>
+        <location filename="../src/MainWindow.cpp" line="32077"/>
+        <location filename="../src/MainWindow.cpp" line="32604"/>
         <source>Host Maintenance required</source>
         <translation>자주 묻는 질문</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32310"/>
-        <location filename="../src/MainWindow.cpp" line="32567"/>
+        <location filename="../src/MainWindow.cpp" line="32357"/>
+        <location filename="../src/MainWindow.cpp" line="32614"/>
         <source>No repair target selected</source>
         <translation>선택 없음 수리 대상</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32317"/>
+        <location filename="../src/MainWindow.cpp" line="32364"/>
         <source>Read target configuration</source>
         <translation>대상 구성 보기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32321"/>
+        <location filename="../src/MainWindow.cpp" line="32368"/>
         <source>Configuration unavailable</source>
         <translation>unavailable 설정</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32332"/>
+        <location filename="../src/MainWindow.cpp" line="32379"/>
         <source>Edit target %1</source>
         <translation>표적 %1를 편집</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32335"/>
+        <location filename="../src/MainWindow.cpp" line="32382"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>이 대상 파일을 감시 관리자 헬퍼를 통해 편집합니다. 성공적으로 캐시 된 진단을 구부릴 수 있습니다. 수리 전에 재 실행 진단. /boot/grub/grub.cfg와 같은 생성된 파일은 다음 bootloader 업데이트에 의해 대체될 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32351"/>
+        <location filename="../src/MainWindow.cpp" line="32398"/>
         <source>Save Target File</source>
         <translation>Target 파일 저장</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32355"/>
-        <location filename="../src/MainWindow.cpp" line="32394"/>
+        <location filename="../src/MainWindow.cpp" line="32402"/>
+        <location filename="../src/MainWindow.cpp" line="32441"/>
         <source>Write target configuration</source>
         <translation>대상 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32356"/>
+        <location filename="../src/MainWindow.cpp" line="32403"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>편집 된 내용을 %1로 씁니까? 이 수리 대상을 수정하고 캐시 된 진단을 비활성화합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32367"/>
+        <location filename="../src/MainWindow.cpp" line="32414"/>
         <source>Configuration write refused</source>
         <translation>설정 쓰기 거부</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32367"/>
+        <location filename="../src/MainWindow.cpp" line="32414"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>편집 된 내용에는 NUL 바이트가 포함되어 있습니다. 가드 쓰기는 거부합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32372"/>
+        <location filename="../src/MainWindow.cpp" line="32419"/>
         <source>File too large</source>
         <translation>파일 너무 크</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32372"/>
+        <location filename="../src/MainWindow.cpp" line="32419"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>편집 된 파일은 1 MiB보다 크다. 가드 쓰기는 거부한다. 대신 콘솔에서 파일을 편집합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32377"/>
+        <location filename="../src/MainWindow.cpp" line="32424"/>
         <source>Configuration write unavailable</source>
         <translation>설정 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32377"/>
+        <location filename="../src/MainWindow.cpp" line="32424"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>편집 된 내용은 애플리케이션 로그 디렉토리의 개인 임시 파일에 기록 할 수 없습니다. 쓰기는 시작되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32405"/>
+        <location filename="../src/MainWindow.cpp" line="32452"/>
         <source>Configuration write failed</source>
         <translation>설정 쓰기 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32413"/>
+        <location filename="../src/MainWindow.cpp" line="32460"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>편집되는 표적 윤곽: %1. 다음 수리 전에 진단을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32426"/>
+        <location filename="../src/MainWindow.cpp" line="32473"/>
         <source>Configuration saved</source>
         <translation>설정 저장</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32534"/>
+        <location filename="../src/MainWindow.cpp" line="32581"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>완전한 진단 보고는 이미 달리고 있습니다; 결과는 완료될 때 나타납니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32538"/>
+        <location filename="../src/MainWindow.cpp" line="32585"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>가득 차있는 진단은 현재 진단 끝 후에 달릴 것입니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32567"/>
+        <location filename="../src/MainWindow.cpp" line="32614"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>시스템의 수리 대상을 선택하거나 실행 호스트 진단을위한 호스트 유지 보수를 입력합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32836"/>
+        <location filename="../src/MainWindow.cpp" line="32883"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>모든 가능한 읽기 전용 진단 시작 (%1 범위).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32857"/>
+        <location filename="../src/MainWindow.cpp" line="32904"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>모든 유효한 읽기 전용 진단 summaries 생성하고 진단에 의해 구워.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32858"/>
+        <location filename="../src/MainWindow.cpp" line="32905"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>모든 진단을 실패; 실패한 마운트출은 성공적인 진단 자료로 시동되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33007"/>
+        <location filename="../src/MainWindow.cpp" line="33054"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>자동 읽기 전용 진단 재생은 실행 권한 작업 끝 (%1)까지 방어됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33037"/>
+        <location filename="../src/MainWindow.cpp" line="33084"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>자동 읽기 전용 진단 재생은 관리자 권한이 활성화 될 때까지 종료됩니다 (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33045"/>
+        <location filename="../src/MainWindow.cpp" line="33092"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 진단 누락 - 관리자 Authorization…에 대 한 대기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33062"/>
+        <location filename="../src/MainWindow.cpp" line="33109"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>자동 읽기 전용 진단 재생 %1 후 예정.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33148"/>
+        <location filename="../src/MainWindow.cpp" line="33199"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>자동 재생 읽기 전용 진단 (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33149"/>
+        <location filename="../src/MainWindow.cpp" line="33200"/>
         <source>stale evidence</source>
         <translation>stale 증거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33152"/>
+        <location filename="../src/MainWindow.cpp" line="33203"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>읽기 전용 진단 … 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33190"/>
+        <location filename="../src/MainWindow.cpp" line="33241"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>읽기 전용 진단은 자동으로 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33191"/>
+        <location filename="../src/MainWindow.cpp" line="33242"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>자동 진단 재생이 완료되지 않았다; 수리 작업은 진단이 재생 될 때까지 비활성화 남아.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33195"/>
+        <location filename="../src/MainWindow.cpp" line="33246"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>자동 읽기 전용 진단 재생 완료.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33196"/>
+        <location filename="../src/MainWindow.cpp" line="33247"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>자동 읽기 전용 진단 재생 실패; 캐시 된 증거는 stale 남아.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33317"/>
+        <location filename="../src/MainWindow.cpp" line="33400"/>
         <source>Diagnostic results copied</source>
         <translation>진단 결과 copied</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33318"/>
+        <location filename="../src/MainWindow.cpp" line="33401"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>클립보드에 복사된 진단 결과.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33342"/>
+        <location filename="../src/MainWindow.cpp" line="33425"/>
         <source>Unable to save diagnostics</source>
         <translation>진단을 저장할 수 없음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33348"/>
+        <location filename="../src/MainWindow.cpp" line="33431"/>
         <source>Diagnostics saved to %1</source>
         <translation>%1에 저장된 진단</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33357"/>
+        <location filename="../src/MainWindow.cpp" line="33440"/>
         <source>Save application log</source>
         <translation>자주 묻는 질문</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33366"/>
+        <location filename="../src/MainWindow.cpp" line="33449"/>
         <source>Unable to save log</source>
         <translation>로그 저장</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33374"/>
+        <location filename="../src/MainWindow.cpp" line="33457"/>
         <source>Log saved to %1</source>
         <translation>%1에 저장된 로그</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33413"/>
+        <location filename="../src/MainWindow.cpp" line="33496"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>작업 등록 취소. 관련 항목이 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33479"/>
-        <location filename="../src/MainWindow.cpp" line="34334"/>
+        <location filename="../src/MainWindow.cpp" line="33562"/>
+        <location filename="../src/MainWindow.cpp" line="34417"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33507"/>
+        <location filename="../src/MainWindow.cpp" line="33590"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34260"/>
+        <location filename="../src/MainWindow.cpp" line="34343"/>
         <source>Session log %1 generated %2</source>
         <translation>세션 로그 %1 생성 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34326"/>
+        <location filename="../src/MainWindow.cpp" line="34409"/>
         <source>Current session</source>
         <translation>현재 세션</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34330"/>
+        <location filename="../src/MainWindow.cpp" line="34413"/>
         <source>Current session — not started</source>
         <translation>현재 세션 — 시작되지 않음</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30581"/>
-        <location filename="../src/MainWindow.cpp" line="30590"/>
-        <location filename="../src/MainWindow.cpp" line="30595"/>
-        <location filename="../src/MainWindow.cpp" line="34332"/>
+        <location filename="../src/MainWindow.cpp" line="30608"/>
+        <location filename="../src/MainWindow.cpp" line="30617"/>
+        <location filename="../src/MainWindow.cpp" line="30622"/>
+        <location filename="../src/MainWindow.cpp" line="34415"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22424"/>
-        <location filename="../src/MainWindow.cpp" line="23262"/>
+        <location filename="../src/MainWindow.cpp" line="22449"/>
+        <location filename="../src/MainWindow.cpp" line="23288"/>
         <source>Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -15673,64 +15673,64 @@ Continue only if you intend to replace the staged rollback.</source>
 준비된 롤백을 대체하려는 경우에만 계속하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22533"/>
+        <location filename="../src/MainWindow.cpp" line="22559"/>
         <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24104"/>
+        <location filename="../src/MainWindow.cpp" line="24131"/>
         <source>the driver module build</source>
         <translation>드라이버 모듈 빌드</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24107"/>
+        <location filename="../src/MainWindow.cpp" line="24134"/>
         <source>the initramfs rebuild</source>
         <translation>initramfs 재구축</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24110"/>
+        <location filename="../src/MainWindow.cpp" line="24137"/>
         <source>the EFI / UKI boot path repair</source>
         <translation>EFI / UKI 부팅 경로 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24113"/>
+        <location filename="../src/MainWindow.cpp" line="24140"/>
         <source>the GRUB configuration regeneration</source>
         <translation>GRUB 구성 재생성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24116"/>
+        <location filename="../src/MainWindow.cpp" line="24143"/>
         <source>the extlinux configuration regeneration</source>
         <translation>extlinux 구성 재생성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24119"/>
+        <location filename="../src/MainWindow.cpp" line="24146"/>
         <source>the boot-stack reconciliation</source>
         <translation>부팅 스택 조정</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24122"/>
+        <location filename="../src/MainWindow.cpp" line="24149"/>
         <source>the default boot entry change</source>
         <translation>기본 부팅 항목 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24125"/>
+        <location filename="../src/MainWindow.cpp" line="24152"/>
         <source>the graphics driver repair</source>
         <translation>그래픽 드라이버 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25114"/>
+        <location filename="../src/MainWindow.cpp" line="25141"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>명시된 실행 호스트 재부팅 요청.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25303"/>
+        <location filename="../src/MainWindow.cpp" line="25330"/>
         <source>Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required.</source>
         <translation>준비된 호스트 롤백이 취소되었습니다. 원래 루트가 즉시 복원됩니다 — 재부팅이 필요하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25305"/>
+        <location filename="../src/MainWindow.cpp" line="25332"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -15739,13 +15739,13 @@ The preserved pre-rollback root was restored as the default root and its boot st
 보존된 롤백 전 루트가 기본 루트로 복원되었고 부팅 스택이 조정을 통과했습니다. 실행 중인 시스템은 이미 원래 루트이므로 재부팅이 필요하지 않습니다. 준비된 스냅샷 루트는 타임스탬프 이름으로 디스크에 남습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25695"/>
+        <location filename="../src/MainWindow.cpp" line="25722"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
         <translation>준비된 호스트 /home 롤백이 해제되었습니다. 보존된 롤백 전 /home 서브볼륨이 다시 /home 서브볼륨이 되었고 실행 중인 세션이 계속 제공합니다. 재부팅이 필요하지 않습니다. 취소가 완료되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25703"/>
-        <location filename="../src/MainWindow.cpp" line="25786"/>
+        <location filename="../src/MainWindow.cpp" line="25730"/>
+        <location filename="../src/MainWindow.cpp" line="25813"/>
         <source>The staged /home rollback was un-staged.
 
 The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
@@ -15754,402 +15754,492 @@ The preserved pre-rollback home subvolume was restored as /home — the original
 보존된 롤백 전 /home 서브볼륨이 /home으로 복원되었습니다 — 원래 /home이 즉시 복원되며 재부팅이 필요하지 않습니다. 준비된 /home 콘텐츠는 타임스탬프가 찍힌 이름으로 디스크에 남습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34399"/>
+        <location filename="../src/MainWindow.cpp" line="34482"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>미리 보기 세션 로그 %1 — 생성된 %2 — 읽기 전용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34424"/>
+        <location filename="../src/MainWindow.cpp" line="34507"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>새 세션 로그 시작; 이전 파일은 세션 목록에서 사용할 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34500"/>
+        <location filename="../src/MainWindow.cpp" line="34583"/>
         <source>Note:</source>
         <translation>참고 :</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34539"/>
-        <location filename="../src/MainWindow.cpp" line="34552"/>
+        <location filename="../src/MainWindow.cpp" line="34622"/>
+        <location filename="../src/MainWindow.cpp" line="34635"/>
         <source>NOTE: %1</source>
         <translation>참고: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34595"/>
-        <location filename="../src/MainWindow.cpp" line="34632"/>
-        <location filename="../src/MainWindow.cpp" line="34656"/>
+        <location filename="../src/MainWindow.cpp" line="34678"/>
+        <location filename="../src/MainWindow.cpp" line="34715"/>
+        <location filename="../src/MainWindow.cpp" line="34739"/>
         <source>Delete session log</source>
         <translation>세션 로그 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34596"/>
+        <location filename="../src/MainWindow.cpp" line="34679"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>%1를 영구적으로 삭제? 이것은 undone일 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34658"/>
+        <location filename="../src/MainWindow.cpp" line="34741"/>
         <source>Unable to delete %1.</source>
         <translation>%1를 삭제할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34662"/>
+        <location filename="../src/MainWindow.cpp" line="34745"/>
         <source>Deleted prior session log %1.</source>
         <translation>이전 세션 로그 %1 삭제.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34715"/>
-        <location filename="../src/MainWindow.cpp" line="34776"/>
+        <location filename="../src/MainWindow.cpp" line="34798"/>
+        <location filename="../src/MainWindow.cpp" line="34859"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>세션 로그 유지 제거 %1 이전 파일(); 대부분의 20 파일 / 10 MB 유지.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35566"/>
+        <location filename="../src/MainWindow.cpp" line="35649"/>
         <source>(no matching entries for this filter)</source>
         <translation>(이 필터의 일치 항목 없음)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35663"/>
+        <location filename="../src/MainWindow.cpp" line="35746"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>루트 구성 요소 미백 거부 : 해결 된 구성 요소 %1는 보호 된 실행 시스템을 백업; %2를 최적의 구성 요소로 유지.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35673"/>
+        <location filename="../src/MainWindow.cpp" line="35756"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Root Components fallback 거부 : 해결 된 구성 요소 %1는 %2와 동일한 최고 수준의 장치에서 확률이 높지 않습니다. %2를 최적의 구성 요소로 유지하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35682"/>
+        <location filename="../src/MainWindow.cpp" line="35765"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>대상 루트 컴포넌트가 특권 증거로 확인됨: %1(이전 %2). 선택된 대상은 이제 해결된 컴포넌트를 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35932"/>
+        <location filename="../src/MainWindow.cpp" line="36015"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch는 복구 된 시스템보다 다른 부팅 리눅스 환경에서 실행해야합니다. 다른 물리적 드라이브에 Linux 라이브 USB 또는 다른 Linux 설치를 사용합니다. 실행 호스트는 일반 수리-타겟 선택에서 보호되지만, 보호자 기본 진단 및 지원 유지 보수 스테이지에 대한 호스트 유지 보수를 통해 명시적으로 선택할 수 있습니다. 진단은 시스템 페이지를 따릅니다 : Host Maintenance가 꺼져 있거나 보호 된 실행 호스트가 활성화 된 동안 선택한 수리 드라이브. 이 Boot Bitch 창에 한 번 첫 번째 루트 작업 요청 관리자 승인; 파일 → 잠금 관리자 세션 즉시 도움이 세션 종료.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35947"/>
+        <location filename="../src/MainWindow.cpp" line="36030"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35948"/>
+        <location filename="../src/MainWindow.cpp" line="36031"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;개발자:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A 기본 Qt 6 Linux 복구 및 부팅 수리 유틸리티.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35950"/>
+        <location filename="../src/MainWindow.cpp" line="36033"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Guarded Repair Mode:&lt;/b&gt; 읽기 전용 진단은 보호 된 실행 호스트 또는 명시적으로 선택한 복구 드라이브 중 하나를 검사 할 수 있습니다. Debian/Ubuntu-family 수선은 확인 후 특이한 도우미를 통해 실행할 수 있습니다. 호스트 유지 보수는 호스트 정체성 및 부트 마운트 체크를 반복한 후 활성 시스템에 동일한 지원 스테이지를 가능하게 합니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35951"/>
+        <location filename="../src/MainWindow.cpp" line="36034"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Arch-family 시스템은 백엔드 프로파일링 및 가드 패키지, initramfs, GRUB 및 기존 EFI 수리를 노출하여 트랜잭션 별 프리팹 패스를 전달합니다. Fedora/RPM-family 시스템은 감시된 dnf 포장 거래, dracut initramfs 재건, GRUB2 윤곽 및 시동 부호 수선 및 동일한 조사 증거에서 체계적인 GDM 전시 경로; 다른 RPM 가족 체계는 그들의 거래 백엔드가 실행될 때까지 진단 전용 남아 있습니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35952"/>
+        <location filename="../src/MainWindow.cpp" line="36035"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Qt GUI가 비공개되지 않은 상태에서 현재 Boot Bitch 창을 위한 1개의 좁은 도우미 세션을 승인했습니다. File → Lock Administrator Session에서 언제든지 종료할 수 있습니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35953"/>
+        <location filename="../src/MainWindow.cpp" line="36036"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS 대상 잠금 해제, 검증 된 양방향 파일 복사, 읽기 전용 호스트 / 수리 진단, 거래 Btrfs 스냅 샷 롤백, 오프라인 그래픽 로그인 복구, 배포 인식 EFI / UKI 수리 및 시동 스택 재구성은 가드 헬러를 통해 활성화됩니다. Snapshot 롤백은 이전의 @를 보존하고 중요한 포스트 스위치 재구성이 실패하면 자동으로 복원합니다.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37393"/>
-        <location filename="../src/MainWindow.cpp" line="40302"/>
+        <location filename="../src/MainWindow.cpp" line="37476"/>
+        <location filename="../src/MainWindow.cpp" line="40648"/>
         <source>Restore detected graphical login manager</source>
         <translation>Restore 검출된 그래픽 로그인 관리자</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37394"/>
+        <location filename="../src/MainWindow.cpp" line="37477"/>
         <source>Reinstall EFI bootloader</source>
         <translation>EFI bootloader 제거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37408"/>
-        <location filename="../src/MainWindow.cpp" line="39242"/>
+        <location filename="../src/MainWindow.cpp" line="37491"/>
+        <location filename="../src/MainWindow.cpp" line="39588"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>알파인 GRUB EFI 로더를 제거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37410"/>
-        <location filename="../src/MainWindow.cpp" line="39245"/>
+        <location filename="../src/MainWindow.cpp" line="37493"/>
+        <location filename="../src/MainWindow.cpp" line="39591"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>알파인 GRUB 구성 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37420"/>
-        <location filename="../src/MainWindow.cpp" line="39215"/>
+        <location filename="../src/MainWindow.cpp" line="37503"/>
+        <location filename="../src/MainWindow.cpp" line="39561"/>
         <source>Update GRUB2 configuration</source>
         <translation>GRUB2 구성 업데이트</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37422"/>
-        <location filename="../src/MainWindow.cpp" line="39218"/>
+        <location filename="../src/MainWindow.cpp" line="37505"/>
+        <location filename="../src/MainWindow.cpp" line="39564"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>재설치 GRUB2 bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37429"/>
-        <location filename="../src/MainWindow.cpp" line="39289"/>
+        <location filename="../src/MainWindow.cpp" line="37512"/>
+        <location filename="../src/MainWindow.cpp" line="39635"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>재건 initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37472"/>
+        <location filename="../src/MainWindow.cpp" line="37555"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37474"/>
+        <location filename="../src/MainWindow.cpp" line="37557"/>
         <source>Execution order %1: %2</source>
         <translation>실행 순서 %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37487"/>
+        <location filename="../src/MainWindow.cpp" line="37570"/>
         <source>1 stage selected</source>
         <translation>1스테이지 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37488"/>
+        <location filename="../src/MainWindow.cpp" line="37571"/>
         <source>%1 stages selected</source>
         <translation>%1 스테이지 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37532"/>
+        <location filename="../src/MainWindow.cpp" line="37615"/>
         <source>No selected stages are available. %1</source>
         <translation>선택한 스테이지를 사용할 수 없습니다. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37539"/>
+        <location filename="../src/MainWindow.cpp" line="37622"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>다른 수리를 시작하기 전에 진단을 재생하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37542"/>
+        <location filename="../src/MainWindow.cpp" line="37625"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>준비: 필요한 캐시된 읽기 전용 진단은 선택한 스테이지에 사용할 수 있습니다. 진단 또는 로그에서 확인하기 전에 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37548"/>
-        <location filename="../src/MainWindow.cpp" line="40345"/>
+        <location filename="../src/MainWindow.cpp" line="37631"/>
+        <location filename="../src/MainWindow.cpp" line="40691"/>
         <source>No Full Repair stages are selected.</source>
         <translation>전체 수리 스테이지가 선택되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37577"/>
+        <location filename="../src/MainWindow.cpp" line="37660"/>
         <source>Disabled in Settings</source>
         <translation>설정에서 비활성화</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37584"/>
+        <location filename="../src/MainWindow.cpp" line="37667"/>
         <source>Enabled in Settings</source>
         <translation>설정에서 사용</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37585"/>
+        <location filename="../src/MainWindow.cpp" line="37668"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>설정에서 비활성화 -이 스테이지를 포함 할 수</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37589"/>
+        <location filename="../src/MainWindow.cpp" line="37672"/>
         <source>Always preflight</source>
         <translation>항상 기쁨</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37631"/>
-        <location filename="../src/MainWindow.cpp" line="37633"/>
-        <location filename="../src/MainWindow.cpp" line="37639"/>
+        <location filename="../src/MainWindow.cpp" line="37714"/>
+        <location filename="../src/MainWindow.cpp" line="37716"/>
+        <location filename="../src/MainWindow.cpp" line="37722"/>
         <source>Manual recovery tool</source>
         <translation>수동 복구 도구</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37644"/>
+        <location filename="../src/MainWindow.cpp" line="37727"/>
         <source>Unavailable: %1</source>
         <translation>사용 불가: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37861"/>
+        <location filename="../src/MainWindow.cpp" line="37944"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Orphaned 우두머리 (합성 커널 없음): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38038"/>
+        <location filename="../src/MainWindow.cpp" line="38009"/>
+        <source>Current display manager: %1.</source>
+        <translation>현재 디스플레이 관리자: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38012"/>
+        <source>Vendor default display manager: %1.</source>
+        <translation>공급 업체 기본 디스플레이 관리자: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38015"/>
+        <source>Display manager conflict: %1.</source>
+        <translation>디스플레이 관리자 충돌: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38022"/>
+        <source>Unlock console routing: the disk-unlock prompt is routed to a non-visible console; the repair appends console=tty0 last.</source>
+        <translation>잠금 해제 콘솔 라우팅: 디스크 잠금 해제 프롬프트는 보이지 않는 콘솔로 라우팅됩니다. 수리는 console=tty0을 마지막에 추가합니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38024"/>
+        <source>Unlock console routing: the unlock prompt stays on the visible screen (the last registered console is tty0).</source>
+        <translation>잠금 해제 콘솔 라우팅: 잠금 해제 프롬프트는 보이는 화면에 남습니다(마지막 등록 콘솔은 tty0입니다).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38026"/>
+        <source>Unlock console routing: no disk-unlock prompt is expected from this boot configuration.</source>
+        <translation>잠금 해제 콘솔 라우팅: 이 부팅 구성에서는 디스크 잠금 해제 프롬프트가 예상되지 않습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38028"/>
+        <source>Unlock console routing: the effective console layout could not be determined read-only.</source>
+        <translation>잠금 해제 콘솔 라우팅: 유효한 콘솔 레이아웃을 읽기 전용으로 확인할 수 없었습니다.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38044"/>
+        <source>Module build system: %1.</source>
+        <translation>모듈 빌드 시스템: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38086"/>
+        <source>Input verdict: %1.</source>
+        <translation>입력 판정: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38089"/>
+        <source>Input layout: %1.</source>
+        <translation>입력 레이아웃: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38119"/>
+        <source>Network classification: %1.</source>
+        <translation>네트워크 분류: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38122"/>
+        <source>Network config backend: %1.</source>
+        <translation>네트워크 구성 백엔드: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38125"/>
+        <source>Network reachability: %1.</source>
+        <translation>네트워크 도달 가능성: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38164"/>
+        <source>Snapshot rollback: available.</source>
+        <translation>Snapshot 롤백: 사용 가능.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38169"/>
+        <source>Snapshot rollback: unavailable (%1).</source>
+        <translation>Snapshot 롤백: 사용할 수 없음 (%1).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38174"/>
+        <source>Root snapshot store: %1.</source>
+        <translation>Root 스냅샷 저장소: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38177"/>
+        <source>Home snapshot store: %1.</source>
+        <translation>Home 스냅샷 저장소: %1.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38194"/>
+        <source>Snapshot evidence (read-only):</source>
+        <translation>Snapshot 증거 (읽기 전용):</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38358"/>
         <source>Select a tool to review its workflow.</source>
         <translation>툴을 선택하여 작업 흐름을 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38086"/>
+        <location filename="../src/MainWindow.cpp" line="38406"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>실행 호스트 또는 선택한 수리 시스템의 마운트, 파일 시스템 메타 데이터, 부팅 파일, mapper 일관성 및 수리 작업 전에 의존성 읽음을 확인합니다. 이것은 선택적인 가득 차있는 수선 스테이지 보다는 오히려 독립적인 안전 preflight입니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38089"/>
+        <location filename="../src/MainWindow.cpp" line="38409"/>
         <source>Validate</source>
         <translation>이름 *</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <location filename="../src/MainWindow.cpp" line="38411"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>가득 차있는 수선: 자동적인 안전 preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38094"/>
+        <location filename="../src/MainWindow.cpp" line="38414"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>실행 호스트 또는 선택한 수리 시스템에서 dpkg 패키지 구성을 완전히 중단했습니다. 이 설정 → 전체 수리 계획 → 완전 중단 패키지 구성에 의해 제어 동일한 스테이지이지만 여기에 독립적으로 실행 될 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38096"/>
+        <location filename="../src/MainWindow.cpp" line="38416"/>
         <source>Complete Configuration</source>
         <translation>완전한 윤곽</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38098"/>
-        <location filename="../src/MainWindow.cpp" line="38109"/>
-        <location filename="../src/MainWindow.cpp" line="38120"/>
-        <location filename="../src/MainWindow.cpp" line="38148"/>
-        <location filename="../src/MainWindow.cpp" line="38155"/>
-        <location filename="../src/MainWindow.cpp" line="38188"/>
-        <location filename="../src/MainWindow.cpp" line="38231"/>
-        <location filename="../src/MainWindow.cpp" line="38258"/>
-        <location filename="../src/MainWindow.cpp" line="38273"/>
-        <location filename="../src/MainWindow.cpp" line="38280"/>
-        <location filename="../src/MainWindow.cpp" line="38291"/>
+        <location filename="../src/MainWindow.cpp" line="38418"/>
+        <location filename="../src/MainWindow.cpp" line="38429"/>
+        <location filename="../src/MainWindow.cpp" line="38440"/>
+        <location filename="../src/MainWindow.cpp" line="38468"/>
+        <location filename="../src/MainWindow.cpp" line="38475"/>
+        <location filename="../src/MainWindow.cpp" line="38508"/>
+        <location filename="../src/MainWindow.cpp" line="38551"/>
+        <location filename="../src/MainWindow.cpp" line="38578"/>
+        <location filename="../src/MainWindow.cpp" line="38593"/>
+        <location filename="../src/MainWindow.cpp" line="38600"/>
+        <location filename="../src/MainWindow.cpp" line="38611"/>
         <source>Full Repair plan: %1</source>
         <translation>가득 차있는 수리 계획: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38101"/>
+        <location filename="../src/MainWindow.cpp" line="38421"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>런닝 호스트 또는 선택된 수리 시스템에서 수리 패키지 의존성 필수 안전 preflight 후. Debian/Ubuntu는 APT를 사용합니다; 아치는 1개의 sandbox-preflighted 가득 차있는 pacman 거래를 이용합니다; 알파인은 가장 첫번째로 apk 고침을 이용합니다. 설정 → 수리 부서진 패키지 의존성에 직접이지도.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38104"/>
+        <location filename="../src/MainWindow.cpp" line="38424"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM은 시뮬레이션된 dnf 재설치 트랜잭션 하나를 통해 누락되거나 손상된 패키지 파일을 복원합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38107"/>
+        <location filename="../src/MainWindow.cpp" line="38427"/>
         <source>Repair Dependencies</source>
         <translation>공급 능력</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38112"/>
+        <location filename="../src/MainWindow.cpp" line="38432"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Debian/Ubuntu APT metadata 를 실행 호스트 또는 선택된 수리 시스템을 업그레이드하지 않고 설치 패키지. Arch 및 Alpine deliberately는 부분 메타 데이터 전용 트랜잭션을 거부합니다. 보호 된 업그레이드는 패키지 인덱스 자체를 재생합니다. 설정 →에 직접이지도는 패키지 메타 데이터를 새로 고침.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38115"/>
+        <location filename="../src/MainWindow.cpp" line="38435"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora는 독립 메타데이터 스테이지로 dnf Makecache를 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38118"/>
+        <location filename="../src/MainWindow.cpp" line="38438"/>
         <source>Refresh Metadata</source>
         <translation>Metadata를 새로 고침</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38146"/>
+        <location filename="../src/MainWindow.cpp" line="38466"/>
         <source>Simulate and Upgrade</source>
         <translation>시뮬레이션 및 업그레이드</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33792"/>
+        <location filename="../src/MainWindow.cpp" line="33875"/>
         <source>Rebuild DKMS</source>
         <translation>DKMS 구축</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38186"/>
+        <location filename="../src/MainWindow.cpp" line="38506"/>
         <source>Restore Graphical Login</source>
         <translation>그래픽 로그인</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38223"/>
+        <location filename="../src/MainWindow.cpp" line="38543"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>실행 호스트 또는 선택한 수리 시스템에 대한 initramfs 이미지를 다시 빌드 mapper 및 crypttab 일관성 체크 패스 후. 헬퍼는 Debian/Ubuntu에 update-initramfs를 사용하며, 아치의 거래별 mkinitcpio 평가판과 알파인 mkinitfs 평가판을 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38229"/>
+        <location filename="../src/MainWindow.cpp" line="38549"/>
         <source>Rebuild Initramfs</source>
         <translation>Initramfs를 재건</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38256"/>
+        <location filename="../src/MainWindow.cpp" line="38576"/>
         <source>Repair EFI / UKI</source>
         <translation>수리 EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38261"/>
+        <location filename="../src/MainWindow.cpp" line="38581"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2 구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38265"/>
+        <location filename="../src/MainWindow.cpp" line="38585"/>
         <source>Regenerate GRUB2</source>
         <translation>재생 GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38268"/>
+        <location filename="../src/MainWindow.cpp" line="38588"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>런닝 호스트 또는 선택된 수리 시스템의 GRUB 메뉴/configuration 후 필수 안전 preflight. Debian/Ubuntu는 update-grub를 사용합니다; 건축술과 알파인 사용 grub-mkconfig는 격리한 예심 마운트출, 이전 메뉴 입장이 잃을 때 입장 보존 감시 및 롤백을 가진 grub-mkconfig를 사용합니다. 이것은 EFI 장전기 파일을 재설치하지 않습니다; 펌웨어 로더 자체가 수리를 필요로 할 때 EFI / UKI bootloader를 사용하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38270"/>
+        <location filename="../src/MainWindow.cpp" line="38590"/>
         <source>Regenerate GRUB</source>
         <translation>재생 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38276"/>
+        <location filename="../src/MainWindow.cpp" line="38596"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>실행 호스트 또는 선택된 수리 시스템의 extlinux 부트 로더 구성을 재생합니다. 검출된 syslinux/extlinux 백엔드는 항목 보존 감시 및 부트-artifact 백업을 가진 갱신 리눅스를 이용합니다; 기존하는 시동 입장은 결코 떨어지지 않습니다. 이 구성을 재생하고 bootloader 파일을 다시 설치하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38278"/>
+        <location filename="../src/MainWindow.cpp" line="38598"/>
         <source>Regenerate extlinux</source>
         <translation>재생 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38289"/>
+        <location filename="../src/MainWindow.cpp" line="38609"/>
         <source>Check File Systems</source>
         <translation>파일 시스템 확인</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38304"/>
+        <location filename="../src/MainWindow.cpp" line="38624"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile 시동 스택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38306"/>
-        <location filename="../src/MainWindow.cpp" line="38314"/>
+        <location filename="../src/MainWindow.cpp" line="38626"/>
+        <location filename="../src/MainWindow.cpp" line="38634"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>가득 차있는 수리 계획: 수동 회복 공구</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38337"/>
+        <location filename="../src/MainWindow.cpp" line="38657"/>
         <source>Repair kernels</source>
         <translation>수리 커널</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38341"/>
+        <location filename="../src/MainWindow.cpp" line="38661"/>
         <source>Unknown repair tool</source>
         <translation>Unknown 수리 도구</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38342"/>
+        <location filename="../src/MainWindow.cpp" line="38662"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>수리 작업 흐름이 이 항목에 등록되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27270"/>
-        <location filename="../src/MainWindow.cpp" line="38343"/>
+        <location filename="../src/MainWindow.cpp" line="27297"/>
+        <location filename="../src/MainWindow.cpp" line="38663"/>
         <source>Unavailable</source>
         <translation>이용안내</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38162"/>
+        <location filename="../src/MainWindow.cpp" line="38482"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>증거 기반 세션으로 그래픽 로그인을 복구합니다: 기본 로그인 관리자를 복원하거나(설치된 패키지의 증거에서 파생, 하드코딩된 매핑 아님) 전환을 명시하는 확인 뒤에 다른 관리자로 전환하며, 각 단계는 여기에서 재검증됩니다. 예상되는 디스크 잠금 해제 프롬프트는 콘솔 라우팅이 복구되어 화면에 계속 표시되며, 도우미는 스스로 그래픽 세션을 시작하지 않습니다.</translation>
     </message>
@@ -16158,155 +16248,155 @@ The preserved pre-rollback home subvolume was restored as /home — the original
         <translation type="vanished">openrc에서 runlevel 링크는 관리자를 시작하지 않고 복원됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38297"/>
+        <location filename="../src/MainWindow.cpp" line="38617"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>부분 업데이트 또는 스냅샷 복원 후 루트를 해당 부팅 아티팩트와 재조정합니다: mapper/crypttab을 검증하고, 설치된 커널의 initramfs 이미지를 다시 빌드하고, 부트로더 경로를 복구하고 구성을 다시 생성하며, 각 단계는 여기에서 재검증됩니다. 이 세션에서 이미 실행된 EFI / UKI 복구는 재사용됩니다. 커널과 무관한 부팅 항목은 절대 삭제되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38325"/>
+        <location filename="../src/MainWindow.cpp" line="38645"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>화면의 포렌식 증거와 함께 누락된 홈 복구를 진행합니다: 홈 디렉터리가 없는 각 계정은 올바른 소유권으로 스켈레톤 템플릿에서 다시 생성되거나, 입증된 백업 소스(홈 스냅샷 또는 롤백 실행 취소 지점)가 있을 때 그곳에서 복구됩니다. 변경을 확인하기 전에는 아무것도 생성되거나 복사되지 않으며, 원인으로 입증된 Boot Bitch 롤백은 무분별한 재생성 대신 홈 롤백으로 이어집니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38345"/>
+        <location filename="../src/MainWindow.cpp" line="38665"/>
         <source>Full Repair plan: unavailable</source>
         <translation>가득 차있는 수리 계획: unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38369"/>
+        <location filename="../src/MainWindow.cpp" line="38689"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 재사용 :이 세션에서 부트 로더 수리가 재사용됩니다 (부식 부트 로더 재건 및 GRUB 재생은 건너 뛰고 있습니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39148"/>
+        <location filename="../src/MainWindow.cpp" line="39494"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>이 스테이지는 기본적으로 꺼져 있습니다: Full Repair에 포함하려면 여기를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39225"/>
+        <location filename="../src/MainWindow.cpp" line="39571"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>수리 부서진 패키지 의존성 (모든 감지 패키지 관리자)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39228"/>
+        <location filename="../src/MainWindow.cpp" line="39574"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>업그레이드 설치 패키지 (모든 감지 패키지 관리자)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39235"/>
+        <location filename="../src/MainWindow.cpp" line="39581"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>수리 알파인 패키지 (apk 수정)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39238"/>
+        <location filename="../src/MainWindow.cpp" line="39584"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>업그레이드 알파 패키지 (apk 업그레이드)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39254"/>
+        <location filename="../src/MainWindow.cpp" line="39600"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>수리 아치 패키지 의존성 (전체 pacman 거래)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39257"/>
+        <location filename="../src/MainWindow.cpp" line="39603"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>업그레이드 아치 패키지 (전체 pacman 거래)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39265"/>
+        <location filename="../src/MainWindow.cpp" line="39611"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>수리 Fedora 패키지 (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39268"/>
+        <location filename="../src/MainWindow.cpp" line="39614"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>패키지 메타데이터를 새로 고침 (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39271"/>
+        <location filename="../src/MainWindow.cpp" line="39617"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Fedora 패키지 업그레이드 (dnf 업그레이드)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39276"/>
+        <location filename="../src/MainWindow.cpp" line="39622"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Restore 검출된 그래픽 로그인 관리자 (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39284"/>
+        <location filename="../src/MainWindow.cpp" line="39630"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>검출된 그래픽 로그인 관리자 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39293"/>
+        <location filename="../src/MainWindow.cpp" line="39639"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>재건 initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39297"/>
+        <location filename="../src/MainWindow.cpp" line="39643"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>재건 initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39302"/>
-        <location filename="../src/MainWindow.cpp" line="40070"/>
+        <location filename="../src/MainWindow.cpp" line="39648"/>
+        <location filename="../src/MainWindow.cpp" line="40416"/>
         <source>Regenerate extlinux configuration</source>
         <translation>extlinux 구성 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39323"/>
+        <location filename="../src/MainWindow.cpp" line="39669"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>실행 호스트는 보호하고 스스로 수리 할 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39327"/>
+        <location filename="../src/MainWindow.cpp" line="39673"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>선택한 Linux 루트는 여전히 LUKS 암호화됩니다. 먼저 잠금 해제, 장치를 새로 고침, 다음 맵핑 된 파일 시스템을 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39331"/>
+        <location filename="../src/MainWindow.cpp" line="39677"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>mountable Linux root filesystem은 선택한 대상에 식별되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39342"/>
+        <location filename="../src/MainWindow.cpp" line="39688"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec/Polkit는 수리 작업을 승인해야합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39362"/>
+        <location filename="../src/MainWindow.cpp" line="39708"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>실행 호스트 디스크와 루트 구성 요소는 해결되지 않을 수 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39369"/>
+        <location filename="../src/MainWindow.cpp" line="39715"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>선택한 호스트 ID는 더 이상 보호 된 실행 시스템으로 표시되지 않습니다. retrying 전에 장치를 상쾌하게 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39379"/>
+        <location filename="../src/MainWindow.cpp" line="39725"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit는 주인 정비를 허가해야 합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39384"/>
+        <location filename="../src/MainWindow.cpp" line="39730"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>호스트는 명시된 보안 유지 보수를 준비합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39392"/>
+        <location filename="../src/MainWindow.cpp" line="39738"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>보호 된 실행 호스트 카드에 호스트 유지 보수를 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39402"/>
+        <location filename="../src/MainWindow.cpp" line="39748"/>
         <source>Confirm changes to the running host</source>
         <translation>실행 호스트의 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39403"/>
+        <location filename="../src/MainWindow.cpp" line="39749"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -16323,12 +16413,12 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
 선택된 디스크 백/, /boot 및 /boot/efi가 독립적으로 재 검사하고, 같은 패키지, 매퍼, EFI/NVRAM 및 GRUB 보존 금고가 수리 대상에 사용됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39411"/>
+        <location filename="../src/MainWindow.cpp" line="39757"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>선택한 수리 시스템에 대한 변경 사항 확인</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39412"/>
+        <location filename="../src/MainWindow.cpp" line="39758"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -16345,46 +16435,46 @@ The running host is independently re-checked and refused by the privileged helpe
 실행 호스트는 독립적으로 재 검사하고 특권한 돕기에 의해 거부됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39409"/>
-        <location filename="../src/MainWindow.cpp" line="39418"/>
+        <location filename="../src/MainWindow.cpp" line="39755"/>
+        <location filename="../src/MainWindow.cpp" line="39764"/>
         <source>Run Repair</source>
         <translation>수리 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39436"/>
+        <location filename="../src/MainWindow.cpp" line="39782"/>
         <source>Repair unavailable</source>
         <translation>수리 가능</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39844"/>
+        <location filename="../src/MainWindow.cpp" line="40190"/>
         <source>%1 failed</source>
         <translation>%1 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39844"/>
+        <location filename="../src/MainWindow.cpp" line="40190"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>수리 작업이 실패했습니다. 캡처 된 돕기 출력을 검토하여 실패 스테이지와 그 이유에 대한 로그.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39964"/>
+        <location filename="../src/MainWindow.cpp" line="40310"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>파일 시스템 검사 및 수리는 이미 실행됩니다. 다른 수리를 시작하기 전에 완료하기 위해 대기; 이 요청은 퀴즈되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39968"/>
+        <location filename="../src/MainWindow.cpp" line="40314"/>
         <source>File system repair in progress</source>
         <translation>파일 시스템의 수리 진행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39986"/>
-        <location filename="../src/MainWindow.cpp" line="40352"/>
+        <location filename="../src/MainWindow.cpp" line="40332"/>
+        <location filename="../src/MainWindow.cpp" line="40698"/>
         <source>Repair diagnostics required</source>
         <translation>필요한 수리 진단</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13929"/>
-        <location filename="../src/MainWindow.cpp" line="39990"/>
-        <location filename="../src/MainWindow.cpp" line="40143"/>
+        <location filename="../src/MainWindow.cpp" line="40336"/>
+        <location filename="../src/MainWindow.cpp" line="40489"/>
         <source>Repair tool unavailable</source>
         <translation>수리 도구 unavailable</translation>
     </message>
@@ -16411,7 +16501,7 @@ The running host is independently re-checked and refused by the privileged helpe
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10258"/>
-        <location filename="../src/MainWindow.cpp" line="28116"/>
+        <location filename="../src/MainWindow.cpp" line="28143"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>현재 범위의 읽기 전용 진단을 실행하십시오.</translation>
     </message>
@@ -16451,72 +16541,72 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>잠금 해제 된 Linux 파일 시스템은 이미 볼 수 있습니다. Boot Bitch는 기존 mapper를 재사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19987"/>
+        <location filename="../src/MainWindow.cpp" line="20011"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
         <translation>보호된 정비를 위해 선정된 운영하는 호스트: %1 · 루트 성분: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19994"/>
+        <location filename="../src/MainWindow.cpp" line="20018"/>
         <source> · Automatically detected system component: %1</source>
         <translation>· 자동적으로 검출된 체계 성분: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20016"/>
+        <location filename="../src/MainWindow.cpp" line="20040"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
         <translation>호스트 Shell에 선택된 실행 호스트: %1 · 루트 구성 요소: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20044"/>
+        <location filename="../src/MainWindow.cpp" line="20068"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
         <translation>행 선택은 검사만; 누르기 선택 표적은 수선 드라이브를 투입하기 위하여.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20045"/>
+        <location filename="../src/MainWindow.cpp" line="20069"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
         <translation>커밋된 수리 대상: 대상 선택에서 다른 대상을 고르기 전까지 수리, 진단, 스냅샷, 파일 복사가 이 드라이브를 대상으로 합니다. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28237"/>
+        <location filename="../src/MainWindow.cpp" line="28264"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 결과; 신선한 자료에 대한 재 실행을 사용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32125"/>
+        <location filename="../src/MainWindow.cpp" line="32172"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>사용자에 의해 취소 진단; 부분적인 결과는 이 범위에 대한 디카운드 및 캐시 된 증거가 유효하지 않았다. 수리 전에 진단을 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32129"/>
+        <location filename="../src/MainWindow.cpp" line="32176"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>사용자에 의해 취소 진단; 부분적인 결과는 discarded 및 이 진단의 캐시된 단면도는 유효하지 않았습니다. 수리 전에 다시 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38126"/>
+        <location filename="../src/MainWindow.cpp" line="38446"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>첫 번째 패키지 거래를 시뮬레이션, 제안 된 제거를 검사, 다음 안전한 업그레이드를 적용.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38129"/>
+        <location filename="../src/MainWindow.cpp" line="38449"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu는 시뮬레이션 피드백에서 apt 모드 (상급 또는 전체 등급)를 선택합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38132"/>
+        <location filename="../src/MainWindow.cpp" line="38452"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>검출된 apk 백엔드는 자체 보호된 업그레이드 거래를 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38136"/>
+        <location filename="../src/MainWindow.cpp" line="38456"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch는 sandboxed 다운로드 preflight 후 하나의 전체 pacman 트랜잭션을 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38139"/>
+        <location filename="../src/MainWindow.cpp" line="38459"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>알파인은 1개의 감시된 apk 향상 거래를 시뮬레이션 후에 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38142"/>
+        <location filename="../src/MainWindow.cpp" line="38462"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora는 제거 및 downgrade-free, 시그니처 검사된 시뮬레이션 후에 1개의 감시된 dnf 향상 거래를 실행합니다.</translation>
     </message>
@@ -16529,13 +16619,13 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">검출된 백엔드는 GDM3입니다; 그것의 윤곽은 /etc/gdm3/daemon.conf에 생활합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38172"/>
-        <location filename="../src/MainWindow.cpp" line="38252"/>
+        <location filename="../src/MainWindow.cpp" line="38492"/>
+        <location filename="../src/MainWindow.cpp" line="38572"/>
         <source>The detected backend is %1.</source>
         <translation>검출된 백엔드는 %1입니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38226"/>
+        <location filename="../src/MainWindow.cpp" line="38546"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>감지된 dracut 백엔드는 각 설치된 kernel을 /boot의 vmlinuz 및 initramfs 이미지와 짝지우고, lsinitrd로 시험 빌드를 검증하며, 각 이미지를 백업하여 검증이 실패하면 복원합니다.</translation>
     </message>
@@ -16564,241 +16654,241 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">Fedora BIOS에서이 validates mapper/crypttab, dracut initramfs 이미지를 재구성하고 GRUB2 구성 (config-only; the guarded bootloader reinstall stays in GRUB Stage)을 재생합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39143"/>
+        <location filename="../src/MainWindow.cpp" line="39489"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>아직 캐시된 기능 없음; 당신의 저장된 선택은 진단 후에 지켜지고 재 검사됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39995"/>
+        <location filename="../src/MainWindow.cpp" line="40341"/>
         <source>Validate running host</source>
         <translation>Validate 실행 호스트</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40000"/>
+        <location filename="../src/MainWindow.cpp" line="40346"/>
         <source>Validate repair target</source>
         <translation>Validate 수리 대상</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40014"/>
-        <location filename="../src/MainWindow.cpp" line="40359"/>
-        <location filename="../src/MainWindow.cpp" line="40773"/>
+        <location filename="../src/MainWindow.cpp" line="40360"/>
+        <location filename="../src/MainWindow.cpp" line="40705"/>
+        <location filename="../src/MainWindow.cpp" line="41125"/>
         <source>running host</source>
         <translation>실행 호스트</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40015"/>
-        <location filename="../src/MainWindow.cpp" line="40360"/>
-        <location filename="../src/MainWindow.cpp" line="40774"/>
+        <location filename="../src/MainWindow.cpp" line="40361"/>
+        <location filename="../src/MainWindow.cpp" line="40706"/>
+        <location filename="../src/MainWindow.cpp" line="41126"/>
         <source>selected repair system</source>
         <translation>선택된 수리 시스템</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40019"/>
+        <location filename="../src/MainWindow.cpp" line="40365"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>dpkg --configure -a를 가진 %1에 있는 중단된 포장 윤곽을 완료하십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40023"/>
+        <location filename="../src/MainWindow.cpp" line="40369"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>%1에서 깨진 APT 패키지 의존성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40027"/>
+        <location filename="../src/MainWindow.cpp" line="40373"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>%1에서 APT 패키지 메타 데이터를 새로 고침</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40031"/>
+        <location filename="../src/MainWindow.cpp" line="40377"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>배포 별 거래 preflight를 실행하고 %1에 대한 안전한 업그레이드를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40053"/>
+        <location filename="../src/MainWindow.cpp" line="40399"/>
         <source>Rebuild initramfs</source>
         <translation>initramfs를 재건</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40055"/>
+        <location filename="../src/MainWindow.cpp" line="40401"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Trial-build 다음 %1에 대한 모든 initramfs 이미지를 재구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40057"/>
+        <location filename="../src/MainWindow.cpp" line="40403"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>수리 EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40061"/>
-        <location filename="../src/MainWindow.cpp" line="40085"/>
+        <location filename="../src/MainWindow.cpp" line="40407"/>
+        <location filename="../src/MainWindow.cpp" line="40431"/>
         <source>detected bootloader</source>
         <translation>검출된 bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40063"/>
+        <location filename="../src/MainWindow.cpp" line="40409"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>감시된 설치자 또는 납품업자 건축업자를 통해서 %1 %2 시동 경로를 고치십시오, 다른 시동 입장을 보존하십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40064"/>
+        <location filename="../src/MainWindow.cpp" line="40410"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Secureed installer가 파일을 썼을 때 1개의 검증된 default-loader 항목 복원</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4672"/>
-        <location filename="../src/MainWindow.cpp" line="40066"/>
+        <location filename="../src/MainWindow.cpp" line="40412"/>
         <source>Regenerate GRUB configuration</source>
         <translation>GRUB 구성 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32062"/>
-        <location filename="../src/MainWindow.cpp" line="32070"/>
+        <location filename="../src/MainWindow.cpp" line="32109"/>
+        <location filename="../src/MainWindow.cpp" line="32117"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>%1 진단을 실행하십시오: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32578"/>
+        <location filename="../src/MainWindow.cpp" line="32625"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>호스트 진단을 자동으로 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32579"/>
+        <location filename="../src/MainWindow.cpp" line="32626"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>타겟 진단을 자동으로 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32581"/>
+        <location filename="../src/MainWindow.cpp" line="32628"/>
         <source>Running all Host diagnostics</source>
         <translation>모든 호스트 진단을 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32582"/>
+        <location filename="../src/MainWindow.cpp" line="32629"/>
         <source>Running all Target diagnostics</source>
         <translation>모든 표적 진단을 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31728"/>
-        <location filename="../src/MainWindow.cpp" line="33134"/>
+        <location filename="../src/MainWindow.cpp" line="31755"/>
+        <location filename="../src/MainWindow.cpp" line="33185"/>
         <source>Regenerating Host diagnostics</source>
         <translation>호스트 진단 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27050"/>
+        <location filename="../src/MainWindow.cpp" line="27077"/>
         <source>No</source>
         <translation>아니요</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30726"/>
+        <location filename="../src/MainWindow.cpp" line="30753"/>
         <source>%1 aborted — %2</source>
         <translation>%1 낙관 - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31727"/>
-        <location filename="../src/MainWindow.cpp" line="33135"/>
+        <location filename="../src/MainWindow.cpp" line="31754"/>
+        <location filename="../src/MainWindow.cpp" line="33186"/>
         <source>Regenerating Target diagnostics</source>
         <translation>표적 진단 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32357"/>
+        <location filename="../src/MainWindow.cpp" line="32404"/>
         <source>Write</source>
         <translation>쓰기</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32885"/>
+        <location filename="../src/MainWindow.cpp" line="32932"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>자동 진단 재생 가능</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32888"/>
+        <location filename="../src/MainWindow.cpp" line="32935"/>
         <source>running-host maintenance deselected</source>
         <translation>run-host 유지 보수 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32891"/>
+        <location filename="../src/MainWindow.cpp" line="32938"/>
         <source>running-host maintenance selected</source>
         <translation>run-host 유지 보수 선택</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32894"/>
+        <location filename="../src/MainWindow.cpp" line="32941"/>
         <source>running-host default boot entry changed</source>
         <translation>run-host 기본 부팅 항목 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32897"/>
+        <location filename="../src/MainWindow.cpp" line="32944"/>
         <source>repair target selection changed</source>
         <translation>수리 대상 선택 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32900"/>
+        <location filename="../src/MainWindow.cpp" line="32947"/>
         <source>diagnostic cancelled by the user</source>
         <translation>사용자가 취소한 진단</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32903"/>
+        <location filename="../src/MainWindow.cpp" line="32950"/>
         <source>snapshot rollback completed</source>
         <translation>snapshot 롤백 완료</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32906"/>
+        <location filename="../src/MainWindow.cpp" line="32953"/>
         <source>snapshot rollback failed</source>
         <translation>스냅 샷 롤백 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32909"/>
+        <location filename="../src/MainWindow.cpp" line="32956"/>
         <source>target diagnostic identity changed</source>
         <translation>Target 진단 ID 변경</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32912"/>
+        <location filename="../src/MainWindow.cpp" line="32959"/>
         <source>target configuration edited</source>
         <translation>타겟 구성 편집</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32915"/>
+        <location filename="../src/MainWindow.cpp" line="32962"/>
         <source>administrator authorization became active</source>
         <translation>관리자 권한이 활성화되었습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32918"/>
+        <location filename="../src/MainWindow.cpp" line="32965"/>
         <source>Full Repair plan completed</source>
         <translation>풀 수리 계획 완료</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32921"/>
+        <location filename="../src/MainWindow.cpp" line="32968"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>패키지 설치 패키지 변경 없음 (캡티 증거 re-probe)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34381"/>
+        <location filename="../src/MainWindow.cpp" line="34464"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>ERROR: 세션 로그 %1를 읽을 수 없습니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34481"/>
+        <location filename="../src/MainWindow.cpp" line="34564"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>선택한 로그 항목은 유효 세션 로그가 아닙니다. 메모는 작성되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34506"/>
+        <location filename="../src/MainWindow.cpp" line="34589"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>이 메모는 선택한 세션 로그 %1에 추가됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34515"/>
+        <location filename="../src/MainWindow.cpp" line="34598"/>
         <source>Enter the note text</source>
         <translation>메모 내용 입력</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34556"/>
+        <location filename="../src/MainWindow.cpp" line="34639"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>선택한 세션 로그 %1는 쓸 수 없습니다. 메모가 추가되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34566"/>
+        <location filename="../src/MainWindow.cpp" line="34649"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>이전 세션 로그 %1에 메모가 추가되었습니다: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34659"/>
+        <location filename="../src/MainWindow.cpp" line="34742"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -16807,22 +16897,22 @@ The running host is independently re-checked and refused by the privileged helpe
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34749"/>
+        <location filename="../src/MainWindow.cpp" line="34832"/>
         <source>Session log retention</source>
         <translation>세션 로그 유지</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37481"/>
+        <location filename="../src/MainWindow.cpp" line="37564"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>전체 수리 스테이지 선택 없음 - 계획 또는 설정 구성.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37531"/>
+        <location filename="../src/MainWindow.cpp" line="37614"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>수리 스테이지가 선택되지 않습니다. 스테이지 전체 수리를 선택할 계획 구성을 실행합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37814"/>
+        <location filename="../src/MainWindow.cpp" line="37897"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>저장소 최신 커널: %1 (설치된 최신보다 더 새로운; %2).</translation>
     </message>
@@ -16831,12 +16921,12 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">openrc에서 runlevel 링크가 복원되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38206"/>
+        <location filename="../src/MainWindow.cpp" line="38526"/>
         <source>Repair input devices</source>
         <translation>수리 입력 장치</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38218"/>
+        <location filename="../src/MainWindow.cpp" line="38538"/>
         <source>Repair network</source>
         <translation>수리 네트워크</translation>
     </message>
@@ -16845,42 +16935,42 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">실패한 설치는 ESP 백업을 복원합니다. 디코딩 항목은 배포 / 검증 라벨과 드라이브 모델을 유지하고 다른 디스크에 관련 항목은 제거되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38262"/>
+        <location filename="../src/MainWindow.cpp" line="38582"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>실행 호스트 또는 선택한 수리 시스템의 GRUB2 구성을 재생 (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg BLS 항목 보존) 후 필수 안전 preflight, 항목 보존 가드를 사용 하 여 롤백 그래서 메뉴 또는 BLS 항목 손실. 읽기 전용 부팅 코드 프로브가 MBR 또는 BIOS 부팅 파티션을 발견 할 때, 동일한 준비된는 가드 grub2-install --target=i386-pc 부팅 코드 백업 및 롤백으로 다시 설치; 그것은 펌웨어 NVRAM를 작성하거나 EFI 로더 파일을 다시 설치하지 않습니다 - 펌웨어 로더 자체가 수리 할 때 EFI / UKI bootloader를 사용합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38333"/>
+        <location filename="../src/MainWindow.cpp" line="38653"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>설치 된 커널 재고를 검토하고 하나의 콘크리트 커널 수리 작업을 선택하십시오 : 가장 오래된 / 슈퍼 또는 최신 커널을 제거하고, orphaned 헤더 / 구성 요소 / 빌드 지원을 제거하고, 누락 된 헤더를 설치하거나, 불완전 커널을 다시 설치하거나, 저장소-latest 커널을 설치하십시오. 아무것도 제거하거나 수정할 때까지 행동을 선택하고 확인. 실행 커널은 항상 보호되고 나머지 커널의 initramfs 이미지와 bootloader 구성은 제거 후 재생됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38449"/>
+        <location filename="../src/MainWindow.cpp" line="38795"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>증거에서 GPU 드라이버 수리 작업을 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38451"/>
+        <location filename="../src/MainWindow.cpp" line="38797"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>입력 장치 수리 작업을 증거에서 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38453"/>
+        <location filename="../src/MainWindow.cpp" line="38799"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>증거에서 네트워크 수리 작업을 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39504"/>
+        <location filename="../src/MainWindow.cpp" line="39850"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>%2 (%3)에 %1를 시작으로.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39534"/>
+        <location filename="../src/MainWindow.cpp" line="39880"/>
         <source>Running Host repair: %1…</source>
         <translation>운영하는 주인 수선: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39535"/>
+        <location filename="../src/MainWindow.cpp" line="39881"/>
         <source>Running Target repair: %1…</source>
         <translation>진행 표적 수선: %1…</translation>
     </message>
@@ -16904,94 +16994,94 @@ The previous root was retained as a timestamped rollback undo point and the boot
 이전 루트는 타임스탬프 롤백 undo 포인트 및 부팅 스택 reconciliation로 유지되었습니다. 촉진 된 루트는 수리 대상 다음 부츠가 될 때 효과가 걸립니다 - 일반적으로 대상을 재부팅 (회복 호스트는 그것을 재부팅하지 않습니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23758"/>
-        <location filename="../src/MainWindow.cpp" line="23763"/>
-        <location filename="../src/MainWindow.cpp" line="23809"/>
+        <location filename="../src/MainWindow.cpp" line="23785"/>
+        <location filename="../src/MainWindow.cpp" line="23790"/>
+        <location filename="../src/MainWindow.cpp" line="23836"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Snapshot 삭제 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23810"/>
+        <location filename="../src/MainWindow.cpp" line="23837"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>하나 이상의 스냅 샷을 먼저 선택; 롤백 취소 포인트는 삭제 될 수 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23837"/>
+        <location filename="../src/MainWindow.cpp" line="23864"/>
         <source>Deleting running-host snapshots</source>
         <translation>run-host 스냅샷 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23840"/>
+        <location filename="../src/MainWindow.cpp" line="23867"/>
         <source>Deleting snapshots</source>
         <translation>스냅샷 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23854"/>
+        <location filename="../src/MainWindow.cpp" line="23881"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>종료 %1 실행 호스트 btrfs 스냅 샷 (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23859"/>
+        <location filename="../src/MainWindow.cpp" line="23886"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>수리 대상 %1 btrfs 스냅 샷 (s) 삭제 : %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23865"/>
+        <location filename="../src/MainWindow.cpp" line="23892"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>실행 호스트 btrfs 스냅 샷 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23868"/>
+        <location filename="../src/MainWindow.cpp" line="23895"/>
         <source>Delete Btrfs snapshots</source>
         <translation>btrfs 스냅샷 삭제</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23919"/>
+        <location filename="../src/MainWindow.cpp" line="23946"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23923"/>
+        <location filename="../src/MainWindow.cpp" line="23950"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>삭제 된 : %1 · 이미 사라 : %2 · 실패 : %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23945"/>
+        <location filename="../src/MainWindow.cpp" line="23972"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>Snapshot deletion 완료 (%1); 스냅 샷 재고는 배경에 다시로드됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23973"/>
+        <location filename="../src/MainWindow.cpp" line="24000"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>스냅 샷 삭제는 확인 프롬프트에서 감소했다; 아무것도 변경되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23983"/>
+        <location filename="../src/MainWindow.cpp" line="24010"/>
         <source>Failed: %1</source>
         <translation>실패: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24001"/>
+        <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>스냅샷 삭제 부분적으로 완료: %1. Snapshots 세부 팬티 및 로그에 per-id outcomes를 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24003"/>
+        <location filename="../src/MainWindow.cpp" line="24030"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>스냅 샷 삭제 부분적으로 완료 : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24065"/>
+        <location filename="../src/MainWindow.cpp" line="24092"/>
         <source>The snapshot deletion failed.</source>
         <translation>스냅 샷 삭제 실패.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24067"/>
+        <location filename="../src/MainWindow.cpp" line="24094"/>
         <source>Snapshot deletion failed</source>
         <translation>Snapshot 삭제 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24706"/>
+        <location filename="../src/MainWindow.cpp" line="24733"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>준비된 롤백 이미 반전 — 실행 루트는 btrfs 기본 루트 다시, 그래서 아무것도 종료. 이 stale 알림을 취소하십시오.</translation>
     </message>
@@ -17000,28 +17090,28 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <translation type="vanished">Home 스냅샷 롤백 준비됨 — 롤백된 /home 스냅샷은 다음 재부팅 시 적용됩니다(이전 /home 하위 볼륨은 실행 취소 지점으로 보존됩니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24961"/>
+        <location filename="../src/MainWindow.cpp" line="24988"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Home 스냅샷 롤백 준비됨 — 수리 대상은 다음 부팅 시 Home 스냅샷 %1을(를) /home으로 시작합니다(이전 /home 하위 볼륨은 실행 취소 지점으로 보존됩니다).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25322"/>
+        <location filename="../src/MainWindow.cpp" line="25349"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>준비된 running-host rollback은 이미 준비 취소되었습니다. 실행 루트는 btrfs 기본 루트입니다. 아무것도 변경하고 stale 재부팅 알림이 정리되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25324"/>
+        <location filename="../src/MainWindow.cpp" line="25351"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>준비된 running-host rollback은 이미 준비 취소되었습니다; stale 재부팅 알림이 명확했다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25325"/>
-        <location filename="../src/MainWindow.cpp" line="25533"/>
+        <location filename="../src/MainWindow.cpp" line="25352"/>
+        <location filename="../src/MainWindow.cpp" line="25560"/>
         <source>Staged rollback already un-staged</source>
         <translation>준비된 롤백 이미 준비 취소됨</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25326"/>
+        <location filename="../src/MainWindow.cpp" line="25353"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -17030,12 +17120,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 아무것도 끝나고 아무것도 변경되지 않았습니다. stale 재부팅 알림 및 배너가 정리되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25352"/>
+        <location filename="../src/MainWindow.cpp" line="25379"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>helper는 해결 가능한 준비된 running-host rollback을 발견하지 않았습니다. stale 재부팅 알림 및 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25355"/>
+        <location filename="../src/MainWindow.cpp" line="25382"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -17044,12 +17134,13 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 아무것도 변경되지 않고 stale 재부팅 알림 및 배너가 정리되었습니다. Snapshots 출력 및 로그를 검토합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37809"/>
+        <location filename="../src/MainWindow.cpp" line="37892"/>
+        <location filename="../src/MainWindow.cpp" line="38056"/>
         <source>Kernel build compiler: %1.</source>
         <translation>커널 빌드 컴파일러: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37851"/>
+        <location filename="../src/MainWindow.cpp" line="37934"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (머리를 설치하지 않는: %2)</translation>
     </message>
@@ -17062,12 +17153,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">openrc를 통해 마운트책을 통해 관리자의 기본 runlevel symlink를 복원합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38309"/>
+        <location filename="../src/MainWindow.cpp" line="38629"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>initramfs를 감지하고 initrd 이미지를 재구성하는 부팅 비트 Num 잠금 모듈을 추가, 그래서 Num 잠금은 가장 이른 부팅 지점에서이다: 드라이브 암호 프롬프트 (하나가 존재), 다음 그래픽 로그인 및 콘솔 로그인은 국가를 상속. 변경은 다음 부팅에서 효과가 걸립니다; 데스크탑 자체 Num 잠금 설정은 결코 변경되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38312"/>
+        <location filename="../src/MainWindow.cpp" line="38632"/>
         <source>Enable Num Lock</source>
         <translation>Enable Num 자물쇠</translation>
     </message>
@@ -17076,310 +17167,310 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">화면의 포렌식 증거와 함께 누락된 홈 복구를 진행합니다: 홈 디렉터리가 없는 각 계정은 올바른 소유권으로 스켈레톤 템플릿에서 다시 생성되거나, 입증된 백업 소스(홈 스냅샷 또는 롤백 실행 취소 지점)가 있을 때 그곳에서 복구됩니다. 정확한 변경을 확인하기 전에는 아무것도 생성되거나 복사되지 않으며, 원인으로 입증된 Boot Bitch 롤백은 무분별한 재생성 대신 홈 롤백으로 이어집니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39604"/>
+        <location filename="../src/MainWindow.cpp" line="39950"/>
         <source>Repair output</source>
         <translation>공급 능력</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39861"/>
+        <location filename="../src/MainWindow.cpp" line="40207"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>파일 복사는 진단 relevant filesystem 변경 없음; 캐시된 진단은 쓸모 남아 있습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39966"/>
+        <location filename="../src/MainWindow.cpp" line="40312"/>
         <source>%1 refused: %2</source>
         <translation>%1 거부 : %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40035"/>
+        <location filename="../src/MainWindow.cpp" line="40381"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>검출된 %2 빌드 시스템을 사용하여 %1에서 아웃 트리 커널 모듈을 재건</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40068"/>
+        <location filename="../src/MainWindow.cpp" line="40414"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>시험 생성하고 그 후에 %1 GRUB 윤곽을 재생하십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40072"/>
+        <location filename="../src/MainWindow.cpp" line="40418"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>입장 보존 감시를 가진 %1 extlinux bootloader 윤곽을 재생하십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40074"/>
+        <location filename="../src/MainWindow.cpp" line="40420"/>
         <source>Reconcile boot stack</source>
         <translation>Reconcile 시동 더미</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40087"/>
+        <location filename="../src/MainWindow.cpp" line="40433"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>%1에 대한 mapper/crypttab 검증</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40088"/>
+        <location filename="../src/MainWindow.cpp" line="40434"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>설치 커널을 위한 initramfs를 다시 구축</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40089"/>
+        <location filename="../src/MainWindow.cpp" line="40435"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>검출된 %1 부트 경로 수리, 중복 기본 목적지 제거</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40090"/>
+        <location filename="../src/MainWindow.cpp" line="40436"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>검출된 bootloader 구성을 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40092"/>
+        <location filename="../src/MainWindow.cpp" line="40438"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>이 %1를 위해 이미 완료된 bootloader 수리를 재사용하십시오: duplicate bootloader 재건 및 GRUB 재생을 건너십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40139"/>
+        <location filename="../src/MainWindow.cpp" line="40485"/>
         <source>Enable Num Lock early boot</source>
         <translation>Enable Num Lock 초기 부팅</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40143"/>
+        <location filename="../src/MainWindow.cpp" line="40489"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>수리 작업 흐름이 선택된 도구에 등록되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40150"/>
+        <location filename="../src/MainWindow.cpp" line="40496"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>%1 (%2 바이트)에 대한 캐시 된 읽기 전용 진단 증거를 사용하여.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40154"/>
-        <location filename="../src/MainWindow.cpp" line="40381"/>
+        <location filename="../src/MainWindow.cpp" line="40500"/>
+        <location filename="../src/MainWindow.cpp" line="40727"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>읽기 전용 진단 완료; 수리를 확인하기 전에 로그에 전체 증거를 검토.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40204"/>
+        <location filename="../src/MainWindow.cpp" line="40550"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>GPU 드라이버 수리 거부 : %1 진단을 먼저 실행하십시오 (암호화 된 GPU 증거 없음).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
+        <location filename="../src/MainWindow.cpp" line="40552"/>
         <source>GPU driver repair unavailable</source>
         <translation>GPU 드라이버 수리 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
+        <location filename="../src/MainWindow.cpp" line="40552"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>GPU 드라이버 수리를 시작하기 전에 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40235"/>
+        <location filename="../src/MainWindow.cpp" line="40581"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>입력 장치 수선 거부 : %1 진단을 먼저 실행하십시오 (현금 입력 증거 없음).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40237"/>
+        <location filename="../src/MainWindow.cpp" line="40583"/>
         <source>Input device repair unavailable</source>
         <translation>입력 장치 수선 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40237"/>
+        <location filename="../src/MainWindow.cpp" line="40583"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>입력 장치 수리를 시작하기 전에 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40258"/>
+        <location filename="../src/MainWindow.cpp" line="40604"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>네트워크 수리 거부 : %1 진단을 먼저 실행 (현금 네트워크 증거 없음).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40260"/>
+        <location filename="../src/MainWindow.cpp" line="40606"/>
         <source>Network repair unavailable</source>
         <translation>네트워크 수리 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40260"/>
+        <location filename="../src/MainWindow.cpp" line="40606"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>네트워크 수리를 시작하기 전에 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40285"/>
+        <location filename="../src/MainWindow.cpp" line="40631"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>그래픽 로그인 수리 거부 : %1 진단을 먼저 실행 (현금 표시 증거 없음).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
         <source>Graphical login repair unavailable</source>
         <translation>Graphical 로그인 수리 사용 불가</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>graphical login 수선을 시작하기 전에 %1 진단을 실행하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40362"/>
+        <location filename="../src/MainWindow.cpp" line="40708"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>읽기 전용 파일 시스템 점검을 실행하고 선택한 장치를 복구</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40364"/>
+        <location filename="../src/MainWindow.cpp" line="40710"/>
         <source>Repair broken APT dependencies</source>
         <translation>수리 부서지는 APT 종점</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40365"/>
+        <location filename="../src/MainWindow.cpp" line="40711"/>
         <source>Refresh APT package metadata</source>
         <translation>APT 패키지 메타데이터</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40366"/>
+        <location filename="../src/MainWindow.cpp" line="40712"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>APT를 먼저 시뮬레이션 한 다음 안전한 업그레이드 / 전체 업그레이드 / 파생 거래 거래를 선택하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40368"/>
+        <location filename="../src/MainWindow.cpp" line="40714"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>감지 된 디스플레이 관리자 및 그래픽을 복원합니다. chroot 내부 GUI를 시작하지 않고 대상</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40369"/>
+        <location filename="../src/MainWindow.cpp" line="40715"/>
         <source>Rebuild all initramfs images</source>
         <translation>모든 initramfs 이미지를 재구성</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40370"/>
+        <location filename="../src/MainWindow.cpp" line="40716"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>유효한 ESP를 사용하여 %1 EFI/UKI 시동 경로를 고치십시오</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40371"/>
+        <location filename="../src/MainWindow.cpp" line="40717"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>%1 GRUB 구성 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40372"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>%1 extlinux 구성 재생</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40378"/>
+        <location filename="../src/MainWindow.cpp" line="40724"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Full Repair (%1 바이트)에 대한 캐시 된 읽기 전용 진단 증거를 사용하여.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40467"/>
+        <location filename="../src/MainWindow.cpp" line="40819"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>전체 수리 계획이 실행됩니다. 읽기 전용 파일 시스템 검사 사전 단계가 먼저 실행된 후 선택한 수리 단계가 실행됩니다; 각 스테이지의 출력 스트림은 여기에 완료.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40699"/>
+        <location filename="../src/MainWindow.cpp" line="41051"/>
         <source>File system check unavailable</source>
         <translation>파일 시스템 체크 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40714"/>
+        <location filename="../src/MainWindow.cpp" line="41066"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>%1 (%2)에 읽기 전용 파일 시스템 체크 (풀 수리 전 스테이지) 시작.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40716"/>
+        <location filename="../src/MainWindow.cpp" line="41068"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>수동 읽기 전용 파일 시스템 체크 (전복, %1 (%2)의 전체 수리 계획의 일부가 아닙니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40725"/>
+        <location filename="../src/MainWindow.cpp" line="41077"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>파일 시스템 확인 (Full Repair pre-stage)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40726"/>
+        <location filename="../src/MainWindow.cpp" line="41078"/>
         <source>Check File Systems (manual)</source>
         <translation>파일 시스템 확인 (manual)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40733"/>
+        <location filename="../src/MainWindow.cpp" line="41085"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>특이한 헬퍼는 파일 시스템 체크 출력을 반환하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40735"/>
+        <location filename="../src/MainWindow.cpp" line="41087"/>
         <source>File system check output
 %1</source>
         <translation>파일 시스템 체크 출력
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40740"/>
+        <location filename="../src/MainWindow.cpp" line="41092"/>
         <source>File system check failed</source>
         <translation>파일 시스템 체크 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40740"/>
+        <location filename="../src/MainWindow.cpp" line="41092"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>읽기 전용 파일 시스템 체크 실패. Logs에서 캡처 된 헬퍼 출력을 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40756"/>
+        <location filename="../src/MainWindow.cpp" line="41108"/>
         <source>File system repair unavailable</source>
         <translation>파일 시스템 수리 unavailable</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40769"/>
+        <location filename="../src/MainWindow.cpp" line="41121"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>파일 시스템 검사 및 수리 (Full Repair)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40770"/>
+        <location filename="../src/MainWindow.cpp" line="41122"/>
         <source>Checking and repairing file systems</source>
         <translation>파일 시스템 검사 및 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40820"/>
+        <location filename="../src/MainWindow.cpp" line="41172"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 마운트된 파일시스템(s)은 체크 도구가 오프라인으로 되어 있기 때문에 건너 뛸 수 있었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40824"/>
+        <location filename="../src/MainWindow.cpp" line="41176"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1 filesystem(s)는 지원되지 않거나 설치된 체크 도구가 없습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40828"/>
+        <location filename="../src/MainWindow.cpp" line="41180"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>파일 시스템 오류가 %1 루트, /boot, ESP 또는 /home 파일 시스템에 감지되지 않았습니다. 수리가 실행되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40830"/>
+        <location filename="../src/MainWindow.cpp" line="41182"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>수리 가능한 파일 시스템 오류가 %1 루트, /boot, ESP 또는 /home 파일 시스템에서 감지되었지만 %2. 수리가 실행되지 않았습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40862"/>
+        <location filename="../src/MainWindow.cpp" line="41214"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>읽기 전용 check는 이 환경에서 안전한 수리 모드가 없는 %1 마운트 파일시스템(s)에 대한 문제점을 발견했습니다. filesystem을 마운트하고 다시 확인하거나, 그것을 사용하지 않는 라이브 시스템에서 복구.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40883"/>
+        <location filename="../src/MainWindow.cpp" line="41235"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>파일 시스템 수리는 수리 전에 취소되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40895"/>
+        <location filename="../src/MainWindow.cpp" line="41247"/>
         <source>Run %1 repair on %2</source>
         <translation>%1 수리를 %2로 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40916"/>
+        <location filename="../src/MainWindow.cpp" line="41268"/>
         <source>Dangerous Btrfs repair</source>
         <translation>위험 Btrfs 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40917"/>
+        <location filename="../src/MainWindow.cpp" line="41269"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check --repair는 마지막 리조트 공구입니다</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40918"/>
+        <location filename="../src/MainWindow.cpp" line="41270"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -17390,49 +17481,49 @@ Run btrfs check --repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40922"/>
+        <location filename="../src/MainWindow.cpp" line="41274"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>위험한 Btrfs 수리 실행</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40924"/>
+        <location filename="../src/MainWindow.cpp" line="41276"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs 체크 -- 여분의 위험 확인에서 취소.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40959"/>
+        <location filename="../src/MainWindow.cpp" line="41311"/>
         <source>File system repair (%1)</source>
         <translation>파일 시스템 수리 (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40960"/>
+        <location filename="../src/MainWindow.cpp" line="41312"/>
         <source>File system repair (%1, manual)</source>
         <translation>파일 시스템 수리 (%1, 매뉴얼)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40964"/>
+        <location filename="../src/MainWindow.cpp" line="41316"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>특이한 헬퍼는 수선 출력을 반환하지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40966"/>
+        <location filename="../src/MainWindow.cpp" line="41318"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>%1 (%2)에 대한 파일 시스템 수리 출력
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41001"/>
+        <location filename="../src/MainWindow.cpp" line="41353"/>
         <source>File system repair failed</source>
         <translation>파일 시스템 수리 실패</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41001"/>
+        <location filename="../src/MainWindow.cpp" line="41353"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>하나 이상의 파일 시스템 수리 실패. Captured Helper 출력을 실패 장치 및 그 이유에 대한 로그에서 검토하십시오.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41228"/>
+        <location filename="../src/MainWindow.cpp" line="41580"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>장치 열 자동 크기. Drag headers는 정밀한 폭에.</translation>
     </message>
@@ -17457,22 +17548,22 @@ Run btrfs check --repair on:
         <translation>보존된 %1 준비 소스 기록(스냅샷 %2)이 오래되었습니다. 라이브 준비 상태가 사라졌으므로 기록이 지워졌고 스냅샷은 더 이상 삭제로부터 보호되지 않습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21339"/>
+        <location filename="../src/MainWindow.cpp" line="21363"/>
         <source>Resolve the staged running-host rollback state</source>
         <translation>준비된 실행 호스트 롤백 상태 확인</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21403"/>
+        <location filename="../src/MainWindow.cpp" line="21427"/>
         <source>Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored.</source>
         <translation>준비된 실행 호스트 /home 롤백을 다시 확인했습니다. 라이브 /home 마운트가 여전히 보존된 실행 취소 서브볼륨을 실행하므로 준비 상태는 다음 재부팅까지 대기합니다. 준비 배너와 취소 버튼이 복원되었습니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21411"/>
+        <location filename="../src/MainWindow.cpp" line="21435"/>
         <source>The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it.</source>
         <translation>실행 호스트의 라이브 증거는 준비된 /home 롤백이 이미 해결되었음을 입증합니다. 취소 버튼으로 지울 때까지 알림은 오래된 문구와 함께 계속 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22532"/>
+        <location filename="../src/MainWindow.cpp" line="22558"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
         <translation>home 스냅샷 %1이 다음 재부팅을 위해 실행 호스트의 /home으로 준비되었습니다.</translation>
     </message>
@@ -17483,12 +17574,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 즉시 재부팅하려면 지금 재부팅을, 계속 작업하고 수동으로 재부팅하려면 나중에를 사용하세요. 스냅샷 탭에서 언제든지 home 롤백을 취소할 수 있습니다(취소).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24615"/>
+        <location filename="../src/MainWindow.cpp" line="24642"/>
         <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>실행 호스트 /home 롤백이 부팅 %1에서 적용되었습니다. 취소 버튼으로 지울 때까지 알림은 해결됨으로 표시됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24903"/>
+        <location filename="../src/MainWindow.cpp" line="24930"/>
         <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>새로 고친 실행 호스트 스냅샷 증거는 준비된 /home 롤백이 이미 되돌려졌음을 입증합니다. 취소 버튼으로 지울 때까지 알림은 해결됨으로 표시됩니다.</translation>
     </message>
@@ -17501,17 +17592,17 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">준비된 실행 호스트 /home 롤백이 준비 취소되었습니다. 추가로 준비된 home 상태가 남아 다음 재부팅까지 대기합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24732"/>
+        <location filename="../src/MainWindow.cpp" line="24759"/>
         <source>Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.</source>
         <translation>재부팅 필요 — 실행 호스트는 다음 재부팅 후 원래 /home을 시작합니다. 실행 중인 세션은 그때까지 현재 /home을 계속 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24738"/>
+        <location filename="../src/MainWindow.cpp" line="24765"/>
         <source>Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>재부팅 필요 — 실행 호스트는 다음 재부팅 후 롤백된 /home 스냅샷을 시작합니다. 이전 /home 서브볼륨은 실행 취소 지점으로 유지됩니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24740"/>
+        <location filename="../src/MainWindow.cpp" line="24767"/>
         <source>Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>재부팅 필요 — 실행 호스트는 다음 재부팅 후 home 스냅샷 %1을 시작합니다. 이전 /home 서브볼륨은 실행 취소 지점으로 유지됩니다.</translation>
     </message>
@@ -17520,7 +17611,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">준비된 실행 호스트 /home 롤백이 준비 취소되었습니다. 실행 호스트는 원래 /home으로 돌아가는 다음 재부팅까지 현재 /home을 계속 제공합니다.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24603"/>
+        <location filename="../src/MainWindow.cpp" line="24630"/>
         <source>The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.</source>
         <translation>실행 호스트 /home 롤백 취소가 부팅 %1에서 적용되었습니다. 실행 호스트는 원래 /home으로 돌아왔고 알림이 지워졌습니다.</translation>
     </message>

@@ -107,8 +107,8 @@
         <translation>修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23131"/>
-        <location filename="../src/MainWindow.cpp" line="27302"/>
+        <location filename="../src/MainWindow.cpp" line="23157"/>
+        <location filename="../src/MainWindow.cpp" line="27329"/>
         <source>Host</source>
         <translation>主机</translation>
     </message>
@@ -398,7 +398,7 @@
         <location filename="../src/MainWindow.cpp" line="2670"/>
         <location filename="../src/MainWindow.cpp" line="4966"/>
         <location filename="../src/MainWindow.cpp" line="10634"/>
-        <location filename="../src/MainWindow.cpp" line="38267"/>
+        <location filename="../src/MainWindow.cpp" line="38587"/>
         <source>GRUB configuration</source>
         <translation>GRUB 配置</translation>
     </message>
@@ -442,7 +442,7 @@
         <location filename="../src/MainWindow.cpp" line="2672"/>
         <location filename="../src/MainWindow.cpp" line="4968"/>
         <location filename="../src/MainWindow.cpp" line="10628"/>
-        <location filename="../src/MainWindow.cpp" line="38157"/>
+        <location filename="../src/MainWindow.cpp" line="38477"/>
         <source>Graphical login / display manager</source>
         <translation>图形登录/ 显示管理器</translation>
     </message>
@@ -632,7 +632,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2689"/>
         <location filename="../src/MainWindow.cpp" line="4977"/>
-        <location filename="../src/MainWindow.cpp" line="32838"/>
+        <location filename="../src/MainWindow.cpp" line="32885"/>
         <source>Full diagnostic report</source>
         <translation>全面诊断报告</translation>
     </message>
@@ -836,7 +836,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2680"/>
         <location filename="../src/MainWindow.cpp" line="10631"/>
-        <location filename="../src/MainWindow.cpp" line="38308"/>
+        <location filename="../src/MainWindow.cpp" line="38628"/>
         <source>Num Lock at early boot stages</source>
         <translation>启动早期阶段的数字锁定</translation>
     </message>
@@ -6223,7 +6223,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4657"/>
-        <location filename="../src/MainWindow.cpp" line="33778"/>
+        <location filename="../src/MainWindow.cpp" line="33861"/>
         <source>Rebuild AKMS modules</source>
         <translation>重建AKMS模块</translation>
     </message>
@@ -6334,7 +6334,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4681"/>
-        <location filename="../src/MainWindow.cpp" line="37974"/>
+        <location filename="../src/MainWindow.cpp" line="38294"/>
         <source>Remove orphaned kernel build support</source>
         <translation>删除无效内核构建支持</translation>
     </message>
@@ -7067,19 +7067,19 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5230"/>
-        <location filename="../src/MainWindow.cpp" line="29492"/>
+        <location filename="../src/MainWindow.cpp" line="29519"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>修复工具 %1 无法使用 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5236"/>
-        <location filename="../src/MainWindow.cpp" line="29497"/>
+        <location filename="../src/MainWindow.cpp" line="29524"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>%1修理工具有未知或没有诊断证据。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5243"/>
-        <location filename="../src/MainWindow.cpp" line="29500"/>
+        <location filename="../src/MainWindow.cpp" line="29527"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>选定范围内没有修复工具%1的能力证据。 先做诊断</translation>
     </message>
@@ -7098,7 +7098,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="6840"/>
-        <location filename="../src/MainWindow.cpp" line="26104"/>
+        <location filename="../src/MainWindow.cpp" line="26131"/>
         <source>OK</source>
         <translation>确定</translation>
     </message>
@@ -7110,7 +7110,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="7618"/>
         <location filename="../src/MainWindow.cpp" line="16133"/>
-        <location filename="../src/MainWindow.cpp" line="20088"/>
+        <location filename="../src/MainWindow.cpp" line="20112"/>
         <source>Linux detected — %1</source>
         <translation>检测到 Linux — %1</translation>
     </message>
@@ -7183,15 +7183,15 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10864"/>
-        <location filename="../src/MainWindow.cpp" line="20316"/>
-        <location filename="../src/MainWindow.cpp" line="24778"/>
+        <location filename="../src/MainWindow.cpp" line="20340"/>
+        <location filename="../src/MainWindow.cpp" line="24805"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>取消暂存的回滚：回滚前保留的根恢复为默认根，因此下次重启将启动原始系统。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10929"/>
-        <location filename="../src/MainWindow.cpp" line="20320"/>
-        <location filename="../src/MainWindow.cpp" line="24977"/>
+        <location filename="../src/MainWindow.cpp" line="20344"/>
+        <location filename="../src/MainWindow.cpp" line="25004"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
         <translation>取消待处理的修复目标回滚：回滚前保留的根恢复为默认根，因此修复目标将在下次启动时启动原始系统。</translation>
     </message>
@@ -7247,13 +7247,13 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11108"/>
-        <location filename="../src/MainWindow.cpp" line="23265"/>
+        <location filename="../src/MainWindow.cpp" line="23291"/>
         <source>Root</source>
         <translation>Root</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11109"/>
-        <location filename="../src/MainWindow.cpp" line="22427"/>
+        <location filename="../src/MainWindow.cpp" line="22452"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
@@ -7517,63 +7517,63 @@ Your reordered view was kept so you can retry. Full helper output is available i
         <translation>%1阶段在停止前报告了变化;这些变化被应用,受影响的诊断被重新生成</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20228"/>
+        <location filename="../src/MainWindow.cpp" line="20252"/>
         <source>A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.</source>
         <translation>一个特权操作（快照加载或诊断重新生成）仍在运行；完成后按钮会重新启用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20571"/>
+        <location filename="../src/MainWindow.cpp" line="20595"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the running host after the confirmation prompt.</source>
         <translation>在确认提示后, 在运行的主机上创建一个单类型“ Boot Bitch 手动快照 ” 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20572"/>
+        <location filename="../src/MainWindow.cpp" line="20596"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target after the confirmation prompt.</source>
         <translation>在确认提示后, 在修复目标上创建一个“ Boot Bitch 手动快照 ” 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20500"/>
-        <location filename="../src/MainWindow.cpp" line="20620"/>
+        <location filename="../src/MainWindow.cpp" line="20524"/>
+        <location filename="../src/MainWindow.cpp" line="20644"/>
         <source>Rollback undo points are recovery artifacts and cannot be deleted.</source>
         <translation>回滚撤销点是恢复工件，无法删除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20621"/>
+        <location filename="../src/MainWindow.cpp" line="20645"/>
         <source>Select one or more snapshots first.</source>
         <translation>请先选择一个或多个快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20629"/>
+        <location filename="../src/MainWindow.cpp" line="20653"/>
         <source>Delete %1 snapshot(s)…</source>
         <translation>删除 %1 个快照…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21044"/>
+        <location filename="../src/MainWindow.cpp" line="21068"/>
         <source>Snapshot inventory failed: %1</source>
         <translation>快照目录失败 : %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21052"/>
+        <location filename="../src/MainWindow.cpp" line="21076"/>
         <source>Btrfs snapshot inventory failed: %1</source>
         <translation>btrfs 快照目录失败: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21275"/>
+        <location filename="../src/MainWindow.cpp" line="21299"/>
         <source>Resolve the staged target rollback state</source>
         <translation>解决暂存的修复目标回滚状态</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21316"/>
+        <location filename="../src/MainWindow.cpp" line="21340"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
         <translation>已重新解析 %1 的暂存修复目标回滚：快照 %2 已暂存为下一个根，保留的撤销点为 %3。暂存横幅和取消按钮已恢复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21849"/>
+        <location filename="../src/MainWindow.cpp" line="21873"/>
         <source>The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.</source>
         <translation>快照 %1 的自动检查未完成；请点击选中检查重试。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22200"/>
+        <location filename="../src/MainWindow.cpp" line="22225"/>
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7582,7 +7582,7 @@ Review the Logs for the outcome.</source>
 请在日志中查看结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23311"/>
+        <location filename="../src/MainWindow.cpp" line="23338"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7591,230 +7591,230 @@ Review the Logs for the outcome.</source>
 请在日志中查看结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23648"/>
+        <location filename="../src/MainWindow.cpp" line="23675"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>无法在重新加载的快照清单中识别新快照；请在快照列表中选择它并点击选中检查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23649"/>
+        <location filename="../src/MainWindow.cpp" line="23676"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>新快照的自动检查未完成；请在快照列表中选择它并点击选中检查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22155"/>
+        <location filename="../src/MainWindow.cpp" line="22179"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
         <translation>快照 %1 已暂存用于回滚 — 无需任何操作或更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22169"/>
+        <location filename="../src/MainWindow.cpp" line="22193"/>
         <source>Snapshot rollback</source>
         <translation>Snapshot 回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22173"/>
+        <location filename="../src/MainWindow.cpp" line="22197"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>正在编制交易回滚计划。 计划如下;确认提示在此窗口中回复,然后才会改变。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22198"/>
+        <location filename="../src/MainWindow.cpp" line="22223"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
         <translation>回滚Preflight失败; 没有更改目标数据 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22300"/>
+        <location filename="../src/MainWindow.cpp" line="22325"/>
         <source>Snapshot %1 rollback was declined at the confirmation prompt; no target data was changed.</source>
         <translation>在确认提示时,快照%1回滚下降;没有改变目标数据。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22302"/>
+        <location filename="../src/MainWindow.cpp" line="22327"/>
         <source>Snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>快照回滚跳过——确认被拒绝或过期;没有做修改. 关闭此窗口可继续 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22340"/>
+        <location filename="../src/MainWindow.cpp" line="22365"/>
         <source>Snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>在设定突变意图后, 应您的要求停止了快照 %1 的回滚; 受影响的缓存诊断无效, 并清除了快照目录 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22343"/>
+        <location filename="../src/MainWindow.cpp" line="22368"/>
         <source>Snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>快照%1回滚在任何更改前被取消;没有任何修改.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22347"/>
+        <location filename="../src/MainWindow.cpp" line="22372"/>
         <source>Snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>快照回滚取消 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22349"/>
+        <location filename="../src/MainWindow.cpp" line="22374"/>
         <source>Snapshot rollback stopped at your request.</source>
         <translation>应你要求,快照回滚停止了</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22350"/>
+        <location filename="../src/MainWindow.cpp" line="22375"/>
         <source>Snapshot rollback cancelled</source>
         <translation>已取消快照回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22352"/>
+        <location filename="../src/MainWindow.cpp" line="22377"/>
         <source>The snapshot rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>突变开始后, 在您的请求下, 快照滚回被停止; 受影响的缓存诊断无效, 将自动重生成 。 审查快照输出和日志 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22353"/>
+        <location filename="../src/MainWindow.cpp" line="22378"/>
         <source>The snapshot rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>在任何更改之前,已应你的要求停止了快照滚动。 没有修改;快照清单和缓存诊断仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22383"/>
+        <location filename="../src/MainWindow.cpp" line="22408"/>
         <source>The snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>快照回滚未成功完成 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22796"/>
-        <location filename="../src/MainWindow.cpp" line="22839"/>
+        <location filename="../src/MainWindow.cpp" line="22822"/>
+        <location filename="../src/MainWindow.cpp" line="22865"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>确认后可以在运行的主机上创建手动快照.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22797"/>
-        <location filename="../src/MainWindow.cpp" line="22840"/>
+        <location filename="../src/MainWindow.cpp" line="22823"/>
+        <location filename="../src/MainWindow.cpp" line="22866"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>在确认后可以在修复目标上创建手动快照.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22856"/>
+        <location filename="../src/MainWindow.cpp" line="22882"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>无法创建运行中的主机快照 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22857"/>
+        <location filename="../src/MainWindow.cpp" line="22883"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>无法为选中的目标创建快照 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23280"/>
+        <location filename="../src/MainWindow.cpp" line="23306"/>
         <source>Running-host snapshot rollback</source>
         <translation>运行中的主机快照滚动</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23284"/>
+        <location filename="../src/MainWindow.cpp" line="23310"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>正在编制运行中的主机回滚计划。 计划如下;确认提示在此窗口中回复,然后才会改变。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23309"/>
+        <location filename="../src/MainWindow.cpp" line="23336"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>运行主机回滚预飞失败; 没有更改主机数据 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23383"/>
+        <location filename="../src/MainWindow.cpp" line="23410"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>运行主机回滚阶段。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23407"/>
+        <location filename="../src/MainWindow.cpp" line="23434"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>在确认提示时拒绝了运行中的host快照%1回滚;没有更改主机数据.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23409"/>
+        <location filename="../src/MainWindow.cpp" line="23436"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>运行中主机回滚跳过——确认被拒绝或过期;没有更改. 关闭此窗口可继续 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23447"/>
+        <location filename="../src/MainWindow.cpp" line="23474"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>在设定了突变意图后, 应您请求停止了运行- 主机快照 %1 回滚; 受影响的缓存主机诊断无效, 并清除了快照目录 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23450"/>
+        <location filename="../src/MainWindow.cpp" line="23477"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>运行- 主机快照 %1 回滚在任何更改前被取消; 没有任何修改 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23454"/>
+        <location filename="../src/MainWindow.cpp" line="23481"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>运行主机回滚取消 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23456"/>
+        <location filename="../src/MainWindow.cpp" line="23483"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>运行中的主机回滚被你要求停止。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23457"/>
+        <location filename="../src/MainWindow.cpp" line="23484"/>
         <source>Running-host rollback cancelled</source>
         <translation>运行中的主机回滚已取消</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23459"/>
+        <location filename="../src/MainWindow.cpp" line="23486"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>在突变开始后, 运行中的主机回滚被停止了; 受影响的缓存主机诊断无效, 将自动重生成 。 审查快照输出和日志 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23460"/>
+        <location filename="../src/MainWindow.cpp" line="23487"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>运行中的主机回滚被停止了 在任何更改发生之前 没有修改;快照目录和缓存主机诊断仍然有效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23491"/>
+        <location filename="../src/MainWindow.cpp" line="23518"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>运行中的主机回滚未成功完成 。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23517"/>
-        <location filename="../src/MainWindow.cpp" line="23522"/>
+        <location filename="../src/MainWindow.cpp" line="23544"/>
+        <location filename="../src/MainWindow.cpp" line="23549"/>
         <source>Snapshot creation unavailable</source>
         <translation>无法创建快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23532"/>
+        <location filename="../src/MainWindow.cpp" line="23559"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>创建运行中主机的手动快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23535"/>
+        <location filename="../src/MainWindow.cpp" line="23562"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>创建修复目标的手动快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23542"/>
+        <location filename="../src/MainWindow.cpp" line="23569"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>正在运行的主机 %1 (%2) 上创建 single 类型的「Boot Bitch manual snapshot」。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23547"/>
+        <location filename="../src/MainWindow.cpp" line="23574"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>正在修复目标 %1 (%2) 上创建 single 类型的「Boot Bitch manual snapshot」。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23559"/>
+        <location filename="../src/MainWindow.cpp" line="23586"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>在运行中的主机上创建手动快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23562"/>
+        <location filename="../src/MainWindow.cpp" line="23589"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>在修复目标上创建手动快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23667"/>
+        <location filename="../src/MainWindow.cpp" line="23694"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>手动快照创建在确认提示时被拒绝;没有任何改变.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23726"/>
+        <location filename="../src/MainWindow.cpp" line="23753"/>
         <source>The manual snapshot creation failed.</source>
         <translation>手动快照创建失败 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23728"/>
+        <location filename="../src/MainWindow.cpp" line="23755"/>
         <source>Snapshot creation failed</source>
         <translation>快照创建失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24736"/>
+        <location filename="../src/MainWindow.cpp" line="24763"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>已暂存的 /home 回滚已被撤销 — 运行中的 /home 再次成为规范 /home 子卷，没有待处理事项。取消将清除此过期提醒。</translation>
     </message>
@@ -7827,7 +7827,7 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">/home 快照回滚已暂存 — %1 将在下次重启时生效（之前的 /home 子卷保留为撤销点）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24881"/>
+        <location filename="../src/MainWindow.cpp" line="24908"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>刷新后的运行中主机快照证据证明暂存回滚已被撤销；过时的重启提醒及其横幅已清除。</translation>
     </message>
@@ -7836,143 +7836,143 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">刷新后的运行中主机快照证据证明暂存的 home 回滚已被撤销；过时的 home 回滚提醒、其横幅及其暂存记录已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25729"/>
+        <location filename="../src/MainWindow.cpp" line="25756"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>未检测到暂存的运行中主机 /home 回滚；未做任何更改，过时的 /home 回滚提醒及其横幅已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25810"/>
+        <location filename="../src/MainWindow.cpp" line="25837"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>未检测到暂存的修复目标 /home 回滚；未做任何更改，过时的 /home 回滚横幅已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27264"/>
+        <location filename="../src/MainWindow.cpp" line="27291"/>
         <source>Installed</source>
         <translation>已安装</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27656"/>
-        <location filename="../src/MainWindow.cpp" line="27698"/>
+        <location filename="../src/MainWindow.cpp" line="27683"/>
+        <location filename="../src/MainWindow.cpp" line="27725"/>
         <source>Enable snapshot configuration</source>
         <translation>启用快照配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27660"/>
+        <location filename="../src/MainWindow.cpp" line="27687"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>启用运行中的主机的快照配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27671"/>
-        <location filename="../src/MainWindow.cpp" line="27682"/>
-        <location filename="../src/MainWindow.cpp" line="27713"/>
-        <location filename="../src/MainWindow.cpp" line="27724"/>
+        <location filename="../src/MainWindow.cpp" line="27698"/>
+        <location filename="../src/MainWindow.cpp" line="27709"/>
+        <location filename="../src/MainWindow.cpp" line="27740"/>
+        <location filename="../src/MainWindow.cpp" line="27751"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>启用快照配置输出
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27673"/>
-        <location filename="../src/MainWindow.cpp" line="27715"/>
+        <location filename="../src/MainWindow.cpp" line="27700"/>
+        <location filename="../src/MainWindow.cpp" line="27742"/>
         <source>Enable snapshot configuration failed</source>
         <translation>启用快照配置失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27674"/>
-        <location filename="../src/MainWindow.cpp" line="27716"/>
+        <location filename="../src/MainWindow.cpp" line="27701"/>
+        <location filename="../src/MainWindow.cpp" line="27743"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>守护快照配置创建失败 。 审查日志中捕获的助手输出 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27702"/>
+        <location filename="../src/MainWindow.cpp" line="27729"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>启用修复目标的快照配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27760"/>
+        <location filename="../src/MainWindow.cpp" line="27787"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>快照配置被拒绝;运行中的主机上没有任何变化.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27761"/>
+        <location filename="../src/MainWindow.cpp" line="27788"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>快照配置被否决;修复目标没有任何变化.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27767"/>
+        <location filename="../src/MainWindow.cpp" line="27794"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper 根配置已经在运行的主机上存在;没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27768"/>
+        <location filename="../src/MainWindow.cpp" line="27795"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper 根配置已经在修复目标中存在; 没有更改 。 能力证据被重印,所以“Boot能力”行反映了当前状态.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27951"/>
-        <location filename="../src/MainWindow.cpp" line="27960"/>
+        <location filename="../src/MainWindow.cpp" line="27978"/>
+        <location filename="../src/MainWindow.cpp" line="27987"/>
         <source>Enable</source>
         <translation>启用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29805"/>
+        <location filename="../src/MainWindow.cpp" line="29832"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI 工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29807"/>
+        <location filename="../src/MainWindow.cpp" line="29834"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI 建造器</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29809"/>
-        <location filename="../src/MainWindow.cpp" line="29827"/>
+        <location filename="../src/MainWindow.cpp" line="29836"/>
+        <location filename="../src/MainWindow.cpp" line="29854"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB 安装工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29811"/>
-        <location filename="../src/MainWindow.cpp" line="29831"/>
+        <location filename="../src/MainWindow.cpp" line="29838"/>
+        <location filename="../src/MainWindow.cpp" line="29858"/>
         <source>GRUB configuration tooling</source>
         <translation>GRUB 配置工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29819"/>
+        <location filename="../src/MainWindow.cpp" line="29846"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29821"/>
+        <location filename="../src/MainWindow.cpp" line="29848"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29823"/>
+        <location filename="../src/MainWindow.cpp" line="29850"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29825"/>
+        <location filename="../src/MainWindow.cpp" line="29852"/>
         <source>initramfs-tools</source>
         <translation>虚拟工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29829"/>
+        <location filename="../src/MainWindow.cpp" line="29856"/>
         <source>boot-stack prerequisite</source>
         <translation>后备箱</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29862"/>
+        <location filename="../src/MainWindow.cpp" line="29889"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>缺少%1:从Boot容量表安装匹配包%2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29869"/>
+        <location filename="../src/MainWindow.cpp" line="29896"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>缺少%1:从Boot容量表安装匹配包.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30733"/>
+        <location filename="../src/MainWindow.cpp" line="30760"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>——计划应你要求停止执行;停止前报告变化的阶段仍适用.</translation>
     </message>
@@ -7981,12 +7981,12 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">运行一个证据驱动的会话来修复图形登录：恢复默认的登录管理器（依据已安装软件包的证据推导，绝非硬编码的映射），或在确认切换的提示后切换到另一个管理器，每一步都在此重新验证。当引导需要磁盘解锁提示时，控制台路由也会一并修复，使提示保持可见；助手本身绝不启动图形会话。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38166"/>
+        <location filename="../src/MainWindow.cpp" line="38486"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>检测到的后端为GDM（Fedora命名）：配置位于/etc/gdm/custom.conf。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38169"/>
+        <location filename="../src/MainWindow.cpp" line="38489"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>检测到的后端为GDM3：配置位于/etc/gdm3/daemon.conf。</translation>
     </message>
@@ -7995,52 +7995,52 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">使用OpenRC时，默认运行级别符号链接会在不启动管理器的情况下恢复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38194"/>
+        <location filename="../src/MainWindow.cpp" line="38514"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>走一个由证据驱动的互动会话来修复GPU驱动程序;菜单适应诊断证据,每个被守护的台阶在下一个选项之前都会在这个窗口中重新验证,一个单启动的Nomodeset倒置可以让一个被损坏的驱动程序达到控制台.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38204"/>
+        <location filename="../src/MainWindow.cpp" line="38524"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>进行一个由证据驱动的交互式会话,以修复键盘、鼠标和触摸板输入;菜单根据诊断证据调整,每个操作都在下一个选项之前于本窗口中重新验证,受保护的步骤涵盖驱动程序、模块、固件、黑名单、HID回退和initramfs键盘模块。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38215"/>
+        <location filename="../src/MainWindow.cpp" line="38535"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>步行一个由证据驱动的互动会话来修复网络堆栈;菜单适应诊断证据,在下一个选项之前,每个动作都会在这个窗口中重新验证,被守护的步骤包括驱动程序,模块,固件,黑名单,initramfs NIC模块,地址,路线和DNS. 存储连接变化从不触及持有默认路径的界面.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38237"/>
+        <location filename="../src/MainWindow.cpp" line="38557"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>使用检测到的后端的受保护安装程序或供应商构建器修复引导路径，恢复一个经过验证的默认加载器条目，并保留其他ESP的固件条目和BootOrder。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38240"/>
+        <location filename="../src/MainWindow.cpp" line="38560"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>供应商UKI(例如TUXEDO TUX.EFI构建器)：通过其官方构建器重建或重新注册。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38243"/>
+        <location filename="../src/MainWindow.cpp" line="38563"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS：修复BIOS布局上的引导代码，保留/boot/grub2/grub.cfg和BLS条目。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38246"/>
+        <location filename="../src/MainWindow.cpp" line="38566"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux：通过其配置和引导代码修复，绝不通过EFI。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38249"/>
+        <location filename="../src/MainWindow.cpp" line="38569"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI：在已验证的ESP上执行受保护的grub-install；若安装程序仅写入文件，则恢复一个经过验证的供应商加载器条目。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38254"/>
+        <location filename="../src/MainWindow.cpp" line="38574"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>安装失败会恢复ESP备份；其他磁盘上的无关条目绝不会被移除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38286"/>
+        <location filename="../src/MainWindow.cpp" line="38606"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>先只读检查运行中的主机或所选修复系统的根、/boot、ESP和/home文件系统,然后仅使用其检测到的本机检查工具修复报告了错误的设备,每个结果都在此窗口中反馈。离线修复拒绝仍处于挂载状态的文件系统,运行中的主机根文件系统绝不会被离线修复,不受支持的文件系统会如实报告而不会被猜测。</translation>
     </message>
@@ -8057,30 +8057,30 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从该范围的骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份来源（/home 快照或回滚撤销点）时从该来源恢复。在您确认确切的更改之前不会创建或复制任何内容；若取证证实原因是 Boot Bitch 回滚，则转到 /home 回滚，而不是盲目重新创建。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38328"/>
+        <location filename="../src/MainWindow.cpp" line="38648"/>
         <source>Repair Missing Homes</source>
         <translation>修复缺失主目录</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38467"/>
+        <location filename="../src/MainWindow.cpp" line="38813"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>逐步重新创建或恢复缺失的用户主目录。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24461"/>
-        <location filename="../src/MainWindow.cpp" line="39935"/>
+        <location filename="../src/MainWindow.cpp" line="24488"/>
+        <location filename="../src/MainWindow.cpp" line="40281"/>
         <source>Reboot required</source>
         <translation>需要重启</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24462"/>
-        <location filename="../src/MainWindow.cpp" line="39936"/>
+        <location filename="../src/MainWindow.cpp" line="24489"/>
+        <location filename="../src/MainWindow.cpp" line="40282"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>需要重启，所做的更改才能生效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24463"/>
-        <location filename="../src/MainWindow.cpp" line="39937"/>
+        <location filename="../src/MainWindow.cpp" line="24490"/>
+        <location filename="../src/MainWindow.cpp" line="40283"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8093,27 +8093,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 使用“立即重启”立即重新启动，或使用“稍后”继续工作并手动重启。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40317"/>
+        <location filename="../src/MainWindow.cpp" line="40663"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>用户账户修复被拒绝：请先运行 %1 诊断（没有缓存的环境证据）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40319"/>
+        <location filename="../src/MainWindow.cpp" line="40665"/>
         <source>User accounts repair unavailable</source>
         <translation>用户账户修复不可用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40319"/>
+        <location filename="../src/MainWindow.cpp" line="40665"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>请在启动用户账户修复前运行 %1 诊断。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40485"/>
+        <location filename="../src/MainWindow.cpp" line="40837"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>完全修复计划以失败告终. 审查日志中的每阶段结果(%1),然后关闭这个窗口.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40487"/>
+        <location filename="../src/MainWindow.cpp" line="40839"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>完全修复计划完成. 审查日志中的每阶段结果(%1),然后关闭这个窗口.</translation>
     </message>
@@ -8127,7 +8127,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="10928"/>
         <location filename="../src/MainWindow.cpp" line="14015"/>
         <location filename="../src/MainWindow.cpp" line="17496"/>
-        <location filename="../src/MainWindow.cpp" line="19392"/>
+        <location filename="../src/MainWindow.cpp" line="19411"/>
         <source>Cancel</source>
         <translation>取消</translation>
     </message>
@@ -8153,8 +8153,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8792"/>
-        <location filename="../src/MainWindow.cpp" line="37382"/>
-        <location filename="../src/MainWindow.cpp" line="40897"/>
+        <location filename="../src/MainWindow.cpp" line="37465"/>
+        <location filename="../src/MainWindow.cpp" line="41249"/>
         <source>Repair file system errors</source>
         <translation>修复文件系统错误</translation>
     </message>
@@ -8203,7 +8203,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9249"/>
-        <location filename="../src/MainWindow.cpp" line="23239"/>
+        <location filename="../src/MainWindow.cpp" line="23265"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>管理 UEFI 固件启动项并查看启动菜单 。</translation>
     </message>
@@ -8214,7 +8214,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9251"/>
-        <location filename="../src/MainWindow.cpp" line="23242"/>
+        <location filename="../src/MainWindow.cpp" line="23268"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>检查和回滚 Btrfs根快照。</translation>
     </message>
@@ -8277,22 +8277,22 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10629"/>
-        <location filename="../src/MainWindow.cpp" line="38190"/>
-        <location filename="../src/MainWindow.cpp" line="40222"/>
+        <location filename="../src/MainWindow.cpp" line="38510"/>
+        <location filename="../src/MainWindow.cpp" line="40568"/>
         <source>GPU driver repair</source>
         <translation>GPU 驱动程序修复</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10630"/>
-        <location filename="../src/MainWindow.cpp" line="38200"/>
-        <location filename="../src/MainWindow.cpp" line="40248"/>
+        <location filename="../src/MainWindow.cpp" line="38520"/>
+        <location filename="../src/MainWindow.cpp" line="40594"/>
         <source>Input device repair</source>
         <translation>输入设备修复</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10632"/>
-        <location filename="../src/MainWindow.cpp" line="38210"/>
-        <location filename="../src/MainWindow.cpp" line="40271"/>
+        <location filename="../src/MainWindow.cpp" line="38530"/>
+        <location filename="../src/MainWindow.cpp" line="40617"/>
         <source>Network / connectivity repair</source>
         <translation>网络/连接修复</translation>
     </message>
@@ -8311,8 +8311,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="12371"/>
         <location filename="../src/MainWindow.cpp" line="12410"/>
         <location filename="../src/MainWindow.cpp" line="12592"/>
-        <location filename="../src/MainWindow.cpp" line="28577"/>
-        <location filename="../src/MainWindow.cpp" line="28589"/>
+        <location filename="../src/MainWindow.cpp" line="28604"/>
+        <location filename="../src/MainWindow.cpp" line="28616"/>
         <source>running-host</source>
         <translation>运行中的主机</translation>
     </message>
@@ -8390,7 +8390,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>在 %1 (%2) 上启动特权固件启动输入更改.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31267"/>
+        <location filename="../src/MainWindow.cpp" line="31294"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>固件启动项被保存动作更改 。 Stale缓存诊断段:%1. 在下次修复之前,它们将被自动重生。</translation>
     </message>
@@ -8401,8 +8401,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10637"/>
-        <location filename="../src/MainWindow.cpp" line="38324"/>
-        <location filename="../src/MainWindow.cpp" line="40330"/>
+        <location filename="../src/MainWindow.cpp" line="38644"/>
+        <location filename="../src/MainWindow.cpp" line="40676"/>
         <source>Missing home repair</source>
         <translation>缺失主目录修复</translation>
     </message>
@@ -8414,15 +8414,15 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10870"/>
-        <location filename="../src/MainWindow.cpp" line="20318"/>
-        <location filename="../src/MainWindow.cpp" line="24777"/>
+        <location filename="../src/MainWindow.cpp" line="20342"/>
+        <location filename="../src/MainWindow.cpp" line="24804"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
         <translation>撤销待处理的 /home 回滚：回滚前保留的 /home 子卷恢复为 /home，因此下次重启将使用原始 home。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10938"/>
-        <location filename="../src/MainWindow.cpp" line="20322"/>
-        <location filename="../src/MainWindow.cpp" line="24976"/>
+        <location filename="../src/MainWindow.cpp" line="20346"/>
+        <location filename="../src/MainWindow.cpp" line="25003"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
         <translation>撤销待处理的目标 /home 回滚：回滚前保留的 /home 子卷恢复为 /home，因此修复目标将在下次启动时使用原始 home。</translation>
     </message>
@@ -8459,8 +8459,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13976"/>
-        <location filename="../src/MainWindow.cpp" line="26739"/>
         <location filename="../src/MainWindow.cpp" line="26766"/>
+        <location filename="../src/MainWindow.cpp" line="26793"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>以 root 身份在所选的修复系统内运行命令（无需 sudo）。命令在一个全新的 chroot 中逐条执行。当命令提问时，问题会直接显示在输出窗口中，您可在输出下方的回答行中回答；取消（或将回答留空）会停止该命令。对于无人值守的运行，建议使用 dnf update -y 或 apt-get -y upgrade 等非交互式参数。输出保留在此窗口和应用程序日志中。</translation>
     </message>
@@ -8471,8 +8471,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14193"/>
-        <location filename="../src/MainWindow.cpp" line="25898"/>
-        <location filename="../src/MainWindow.cpp" line="25976"/>
+        <location filename="../src/MainWindow.cpp" line="25925"/>
+        <location filename="../src/MainWindow.cpp" line="26003"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>以只读方式浏览已修复系统的文件夹，并选中所需的文件夹。</translation>
     </message>
@@ -8560,7 +8560,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15997"/>
-        <location filename="../src/MainWindow.cpp" line="39599"/>
+        <location filename="../src/MainWindow.cpp" line="39945"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>特权助手没有返回诊断输出.</translation>
     </message>
@@ -8571,12 +8571,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16043"/>
-        <location filename="../src/MainWindow.cpp" line="30988"/>
-        <location filename="../src/MainWindow.cpp" line="30999"/>
-        <location filename="../src/MainWindow.cpp" line="31169"/>
-        <location filename="../src/MainWindow.cpp" line="40534"/>
-        <location filename="../src/MainWindow.cpp" line="40847"/>
-        <location filename="../src/MainWindow.cpp" line="41043"/>
+        <location filename="../src/MainWindow.cpp" line="31015"/>
+        <location filename="../src/MainWindow.cpp" line="31026"/>
+        <location filename="../src/MainWindow.cpp" line="31196"/>
+        <location filename="../src/MainWindow.cpp" line="40886"/>
+        <location filename="../src/MainWindow.cpp" line="41199"/>
+        <location filename="../src/MainWindow.cpp" line="41395"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>未发现系统变化;缓存诊断仍然有效。</translation>
     </message>
@@ -8667,255 +8667,255 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation>继续运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19232"/>
-        <location filename="../src/MainWindow.cpp" line="19521"/>
+        <location filename="../src/MainWindow.cpp" line="19237"/>
+        <location filename="../src/MainWindow.cpp" line="19540"/>
         <source>The privileged operation was stopped at your request. Review the output before closing; the affected cached diagnostic sections were invalidated.</source>
         <translation>特权行动在您的要求下中止了 关闭前审查产出;受影响的缓存诊断段无效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19476"/>
+        <location filename="../src/MainWindow.cpp" line="19495"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
         <translation>仅读诊断&quot;%1&quot;因应用程序关闭而停止.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19485"/>
+        <location filename="../src/MainWindow.cpp" line="19504"/>
         <source>%1: aborted because the application is closing.</source>
         <translation>%1:由于应用程序关闭而中止.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19503"/>
+        <location filename="../src/MainWindow.cpp" line="19522"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted mid-run: some of its changes may already have been applied. The affected cached diagnostic sections were invalidated; run the diagnostics again before retrying any repair.</source>
         <translation>&quot;%1&quot;的特权行动在您的要求下被停止. 它在中途中止:它的一些变化可能已经应用了. 受影响的缓存诊断部分无效;在重新尝试任何修复之前再次运行诊断。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19517"/>
+        <location filename="../src/MainWindow.cpp" line="19536"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
         <translation>%1:被用户中途停用(帮助退出代码%2);一个阶段已报告有变化,因此受影响的诊断部分无效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19578"/>
-        <location filename="../src/MainWindow.cpp" line="31215"/>
+        <location filename="../src/MainWindow.cpp" line="19597"/>
+        <location filename="../src/MainWindow.cpp" line="31242"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>取消的修复报告在中止前有变化。 Stale缓存诊断段:%1. 在下次修复之前,它们将被自动重生。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19586"/>
+        <location filename="../src/MainWindow.cpp" line="19605"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); no stage reported a change before the stop, so cached diagnostics were kept.</source>
         <translation>%1:被用户中途停止(帮助退出代码%2);停机前没有阶段报告有变化,因此缓存诊断被保留.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19607"/>
+        <location filename="../src/MainWindow.cpp" line="19626"/>
         <source>%1: the privileged helper did not return a protocol DONE record; treating the request as failed.</source>
         <translation>%1: 特权助手没有返回协议 DODE 记录; 将请求视为失败 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19615"/>
+        <location filename="../src/MainWindow.cpp" line="19634"/>
         <source>%1 finished with exit code %2 (success).</source>
         <translation>%1完成退出代码%2(成功).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19616"/>
+        <location filename="../src/MainWindow.cpp" line="19635"/>
         <source>%1 finished with exit code %2 (error).</source>
         <translation>%1完成后退出代码为%2 (error).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19655"/>
+        <location filename="../src/MainWindow.cpp" line="19679"/>
         <source>Retained protocol status lines (the earlier output was truncated for the log):</source>
         <translation>保留协议状态行( 先前的输出被切换为日志) :</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19698"/>
+        <location filename="../src/MainWindow.cpp" line="19722"/>
         <source>Unlocking the LUKS target — queued behind the running operation</source>
         <translation>正在解锁LUKS目标——排在运行中的操作之后</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19896"/>
+        <location filename="../src/MainWindow.cpp" line="19920"/>
         <source>Starting privileged LUKS unlock for %1 on %2. Passphrase is not logged.</source>
         <translation>在%2上为%1启动特权LUKS解锁。密码短语不会被记录。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19927"/>
+        <location filename="../src/MainWindow.cpp" line="19951"/>
         <source>LUKS passphrase was not accepted for %1; offering retry without re-authorizing the administrator session.</source>
         <translation>%1的LUKS密码短语未被接受;提供重试,而无需重新授权管理员会话。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19932"/>
+        <location filename="../src/MainWindow.cpp" line="19956"/>
         <source>Try Again</source>
         <translation>再试一次</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19939"/>
+        <location filename="../src/MainWindow.cpp" line="19963"/>
         <source>LUKS unlock did not complete for %1.</source>
         <translation>%1的LUKS解锁未完成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19945"/>
+        <location filename="../src/MainWindow.cpp" line="19969"/>
         <source>LUKS volume unlocked for %1; refreshing device topology.</source>
         <translation>%1的LUKS卷已解锁;正在刷新设备拓扑。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20391"/>
-        <location filename="../src/MainWindow.cpp" line="20434"/>
+        <location filename="../src/MainWindow.cpp" line="20415"/>
+        <location filename="../src/MainWindow.cpp" line="20458"/>
         <source>Select a home snapshot row first.</source>
         <translation>请先选择一行 /home 快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20400"/>
+        <location filename="../src/MainWindow.cpp" line="20424"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
         <translation>验证 /home 回滚计划，将 /home 子卷交换为所选 /home 快照，并将其暂存到下次重启。启动栈和根分区绝不会被改动。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20401"/>
+        <location filename="../src/MainWindow.cpp" line="20425"/>
         <source>Validate a /home rollback plan and swap the repair target&apos;s /home subvolume to the selected home snapshot. The boot stack and the root are never touched.</source>
         <translation>验证 /home 回滚计划，并将修复目标的 /home 子卷交换为所选 /home 快照。启动栈和根分区绝不会被改动。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20430"/>
+        <location filename="../src/MainWindow.cpp" line="20454"/>
         <source>Inspect the selected home snapshot read-only.</source>
         <translation>以只读方式检查所选 /home 快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20433"/>
+        <location filename="../src/MainWindow.cpp" line="20457"/>
         <source>Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.</source>
         <translation>/home 回滚备份是恢复工件；请用“回滚”来恢复，切勿用“检查”。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20452"/>
+        <location filename="../src/MainWindow.cpp" line="20476"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host /home after the confirmation prompt.</source>
         <translation>确认提示后，在运行主机的 /home 上创建一个 single 类型的“Boot Bitch 手动 /home 快照”。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20453"/>
+        <location filename="../src/MainWindow.cpp" line="20477"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target /home after the confirmation prompt.</source>
         <translation>确认提示后，在修复目标的 /home 上创建一个 single 类型的“Boot Bitch 手动 /home 快照”。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20502"/>
+        <location filename="../src/MainWindow.cpp" line="20526"/>
         <source>Select one or more home snapshots first.</source>
         <translation>请先选择一个或多个 /home 快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20511"/>
+        <location filename="../src/MainWindow.cpp" line="20535"/>
         <source>Delete %1 home snapshot(s)…</source>
         <translation>删除 %1 个 home Snapshot…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20687"/>
+        <location filename="../src/MainWindow.cpp" line="20711"/>
         <source>The queued Btrfs snapshot load was resolved without a new request: %1</source>
         <translation>排队的btrfs快照加载在没有新请求的情况下已解决: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20734"/>
+        <location filename="../src/MainWindow.cpp" line="20758"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
         <translation>因此没有快照清单可以装入。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20749"/>
+        <location filename="../src/MainWindow.cpp" line="20773"/>
         <source>the snapshot inventory for this scope is already loaded.</source>
         <translation>已装入此范围的快照目录 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20757"/>
+        <location filename="../src/MainWindow.cpp" line="20781"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
         <translation>有关这一范围的即时盘存要求已经在执行中。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20834"/>
+        <location filename="../src/MainWindow.cpp" line="20858"/>
         <source>The deferred Btrfs snapshot load was not dispatched because the scope is not ready: %1.</source>
         <translation>延迟的btrfs快照加载未派发,因为作用域尚未就绪: %1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20864"/>
+        <location filename="../src/MainWindow.cpp" line="20888"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs快照清单不适用于运行中的主机:根文件系统是%1,而不是btrfs。未加载快照,没有任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20865"/>
+        <location filename="../src/MainWindow.cpp" line="20889"/>
         <source>Btrfs snapshot inventory is not applicable for %1: the selected target filesystem is %2, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs快照清单不适用于%1:所选目标文件系统是%2,而不是btrfs。未加载快照,没有任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20932"/>
+        <location filename="../src/MainWindow.cpp" line="20956"/>
         <source>Loading Btrfs snapshots — queued behind the running operation</source>
         <translation>正在装入 btrfs 快照——在运行操作后排队</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20962"/>
+        <location filename="../src/MainWindow.cpp" line="20986"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
         <translation>为%1(%2)只读加载运行中主机的btrfs快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20964"/>
+        <location filename="../src/MainWindow.cpp" line="20988"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
         <translation>为%1(%2)只读加载btrfs快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20997"/>
+        <location filename="../src/MainWindow.cpp" line="21021"/>
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
         <translation>已丢弃%1(%2)的btrfs快照清单,因为请求运行期间活动作用域发生了变化。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21019"/>
+        <location filename="../src/MainWindow.cpp" line="21043"/>
         <source>the completed snapshot inventory request for this scope already covers it.</source>
         <translation>已完成的关于这一范围的快照清单请求已经涵盖。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21051"/>
+        <location filename="../src/MainWindow.cpp" line="21075"/>
         <source>Btrfs snapshot inventory failed.</source>
         <translation>btrfs快照清单获取失败。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21216"/>
+        <location filename="../src/MainWindow.cpp" line="21240"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
         <translation>装入了 %1 运行中的主机 btrfs 快照(s) 只读 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21217"/>
+        <location filename="../src/MainWindow.cpp" line="21241"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
         <translation>已装入 %1 btrfs 快照(s) 只读用于选定修复目标 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21500"/>
+        <location filename="../src/MainWindow.cpp" line="21524"/>
         <source>Snapshot ID %1 · %2</source>
         <translation>快照 ID %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21742"/>
+        <location filename="../src/MainWindow.cpp" line="21766"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
         <translation>只读检查运行中主机的btrfs快照%1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21745"/>
+        <location filename="../src/MainWindow.cpp" line="21769"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
         <translation>只读检查btrfs快照%1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21770"/>
+        <location filename="../src/MainWindow.cpp" line="21794"/>
         <source>Snapshot %1 read-only inspection completed.</source>
         <translation>快照%1只读检查完成.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21771"/>
+        <location filename="../src/MainWindow.cpp" line="21795"/>
         <source>Snapshot %1 read-only inspection failed.</source>
         <translation>快照 %1 只读检查失败 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22182"/>
+        <location filename="../src/MainWindow.cpp" line="22207"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
         <translation>正在为btrfs快照%1准备只读事务回滚计划。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22196"/>
+        <location filename="../src/MainWindow.cpp" line="22221"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
         <translation>快照 %1 回滚Preflight失败;没有更改目标数据.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22205"/>
+        <location filename="../src/MainWindow.cpp" line="22230"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
         <translation>在已提交的目标%2上开始向快照%1进行事务性btrfs回滚。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22290"/>
+        <location filename="../src/MainWindow.cpp" line="22315"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
@@ -8924,7 +8924,7 @@ The previous root is kept as the rollback undo point and the boot stack passed r
 原根保留为回滚撤销点，启动栈已通过一致性核对。提升的根将在修复目标下次启动时生效——准备就绪后正常重启目标（恢复主机从不重启它）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22381"/>
+        <location filename="../src/MainWindow.cpp" line="22406"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>快照%1回滚未完成;缓存诊断和快照无效. 在下一次修复或重启之前,重新生成诊断并审查操作输出.</translation>
     </message>
@@ -8953,291 +8953,291 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 可随时在快照选项卡中撤销 /home 回滚（取消）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22695"/>
-        <location filename="../src/MainWindow.cpp" line="22704"/>
+        <location filename="../src/MainWindow.cpp" line="22721"/>
+        <location filename="../src/MainWindow.cpp" line="22730"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>对选定的目标来说,无法进行快照回滚。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22698"/>
-        <location filename="../src/MainWindow.cpp" line="22851"/>
+        <location filename="../src/MainWindow.cpp" line="22724"/>
+        <location filename="../src/MainWindow.cpp" line="22877"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>快照回滚有未知的能力证据.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22705"/>
-        <location filename="../src/MainWindow.cpp" line="22860"/>
-        <location filename="../src/MainWindow.cpp" line="22949"/>
-        <location filename="../src/MainWindow.cpp" line="23066"/>
+        <location filename="../src/MainWindow.cpp" line="22731"/>
+        <location filename="../src/MainWindow.cpp" line="22886"/>
+        <location filename="../src/MainWindow.cpp" line="22975"/>
+        <location filename="../src/MainWindow.cpp" line="23092"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>首先对选定目标进行只读诊断。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22708"/>
+        <location filename="../src/MainWindow.cpp" line="22734"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>对所选目标可进行快照回滚。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22429"/>
-        <location filename="../src/MainWindow.cpp" line="23267"/>
+        <location filename="../src/MainWindow.cpp" line="22454"/>
+        <location filename="../src/MainWindow.cpp" line="23293"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>在替换警告中取消了运行主机回滚;之前的阶段回滚仍然有效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23293"/>
+        <location filename="../src/MainWindow.cpp" line="23320"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>为快照%1准备只读的运行主机回滚计划.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23307"/>
+        <location filename="../src/MainWindow.cpp" line="23334"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>运行主机快照 %1 回滚Preflight失败; 没有更改主机数据 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23316"/>
+        <location filename="../src/MainWindow.cpp" line="23343"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>开始在%2上将运行中的主机btrfs回滚到快照%1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23489"/>
+        <location filename="../src/MainWindow.cpp" line="23516"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>运行主机快照%1回滚未完成;缓存主机诊断和快照无效. 在下一次修复或重启前审查操作输出.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24566"/>
         <location filename="../src/MainWindow.cpp" line="24593"/>
+        <location filename="../src/MainWindow.cpp" line="24620"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>先前的运行主机滚回在启动 %1 时生效;重新启动的提醒被清除 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24957"/>
+        <location filename="../src/MainWindow.cpp" line="24984"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>快照回滚已暂存——修复目标将在下次启动时启动快照 %1（原根保留为回滚撤销点）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25094"/>
+        <location filename="../src/MainWindow.cpp" line="25121"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>运行-主机在第二次确认时取消重启;阶段回滚仍然有效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25126"/>
+        <location filename="../src/MainWindow.cpp" line="25153"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>运行主机重开 由特权助手。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25131"/>
+        <location filename="../src/MainWindow.cpp" line="25158"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>运行中的主机重启没有安排;阶段性回滚及其提醒仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25897"/>
-        <location filename="../src/MainWindow.cpp" line="25975"/>
-        <location filename="../src/MainWindow.cpp" line="26423"/>
+        <location filename="../src/MainWindow.cpp" line="25924"/>
+        <location filename="../src/MainWindow.cpp" line="26002"/>
+        <location filename="../src/MainWindow.cpp" line="26450"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>在 Systems 中选择修复驱动器,然后选择其中的源文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25939"/>
-        <location filename="../src/MainWindow.cpp" line="26567"/>
+        <location filename="../src/MainWindow.cpp" line="25966"/>
+        <location filename="../src/MainWindow.cpp" line="26594"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>此范围的诊断运行仍在进行中;文件副本在运行完成后自动解锁.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26029"/>
+        <location filename="../src/MainWindow.cpp" line="26056"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>分阶段修复 → 主机目的地:%1. 没有副本 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26129"/>
+        <location filename="../src/MainWindow.cpp" line="26156"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>分阶段主机→ 修复目的地:%1. 没有副本 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26468"/>
+        <location filename="../src/MainWindow.cpp" line="26495"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>添加到修复 → 主机中转列表中的修复系统文件路径: %1. 没有副本 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26484"/>
+        <location filename="../src/MainWindow.cpp" line="26511"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>将 %1 主机文件添加到主机 → 修复中转列表 。 没有副本 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26435"/>
-        <location filename="../src/MainWindow.cpp" line="26518"/>
+        <location filename="../src/MainWindow.cpp" line="26462"/>
+        <location filename="../src/MainWindow.cpp" line="26545"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>添加到修补的系统文件夹路径 → 主机中转列表: %1. 没有副本 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26531"/>
+        <location filename="../src/MainWindow.cpp" line="26558"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>添加主机文件夹到主机 → 修复中转列表: %1. 没有副本 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26952"/>
+        <location filename="../src/MainWindow.cpp" line="26979"/>
         <source>[running…]</source>
         <translation>[运行…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26968"/>
+        <location filename="../src/MainWindow.cpp" line="26995"/>
         <source>[exit 0]</source>
         <translation>[退出]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26990"/>
+        <location filename="../src/MainWindow.cpp" line="27017"/>
         <source>[command failed]</source>
         <translation>[命令失败]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26994"/>
+        <location filename="../src/MainWindow.cpp" line="27021"/>
         <source>(no command output)</source>
         <translation>(没有命令输出)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26999"/>
+        <location filename="../src/MainWindow.cpp" line="27026"/>
         <source>%1 output</source>
         <translation>%1 输出</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27009"/>
+        <location filename="../src/MainWindow.cpp" line="27036"/>
         <source>%1 command completed: %2</source>
         <translation>%1 命令完成: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27013"/>
+        <location filename="../src/MainWindow.cpp" line="27040"/>
         <source>%1 command failed: %2</source>
         <translation>%1 命令失败: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27051"/>
+        <location filename="../src/MainWindow.cpp" line="27078"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1 接受%2的寄存器元数据更改; 用 Acquire 重试一次: Allow ReleaseInfoChange= true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27056"/>
+        <location filename="../src/MainWindow.cpp" line="27083"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>%2的%1寄存器元数据变化未被接受;原始故障站立.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27087"/>
+        <location filename="../src/MainWindow.cpp" line="27114"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>主机Shell命令未做出与诊断相关的文件系统更改;缓存的主机诊断仍然可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27088"/>
+        <location filename="../src/MainWindow.cpp" line="27115"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Chroot Shell命令未做出与诊断相关的文件系统更改;缓存的诊断仍然可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27104"/>
+        <location filename="../src/MainWindow.cpp" line="27131"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>主机Shell命令在报告文件系统更改后被取消;受影响的缓存主机诊断区段已被取消路径作废。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27105"/>
+        <location filename="../src/MainWindow.cpp" line="27132"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Chroot Shell命令在报告文件系统更改后被取消;受影响的缓存诊断区段已被取消路径作废。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27107"/>
+        <location filename="../src/MainWindow.cpp" line="27134"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>主机Shell命令在报告文件系统更改之前被取消;缓存的主机诊断仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27108"/>
+        <location filename="../src/MainWindow.cpp" line="27135"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Chroot Shell命令在报告文件系统更改之前被取消;缓存的诊断仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27161"/>
+        <location filename="../src/MainWindow.cpp" line="27188"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>开始文件复制预览( %1) 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27235"/>
+        <location filename="../src/MainWindow.cpp" line="27262"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>开始验证文件副本(%1)到%2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27306"/>
+        <location filename="../src/MainWindow.cpp" line="27333"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>在主机维护中运行运行主机诊断以填充此表.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27310"/>
+        <location filename="../src/MainWindow.cpp" line="27337"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>没有缓存诊断属于选定的目标. 先进行目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27317"/>
+        <location filename="../src/MainWindow.cpp" line="27344"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>运行只读的目标诊断以填充此表 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27338"/>
+        <location filename="../src/MainWindow.cpp" line="27365"/>
         <source>No capability evidence cached</source>
         <translation>没有能力证据缓存</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27468"/>
+        <location filename="../src/MainWindow.cpp" line="27495"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>主机能力证据从缓存的运行主机诊断中刷新出来.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31481"/>
+        <location filename="../src/MainWindow.cpp" line="31508"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>软件包“%1”已安装在运行的主机上;未更改任何软件包。能力证据已重新探测,因此“Boot能力”行反映当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31482"/>
+        <location filename="../src/MainWindow.cpp" line="31509"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>修复目标中已经安装了软件包“%1”;未更改任何软件包。能力证据已重新探测,因此“Boot能力”行反映当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27501"/>
-        <location filename="../src/MainWindow.cpp" line="27576"/>
-        <location filename="../src/MainWindow.cpp" line="27951"/>
+        <location filename="../src/MainWindow.cpp" line="27528"/>
+        <location filename="../src/MainWindow.cpp" line="27603"/>
+        <location filename="../src/MainWindow.cpp" line="27978"/>
         <source>Install</source>
         <translation>安装</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27988"/>
+        <location filename="../src/MainWindow.cpp" line="28015"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>将 %1 安装到选定的修复目标中 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27495"/>
-        <location filename="../src/MainWindow.cpp" line="27695"/>
-        <location filename="../src/MainWindow.cpp" line="27846"/>
+        <location filename="../src/MainWindow.cpp" line="27522"/>
+        <location filename="../src/MainWindow.cpp" line="27722"/>
+        <location filename="../src/MainWindow.cpp" line="27873"/>
         <source>Repair target required</source>
         <translation>需要修理的目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27499"/>
+        <location filename="../src/MainWindow.cpp" line="27526"/>
         <source>Install into repair target</source>
         <translation>安装到修理目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27500"/>
+        <location filename="../src/MainWindow.cpp" line="27527"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>通过守护的软件包后端将“%1”包安装到选定的修复目标中? 这修改了修复目标,使缓存诊断无效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27505"/>
-        <location filename="../src/MainWindow.cpp" line="27580"/>
+        <location filename="../src/MainWindow.cpp" line="27532"/>
+        <location filename="../src/MainWindow.cpp" line="27607"/>
         <source>Install %1</source>
         <translation>安装 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27516"/>
+        <location filename="../src/MainWindow.cpp" line="27543"/>
         <source>Install %1 into the repair target</source>
         <translation>将 %1 安装到修复目标中</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27533"/>
-        <location filename="../src/MainWindow.cpp" line="27546"/>
-        <location filename="../src/MainWindow.cpp" line="27608"/>
-        <location filename="../src/MainWindow.cpp" line="27621"/>
+        <location filename="../src/MainWindow.cpp" line="27560"/>
+        <location filename="../src/MainWindow.cpp" line="27573"/>
+        <location filename="../src/MainWindow.cpp" line="27635"/>
+        <location filename="../src/MainWindow.cpp" line="27648"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9246,223 +9246,223 @@ Package: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27535"/>
-        <location filename="../src/MainWindow.cpp" line="27610"/>
+        <location filename="../src/MainWindow.cpp" line="27562"/>
+        <location filename="../src/MainWindow.cpp" line="27637"/>
         <source>Install failed</source>
         <translation>安装失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27535"/>
-        <location filename="../src/MainWindow.cpp" line="27610"/>
+        <location filename="../src/MainWindow.cpp" line="27562"/>
+        <location filename="../src/MainWindow.cpp" line="27637"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>守护软件包安装失败 。 审查日志中捕获的助手输出 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28519"/>
+        <location filename="../src/MainWindow.cpp" line="28546"/>
         <source>Running Host diagnostics</source>
         <translation>运行主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28520"/>
+        <location filename="../src/MainWindow.cpp" line="28547"/>
         <source>Running Host diagnostic</source>
         <translation>运行主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28523"/>
+        <location filename="../src/MainWindow.cpp" line="28550"/>
         <source>Running Target diagnostics</source>
         <translation>运行目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28524"/>
+        <location filename="../src/MainWindow.cpp" line="28551"/>
         <source>Running Target diagnostic</source>
         <translation>目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29630"/>
-        <location filename="../src/MainWindow.cpp" line="29653"/>
-        <location filename="../src/MainWindow.cpp" line="29654"/>
-        <location filename="../src/MainWindow.cpp" line="38009"/>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
-        <location filename="../src/MainWindow.cpp" line="38397"/>
-        <location filename="../src/MainWindow.cpp" line="38410"/>
-        <location filename="../src/MainWindow.cpp" line="40204"/>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
-        <location filename="../src/MainWindow.cpp" line="40235"/>
-        <location filename="../src/MainWindow.cpp" line="40237"/>
-        <location filename="../src/MainWindow.cpp" line="40258"/>
-        <location filename="../src/MainWindow.cpp" line="40260"/>
-        <location filename="../src/MainWindow.cpp" line="40285"/>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
-        <location filename="../src/MainWindow.cpp" line="40317"/>
-        <location filename="../src/MainWindow.cpp" line="40319"/>
+        <location filename="../src/MainWindow.cpp" line="29657"/>
+        <location filename="../src/MainWindow.cpp" line="29680"/>
+        <location filename="../src/MainWindow.cpp" line="29681"/>
+        <location filename="../src/MainWindow.cpp" line="38329"/>
+        <location filename="../src/MainWindow.cpp" line="38331"/>
+        <location filename="../src/MainWindow.cpp" line="38743"/>
+        <location filename="../src/MainWindow.cpp" line="38756"/>
+        <location filename="../src/MainWindow.cpp" line="40550"/>
+        <location filename="../src/MainWindow.cpp" line="40552"/>
+        <location filename="../src/MainWindow.cpp" line="40581"/>
+        <location filename="../src/MainWindow.cpp" line="40583"/>
+        <location filename="../src/MainWindow.cpp" line="40604"/>
+        <location filename="../src/MainWindow.cpp" line="40606"/>
+        <location filename="../src/MainWindow.cpp" line="40631"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
+        <location filename="../src/MainWindow.cpp" line="40663"/>
+        <location filename="../src/MainWindow.cpp" line="40665"/>
         <source>, </source>
         <translation>, </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29735"/>
+        <location filename="../src/MainWindow.cpp" line="29762"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>缺少模块构建系统(%1):从Boot容量表安装%2包.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29766"/>
+        <location filename="../src/MainWindow.cpp" line="29793"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>缺少内核构建树:为这个内核安装匹配的%1包.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29776"/>
+        <location filename="../src/MainWindow.cpp" line="29803"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>缺少%1:从Boot容量表安装%2包.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33388"/>
+        <location filename="../src/MainWindow.cpp" line="33471"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>清除动作记录和缓存诊断?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33389"/>
+        <location filename="../src/MainWindow.cpp" line="33472"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>缓存诊断也将被清除,修复工具将被禁用,直到诊断重新生成.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33414"/>
+        <location filename="../src/MainWindow.cpp" line="33497"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>缓存诊断清除;修复工具被禁用,直到诊断再生成.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33775"/>
+        <location filename="../src/MainWindow.cpp" line="33858"/>
         <source>Rebuild akmods modules</source>
         <translation>重建akmods模块</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33787"/>
+        <location filename="../src/MainWindow.cpp" line="33870"/>
         <source>Rebuild akmods</source>
         <translation>重建 akmods 系统</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33790"/>
+        <location filename="../src/MainWindow.cpp" line="33873"/>
         <source>Rebuild AKMS</source>
         <translation>重建 AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37612"/>
-        <location filename="../src/MainWindow.cpp" line="37614"/>
-        <location filename="../src/MainWindow.cpp" line="37619"/>
-        <location filename="../src/MainWindow.cpp" line="37621"/>
-        <location filename="../src/MainWindow.cpp" line="38198"/>
-        <location filename="../src/MainWindow.cpp" line="38208"/>
-        <location filename="../src/MainWindow.cpp" line="38220"/>
-        <location filename="../src/MainWindow.cpp" line="38330"/>
-        <location filename="../src/MainWindow.cpp" line="38339"/>
+        <location filename="../src/MainWindow.cpp" line="37695"/>
+        <location filename="../src/MainWindow.cpp" line="37697"/>
+        <location filename="../src/MainWindow.cpp" line="37702"/>
+        <location filename="../src/MainWindow.cpp" line="37704"/>
+        <location filename="../src/MainWindow.cpp" line="38518"/>
+        <location filename="../src/MainWindow.cpp" line="38528"/>
+        <location filename="../src/MainWindow.cpp" line="38540"/>
+        <location filename="../src/MainWindow.cpp" line="38650"/>
+        <location filename="../src/MainWindow.cpp" line="38659"/>
         <source>Interactive tool — run individually</source>
         <translation>交互式工具——单独运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37799"/>
+        <location filename="../src/MainWindow.cpp" line="37882"/>
         <source>Running kernel: %1.</source>
         <translation>运行内核:%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37802"/>
+        <location filename="../src/MainWindow.cpp" line="37885"/>
         <source>Newest installed kernel: %1.</source>
         <translation>最新安装的内核:%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37818"/>
+        <location filename="../src/MainWindow.cpp" line="37901"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Repository 最新内核:%1(比最新安装的更新).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37822"/>
+        <location filename="../src/MainWindow.cpp" line="37905"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>没有安装已取代( 旧) 内核 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37824"/>
+        <location filename="../src/MainWindow.cpp" line="37907"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>可供移除的补核内核:%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37837"/>
+        <location filename="../src/MainWindow.cpp" line="37920"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>大约将恢复%1 MB。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37857"/>
+        <location filename="../src/MainWindow.cpp" line="37940"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>缺少头部(最新内核没有匹配头部): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37865"/>
+        <location filename="../src/MainWindow.cpp" line="37948"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>孤儿内核组件(无自有包):%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37869"/>
+        <location filename="../src/MainWindow.cpp" line="37952"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>孤儿内核建设支持(内核已走):%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37873"/>
+        <location filename="../src/MainWindow.cpp" line="37956"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>不完全的内核(安装包时没有其盘上文件):%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37958"/>
+        <location filename="../src/MainWindow.cpp" line="38278"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>删除最古老/顶级内核</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37962"/>
+        <location filename="../src/MainWindow.cpp" line="38282"/>
         <source>Remove newest kernel</source>
         <translation>删除最新的内核</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37966"/>
+        <location filename="../src/MainWindow.cpp" line="38286"/>
         <source>Remove orphaned headers</source>
         <translation>删除孤页眉</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37970"/>
+        <location filename="../src/MainWindow.cpp" line="38290"/>
         <source>Remove orphaned kernel components</source>
         <translation>删除已忽略的内核组件</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37978"/>
+        <location filename="../src/MainWindow.cpp" line="38298"/>
         <source>Install missing headers</source>
         <translation>安装缺失的信头</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37982"/>
+        <location filename="../src/MainWindow.cpp" line="38302"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Reinstall/ 完成内核</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37986"/>
+        <location filename="../src/MainWindow.cpp" line="38306"/>
         <source>Install repository-latest kernel</source>
         <translation>安装仓库内核</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38009"/>
+        <location filename="../src/MainWindow.cpp" line="38329"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>内核修复拒绝:先运行%1诊断(无缓存内核证据).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="38331"/>
         <source>Kernel repair unavailable</source>
         <translation>没有内核修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38011"/>
+        <location filename="../src/MainWindow.cpp" line="38331"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>在开始内核修复前先进行%1诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38145"/>
+        <location filename="../src/MainWindow.cpp" line="38465"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>此地图直接映射到设置 → 升级安装的软件包 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38151"/>
+        <location filename="../src/MainWindow.cpp" line="38471"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>利用检测到的%1构建系统,重建运行主机或选修系统中安装的内核的树外内核模块. 当检测到的构建系统未安装在选定的系统中时,帮助者拒绝此动作.</translation>
     </message>
@@ -9471,33 +9471,33 @@ Package: %1
         <translation type="vanished">在部分更新或快照恢复后，将根与其引导工件进行协调：验证mapper/crypttab、重建已安装内核的initramfs镜像、修复引导加载器路径并重新生成其配置，每个步骤都在此重新验证；本会话中已运行过的EFI/UKI修复会被复用，同时仍会运行mapper/crypttab验证和initramfs协调。内核和无关的引导条目绝不会被删除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38301"/>
+        <location filename="../src/MainWindow.cpp" line="38621"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Fedora BIOS目标仅重新生成dracut镜像和GRUB2配置；受保护的引导代码重装留在GRUB阶段。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38380"/>
-        <location filename="../src/MainWindow.cpp" line="38389"/>
-        <location filename="../src/MainWindow.cpp" line="38418"/>
+        <location filename="../src/MainWindow.cpp" line="38726"/>
+        <location filename="../src/MainWindow.cpp" line="38735"/>
+        <location filename="../src/MainWindow.cpp" line="38764"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 状态:无——%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38412"/>
+        <location filename="../src/MainWindow.cpp" line="38758"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 状况:没有诊断——缺失诊断:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38445"/>
+        <location filename="../src/MainWindow.cpp" line="38791"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>重建%1内核模块.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38465"/>
+        <location filename="../src/MainWindow.cpp" line="38811"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>从证据中选择内核修复动作 。</translation>
     </message>
@@ -9537,107 +9537,107 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>授权请求已运行 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20042"/>
+        <location filename="../src/MainWindow.cpp" line="20066"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
         <translation>主机维护活动;文件副本和chroot只保留目标.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26002"/>
+        <location filename="../src/MainWindow.cpp" line="26029"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>运行一个守卫的rsync干燥。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34339"/>
+        <location filename="../src/MainWindow.cpp" line="34422"/>
         <source>Entries from this window.</source>
         <translation>此窗口的条目 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37554"/>
+        <location filename="../src/MainWindow.cpp" line="37637"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>使用缓存诊断来运行选定的阶段 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38183"/>
+        <location filename="../src/MainWindow.cpp" line="38503"/>
         <source>The runlevel link is restored.</source>
         <translation>运行级别链接会被恢复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38196"/>
+        <location filename="../src/MainWindow.cpp" line="38516"/>
         <source>Repair GPU driver</source>
         <translation>修复 GPU 驱动程序</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38433"/>
+        <location filename="../src/MainWindow.cpp" line="38779"/>
         <source>Run the read-only safety preflight.</source>
         <translation>运行只读安全Preflight。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38435"/>
+        <location filename="../src/MainWindow.cpp" line="38781"/>
         <source>Check and repair the detected file systems.</source>
         <translation>检查并修复检测到的文件系统 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38437"/>
+        <location filename="../src/MainWindow.cpp" line="38783"/>
         <source>Complete interrupted package configuration.</source>
         <translation>完全中断的软件包配置 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38439"/>
+        <location filename="../src/MainWindow.cpp" line="38785"/>
         <source>Repair broken package dependencies.</source>
         <translation>修复损坏的软件包依赖性 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38441"/>
+        <location filename="../src/MainWindow.cpp" line="38787"/>
         <source>Refresh package metadata.</source>
         <translation>刷新软件包元数据 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38443"/>
+        <location filename="../src/MainWindow.cpp" line="38789"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>模拟并应用安全软件包升级.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38447"/>
+        <location filename="../src/MainWindow.cpp" line="38793"/>
         <source>Restore the graphical login manager.</source>
         <translation>恢复图形登录管理器 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38455"/>
+        <location filename="../src/MainWindow.cpp" line="38801"/>
         <source>Rebuild initramfs images.</source>
         <translation>重建initramfs图像.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38457"/>
+        <location filename="../src/MainWindow.cpp" line="38803"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>修复 EFI / UKI 启动路径 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38459"/>
+        <location filename="../src/MainWindow.cpp" line="38805"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>重新生成GRUB2配置.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38459"/>
+        <location filename="../src/MainWindow.cpp" line="38805"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>重新生成GRUB配置.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38461"/>
+        <location filename="../src/MainWindow.cpp" line="38807"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>重新生成extlinux配置.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38463"/>
+        <location filename="../src/MainWindow.cpp" line="38809"/>
         <source>Reconcile the boot stack.</source>
         <translation>协调引导栈。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38469"/>
+        <location filename="../src/MainWindow.cpp" line="38815"/>
         <source>No repair workflow is registered.</source>
         <translation>未注册修复工作流程 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38477"/>
+        <location filename="../src/MainWindow.cpp" line="38823"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>重新使用此会话的启动器修复; 映射/ crypttab 和 initramfs 仍然运行 。</translation>
     </message>
@@ -9750,7 +9750,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11742"/>
         <location filename="../src/MainWindow.cpp" line="11744"/>
         <location filename="../src/MainWindow.cpp" line="12137"/>
-        <location filename="../src/MainWindow.cpp" line="23238"/>
+        <location filename="../src/MainWindow.cpp" line="23264"/>
         <source>EFI boot entries</source>
         <translation>EFI 启动条目</translation>
     </message>
@@ -9763,15 +9763,15 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="9239"/>
         <location filename="../src/MainWindow.cpp" line="10792"/>
-        <location filename="../src/MainWindow.cpp" line="23241"/>
+        <location filename="../src/MainWindow.cpp" line="23267"/>
         <source>Snapshots</source>
         <translation>Snapshots</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9240"/>
         <location filename="../src/MainWindow.cpp" line="13975"/>
-        <location filename="../src/MainWindow.cpp" line="26741"/>
-        <location filename="../src/MainWindow.cpp" line="26785"/>
+        <location filename="../src/MainWindow.cpp" line="26768"/>
+        <location filename="../src/MainWindow.cpp" line="26812"/>
         <source>Chroot Shell</source>
         <translation>Chroot Shell</translation>
     </message>
@@ -9847,13 +9847,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9717"/>
-        <location filename="../src/MainWindow.cpp" line="35931"/>
+        <location filename="../src/MainWindow.cpp" line="36014"/>
         <source>Using Boot Bitch</source>
         <translation>使用Boot Bitch</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9720"/>
-        <location filename="../src/MainWindow.cpp" line="35954"/>
+        <location filename="../src/MainWindow.cpp" line="36037"/>
         <source>About Boot Bitch</source>
         <translation>关于Boot Bitch</translation>
     </message>
@@ -9967,7 +9967,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="15629"/>
         <location filename="../src/MainWindow.cpp" line="16220"/>
         <location filename="../src/MainWindow.cpp" line="17492"/>
-        <location filename="../src/MainWindow.cpp" line="19867"/>
+        <location filename="../src/MainWindow.cpp" line="19891"/>
         <source>Unlock</source>
         <translation>解锁</translation>
     </message>
@@ -9984,7 +9984,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9962"/>
-        <location filename="../src/MainWindow.cpp" line="20039"/>
+        <location filename="../src/MainWindow.cpp" line="20063"/>
         <source>Committed target: none</source>
         <translation>选定目标:无</translation>
     </message>
@@ -10099,17 +10099,17 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11768"/>
         <location filename="../src/MainWindow.cpp" line="13981"/>
         <location filename="../src/MainWindow.cpp" line="14129"/>
-        <location filename="../src/MainWindow.cpp" line="19981"/>
+        <location filename="../src/MainWindow.cpp" line="20005"/>
         <source>Target: none selected</source>
         <translation>目标:无</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10140"/>
-        <location filename="../src/MainWindow.cpp" line="31756"/>
-        <location filename="../src/MainWindow.cpp" line="31882"/>
-        <location filename="../src/MainWindow.cpp" line="31963"/>
-        <location filename="../src/MainWindow.cpp" line="32799"/>
-        <location filename="../src/MainWindow.cpp" line="32861"/>
+        <location filename="../src/MainWindow.cpp" line="31783"/>
+        <location filename="../src/MainWindow.cpp" line="31909"/>
+        <location filename="../src/MainWindow.cpp" line="31990"/>
+        <location filename="../src/MainWindow.cpp" line="32846"/>
+        <location filename="../src/MainWindow.cpp" line="32908"/>
         <source>Run All</source>
         <translation>全部运行</translation>
     </message>
@@ -10135,20 +10135,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10225"/>
-        <location filename="../src/MainWindow.cpp" line="28130"/>
+        <location filename="../src/MainWindow.cpp" line="28157"/>
         <source>Select a diagnostic</source>
         <translation>选择诊断</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10237"/>
-        <location filename="../src/MainWindow.cpp" line="28131"/>
+        <location filename="../src/MainWindow.cpp" line="28158"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>从列表中选择诊断.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10241"/>
-        <location filename="../src/MainWindow.cpp" line="26604"/>
-        <location filename="../src/MainWindow.cpp" line="39347"/>
+        <location filename="../src/MainWindow.cpp" line="26631"/>
+        <location filename="../src/MainWindow.cpp" line="39693"/>
         <source>Ready</source>
         <translation>准备</translation>
     </message>
@@ -10159,10 +10159,10 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10257"/>
-        <location filename="../src/MainWindow.cpp" line="28133"/>
-        <location filename="../src/MainWindow.cpp" line="28207"/>
-        <location filename="../src/MainWindow.cpp" line="28216"/>
-        <location filename="../src/MainWindow.cpp" line="28255"/>
+        <location filename="../src/MainWindow.cpp" line="28160"/>
+        <location filename="../src/MainWindow.cpp" line="28234"/>
+        <location filename="../src/MainWindow.cpp" line="28243"/>
+        <location filename="../src/MainWindow.cpp" line="28282"/>
         <source>Run Diagnostic</source>
         <translation>诊断</translation>
     </message>
@@ -10194,7 +10194,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10475"/>
-        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="37562"/>
         <source>No stages selected</source>
         <translation>未选择阶段</translation>
     </message>
@@ -10210,7 +10210,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10506"/>
-        <location filename="../src/MainWindow.cpp" line="40383"/>
+        <location filename="../src/MainWindow.cpp" line="40729"/>
         <source>Run Full Repair</source>
         <translation>完整修复</translation>
     </message>
@@ -10226,79 +10226,79 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10574"/>
-        <location filename="../src/MainWindow.cpp" line="40345"/>
-        <location filename="../src/MainWindow.cpp" line="40445"/>
-        <location filename="../src/MainWindow.cpp" line="40459"/>
+        <location filename="../src/MainWindow.cpp" line="40691"/>
+        <location filename="../src/MainWindow.cpp" line="40791"/>
+        <location filename="../src/MainWindow.cpp" line="40805"/>
         <source>Full Repair</source>
         <translation>完全修复</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10619"/>
-        <location filename="../src/MainWindow.cpp" line="38085"/>
+        <location filename="../src/MainWindow.cpp" line="38405"/>
         <source>Validate environment</source>
         <translation>验证环境</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10620"/>
-        <location filename="../src/MainWindow.cpp" line="38282"/>
-        <location filename="../src/MainWindow.cpp" line="40838"/>
-        <location filename="../src/MainWindow.cpp" line="40869"/>
+        <location filename="../src/MainWindow.cpp" line="38602"/>
+        <location filename="../src/MainWindow.cpp" line="41190"/>
+        <location filename="../src/MainWindow.cpp" line="41221"/>
         <source>File system repair</source>
         <translation>文件系统修复</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10621"/>
-        <location filename="../src/MainWindow.cpp" line="38093"/>
-        <location filename="../src/MainWindow.cpp" line="40017"/>
+        <location filename="../src/MainWindow.cpp" line="38413"/>
+        <location filename="../src/MainWindow.cpp" line="40363"/>
         <source>Complete package configuration</source>
         <translation>完整软件包配置</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10622"/>
-        <location filename="../src/MainWindow.cpp" line="38100"/>
-        <location filename="../src/MainWindow.cpp" line="40021"/>
+        <location filename="../src/MainWindow.cpp" line="38420"/>
+        <location filename="../src/MainWindow.cpp" line="40367"/>
         <source>Repair broken dependencies</source>
         <translation>修复破损的依赖关系</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10623"/>
         <location filename="../src/MainWindow.cpp" line="14741"/>
-        <location filename="../src/MainWindow.cpp" line="37385"/>
-        <location filename="../src/MainWindow.cpp" line="38111"/>
-        <location filename="../src/MainWindow.cpp" line="39190"/>
-        <location filename="../src/MainWindow.cpp" line="40025"/>
+        <location filename="../src/MainWindow.cpp" line="37468"/>
+        <location filename="../src/MainWindow.cpp" line="38431"/>
+        <location filename="../src/MainWindow.cpp" line="39536"/>
+        <location filename="../src/MainWindow.cpp" line="40371"/>
         <source>Refresh package metadata</source>
         <translation>刷新软件包元数据</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10624"/>
-        <location filename="../src/MainWindow.cpp" line="37386"/>
-        <location filename="../src/MainWindow.cpp" line="38122"/>
-        <location filename="../src/MainWindow.cpp" line="40029"/>
+        <location filename="../src/MainWindow.cpp" line="37469"/>
+        <location filename="../src/MainWindow.cpp" line="38442"/>
+        <location filename="../src/MainWindow.cpp" line="40375"/>
         <source>Upgrade installed packages</source>
         <translation>升级已安装的软件包</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10627"/>
-        <location filename="../src/MainWindow.cpp" line="38222"/>
+        <location filename="../src/MainWindow.cpp" line="38542"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10633"/>
-        <location filename="../src/MainWindow.cpp" line="38234"/>
+        <location filename="../src/MainWindow.cpp" line="38554"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI 装载机</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10635"/>
-        <location filename="../src/MainWindow.cpp" line="38275"/>
+        <location filename="../src/MainWindow.cpp" line="38595"/>
         <source>extlinux configuration</source>
         <translation>extlinux 配置</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10636"/>
-        <location filename="../src/MainWindow.cpp" line="38293"/>
+        <location filename="../src/MainWindow.cpp" line="38613"/>
         <source>Boot stack reconciliation</source>
         <translation>Boot 堆栈调节</translation>
     </message>
@@ -10309,13 +10309,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10685"/>
-        <location filename="../src/MainWindow.cpp" line="38037"/>
+        <location filename="../src/MainWindow.cpp" line="38357"/>
         <source>Select a repair tool</source>
         <translation>选择一个修复工具</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10688"/>
-        <location filename="../src/MainWindow.cpp" line="38040"/>
+        <location filename="../src/MainWindow.cpp" line="38360"/>
         <source>Run Tool</source>
         <translation>运行工具</translation>
     </message>
@@ -10337,20 +10337,20 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10446"/>
         <location filename="../src/MainWindow.cpp" line="10856"/>
-        <location filename="../src/MainWindow.cpp" line="22105"/>
-        <location filename="../src/MainWindow.cpp" line="24467"/>
-        <location filename="../src/MainWindow.cpp" line="25081"/>
-        <location filename="../src/MainWindow.cpp" line="25093"/>
-        <location filename="../src/MainWindow.cpp" line="39941"/>
+        <location filename="../src/MainWindow.cpp" line="22129"/>
+        <location filename="../src/MainWindow.cpp" line="24494"/>
+        <location filename="../src/MainWindow.cpp" line="25108"/>
+        <location filename="../src/MainWindow.cpp" line="25120"/>
+        <location filename="../src/MainWindow.cpp" line="40287"/>
         <source>Reboot Now</source>
         <translation>重启</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10448"/>
         <location filename="../src/MainWindow.cpp" line="10858"/>
-        <location filename="../src/MainWindow.cpp" line="22106"/>
-        <location filename="../src/MainWindow.cpp" line="24468"/>
-        <location filename="../src/MainWindow.cpp" line="39942"/>
+        <location filename="../src/MainWindow.cpp" line="22130"/>
+        <location filename="../src/MainWindow.cpp" line="24495"/>
+        <location filename="../src/MainWindow.cpp" line="40288"/>
         <source>Later</source>
         <translation>稍后</translation>
     </message>
@@ -10737,20 +10737,20 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13969"/>
-        <location filename="../src/MainWindow.cpp" line="26730"/>
-        <location filename="../src/MainWindow.cpp" line="26944"/>
+        <location filename="../src/MainWindow.cpp" line="26757"/>
+        <location filename="../src/MainWindow.cpp" line="26971"/>
         <source>Chroot shell</source>
         <translation>箭头壳</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14008"/>
-        <location filename="../src/MainWindow.cpp" line="26759"/>
+        <location filename="../src/MainWindow.cpp" line="26786"/>
         <source>Run Command</source>
         <translation>运行命令</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14010"/>
-        <location filename="../src/MainWindow.cpp" line="26683"/>
+        <location filename="../src/MainWindow.cpp" line="26710"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>执行选定修补系统内的命令为根 。</translation>
     </message>
@@ -10761,7 +10761,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13978"/>
-        <location filename="../src/MainWindow.cpp" line="26770"/>
+        <location filename="../src/MainWindow.cpp" line="26797"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>命令可以修改目标系统. 运行前检查每个命令 。</translation>
     </message>
@@ -10787,7 +10787,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14139"/>
-        <location filename="../src/MainWindow.cpp" line="27218"/>
+        <location filename="../src/MainWindow.cpp" line="27245"/>
         <source>Copy and Verify</source>
         <translation>复制</translation>
     </message>
@@ -10803,15 +10803,15 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14159"/>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
-        <location filename="../src/MainWindow.cpp" line="27177"/>
+        <location filename="../src/MainWindow.cpp" line="27189"/>
+        <location filename="../src/MainWindow.cpp" line="27204"/>
         <source>Host → Repair</source>
         <translation>主机 → 修复</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14160"/>
-        <location filename="../src/MainWindow.cpp" line="27162"/>
-        <location filename="../src/MainWindow.cpp" line="27177"/>
+        <location filename="../src/MainWindow.cpp" line="27189"/>
+        <location filename="../src/MainWindow.cpp" line="27204"/>
         <source>Repair → Host</source>
         <translation>修复 → 主机</translation>
     </message>
@@ -10822,13 +10822,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14186"/>
-        <location filename="../src/MainWindow.cpp" line="25906"/>
+        <location filename="../src/MainWindow.cpp" line="25933"/>
         <source>Add Files…</source>
         <translation>添加文件…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14187"/>
-        <location filename="../src/MainWindow.cpp" line="25907"/>
+        <location filename="../src/MainWindow.cpp" line="25934"/>
         <source>Add Folder…</source>
         <translation>添加文件夹…</translation>
     </message>
@@ -10844,7 +10844,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14202"/>
-        <location filename="../src/MainWindow.cpp" line="33392"/>
+        <location filename="../src/MainWindow.cpp" line="33475"/>
         <source>Clear</source>
         <translation>清除</translation>
     </message>
@@ -10895,7 +10895,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14445"/>
-        <location filename="../src/MainWindow.cpp" line="33387"/>
+        <location filename="../src/MainWindow.cpp" line="33470"/>
         <source>Clear Register</source>
         <translation>清除注册</translation>
     </message>
@@ -10911,7 +10911,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14479"/>
-        <location filename="../src/MainWindow.cpp" line="34597"/>
+        <location filename="../src/MainWindow.cpp" line="34680"/>
         <source>Delete</source>
         <translation>删除</translation>
     </message>
@@ -10977,16 +10977,16 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14481"/>
-        <location filename="../src/MainWindow.cpp" line="26210"/>
+        <location filename="../src/MainWindow.cpp" line="26237"/>
         <source>Refresh</source>
         <translation>刷新</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14485"/>
-        <location filename="../src/MainWindow.cpp" line="34480"/>
-        <location filename="../src/MainWindow.cpp" line="34491"/>
-        <location filename="../src/MainWindow.cpp" line="34521"/>
-        <location filename="../src/MainWindow.cpp" line="34555"/>
+        <location filename="../src/MainWindow.cpp" line="34563"/>
+        <location filename="../src/MainWindow.cpp" line="34574"/>
+        <location filename="../src/MainWindow.cpp" line="34604"/>
+        <location filename="../src/MainWindow.cpp" line="34638"/>
         <source>Add Note</source>
         <translation>添加注释</translation>
     </message>
@@ -11043,61 +11043,61 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="4641"/>
         <location filename="../src/MainWindow.cpp" line="14739"/>
-        <location filename="../src/MainWindow.cpp" line="37383"/>
-        <location filename="../src/MainWindow.cpp" line="40363"/>
+        <location filename="../src/MainWindow.cpp" line="37466"/>
+        <location filename="../src/MainWindow.cpp" line="40709"/>
         <source>Complete interrupted package configuration</source>
         <translation>完整中断的软件包配置</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4685"/>
         <location filename="../src/MainWindow.cpp" line="14740"/>
-        <location filename="../src/MainWindow.cpp" line="37384"/>
-        <location filename="../src/MainWindow.cpp" line="39187"/>
+        <location filename="../src/MainWindow.cpp" line="37467"/>
+        <location filename="../src/MainWindow.cpp" line="39533"/>
         <source>Repair broken package dependencies</source>
         <translation>修复损坏的软件包依赖性</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14742"/>
-        <location filename="../src/MainWindow.cpp" line="39193"/>
+        <location filename="../src/MainWindow.cpp" line="39539"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>升级安装的软件包(适应性APT模拟)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4660"/>
-        <location filename="../src/MainWindow.cpp" line="33780"/>
+        <location filename="../src/MainWindow.cpp" line="33863"/>
         <source>Rebuild DKMS modules</source>
         <translation>重建 DKMS 模块</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14745"/>
-        <location filename="../src/MainWindow.cpp" line="39201"/>
+        <location filename="../src/MainWindow.cpp" line="39547"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>恢复检测到的图形登录管理器和图形 。 目标</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14744"/>
-        <location filename="../src/MainWindow.cpp" line="37392"/>
-        <location filename="../src/MainWindow.cpp" line="39204"/>
+        <location filename="../src/MainWindow.cpp" line="37475"/>
+        <location filename="../src/MainWindow.cpp" line="39550"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>在映射/ cripttab 验证后重建 initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14746"/>
-        <location filename="../src/MainWindow.cpp" line="39181"/>
+        <location filename="../src/MainWindow.cpp" line="39527"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>修理EFI / UKI靴道(明确目标ESP修理)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14747"/>
-        <location filename="../src/MainWindow.cpp" line="37395"/>
-        <location filename="../src/MainWindow.cpp" line="39184"/>
+        <location filename="../src/MainWindow.cpp" line="37478"/>
+        <location filename="../src/MainWindow.cpp" line="39530"/>
         <source>Update GRUB configuration</source>
         <translation>更新 GRUB 配置</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14748"/>
-        <location filename="../src/MainWindow.cpp" line="37396"/>
-        <location filename="../src/MainWindow.cpp" line="39207"/>
+        <location filename="../src/MainWindow.cpp" line="37479"/>
+        <location filename="../src/MainWindow.cpp" line="39553"/>
         <source>Update extlinux configuration</source>
         <translation>更新 extlinux 配置</translation>
     </message>
@@ -11257,13 +11257,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15943"/>
-        <location filename="../src/MainWindow.cpp" line="29570"/>
+        <location filename="../src/MainWindow.cpp" line="29597"/>
         <source>default boot entry</source>
         <translation>默认启动项</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15944"/>
-        <location filename="../src/MainWindow.cpp" line="29571"/>
+        <location filename="../src/MainWindow.cpp" line="29598"/>
         <source>%1 default boot entry</source>
         <translation>%1 默认启动项</translation>
     </message>
@@ -11491,7 +11491,7 @@ Full helper output is available in Logs.</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18186"/>
-        <location filename="../src/MainWindow.cpp" line="19687"/>
+        <location filename="../src/MainWindow.cpp" line="19711"/>
         <source>another privileged operation</source>
         <translation>另一种特殊操作</translation>
     </message>
@@ -11554,7 +11554,7 @@ Full helper output is available in Logs.</source>
         <translation>特权操作超过%1安全限值,被中止. 在重试前审查输出 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18941"/>
+        <location filename="../src/MainWindow.cpp" line="18946"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
         <translation>错误: 特殊请求超过了交互即时预算; 将请求视为协议失败 。</translation>
     </message>
@@ -11564,158 +11564,158 @@ Full helper output is available in Logs.</source>
         <translation>回答(例如:y、n、Y、I、N、Z或一个字)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19236"/>
+        <location filename="../src/MainWindow.cpp" line="19241"/>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this Boot Bitch window.</source>
         <translation>保密操作成功完成. 该Boot Bitch窗口的管理员授权仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19237"/>
+        <location filename="../src/MainWindow.cpp" line="19242"/>
         <source>Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing.</source>
         <translation>私密操作因错误而停止. 署长的授权仍然有效;在关闭前审查产出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19299"/>
+        <location filename="../src/MainWindow.cpp" line="19311"/>
         <source>The privileged helper session ended unexpectedly. The next root action will require authorization again.</source>
         <translation>特权助手会议意外结束. 下一个根行动需要再次授权.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19463"/>
+        <location filename="../src/MainWindow.cpp" line="19482"/>
         <source>ERROR: Privileged request &apos;%1&apos; exceeded the %2 safety limit; the request was aborted and the unresponsive helper session was closed. The operation may not have completed.</source>
         <translation>错误: 私密请求“ %1” 超过 %2 安全限制; 请求被中止, 未响应的助手会话关闭 。 操作可能尚未完成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19749"/>
+        <location filename="../src/MainWindow.cpp" line="19773"/>
         <source>Unlock not required</source>
         <translation>不需要解锁</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19750"/>
+        <location filename="../src/MainWindow.cpp" line="19774"/>
         <source>This drive already has an unlocked Linux filesystem. Boot Bitch will reuse the existing mapper.</source>
         <translation>此驱动器已经有一个解锁的 Linux 文件系统 。 Boot Bitch将重新使用现有的映射器.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19751"/>
+        <location filename="../src/MainWindow.cpp" line="19775"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
         <translation>所选驱动器目前不包含需要打开的锁定的LUKS组件.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19758"/>
-        <location filename="../src/MainWindow.cpp" line="19781"/>
+        <location filename="../src/MainWindow.cpp" line="19782"/>
+        <location filename="../src/MainWindow.cpp" line="19805"/>
         <source>Unlock unavailable</source>
         <translation>解锁不可用</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16871"/>
-        <location filename="../src/MainWindow.cpp" line="19758"/>
-        <location filename="../src/MainWindow.cpp" line="39336"/>
-        <location filename="../src/MainWindow.cpp" line="39373"/>
+        <location filename="../src/MainWindow.cpp" line="19782"/>
+        <location filename="../src/MainWindow.cpp" line="39682"/>
+        <location filename="../src/MainWindow.cpp" line="39719"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>未找到特权的 Boot Bitch 助手 。 重建或安装此源树 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19765"/>
+        <location filename="../src/MainWindow.cpp" line="19789"/>
         <source>Unlocking %1</source>
         <translation>解锁 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19791"/>
+        <location filename="../src/MainWindow.cpp" line="19815"/>
         <source>Unlock LUKS repair target</source>
         <translation>解锁 LUKS 修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19822"/>
+        <location filename="../src/MainWindow.cpp" line="19846"/>
         <source>LUKS volume:</source>
         <translation>LUKS卷:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19842"/>
+        <location filename="../src/MainWindow.cpp" line="19866"/>
         <source>Enter the passphrase to unlock this volume.</source>
         <translation>输入解锁此卷的密码句 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19849"/>
+        <location filename="../src/MainWindow.cpp" line="19873"/>
         <source>LUKS passphrase</source>
         <translation>LUKS 密码句</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19854"/>
+        <location filename="../src/MainWindow.cpp" line="19878"/>
         <source>Administrator authorization is already active. The passphrase is sent only to cryptsetup over the privileged helper pipe and is never logged or placed on a command line.</source>
         <translation>管理员的授权已经激活 。 密码句的发送只是为了隐藏在特权助手管道上,从未被登录或放置在命令行上.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19888"/>
+        <location filename="../src/MainWindow.cpp" line="19912"/>
         <source>Passphrase required</source>
         <translation>需要密码句</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19888"/>
+        <location filename="../src/MainWindow.cpp" line="19912"/>
         <source>An empty passphrase was not submitted. Enter the LUKS passphrase or choose Cancel.</source>
         <translation>未提交空密码句 。 输入 LUKS 密码句或选择取消 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19900"/>
+        <location filename="../src/MainWindow.cpp" line="19924"/>
         <source>Unlock LUKS target</source>
         <translation>解锁LUKS目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19929"/>
+        <location filename="../src/MainWindow.cpp" line="19953"/>
         <source>Passphrase not accepted</source>
         <translation>密码句未被接受</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19930"/>
+        <location filename="../src/MainWindow.cpp" line="19954"/>
         <source>The LUKS passphrase was not accepted.</source>
         <translation>LUKS密码句未被接受.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19931"/>
+        <location filename="../src/MainWindow.cpp" line="19955"/>
         <source>Try again? Administrator authorization remains active, so only the disk passphrase will be requested again.</source>
         <translation>再试一次? 管理员的授权仍然有效, 因此将再次请求磁盘密码句 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19970"/>
+        <location filename="../src/MainWindow.cpp" line="19994"/>
         <source>Encrypted target unlocked — select or reselect the repair target</source>
         <translation>加密目标解锁——选择或重新选择修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19985"/>
-        <location filename="../src/MainWindow.cpp" line="20037"/>
+        <location filename="../src/MainWindow.cpp" line="20009"/>
+        <location filename="../src/MainWindow.cpp" line="20061"/>
         <source>Host maintenance: %1</source>
         <translation>主机维护:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19990"/>
+        <location filename="../src/MainWindow.cpp" line="20014"/>
         <source>Target: %1</source>
         <translation>目标:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19991"/>
+        <location filename="../src/MainWindow.cpp" line="20015"/>
         <source>Selected physical repair drive: %1</source>
         <translation>选定的物理修复驱动器: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20040"/>
+        <location filename="../src/MainWindow.cpp" line="20064"/>
         <source>Committed target: %1</source>
         <translation>选定目标:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20129"/>
+        <location filename="../src/MainWindow.cpp" line="20153"/>
         <source>✓ SELECTED TARGET  •  %1</source>
         <translation>✓ 选定目标• %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20333"/>
+        <location filename="../src/MainWindow.cpp" line="20357"/>
         <source>The running host root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>运行中的主机根不是Btrfs,因此Btrfs快照不可用.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20334"/>
+        <location filename="../src/MainWindow.cpp" line="20358"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>所选的Linux根不是Btrfs,因此Btrfs快照不可用.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11060"/>
-        <location filename="../src/MainWindow.cpp" line="20520"/>
+        <location filename="../src/MainWindow.cpp" line="20544"/>
         <source>Inspect the selected snapshot read-only.</source>
         <translation>检查选中的快照只读 。</translation>
     </message>
@@ -11752,13 +11752,13 @@ Full helper output is available in Logs.</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14000"/>
-        <location filename="../src/MainWindow.cpp" line="26752"/>
+        <location filename="../src/MainWindow.cpp" line="26779"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>要运行的命令, 例如: 刷新软件包元数据</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14001"/>
-        <location filename="../src/MainWindow.cpp" line="26753"/>
+        <location filename="../src/MainWindow.cpp" line="26780"/>
         <source>Command to run, for example: %1</source>
         <translation>要运行的命令, 例如 : %1</translation>
     </message>
@@ -11783,59 +11783,59 @@ Full helper output is available in Logs.</source>
         <translation>错误:私人请求“%1”是%2。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18881"/>
+        <location filename="../src/MainWindow.cpp" line="18886"/>
         <source>Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.</source>
         <translation>协议说明:一个PROMPT记录超过16384字节有效载荷捆绑并被丢弃;帮助者被空的RESWER记录回答.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19233"/>
-        <location filename="../src/MainWindow.cpp" line="19590"/>
+        <location filename="../src/MainWindow.cpp" line="19238"/>
+        <location filename="../src/MainWindow.cpp" line="19609"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
         <translation>在任何阶段出现变化之前,应您要求,特准行动被停止。 关闭前审查输出;缓存诊断仍然有效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19505"/>
+        <location filename="../src/MainWindow.cpp" line="19524"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
         <translation>&quot;%1&quot;的特权行动在您的要求下被停止. 它在任何阶段报告变化之前就流产了,所以缓存诊断仍然有效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19699"/>
+        <location filename="../src/MainWindow.cpp" line="19723"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; is waiting for the running &apos;%1&apos; to finish and will start as soon as it does.</source>
         <translation>特权请求“解锁LUKS目标”正在等待运行中的“%1”完成,完成后即会启动。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19708"/>
+        <location filename="../src/MainWindow.cpp" line="19732"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
         <translation>特权请求“解锁LUKS目标”等待了运行中的“%1”,但它未按时完成;请求已被拒绝。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19711"/>
+        <location filename="../src/MainWindow.cpp" line="19735"/>
         <source>Unlock refused: another privileged operation is still running.</source>
         <translation>解锁拒绝:另一个特权操作仍在运行.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20521"/>
+        <location filename="../src/MainWindow.cpp" line="20545"/>
         <source>Select a snapshot row first.</source>
         <translation>先选择快照行 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20530"/>
-        <location filename="../src/MainWindow.cpp" line="20543"/>
+        <location filename="../src/MainWindow.cpp" line="20554"/>
+        <location filename="../src/MainWindow.cpp" line="20567"/>
         <source>Select a valid Linux root snapshot first.</source>
         <translation>先选择一个有效的 Linux 根快照 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20766"/>
+        <location filename="../src/MainWindow.cpp" line="20790"/>
         <source>Btrfs snapshot preload for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>%1的Btrfs快照预装被推迟至运行特权操作完成;请求没有排队.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20784"/>
+        <location filename="../src/MainWindow.cpp" line="20808"/>
         <source>Loading Btrfs snapshots in the background…</source>
         <translation>在背景…中装入 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20860"/>
+        <location filename="../src/MainWindow.cpp" line="20884"/>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
@@ -11844,7 +11844,7 @@ No snapshot was loaded and the running host was not modified.</source>
 未装入快照, 运行中的主机没有修改 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20861"/>
+        <location filename="../src/MainWindow.cpp" line="20885"/>
         <source>Btrfs snapshot inventory is not applicable: the selected target filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the target was not modified.</source>
@@ -11853,47 +11853,47 @@ No snapshot was loaded and the target was not modified.</source>
 没有装入快照, 目标也没有修改 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20885"/>
+        <location filename="../src/MainWindow.cpp" line="20909"/>
         <source>Snapshot inventory unavailable</source>
         <translation>无快照库存</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20914"/>
+        <location filename="../src/MainWindow.cpp" line="20938"/>
         <source>Btrfs snapshot inventory for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>%1的Btrfs快照库存被推迟到运行的特权操作完成;请求没有排队.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20924"/>
+        <location filename="../src/MainWindow.cpp" line="20948"/>
         <source>Loading Btrfs snapshots after the running operation finishes…</source>
         <translation>运行操作完成后装入 Btrfs 快照…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20942"/>
+        <location filename="../src/MainWindow.cpp" line="20966"/>
         <source>Loading running-host Btrfs snapshots</source>
         <translation>正在装入运行中的主机 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20943"/>
+        <location filename="../src/MainWindow.cpp" line="20967"/>
         <source>Loading Btrfs snapshots</source>
         <translation>正在装入 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20968"/>
+        <location filename="../src/MainWindow.cpp" line="20992"/>
         <source>Load running-host Btrfs snapshots</source>
         <translation>装入运行中的主机 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20969"/>
+        <location filename="../src/MainWindow.cpp" line="20993"/>
         <source>Load Btrfs snapshots</source>
         <translation>装入 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21041"/>
+        <location filename="../src/MainWindow.cpp" line="21065"/>
         <source>Snapshot inventory failed. See Logs for details.</source>
         <translation>快照盘点失败 。 详情见日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21181"/>
+        <location filename="../src/MainWindow.cpp" line="21205"/>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -11902,7 +11902,7 @@ No snapshot or host file was modified.</source>
 没有修改快照或主机文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21183"/>
+        <location filename="../src/MainWindow.cpp" line="21207"/>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -11911,37 +11911,37 @@ No snapshot or target file was modified.</source>
 没有修改快照或目标文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21188"/>
+        <location filename="../src/MainWindow.cpp" line="21212"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
         <translation>在运行的主机上没有发现Snapper风格的Btrfs根快照或Boot Bitch回滚备份. 扫描是只读的。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21189"/>
+        <location filename="../src/MainWindow.cpp" line="21213"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
         <translation>在选定的目标上没有发现Snapper风格的Btrfs根快照. 扫描是只读的。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21733"/>
+        <location filename="../src/MainWindow.cpp" line="21757"/>
         <source>Inspecting running-host snapshot %1</source>
         <translation>检查运行中的主机快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21736"/>
+        <location filename="../src/MainWindow.cpp" line="21760"/>
         <source>Inspecting snapshot %1</source>
         <translation>检查快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21757"/>
+        <location filename="../src/MainWindow.cpp" line="21781"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
         <translation>检查运行中的主机 Btrfs 快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21760"/>
+        <location filename="../src/MainWindow.cpp" line="21784"/>
         <source>Inspect Btrfs snapshot %1</source>
         <translation>检查Btrfs快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21715"/>
+        <location filename="../src/MainWindow.cpp" line="21739"/>
         <source>Captured: %1
 
 %2</source>
@@ -11950,87 +11950,87 @@ No snapshot or target file was modified.</source>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22161"/>
+        <location filename="../src/MainWindow.cpp" line="22185"/>
         <source>Rolling back snapshot %1</source>
         <translation>翻回快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22185"/>
+        <location filename="../src/MainWindow.cpp" line="22210"/>
         <source>Preflight snapshot rollback %1</source>
         <translation>%1 Preflight快照回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22200"/>
+        <location filename="../src/MainWindow.cpp" line="22225"/>
         <source>Rollback preflight failed</source>
         <translation>后退Preflight失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22217"/>
+        <location filename="../src/MainWindow.cpp" line="22242"/>
         <source>Roll back to Btrfs snapshot %1</source>
         <translation>滚回Btrfs快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22385"/>
+        <location filename="../src/MainWindow.cpp" line="22410"/>
         <source>Snapshot rollback failed</source>
         <translation>快照回滚失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22385"/>
+        <location filename="../src/MainWindow.cpp" line="22410"/>
         <source>The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.</source>
         <translation>回滚未成功完成 。 在您审查 Snapshots 输出和日志之前, 不要重新启动 。 帮助者试图在切换后验证失败时自动恢复保存的@.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22625"/>
+        <location filename="../src/MainWindow.cpp" line="22651"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>运行主机快照回滚仅在主机维护中提供.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22642"/>
-        <location filename="../src/MainWindow.cpp" line="22651"/>
+        <location filename="../src/MainWindow.cpp" line="22668"/>
+        <location filename="../src/MainWindow.cpp" line="22677"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>无法启动主机快照回滚 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22645"/>
+        <location filename="../src/MainWindow.cpp" line="22671"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>运行中的主机快照回滚 有未知的能力证据。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22652"/>
-        <location filename="../src/MainWindow.cpp" line="22859"/>
-        <location filename="../src/MainWindow.cpp" line="22948"/>
-        <location filename="../src/MainWindow.cpp" line="23065"/>
+        <location filename="../src/MainWindow.cpp" line="22678"/>
+        <location filename="../src/MainWindow.cpp" line="22885"/>
+        <location filename="../src/MainWindow.cpp" line="22974"/>
+        <location filename="../src/MainWindow.cpp" line="23091"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>在主机维护中先运行运行主机诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22655"/>
+        <location filename="../src/MainWindow.cpp" line="22681"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>运行中的主机快照可以回滚 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22154"/>
-        <location filename="../src/MainWindow.cpp" line="22419"/>
-        <location filename="../src/MainWindow.cpp" line="23257"/>
+        <location filename="../src/MainWindow.cpp" line="22178"/>
+        <location filename="../src/MainWindow.cpp" line="22444"/>
+        <location filename="../src/MainWindow.cpp" line="23283"/>
         <source>Rollback already staged</source>
         <translation>已展开回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22420"/>
-        <location filename="../src/MainWindow.cpp" line="23258"/>
+        <location filename="../src/MainWindow.cpp" line="22445"/>
+        <location filename="../src/MainWindow.cpp" line="23284"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>运行主机回滚至%1已经暂存,并在下一次重启时生效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22422"/>
-        <location filename="../src/MainWindow.cpp" line="23260"/>
+        <location filename="../src/MainWindow.cpp" line="22447"/>
+        <location filename="../src/MainWindow.cpp" line="23286"/>
         <source>an earlier snapshot</source>
         <translation>较早的 Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22423"/>
-        <location filename="../src/MainWindow.cpp" line="23261"/>
-        <location filename="../src/MainWindow.cpp" line="24710"/>
+        <location filename="../src/MainWindow.cpp" line="22448"/>
+        <location filename="../src/MainWindow.cpp" line="23287"/>
+        <location filename="../src/MainWindow.cpp" line="24737"/>
         <source>snapshot %1</source>
         <translation>Snapshot %1</translation>
     </message>
@@ -12043,38 +12043,38 @@ Continue only if you intend to replace the staged rollback.</source>
 只有在您打算替换阶段回滚时才继续 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22428"/>
-        <location filename="../src/MainWindow.cpp" line="23266"/>
+        <location filename="../src/MainWindow.cpp" line="22453"/>
+        <location filename="../src/MainWindow.cpp" line="23292"/>
         <source>Replace Staged Rollback</source>
         <translation>替换分阶段滚回</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23273"/>
+        <location filename="../src/MainWindow.cpp" line="23299"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>回滚运行中的主机快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23296"/>
+        <location filename="../src/MainWindow.cpp" line="23323"/>
         <source>Preflight running-host rollback %1</source>
         <translation>%1 Preflight运行主机回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23311"/>
+        <location filename="../src/MainWindow.cpp" line="23338"/>
         <source>Host rollback preflight failed</source>
         <translation>主机回滚Preflight失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23328"/>
+        <location filename="../src/MainWindow.cpp" line="23355"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>将运行中的主机滚回拍摄 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23392"/>
+        <location filename="../src/MainWindow.cpp" line="23419"/>
         <source>Running-host rollback staged</source>
         <translation>启动主机回滚阶段</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23393"/>
+        <location filename="../src/MainWindow.cpp" line="23420"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Snapshot %1作为运行的主机的下一个根进行暂存.</translation>
     </message>
@@ -12087,13 +12087,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 使用Reboot Now立即重启,或Late继续手动运行和重启.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23494"/>
-        <location filename="../src/MainWindow.cpp" line="23496"/>
+        <location filename="../src/MainWindow.cpp" line="23521"/>
+        <location filename="../src/MainWindow.cpp" line="23523"/>
         <source>Host rollback failed</source>
         <translation>主机回滚失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23494"/>
+        <location filename="../src/MainWindow.cpp" line="23521"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12102,20 +12102,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 帮助器输出逐字携带HOST_ROLLBACK_RECOVERY和任何CRITICAL行。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23496"/>
+        <location filename="../src/MainWindow.cpp" line="23523"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>运行中的主机回滚尚未完成 。 帮助者报告保存的 @ 自动恢复; 在您审查 Snapshots 输出和日志之前不要重新启动 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25074"/>
-        <location filename="../src/MainWindow.cpp" line="25075"/>
-        <location filename="../src/MainWindow.cpp" line="25088"/>
-        <location filename="../src/MainWindow.cpp" line="25089"/>
+        <location filename="../src/MainWindow.cpp" line="25101"/>
+        <location filename="../src/MainWindow.cpp" line="25102"/>
+        <location filename="../src/MainWindow.cpp" line="25115"/>
+        <location filename="../src/MainWindow.cpp" line="25116"/>
         <source>Reboot the running host now?</source>
         <translation>现在重启运行中的主机?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25090"/>
+        <location filename="../src/MainWindow.cpp" line="25117"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12124,387 +12124,387 @@ The host reboots only after this separate confirmation.</source>
 主机仅在单独确认后才会重启。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25112"/>
+        <location filename="../src/MainWindow.cpp" line="25139"/>
         <source>Rebooting running host</source>
         <translation>重新启动运行中的主机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25117"/>
+        <location filename="../src/MainWindow.cpp" line="25144"/>
         <source>Reboot the running host</source>
         <translation>重新启动运行中的主机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25125"/>
+        <location filename="../src/MainWindow.cpp" line="25152"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>运行主机重啟排程; 主机正在重新启动 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25133"/>
-        <location filename="../src/MainWindow.cpp" line="25142"/>
+        <location filename="../src/MainWindow.cpp" line="25160"/>
+        <location filename="../src/MainWindow.cpp" line="25169"/>
         <source>Host reboot not scheduled</source>
         <translation>主机重新启动未排定</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25134"/>
+        <location filename="../src/MainWindow.cpp" line="25161"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>运行中的主机没有安排重启 。 分阶段的回滚及其提醒仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25879"/>
+        <location filename="../src/MainWindow.cpp" line="25906"/>
         <source>Repair → Host file copy</source>
         <translation>修复 → 主机文件副本</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25880"/>
+        <location filename="../src/MainWindow.cpp" line="25907"/>
         <source>Host → Repair file copy</source>
         <translation>主机 → 修复文件副本</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25884"/>
+        <location filename="../src/MainWindow.cpp" line="25911"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. 从修复的系统选择源路径</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25885"/>
+        <location filename="../src/MainWindow.cpp" line="25912"/>
         <source>2. Choose destination on this host</source>
         <translation>2. 在此主机上选择目的地</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25886"/>
+        <location filename="../src/MainWindow.cpp" line="25913"/>
         <source>Add File Path…</source>
         <translation>添加文件路径…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25887"/>
+        <location filename="../src/MainWindow.cpp" line="25914"/>
         <source>Add Folder Path…</source>
         <translation>添加文件夹路径…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25889"/>
-        <location filename="../src/MainWindow.cpp" line="25968"/>
+        <location filename="../src/MainWindow.cpp" line="25916"/>
+        <location filename="../src/MainWindow.cpp" line="25995"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>输入在已修复系统中出现的绝对文件夹路径 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25900"/>
+        <location filename="../src/MainWindow.cpp" line="25927"/>
         <source>Choose a host destination folder</source>
         <translation>选择主机目标文件夹</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14192"/>
-        <location filename="../src/MainWindow.cpp" line="25901"/>
+        <location filename="../src/MainWindow.cpp" line="25928"/>
         <source>Browse…</source>
         <translation>浏览…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25904"/>
+        <location filename="../src/MainWindow.cpp" line="25931"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. 从此主机选择源文件或文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25905"/>
+        <location filename="../src/MainWindow.cpp" line="25932"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. 在修复系统中选择目的地</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25908"/>
-        <location filename="../src/MainWindow.cpp" line="25965"/>
+        <location filename="../src/MainWindow.cpp" line="25935"/>
+        <location filename="../src/MainWindow.cpp" line="25992"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>从运行的主机中选择一个或多个源文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25909"/>
-        <location filename="../src/MainWindow.cpp" line="25969"/>
+        <location filename="../src/MainWindow.cpp" line="25936"/>
+        <location filename="../src/MainWindow.cpp" line="25996"/>
         <source>Choose a source folder from the running host.</source>
         <translation>从运行的主机中选择一个源文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25914"/>
+        <location filename="../src/MainWindow.cpp" line="25941"/>
         <source>Select a repair target first</source>
         <translation>先选择一个修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25915"/>
+        <location filename="../src/MainWindow.cpp" line="25942"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>在修复的系统内选择绝对目的路径</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25916"/>
+        <location filename="../src/MainWindow.cpp" line="25943"/>
         <source>Browse Target Folders…</source>
         <translation>浏览目标文件夹…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26023"/>
+        <location filename="../src/MainWindow.cpp" line="26050"/>
         <source>Choose host destination folder</source>
         <translation>选择主机目的文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26037"/>
-        <location filename="../src/MainWindow.cpp" line="26423"/>
+        <location filename="../src/MainWindow.cpp" line="26064"/>
+        <location filename="../src/MainWindow.cpp" line="26450"/>
         <source>Select a repair target</source>
         <translation>选择修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26037"/>
+        <location filename="../src/MainWindow.cpp" line="26064"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>在系统中选择修复驱动器,然后选择其中的目的地 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26047"/>
+        <location filename="../src/MainWindow.cpp" line="26074"/>
         <source>Select repair-system destination</source>
         <translation>选择修复系统目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26061"/>
+        <location filename="../src/MainWindow.cpp" line="26088"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>在修复的系统内选择目的文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26084"/>
+        <location filename="../src/MainWindow.cpp" line="26111"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>修复系统内的绝对路径(例如/家/用户/恢复)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26086"/>
+        <location filename="../src/MainWindow.cpp" line="26113"/>
         <source>Browse repair folders…</source>
         <translation>浏览修复文件夹…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26158"/>
-        <location filename="../src/MainWindow.cpp" line="26348"/>
+        <location filename="../src/MainWindow.cpp" line="26185"/>
+        <location filename="../src/MainWindow.cpp" line="26375"/>
         <source>Browse repaired-system folders</source>
         <translation>浏览已修复的系统文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26173"/>
+        <location filename="../src/MainWindow.cpp" line="26200"/>
         <source>Choose a folder from the repaired system</source>
         <translation>从已修复的系统选择文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26208"/>
+        <location filename="../src/MainWindow.cpp" line="26235"/>
         <source>Up</source>
         <translation>向上</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26209"/>
+        <location filename="../src/MainWindow.cpp" line="26236"/>
         <source>Open Selected</source>
         <translation>打开选中内容</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26211"/>
+        <location filename="../src/MainWindow.cpp" line="26238"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>在修复的系统中显示父文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26212"/>
+        <location filename="../src/MainWindow.cpp" line="26239"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>打开选定的修复系统文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26213"/>
+        <location filename="../src/MainWindow.cpp" line="26240"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>通过一个新只读的挂载重新装入此已修复的系统文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26220"/>
+        <location filename="../src/MainWindow.cpp" line="26247"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>只读目标视图; 没有修改文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26227"/>
+        <location filename="../src/MainWindow.cpp" line="26254"/>
         <source>Choose This Folder</source>
         <translation>选择此文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26280"/>
-        <location filename="../src/MainWindow.cpp" line="26390"/>
+        <location filename="../src/MainWindow.cpp" line="26307"/>
+        <location filename="../src/MainWindow.cpp" line="26417"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>无法读取此已修复的系统文件夹 。 查看帮助器错误的日志 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26266"/>
-        <location filename="../src/MainWindow.cpp" line="26289"/>
+        <location filename="../src/MainWindow.cpp" line="26293"/>
+        <location filename="../src/MainWindow.cpp" line="26316"/>
         <source>Current repaired-system folder: %1</source>
         <translation>当前修复的系统文件夹: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26281"/>
+        <location filename="../src/MainWindow.cpp" line="26308"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>只读目标视图; 找到 %1 子文件夹 。 没有被修改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26121"/>
-        <location filename="../src/MainWindow.cpp" line="26461"/>
-        <location filename="../src/MainWindow.cpp" line="26511"/>
+        <location filename="../src/MainWindow.cpp" line="26148"/>
+        <location filename="../src/MainWindow.cpp" line="26488"/>
+        <location filename="../src/MainWindow.cpp" line="26538"/>
         <source>Invalid repair path</source>
         <translation>无效的修复路径</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26121"/>
-        <location filename="../src/MainWindow.cpp" line="26461"/>
-        <location filename="../src/MainWindow.cpp" line="26511"/>
+        <location filename="../src/MainWindow.cpp" line="26148"/>
+        <location filename="../src/MainWindow.cpp" line="26488"/>
+        <location filename="../src/MainWindow.cpp" line="26538"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>使用修复系统内部的绝对路径. 父母指导的逃生路径不被接受.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26451"/>
+        <location filename="../src/MainWindow.cpp" line="26478"/>
         <source>Repair-system source file</source>
         <translation>修复系统源文件</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26452"/>
+        <location filename="../src/MainWindow.cpp" line="26479"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>在已修复的系统中输入绝对文件路径 :</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26475"/>
+        <location filename="../src/MainWindow.cpp" line="26502"/>
         <source>Select host files</source>
         <translation>选择主机文件</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26501"/>
+        <location filename="../src/MainWindow.cpp" line="26528"/>
         <source>Repair-system source folder</source>
         <translation>修复系统源文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26502"/>
+        <location filename="../src/MainWindow.cpp" line="26529"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>在已修复的系统中输入绝对文件夹路径 :</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26525"/>
+        <location filename="../src/MainWindow.cpp" line="26552"/>
         <source>Select host folder</source>
         <translation>选择主机文件夹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26577"/>
+        <location filename="../src/MainWindow.cpp" line="26604"/>
         <source>Add at least one source file or folder.</source>
         <translation>添加至少一个源文件或文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26581"/>
+        <location filename="../src/MainWindow.cpp" line="26608"/>
         <source>Choose a destination folder.</source>
         <translation>选择目标文件夹 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26585"/>
+        <location filename="../src/MainWindow.cpp" line="26612"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>校验的文件副本需要 rsync 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26594"/>
+        <location filename="../src/MainWindow.cpp" line="26621"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>修复 → 主机需要一个已有的,非同义链接的主机目的文件夹.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26599"/>
+        <location filename="../src/MainWindow.cpp" line="26626"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>主机→修复需要修补系统内部的特定绝对路径.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26682"/>
-        <location filename="../src/MainWindow.cpp" line="26788"/>
+        <location filename="../src/MainWindow.cpp" line="26709"/>
+        <location filename="../src/MainWindow.cpp" line="26815"/>
         <source>Execute a command on the running host as root.</source>
         <translation>执行运行中主机上的命令为根 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26730"/>
-        <location filename="../src/MainWindow.cpp" line="26944"/>
+        <location filename="../src/MainWindow.cpp" line="26757"/>
+        <location filename="../src/MainWindow.cpp" line="26971"/>
         <source>Host shell</source>
         <translation>主机壳</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26759"/>
+        <location filename="../src/MainWindow.cpp" line="26786"/>
         <source>Run on Host</source>
         <translation>在主机上运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26769"/>
+        <location filename="../src/MainWindow.cpp" line="26796"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>命令可以修改运行中的主机. 运行前检查每个命令 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26784"/>
+        <location filename="../src/MainWindow.cpp" line="26811"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26785"/>
+        <location filename="../src/MainWindow.cpp" line="26812"/>
         <source>Host Shell</source>
         <translation>主机 Shell</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9252"/>
-        <location filename="../src/MainWindow.cpp" line="26789"/>
+        <location filename="../src/MainWindow.cpp" line="26816"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>执行选定修补系统内的命令作为根 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10625"/>
-        <location filename="../src/MainWindow.cpp" line="38025"/>
-        <location filename="../src/MainWindow.cpp" line="38332"/>
+        <location filename="../src/MainWindow.cpp" line="38345"/>
+        <location filename="../src/MainWindow.cpp" line="38652"/>
         <source>Kernel repair</source>
         <translation>内核修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26829"/>
+        <location filename="../src/MainWindow.cpp" line="26856"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2由&quot;%3&quot;改为&quot;%4&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26894"/>
+        <location filename="../src/MainWindow.cpp" line="26921"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>诊断或修复还在运行中;等一下并重试命令.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26900"/>
+        <location filename="../src/MainWindow.cpp" line="26927"/>
         <source>Host shell unavailable</source>
         <translation>没有主机 shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26901"/>
+        <location filename="../src/MainWindow.cpp" line="26928"/>
         <source>Chroot shell unavailable</source>
         <translation>无法使用 Chroot shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26916"/>
+        <location filename="../src/MainWindow.cpp" line="26943"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>运行中的主机身份尚未解决; 没有发送主机 shell 命令 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26917"/>
+        <location filename="../src/MainWindow.cpp" line="26944"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>修复目标身份不完整;没有发送chroot shell命令.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26940"/>
+        <location filename="../src/MainWindow.cpp" line="26967"/>
         <source>Running host shell command</source>
         <translation>运行主机 shell 命令</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26941"/>
+        <location filename="../src/MainWindow.cpp" line="26968"/>
         <source>Running chroot shell command</source>
         <translation>运行chroot shell 命令</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27034"/>
+        <location filename="../src/MainWindow.cpp" line="27061"/>
         <source>the affected repository</source>
         <translation>受影响的存储器</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27047"/>
+        <location filename="../src/MainWindow.cpp" line="27074"/>
         <source>Repository metadata changed</source>
         <translation>仓库元数据已更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27048"/>
+        <location filename="../src/MainWindow.cpp" line="27075"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>存储器更改了其发布元数据 :
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27042"/>
+        <location filename="../src/MainWindow.cpp" line="27069"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -12515,63 +12515,63 @@ Retry command:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27050"/>
+        <location filename="../src/MainWindow.cpp" line="27077"/>
         <source>Allow and Retry</source>
         <translation>允许和重试</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27066"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>Host shell response incomplete</source>
         <translation>主机 shell 响应不完整</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27066"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>Chroot shell response incomplete</source>
         <translation>Chroot shell 响应不完整</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27066"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>特权助手没有为这个命令返回完整的响应. 请求被视为失败; 在重试前审查输出和日志 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27144"/>
         <location filename="../src/MainWindow.cpp" line="27171"/>
+        <location filename="../src/MainWindow.cpp" line="27198"/>
         <source>File Copy unavailable</source>
         <translation>无法复制文件</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27153"/>
+        <location filename="../src/MainWindow.cpp" line="27180"/>
         <source>Previewing file copy</source>
         <translation>正在预览文件副本</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27164"/>
+        <location filename="../src/MainWindow.cpp" line="27191"/>
         <source>Preview File Copy</source>
         <translation>预览文件副本</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27178"/>
+        <location filename="../src/MainWindow.cpp" line="27205"/>
         <source>Smart destination ownership</source>
         <translation>智能目的地所有权</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27201"/>
+        <location filename="../src/MainWindow.cpp" line="27228"/>
         <source>… %1 more item(s)</source>
         <translation>… %1 更多项目</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27215"/>
+        <location filename="../src/MainWindow.cpp" line="27242"/>
         <source>Confirm File Copy</source>
         <translation>确认文件复制</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27216"/>
+        <location filename="../src/MainWindow.cpp" line="27243"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1——复制并验证%2源项?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27204"/>
+        <location filename="../src/MainWindow.cpp" line="27231"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -12588,7 +12588,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27207"/>
+        <location filename="../src/MainWindow.cpp" line="27234"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -12597,7 +12597,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27209"/>
+        <location filename="../src/MainWindow.cpp" line="27236"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -12606,7 +12606,7 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27211"/>
+        <location filename="../src/MainWindow.cpp" line="27238"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -12615,247 +12615,247 @@ Sources:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27214"/>
+        <location filename="../src/MainWindow.cpp" line="27241"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync不使用 -- delete,所以不相关的目的地文件仍然保留. 第二次检查和/元数据通过和SHA-256核实复制后运行的普通文件.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27222"/>
+        <location filename="../src/MainWindow.cpp" line="27249"/>
         <source>Copying files</source>
         <translation>复制文件</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27237"/>
+        <location filename="../src/MainWindow.cpp" line="27264"/>
         <source>File Copy — %1</source>
         <translation>文件副本 — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27283"/>
+        <location filename="../src/MainWindow.cpp" line="27310"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>可用 — KF6 KAuth 链接</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27285"/>
+        <location filename="../src/MainWindow.cpp" line="27312"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>未编译——无法选择集成</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27267"/>
+        <location filename="../src/MainWindow.cpp" line="27294"/>
         <source>Available</source>
         <translation>可用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27272"/>
+        <location filename="../src/MainWindow.cpp" line="27299"/>
         <source>Missing</source>
         <translation>失踪</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28088"/>
+        <location filename="../src/MainWindow.cpp" line="28115"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>运行主机诊断需要主机维护. 在系统保护的运行主机卡上先选择输入主机维护.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28185"/>
+        <location filename="../src/MainWindow.cpp" line="28212"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>个人诊断已经改变。 请重审一切诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28206"/>
+        <location filename="../src/MainWindow.cpp" line="28233"/>
         <source>Select a repair target in Systems.</source>
         <translation>在系统中选择一个修复目标 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28234"/>
+        <location filename="../src/MainWindow.cpp" line="28261"/>
         <source>Cached: %1 result</source>
         <translation>缓存: %1 结果</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28238"/>
+        <location filename="../src/MainWindow.cpp" line="28265"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>缓存:%1——受保护的运行主机结果.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28254"/>
+        <location filename="../src/MainWindow.cpp" line="28281"/>
         <source>Re-run Diagnostic</source>
         <translation>重新运行的诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28228"/>
+        <location filename="../src/MainWindow.cpp" line="28255"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>请在上次修复或目标配置改变后重新运行此诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28242"/>
+        <location filename="../src/MainWindow.cpp" line="28269"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>可用 – 只读选中的修复系统检查; 管理员授权已经为这个Boot Bitch窗口激活 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28243"/>
+        <location filename="../src/MainWindow.cpp" line="28270"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>可用——只读选中的修复系统检查;第一个根动作将请求管理员授权.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28229"/>
+        <location filename="../src/MainWindow.cpp" line="28256"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>请在上次修复后重做这个诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28245"/>
+        <location filename="../src/MainWindow.cpp" line="28272"/>
         <source>Available — protected running host</source>
         <translation>可用——受保护的运行中主机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28580"/>
+        <location filename="../src/MainWindow.cpp" line="28607"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>在%3(%4)上开始只读的%1诊断&quot;%2&quot;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28591"/>
+        <location filename="../src/MainWindow.cpp" line="28618"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>只读 %1 诊断 &apos;%2&apos; %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5139"/>
-        <location filename="../src/MainWindow.cpp" line="28593"/>
+        <location filename="../src/MainWindow.cpp" line="28620"/>
         <source>completed</source>
         <translation>已完成</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5141"/>
-        <location filename="../src/MainWindow.cpp" line="28593"/>
+        <location filename="../src/MainWindow.cpp" line="28620"/>
         <source>failed</source>
         <translation>失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28631"/>
-        <location filename="../src/MainWindow.cpp" line="28717"/>
+        <location filename="../src/MainWindow.cpp" line="28658"/>
+        <location filename="../src/MainWindow.cpp" line="28744"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1完成退出代码0(成功).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28646"/>
-        <location filename="../src/MainWindow.cpp" line="28769"/>
+        <location filename="../src/MainWindow.cpp" line="28673"/>
+        <location filename="../src/MainWindow.cpp" line="28796"/>
         <source>Target diagnostic unavailable</source>
         <translation>没有目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28671"/>
+        <location filename="../src/MainWindow.cpp" line="28698"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>放弃只读目标诊断&quot;%1&quot;,因为主动修复目标在请求运行时有所改变.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28733"/>
-        <location filename="../src/MainWindow.cpp" line="28768"/>
+        <location filename="../src/MainWindow.cpp" line="28760"/>
+        <location filename="../src/MainWindow.cpp" line="28795"/>
         <source>Host diagnostic unavailable</source>
         <translation>没有主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29270"/>
+        <location filename="../src/MainWindow.cpp" line="29297"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>没有修复目标可以进行诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29273"/>
+        <location filename="../src/MainWindow.cpp" line="29300"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>选定的修复目标已做好诊断准备。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29278"/>
+        <location filename="../src/MainWindow.cpp" line="29305"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>运行主机诊断需要主机维护. 在系统保护的运行主机卡上先选择主机维护.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29284"/>
+        <location filename="../src/MainWindow.cpp" line="29311"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>运行的主机无法解决诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29287"/>
+        <location filename="../src/MainWindow.cpp" line="29314"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>运行的宿主已准备好进行诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29302"/>
+        <location filename="../src/MainWindow.cpp" line="29329"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>目标诊断因修复或目标改变而无效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29306"/>
+        <location filename="../src/MainWindow.cpp" line="29333"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>目标诊断部分因修复行动而失效,等待再生。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29310"/>
+        <location filename="../src/MainWindow.cpp" line="29337"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>没有缓存诊断属于选定的目标.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29314"/>
+        <location filename="../src/MainWindow.cpp" line="29341"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>对选定目标没有缓存诊断。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29321"/>
+        <location filename="../src/MainWindow.cpp" line="29348"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>运行主机诊断段因修复行动而失效,等待再生.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29325"/>
+        <location filename="../src/MainWindow.cpp" line="29352"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>没有缓存的运行主机诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29382"/>
+        <location filename="../src/MainWindow.cpp" line="29409"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>自动诊断再生在设置中禁用 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29385"/>
+        <location filename="../src/MainWindow.cpp" line="29412"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>诊断或修复工作已经开始。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29402"/>
-        <location filename="../src/MainWindow.cpp" line="32971"/>
-        <location filename="../src/MainWindow.cpp" line="32973"/>
-        <location filename="../src/MainWindow.cpp" line="33125"/>
+        <location filename="../src/MainWindow.cpp" line="29429"/>
+        <location filename="../src/MainWindow.cpp" line="33018"/>
+        <location filename="../src/MainWindow.cpp" line="33020"/>
+        <location filename="../src/MainWindow.cpp" line="33176"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>当前镜面诊断证据新鲜.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29428"/>
+        <location filename="../src/MainWindow.cpp" line="29455"/>
         <source>Unknown repair tool: %1.</source>
         <translation>未知的修复工具: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29432"/>
-        <location filename="../src/MainWindow.cpp" line="29638"/>
-        <location filename="../src/MainWindow.cpp" line="39316"/>
+        <location filename="../src/MainWindow.cpp" line="29459"/>
+        <location filename="../src/MainWindow.cpp" line="29665"/>
+        <location filename="../src/MainWindow.cpp" line="39662"/>
         <source>Select a repair target in Systems first.</source>
         <translation>首先在系统中选择一个修复目标 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22678"/>
-        <location filename="../src/MainWindow.cpp" line="22768"/>
-        <location filename="../src/MainWindow.cpp" line="22917"/>
-        <location filename="../src/MainWindow.cpp" line="22983"/>
-        <location filename="../src/MainWindow.cpp" line="29435"/>
-        <location filename="../src/MainWindow.cpp" line="29467"/>
+        <location filename="../src/MainWindow.cpp" line="22704"/>
+        <location filename="../src/MainWindow.cpp" line="22794"/>
+        <location filename="../src/MainWindow.cpp" line="22943"/>
+        <location filename="../src/MainWindow.cpp" line="23009"/>
+        <location filename="../src/MainWindow.cpp" line="29462"/>
+        <location filename="../src/MainWindow.cpp" line="29494"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>诊断证据属于另一个目标 运行选定目标的诊断。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26738"/>
+        <location filename="../src/MainWindow.cpp" line="26765"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>在运行中的主机上运行一个命令为root( 不需要sudo) 。 命令直接在活动系统中执行. 当一个命令问到一个问题时,它会在输出窗口中出现内置,并在输出下面的回答行中回答;取消(或留空答案)停止命令. 非交互式旗帜, 如 apt-get -y 升级, 仍然推荐用于无人关注的运行 。 输出保存在这个窗口和应用程序日志中 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27989"/>
+        <location filename="../src/MainWindow.cpp" line="28016"/>
         <source>Install %1 on the running host.</source>
         <translation>在运行的主机上安装 %1 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27574"/>
+        <location filename="../src/MainWindow.cpp" line="27601"/>
         <source>Install on the running host</source>
         <translation>在运行中的主机上安装</translation>
     </message>
@@ -12910,13 +12910,13 @@ Sources:
         <translation>这个循环设备带有只读的squashfs容器体积(snap-style),不是Linux安装目标. 启用设置中的“ 显示 squashfs 循环设备” 来检查 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22280"/>
+        <location filename="../src/MainWindow.cpp" line="22305"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
         <translation>快照回滚阶段。 审查输出, 然后关闭此窗口 。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10927"/>
-        <location filename="../src/MainWindow.cpp" line="22290"/>
+        <location filename="../src/MainWindow.cpp" line="22315"/>
         <source>Snapshot rollback staged</source>
         <translation>Snapshot 回滚已准备</translation>
     </message>
@@ -12992,43 +12992,43 @@ Sources:
         <translation>此条目在条件块内生成，无法单独重排。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23625"/>
-        <location filename="../src/MainWindow.cpp" line="23645"/>
+        <location filename="../src/MainWindow.cpp" line="23652"/>
+        <location filename="../src/MainWindow.cpp" line="23672"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>手动快照已创建: %1 — 快照清单正在后台重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23629"/>
+        <location filename="../src/MainWindow.cpp" line="23656"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>手动快照被创建;快照目录被重新装入背景.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23663"/>
+        <location filename="../src/MainWindow.cpp" line="23690"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>快照创建已跳过: %1 — 确认被拒绝或已过期；没有任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23701"/>
+        <location filename="../src/MainWindow.cpp" line="23728"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>快照创建已取消: %1 — 更改开始后按您的要求停止创建；受影响的缓存诊断已失效，快照清单已重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23710"/>
+        <location filename="../src/MainWindow.cpp" line="23737"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>快照创建已取消: %1 — 创建在任何更改前被取消；没有任何修改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23723"/>
+        <location filename="../src/MainWindow.cpp" line="23750"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>手动快照创建失败: %1 — 创建未完成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23731"/>
+        <location filename="../src/MainWindow.cpp" line="23758"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>手动快照创建未完成。请在日志中查看结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23940"/>
+        <location filename="../src/MainWindow.cpp" line="23967"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -13037,30 +13037,30 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23953"/>
-        <location filename="../src/MainWindow.cpp" line="24010"/>
+        <location filename="../src/MainWindow.cpp" line="23980"/>
+        <location filename="../src/MainWindow.cpp" line="24037"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>无法在重新加载的清单中识别剩余快照；请在快照列表中选择一个并点击选中检查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23954"/>
-        <location filename="../src/MainWindow.cpp" line="24011"/>
+        <location filename="../src/MainWindow.cpp" line="23981"/>
+        <location filename="../src/MainWindow.cpp" line="24038"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>剩余快照的自动检查未完成；请在快照列表中选择一个并点击选中检查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23955"/>
-        <location filename="../src/MainWindow.cpp" line="24012"/>
+        <location filename="../src/MainWindow.cpp" line="23982"/>
+        <location filename="../src/MainWindow.cpp" line="24039"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>存储中已无快照；没有可检查的快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23970"/>
+        <location filename="../src/MainWindow.cpp" line="23997"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>快照删除已跳过: %1 — 确认被拒绝或已过期；没有任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23994"/>
+        <location filename="../src/MainWindow.cpp" line="24021"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -13069,69 +13069,69 @@ Sources:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24032"/>
+        <location filename="../src/MainWindow.cpp" line="24059"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>快照删除已取消: %1 — 首次删除后按您的要求停止；受影响的缓存诊断已失效，快照清单已重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24038"/>
+        <location filename="../src/MainWindow.cpp" line="24065"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>快照删除已取消: %1 — 删除在任何更改前被取消；没有任何修改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24053"/>
+        <location filename="../src/MainWindow.cpp" line="24080"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>快照删除失败: %1 — 删除未完成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24068"/>
+        <location filename="../src/MainWindow.cpp" line="24095"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>快照删除未完成。请在日志中查看结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24080"/>
+        <location filename="../src/MainWindow.cpp" line="24107"/>
         <source>the Num Lock early-boot repair</source>
         <translation>Num Lock 早期启动修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24083"/>
+        <location filename="../src/MainWindow.cpp" line="24110"/>
         <source>the display manager switch</source>
         <translation>显示管理器切换</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24086"/>
+        <location filename="../src/MainWindow.cpp" line="24113"/>
         <source>the input-device repair</source>
         <translation>输入设备修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24089"/>
+        <location filename="../src/MainWindow.cpp" line="24116"/>
         <source>the network repair</source>
         <translation>网络修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24092"/>
+        <location filename="../src/MainWindow.cpp" line="24119"/>
         <source>the kernel repair</source>
         <translation>内核修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24095"/>
+        <location filename="../src/MainWindow.cpp" line="24122"/>
         <source>the firmware boot-entry change</source>
         <translation>固件启动项更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24098"/>
+        <location filename="../src/MainWindow.cpp" line="24125"/>
         <source>the running-host rollback</source>
         <translation>运行主机的回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24622"/>
+        <location filename="../src/MainWindow.cpp" line="24649"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>%1 修复已在启动 %2 时生效；重启提醒已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24442"/>
-        <location filename="../src/MainWindow.cpp" line="24744"/>
-        <location filename="../src/MainWindow.cpp" line="25071"/>
+        <location filename="../src/MainWindow.cpp" line="24469"/>
+        <location filename="../src/MainWindow.cpp" line="24771"/>
+        <location filename="../src/MainWindow.cpp" line="25098"/>
         <source>Reboot required for %1: %2</source>
         <translation>%1 需要重启：%2</translation>
     </message>
@@ -13156,7 +13156,7 @@ Sources:
         <translation>范围内的 btrfs 工具存在但无法执行；Btrfs 快照状态无法证实或更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21156"/>
+        <location filename="../src/MainWindow.cpp" line="21180"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13165,7 +13165,7 @@ No snapshot or host file was modified.</source>
 未修改任何快照或主机文件。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21158"/>
+        <location filename="../src/MainWindow.cpp" line="21182"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13174,7 +13174,7 @@ No snapshot or target file was modified.</source>
 未修改任何快照或目标文件。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21162"/>
+        <location filename="../src/MainWindow.cpp" line="21186"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13183,7 +13183,7 @@ No snapshot or host file was modified.</source>
 未修改任何快照或主机文件。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21164"/>
+        <location filename="../src/MainWindow.cpp" line="21188"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13192,7 +13192,7 @@ No snapshot or target file was modified.</source>
 未修改任何快照或目标文件。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21169"/>
+        <location filename="../src/MainWindow.cpp" line="21193"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13201,7 +13201,7 @@ No snapshot or host file was modified.</source>
 没有修改快照或主机文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21171"/>
+        <location filename="../src/MainWindow.cpp" line="21195"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13210,7 +13210,7 @@ No snapshot or target file was modified.</source>
 没有修改快照或目标文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21175"/>
+        <location filename="../src/MainWindow.cpp" line="21199"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13219,7 +13219,7 @@ No snapshot or host file was modified.</source>
 没有修改快照或主机文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21177"/>
+        <location filename="../src/MainWindow.cpp" line="21201"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13228,132 +13228,132 @@ No snapshot or target file was modified.</source>
 没有修改快照或目标文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21195"/>
+        <location filename="../src/MainWindow.cpp" line="21219"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
         <translation>已以只读方式装入 %1 个快照 + %2 个主目录快照 + %3 个回滚备份。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21196"/>
+        <location filename="../src/MainWindow.cpp" line="21220"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.</source>
         <translation>已以只读方式装入 %1 个快照 + %2 个主目录快照 + %3 个回滚备份（针对选定的修复目标）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21200"/>
+        <location filename="../src/MainWindow.cpp" line="21224"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
         <translation>已以只读方式装入 %1 个快照 + %2 个主目录快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21201"/>
+        <location filename="../src/MainWindow.cpp" line="21225"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.</source>
         <translation>已以只读方式装入 %1 个快照 + %2 个主目录快照（针对选定的修复目标）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21206"/>
+        <location filename="../src/MainWindow.cpp" line="21230"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
         <translation>装入了 %1快照(s) + %2回滚备份(s) 只读 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21207"/>
+        <location filename="../src/MainWindow.cpp" line="21231"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
         <translation>已装入 %1快照(s) + %2回滚备份(s) 只读用于选定修复目标 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21211"/>
+        <location filename="../src/MainWindow.cpp" line="21235"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
         <translation>装入了 %1回滚备份(s) 只读 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21212"/>
+        <location filename="../src/MainWindow.cpp" line="21236"/>
         <source>Loaded %1 rollback backup(s) read-only for the selected repair target.</source>
         <translation>已装入 %1回滚备份(s) 只读用于选定修复目标 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21610"/>
+        <location filename="../src/MainWindow.cpp" line="21634"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
         <translation>未列出任何主目录 Snapshot：%1 扫描为只读。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21615"/>
+        <location filename="../src/MainWindow.cpp" line="21639"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
         <translation>在正在运行的主机上未找到任何主目录 Snapshot。扫描为只读。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21616"/>
+        <location filename="../src/MainWindow.cpp" line="21640"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
         <translation>在选定的目标上未找到任何主目录 Snapshot。扫描为只读。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21732"/>
+        <location filename="../src/MainWindow.cpp" line="21756"/>
         <source>Inspecting running-host /home snapshot %1</source>
         <translation>正在检查运行主机的 /home 快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21735"/>
+        <location filename="../src/MainWindow.cpp" line="21759"/>
         <source>Inspecting /home snapshot %1</source>
         <translation>正在检查 /home 快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21741"/>
+        <location filename="../src/MainWindow.cpp" line="21765"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
         <translation>正在以只读方式检查运行主机的 /home Btrfs 快照 %1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21744"/>
+        <location filename="../src/MainWindow.cpp" line="21768"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
         <translation>正在以只读方式检查 /home Btrfs 快照 %1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21756"/>
+        <location filename="../src/MainWindow.cpp" line="21780"/>
         <source>Inspect running-host /home Btrfs snapshot %1</source>
         <translation>检查运行主机的 /home Btrfs 快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21759"/>
+        <location filename="../src/MainWindow.cpp" line="21783"/>
         <source>Inspect /home Btrfs snapshot %1</source>
         <translation>检查 /home Btrfs 快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22435"/>
+        <location filename="../src/MainWindow.cpp" line="22460"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>正在将 /home 回滚到快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22439"/>
+        <location filename="../src/MainWindow.cpp" line="22464"/>
         <source>Home snapshot rollback</source>
         <translation>/home 快照回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22443"/>
+        <location filename="../src/MainWindow.cpp" line="22468"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>正在准备 /home 回滚计划。计划显示在下方；确认提示在更改任何内容之前在此窗口中回答。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22456"/>
+        <location filename="../src/MainWindow.cpp" line="22482"/>
         <source>Preparing read-only /home rollback plan for home snapshot %1.</source>
         <translation>正在为 /home 快照 %1 准备只读的 /home 回滚计划。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22459"/>
+        <location filename="../src/MainWindow.cpp" line="22485"/>
         <source>Preflight /home rollback %1</source>
         <translation>/home 回滚预检 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22470"/>
+        <location filename="../src/MainWindow.cpp" line="22496"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
         <translation>/home 快照 %1 的回滚预检失败；未更改任何数据。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22472"/>
+        <location filename="../src/MainWindow.cpp" line="22498"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
         <translation>/home 回滚预检失败；未更改任何数据。检查输出后关闭此窗口。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22474"/>
+        <location filename="../src/MainWindow.cpp" line="22500"/>
         <source>Home rollback preflight failed</source>
         <translation>/home 回滚预检失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22474"/>
+        <location filename="../src/MainWindow.cpp" line="22500"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -13362,23 +13362,23 @@ Review the Logs for the outcome.</source>
 请查看日志了解结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22479"/>
+        <location filename="../src/MainWindow.cpp" line="22505"/>
         <source>Starting Btrfs /home rollback to home snapshot %1.</source>
         <translation>正在开始将 Btrfs /home 回滚到 /home 快照 %1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22486"/>
+        <location filename="../src/MainWindow.cpp" line="22512"/>
         <source>Roll back /home to snapshot %1</source>
         <translation>将 /home 回滚到快照 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22521"/>
+        <location filename="../src/MainWindow.cpp" line="22547"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
         <translation>/home 快照回滚已暂存。检查输出后关闭此窗口。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22531"/>
-        <location filename="../src/MainWindow.cpp" line="22540"/>
+        <location filename="../src/MainWindow.cpp" line="22557"/>
+        <location filename="../src/MainWindow.cpp" line="22566"/>
         <source>Home snapshot rollback staged</source>
         <translation>/home 快照回滚已暂存</translation>
     </message>
@@ -13395,7 +13395,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 可随时在快照标签页取消暂存 home 回滚（取消）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22540"/>
+        <location filename="../src/MainWindow.cpp" line="22566"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
@@ -13408,127 +13408,127 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 可随时在快照标签页取消暂存 home 回滚（取消）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22550"/>
+        <location filename="../src/MainWindow.cpp" line="22576"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>/home 快照 %1 的回滚在确认提示处被拒绝；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22552"/>
+        <location filename="../src/MainWindow.cpp" line="22578"/>
         <source>Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>/home 快照回滚已跳过——确认被拒绝或超时；未做任何更改。关闭此窗口以继续。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22570"/>
+        <location filename="../src/MainWindow.cpp" line="22596"/>
         <source>Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.</source>
         <translation>/home 快照 %1 的回滚在设置更改意图后按您的请求停止；受影响的缓存诊断已失效，/home 快照清单已重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22573"/>
+        <location filename="../src/MainWindow.cpp" line="22599"/>
         <source>Home snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>/home 快照 %1 的回滚在任何更改前被取消；未修改任何内容。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22577"/>
+        <location filename="../src/MainWindow.cpp" line="22603"/>
         <source>Home snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>/home 快照回滚已取消。检查输出后关闭此窗口。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22579"/>
+        <location filename="../src/MainWindow.cpp" line="22605"/>
         <source>Home snapshot rollback stopped at your request.</source>
         <translation>/home 快照回滚已按您的请求停止。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22580"/>
+        <location filename="../src/MainWindow.cpp" line="22606"/>
         <source>Home snapshot rollback cancelled</source>
         <translation>/home 快照回滚已取消</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22582"/>
+        <location filename="../src/MainWindow.cpp" line="22608"/>
         <source>The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>/home 回滚在更改开始后按您的请求停止；受影响的缓存诊断已失效并将自动重新生成。请检查“快照”输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22583"/>
+        <location filename="../src/MainWindow.cpp" line="22609"/>
         <source>The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>/home 回滚在任何更改前按您的请求停止。未修改任何内容；/home 快照清单和缓存诊断保持有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22605"/>
+        <location filename="../src/MainWindow.cpp" line="22631"/>
         <source>the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>/home 回滚未完成；受影响的缓存诊断已失效，/home 快照清单已重新加载。请在进行下一次修复或重启前重新生成诊断并检查操作输出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22606"/>
+        <location filename="../src/MainWindow.cpp" line="22632"/>
         <source>Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.</source>
         <translation>/home 快照 %1 的回滚未在任何更改前完成；未修改任何内容，缓存证据保持有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22608"/>
+        <location filename="../src/MainWindow.cpp" line="22634"/>
         <source>The home snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>/home 快照回滚未成功完成。检查输出后关闭此窗口。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22610"/>
+        <location filename="../src/MainWindow.cpp" line="22636"/>
         <source>Home snapshot rollback failed</source>
         <translation>/home 快照回滚失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22610"/>
+        <location filename="../src/MainWindow.cpp" line="22636"/>
         <source>The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.</source>
         <translation>/home 回滚未成功完成。在检查“快照”输出和日志之前请勿重启。切换后验证失败时，助手会尝试自动还原已保存的 /home 子卷。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22934"/>
-        <location filename="../src/MainWindow.cpp" line="22945"/>
+        <location filename="../src/MainWindow.cpp" line="22960"/>
+        <location filename="../src/MainWindow.cpp" line="22971"/>
         <source>Running-host /home snapshot rollback is unavailable.</source>
         <translation>运行主机的 /home 快照回滚不可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22935"/>
-        <location filename="../src/MainWindow.cpp" line="22946"/>
+        <location filename="../src/MainWindow.cpp" line="22961"/>
+        <location filename="../src/MainWindow.cpp" line="22972"/>
         <source>/home snapshot rollback is unavailable for the selected target.</source>
         <translation>所选目标的 /home 快照回滚不可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22938"/>
-        <location filename="../src/MainWindow.cpp" line="23057"/>
+        <location filename="../src/MainWindow.cpp" line="22964"/>
+        <location filename="../src/MainWindow.cpp" line="23083"/>
         <source>Home snapshot rollback has unknown capability evidence.</source>
         <translation>/home 快照回滚的能力证据未知。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22953"/>
+        <location filename="../src/MainWindow.cpp" line="22979"/>
         <source>Running-host /home snapshot rollback is available.</source>
         <translation>运行主机的 /home 快照回滚可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22954"/>
+        <location filename="../src/MainWindow.cpp" line="22980"/>
         <source>/home snapshot rollback is available for the selected target.</source>
         <translation>所选目标的 /home 快照回滚可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23010"/>
-        <location filename="../src/MainWindow.cpp" line="23045"/>
+        <location filename="../src/MainWindow.cpp" line="23036"/>
+        <location filename="../src/MainWindow.cpp" line="23071"/>
         <source>A manual /home snapshot can be created on the running host after the confirmation.</source>
         <translation>确认后可在运行主机上创建手动 /home 快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23011"/>
-        <location filename="../src/MainWindow.cpp" line="23046"/>
+        <location filename="../src/MainWindow.cpp" line="23037"/>
+        <location filename="../src/MainWindow.cpp" line="23072"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
         <translation>确认后可在修复目标上创建手动 /home 快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23062"/>
+        <location filename="../src/MainWindow.cpp" line="23088"/>
         <source>Running-host /home snapshot creation is unavailable.</source>
         <translation>运行主机的 /home 快照创建不可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23063"/>
+        <location filename="../src/MainWindow.cpp" line="23089"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>所选目标的 /home 快照创建不可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23394"/>
+        <location filename="../src/MainWindow.cpp" line="23421"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -13537,113 +13537,113 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 使用「立即重启」立即重启，或使用「稍后」继续工作并手动重启。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23531"/>
+        <location filename="../src/MainWindow.cpp" line="23558"/>
         <source>Creating a manual /home snapshot on the running host</source>
         <translation>正在运行主机上创建手动 /home 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23534"/>
+        <location filename="../src/MainWindow.cpp" line="23561"/>
         <source>Creating a manual /home snapshot on the repair target</source>
         <translation>正在修复目标上创建手动 /home 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23540"/>
+        <location filename="../src/MainWindow.cpp" line="23567"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host %1 (%2 /home).</source>
         <translation>正在运行主机 %1（%2 /home）上创建一个 single 类型的“Boot Bitch 手动 /home 快照”。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23545"/>
+        <location filename="../src/MainWindow.cpp" line="23572"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
         <translation>正在修复目标 %1（%2 /home）上创建一个 single 类型的“Boot Bitch 手动 /home 快照”。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23558"/>
+        <location filename="../src/MainWindow.cpp" line="23585"/>
         <source>Create a manual /home snapshot on the running host</source>
         <translation>在运行主机上创建手动 /home 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23561"/>
+        <location filename="../src/MainWindow.cpp" line="23588"/>
         <source>Create a manual /home snapshot on the repair target</source>
         <translation>在修复目标上创建手动 /home 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23623"/>
-        <location filename="../src/MainWindow.cpp" line="23643"/>
+        <location filename="../src/MainWindow.cpp" line="23650"/>
+        <location filename="../src/MainWindow.cpp" line="23670"/>
         <source>Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>已创建手动 /home 快照：%1——快照清单正在后台重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23628"/>
+        <location filename="../src/MainWindow.cpp" line="23655"/>
         <source>The manual /home snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>手动 /home 快照已创建；快照清单正在后台重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23661"/>
+        <location filename="../src/MainWindow.cpp" line="23688"/>
         <source>Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>/home 快照创建已跳过：%1——确认被拒绝或超时；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23666"/>
+        <location filename="../src/MainWindow.cpp" line="23693"/>
         <source>The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>手动 /home 快照创建在确认提示处被拒绝；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23699"/>
+        <location filename="../src/MainWindow.cpp" line="23726"/>
         <source>Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>/home 快照创建已取消：%1——更改开始后按您的请求停止；受影响的缓存诊断已失效，快照清单已重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23708"/>
+        <location filename="../src/MainWindow.cpp" line="23735"/>
         <source>Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>/home 快照创建已取消：%1——在任何更改前被取消；未修改任何内容。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23722"/>
+        <location filename="../src/MainWindow.cpp" line="23749"/>
         <source>Manual /home snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>手动 /home 快照创建失败：%1——创建未完成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23725"/>
+        <location filename="../src/MainWindow.cpp" line="23752"/>
         <source>The manual /home snapshot creation failed.</source>
         <translation>手动 /home 快照创建失败。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23730"/>
+        <location filename="../src/MainWindow.cpp" line="23757"/>
         <source>The manual /home snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>手动 /home 快照创建未完成。请查看日志了解结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23836"/>
+        <location filename="../src/MainWindow.cpp" line="23863"/>
         <source>Deleting running-host /home snapshots</source>
         <translation>正在删除运行主机的 /home 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23839"/>
+        <location filename="../src/MainWindow.cpp" line="23866"/>
         <source>Deleting /home snapshots</source>
         <translation>正在删除 /home 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23852"/>
+        <location filename="../src/MainWindow.cpp" line="23879"/>
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
         <translation>正在删除 %1 个运行主机的 /home Btrfs 快照：%2。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23857"/>
+        <location filename="../src/MainWindow.cpp" line="23884"/>
         <source>Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>正在为修复目标删除 %1 个 /home Btrfs 快照：%2。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23864"/>
+        <location filename="../src/MainWindow.cpp" line="23891"/>
         <source>Delete running-host /home Btrfs snapshots</source>
         <translation>删除运行主机的 /home Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23867"/>
+        <location filename="../src/MainWindow.cpp" line="23894"/>
         <source>Delete /home Btrfs snapshots</source>
         <translation>删除 /home Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23939"/>
+        <location filename="../src/MainWindow.cpp" line="23966"/>
         <source>Home snapshot deletion complete: %1
 
 %2</source>
@@ -13652,22 +13652,22 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23944"/>
+        <location filename="../src/MainWindow.cpp" line="23971"/>
         <source>The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>/home 快照删除已完成（%1）；快照清单正在后台重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23969"/>
+        <location filename="../src/MainWindow.cpp" line="23996"/>
         <source>Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>/home 快照删除已跳过：%1——确认被拒绝或超时；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23972"/>
+        <location filename="../src/MainWindow.cpp" line="23999"/>
         <source>The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>/home 快照删除在确认提示处被拒绝；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23993"/>
+        <location filename="../src/MainWindow.cpp" line="24020"/>
         <source>Home snapshot deletion partially completed: %1
 
 %2</source>
@@ -13676,22 +13676,22 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24000"/>
+        <location filename="../src/MainWindow.cpp" line="24027"/>
         <source>The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>/home 快照删除部分完成：%1。请在“快照”详情窗格和日志中查看每个 id 的结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24101"/>
+        <location filename="../src/MainWindow.cpp" line="24128"/>
         <source>the /home snapshot rollback</source>
         <translation>/home 快照回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24709"/>
+        <location filename="../src/MainWindow.cpp" line="24736"/>
         <source>the rolled-back snapshot</source>
         <translation>已回滚的快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24711"/>
+        <location filename="../src/MainWindow.cpp" line="24738"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.</source>
         <translation>需要重启 — 运行中的主机将在下次重启后启动 %1。当前根保留为 @rollback-before-* 撤销点。</translation>
     </message>
@@ -13700,17 +13700,17 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">/home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24799"/>
+        <location filename="../src/MainWindow.cpp" line="24826"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>在单独确认后重新启动运行中的主机；所有用户都将被注销。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24800"/>
+        <location filename="../src/MainWindow.cpp" line="24827"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>隐藏重启提醒，直到再次进入主机维护；已暂存的修复保持生效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24801"/>
+        <location filename="../src/MainWindow.cpp" line="24828"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>在窗口内确认后取消暂存的运行中主机回滚；回滚前保留的根被恢复为默认根。</translation>
     </message>
@@ -13723,7 +13723,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">/home 快照回滚已暂存——修复目标将在下次启动时把 home 快照 %1 作为 /home 启动。之前的 /home 子卷已保留为带时间戳的 /home 回滚撤销点。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25076"/>
+        <location filename="../src/MainWindow.cpp" line="25103"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -13738,32 +13738,32 @@ The host reboots only after this separate confirmation.</source>
 主机会在此次单独确认之后才重启。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25137"/>
+        <location filename="../src/MainWindow.cpp" line="25164"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>运行主机未安排重启；待处理的修复及其提醒仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25143"/>
+        <location filename="../src/MainWindow.cpp" line="25170"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>运行主机未安排重启。待处理的修复及其提醒仍然有效。%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25226"/>
+        <location filename="../src/MainWindow.cpp" line="25253"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>正在取消暂存的运行中主机回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25228"/>
+        <location filename="../src/MainWindow.cpp" line="25255"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>正在请求取消暂存的运行中主机回滚：回滚前保留的根恢复为默认根，引导栈将重新对账。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25247"/>
+        <location filename="../src/MainWindow.cpp" line="25274"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>取消暂存的运行中主机回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25301"/>
+        <location filename="../src/MainWindow.cpp" line="25328"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>已取消暂存的运行中主机回滚：回滚前保留的根再次成为默认根，重启提醒已清除，快照清单已重新加载。</translation>
     </message>
@@ -13772,10 +13772,10 @@ The host reboots only after this separate confirmation.</source>
         <translation type="vanished">已取消暂存的运行中主机回滚；下次重启将启动原始根。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25304"/>
-        <location filename="../src/MainWindow.cpp" line="25509"/>
-        <location filename="../src/MainWindow.cpp" line="25702"/>
-        <location filename="../src/MainWindow.cpp" line="25785"/>
+        <location filename="../src/MainWindow.cpp" line="25331"/>
+        <location filename="../src/MainWindow.cpp" line="25536"/>
+        <location filename="../src/MainWindow.cpp" line="25729"/>
+        <location filename="../src/MainWindow.cpp" line="25812"/>
         <source>Staged rollback cancelled</source>
         <translation>已取消暂存的回滚</translation>
     </message>
@@ -13788,44 +13788,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 回滚前保留的根已恢复为默认根，其引导栈通过了对账；下次重启将启动原始根。暂存的快照根以带时间戳的名称保留在磁盘上。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25335"/>
+        <location filename="../src/MainWindow.cpp" line="25362"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>运行中主机回滚取消在确认提示处被拒绝；暂存的回滚仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25354"/>
-        <location filename="../src/MainWindow.cpp" line="25560"/>
+        <location filename="../src/MainWindow.cpp" line="25381"/>
+        <location filename="../src/MainWindow.cpp" line="25587"/>
         <source>No staged rollback detected</source>
         <translation>未检测到暂存的回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25373"/>
+        <location filename="../src/MainWindow.cpp" line="25400"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>在更改开始后应您的要求停止了运行中主机回滚取消；已重新加载快照清单。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25376"/>
+        <location filename="../src/MainWindow.cpp" line="25403"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>在任何更改前应您的要求停止了运行中主机回滚取消；暂存的回滚仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25379"/>
+        <location filename="../src/MainWindow.cpp" line="25406"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>运行中主机回滚取消已按您的要求停止。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25395"/>
+        <location filename="../src/MainWindow.cpp" line="25422"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>无法取消暂存的运行中主机回滚；已重新加载快照清单。请在进行下一次修复或重启前查看操作输出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25397"/>
-        <location filename="../src/MainWindow.cpp" line="25603"/>
+        <location filename="../src/MainWindow.cpp" line="25424"/>
+        <location filename="../src/MainWindow.cpp" line="25630"/>
         <source>Rollback cancel failed</source>
         <translation>回滚取消失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25399"/>
+        <location filename="../src/MainWindow.cpp" line="25426"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13834,37 +13834,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 助手输出原样携带 HOST_ROLLBACK_CANCEL_RECOVERY 及所有 CRITICAL 行。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25400"/>
+        <location filename="../src/MainWindow.cpp" line="25427"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>无法取消暂存的运行中主机回滚。助手报告暂存的根已被自动重新提升；暂存的回滚仍然有效。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25441"/>
+        <location filename="../src/MainWindow.cpp" line="25468"/>
         <source>Cancelling the staged target rollback</source>
         <translation>正在取消暂存的修复目标回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25443"/>
+        <location filename="../src/MainWindow.cpp" line="25470"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>正在请求取消暂存的修复目标回滚：回滚前保留的根恢复为默认根，引导栈将重新对账。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25462"/>
+        <location filename="../src/MainWindow.cpp" line="25489"/>
         <source>Cancel the staged target rollback</source>
         <translation>取消暂存的修复目标回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25506"/>
+        <location filename="../src/MainWindow.cpp" line="25533"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>已取消暂存的修复目标回滚：回滚前保留的根再次成为默认根，快照清单已重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25508"/>
+        <location filename="../src/MainWindow.cpp" line="25535"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>已取消暂存的修复目标回滚；修复目标将在下次启动时启动原始根。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25510"/>
+        <location filename="../src/MainWindow.cpp" line="25537"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -13873,17 +13873,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 回滚前保留的根已恢复为默认根，其引导栈通过了对账；修复目标将在下次启动时启动原始根。暂存的快照根以带时间戳的名称保留在磁盘上。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25530"/>
+        <location filename="../src/MainWindow.cpp" line="25557"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>暂存的修复目标回滚已被撤销：恢复的原始根再次成为 Btrfs 默认根。未做任何更改，过时的暂存横幅已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25532"/>
+        <location filename="../src/MainWindow.cpp" line="25559"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>暂存的修复目标回滚已被撤销；过时的横幅已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25534"/>
+        <location filename="../src/MainWindow.cpp" line="25561"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -13892,17 +13892,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 没有待处理事项，也没有任何更改。过时的暂存横幅已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25543"/>
+        <location filename="../src/MainWindow.cpp" line="25570"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>修复目标回滚取消在确认提示处被拒绝；暂存的回滚仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25558"/>
+        <location filename="../src/MainWindow.cpp" line="25585"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>助手未找到可解析的暂存修复目标回滚；过时的暂存横幅已清除。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25561"/>
+        <location filename="../src/MainWindow.cpp" line="25588"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -13911,27 +13911,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 未做任何更改，过时的暂存横幅已清除。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25579"/>
+        <location filename="../src/MainWindow.cpp" line="25606"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>在更改开始后应您的要求停止了修复目标回滚取消；已重新加载快照清单。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25582"/>
+        <location filename="../src/MainWindow.cpp" line="25609"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>在任何更改前应您的要求停止了修复目标回滚取消；暂存的回滚仍然有效。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25585"/>
+        <location filename="../src/MainWindow.cpp" line="25612"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>修复目标回滚取消已按您的要求停止。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25601"/>
+        <location filename="../src/MainWindow.cpp" line="25628"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>无法取消暂存的修复目标回滚；已重新加载快照清单。请在进行下一次修复前查看操作输出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25605"/>
+        <location filename="../src/MainWindow.cpp" line="25632"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -13940,32 +13940,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 助手输出原样携带 ROLLBACK_CANCEL_RECOVERY 及所有 CRITICAL 行。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25606"/>
+        <location filename="../src/MainWindow.cpp" line="25633"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>无法取消暂存的修复目标回滚。助手报告暂存的根已被自动重新提升；暂存的回滚仍然有效。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25652"/>
+        <location filename="../src/MainWindow.cpp" line="25679"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>正在取消暂存的运行中主机 /home 回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25654"/>
+        <location filename="../src/MainWindow.cpp" line="25681"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>请求撤销暂存的运行中主机 /home 回滚：回滚前保留的 /home 子卷恢复为 /home。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25663"/>
+        <location filename="../src/MainWindow.cpp" line="25690"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>取消暂存的运行中主机 /home 回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25710"/>
+        <location filename="../src/MainWindow.cpp" line="25737"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>暂存的运行中主机 /home 回滚已被撤销；未做任何更改，暂存提醒已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25715"/>
+        <location filename="../src/MainWindow.cpp" line="25742"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>运行中主机 /home 回滚的撤销在确认提示处被拒绝；暂存仍然有效。</translation>
     </message>
@@ -13974,43 +13974,43 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation type="vanished">未检测到暂存的运行中主机 /home 回滚；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25733"/>
+        <location filename="../src/MainWindow.cpp" line="25760"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>无法取消暂存的运行中主机 /home 回滚；请在下一次修复或重启前查看操作输出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25739"/>
-        <location filename="../src/MainWindow.cpp" line="25821"/>
+        <location filename="../src/MainWindow.cpp" line="25766"/>
+        <location filename="../src/MainWindow.cpp" line="25848"/>
         <source>Home rollback cancel failed</source>
         <translation>/home 回滚取消失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25740"/>
+        <location filename="../src/MainWindow.cpp" line="25767"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>无法取消暂存的运行中主机 /home 回滚。请查看快照输出和日志；助手会尝试自动重新提升暂存的 /home 状态。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25750"/>
+        <location filename="../src/MainWindow.cpp" line="25777"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>正在取消暂存的修复目标 /home 回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25752"/>
+        <location filename="../src/MainWindow.cpp" line="25779"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>请求撤销暂存的修复目标 /home 回滚：回滚前保留的 /home 子卷恢复为 /home。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25761"/>
+        <location filename="../src/MainWindow.cpp" line="25788"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>取消暂存的修复目标 /home 回滚</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25793"/>
+        <location filename="../src/MainWindow.cpp" line="25820"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>暂存的修复目标 /home 回滚已被撤销；未做任何更改，暂存提醒已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25798"/>
+        <location filename="../src/MainWindow.cpp" line="25825"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>修复目标 /home 回滚的撤销在确认提示处被拒绝；暂存仍然有效。</translation>
     </message>
@@ -14019,12 +14019,12 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
         <translation type="vanished">未检测到暂存的修复目标 /home 回滚；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25814"/>
+        <location filename="../src/MainWindow.cpp" line="25841"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>无法取消暂存的修复目标 /home 回滚；请在下一次修复或重启前查看操作输出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25823"/>
+        <location filename="../src/MainWindow.cpp" line="25850"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14033,937 +14033,937 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 助手输出原样携带 HOME_ROLLBACK_CANCEL_RECOVERY 及所有 CRITICAL 行。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25824"/>
+        <location filename="../src/MainWindow.cpp" line="25851"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>无法取消暂存的修复目标 /home 回滚。助手报告暂存的 /home 状态已被自动重新提升；暂存的回滚仍然有效。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26071"/>
+        <location filename="../src/MainWindow.cpp" line="26098"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>通过临时只读挂载浏览已修复系统的文件夹。浏览不会写入任何内容，每次复制都会在写入前重新校验所选路径。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26087"/>
+        <location filename="../src/MainWindow.cpp" line="26114"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>打开只读文件夹视图；浏览器关闭时释放挂载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26183"/>
+        <location filename="../src/MainWindow.cpp" line="26210"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>所选修复文件系统在整个浏览会话期间以只读方式挂载。浏览器关闭时释放挂载；主机文件系统永远不会被用作文件夹树。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26984"/>
+        <location filename="../src/MainWindow.cpp" line="27011"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[退出%1——下降;无变化]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26985"/>
+        <location filename="../src/MainWindow.cpp" line="27012"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[退出%1——失败;没有任何变化]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26987"/>
+        <location filename="../src/MainWindow.cpp" line="27014"/>
         <source>[declined; nothing was changed]</source>
         <translation>[删除;无改动]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26988"/>
+        <location filename="../src/MainWindow.cpp" line="27015"/>
         <source>[failed; nothing was changed]</source>
         <translation>[失败;没有任何变化]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27011"/>
+        <location filename="../src/MainWindow.cpp" line="27038"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>%1 命令在交互提示中被拒绝; 无更改: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27469"/>
+        <location filename="../src/MainWindow.cpp" line="27496"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>已根据缓存的目标系统诊断刷新目标系统能力证据。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27575"/>
+        <location filename="../src/MainWindow.cpp" line="27602"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>通过守护的包后端在运行的主机上安装“ %1” 包 ? 这修改了运行中的主机,使缓存的运行中的主机诊断无效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27591"/>
+        <location filename="../src/MainWindow.cpp" line="27618"/>
         <source>Install %1 on the running host</source>
         <translation>在运行的主机上安装 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27807"/>
-        <location filename="../src/MainWindow.cpp" line="27849"/>
+        <location filename="../src/MainWindow.cpp" line="27834"/>
+        <location filename="../src/MainWindow.cpp" line="27876"/>
         <source>Enable /home snapshot configuration</source>
         <translation>启用 /home 快照配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27811"/>
+        <location filename="../src/MainWindow.cpp" line="27838"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>启用运行中的主机的 /home 快照配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27822"/>
-        <location filename="../src/MainWindow.cpp" line="27833"/>
-        <location filename="../src/MainWindow.cpp" line="27864"/>
-        <location filename="../src/MainWindow.cpp" line="27875"/>
+        <location filename="../src/MainWindow.cpp" line="27849"/>
+        <location filename="../src/MainWindow.cpp" line="27860"/>
+        <location filename="../src/MainWindow.cpp" line="27891"/>
+        <location filename="../src/MainWindow.cpp" line="27902"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>启用 /home 快照配置输出
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27824"/>
-        <location filename="../src/MainWindow.cpp" line="27866"/>
+        <location filename="../src/MainWindow.cpp" line="27851"/>
+        <location filename="../src/MainWindow.cpp" line="27893"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>启用 /home 快照配置失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27825"/>
-        <location filename="../src/MainWindow.cpp" line="27867"/>
+        <location filename="../src/MainWindow.cpp" line="27852"/>
+        <location filename="../src/MainWindow.cpp" line="27894"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>受保护的 /home 快照配置创建失败。请在日志中查看捕获的助手输出。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27853"/>
+        <location filename="../src/MainWindow.cpp" line="27880"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>启用修复目标的 /home 快照配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27901"/>
+        <location filename="../src/MainWindow.cpp" line="27928"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>/home 快照配置被拒绝；运行中的主机上没有任何变化。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27902"/>
+        <location filename="../src/MainWindow.cpp" line="27929"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>/home 快照配置被拒绝；修复目标没有任何变化。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27908"/>
+        <location filename="../src/MainWindow.cpp" line="27935"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper /home 配置已经在运行的主机上存在；没有更改。能力证据被重新探测，因此“Boot能力”行反映了当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27909"/>
+        <location filename="../src/MainWindow.cpp" line="27936"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper /home 配置已经在修复目标中存在；没有更改。能力证据被重新探测，因此“Boot能力”行反映了当前状态。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27954"/>
+        <location filename="../src/MainWindow.cpp" line="27981"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>创建 Snapper 初始快照配置和选定修复目标的第一个快照 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27955"/>
+        <location filename="../src/MainWindow.cpp" line="27982"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>在运行的主机上创建初始的Snapper快照配置和第一个快照.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27962"/>
+        <location filename="../src/MainWindow.cpp" line="27989"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>创建初始的 Snapper /home 快照配置、存储（位于 /home 之外）和选定修复目标的第一个快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27963"/>
+        <location filename="../src/MainWindow.cpp" line="27990"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>在运行的主机上创建初始的 Snapper /home 快照配置、存储（位于 /home 之外）和第一个快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27969"/>
+        <location filename="../src/MainWindow.cpp" line="27996"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>在修复目标中安装缺失的Snapper先决条件,然后创建初始快照配置和第一个快照.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27970"/>
+        <location filename="../src/MainWindow.cpp" line="27997"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>在运行的主机上安装缺失的Snapper先决条件,然后创建初始快照配置和第一个快照.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27976"/>
+        <location filename="../src/MainWindow.cpp" line="28003"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>在修复目标中安装缺失的 Snapper 先决条件，然后创建初始的 /home 快照配置、存储（位于 /home 之外）和第一个快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27977"/>
+        <location filename="../src/MainWindow.cpp" line="28004"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>在运行的主机上安装缺失的 Snapper 先决条件，然后创建初始的 /home 快照配置、存储（位于 /home 之外）和第一个快照。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27982"/>
+        <location filename="../src/MainWindow.cpp" line="28009"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>在运行的主机上安装 %1(运行文件系统检查工具的恢复环境).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28261"/>
+        <location filename="../src/MainWindow.cpp" line="28288"/>
         <source>Run diagnostic — %1</source>
         <translation>进行诊断——%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28577"/>
-        <location filename="../src/MainWindow.cpp" line="28589"/>
+        <location filename="../src/MainWindow.cpp" line="28604"/>
+        <location filename="../src/MainWindow.cpp" line="28616"/>
         <source>target</source>
         <translation>目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29218"/>
-        <location filename="../src/MainWindow.cpp" line="30907"/>
-        <location filename="../src/MainWindow.cpp" line="31195"/>
+        <location filename="../src/MainWindow.cpp" line="29245"/>
+        <location filename="../src/MainWindow.cpp" line="30934"/>
+        <location filename="../src/MainWindow.cpp" line="31222"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>显示引导流程：受影响的诊断部分已就地重新生成（%1）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29222"/>
-        <location filename="../src/MainWindow.cpp" line="30909"/>
-        <location filename="../src/MainWindow.cpp" line="31197"/>
+        <location filename="../src/MainWindow.cpp" line="29249"/>
+        <location filename="../src/MainWindow.cpp" line="30936"/>
+        <location filename="../src/MainWindow.cpp" line="31224"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>交互式修复会话:受影响的诊断部分已就地重新生成(%1)。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29443"/>
+        <location filename="../src/MainWindow.cpp" line="29470"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>目标状态在上次诊断或修复行动后发生了变化。 请在开始再次修复前再生诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29447"/>
-        <location filename="../src/MainWindow.cpp" line="29486"/>
+        <location filename="../src/MainWindow.cpp" line="29474"/>
+        <location filename="../src/MainWindow.cpp" line="29513"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>修补工具%1在选定范围的缓存诊断中可用.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29538"/>
+        <location filename="../src/MainWindow.cpp" line="29565"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>未识别运行主机默认进入能力证据:%1. 再次运行运行主机诊断,如果帮助器格式改变,则更新Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29544"/>
+        <location filename="../src/MainWindow.cpp" line="29571"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>运行中的主机已核实的默认启动项可以恢复或推广.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29550"/>
+        <location filename="../src/MainWindow.cpp" line="29577"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>缓存的运行主机诊断无法决定主机默认条目是否可以恢复. 重新生成主机维护中的运行主机诊断,如果帮助器格式改变,则更新Boot Bitch.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29551"/>
+        <location filename="../src/MainWindow.cpp" line="29578"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>没有缓存运行中的主机默认输入能力证据 。 在主机维护中运行只读的运行主机诊断,然后使用 Make Default 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29596"/>
+        <location filename="../src/MainWindow.cpp" line="29623"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>完成诊断后的背景更新仍在完成中;这一修复在瞬间自动解锁。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29610"/>
-        <location filename="../src/MainWindow.cpp" line="38390"/>
+        <location filename="../src/MainWindow.cpp" line="29637"/>
+        <location filename="../src/MainWindow.cpp" line="38736"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>这个范围的诊断运行仍在进行中;这一修复在运行完成后会自动解锁.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29630"/>
+        <location filename="../src/MainWindow.cpp" line="29657"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>在启动此维护动作之前, 为受保护的运行主机运行 %1 诊断 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29633"/>
+        <location filename="../src/MainWindow.cpp" line="29660"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>此维护动作所需的只读运行主机诊断被缓存 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29642"/>
+        <location filename="../src/MainWindow.cpp" line="29669"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>在开始修复前运行选中的目标诊断 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29653"/>
+        <location filename="../src/MainWindow.cpp" line="29680"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>目标状态在上次诊断或修复行动后发生了变化。 在开始修复前先为这个目标进行%1诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29654"/>
+        <location filename="../src/MainWindow.cpp" line="29681"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>在开始修复前先为这个目标进行%1诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29657"/>
+        <location filename="../src/MainWindow.cpp" line="29684"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>此修复工具所需的只读诊断证据被缓存 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30388"/>
+        <location filename="../src/MainWindow.cpp" line="30415"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>软件包元数据已刷新——已应用更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30389"/>
+        <location filename="../src/MainWindow.cpp" line="30416"/>
         <source>package metadata already current — no changes</source>
         <translation>已存在的软件包元数据——无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30390"/>
+        <location filename="../src/MainWindow.cpp" line="30417"/>
         <source>package metadata refresh failed</source>
         <translation>软件包元数据刷新失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30391"/>
+        <location filename="../src/MainWindow.cpp" line="30418"/>
         <source>package metadata refresh not checked</source>
         <translation>未检查的软件包元数据刷新</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30392"/>
+        <location filename="../src/MainWindow.cpp" line="30419"/>
         <source>package metadata refresh did not run</source>
         <translation>软件包元数据更新未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30394"/>
+        <location filename="../src/MainWindow.cpp" line="30421"/>
         <source>package configuration completed — changes were applied</source>
         <translation>软件包配置完成——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30395"/>
+        <location filename="../src/MainWindow.cpp" line="30422"/>
         <source>nothing to configure</source>
         <translation>无配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30396"/>
+        <location filename="../src/MainWindow.cpp" line="30423"/>
         <source>package configuration failed</source>
         <translation>软件包配置失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30397"/>
+        <location filename="../src/MainWindow.cpp" line="30424"/>
         <source>package configuration not checked</source>
         <translation>未检查软件包配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30398"/>
+        <location filename="../src/MainWindow.cpp" line="30425"/>
         <source>package configuration did not run</source>
         <translation>软件包配置未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30400"/>
+        <location filename="../src/MainWindow.cpp" line="30427"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>破损的依赖性得到修复——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30401"/>
+        <location filename="../src/MainWindow.cpp" line="30428"/>
         <source>no broken dependencies</source>
         <translation>没有中断的依赖关系</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30402"/>
+        <location filename="../src/MainWindow.cpp" line="30429"/>
         <source>broken dependency repair failed</source>
         <translation>中断依赖性修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30403"/>
+        <location filename="../src/MainWindow.cpp" line="30430"/>
         <source>broken dependency repair not checked</source>
         <translation>未检查断绝的依赖性修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30404"/>
+        <location filename="../src/MainWindow.cpp" line="30431"/>
         <source>broken dependency repair did not run</source>
         <translation>未运行中断的依赖性修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30406"/>
+        <location filename="../src/MainWindow.cpp" line="30433"/>
         <source>packages upgraded — changes were applied</source>
         <translation>软件包升级——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30407"/>
+        <location filename="../src/MainWindow.cpp" line="30434"/>
         <source>no packages to upgrade</source>
         <translation>没有要升级的软件包</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30408"/>
+        <location filename="../src/MainWindow.cpp" line="30435"/>
         <source>package upgrade failed</source>
         <translation>软件包升级失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30409"/>
+        <location filename="../src/MainWindow.cpp" line="30436"/>
         <source>package upgrade not checked</source>
         <translation>软件包升级未检查</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30410"/>
+        <location filename="../src/MainWindow.cpp" line="30437"/>
         <source>package upgrade did not run</source>
         <translation>软件包升级未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30412"/>
+        <location filename="../src/MainWindow.cpp" line="30439"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>重建DKMS模块——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30413"/>
+        <location filename="../src/MainWindow.cpp" line="30440"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS 模块已经存在——无变化</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30414"/>
+        <location filename="../src/MainWindow.cpp" line="30441"/>
         <source>DKMS rebuild failed</source>
         <translation>DKMS 重建失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30415"/>
+        <location filename="../src/MainWindow.cpp" line="30442"/>
         <source>DKMS rebuild not checked</source>
         <translation>未检查 DKMS 重建</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30416"/>
+        <location filename="../src/MainWindow.cpp" line="30443"/>
         <source>DKMS rebuild did not run</source>
         <translation>DKMS 重建未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30418"/>
+        <location filename="../src/MainWindow.cpp" line="30445"/>
         <source>display manager repaired — changes were applied</source>
         <translation>显示管理器已修复——已应用更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30419"/>
+        <location filename="../src/MainWindow.cpp" line="30446"/>
         <source>display manager already correct — no changes</source>
         <translation>显示管理器已经正确——没有更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30420"/>
+        <location filename="../src/MainWindow.cpp" line="30447"/>
         <source>display manager repair failed</source>
         <translation>显示管理器修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30421"/>
+        <location filename="../src/MainWindow.cpp" line="30448"/>
         <source>display manager repair not checked</source>
         <translation>未检查显示管理器修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30422"/>
+        <location filename="../src/MainWindow.cpp" line="30449"/>
         <source>display manager repair did not run</source>
         <translation>显示管理器修复未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30424"/>
+        <location filename="../src/MainWindow.cpp" line="30451"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs 重建——图像再生成</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30425"/>
+        <location filename="../src/MainWindow.cpp" line="30452"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs 已存在, 无变化</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30426"/>
+        <location filename="../src/MainWindow.cpp" line="30453"/>
         <source>initramfs rebuild failed</source>
         <translation>initramfs 重建失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30427"/>
+        <location filename="../src/MainWindow.cpp" line="30454"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs 重建未选中</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30428"/>
+        <location filename="../src/MainWindow.cpp" line="30455"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs 重建没有运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30430"/>
+        <location filename="../src/MainWindow.cpp" line="30457"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI 启动路径修复——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30431"/>
+        <location filename="../src/MainWindow.cpp" line="30458"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI 启动路径已经正确 — 无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30432"/>
+        <location filename="../src/MainWindow.cpp" line="30459"/>
         <source>EFI boot path repair failed</source>
         <translation>EFI 启动路径修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30433"/>
+        <location filename="../src/MainWindow.cpp" line="30460"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI 启动路径修复未检查</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30434"/>
+        <location filename="../src/MainWindow.cpp" line="30461"/>
         <source>EFI boot path repair did not run</source>
         <translation>EFI 启动路径修复未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30436"/>
+        <location filename="../src/MainWindow.cpp" line="30463"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>重新生成GRUB配置——应用了更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30437"/>
+        <location filename="../src/MainWindow.cpp" line="30464"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>GRUB 配置已经存在 —— 无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30438"/>
+        <location filename="../src/MainWindow.cpp" line="30465"/>
         <source>GRUB regeneration failed</source>
         <translation>GRUB 重生失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30439"/>
+        <location filename="../src/MainWindow.cpp" line="30466"/>
         <source>GRUB regeneration not checked</source>
         <translation>GRUB 重生未检查</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30440"/>
+        <location filename="../src/MainWindow.cpp" line="30467"/>
         <source>GRUB regeneration did not run</source>
         <translation>GRUB 再生没有运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30442"/>
+        <location filename="../src/MainWindow.cpp" line="30469"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>extlinux配置重新生成——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30443"/>
+        <location filename="../src/MainWindow.cpp" line="30470"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>extlinux 配置已经存在, 没有变化</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30444"/>
+        <location filename="../src/MainWindow.cpp" line="30471"/>
         <source>extlinux regeneration failed</source>
         <translation>extlinux 重生失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30445"/>
+        <location filename="../src/MainWindow.cpp" line="30472"/>
         <source>extlinux regeneration not checked</source>
         <translation>未检查 extlinux 重生</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30446"/>
+        <location filename="../src/MainWindow.cpp" line="30473"/>
         <source>extlinux regeneration did not run</source>
         <translation>extlinux 重生没有运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30448"/>
+        <location filename="../src/MainWindow.cpp" line="30475"/>
         <source>file system repaired — changes were applied</source>
         <translation>文件系统已修复——已应用更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30449"/>
+        <location filename="../src/MainWindow.cpp" line="30476"/>
         <source>no file system errors found — no changes</source>
         <translation>没有找到文件系统错误——没有更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30450"/>
+        <location filename="../src/MainWindow.cpp" line="30477"/>
         <source>file system repair failed</source>
         <translation>文件系统修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30451"/>
+        <location filename="../src/MainWindow.cpp" line="30478"/>
         <source>not all filesystems were checked</source>
         <translation>并非所有文件系统都被检查</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30452"/>
+        <location filename="../src/MainWindow.cpp" line="30479"/>
         <source>file system repair did not run</source>
         <translation>文件系统修复未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30454"/>
+        <location filename="../src/MainWindow.cpp" line="30481"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>调节启动堆栈——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30455"/>
+        <location filename="../src/MainWindow.cpp" line="30482"/>
         <source>boot stack already current — no changes</source>
         <translation>启动堆栈已当前——无变化</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30456"/>
+        <location filename="../src/MainWindow.cpp" line="30483"/>
         <source>boot stack repair failed</source>
         <translation>启动堆栈修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30457"/>
+        <location filename="../src/MainWindow.cpp" line="30484"/>
         <source>boot stack not checked</source>
         <translation>未检查启动堆栈</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30458"/>
+        <location filename="../src/MainWindow.cpp" line="30485"/>
         <source>boot stack repair did not run</source>
         <translation>启动堆栈修复未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30460"/>
+        <location filename="../src/MainWindow.cpp" line="30487"/>
         <source>validation completed — changes were applied</source>
         <translation>审定工作完成——进行了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30461"/>
+        <location filename="../src/MainWindow.cpp" line="30488"/>
         <source>validation is read-only — no changes</source>
         <translation>校验为只读——无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30462"/>
+        <location filename="../src/MainWindow.cpp" line="30489"/>
         <source>validation failed</source>
         <translation>验证失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30463"/>
+        <location filename="../src/MainWindow.cpp" line="30490"/>
         <source>validation not checked</source>
         <translation>未检查验证</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30464"/>
+        <location filename="../src/MainWindow.cpp" line="30491"/>
         <source>validation did not run</source>
         <translation>校验未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30466"/>
+        <location filename="../src/MainWindow.cpp" line="30493"/>
         <source>host boot default updated — changes were applied</source>
         <translation>更新主机启动默认值——应用了更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30467"/>
+        <location filename="../src/MainWindow.cpp" line="30494"/>
         <source>host boot default already correct — no changes</source>
         <translation>主机启动默认值已正确 —— 无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30468"/>
+        <location filename="../src/MainWindow.cpp" line="30495"/>
         <source>host boot default update failed</source>
         <translation>主机启动默认更新失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30469"/>
+        <location filename="../src/MainWindow.cpp" line="30496"/>
         <source>host boot default not checked</source>
         <translation>主机启动默认未选中</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30470"/>
+        <location filename="../src/MainWindow.cpp" line="30497"/>
         <source>host boot default update did not run</source>
         <translation>主机启动默认更新未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30472"/>
+        <location filename="../src/MainWindow.cpp" line="30499"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>更新固件启动命令——已应用更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30473"/>
+        <location filename="../src/MainWindow.cpp" line="30500"/>
         <source>firmware boot order already current — no changes</source>
         <translation>已执行的固件启动顺序- 无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30474"/>
+        <location filename="../src/MainWindow.cpp" line="30501"/>
         <source>firmware boot order update failed</source>
         <translation>固件启动命令更新失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30475"/>
+        <location filename="../src/MainWindow.cpp" line="30502"/>
         <source>firmware boot order not checked</source>
         <translation>未检查的固件启动命令</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30476"/>
+        <location filename="../src/MainWindow.cpp" line="30503"/>
         <source>firmware boot order update did not run</source>
         <translation>固件启动命令更新未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30478"/>
+        <location filename="../src/MainWindow.cpp" line="30505"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>固件启动项已删除——已应用更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30479"/>
+        <location filename="../src/MainWindow.cpp" line="30506"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>固件启动项已缺席—— 无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30480"/>
+        <location filename="../src/MainWindow.cpp" line="30507"/>
         <source>firmware boot entry delete failed</source>
         <translation>固件启动项删除失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30481"/>
-        <location filename="../src/MainWindow.cpp" line="30487"/>
+        <location filename="../src/MainWindow.cpp" line="30508"/>
+        <location filename="../src/MainWindow.cpp" line="30514"/>
         <source>firmware boot entry not checked</source>
         <translation>未检查的固件启动项</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30482"/>
+        <location filename="../src/MainWindow.cpp" line="30509"/>
         <source>firmware boot entry delete did not run</source>
         <translation>固件启动项删除未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30484"/>
+        <location filename="../src/MainWindow.cpp" line="30511"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>固件启动项重新命名——应用了更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30485"/>
+        <location filename="../src/MainWindow.cpp" line="30512"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>固件启动条目标签已经正确 — 无更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30486"/>
+        <location filename="../src/MainWindow.cpp" line="30513"/>
         <source>firmware boot entry rename failed</source>
         <translation>固件启动项重命名失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30488"/>
+        <location filename="../src/MainWindow.cpp" line="30515"/>
         <source>firmware boot entry rename did not run</source>
         <translation>固件启动项重命名未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30490"/>
+        <location filename="../src/MainWindow.cpp" line="30517"/>
         <source>repair successful — changes were applied</source>
         <translation>修复成功——进行了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30491"/>
+        <location filename="../src/MainWindow.cpp" line="30518"/>
         <source>no repair needed — no changes were detected</source>
         <translation>无需修复——未发现任何变化</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30492"/>
+        <location filename="../src/MainWindow.cpp" line="30519"/>
         <source>repair failed</source>
         <translation>修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30493"/>
+        <location filename="../src/MainWindow.cpp" line="30520"/>
         <source>not checked — no repair was attempted</source>
         <translation>未检查——未尝试修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30494"/>
+        <location filename="../src/MainWindow.cpp" line="30521"/>
         <source>repair did not run</source>
         <translation>未运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30506"/>
+        <location filename="../src/MainWindow.cpp" line="30533"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1模块重建——应用了修改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30507"/>
+        <location filename="../src/MainWindow.cpp" line="30534"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1 模块已经存在——没有变化</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30508"/>
+        <location filename="../src/MainWindow.cpp" line="30535"/>
         <source>%1 rebuild failed</source>
         <translation>%1 重建失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30509"/>
+        <location filename="../src/MainWindow.cpp" line="30536"/>
         <source>%1 rebuild not checked</source>
         <translation>%1 重建未选中</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30510"/>
+        <location filename="../src/MainWindow.cpp" line="30537"/>
         <source>%1 rebuild did not run</source>
         <translation>%1 重建没有运行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30566"/>
-        <location filename="../src/MainWindow.cpp" line="30620"/>
+        <location filename="../src/MainWindow.cpp" line="30593"/>
+        <location filename="../src/MainWindow.cpp" line="30647"/>
         <source>aborted — stopped at your request</source>
         <translation>中止——应您要求停止</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30582"/>
+        <location filename="../src/MainWindow.cpp" line="30609"/>
         <source>the privileged helper reported a failure</source>
         <translation>特权助手报告失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30605"/>
-        <location filename="../src/MainWindow.cpp" line="30690"/>
-        <location filename="../src/MainWindow.cpp" line="30705"/>
-        <location filename="../src/MainWindow.cpp" line="30719"/>
+        <location filename="../src/MainWindow.cpp" line="30632"/>
+        <location filename="../src/MainWindow.cpp" line="30717"/>
+        <location filename="../src/MainWindow.cpp" line="30732"/>
+        <location filename="../src/MainWindow.cpp" line="30746"/>
         <source>unknown</source>
         <translation>不详</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30678"/>
+        <location filename="../src/MainWindow.cpp" line="30705"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1成功 ^ ✗ %2失败 ▪ %3不需要修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30694"/>
-        <location filename="../src/MainWindow.cpp" line="30709"/>
-        <location filename="../src/MainWindow.cpp" line="30723"/>
+        <location filename="../src/MainWindow.cpp" line="30721"/>
+        <location filename="../src/MainWindow.cpp" line="30736"/>
+        <location filename="../src/MainWindow.cpp" line="30750"/>
         <source>see the %1 stage line</source>
         <translation>参见 %1 阶段线</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30695"/>
-        <location filename="../src/MainWindow.cpp" line="30710"/>
-        <location filename="../src/MainWindow.cpp" line="30724"/>
+        <location filename="../src/MainWindow.cpp" line="30722"/>
+        <location filename="../src/MainWindow.cpp" line="30737"/>
+        <location filename="../src/MainWindow.cpp" line="30751"/>
         <source>see the stage lines for %1</source>
         <translation>参见 %1 的阶段线</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30696"/>
+        <location filename="../src/MainWindow.cpp" line="30723"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>* ▪ %1没有检查——%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30711"/>
+        <location filename="../src/MainWindow.cpp" line="30738"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>* ▪ %1未运行-%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30729"/>
+        <location filename="../src/MainWindow.cpp" line="30756"/>
         <source> — review the failed stages in Logs.</source>
         <translation>审查日志中的失败阶段。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30735"/>
+        <location filename="../src/MainWindow.cpp" line="30762"/>
         <source> — the plan was stopped at your request.</source>
         <translation>- 计划是应你要求停止的</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30737"/>
+        <location filename="../src/MainWindow.cpp" line="30764"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>——计划未完成任何阶段就停止.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30739"/>
+        <location filename="../src/MainWindow.cpp" line="30766"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>——未应用更改;一些检查被跳过.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30741"/>
+        <location filename="../src/MainWindow.cpp" line="30768"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>——不需要修复;缓存诊断仍然有效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30743"/>
+        <location filename="../src/MainWindow.cpp" line="30770"/>
         <source> — changes were applied.</source>
         <translation>- 进行了修改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30935"/>
+        <location filename="../src/MainWindow.cpp" line="30962"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>修改动作后修复失败 。 次修前再生诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30937"/>
-        <location filename="../src/MainWindow.cpp" line="40566"/>
+        <location filename="../src/MainWindow.cpp" line="30964"/>
+        <location filename="../src/MainWindow.cpp" line="40918"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>通过修复操作修改了选定的系统。 次修前再生诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30939"/>
-        <location filename="../src/MainWindow.cpp" line="31307"/>
-        <location filename="../src/MainWindow.cpp" line="31411"/>
-        <location filename="../src/MainWindow.cpp" line="31447"/>
-        <location filename="../src/MainWindow.cpp" line="40567"/>
+        <location filename="../src/MainWindow.cpp" line="30966"/>
+        <location filename="../src/MainWindow.cpp" line="31334"/>
+        <location filename="../src/MainWindow.cpp" line="31438"/>
+        <location filename="../src/MainWindow.cpp" line="31474"/>
+        <location filename="../src/MainWindow.cpp" line="40919"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>通过修复操作修改了选定的系统。 Stale缓存诊断段:%1. 在下次修复之前,它们将被自动重生。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30941"/>
+        <location filename="../src/MainWindow.cpp" line="30968"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>能力证据在不修改软件包的软件包安装后重新复制。 Stale缓存诊断段:%1. 它们将被自动重生。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31314"/>
-        <location filename="../src/MainWindow.cpp" line="31418"/>
+        <location filename="../src/MainWindow.cpp" line="31341"/>
+        <location filename="../src/MainWindow.cpp" line="31445"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>已暂存的回滚已被撤销；快照诊断部分（%1）已根据实际状态重新检查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31453"/>
+        <location filename="../src/MainWindow.cpp" line="31480"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>已暂存的 /home 回滚已被撤销；快照诊断部分（%1）已根据实际状态重新检查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31523"/>
+        <location filename="../src/MainWindow.cpp" line="31550"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>所选系统被Shell命令修改。过时的缓存诊断区段: %1。它们将在下次修复前自动重新生成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
+        <location filename="../src/MainWindow.cpp" line="31633"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>自动运行主机诊断再生跳过: 主机维护未激活 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31635"/>
+        <location filename="../src/MainWindow.cpp" line="31662"/>
         <source>Regenerating target diagnostics</source>
         <translation>恢复目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31636"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>恢复运行主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31650"/>
-        <location filename="../src/MainWindow.cpp" line="32603"/>
+        <location filename="../src/MainWindow.cpp" line="31677"/>
+        <location filename="../src/MainWindow.cpp" line="32650"/>
         <source>Running…</source>
         <translation>运行…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18820"/>
-        <location filename="../src/MainWindow.cpp" line="31652"/>
-        <location filename="../src/MainWindow.cpp" line="32692"/>
+        <location filename="../src/MainWindow.cpp" line="18825"/>
+        <location filename="../src/MainWindow.cpp" line="31679"/>
+        <location filename="../src/MainWindow.cpp" line="32739"/>
         <source>Running Target diagnostics…</source>
         <translation>运行目标诊断…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18819"/>
-        <location filename="../src/MainWindow.cpp" line="31652"/>
-        <location filename="../src/MainWindow.cpp" line="32692"/>
+        <location filename="../src/MainWindow.cpp" line="18824"/>
+        <location filename="../src/MainWindow.cpp" line="31679"/>
+        <location filename="../src/MainWindow.cpp" line="32739"/>
         <source>Running Host diagnostics…</source>
         <translation>运行主机诊断…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31744"/>
-        <location filename="../src/MainWindow.cpp" line="31874"/>
-        <location filename="../src/MainWindow.cpp" line="32102"/>
-        <location filename="../src/MainWindow.cpp" line="32786"/>
+        <location filename="../src/MainWindow.cpp" line="31771"/>
+        <location filename="../src/MainWindow.cpp" line="31901"/>
+        <location filename="../src/MainWindow.cpp" line="32149"/>
+        <location filename="../src/MainWindow.cpp" line="32833"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>放弃了%1诊断,因为活动范围在请求运行时有所改变.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31879"/>
-        <location filename="../src/MainWindow.cpp" line="32107"/>
-        <location filename="../src/MainWindow.cpp" line="32796"/>
+        <location filename="../src/MainWindow.cpp" line="31780"/>
+        <location filename="../src/MainWindow.cpp" line="31906"/>
+        <location filename="../src/MainWindow.cpp" line="32154"/>
+        <location filename="../src/MainWindow.cpp" line="32843"/>
         <source>scope changed during diagnostics</source>
         <translation>诊断期间范围改变</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31774"/>
-        <location filename="../src/MainWindow.cpp" line="31901"/>
+        <location filename="../src/MainWindow.cpp" line="31801"/>
+        <location filename="../src/MainWindow.cpp" line="31928"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>用户取消的诊断;此范围的缓存证据无效 。 在修复之前再做一次诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31785"/>
+        <location filename="../src/MainWindow.cpp" line="31812"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>多段诊断再生失败; 请求的段保持停滞 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31817"/>
-        <location filename="../src/MainWindow.cpp" line="31955"/>
-        <location filename="../src/MainWindow.cpp" line="32293"/>
+        <location filename="../src/MainWindow.cpp" line="31844"/>
+        <location filename="../src/MainWindow.cpp" line="31982"/>
+        <location filename="../src/MainWindow.cpp" line="32340"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1诊断运行: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13365"/>
         <location filename="../src/MainWindow.cpp" line="13681"/>
-        <location filename="../src/MainWindow.cpp" line="31745"/>
-        <location filename="../src/MainWindow.cpp" line="31818"/>
-        <location filename="../src/MainWindow.cpp" line="31875"/>
-        <location filename="../src/MainWindow.cpp" line="31956"/>
-        <location filename="../src/MainWindow.cpp" line="32061"/>
-        <location filename="../src/MainWindow.cpp" line="32103"/>
-        <location filename="../src/MainWindow.cpp" line="32293"/>
-        <location filename="../src/MainWindow.cpp" line="32787"/>
+        <location filename="../src/MainWindow.cpp" line="31772"/>
+        <location filename="../src/MainWindow.cpp" line="31845"/>
+        <location filename="../src/MainWindow.cpp" line="31902"/>
+        <location filename="../src/MainWindow.cpp" line="31983"/>
+        <location filename="../src/MainWindow.cpp" line="32108"/>
+        <location filename="../src/MainWindow.cpp" line="32150"/>
+        <location filename="../src/MainWindow.cpp" line="32340"/>
         <location filename="../src/MainWindow.cpp" line="32834"/>
-        <location filename="../src/MainWindow.cpp" line="33046"/>
+        <location filename="../src/MainWindow.cpp" line="32881"/>
+        <location filename="../src/MainWindow.cpp" line="33093"/>
         <source>Target</source>
         <translation>目标</translation>
     </message>
@@ -15195,16 +15195,16 @@ Each change runs through the verified helper, which re-checks the entry, writes 
         <location filename="../src/MainWindow.cpp" line="13365"/>
         <location filename="../src/MainWindow.cpp" line="13681"/>
         <location filename="../src/MainWindow.cpp" line="14812"/>
-        <location filename="../src/MainWindow.cpp" line="31745"/>
-        <location filename="../src/MainWindow.cpp" line="31818"/>
-        <location filename="../src/MainWindow.cpp" line="31875"/>
-        <location filename="../src/MainWindow.cpp" line="31956"/>
-        <location filename="../src/MainWindow.cpp" line="32061"/>
-        <location filename="../src/MainWindow.cpp" line="32103"/>
-        <location filename="../src/MainWindow.cpp" line="32293"/>
-        <location filename="../src/MainWindow.cpp" line="32787"/>
+        <location filename="../src/MainWindow.cpp" line="31772"/>
+        <location filename="../src/MainWindow.cpp" line="31845"/>
+        <location filename="../src/MainWindow.cpp" line="31902"/>
+        <location filename="../src/MainWindow.cpp" line="31983"/>
+        <location filename="../src/MainWindow.cpp" line="32108"/>
+        <location filename="../src/MainWindow.cpp" line="32150"/>
+        <location filename="../src/MainWindow.cpp" line="32340"/>
         <location filename="../src/MainWindow.cpp" line="32834"/>
-        <location filename="../src/MainWindow.cpp" line="33046"/>
+        <location filename="../src/MainWindow.cpp" line="32881"/>
+        <location filename="../src/MainWindow.cpp" line="33093"/>
         <source>Host</source>
         <translation>主机</translation>
     </message>
@@ -15276,7 +15276,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14143"/>
-        <location filename="../src/MainWindow.cpp" line="26003"/>
+        <location filename="../src/MainWindow.cpp" line="26030"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>复制并核实已上架的物项;同名目的地被覆盖。</translation>
     </message>
@@ -15341,27 +15341,27 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation>动作数( 0 = 中止)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20140"/>
+        <location filename="../src/MainWindow.cpp" line="20164"/>
         <source>Committed repair target: %1</source>
         <translation>选定修复目标:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20365"/>
+        <location filename="../src/MainWindow.cpp" line="20389"/>
         <source>List host root snapshots read-only.</source>
         <translation>列出主机根快照只读 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20366"/>
+        <location filename="../src/MainWindow.cpp" line="20390"/>
         <source>List root snapshots read-only.</source>
         <translation>列出仅读的根快照 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20548"/>
+        <location filename="../src/MainWindow.cpp" line="20572"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the boot stack.</source>
         <translation>验证一个回滚计划, 推动一个可写到@ 的复制件, 并调和启动堆栈 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20549"/>
+        <location filename="../src/MainWindow.cpp" line="20573"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.</source>
         <translation>验证回滚计划,将可写副本推广到@,并调和启动器。</translation>
     </message>
@@ -15370,301 +15370,301 @@ Pending changes were kept so you can retry. Full helper output is available in L
         <translation type="vanished">快照#%1 → %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25888"/>
-        <location filename="../src/MainWindow.cpp" line="25964"/>
+        <location filename="../src/MainWindow.cpp" line="25915"/>
+        <location filename="../src/MainWindow.cpp" line="25991"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>修复系统内部的绝对路径,例如/home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25917"/>
-        <location filename="../src/MainWindow.cpp" line="25983"/>
+        <location filename="../src/MainWindow.cpp" line="25944"/>
+        <location filename="../src/MainWindow.cpp" line="26010"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>浏览只读并选择绝对目的路径 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26678"/>
+        <location filename="../src/MainWindow.cpp" line="26705"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>命令在诊断生成完成前一直禁用.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29573"/>
+        <location filename="../src/MainWindow.cpp" line="29600"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>恢复宿主的%1,并将其放在BootOrder中第一位.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29574"/>
+        <location filename="../src/MainWindow.cpp" line="29601"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>恢复主机的%1并使其成为默认.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32010"/>
+        <location filename="../src/MainWindow.cpp" line="32057"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>特殊操作已经启动, 诊断尚未启动 。 吃完再试</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32026"/>
-        <location filename="../src/MainWindow.cpp" line="32553"/>
+        <location filename="../src/MainWindow.cpp" line="32073"/>
+        <location filename="../src/MainWindow.cpp" line="32600"/>
         <source>Host diagnostic refused: %1</source>
         <translation>主机诊断拒绝: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27570"/>
-        <location filename="../src/MainWindow.cpp" line="27653"/>
-        <location filename="../src/MainWindow.cpp" line="27804"/>
-        <location filename="../src/MainWindow.cpp" line="32030"/>
-        <location filename="../src/MainWindow.cpp" line="32557"/>
+        <location filename="../src/MainWindow.cpp" line="27597"/>
+        <location filename="../src/MainWindow.cpp" line="27680"/>
+        <location filename="../src/MainWindow.cpp" line="27831"/>
+        <location filename="../src/MainWindow.cpp" line="32077"/>
+        <location filename="../src/MainWindow.cpp" line="32604"/>
         <source>Host Maintenance required</source>
         <translation>所需维修</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32310"/>
-        <location filename="../src/MainWindow.cpp" line="32567"/>
+        <location filename="../src/MainWindow.cpp" line="32357"/>
+        <location filename="../src/MainWindow.cpp" line="32614"/>
         <source>No repair target selected</source>
         <translation>未选择修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32317"/>
+        <location filename="../src/MainWindow.cpp" line="32364"/>
         <source>Read target configuration</source>
         <translation>读取目标配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32321"/>
+        <location filename="../src/MainWindow.cpp" line="32368"/>
         <source>Configuration unavailable</source>
         <translation>没有配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32332"/>
+        <location filename="../src/MainWindow.cpp" line="32379"/>
         <source>Edit target %1</source>
         <translation>编辑目标 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32335"/>
+        <location filename="../src/MainWindow.cpp" line="32382"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>通过守护管理员帮助编辑此目标文件 。 成功保存无效缓存诊断;修复前重运行诊断. 生成的文件如 /boot/ grub/ grub.cfg 可能被下一次启动器更新所取代 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32351"/>
+        <location filename="../src/MainWindow.cpp" line="32398"/>
         <source>Save Target File</source>
         <translation>保存目标文件</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32355"/>
-        <location filename="../src/MainWindow.cpp" line="32394"/>
+        <location filename="../src/MainWindow.cpp" line="32402"/>
+        <location filename="../src/MainWindow.cpp" line="32441"/>
         <source>Write target configuration</source>
         <translation>写入目标配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32356"/>
+        <location filename="../src/MainWindow.cpp" line="32403"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>将编辑后的内容写入 %1 ? 这修改了修复目标,使缓存诊断无效.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32367"/>
+        <location filename="../src/MainWindow.cpp" line="32414"/>
         <source>Configuration write refused</source>
         <translation>配置写入被拒绝</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32367"/>
+        <location filename="../src/MainWindow.cpp" line="32414"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>编辑的内容包含NUL字节;被守护的书写拒绝.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32372"/>
+        <location filename="../src/MainWindow.cpp" line="32419"/>
         <source>File too large</source>
         <translation>文件太大了</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32372"/>
+        <location filename="../src/MainWindow.cpp" line="32419"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>经编辑的文件大于1 MiB;被守护的书写拒绝. 改用控制台编辑文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32377"/>
+        <location filename="../src/MainWindow.cpp" line="32424"/>
         <source>Configuration write unavailable</source>
         <translation>配置不可用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32377"/>
+        <location filename="../src/MainWindow.cpp" line="32424"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>编辑的内容无法写入应用程序日志目录中的私有临时文件; 写入未启动 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32405"/>
+        <location filename="../src/MainWindow.cpp" line="32452"/>
         <source>Configuration write failed</source>
         <translation>配置写入失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32413"/>
+        <location filename="../src/MainWindow.cpp" line="32460"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>目标配置已编辑: %1. 次修前再生诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32426"/>
+        <location filename="../src/MainWindow.cpp" line="32473"/>
         <source>Configuration saved</source>
         <translation>配置已保存</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32534"/>
+        <location filename="../src/MainWindow.cpp" line="32581"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>完整的诊断报告已经运行;结果完成后就会出现.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32538"/>
+        <location filename="../src/MainWindow.cpp" line="32585"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>完整的诊断将在目前的诊断完成后进行.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32567"/>
+        <location filename="../src/MainWindow.cpp" line="32614"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>在 Systems 中选择一个修复目标,或者输入主机维护用于运行主机诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32836"/>
+        <location filename="../src/MainWindow.cpp" line="32883"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>开始所有可用的只读诊断(%1范围).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32857"/>
+        <location filename="../src/MainWindow.cpp" line="32904"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>所有可用的只读诊断摘要由诊断生成和缓存.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32858"/>
+        <location filename="../src/MainWindow.cpp" line="32905"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>运行所有诊断失败; 失败的输出未被缓存为成功的诊断数据 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33007"/>
+        <location filename="../src/MainWindow.cpp" line="33054"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>自动只读诊断再生被推迟到运行的特权操作完成(%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33037"/>
+        <location filename="../src/MainWindow.cpp" line="33084"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>自动只读诊断再生等待管理员授权激活(%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33045"/>
+        <location filename="../src/MainWindow.cpp" line="33092"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 诊断器排队——等待管理员授权…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33062"/>
+        <location filename="../src/MainWindow.cpp" line="33109"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>%1之后的自动只读诊断再生计划.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33148"/>
+        <location filename="../src/MainWindow.cpp" line="33199"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>自动再生只读诊断(%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33149"/>
+        <location filename="../src/MainWindow.cpp" line="33200"/>
         <source>stale evidence</source>
         <translation>陈旧证据</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33152"/>
+        <location filename="../src/MainWindow.cpp" line="33203"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>再次生成只读诊断 …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33190"/>
+        <location filename="../src/MainWindow.cpp" line="33241"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>只读诊断自动再生成.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33191"/>
+        <location filename="../src/MainWindow.cpp" line="33242"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>自动诊断再生没有完成;在诊断再生之前,修复行动仍然无法进行。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33195"/>
+        <location filename="../src/MainWindow.cpp" line="33246"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>自动只读诊断再生完成.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33196"/>
+        <location filename="../src/MainWindow.cpp" line="33247"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>自动只读诊断再生失败; 缓存的证据仍然呆滞 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33317"/>
+        <location filename="../src/MainWindow.cpp" line="33400"/>
         <source>Diagnostic results copied</source>
         <translation>复制的诊断结果</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33318"/>
+        <location filename="../src/MainWindow.cpp" line="33401"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>诊断结果复制到剪贴板 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33342"/>
+        <location filename="../src/MainWindow.cpp" line="33425"/>
         <source>Unable to save diagnostics</source>
         <translation>无法保存诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33348"/>
+        <location filename="../src/MainWindow.cpp" line="33431"/>
         <source>Diagnostics saved to %1</source>
         <translation>保存到 %1 的诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33357"/>
+        <location filename="../src/MainWindow.cpp" line="33440"/>
         <source>Save application log</source>
         <translation>保存应用程序日志</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33366"/>
+        <location filename="../src/MainWindow.cpp" line="33449"/>
         <source>Unable to save log</source>
         <translation>无法保存日志</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33374"/>
+        <location filename="../src/MainWindow.cpp" line="33457"/>
         <source>Log saved to %1</source>
         <translation>日志保存到 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33413"/>
+        <location filename="../src/MainWindow.cpp" line="33496"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>行动登记被清除。 没有修改长期目标日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33479"/>
-        <location filename="../src/MainWindow.cpp" line="34334"/>
+        <location filename="../src/MainWindow.cpp" line="33562"/>
+        <location filename="../src/MainWindow.cpp" line="34417"/>
         <source> · %1</source>
         <translation> · %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33507"/>
+        <location filename="../src/MainWindow.cpp" line="33590"/>
         <source>%1 — %2</source>
         <translation>%1 — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34260"/>
+        <location filename="../src/MainWindow.cpp" line="34343"/>
         <source>Session log %1 generated %2</source>
         <translation>会话日志 %1 生成 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34326"/>
+        <location filename="../src/MainWindow.cpp" line="34409"/>
         <source>Current session</source>
         <translation>本届会议</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34330"/>
+        <location filename="../src/MainWindow.cpp" line="34413"/>
         <source>Current session — not started</source>
         <translation>本届会议——尚未开始</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30581"/>
-        <location filename="../src/MainWindow.cpp" line="30590"/>
-        <location filename="../src/MainWindow.cpp" line="30595"/>
-        <location filename="../src/MainWindow.cpp" line="34332"/>
+        <location filename="../src/MainWindow.cpp" line="30608"/>
+        <location filename="../src/MainWindow.cpp" line="30617"/>
+        <location filename="../src/MainWindow.cpp" line="30622"/>
+        <location filename="../src/MainWindow.cpp" line="34415"/>
         <source> — %1</source>
         <translation> — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22424"/>
-        <location filename="../src/MainWindow.cpp" line="23262"/>
+        <location filename="../src/MainWindow.cpp" line="22449"/>
+        <location filename="../src/MainWindow.cpp" line="23288"/>
         <source>Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -15673,77 +15673,77 @@ Continue only if you intend to replace the staged rollback.</source>
 仅当您打算替换已暂存的回滚时才继续。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22533"/>
+        <location filename="../src/MainWindow.cpp" line="22559"/>
         <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24104"/>
+        <location filename="../src/MainWindow.cpp" line="24131"/>
         <source>the driver module build</source>
         <translation>驱动程序模块构建</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24107"/>
+        <location filename="../src/MainWindow.cpp" line="24134"/>
         <source>the initramfs rebuild</source>
         <translation>initramfs 重建</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24110"/>
+        <location filename="../src/MainWindow.cpp" line="24137"/>
         <source>the EFI / UKI boot path repair</source>
         <translation>EFI / UKI 启动路径修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24113"/>
+        <location filename="../src/MainWindow.cpp" line="24140"/>
         <source>the GRUB configuration regeneration</source>
         <translation>GRUB 配置重新生成</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24116"/>
+        <location filename="../src/MainWindow.cpp" line="24143"/>
         <source>the extlinux configuration regeneration</source>
         <translation>extlinux 配置重新生成</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24119"/>
+        <location filename="../src/MainWindow.cpp" line="24146"/>
         <source>the boot-stack reconciliation</source>
         <translation>引导栈对账</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24122"/>
+        <location filename="../src/MainWindow.cpp" line="24149"/>
         <source>the default boot entry change</source>
         <translation>默认启动项更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24125"/>
+        <location filename="../src/MainWindow.cpp" line="24152"/>
         <source>the graphics driver repair</source>
         <translation>图形驱动程序修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25114"/>
+        <location filename="../src/MainWindow.cpp" line="25141"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>请求启动明确的运行主机 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25303"/>
+        <location filename="../src/MainWindow.cpp" line="25330"/>
         <source>Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required.</source>
         <translation>已暂存的运行中主机回滚已取消；原始根立即恢复 — 无需重启。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25305"/>
+        <location filename="../src/MainWindow.cpp" line="25332"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25695"/>
+        <location filename="../src/MainWindow.cpp" line="25722"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
         <translation>已暂存的运行中主机 /home 回滚已撤销：保留的回滚前 /home 子卷再次成为 /home 子卷，运行中的会话继续提供它。无需重启；取消已完成。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25703"/>
-        <location filename="../src/MainWindow.cpp" line="25786"/>
+        <location filename="../src/MainWindow.cpp" line="25730"/>
+        <location filename="../src/MainWindow.cpp" line="25813"/>
         <source>The staged /home rollback was un-staged.
 
 The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
@@ -15752,402 +15752,492 @@ The preserved pre-rollback home subvolume was restored as /home — the original
 保留的回滚前 /home 子卷已恢复为 /home — 原始 /home 立即恢复，无需重启。暂存的 /home 内容以带时间戳的名称保留在磁盘上。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34399"/>
+        <location filename="../src/MainWindow.cpp" line="34482"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>查看前一会话日志 %1 — 生成 %2 — 只读</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34424"/>
+        <location filename="../src/MainWindow.cpp" line="34507"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>开始一个新的会话日志;在会话列表中保留了先前的文件.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34500"/>
+        <location filename="../src/MainWindow.cpp" line="34583"/>
         <source>Note:</source>
         <translation>说明:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34539"/>
-        <location filename="../src/MainWindow.cpp" line="34552"/>
+        <location filename="../src/MainWindow.cpp" line="34622"/>
+        <location filename="../src/MainWindow.cpp" line="34635"/>
         <source>NOTE: %1</source>
         <translation>注:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34595"/>
-        <location filename="../src/MainWindow.cpp" line="34632"/>
-        <location filename="../src/MainWindow.cpp" line="34656"/>
+        <location filename="../src/MainWindow.cpp" line="34678"/>
+        <location filename="../src/MainWindow.cpp" line="34715"/>
+        <location filename="../src/MainWindow.cpp" line="34739"/>
         <source>Delete session log</source>
         <translation>删除会话日志</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34596"/>
+        <location filename="../src/MainWindow.cpp" line="34679"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>永久删除 %1 吗 ? 这一点是无法消除的。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34658"/>
+        <location filename="../src/MainWindow.cpp" line="34741"/>
         <source>Unable to delete %1.</source>
         <translation>无法删除 %1 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34662"/>
+        <location filename="../src/MainWindow.cpp" line="34745"/>
         <source>Deleted prior session log %1.</source>
         <translation>已删除前会话日志 %1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34715"/>
-        <location filename="../src/MainWindow.cpp" line="34776"/>
+        <location filename="../src/MainWindow.cpp" line="34798"/>
+        <location filename="../src/MainWindow.cpp" line="34859"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>会话日志保留已删除 %1 旧文件; 最多保存 20 文件 / 10 MB 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35566"/>
+        <location filename="../src/MainWindow.cpp" line="35649"/>
         <source>(no matching entries for this filter)</source>
         <translation>(此过滤器没有匹配条目)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35663"/>
+        <location filename="../src/MainWindow.cpp" line="35746"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>root组件回落拒绝:已解析的组件%1背对受保护的运行系统;保留%2作为承诺组件.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35673"/>
+        <location filename="../src/MainWindow.cpp" line="35756"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>根元件回落拒绝:解析的元件%1不能证明在与%2相同的顶级设备上;保留%2作为承诺的元件.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35682"/>
+        <location filename="../src/MainWindow.cpp" line="35765"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>目标根构件经特殊证据确认:%1(是%2). 选定的目标现在使用已解决的部分。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35932"/>
+        <location filename="../src/MainWindow.cpp" line="36015"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch必须从与正在修复的系统不同的启动Linux环境运行. 在不同的物理驱动器上使用 Linux live USB 或其他 Linux 安装. 运行中的主机被保护免受普通的修复-目标选择,但可以通过Host Service来明确选择,用于守护的本土诊断和支持的维护阶段. 诊断跟随系统页面:主机维护关闭时选中的修复驱动器,或运行时受保护的运行主机. 第一个根动作为这个Boot Bitch窗口请求管理员授权一次; 文件 → 锁管理员会话立即结束帮助会话.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35947"/>
+        <location filename="../src/MainWindow.cpp" line="36030"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35948"/>
+        <location filename="../src/MainWindow.cpp" line="36031"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt; 开发者:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt; 本地Qt 6 Linux 恢复和启动修复工具。&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35950"/>
+        <location filename="../src/MainWindow.cpp" line="36033"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;&gt;&lt;b&gt;守护修复模式:&lt;/b&gt;只读诊断可以检查被保护的运行主机或明确选择的修复驱动器. Debian/Ubuntu-family修复在确认后可通过特权助手进行; 主机维护在重复主机身份和启动架检查后,可以使运行系统中的相同支持阶段本土化. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35951"/>
+        <location filename="../src/MainWindow.cpp" line="36034"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Arch-family系统在交易特定Preflight通过时,暴露出后端剖面图和守卫包,initramfs,GRUB和常规EFI修复. Fedora/RPM-family系统暴露出有守护的dnf包交易,dracut initramfs重建,GRUB2配置和靴码修复,系统化的GDM显示路径来自相同的探测证据;其他RPM-family系统在交易后端实施之前,仍然只进行诊断. &lt;/p&gt;.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35952"/>
+        <location filename="../src/MainWindow.cpp" line="36035"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt;p&gt; 第一个特权动作为当前 Boot Bitch 窗口授权一个狭义的帮助会话, 而 Qt GUI 仍然不设特权 。 它可以从File → 锁管理器会话中随时结束. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35953"/>
+        <location filename="../src/MainWindow.cpp" line="36036"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS目标解锁,校验的双向文件副本,只读主机/修复诊断,交易Btrfs快照回滚,离线图形登录恢复,分布感知的EFI/UKI修复和引导栈调节通过被守护的帮助器启用. 快照回滚保存了先前的@, 如果关键切换后调节失败则自动恢复它. &lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37393"/>
-        <location filename="../src/MainWindow.cpp" line="40302"/>
+        <location filename="../src/MainWindow.cpp" line="37476"/>
+        <location filename="../src/MainWindow.cpp" line="40648"/>
         <source>Restore detected graphical login manager</source>
         <translation>恢复检测到的图形登录管理器</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37394"/>
+        <location filename="../src/MainWindow.cpp" line="37477"/>
         <source>Reinstall EFI bootloader</source>
         <translation>Reinstall EFI 卸货机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37408"/>
-        <location filename="../src/MainWindow.cpp" line="39242"/>
+        <location filename="../src/MainWindow.cpp" line="37491"/>
+        <location filename="../src/MainWindow.cpp" line="39588"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>高山GRUB EFI装载机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37410"/>
-        <location filename="../src/MainWindow.cpp" line="39245"/>
+        <location filename="../src/MainWindow.cpp" line="37493"/>
+        <location filename="../src/MainWindow.cpp" line="39591"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>重生高山GRUB配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37420"/>
-        <location filename="../src/MainWindow.cpp" line="39215"/>
+        <location filename="../src/MainWindow.cpp" line="37503"/>
+        <location filename="../src/MainWindow.cpp" line="39561"/>
         <source>Update GRUB2 configuration</source>
         <translation>更新 GRUB2 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37422"/>
-        <location filename="../src/MainWindow.cpp" line="39218"/>
+        <location filename="../src/MainWindow.cpp" line="37505"/>
+        <location filename="../src/MainWindow.cpp" line="39564"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Reinstall GRUB2 卸货机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37429"/>
-        <location filename="../src/MainWindow.cpp" line="39289"/>
+        <location filename="../src/MainWindow.cpp" line="37512"/>
+        <location filename="../src/MainWindow.cpp" line="39635"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>重建initramfs(dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37472"/>
+        <location filename="../src/MainWindow.cpp" line="37555"/>
         <source>%1. %2</source>
         <translation>%1. %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37474"/>
+        <location filename="../src/MainWindow.cpp" line="37557"/>
         <source>Execution order %1: %2</source>
         <translation>执行命令 %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37487"/>
+        <location filename="../src/MainWindow.cpp" line="37570"/>
         <source>1 stage selected</source>
         <translation>选定1个阶段</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37488"/>
+        <location filename="../src/MainWindow.cpp" line="37571"/>
         <source>%1 stages selected</source>
         <translation>%1 选择阶段</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37532"/>
+        <location filename="../src/MainWindow.cpp" line="37615"/>
         <source>No selected stages are available. %1</source>
         <translation>没有选择的阶段 。 %1 导弹</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37539"/>
+        <location filename="../src/MainWindow.cpp" line="37622"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>请在开始再次修复前再生诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37542"/>
+        <location filename="../src/MainWindow.cpp" line="37625"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>准备:为选定的阶段提供所需的缓存只读诊断。 在确认前先在诊断或日志中审查。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37548"/>
-        <location filename="../src/MainWindow.cpp" line="40345"/>
+        <location filename="../src/MainWindow.cpp" line="37631"/>
+        <location filename="../src/MainWindow.cpp" line="40691"/>
         <source>No Full Repair stages are selected.</source>
         <translation>未选择完整修复阶段 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37577"/>
+        <location filename="../src/MainWindow.cpp" line="37660"/>
         <source>Disabled in Settings</source>
         <translation>在设置中禁用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37584"/>
+        <location filename="../src/MainWindow.cpp" line="37667"/>
         <source>Enabled in Settings</source>
         <translation>在设置中启用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37585"/>
+        <location filename="../src/MainWindow.cpp" line="37668"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>设置中已禁用 —— 允许它包含此阶段</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37589"/>
+        <location filename="../src/MainWindow.cpp" line="37672"/>
         <source>Always preflight</source>
         <translation>总是Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37631"/>
-        <location filename="../src/MainWindow.cpp" line="37633"/>
-        <location filename="../src/MainWindow.cpp" line="37639"/>
+        <location filename="../src/MainWindow.cpp" line="37714"/>
+        <location filename="../src/MainWindow.cpp" line="37716"/>
+        <location filename="../src/MainWindow.cpp" line="37722"/>
         <source>Manual recovery tool</source>
         <translation>手工回收工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37644"/>
+        <location filename="../src/MainWindow.cpp" line="37727"/>
         <source>Unavailable: %1</source>
         <translation>无法获取: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37861"/>
+        <location filename="../src/MainWindow.cpp" line="37944"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>孤儿头(无匹配内核):%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38038"/>
+        <location filename="../src/MainWindow.cpp" line="38009"/>
+        <source>Current display manager: %1.</source>
+        <translation>当前显示管理器：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38012"/>
+        <source>Vendor default display manager: %1.</source>
+        <translation>厂商默认显示管理器：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38015"/>
+        <source>Display manager conflict: %1.</source>
+        <translation>显示管理器冲突：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38022"/>
+        <source>Unlock console routing: the disk-unlock prompt is routed to a non-visible console; the repair appends console=tty0 last.</source>
+        <translation>解锁控制台路由：磁盘解锁提示被路由到不可见的控制台；修复会在最后追加console=tty0。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38024"/>
+        <source>Unlock console routing: the unlock prompt stays on the visible screen (the last registered console is tty0).</source>
+        <translation>解锁控制台路由：解锁提示保留在可见屏幕上（最后注册的控制台是tty0）。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38026"/>
+        <source>Unlock console routing: no disk-unlock prompt is expected from this boot configuration.</source>
+        <translation>解锁控制台路由：此启动配置预计不会有磁盘解锁提示。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38028"/>
+        <source>Unlock console routing: the effective console layout could not be determined read-only.</source>
+        <translation>解锁控制台路由：无法以只读方式确定有效的控制台布局。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38044"/>
+        <source>Module build system: %1.</source>
+        <translation>模块构建系统：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38086"/>
+        <source>Input verdict: %1.</source>
+        <translation>输入判定：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38089"/>
+        <source>Input layout: %1.</source>
+        <translation>输入布局：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38119"/>
+        <source>Network classification: %1.</source>
+        <translation>网络分类：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38122"/>
+        <source>Network config backend: %1.</source>
+        <translation>网络配置后端：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38125"/>
+        <source>Network reachability: %1.</source>
+        <translation>网络可达性：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38164"/>
+        <source>Snapshot rollback: available.</source>
+        <translation>Snapshot 回滚：可用。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38169"/>
+        <source>Snapshot rollback: unavailable (%1).</source>
+        <translation>Snapshot 回滚：不可用（%1）。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38174"/>
+        <source>Root snapshot store: %1.</source>
+        <translation>Root 快照存储：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38177"/>
+        <source>Home snapshot store: %1.</source>
+        <translation>Home 快照存储：%1。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38194"/>
+        <source>Snapshot evidence (read-only):</source>
+        <translation>Snapshot 证据（只读）：</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="38358"/>
         <source>Select a tool to review its workflow.</source>
         <translation>选择一个工具来审查其工作流程。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38086"/>
+        <location filename="../src/MainWindow.cpp" line="38406"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>在任何修复行动之前, 请检查运行中的主机或选中的修复系统的挂载, 文件系统元数据, 启动文件, 映射器的一致性和依赖性准备状态 。 这是独立的安全Preflight阶段,而不是可选的完全维修阶段。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38089"/>
+        <location filename="../src/MainWindow.cpp" line="38409"/>
         <source>Validate</source>
         <translation>校验</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38091"/>
+        <location filename="../src/MainWindow.cpp" line="38411"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>全面维修:自动安全Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38094"/>
+        <location filename="../src/MainWindow.cpp" line="38414"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>完成运行的主机或所选修系统中中断的dpkg包配置. 这是Sets → Full Reference plan → 完全中断的软件包配置所控制的同一阶段,但也可以在这里独立运行.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38096"/>
+        <location filename="../src/MainWindow.cpp" line="38416"/>
         <source>Complete Configuration</source>
         <translation>完整配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38098"/>
-        <location filename="../src/MainWindow.cpp" line="38109"/>
-        <location filename="../src/MainWindow.cpp" line="38120"/>
-        <location filename="../src/MainWindow.cpp" line="38148"/>
-        <location filename="../src/MainWindow.cpp" line="38155"/>
-        <location filename="../src/MainWindow.cpp" line="38188"/>
-        <location filename="../src/MainWindow.cpp" line="38231"/>
-        <location filename="../src/MainWindow.cpp" line="38258"/>
-        <location filename="../src/MainWindow.cpp" line="38273"/>
-        <location filename="../src/MainWindow.cpp" line="38280"/>
-        <location filename="../src/MainWindow.cpp" line="38291"/>
+        <location filename="../src/MainWindow.cpp" line="38418"/>
+        <location filename="../src/MainWindow.cpp" line="38429"/>
+        <location filename="../src/MainWindow.cpp" line="38440"/>
+        <location filename="../src/MainWindow.cpp" line="38468"/>
+        <location filename="../src/MainWindow.cpp" line="38475"/>
+        <location filename="../src/MainWindow.cpp" line="38508"/>
+        <location filename="../src/MainWindow.cpp" line="38551"/>
+        <location filename="../src/MainWindow.cpp" line="38578"/>
+        <location filename="../src/MainWindow.cpp" line="38593"/>
+        <location filename="../src/MainWindow.cpp" line="38600"/>
+        <location filename="../src/MainWindow.cpp" line="38611"/>
         <source>Full Repair plan: %1</source>
         <translation>全面维修计划:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38101"/>
+        <location filename="../src/MainWindow.cpp" line="38421"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>强制安全预飞后运行的主机或选修系统中的修复包依赖性. Debian/Ubuntu使用APT;Arch使用一个沙盒预飞的全pacman交易;Alpine使用apk先模拟固定. 此地图直接映射到设置 → 修复破碎的软件包依赖性 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38104"/>
+        <location filename="../src/MainWindow.cpp" line="38424"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM通过一个模拟的dnf重装事务恢复缺失或损坏的软件包文件。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38107"/>
+        <location filename="../src/MainWindow.cpp" line="38427"/>
         <source>Repair Dependencies</source>
         <translation>修复依赖关系</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38112"/>
+        <location filename="../src/MainWindow.cpp" line="38432"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>在运行的主机或选中的修复系统中刷新Debian/Ubuntu APT元数据,而不升级安装的软件包. Arch和Alpine故意拒绝仅限部分元数据的交易;他们小心的升级让包索引本身刷新. 此地图直接映射到设置 → 刷新包元数据 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38115"/>
+        <location filename="../src/MainWindow.cpp" line="38435"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora使用dnf makecache作为其独立的元数据阶段。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38118"/>
+        <location filename="../src/MainWindow.cpp" line="38438"/>
         <source>Refresh Metadata</source>
         <translation>刷新元数据</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38146"/>
+        <location filename="../src/MainWindow.cpp" line="38466"/>
         <source>Simulate and Upgrade</source>
         <translation>模拟和升级</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33792"/>
+        <location filename="../src/MainWindow.cpp" line="33875"/>
         <source>Rebuild DKMS</source>
         <translation>重建 DKMS 系统</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38186"/>
+        <location filename="../src/MainWindow.cpp" line="38506"/>
         <source>Restore Graphical Login</source>
         <translation>恢复图形登录</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38223"/>
+        <location filename="../src/MainWindow.cpp" line="38543"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>为运行中的主机或选中的修复系统重建initramfs图像,只有在映射器和加密系统一致性检查通过之后. 帮助者在Debian/Ubuntu上使用update-initramfs,在Arch上使用交易专用的mkinitcpio试验,在Alpine上使用mkinitfs试验.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38229"/>
+        <location filename="../src/MainWindow.cpp" line="38549"/>
         <source>Rebuild Initramfs</source>
         <translation>重建内存</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38256"/>
+        <location filename="../src/MainWindow.cpp" line="38576"/>
         <source>Repair EFI / UKI</source>
         <translation>修复 EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38261"/>
+        <location filename="../src/MainWindow.cpp" line="38581"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38265"/>
+        <location filename="../src/MainWindow.cpp" line="38585"/>
         <source>Regenerate GRUB2</source>
         <translation>重新生成 GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38268"/>
+        <location filename="../src/MainWindow.cpp" line="38588"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>在强制安全预飞后重新生成运行的主机或所选修系统的GRUB菜单/配置. Debian/Ubuntu使用update-grub;Arch和Alpine使用grub-mkconfig,并带有孤立的试验输出,保存入口的护卫和在之前的菜单条目丢失时回滚. 这不会重新安装EFI加载器文件;当固件加载器本身需要修理时,使用EFI / UKI装机.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38270"/>
+        <location filename="../src/MainWindow.cpp" line="38590"/>
         <source>Regenerate GRUB</source>
         <translation>重新生成 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38276"/>
+        <location filename="../src/MainWindow.cpp" line="38596"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>在强制安全预飞后,重新生成运行的主机或所选修系统的extlinux启动器配置. 被探测到的syslinux/extlinux后端使用更新-extlinux,并配备了保存入口的护卫和靴形备份;现有的靴形条目从未被丢弃. 这只重新生成配置, 不重新安装启动器文件 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38278"/>
+        <location filename="../src/MainWindow.cpp" line="38598"/>
         <source>Regenerate extlinux</source>
         <translation>重新生成 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38289"/>
+        <location filename="../src/MainWindow.cpp" line="38609"/>
         <source>Check File Systems</source>
         <translation>检查文件系统</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38304"/>
+        <location filename="../src/MainWindow.cpp" line="38624"/>
         <source>Reconcile Boot Stack</source>
         <translation>调试脚步堆栈</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38306"/>
-        <location filename="../src/MainWindow.cpp" line="38314"/>
+        <location filename="../src/MainWindow.cpp" line="38626"/>
+        <location filename="../src/MainWindow.cpp" line="38634"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>全面修复计划:人工回收工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38337"/>
+        <location filename="../src/MainWindow.cpp" line="38657"/>
         <source>Repair kernels</source>
         <translation>修复内核</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38341"/>
+        <location filename="../src/MainWindow.cpp" line="38661"/>
         <source>Unknown repair tool</source>
         <translation>未知的修复工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38342"/>
+        <location filename="../src/MainWindow.cpp" line="38662"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>此项目没有注册修复工作流程 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27270"/>
-        <location filename="../src/MainWindow.cpp" line="38343"/>
+        <location filename="../src/MainWindow.cpp" line="27297"/>
+        <location filename="../src/MainWindow.cpp" line="38663"/>
         <source>Unavailable</source>
         <translation>无法获取</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38162"/>
+        <location filename="../src/MainWindow.cpp" line="38482"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>运行一个证据驱动的会话来修复图形登录：恢复默认的登录管理器（依据已安装软件包的证据推导，绝非硬编码的映射），或在确认切换的提示后切换到另一个管理器，每一步都在此重新验证。预期的磁盘解锁提示会获得修复后的控制台路由，以保持可见；助手本身绝不启动图形会话。</translation>
     </message>
@@ -16156,155 +16246,155 @@ The preserved pre-rollback home subvolume was restored as /home — the original
         <translation type="vanished">使用 OpenRC 时，运行级别链接会在不启动管理器的情况下恢复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38297"/>
+        <location filename="../src/MainWindow.cpp" line="38617"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>在部分更新或快照恢复后，将根与其引导工件进行协调：验证mapper/crypttab、重建已安装内核的initramfs镜像、修复引导加载器路径并重新生成其配置，每个步骤都在此重新验证；本会话中已运行过的EFI/UKI修复会被复用。内核和无关的引导条目绝不会被删除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38325"/>
+        <location filename="../src/MainWindow.cpp" line="38645"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份（/home 快照或回滚撤销点）时从该备份恢复。在您确认更改之前不会创建或复制任何内容；若取证证实原因是Boot Bitch回滚，则转到/home回滚，而不是盲目重新创建。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38345"/>
+        <location filename="../src/MainWindow.cpp" line="38665"/>
         <source>Full Repair plan: unavailable</source>
         <translation>完整修复计划:没有</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38369"/>
+        <location filename="../src/MainWindow.cpp" line="38689"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 重用: 本次会话的启动装填器修复将被重用( 重复的启动装填器重建及GRUB再生被跳过) 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39148"/>
+        <location filename="../src/MainWindow.cpp" line="39494"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>此阶段默认关闭: 在此选中它包含在 Full Reference 中 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39225"/>
+        <location filename="../src/MainWindow.cpp" line="39571"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>修复破损的软件包依赖性(所有检测到的软件包管理器)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39228"/>
+        <location filename="../src/MainWindow.cpp" line="39574"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>升级已安装的软件包( 所有检测到的软件包管理器)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39235"/>
+        <location filename="../src/MainWindow.cpp" line="39581"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>修理高山包(apk固定)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39238"/>
+        <location filename="../src/MainWindow.cpp" line="39584"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>升级高山包(apk升级)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39254"/>
+        <location filename="../src/MainWindow.cpp" line="39600"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>修复Arch 包依赖性(完整的 pacman 交易)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39257"/>
+        <location filename="../src/MainWindow.cpp" line="39603"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>升级 Arch 包(完整的 pacman 交易)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39265"/>
+        <location filename="../src/MainWindow.cpp" line="39611"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>修理费多拉包(dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39268"/>
+        <location filename="../src/MainWindow.cpp" line="39614"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>刷新软件包元数据( dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39271"/>
+        <location filename="../src/MainWindow.cpp" line="39617"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>升级 Fedora 软件包(dnf升级)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39276"/>
+        <location filename="../src/MainWindow.cpp" line="39622"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>恢复已检测到的图形登录管理器( OpenRC 运行级别)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39284"/>
+        <location filename="../src/MainWindow.cpp" line="39630"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>恢复检测到的图形登录管理器( %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39293"/>
+        <location filename="../src/MainWindow.cpp" line="39639"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>重建 initramfs(mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39297"/>
+        <location filename="../src/MainWindow.cpp" line="39643"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>重建 initramfs(mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39302"/>
-        <location filename="../src/MainWindow.cpp" line="40070"/>
+        <location filename="../src/MainWindow.cpp" line="39648"/>
+        <location filename="../src/MainWindow.cpp" line="40416"/>
         <source>Regenerate extlinux configuration</source>
         <translation>重新生成 extlinux 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39323"/>
+        <location filename="../src/MainWindow.cpp" line="39669"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>运行中的主机被保护,无法从自身修复.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39327"/>
+        <location filename="../src/MainWindow.cpp" line="39673"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>选中的 Linux 根仍然是 LUKS 加密的 。 首先解锁,刷新设备,然后选择映射的文件系统.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39331"/>
+        <location filename="../src/MainWindow.cpp" line="39677"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>选定目标上未找到可挂载的 Linux 根文件系统 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39342"/>
+        <location filename="../src/MainWindow.cpp" line="39688"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec/Polkit 需要授权维修业务.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39362"/>
+        <location filename="../src/MainWindow.cpp" line="39708"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>运行中的主机磁盘和根组件无法解决 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39369"/>
+        <location filename="../src/MainWindow.cpp" line="39715"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>选定的主机身份不再被标记为受保护的运行系统. 重试前刷新设备 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39379"/>
+        <location filename="../src/MainWindow.cpp" line="39725"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit 需要授权主机维护.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39384"/>
+        <location filename="../src/MainWindow.cpp" line="39730"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>运行中的主机已经准备好 明确守卫维护。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39392"/>
+        <location filename="../src/MainWindow.cpp" line="39738"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>先在受保护的运行主机卡上选择主机维护.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39402"/>
+        <location filename="../src/MainWindow.cpp" line="39748"/>
         <source>Confirm changes to the running host</source>
         <translation>确认运行中的主机的更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39403"/>
+        <location filename="../src/MainWindow.cpp" line="39749"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -16321,12 +16411,12 @@ Linux 根: %2
 帮助者独立地重新检查所选磁盘背面的 /,/boot 和/boot/efi,并应用用于修复目标的相同的包,映射器,EFI/NVRAM和GRUB保存保障.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39411"/>
+        <location filename="../src/MainWindow.cpp" line="39757"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>确认选定修理系统的更改</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39412"/>
+        <location filename="../src/MainWindow.cpp" line="39758"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -16343,46 +16433,46 @@ Linux 根: %2
 运行中的主机独立重新检查,被特权助手拒绝.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39409"/>
-        <location filename="../src/MainWindow.cpp" line="39418"/>
+        <location filename="../src/MainWindow.cpp" line="39755"/>
+        <location filename="../src/MainWindow.cpp" line="39764"/>
         <source>Run Repair</source>
         <translation>修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39436"/>
+        <location filename="../src/MainWindow.cpp" line="39782"/>
         <source>Repair unavailable</source>
         <translation>无法修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39844"/>
+        <location filename="../src/MainWindow.cpp" line="40190"/>
         <source>%1 failed</source>
         <translation>%1 失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39844"/>
+        <location filename="../src/MainWindow.cpp" line="40190"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>修复行动失败. 为失败阶段及其原因审查日志中捕获的助手输出.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39964"/>
+        <location filename="../src/MainWindow.cpp" line="40310"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>文件系统的检查和修复已经在运行中 。 等待它完成后再开始另一个修复; 此请求没有排队 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39968"/>
+        <location filename="../src/MainWindow.cpp" line="40314"/>
         <source>File system repair in progress</source>
         <translation>文件系统修理正在进行</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39986"/>
-        <location filename="../src/MainWindow.cpp" line="40352"/>
+        <location filename="../src/MainWindow.cpp" line="40332"/>
+        <location filename="../src/MainWindow.cpp" line="40698"/>
         <source>Repair diagnostics required</source>
         <translation>需要修理的诊断</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13929"/>
-        <location filename="../src/MainWindow.cpp" line="39990"/>
-        <location filename="../src/MainWindow.cpp" line="40143"/>
+        <location filename="../src/MainWindow.cpp" line="40336"/>
+        <location filename="../src/MainWindow.cpp" line="40489"/>
         <source>Repair tool unavailable</source>
         <translation>无法修复工具</translation>
     </message>
@@ -16409,7 +16499,7 @@ Linux 根: %2
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10258"/>
-        <location filename="../src/MainWindow.cpp" line="28116"/>
+        <location filename="../src/MainWindow.cpp" line="28143"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>运行当前范围的选定只读诊断 。</translation>
     </message>
@@ -16449,72 +16539,72 @@ Linux 根: %2
         <translation>一个解锁的Linux文件系统已经可见;Boot Bitch重新使用现有的映射器.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19987"/>
+        <location filename="../src/MainWindow.cpp" line="20011"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
         <translation>运行中选择的主机用于守护维护: %1 → 根组件: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19994"/>
+        <location filename="../src/MainWindow.cpp" line="20018"/>
         <source> · Automatically detected system component: %1</source>
         <translation>自动检测的系统组件:%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20016"/>
+        <location filename="../src/MainWindow.cpp" line="20040"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
         <translation>为主机Shell选择的运行主机: %1 → 根组件: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20044"/>
+        <location filename="../src/MainWindow.cpp" line="20068"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
         <translation>行选择只检查; 按“ 选择目标” 进行修复 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20045"/>
+        <location filename="../src/MainWindow.cpp" line="20069"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
         <translation>选定的修复目标：修复、诊断、快照和文件复制以该驱动器为目标，直到「选择目标」选择另一个驱动器。%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28237"/>
+        <location filename="../src/MainWindow.cpp" line="28264"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 results; 重新运行以获取新数据.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32125"/>
+        <location filename="../src/MainWindow.cpp" line="32172"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>诊断被用户取消;部分结果被丢弃,此范围的缓存证据无效. 在修复之前再做一次诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32129"/>
+        <location filename="../src/MainWindow.cpp" line="32176"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>诊断被用户取消;部分结果被丢弃,这个诊断的缓存部分无效. 在修复之前再运行一次</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38126"/>
+        <location filename="../src/MainWindow.cpp" line="38446"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>先模拟包交易,检查提议的清除,然后进行安全升级.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38129"/>
+        <location filename="../src/MainWindow.cpp" line="38449"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu根据模拟反馈选择APT模式(升级或完全升级)。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38132"/>
+        <location filename="../src/MainWindow.cpp" line="38452"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>检测到的apk后端也会运行它自己的受保护升级事务。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38136"/>
+        <location filename="../src/MainWindow.cpp" line="38456"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch在沙箱化的下载预检后运行一个完整的pacman事务。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38139"/>
+        <location filename="../src/MainWindow.cpp" line="38459"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine在模拟后运行一个受保护的apk upgrade事务。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38142"/>
+        <location filename="../src/MainWindow.cpp" line="38462"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora在一次无移除、无降级且经过签名检查的模拟之后,运行一个受保护的dnf upgrade事务。</translation>
     </message>
@@ -16527,13 +16617,13 @@ Linux 根: %2
         <translation type="vanished">检测到的后端为GDM3;其配置存在于/etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38172"/>
-        <location filename="../src/MainWindow.cpp" line="38252"/>
+        <location filename="../src/MainWindow.cpp" line="38492"/>
+        <location filename="../src/MainWindow.cpp" line="38572"/>
         <source>The detected backend is %1.</source>
         <translation>检测到的后端为%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38226"/>
+        <location filename="../src/MainWindow.cpp" line="38546"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>检测到的dracut后端将每个已安装的kernel与其/boot vmlinuz和initramfs镜像配对,用lsinitrd验证试构建,并备份每个镜像,以便验证失败时恢复它。</translation>
     </message>
@@ -16562,241 +16652,241 @@ Linux 根: %2
         <translation type="vanished">在Fedora BIOS目标上,此操作验证mapper/crypttab、重建dracut initramfs镜像并重新生成GRUB2配置(仅配置;受保护的引导加载器重装留在GRUB阶段)。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39143"/>
+        <location filename="../src/MainWindow.cpp" line="39489"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>还没有缓存的能力证据; 保存您的保存选择并在诊断后重新检查 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39995"/>
+        <location filename="../src/MainWindow.cpp" line="40341"/>
         <source>Validate running host</source>
         <translation>验证运行中的主机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40000"/>
+        <location filename="../src/MainWindow.cpp" line="40346"/>
         <source>Validate repair target</source>
         <translation>校验修复目标</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40014"/>
-        <location filename="../src/MainWindow.cpp" line="40359"/>
-        <location filename="../src/MainWindow.cpp" line="40773"/>
+        <location filename="../src/MainWindow.cpp" line="40360"/>
+        <location filename="../src/MainWindow.cpp" line="40705"/>
+        <location filename="../src/MainWindow.cpp" line="41125"/>
         <source>running host</source>
         <translation>运行中的主机</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40015"/>
-        <location filename="../src/MainWindow.cpp" line="40360"/>
-        <location filename="../src/MainWindow.cpp" line="40774"/>
+        <location filename="../src/MainWindow.cpp" line="40361"/>
+        <location filename="../src/MainWindow.cpp" line="40706"/>
+        <location filename="../src/MainWindow.cpp" line="41126"/>
         <source>selected repair system</source>
         <translation>选定修理系统</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40019"/>
+        <location filename="../src/MainWindow.cpp" line="40365"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>%1 中完全中断的软件包配置 dpkg -- confition - a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40023"/>
+        <location filename="../src/MainWindow.cpp" line="40369"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>%1 修复破损的APT 包依赖性</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40027"/>
+        <location filename="../src/MainWindow.cpp" line="40373"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>刷新 %1 中的 APT 包元数据</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40031"/>
+        <location filename="../src/MainWindow.cpp" line="40377"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>运行分配特定交易预飞, 然后选择 %1 的安全升级</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40053"/>
+        <location filename="../src/MainWindow.cpp" line="40399"/>
         <source>Rebuild initramfs</source>
         <translation>重建 initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40055"/>
+        <location filename="../src/MainWindow.cpp" line="40401"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>为 %1 重建所有 initramfs 图像</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40057"/>
+        <location filename="../src/MainWindow.cpp" line="40403"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>修复 EFI / UKI 卸载器</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40061"/>
-        <location filename="../src/MainWindow.cpp" line="40085"/>
+        <location filename="../src/MainWindow.cpp" line="40407"/>
+        <location filename="../src/MainWindow.cpp" line="40431"/>
         <source>detected bootloader</source>
         <translation>检测到的卸载器</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40063"/>
+        <location filename="../src/MainWindow.cpp" line="40409"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>修复%1 %2启动路径,通过其守卫的安装器或供应商建造器,保留所有其他启动条目</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40064"/>
+        <location filename="../src/MainWindow.cpp" line="40410"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>当守护安装器只写入文件时, 恢复一个已核实的默认加载器条目</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4672"/>
-        <location filename="../src/MainWindow.cpp" line="40066"/>
+        <location filename="../src/MainWindow.cpp" line="40412"/>
         <source>Regenerate GRUB configuration</source>
         <translation>重新生成 GRUB 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32062"/>
-        <location filename="../src/MainWindow.cpp" line="32070"/>
+        <location filename="../src/MainWindow.cpp" line="32109"/>
+        <location filename="../src/MainWindow.cpp" line="32117"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>运行 %1 诊断: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32578"/>
+        <location filename="../src/MainWindow.cpp" line="32625"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>自动生成主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32579"/>
+        <location filename="../src/MainWindow.cpp" line="32626"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>自动恢复目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32581"/>
+        <location filename="../src/MainWindow.cpp" line="32628"/>
         <source>Running all Host diagnostics</source>
         <translation>运行所有主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32582"/>
+        <location filename="../src/MainWindow.cpp" line="32629"/>
         <source>Running all Target diagnostics</source>
         <translation>运行所有目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31728"/>
-        <location filename="../src/MainWindow.cpp" line="33134"/>
+        <location filename="../src/MainWindow.cpp" line="31755"/>
+        <location filename="../src/MainWindow.cpp" line="33185"/>
         <source>Regenerating Host diagnostics</source>
         <translation>重生主机诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27050"/>
+        <location filename="../src/MainWindow.cpp" line="27077"/>
         <source>No</source>
         <translation>没有</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30726"/>
+        <location filename="../src/MainWindow.cpp" line="30753"/>
         <source>%1 aborted — %2</source>
         <translation>%1 流产 — %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31727"/>
-        <location filename="../src/MainWindow.cpp" line="33135"/>
+        <location filename="../src/MainWindow.cpp" line="31754"/>
+        <location filename="../src/MainWindow.cpp" line="33186"/>
         <source>Regenerating Target diagnostics</source>
         <translation>目标诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32357"/>
+        <location filename="../src/MainWindow.cpp" line="32404"/>
         <source>Write</source>
         <translation>写入</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32885"/>
+        <location filename="../src/MainWindow.cpp" line="32932"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>自动诊断功能启用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32888"/>
+        <location filename="../src/MainWindow.cpp" line="32935"/>
         <source>running-host maintenance deselected</source>
         <translation>取消运行主机维护</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32891"/>
+        <location filename="../src/MainWindow.cpp" line="32938"/>
         <source>running-host maintenance selected</source>
         <translation>选择运行中的主机维护</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32894"/>
+        <location filename="../src/MainWindow.cpp" line="32941"/>
         <source>running-host default boot entry changed</source>
         <translation>更改运行中的主机默认启动项</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32897"/>
+        <location filename="../src/MainWindow.cpp" line="32944"/>
         <source>repair target selection changed</source>
         <translation>修改目标选择</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32900"/>
+        <location filename="../src/MainWindow.cpp" line="32947"/>
         <source>diagnostic cancelled by the user</source>
         <translation>被用户取消的诊断</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32903"/>
+        <location filename="../src/MainWindow.cpp" line="32950"/>
         <source>snapshot rollback completed</source>
         <translation>完成快照滚动</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32906"/>
+        <location filename="../src/MainWindow.cpp" line="32953"/>
         <source>snapshot rollback failed</source>
         <translation>快照回滚失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32909"/>
+        <location filename="../src/MainWindow.cpp" line="32956"/>
         <source>target diagnostic identity changed</source>
         <translation>目标诊断身份改变</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32912"/>
+        <location filename="../src/MainWindow.cpp" line="32959"/>
         <source>target configuration edited</source>
         <translation>目标配置已编辑</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32915"/>
+        <location filename="../src/MainWindow.cpp" line="32962"/>
         <source>administrator authorization became active</source>
         <translation>管理员授权开始激活</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32918"/>
+        <location filename="../src/MainWindow.cpp" line="32965"/>
         <source>Full Repair plan completed</source>
         <translation>完成全部修复计划</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32921"/>
+        <location filename="../src/MainWindow.cpp" line="32968"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>一个不更改软件包的软件包安装( 能力证据重新检测)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34381"/>
+        <location filename="../src/MainWindow.cpp" line="34464"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>错误: 无法读取会话日志 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34481"/>
+        <location filename="../src/MainWindow.cpp" line="34564"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>选中的日志条目不是一个有效的会话日志; 注释没有写入 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34506"/>
+        <location filename="../src/MainWindow.cpp" line="34589"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>本说明将附在选定的会议日志%1。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34515"/>
+        <location filename="../src/MainWindow.cpp" line="34598"/>
         <source>Enter the note text</source>
         <translation>输入注释文本</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34556"/>
+        <location filename="../src/MainWindow.cpp" line="34639"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>选中的会话日志 %1 无法写; 注释未添加 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34566"/>
+        <location filename="../src/MainWindow.cpp" line="34649"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>附于上届会议日志的注解 %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34659"/>
+        <location filename="../src/MainWindow.cpp" line="34742"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -16805,22 +16895,22 @@ Linux 根: %2
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34749"/>
+        <location filename="../src/MainWindow.cpp" line="34832"/>
         <source>Session log retention</source>
         <translation>会话日志保留</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37481"/>
+        <location filename="../src/MainWindow.cpp" line="37564"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>没有选择完整修复阶段 —— 使用配置计划或设置 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37531"/>
+        <location filename="../src/MainWindow.cpp" line="37614"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>未选择修复阶段 。 使用配置计划来选择会运行的阶段 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37814"/>
+        <location filename="../src/MainWindow.cpp" line="37897"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Repository 最新内核:%1(比最新安装的更新; %2).</translation>
     </message>
@@ -16829,12 +16919,12 @@ Linux 根: %2
         <translation type="vanished">使用 OpenRC 时，运行级别链接会被恢复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38206"/>
+        <location filename="../src/MainWindow.cpp" line="38526"/>
         <source>Repair input devices</source>
         <translation>修复输入设备</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38218"/>
+        <location filename="../src/MainWindow.cpp" line="38538"/>
         <source>Repair network</source>
         <translation>维修网络</translation>
     </message>
@@ -16843,42 +16933,42 @@ Linux 根: %2
         <translation type="vanished">一个失败的安装恢复了 ESP 备份;解码的条目保留它们的发行/供应商标签和驱动模式,其它磁盘上不相关的条目也永远不会被移除.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38262"/>
+        <location filename="../src/MainWindow.cpp" line="38582"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>在强制安全预飞后重新生成运行中的主机或选中的修复系统的GRUB2配置(grub2-mkconfig-no-grubenv-update,/boot/grub2/grub.cfg with the BLS article preference),使用一个保存入口的守护器和一个回滚器,因此没有菜单或BLS条目丢失. 当只读的启动码探测器发现MBR或BIOS启动分区断裂时,同一级执行一个被守卫的grub2-install -- target=i386-pc启动码带备份和回滚的重新安装;它从来不写固件NVRAM或重新安装EFI加载器文件——当固件加载器本身需要修理时使用EFI/UKI加载器.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38333"/>
+        <location filename="../src/MainWindow.cpp" line="38653"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>审查已安装的内核目录,选择一个混凝土内核修复动作:去掉最古老/超旧或最新的内核,去掉孤儿头/组件/构建支持,安装缺失头,重新安装不完整的内核,或者安装寄存器-末端内核. 在你选择一个动作确认之前, 任何内容都不会被删除或修改。 运行中的内核始终受到保护,其余内核的initramfs图像和启动器配置在移除后重新生成.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38449"/>
+        <location filename="../src/MainWindow.cpp" line="38795"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>从证据中选择 GPU 驱动程序修复动作 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38451"/>
+        <location filename="../src/MainWindow.cpp" line="38797"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>从证据中选择输入设备修复动作 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38453"/>
+        <location filename="../src/MainWindow.cpp" line="38799"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>从证据中选择网络修复动作 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39504"/>
+        <location filename="../src/MainWindow.cpp" line="39850"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>开始特权动作:%2(%3)上的%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39534"/>
+        <location filename="../src/MainWindow.cpp" line="39880"/>
         <source>Running Host repair: %1…</source>
         <translation>运行主机修复: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39535"/>
+        <location filename="../src/MainWindow.cpp" line="39881"/>
         <source>Running Target repair: %1…</source>
         <translation>运行目标修复: %1…</translation>
     </message>
@@ -16902,94 +16992,94 @@ The previous root was retained as a timestamped rollback undo point and the boot
 上一个根被保留为时间标注的回滚取消点,启动堆栈通过调节. 推进的根在修理目标下次启动时生效——在准备就绪时正常地重启目标(恢复主机从不重弹).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23758"/>
-        <location filename="../src/MainWindow.cpp" line="23763"/>
-        <location filename="../src/MainWindow.cpp" line="23809"/>
+        <location filename="../src/MainWindow.cpp" line="23785"/>
+        <location filename="../src/MainWindow.cpp" line="23790"/>
+        <location filename="../src/MainWindow.cpp" line="23836"/>
         <source>Snapshot deletion unavailable</source>
         <translation>快照删除不可用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23810"/>
+        <location filename="../src/MainWindow.cpp" line="23837"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>请先选择一个或多个快照；回滚撤销点无法删除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23837"/>
+        <location filename="../src/MainWindow.cpp" line="23864"/>
         <source>Deleting running-host snapshots</source>
         <translation>正在删除运行主机快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23840"/>
+        <location filename="../src/MainWindow.cpp" line="23867"/>
         <source>Deleting snapshots</source>
         <translation>正在删除快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23854"/>
+        <location filename="../src/MainWindow.cpp" line="23881"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>正在删除 %1 个运行主机 Btrfs 快照：%2。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23859"/>
+        <location filename="../src/MainWindow.cpp" line="23886"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>正在为修复目标删除 %1 个 Btrfs 快照：%2。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23865"/>
+        <location filename="../src/MainWindow.cpp" line="23892"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>删除运行主机 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23868"/>
+        <location filename="../src/MainWindow.cpp" line="23895"/>
         <source>Delete Btrfs snapshots</source>
         <translation>删除 Btrfs 快照</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23919"/>
+        <location filename="../src/MainWindow.cpp" line="23946"/>
         <source>%1 (%2)</source>
         <translation>%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23923"/>
+        <location filename="../src/MainWindow.cpp" line="23950"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>已删除：%1 · 已不存在：%2 · 失败：%3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23945"/>
+        <location filename="../src/MainWindow.cpp" line="23972"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>快照删除已完成（%1）；快照清单正在后台重新加载。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23973"/>
+        <location filename="../src/MainWindow.cpp" line="24000"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>快照删除在确认提示处被拒绝；未做任何更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23983"/>
+        <location filename="../src/MainWindow.cpp" line="24010"/>
         <source>Failed: %1</source>
         <translation>失败：%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24001"/>
+        <location filename="../src/MainWindow.cpp" line="24028"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>快照删除部分完成：%1。请在快照详情面板和日志中查看每个 ID 的结果。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24003"/>
+        <location filename="../src/MainWindow.cpp" line="24030"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>快照删除部分完成：%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24065"/>
+        <location filename="../src/MainWindow.cpp" line="24092"/>
         <source>The snapshot deletion failed.</source>
         <translation>快照删除失败。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24067"/>
+        <location filename="../src/MainWindow.cpp" line="24094"/>
         <source>Snapshot deletion failed</source>
         <translation>快照删除失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24706"/>
+        <location filename="../src/MainWindow.cpp" line="24733"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>暂存回滚已被撤销 — 运行中的根再次成为 Btrfs 默认根，因此没有待处理事项。点击“取消”可清除这条过时的提醒。</translation>
     </message>
@@ -16998,28 +17088,28 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <translation type="vanished">Home 快照回滚已暂存——回滚后的 /home 快照将在下次重启时生效（原 /home 子卷保留为撤销点）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24961"/>
+        <location filename="../src/MainWindow.cpp" line="24988"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Home 快照回滚已暂存——修复目标将在下次启动时将 home 快照 %1 作为 /home 启动（原 /home 子卷保留为撤销点）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25322"/>
+        <location filename="../src/MainWindow.cpp" line="25349"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>暂存的运行中主机回滚已被撤销：运行中的根再次成为 Btrfs 默认根。未做任何更改，过时的重启提醒已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25324"/>
+        <location filename="../src/MainWindow.cpp" line="25351"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>暂存的运行中主机回滚已被撤销；过时的重启提醒已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25325"/>
-        <location filename="../src/MainWindow.cpp" line="25533"/>
+        <location filename="../src/MainWindow.cpp" line="25352"/>
+        <location filename="../src/MainWindow.cpp" line="25560"/>
         <source>Staged rollback already un-staged</source>
         <translation>暂存回滚已被撤销</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25326"/>
+        <location filename="../src/MainWindow.cpp" line="25353"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -17028,12 +17118,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 没有待处理事项，也没有任何更改。过时的重启提醒及其横幅已清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25352"/>
+        <location filename="../src/MainWindow.cpp" line="25379"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>助手未找到可解析的暂存运行中主机回滚；过时的重启提醒及其横幅已清除。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25355"/>
+        <location filename="../src/MainWindow.cpp" line="25382"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -17042,12 +17132,13 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 未做任何更改，过时的重启提醒及其横幅已清除。请查看快照输出和日志。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37809"/>
+        <location filename="../src/MainWindow.cpp" line="37892"/>
+        <location filename="../src/MainWindow.cpp" line="38056"/>
         <source>Kernel build compiler: %1.</source>
         <translation>内核构建编译器：%1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37851"/>
+        <location filename="../src/MainWindow.cpp" line="37934"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1(标题不能安装:%2)</translation>
     </message>
@@ -17060,12 +17151,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">使用 OpenRC 时，该引导流程恢复管理器的默认运行级别符号链接而不启动它。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38309"/>
+        <location filename="../src/MainWindow.cpp" line="38629"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>将 boot-bitch 数字锁定模块添加到检测到的 initramfs 并重建 initrd 镜像，使数字锁定从最早的启动点起开启：驱动器解密提示（若存在）以及随后的图形登录和控制台登录都继承该状态。更改在下次启动时生效；桌面自身的数字锁定设置绝不更改。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38312"/>
+        <location filename="../src/MainWindow.cpp" line="38632"/>
         <source>Enable Num Lock</source>
         <translation>启用数字锁定</translation>
     </message>
@@ -17074,310 +17165,310 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">在屏幕上的取证证据陪同下完成缺失主目录修复：每个主目录缺失的账户都会从骨架模板重新创建并赋予正确的所有权，或者在存在经证实的备份（/home 快照或回滚撤销点）时从该备份恢复。在您确认确切的更改之前不会创建或复制任何内容；若取证证实原因是Boot Bitch回滚，则转到/home回滚，而不是盲目重新创建。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39604"/>
+        <location filename="../src/MainWindow.cpp" line="39950"/>
         <source>Repair output</source>
         <translation>修复输出</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39861"/>
+        <location filename="../src/MainWindow.cpp" line="40207"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>文件副本没有更改与诊断相关的文件系统;缓存诊断仍然可用。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39966"/>
+        <location filename="../src/MainWindow.cpp" line="40312"/>
         <source>%1 refused: %2</source>
         <translation>%1拒绝:%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40035"/>
+        <location filename="../src/MainWindow.cpp" line="40381"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>使用检测到的 %2 构建系统重建 %1 树外内核模块</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40068"/>
+        <location filename="../src/MainWindow.cpp" line="40414"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>%1 GRUB 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40072"/>
+        <location filename="../src/MainWindow.cpp" line="40418"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>重新生成%1 extlinux 启动器配置,并配备一个进项保护器</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40074"/>
+        <location filename="../src/MainWindow.cpp" line="40420"/>
         <source>Reconcile boot stack</source>
         <translation>协调引导栈</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40087"/>
+        <location filename="../src/MainWindow.cpp" line="40433"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>对 %1 进行校验绘图员/crypttab</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40088"/>
+        <location filename="../src/MainWindow.cpp" line="40434"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>为已安装的内核建造和重建initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40089"/>
+        <location filename="../src/MainWindow.cpp" line="40435"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>修复检测到的 %1 启动路径, 只删除重复的默认目的地</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40090"/>
+        <location filename="../src/MainWindow.cpp" line="40436"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>重新生成检测到的启动器配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40092"/>
+        <location filename="../src/MainWindow.cpp" line="40438"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>重用已完成的 %1 的装机修复: 跳过重复装机的重建和GRUB再生</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40139"/>
+        <location filename="../src/MainWindow.cpp" line="40485"/>
         <source>Enable Num Lock early boot</source>
         <translation>启用启动早期数字锁定</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40143"/>
+        <location filename="../src/MainWindow.cpp" line="40489"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>没有为所选工具注册修复工作流程 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40150"/>
+        <location filename="../src/MainWindow.cpp" line="40496"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>对%1(%2字节)使用缓存的只读诊断证据.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40154"/>
-        <location filename="../src/MainWindow.cpp" line="40381"/>
+        <location filename="../src/MainWindow.cpp" line="40500"/>
+        <location filename="../src/MainWindow.cpp" line="40727"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>完成只读诊断;在确认修复前审查日志中的全部证据。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40204"/>
+        <location filename="../src/MainWindow.cpp" line="40550"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>GPU驱动程序修复拒绝:先运行%1诊断(没有缓存的GPU证据).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
+        <location filename="../src/MainWindow.cpp" line="40552"/>
         <source>GPU driver repair unavailable</source>
         <translation>GPU 驱动程序无法修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
+        <location filename="../src/MainWindow.cpp" line="40552"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>在启动GPU驱动程序修复前运行%1诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40235"/>
+        <location filename="../src/MainWindow.cpp" line="40581"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>输入设备修复被拒绝:先运行 %1 诊断(没有缓存输入证据).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40237"/>
+        <location filename="../src/MainWindow.cpp" line="40583"/>
         <source>Input device repair unavailable</source>
         <translation>无法修复输入设备</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40237"/>
+        <location filename="../src/MainWindow.cpp" line="40583"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>在启动输入设备修复前运行%1诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40258"/>
+        <location filename="../src/MainWindow.cpp" line="40604"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>网络修复拒绝:先运行%1诊断(无缓存网络证据).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40260"/>
+        <location filename="../src/MainWindow.cpp" line="40606"/>
         <source>Network repair unavailable</source>
         <translation>无法修复网络</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40260"/>
+        <location filename="../src/MainWindow.cpp" line="40606"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>在开始网络修复前运行%1诊断.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40285"/>
+        <location filename="../src/MainWindow.cpp" line="40631"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>图形登录修复拒绝：请先运行 %1 诊断（没有缓存的显示证据）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
         <source>Graphical login repair unavailable</source>
         <translation>图形登录修复不可用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40287"/>
+        <location filename="../src/MainWindow.cpp" line="40633"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>开始图形登录修复前，请先运行 %1 诊断。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40362"/>
+        <location filename="../src/MainWindow.cpp" line="40708"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>运行只读文件系统检查, 然后修复选中的设备</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40364"/>
+        <location filename="../src/MainWindow.cpp" line="40710"/>
         <source>Repair broken APT dependencies</source>
         <translation>修复破损的APT 依赖性</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40365"/>
+        <location filename="../src/MainWindow.cpp" line="40711"/>
         <source>Refresh APT package metadata</source>
         <translation>刷新 APT 软件包元数据</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40366"/>
+        <location filename="../src/MainWindow.cpp" line="40712"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>先模拟APT,然后选择安全升级/全升级/Dist升级交易</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40368"/>
+        <location filename="../src/MainWindow.cpp" line="40714"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>恢复检测到的显示管理器和图形 。 目标不启动图形用户界面</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40369"/>
+        <location filename="../src/MainWindow.cpp" line="40715"/>
         <source>Rebuild all initramfs images</source>
         <translation>重建所有 initramfs 图像</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40370"/>
+        <location filename="../src/MainWindow.cpp" line="40716"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>使用经过验证的ESP修理%1 EFI / UKI靴道</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40371"/>
+        <location filename="../src/MainWindow.cpp" line="40717"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>重新生成 %1 GRUB 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40372"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>重新生成 %1 extlinux 配置</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40378"/>
+        <location filename="../src/MainWindow.cpp" line="40724"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>使用缓存的只读诊断证据进行全修(%1字节).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40467"/>
+        <location filename="../src/MainWindow.cpp" line="40819"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>全面修复计划启动. 仅读文件系统先检查阶段前运行,然后选择修复阶段;每个阶段完成时输出流在此.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40699"/>
+        <location filename="../src/MainWindow.cpp" line="41051"/>
         <source>File system check unavailable</source>
         <translation>文件系统检查不可用</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40714"/>
+        <location filename="../src/MainWindow.cpp" line="41066"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>在%1(%2)上开始只读文件系统检查(Full维修前期).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40716"/>
+        <location filename="../src/MainWindow.cpp" line="41068"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>在%1(%2)上开始手动只读文件系统检查(独立,不是全修计划的一部分).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40725"/>
+        <location filename="../src/MainWindow.cpp" line="41077"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>检查文件系统( 完全修复前阶段)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40726"/>
+        <location filename="../src/MainWindow.cpp" line="41078"/>
         <source>Check File Systems (manual)</source>
         <translation>检查文件系统( 手工)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40733"/>
+        <location filename="../src/MainWindow.cpp" line="41085"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>特权助手没有返回文件系统检查输出 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40735"/>
+        <location filename="../src/MainWindow.cpp" line="41087"/>
         <source>File system check output
 %1</source>
         <translation>文件系统检查输出
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40740"/>
+        <location filename="../src/MainWindow.cpp" line="41092"/>
         <source>File system check failed</source>
         <translation>文件系统检查失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40740"/>
+        <location filename="../src/MainWindow.cpp" line="41092"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>只读文件系统检查失败 。 为此审查日志中捕获的助手输出.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40756"/>
+        <location filename="../src/MainWindow.cpp" line="41108"/>
         <source>File system repair unavailable</source>
         <translation>文件系统无法修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40769"/>
+        <location filename="../src/MainWindow.cpp" line="41121"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>检查和维修文件系统(全面修理)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40770"/>
+        <location filename="../src/MainWindow.cpp" line="41122"/>
         <source>Checking and repairing file systems</source>
         <translation>检查和维修文件系统</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40820"/>
+        <location filename="../src/MainWindow.cpp" line="41172"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 挂载文件系统被跳过, 因为他们的检查工具是离线的</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40824"/>
+        <location filename="../src/MainWindow.cpp" line="41176"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1 文件系统不支持或没有安装的检查工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40828"/>
+        <location filename="../src/MainWindow.cpp" line="41180"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>在%1根,/boot,ESP或/home文件系统中没有发现文件系统错误. 没有修复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40830"/>
+        <location filename="../src/MainWindow.cpp" line="41182"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>在%1根,/boot,ESP或/home文件系统上没有发现可修复的文件系统错误,但是%2. 没有修复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40862"/>
+        <location filename="../src/MainWindow.cpp" line="41214"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>仅读检查在 %1 挂载的文件系统上发现了没有从此环境中安全修复模式的问题 。 卸载文件系统并再次检查, 或从不使用它的有效系统修复它 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40883"/>
+        <location filename="../src/MainWindow.cpp" line="41235"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>任何修复运行前文件系统修复被取消 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40895"/>
+        <location filename="../src/MainWindow.cpp" line="41247"/>
         <source>Run %1 repair on %2</source>
         <translation>在 %2 上运行 %1 修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40916"/>
+        <location filename="../src/MainWindow.cpp" line="41268"/>
         <source>Dangerous Btrfs repair</source>
         <translation>危险Btrfs修理</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40917"/>
+        <location filename="../src/MainWindow.cpp" line="41269"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs 检查 - 修复是一个最后的工具</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40918"/>
+        <location filename="../src/MainWindow.cpp" line="41270"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -17388,49 +17479,49 @@ Run btrfs check --repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40922"/>
+        <location filename="../src/MainWindow.cpp" line="41274"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>运行危险的 Btrfs 修复</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40924"/>
+        <location filename="../src/MainWindow.cpp" line="41276"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs check --repair在额外危险确认时已取消。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40959"/>
+        <location filename="../src/MainWindow.cpp" line="41311"/>
         <source>File system repair (%1)</source>
         <translation>文件系统修理(%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40960"/>
+        <location filename="../src/MainWindow.cpp" line="41312"/>
         <source>File system repair (%1, manual)</source>
         <translation>文件系统修理(%1,手动)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40964"/>
+        <location filename="../src/MainWindow.cpp" line="41316"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>特权助手没有返回修复输出 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40966"/>
+        <location filename="../src/MainWindow.cpp" line="41318"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>%1 (%2) 文件系统修复输出
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41001"/>
+        <location filename="../src/MainWindow.cpp" line="41353"/>
         <source>File system repair failed</source>
         <translation>文件系统修复失败</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41001"/>
+        <location filename="../src/MainWindow.cpp" line="41353"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>一个或多个文件系统修复失败 。 为失败的设备及其原因审查日志中捕获的助手输出 。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41228"/>
+        <location filename="../src/MainWindow.cpp" line="41580"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>设备列自动大小 。 拖动信头以微调宽度 。</translation>
     </message>
@@ -17455,22 +17546,22 @@ Run btrfs check --repair on:
         <translation>保留的 %1 暂存源记录（快照 %2）已过时 — 实时暂存状态已消失，因此记录已清除，快照不再受删除保护。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21339"/>
+        <location filename="../src/MainWindow.cpp" line="21363"/>
         <source>Resolve the staged running-host rollback state</source>
         <translation>解析暂存的运行中主机回滚状态</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21403"/>
+        <location filename="../src/MainWindow.cpp" line="21427"/>
         <source>Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored.</source>
         <translation>已重新解析暂存的运行中主机 /home 回滚：实时 /home 挂载仍在运行保留的撤销点子卷，因此暂存状态将保留至下次重启。暂存横幅和取消按钮已恢复。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21411"/>
+        <location filename="../src/MainWindow.cpp" line="21435"/>
         <source>The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it.</source>
         <translation>运行中主机的实时证据证明暂存的 /home 回滚已解决；提醒将以过时措辞保持可见，直到取消将其清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22532"/>
+        <location filename="../src/MainWindow.cpp" line="22558"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
         <translation>home 快照 %1 已暂存为运行中主机的 /home，将在下次重启时生效。</translation>
     </message>
@@ -17481,12 +17572,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 使用“立即重启”可立即重启，使用“稍后”可继续工作并手动重启。您可以随时在快照选项卡中撤销 home 回滚（取消）。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24615"/>
+        <location filename="../src/MainWindow.cpp" line="24642"/>
         <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>运行中主机 /home 回滚在启动 %1 时生效；提醒将保持为已解决状态，直到取消将其清除。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24903"/>
+        <location filename="../src/MainWindow.cpp" line="24930"/>
         <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>已刷新的运行中主机快照证据证明暂存的 home 回滚已被撤销；提醒将保持为已解决状态，直到取消将其清除。</translation>
     </message>
@@ -17499,17 +17590,17 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">暂存的运行中主机 /home 回滚已撤销；仍有另一个暂存的 home 状态保留，并等待下次重启。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24732"/>
+        <location filename="../src/MainWindow.cpp" line="24759"/>
         <source>Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.</source>
         <translation>需要重启 — 运行中主机将在下次重启后启动原始的 /home。运行中的会话将继续提供当前的 /home，直到那时。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24738"/>
+        <location filename="../src/MainWindow.cpp" line="24765"/>
         <source>Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>需要重启 — 运行中主机将在下次重启后启动已回滚的 /home 快照。之前的 /home 子卷保留为撤销点。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24740"/>
+        <location filename="../src/MainWindow.cpp" line="24767"/>
         <source>Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>需要重启 — 运行中主机将在下次重启后启动 home 快照 %1。之前的 /home 子卷保留为撤销点。</translation>
     </message>
@@ -17518,7 +17609,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <translation type="vanished">暂存的运行中主机 /home 回滚已撤销；运行中主机将继续提供当前的 /home，直到下次重启返回原始的 /home。</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24603"/>
+        <location filename="../src/MainWindow.cpp" line="24630"/>
         <source>The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.</source>
         <translation>运行中主机 /home 回滚的取消在启动 %1 时生效；运行中主机已返回原始的 /home，提醒已清除。</translation>
     </message>

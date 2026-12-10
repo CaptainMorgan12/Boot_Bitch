@@ -37606,7 +37606,12 @@ void MainWindow::updateFullRepairSummary()
                 }
             }
         }
-        m_runFullRepairButton->setEnabled(selectedCount > 0 && targetReady && diagnosticsReady);
+        // W3 (the mid-plan re-click wedge, suspenders): any gate refresh while
+        // a plan is running must keep the Run button disabled — the button was
+        // disarmed at plan start and only finishFullRepairPlan() re-arms it
+        // through this same refresh.
+        m_runFullRepairButton->setEnabled(selectedCount > 0 && targetReady && diagnosticsReady
+                                          && !m_fullRepairPlanInProgress);
         if (m_fullRepairReadinessLabel) {
             QString readiness;
             if (selectedCount == 0) {
@@ -40734,18 +40739,31 @@ void MainWindow::runFullRepair()
     // evidence they were approved with, no per-stage STALE notice or refresh
     // is emitted, and finishFullRepairPlan() invalidates and regenerates once
     // after the last stage (including aborted and failed plans).
+    //
+    // W3 (the mid-plan re-click wedge, suspenders): the plan claims its
+    // progress dialog BEFORE any plan state is written. beginFullRepairProgressDialog()
+    // refuses a re-entrant call while a plan is already running, so a second
+    // Run Full Repair can never start over the first — the running dialog is
+    // never closed out from under its plan, and this caller aborts without
+    // touching a single plan member.
+    if (!beginFullRepairProgressDialog()) {
+        return;
+    }
     m_fullRepairPlanInProgress = true;
+    // W3 (the mid-plan re-click wedge, belt): the Run Full Repair button is
+    // disabled for the whole plan and re-armed by finishFullRepairPlan()'s
+    // gate refresh on every terminal (success, failure, cancel, timeout) —
+    // between plan stages the single-request gate is free, so the disabled
+    // button is what makes a re-click inert.
+    if (m_runFullRepairButton) {
+        m_runFullRepairButton->setEnabled(false);
+    }
     m_fullRepairPlanModified = false;
     m_fullRepairPlanModifyingStageRan = false;
     m_fullRepairPlanInvalidatedSections.clear();
     m_fullRepairPlanRequiresFullInvalidation = false;
     m_fullRepairPlanStageResults.clear();
     m_fullRepairPlanSummaryLogged = false;
-
-    // The progress dialog appears the moment the plan starts and stays open
-    // for the complete plan: the read-only file system check pre-stage, the
-    // per-device repairs and the remaining helper stages all stream into it.
-    beginFullRepairProgressDialog();
 
     // File system repair is inspect-first: the read-only fs-inspect run and the
     // per-device confirmation happen before the remaining stages execute.  The
@@ -40793,8 +40811,15 @@ void MainWindow::runFullRepair()
     finishFullRepairPlan();
 }
 
-void MainWindow::beginFullRepairProgressDialog()
+bool MainWindow::beginFullRepairProgressDialog()
 {
+    // W3 (the mid-plan re-click wedge): while a plan is running it owns this
+    // dialog. A re-entrant call is refused silently — the running dialog stays
+    // open (no close, no replacement) and the caller must abort without
+    // starting a second plan over the first.
+    if (m_fullRepairPlanInProgress) {
+        return false;
+    }
     // A previous plan's dialog (still open for review after that plan ended)
     // is replaced by the new plan's dialog.
     if (m_fullRepairProgressDialog) {
@@ -40826,6 +40851,7 @@ void MainWindow::beginFullRepairProgressDialog()
     dialog->raise();
     dialog->activateWindow();
     QApplication::processEvents(QEventLoop::ExcludeUserInputEvents);
+    return true;
 }
 
 void MainWindow::finalizeFullRepairProgressDialog(bool planFailed)
@@ -40886,6 +40912,11 @@ void MainWindow::finishFullRepairPlan()
                             tr("No system changes were detected; cached diagnostics remain valid."),
                             QStringLiteral("INFO"), LogEntryKind::Repair);
         }
+        // W3 (the mid-plan re-click wedge): the Run Full Repair gate re-arms
+        // the button on EVERY plan terminal — this unchanged-plan path skips
+        // the summary refresh at the bottom, so the gate refresh runs here too
+        // (the button was disabled for the whole plan).
+        updateFullRepairSummary();
         return;
     }
     // One invalidation and one regeneration for the complete plan: apply the

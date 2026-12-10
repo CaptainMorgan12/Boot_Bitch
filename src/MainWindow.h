@@ -1422,8 +1422,11 @@ private:
     // confirmation so the user sees it immediately (before the read-only file
     // system check pre-stage completes); a stale dialog from an earlier plan
     // is closed first. Every privileged request the plan runs streams into
-    // this one dialog instead of opening its own.
-    void beginFullRepairProgressDialog();
+    // this one dialog instead of opening its own. W3 (the mid-plan re-click
+    // wedge): returns false when a full repair plan is already running —
+    // the running dialog is left untouched and the caller must abort without
+    // starting a second plan.
+    bool beginFullRepairProgressDialog();
     // Ends the plan-owned progress dialog: final status, Close enabled. The
     // dialog stays open until the user closes it so the streamed output can
     // be reviewed (WA_DeleteOnClose).
