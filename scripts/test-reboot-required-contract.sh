@@ -296,6 +296,44 @@ fi
 grep -q 'network-no-op' <<<"$network_out" \
     || fail 'the network no-op verdict must be carried'
 
+# ---- network menu HOST ARM (the W4 shape, the c2fded6 re-verification ------
+# ---- gap): the FIRST render evaluates the W4 note guard before `choice` ----
+# ---- is assigned, so the host session must survive the unset guard, reach --
+# ---- the menu, and render the host wording (module-load/remove-blacklist ---
+# ---- write the module config only on the running host — the initramfs ------
+# ---- rebuild is target-only there).  The unset-variable death is an -------
+# ---- immediate uncatchable shell exit, so the drive's rc is asserted -------
+# ---- explicitly (a dead first render leaves the menu log empty). -----------
+RUNNING_HOST_MODE=1
+NETWORK_INCLUDE_STUB_STATE=changed
+: > "$sandbox/network-menu-log"
+helper_menu_prompt() {
+    printf '%s\n' "$1" >> "$sandbox/network-menu-log"
+    local calls
+    calls="$(cat "$sandbox/prompt-calls" 2>/dev/null || printf '0')"
+    calls=$((calls + 1))
+    printf '%s' "$calls" > "$sandbox/prompt-calls"
+    # Record 1 the menu, record 2 the dispatch-level CONFIRM (accepted),
+    # later records abort the re-display (the walk-through shape above).
+    if (( calls == 1 )); then HELPER_MENU_ANSWER="${MENU_ANSWER:-1}"; elif (( calls == 2 )); then HELPER_MENU_ANSWER="y"; else HELPER_MENU_ANSWER="0"; fi
+    return 0
+}
+rm -f "$sandbox/prompt-calls" "$sandbox/network-state-calls"
+set +e
+network_out="$(network_interactive_menu 2>/dev/null)"
+drive_rc=$?
+set -e
+if (( drive_rc != 0 )); then
+    fail "the host network menu session must survive the first render (rc=$drive_rc; the unset-choice W4 class): [$(tr '\n' '|' < "$sandbox/network-menu-log" 2>/dev/null)]"
+fi
+grep -q '^Network repair:$' "$sandbox/network-menu-log" \
+    || fail "the host network menu first render must reach the menu (got: [$(tr '\n' '|' < "$sandbox/network-menu-log" 2>/dev/null)])"
+grep -q '^Repair reboot required: network|network-module changes — takes effect at the next reboot/login of the running host$' <<<"$network_out" \
+    || fail "the changed host remove-blacklist must emit the host W4 marker (got: $network_out)"
+grep -q '^Note: network-module changes take effect on the next boot — reboot to verify the fix\.$' "$sandbox/network-menu-log" \
+    || fail "the host W4 in-window note must name the module change alone (got: [$(tr '\n' '|' < "$sandbox/network-menu-log" 2>/dev/null)])"
+RUNNING_HOST_MODE=0
+
 # ---- kernels: the prior-kernel install emits; the no-op does not ------------
 dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
 dkms_incompat_bound_for_kernel() { printf '7.2\n'; }

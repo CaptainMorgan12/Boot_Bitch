@@ -45597,7 +45597,7 @@ network_interactive_menu()
         # and keeps the combined wording.
         local menu_reboot_detail="network-module and initramfs changes"
         if (( RUNNING_HOST_MODE == 1 )) \
-            && { [[ "$choice" == module-load || "$choice" == remove-blacklist ]]; }; then
+            && { [[ "${choice:-}" == module-load || "${choice:-}" == remove-blacklist ]]; }; then
             menu_reboot_detail="network-module changes"
         fi
         if (( reboot_pending == 1 )); then
