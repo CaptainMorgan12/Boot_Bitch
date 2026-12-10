@@ -3710,3 +3710,28 @@ Hide the reminder until the repair target scope is re-entered.
 Rollback reminder hidden; the staged target rollback stays in effect.
 Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.
 Another Snapper command is running (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry.
+# --- The per-repair top-level evidence blocks (0.2.35, the user's 2026-12-08
+# finding): the modern repair-tab detail view renders each interactive
+# repair's cached-evidence facts block (the kernel facts pattern) plus the
+# rollback plan dialog's snapshot evidence block.  The legacy Qt3 GUI has no
+# equivalent repair-surface detail view (no per-tool plan-status block, no
+# snapshot rollback UI — Etch is diagnostic-only there), so these block
+# labels are modern-only — [feature] bucket. ---
+Current display manager: %1.
+Display manager conflict: %1.
+Home snapshot store: %1.
+Input layout: %1.
+Input verdict: %1.
+Module build system: %1.
+Network classification: %1.
+Network config backend: %1.
+Network reachability: %1.
+Root snapshot store: %1.
+Snapshot evidence (read-only):
+Snapshot rollback: available.
+Snapshot rollback: unavailable (%1).
+Unlock console routing: no disk-unlock prompt is expected from this boot configuration.
+Unlock console routing: the disk-unlock prompt is routed to a non-visible console; the repair appends console=tty0 last.
+Unlock console routing: the effective console layout could not be determined read-only.
+Unlock console routing: the unlock prompt stays on the visible screen (the last registered console is tty0).
+Vendor default display manager: %1.

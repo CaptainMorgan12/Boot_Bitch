@@ -1589,6 +1589,21 @@ private:
     // removable:/missing headers:/orphaned headers:/orphaned kernel:/incomplete:
     // evidence lines). Returns an empty string when no evidence is cached.
     QString kernelsRemovalPreview() const;
+    // The per-repair top-level evidence blocks (the kernel facts pattern, the
+    // user's 2026-12-08 finding): each interactive repair's detail view renders
+    // a simplified evidence block derived from ITS cached diagnostic section —
+    // never invented facts, an empty block when the evidence is absent.
+    QString displayRepairEvidencePreview() const;
+    QString dkmsRepairEvidencePreview() const;
+    QString inputRepairEvidencePreview() const;
+    QString networkRepairEvidencePreview() const;
+    // The snapshot rollback plan's evidence block: the cached snapshot
+    // capability verdict plus the root/home store-state lines, localized for
+    // the rollback plan dialog's top-level readout.
+    QString rollbackPlanEvidencePreview() const;
+    // Prepends the rollback plan's evidence block to the plan dialog's output
+    // pane (pane-only presentation — the captured transcript stays raw).
+    void prependRollbackPlanEvidence(RepairProgressDialog *dialog);
     // Derives the concrete kernel-repair actions available from one cached
     // kernel diagnostic section: each action is offered only when its
     // evidence exists, and the running kernel is never offered for removal.

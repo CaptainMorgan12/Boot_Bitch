@@ -18594,7 +18594,12 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
             status->setText(tr("The privileged operation exceeded the %1 safety limit and was aborted. Review the output before retrying.").arg(limitText));
             if (sharedDialogMode) {
                 // The plan dialog becomes closable only when the plan ends;
-                // the plan's own error reporting takes over here.
+                // the plan's own error reporting takes over here.  W2 (the
+                // shared-plan close guard): the watchdog terminal re-asserts
+                // the between-requests refusal explicitly, so a timed-out
+                // stage never leaves the plan dialog closable mid-plan.
+                renderDialog->setCloseAllowed(false);
+                closeButton->setEnabled(false);
                 nonModalWaitLoop.quit();
             } else {
                 closeButton->setEnabled(true);
@@ -19237,8 +19242,15 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                         : tr("Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing."));
                 }
                 if (sharedDialogMode) {
-                    // The plan dialog streams several requests; it becomes
-                    // closable only once finishFullRepairPlan() ends the plan.
+                    // W2 (the shared-plan close guard): the plan dialog streams
+                    // several requests; it becomes closable only once
+                    // finishFullRepairPlan() ends the plan.  The busy gate
+                    // cleared at the terminal above, so the between-requests
+                    // refusal is RE-ASSERTED here explicitly — never merely
+                    // inherited from the construction default, and never left
+                    // permissive if some path wrongly enabled it.
+                    renderDialog->setCloseAllowed(false);
+                    closeButton->setEnabled(false);
                     continue;
                 }
                 // Round 132 (F2): the operation is complete (the popup now
@@ -19311,6 +19323,13 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
             if (!sharedDialogMode) {
                 closeButton->setEnabled(true);
                 renderDialog->setCloseAllowed(true);
+            } else {
+                // W2 (the shared-plan close guard): the plan dialog stays
+                // un-closable in the between-requests window — the session
+                // terminal re-asserts the refusal explicitly; only
+                // finishFullRepairPlan() ends the plan and enables Close.
+                renderDialog->setCloseAllowed(false);
+                closeButton->setEnabled(false);
             }
         }
     });
@@ -22178,6 +22197,7 @@ void MainWindow::rollbackSelectedSnapshot()
     planDialog->setStatusText(tr(
         "The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed."));
     planDialog->setCloseAllowed(false);
+    prependRollbackPlanEvidence(planDialog);
     planDialog->show();
     planDialog->raise();
     planDialog->activateWindow();
@@ -22448,6 +22468,7 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
     planDialog->setStatusText(tr(
         "The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed."));
     planDialog->setCloseAllowed(false);
+    prependRollbackPlanEvidence(planDialog);
     planDialog->show();
     planDialog->raise();
     planDialog->activateWindow();
@@ -23289,6 +23310,7 @@ void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
     planDialog->setStatusText(tr(
         "The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed."));
     planDialog->setCloseAllowed(false);
+    prependRollbackPlanEvidence(planDialog);
     planDialog->show();
     planDialog->raise();
     planDialog->activateWindow();
@@ -37937,6 +37959,243 @@ QString MainWindow::kernelsRemovalPreview() const
     return out.join(QLatin1Char('\n'));
 }
 
+// The per-repair top-level evidence blocks (the kernel facts pattern, the
+// user's 2026-12-08 finding): each interactive repair's detail view renders a
+// simplified evidence block derived from ITS cached diagnostic section only —
+// the same block component the kernel repair's kernelsRemovalPreview() uses.
+// A repair whose required evidence is absent renders no block (fail closed,
+// never invented facts).  The helper-side Found blocks stay untouched; this
+// is the GUI-side presentation layer (the plan-0.2.34-cycle.md item).
+
+QString MainWindow::displayRepairEvidencePreview() const
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString section = cache.value(QStringLiteral("display"));
+    if (section.trimmed().isEmpty()) {
+        return QString();
+    }
+
+    QString configured;
+    QString vendorDefault;
+    QString conflict;
+    QString consoleStatus;
+    const QString configuredPrefix = QStringLiteral("Configured display manager:");
+    const QString vendorDefaultPrefix = QStringLiteral("Vendor default display manager:");
+    const QString conflictPrefix = QStringLiteral("Display manager conflict:");
+    const QString consoleDecisionPrefix = QStringLiteral("Unlock console decision:");
+    for (const QString &rawLine : section.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (line.startsWith(configuredPrefix)) {
+            configured = line.mid(configuredPrefix.size()).trimmed();
+        } else if (line.startsWith(vendorDefaultPrefix)) {
+            vendorDefault = line.mid(vendorDefaultPrefix.size()).trimmed();
+        } else if (line.startsWith(conflictPrefix)) {
+            conflict = line.mid(conflictPrefix.size()).trimmed();
+        } else if (line.startsWith(consoleDecisionPrefix)) {
+            // Unlock console decision: prompt=… route=… status=… source=…
+            const QString rest = line.mid(consoleDecisionPrefix.size()).trimmed();
+            const QStringList fields = rest.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            for (const QString &field : fields) {
+                if (field.startsWith(QStringLiteral("status="))) {
+                    consoleStatus = field.mid(7);
+                    break;
+                }
+            }
+        }
+    }
+
+    QStringList out;
+    if (!configured.isEmpty()) {
+        out << tr("Current display manager: %1.").arg(configured);
+    }
+    if (!vendorDefault.isEmpty()) {
+        out << tr("Vendor default display manager: %1.").arg(vendorDefault);
+    }
+    if (!conflict.isEmpty() && conflict != QStringLiteral("none")) {
+        out << tr("Display manager conflict: %1.").arg(conflict);
+    }
+    // The console-routing verdict (the round-65 unlock-prompt evidence) is the
+    // third fact the walk-through's Found block carries; the cached decision
+    // token maps to the same localized prose the repair's outcomes use.
+    if (!consoleStatus.isEmpty()) {
+        if (consoleStatus == QStringLiteral("black-screen-risk")) {
+            out << tr("Unlock console routing: the disk-unlock prompt is routed to a non-visible console; the repair appends console=tty0 last.");
+        } else if (consoleStatus == QStringLiteral("ok")) {
+            out << tr("Unlock console routing: the unlock prompt stays on the visible screen (the last registered console is tty0).");
+        } else if (consoleStatus == QStringLiteral("na")) {
+            out << tr("Unlock console routing: no disk-unlock prompt is expected from this boot configuration.");
+        } else if (consoleStatus == QStringLiteral("unknown")) {
+            out << tr("Unlock console routing: the effective console layout could not be determined read-only.");
+        }
+    }
+    return out.join(QLatin1Char('\n'));
+}
+
+QString MainWindow::dkmsRepairEvidencePreview() const
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    QStringList out;
+    // The module-build system is the same single-truth line the capabilities
+    // table and the tool title consume; the display label is never hardcoded.
+    // Gated on the CACHED backend section's actual content (an empty cached
+    // entry is absent evidence — the wording pin alone is not a fact).
+    const bool backendCached = !cache.value(QStringLiteral("backend")).trimmed().isEmpty();
+    if (backendCached) {
+        out << tr("Module build system: %1.").arg(detectedModuleBuildSystemLabel());
+    }
+    // The kernel build compiler (the headers/DKMS prerequisite evidence the
+    // dkms repair gates on) reuses the kernel preview's existing string.
+    const QString kernelSection = cache.value(QStringLiteral("kernel"));
+    if (!kernelSection.trimmed().isEmpty()) {
+        const QString buildCompilerPrefix = QStringLiteral("Kernel build compiler:");
+        for (const QString &rawLine : kernelSection.split(QLatin1Char('\n'))) {
+            const QString line = rawLine.trimmed();
+            if (line.startsWith(buildCompilerPrefix)) {
+                const QString value = line.mid(buildCompilerPrefix.size()).trimmed();
+                if (!value.isEmpty()) {
+                    out << tr("Kernel build compiler: %1.").arg(value);
+                }
+                break;
+            }
+        }
+    }
+    return out.join(QLatin1Char('\n'));
+}
+
+QString MainWindow::inputRepairEvidencePreview() const
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString section = cache.value(QStringLiteral("input"));
+    if (section.trimmed().isEmpty()) {
+        return QString();
+    }
+    QString verdict;
+    QString layout;
+    const QString verdictPrefix = QStringLiteral("Input verdict:");
+    const QString layoutPrefix = QStringLiteral("Input layout:");
+    for (const QString &rawLine : section.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (line.startsWith(verdictPrefix)) {
+            verdict = line.mid(verdictPrefix.size()).trimmed();
+        } else if (line.startsWith(layoutPrefix)) {
+            layout = line.mid(layoutPrefix.size()).trimmed();
+        }
+    }
+    QStringList out;
+    if (!verdict.isEmpty()) {
+        out << tr("Input verdict: %1.").arg(verdict);
+    }
+    if (!layout.isEmpty()) {
+        out << tr("Input layout: %1.").arg(layout);
+    }
+    return out.join(QLatin1Char('\n'));
+}
+
+QString MainWindow::networkRepairEvidencePreview() const
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString section = cache.value(QStringLiteral("network"));
+    if (section.trimmed().isEmpty()) {
+        return QString();
+    }
+    QString classification;
+    QString configBackend;
+    QString reachability;
+    const QString classificationPrefix = QStringLiteral("Network classification:");
+    const QString configBackendPrefix = QStringLiteral("Network config backend:");
+    const QString reachabilityPrefix = QStringLiteral("Network reachability:");
+    for (const QString &rawLine : section.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (line.startsWith(classificationPrefix)) {
+            classification = line.mid(classificationPrefix.size()).trimmed();
+        } else if (line.startsWith(configBackendPrefix)) {
+            configBackend = line.mid(configBackendPrefix.size()).trimmed();
+        } else if (line.startsWith(reachabilityPrefix)) {
+            reachability = line.mid(reachabilityPrefix.size()).trimmed();
+        }
+    }
+    QStringList out;
+    if (!classification.isEmpty()) {
+        out << tr("Network classification: %1.").arg(classification);
+    }
+    if (!configBackend.isEmpty()) {
+        out << tr("Network config backend: %1.").arg(configBackend);
+    }
+    if (!reachability.isEmpty()) {
+        out << tr("Network reachability: %1.").arg(reachability);
+    }
+    return out.join(QLatin1Char('\n'));
+}
+
+QString MainWindow::rollbackPlanEvidencePreview() const
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString capabilities = cache.value(QStringLiteral("capabilities"));
+    if (capabilities.trimmed().isEmpty()) {
+        return QString();
+    }
+    // The cached snapshot capability verdict + the round-230 store-state
+    // single-truth lines: the same evidence the rollback gates on, rendered
+    // as the rollback plan's top-level facts.
+    const QString verdictPrefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host snapshot rollback:")
+        : QStringLiteral("Snapshot rollback:");
+    const QString rootStorePrefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host snapshot root store state:")
+        : QStringLiteral("Snapshot root store state:");
+    const QString homeStorePrefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host snapshot home store state:")
+        : QStringLiteral("Snapshot home store state:");
+    QString verdict;
+    QString rootStore;
+    QString homeStore;
+    for (const QString &rawLine : capabilities.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (line.startsWith(verdictPrefix)) {
+            verdict = line.mid(verdictPrefix.size()).trimmed();
+        } else if (line.startsWith(rootStorePrefix)) {
+            rootStore = line.mid(rootStorePrefix.size()).trimmed();
+        } else if (line.startsWith(homeStorePrefix)) {
+            homeStore = line.mid(homeStorePrefix.size()).trimmed();
+        }
+    }
+    QStringList out;
+    if (verdict == QStringLiteral("available")) {
+        out << tr("Snapshot rollback: available.");
+    } else if (verdict.startsWith(QStringLiteral("unavailable"))) {
+        // unavailable|<reason> — the same localized reason the capability row
+        // and the rollback button surface.
+        const QString reason = verdict.section(QLatin1Char('|'), 1).trimmed();
+        out << tr("Snapshot rollback: unavailable (%1).").arg(localizedReason(reason));
+    } else {
+        return QString();
+    }
+    if (!rootStore.isEmpty()) {
+        out << tr("Root snapshot store: %1.").arg(localizedReason(rootStore));
+    }
+    if (!homeStore.isEmpty()) {
+        out << tr("Home snapshot store: %1.").arg(localizedReason(homeStore));
+    }
+    return out.join(QLatin1Char('\n'));
+}
+
+void MainWindow::prependRollbackPlanEvidence(RepairProgressDialog *dialog)
+{
+    if (!dialog || !dialog->outputPane()) {
+        return;
+    }
+    const QString facts = rollbackPlanEvidencePreview();
+    if (facts.isEmpty()) {
+        return;
+    }
+    // The pane-only top-level block: the plan's own helper text streams below
+    // it.  The CAPTURED transcript (the Logs register) stays raw — this is the
+    // same presentation-layer discipline as the other per-repair blocks.
+    const QString header = tr("Snapshot evidence (read-only):");
+    dialog->outputPane()->setPlainText(
+        header + QLatin1Char('\n') + facts + QLatin1Char('\n'));
+}
+
 // Derives the concrete kernel-repair actions available from one cached
 // kernel diagnostic section.  Each action is only offered when its evidence
 // exists; the running kernel is never offered for removal.  Purely a mapping
@@ -38432,6 +38691,32 @@ void MainWindow::updateRepairToolDetails()
     }
     if (key == QStringLiteral("kernels")) {
         const QString preview = kernelsRemovalPreview();
+        if (!preview.isEmpty()) {
+            displayedPlanStatus += QStringLiteral("\n\n") + preview;
+        }
+    }
+    // The per-repair top-level evidence blocks (the kernel facts pattern, the
+    // user's 2026-12-08 finding): the interactive repairs' detail views render
+    // their cached evidence the same way the kernel repair does.  Each block
+    // derives from ITS cached diagnostic section only; an absent section (or a
+    // section without the block's lines) renders nothing.
+    if (key == QStringLiteral("display")) {
+        const QString preview = displayRepairEvidencePreview();
+        if (!preview.isEmpty()) {
+            displayedPlanStatus += QStringLiteral("\n\n") + preview;
+        }
+    } else if (key == QStringLiteral("dkms")) {
+        const QString preview = dkmsRepairEvidencePreview();
+        if (!preview.isEmpty()) {
+            displayedPlanStatus += QStringLiteral("\n\n") + preview;
+        }
+    } else if (key == QStringLiteral("input-devices")) {
+        const QString preview = inputRepairEvidencePreview();
+        if (!preview.isEmpty()) {
+            displayedPlanStatus += QStringLiteral("\n\n") + preview;
+        }
+    } else if (key == QStringLiteral("network")) {
+        const QString preview = networkRepairEvidencePreview();
         if (!preview.isEmpty()) {
             displayedPlanStatus += QStringLiteral("\n\n") + preview;
         }
@@ -40525,6 +40810,12 @@ void MainWindow::beginFullRepairProgressDialog()
     // while it is visible. Concurrency stays guarded by the existing flow
     // gates, and Close is refused until the plan ends.
     dialog->setModal(false);
+    // W2 (the shared-plan close guard): the plan-owned dialog must not be
+    // closable in the between-requests window — the refusal is pinned here
+    // explicitly, exactly like the single-plan (snapshot rollback) dialogs,
+    // never merely inherited from the construction default.  Close becomes
+    // usable only when finishFullRepairPlan() ends the plan.
+    dialog->setCloseAllowed(false);
     dialog->setStatusText(tr(
         "The Full Repair plan is running. The read-only file system check pre-stage runs first, "
         "then the selected repair stages; each stage's output streams here as it completes."));
