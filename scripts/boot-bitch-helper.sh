@@ -446,6 +446,31 @@ repair_reboot_required_clear()
     printf 'Repair reboot required clear: %s\n' "$key"
 }
 
+# F1 (P1, D4): the reboot-gated boot STAGES publish their reboot-required
+# marker through this one completion hook, keyed on the completed stage's own
+# CHANGED verdict (REPAIR_CHANGE_STATUS_LAST_STATE) — an unchanged no-op or an
+# aborted interactive menu emits nothing.  The interactive menus (input/
+# network/gpu/display/kernels) emit their own markers inside the session; the
+# verb-level repairs (numlock, host-default, boot-entry-save, the rollbacks)
+# carry theirs at their own changed sites.  The stage-level emit keeps ONE
+# marker per executed stage even when the stage internally chains its
+# components (the boot-stack reconciliation runs initramfs/grub/efi pieces but
+# reports the single bootstack verdict).
+repair_reboot_required_stage_emit()
+{
+    [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]] || return 0
+    case "${CURRENT_STAGE:-}" in
+        dkms) repair_reboot_required_emit dkms "the rebuilt driver module" ;;
+        initramfs) repair_reboot_required_emit initramfs "the rebuilt initramfs images" ;;
+        efi) repair_reboot_required_emit efi "the reinstalled bootloader artifacts" ;;
+        grub|grub\ \(EFI\ follow-up\)) repair_reboot_required_emit grub "the regenerated GRUB configuration" ;;
+        extlinux) repair_reboot_required_emit extlinux "the regenerated extlinux configuration" ;;
+        boot-stack) repair_reboot_required_emit bootstack "the reconciled boot artifacts" ;;
+        gpu|gpu-replace-kernel|gpu-remove-older-kernel) repair_reboot_required_emit gpu "the graphics driver change" ;;
+        nomodeset) repair_reboot_required_emit gpu "the one-boot nomodeset fallback" ;;
+    esac
+}
+
 
 # Restore the caller's locale for one display-only external-tool invocation.
 # Used as an /usr/bin/env argument (or a prefix assignment) so the tool's
@@ -18423,6 +18448,16 @@ adaptive_alpine_display_manager_repair()
     local link_before="" link_after=""
     DISPLAY_MANAGER_PACKAGE_WORK=false
     preflight_alpine_display_manager
+    # Round 236 (the read-only write failure — the user's Alpine finding):
+    # the walk-through's offline preflight keeps the target mounted
+    # read-only, and the runlevel-link write is a real target mutation —
+    # promote the target read-write through the guarded remount (the
+    # sibling per-action pattern) before the first write, so the link can
+    # never fail with a read-only error.  A failed remount fails here
+    # honestly; the session's normal release returns the read-only state
+    # at teardown.  The running host is native read-write and stays
+    # untouched (the promote gate is target-scoped).
+    ensure_target_rw_for_mutation
     link_before="$(readlink "$runlevel_dir/$DISPLAY_MANAGER_SERVICE" 2>/dev/null || true)"
     mkdir -p "$runlevel_dir"
     msg_log dm-openrc-restore-link "$DISPLAY_MANAGER_LABEL"
@@ -23623,6 +23658,12 @@ display_manager_interactive_menu()
             return 0
         fi
         if [[ "$HELPER_MENU_ANSWER" == "1" ]]; then
+            # Round 236 (the read-only write failure — the user's Alpine
+            # finding): the restore is a real target mutation — promote
+            # the target read-write through the guarded remount before
+            # the console-routing fix and the runlevel-link write, exactly
+            # like the sibling systemd per-action dispatches.
+            ensure_target_rw_for_mutation
             repair_unlock_console_routing
             adaptive_alpine_display_manager_repair
         fi
@@ -25603,6 +25644,8 @@ fedora_default_entry_ensure()
     msg_log fedora-default-set-current "$current" "$target"
     msg_log fedora-grubenv-preserved "${after_sha:0:12}"
     repair_change_status host-default "changed|$(reason fedora-saved-entry-set "$target")"
+    # F1 (P1): the saved_entry change picks the booted kernel at the NEXT boot.
+    repair_reboot_required_emit host-default "the changed boot default"
 }
 
 # ---------------------------------------------------------------------------
@@ -26526,6 +26569,8 @@ extlinux_default_entry_ensure()
         repair_change_status host-default "unchanged|$(reason extlinux-default-already-selected "$label")"
     else
         repair_change_status host-default "changed|$(reason extlinux-default-set "$label")"
+        # F1 (P1): the extlinux default label takes effect at the NEXT boot.
+        repair_reboot_required_emit host-default "the changed boot default"
     fi
 }
 
@@ -37212,6 +37257,11 @@ gpu_interactive_menu()
         # own statuses, so the gate is honest for the chained actions too).
         if gpu_status_history_changed; then
             interactive_menu_scoped_regen "gpu display kernel boot boot-evidence grub uki package usage capabilities"
+            # F1 (P1): the GPU actions rewrite drivers/initramfs/bootloader
+            # artifacts that take effect at the next boot — the reboot-
+            # required marker rides the CHANGED verdict of the dispatched
+            # action (a proven no-op emits nothing, D4).
+            repair_reboot_required_emit gpu "the graphics driver change"
         fi
         # The chosen sub-action may have mutated the target: drop the cached
         # baseline so the next display re-collects fresh and no later sub-action
@@ -45666,6 +45716,13 @@ adaptive_network_repair()
     case "$NETWORK_FAILURE_CLASS" in
         module-blacklisted)
             network_repair_remove_blacklist
+            # F1 (P1): the blacklist removal rebuilds the initramfs, so the
+            # automated path rides the same reboot-required marker as the
+            # interactive menu — on the CHANGED verdict only (an unchanged
+            # no-op emits nothing, D4).
+            if [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
+                repair_reboot_required_emit network "network-module and initramfs changes"
+            fi
             return 0
             ;;
     esac
@@ -49178,7 +49235,14 @@ snapshot_separate_subvolumes()
         [[ -n "$names" ]] && names+=", "
         names+="$mp"
     done < "$snap/etc/fstab"
+    # The empty list is a normal state — a root with no separate Btrfs
+    # subvolumes (the stock anaconda Fedora shape: only / on btrfs plus a
+    # separate ext4 /boot).  The bare &&-tail above returns 1 for it, and
+    # the plan bodies call this unguarded under errexit, so the empty shape
+    # killed the plan right after the header line.  This printer always
+    # succeeds: the list is informational, never a gate.
     [[ -n "$names" ]] && printf '  %s\n' "$names"
+    return 0
 }
 
 # Validate one snapshot for a safe name-preserving rollback and print the
@@ -69090,6 +69154,10 @@ run_host_repair()
             gpu-rebuild-boot) repair_gpu_rebuild_boot ;;
             nomodeset) repair_nomodeset ;;
         esac
+        # F1 (P1, D4): the completed stage's reboot-required marker rides its
+        # own changed verdict (the stage emitter; the interactive menus emit
+        # inside the session and end unchanged on abort).
+        repair_reboot_required_stage_emit
     done
 
     # Keep the same EFI follow-up behavior as target repair: a standalone EFI
@@ -69102,6 +69170,7 @@ run_host_repair()
         CURRENT_STAGE="grub (EFI follow-up)"
         msg_log host-efi-regenerating-fallback
         adaptive_grub_stage
+        repair_reboot_required_stage_emit
     fi
 
     sync
@@ -69988,11 +70057,15 @@ run_host_default()
     if [[ -s "$pre" ]] && cmp -s "$pre" <(efibootmgr -v 2>/dev/null || true); then
         if [[ "${HOST_REPOINT_OUTCOME:-}" == repoint-changed* ]]; then
             repair_change_status host-default "changed|$(reason grub-saved-entry-repointed "$HOST_REPOINT_STALE" "$HOST_REPOINT_TARGET")"
+            # F1 (P1): the re-pointed saved_entry takes effect at the NEXT boot.
+            repair_reboot_required_emit host-default "the changed boot default"
         else
             repair_change_status host-default "unchanged|$(reason host-default-already-correct)"
         fi
     else
         repair_change_status host-default changed
+        # F1 (P1): the firmware BootOrder change takes effect at the NEXT boot.
+        repair_reboot_required_emit host-default "the changed boot default"
     fi
 }
 
@@ -71696,6 +71769,10 @@ run_repair()
                 repair_nomodeset
                 ;;
         esac
+        # F1 (P1, D4): the completed stage's reboot-required marker rides its
+        # own changed verdict (the stage emitter; the interactive menus emit
+        # inside the session and end unchanged on abort).
+        repair_reboot_required_stage_emit
     done
 
     # An individual EFI reinstall should leave a freshly generated GRUB menu.
@@ -71709,6 +71786,7 @@ run_repair()
         CURRENT_STAGE="grub (EFI follow-up)"
         msg_log efi-repair-regenerating-fallback
         adaptive_grub_stage
+        repair_reboot_required_stage_emit
     fi
     REPAIR_ORCHESTRATION_ACTIVE=0
 

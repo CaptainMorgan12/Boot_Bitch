@@ -13322,6 +13322,11 @@ void MainWindow::applyBootEntryOrder()
     const auto saveTerminal = [this, batchAllSucceeded, isHost](const QString &) {
         handleBootEntrySaveTerminal(batchAllSucceeded, isHost);
     };
+    // F1 (P2): the host-scope reboot reminders each sub-request transcript
+    // leaves behind are collected for the ONE completion popup at the
+    // batch's success (the round-52 generalized popup shape; the per-repair
+    // banner already rendered each record).
+    QStringList pendingBootEntryRebootReminders;
 
     // One confirmation for the whole staged batch, ordered the way Save runs it.
     QStringList summary;
@@ -13382,8 +13387,10 @@ void MainWindow::applyBootEntryOrder()
                                   result == RepairResultCategory::Failed
                                       ? shortRepairFailureReason(output) : QString(),
                                   LogEntryKind::Repair, QStringLiteral("efi-reorder"));
-        // F1 (E): the firmware boot-entry markers route by the run's scope.
-        recordRebootRequiredFromOutput(output, isHost);
+        // F1 (E): the firmware boot-entry markers route by the run's scope;
+        // the surviving host reminders join the batch's ONE completion popup.
+        pendingBootEntryRebootReminders
+            << recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
             failures << tr("reorder: %1").arg(shortRepairFailureReason(output));
@@ -13412,7 +13419,10 @@ void MainWindow::applyBootEntryOrder()
                                   result == RepairResultCategory::Failed
                                       ? shortRepairFailureReason(output) : QString(),
                                   LogEntryKind::Repair, QStringLiteral("efi-delete"));
-        recordRebootRequiredFromOutput(output, isHost);
+        // F1 (P2): the surviving host reminders join the batch's ONE
+        // completion popup.
+        pendingBootEntryRebootReminders
+            << recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
             failures << tr("delete Boot%1: %2").arg(entry.id, shortRepairFailureReason(output));
@@ -13442,7 +13452,10 @@ void MainWindow::applyBootEntryOrder()
                                   result == RepairResultCategory::Failed
                                       ? shortRepairFailureReason(output) : QString(),
                                   LogEntryKind::Repair, QStringLiteral("efi-rename"));
-        recordRebootRequiredFromOutput(output, isHost);
+        // F1 (P2): the surviving host reminders join the batch's ONE
+        // completion popup.
+        pendingBootEntryRebootReminders
+            << recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
             failures << tr("rename Boot%1: %2").arg(entry.id, shortRepairFailureReason(output));
@@ -13476,6 +13489,11 @@ void MainWindow::applyBootEntryOrder()
         }
         refreshBootEntries();
         statusBar()->showMessage(tr("Firmware boot entry changes saved."), 8000);
+        // F1 (P2): the host-scope reboot reminders the batch's transcripts
+        // left behind surface in the ONE completion popup (Reboot Now /
+        // Later); a fully unchanged batch collected nothing and never
+        // prompts.
+        showRepairRebootRequiredPopup(pendingBootEntryRebootReminders);
     } else {
         // Keep the pending state so the user can retry; each helper write was
         // individually verified and rolled back on its own mismatch.
@@ -13683,7 +13701,9 @@ void MainWindow::applyGrubMenuOrder()
         // The terminal (deferred) applies the boot-entry-save scoped
         // invalidation + the coalesced regeneration; reload the view so the
         // tree shows the committed order and the reconciled default marker.
-        recordRebootRequiredFromOutput(output, isHost);
+        // F1 (P2): the host-scope reboot reminder surfaces in the ONE
+        // completion popup (an unchanged save collected none — D4).
+        showRepairRebootRequiredPopup(recordRebootRequiredFromOutput(output, isHost));
         m_grubMenuSavedOrder = anchors;
         updateBootEntriesControls();
         refreshGrubMenu();
@@ -16045,6 +16065,11 @@ void MainWindow::setHostDefaultBootEntry()
         statusBar()->showMessage(tr("Host default operation failed: %1").arg(failure), 8000);
         runOkDialog(this, tr("Host default operation failed"), tr("The host default operation failed: %1\n\nFull helper output is available in Logs.").arg(failure), QString(), QMessageBox::Critical);
     }
+    // F1 (P2): the helper emits the reboot-required marker on the CHANGED
+    // verdict only — a changed boot default surfaces in the ONE completion
+    // popup (an already-correct default collected none, D4).
+    showRepairRebootRequiredPopup(
+        recordRebootRequiredFromOutput(output, /*hostScope=*/true));
 }
 
 void MainWindow::showDeviceDetails(const DeviceNode &disk, bool allowRepairTarget, const DeviceNode *inspectedNode)
@@ -24042,6 +24067,30 @@ QString MainWindow::rebootRepairLabel(const QString &key) const
     if (key == QStringLiteral("home-rollback")) {
         return tr("the /home snapshot rollback");
     }
+    if (key == QStringLiteral("dkms")) {
+        return tr("the driver module build");
+    }
+    if (key == QStringLiteral("initramfs")) {
+        return tr("the initramfs rebuild");
+    }
+    if (key == QStringLiteral("efi")) {
+        return tr("the EFI / UKI boot path repair");
+    }
+    if (key == QStringLiteral("grub")) {
+        return tr("the GRUB configuration regeneration");
+    }
+    if (key == QStringLiteral("extlinux")) {
+        return tr("the extlinux configuration regeneration");
+    }
+    if (key == QStringLiteral("bootstack")) {
+        return tr("the boot-stack reconciliation");
+    }
+    if (key == QStringLiteral("host-default")) {
+        return tr("the default boot entry change");
+    }
+    if (key == QStringLiteral("gpu")) {
+        return tr("the graphics driver repair");
+    }
     return key;
 }
 
@@ -24367,6 +24416,30 @@ QStringList MainWindow::recordRebootRequiredFromOutput(const QString &output,
         clearRebootRequired(clearKey, hostScope);
     }
     return hostEntries;
+}
+
+void MainWindow::showRepairRebootRequiredPopup(const QStringList &entries)
+{
+    if (entries.isEmpty()) {
+        return;
+    }
+    QMessageBox stagedBox(this);
+    stagedBox.setIcon(QMessageBox::Information);
+    stagedBox.setWindowTitle(tr("Reboot required"));
+    stagedBox.setText(tr("Reboot required for the completed change to take effect."));
+    stagedBox.setInformativeText(tr(
+        "The following changes are staged and take effect at the next reboot:\n\n%1\n\n"
+        "Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.")
+        .arg(entries.join(QLatin1Char('\n'))));
+    QPushButton *rebootNow = stagedBox.addButton(tr("Reboot Now"), QMessageBox::AcceptRole);
+    QPushButton *later = stagedBox.addButton(tr("Later"), QMessageBox::RejectRole);
+    stagedBox.setDefaultButton(later);
+    stagedBox.exec();
+    if (stagedBox.clickedButton() == rebootNow) {
+        // Round 231 (the ONE-PROMPT rule): the click IS the confirmation —
+        // dispatch the reboot request directly.
+        requestHostReboot();
+    }
 }
 
 QString MainWindow::currentBootId() const

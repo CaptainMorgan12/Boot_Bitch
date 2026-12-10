@@ -92,6 +92,18 @@ The refreshed running-host snapshot evidence proves the staged home rollback was
 The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.
 # Modern-only persistent Repair-tab reboot banner; Qt3 has no equivalent banner.
 The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.\n\nThe following repairs are pending:\n%1\n\nThe host reboots only after this separate confirmation.
+# F1 generalized per-repair reboot-required labels (the modern Repair-tab
+# banner + the Reboot Now/Later popup; the legacy GUI has no generalized
+# reboot-required record/popup machinery — the ported helper's raw marker
+# lines stay visible in the legacy transcript).
+the driver module build
+the initramfs rebuild
+the EFI / UKI boot path repair
+the GRUB configuration regeneration
+the extlinux configuration regeneration
+the boot-stack reconciliation
+the default boot entry change
+the graphics driver repair
 Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.
 The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1
 Snapshot %1 is already staged for rollback — no action or change is necessary.

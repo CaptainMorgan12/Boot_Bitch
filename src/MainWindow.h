@@ -841,6 +841,11 @@ private:
     // therefore returns empty and never raises the reboot popup.
     QStringList recordRebootRequiredFromOutput(const QString &output, bool hostScope);
     QString rebootRepairLabel(const QString &key) const;
+    // F1 (P2): the shared completion popup (Reboot Now / Later) for host
+    // markers that survive a completed repair transcript — the same surface
+    // the runRepairHelper completion shows; the per-flow completions
+    // (boot-entry-save, Make Default) call it with their collected entries.
+    void showRepairRebootRequiredPopup(const QStringList &entries);
     // Round 174 (ITEM 1): the target-side staged-rollback informational
     // banner — the host's below-title staged message WITHOUT the reboot
     // affordance (the recovery host never reboots the offline repair target;
