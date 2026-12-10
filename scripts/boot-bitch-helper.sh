@@ -14882,6 +14882,45 @@ snapshot_store_snapshot_count()
     printf '%s\n' "$count"
 }
 
+# The snapshot-list-integration round (the created-id evidence): the numeric
+# Snapper snapshot ids present directly under a store base directory,
+# space-separated ascending (one line).  The base is <root>/.snapshots for
+# the root store, the sibling <name>-snapshots base or the nested
+# <name>/.snapshots base for the home store — both carry the <id> dirs
+# directly.  Read-only; an absent base prints an empty line.
+snapshot_dir_numeric_ids()
+{
+    local base="$1"
+    [[ -d "$base" ]] || { printf '\n'; return 0; }
+    find "$base" -mindepth 1 -maxdepth 1 -type d -printf '%f\n' 2>/dev/null \
+        | grep -E '^[0-9]+$' | sort -n | tr '\n' ' '
+    printf '\n'
+}
+
+# Emits SNAPSHOT_CREATED_ID=<id> (or SNAPSHOT_CREATED_ID_HOME=<id> for
+# kind=HOME) when EXACTLY ONE numeric id appeared in the store between the
+# before/after id sets — positive evidence only.  A concurrent Snapper
+# transaction that added another snapshot (or any unprovable diff) prints
+# NOTHING, and the GUIs fall back to the inventory reload instead of
+# fabricating the created id.  $1 = kind ("" for the root marker, HOME for
+# the home marker); $2/$3 = the before/after id sets.
+snapshot_emit_created_id()
+{
+    local kind="${1:-}" before_ids="$2" after_ids="$3"
+    local marker="SNAPSHOT_CREATED_ID" created="" id count=0
+    [[ "$kind" == HOME ]] && marker="SNAPSHOT_CREATED_ID_HOME"
+    for id in $after_ids; do
+        if [[ " $before_ids " != *" $id "* ]]; then
+            created="$id"
+            count=$((count + 1))
+        fi
+    done
+    if (( count == 1 )) && [[ "$created" =~ ^[0-9]+$ ]]; then
+        printf '%s=%s\n' "$marker" "$created"
+    fi
+    return 0
+}
+
 # Round 220 (ITEM 1): true when $2 is a numeric Snapper snapshot id present
 # in the scope's root store — <root>/.snapshots/<id>/snapshot plus the
 # <root>/.snapshots/<id>/info.xml metadata.  $1 is the scope root prefix; ""
@@ -51607,6 +51646,7 @@ home_rollback_snapshot_target()
 create_snapshot_target()
 {
     local fstype rc before=0 after=0 auto_enable=0 missing=""
+    local before_ids="" after_ids=""
     (($# == 0)) || fail "snapshots create does not accept extra arguments."
     CURRENT_STAGE="create target snapshot"
     prepare_target ro
@@ -51669,6 +51709,7 @@ create_snapshot_target()
     fi
 
     before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+    before_ids="$(snapshot_dir_numeric_ids "$TARGET_ROOT/.snapshots")"
     set +e
     # Round 230 (F2b): the chrooted snapper runs inside the mount-info-
     # isolated namespace (the recovery host's mount table can never leak
@@ -51683,10 +51724,12 @@ create_snapshot_target()
     ((rc == 0)) || fail "The target's snapper failed to create the manual snapshot with exit code $rc; no snapshot was created."
 
     after="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+    after_ids="$(snapshot_dir_numeric_ids "$TARGET_ROOT/.snapshots")"
     [[ "$after" -gt "$before" ]] \
         || fail "Snapper reported success but the store's snapshot count did not increase; refusing to report success."
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    snapshot_emit_created_id "" "$before_ids" "$after_ids"
     printf 'SNAPSHOT_CREATE_RESULT=SUCCESS\n'
 }
 
@@ -51775,12 +51818,14 @@ create_snapshot_host_staged()
         || fail "The staged snapshot creation reported success but the store's snapshot count did not increase; refusing to report success."
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    snapshot_emit_created_id "" "" "$new_num"
     printf 'SNAPSHOT_CREATE_RESULT=SUCCESS\n'
 }
 
 create_snapshot_host()
 {
     local fstype rc before=0 after=0 staged=0 auto_enable=0 missing=""
+    local before_ids="" after_ids=""
     CURRENT_STAGE="create host snapshot"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
@@ -51879,6 +51924,7 @@ create_snapshot_host()
         fi
     fi
     before="$(snapshot_store_snapshot_count "")"
+    before_ids="$(snapshot_dir_numeric_ids "/.snapshots")"
 
     set +e
     run_host_command_isolated /usr/bin/env \
@@ -51891,10 +51937,12 @@ create_snapshot_host()
     ((rc == 0)) || fail "snapper failed to create the manual snapshot with exit code $rc on the running host; no snapshot was created."
 
     after="$(snapshot_store_snapshot_count "")"
+    after_ids="$(snapshot_dir_numeric_ids "/.snapshots")"
     [[ "$after" -gt "$before" ]] \
         || fail "Snapper reported success but the store's snapshot count did not increase; refusing to report success."
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    snapshot_emit_created_id "" "$before_ids" "$after_ids"
     printf 'SNAPSHOT_CREATE_RESULT=SUCCESS\n'
 }
 
@@ -51907,6 +51955,7 @@ create_snapshot_host()
 create_snapshot_target_home_rides_root()
 {
     local rc before=0 after=0 auto_enable=0 missing_pkgs=""
+    local before_ids="" after_ids=""
     CURRENT_STAGE="create target home snapshot (rides the root)"
 
     # The root create's store preflights: a pre-existing REAL store without
@@ -51948,6 +51997,7 @@ create_snapshot_target_home_rides_root()
     fi
 
     before="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+    before_ids="$(snapshot_dir_numeric_ids "$TARGET_ROOT/.snapshots")"
     set +e
     # Round 230 (F2b): the chrooted snapper runs inside the mount-info-
     # isolated namespace (the recovery host's mount table can never leak
@@ -51962,10 +52012,15 @@ create_snapshot_target_home_rides_root()
     ((rc == 0)) || fail "The target's snapper failed to create the manual snapshot with exit code $rc; no snapshot was created."
 
     after="$(snapshot_store_snapshot_count "$TARGET_ROOT")"
+    after_ids="$(snapshot_dir_numeric_ids "$TARGET_ROOT/.snapshots")"
     [[ "$after" -gt "$before" ]] \
         || fail "Snapper reported success but the store's snapshot count did not increase; refusing to report success."
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    # The ride-the-root create lands in the ROOT store: the created-id
+    # evidence carries the ROOT marker (the row is a root-store row), while
+    # the result marker stays the scope-qualified HOME one.
+    snapshot_emit_created_id "" "$before_ids" "$after_ids"
     printf 'The target home snapshot rides the root: /home is part of the root subvolume, so the manual snapshot was created in the ROOT snapshot store and covers /home.\n'
     printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
 }
@@ -51983,6 +52038,7 @@ create_snapshot_target_home_rides_root()
 create_snapshot_target_home()
 {
     local fstype rc before=0 after=0 auto_enable=0
+    local home_base="" before_ids="" after_ids="" home_nested_store=""
     CURRENT_STAGE="create target home snapshot"
     prepare_target ro
 
@@ -52062,8 +52118,13 @@ create_snapshot_target_home()
         promote_target_rw
         home_snapshot_enable_mutate
         before="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+        home_base="$(snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" 2>/dev/null || true)"
+        before_ids="$(snapshot_dir_numeric_ids "$home_base")"
     else
         before="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+        home_nested_store="$TARGET_ROOT/home"
+        home_nested_store="$home_nested_store/.snapshots"
+        before_ids="$(snapshot_dir_numeric_ids "$home_nested_store")"
         if ! confirm_home_snapshot_create; then
             printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
             msg_log snapshot-create-declined
@@ -52093,8 +52154,10 @@ create_snapshot_target_home()
 
     if (( auto_enable == 1 )); then
         after="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+        after_ids="$(snapshot_dir_numeric_ids "${home_base:-}")"
     else
         after="$(snapshot_store_snapshot_count "$TARGET_ROOT/home")"
+        after_ids="$(snapshot_dir_numeric_ids "$home_nested_store")"
     fi
     [[ "$after" -gt "$before" ]] \
         || { if (( auto_enable == 1 )); then
@@ -52104,6 +52167,7 @@ create_snapshot_target_home()
              fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."; }
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    snapshot_emit_created_id HOME "$before_ids" "$after_ids"
     printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
 }
 
@@ -52191,12 +52255,14 @@ create_snapshot_host_home_staged()
         || fail "The staged home snapshot creation reported success but the store's snapshot count did not increase; refusing to report success."
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    snapshot_emit_created_id HOME "" "$new_num"
     printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
 }
 
 create_snapshot_host_home()
 {
     local fstype rc before=0 after=0 auto_enable=0 home_store=""
+    local home_base="" before_ids="" after_ids=""
     CURRENT_STAGE="create host home snapshot"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
@@ -52274,8 +52340,11 @@ create_snapshot_host_home()
         fi
         home_snapshot_enable_mutate
         before="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+        home_base="$(snapshot_home_store_base "${HOME_ENABLE_HOME_NAME}" 2>/dev/null || true)"
+        before_ids="$(snapshot_dir_numeric_ids "$home_base")"
     else
         before="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+        before_ids="$(snapshot_dir_numeric_ids "$home_store")"
         prepare_host_command_guard
         if ! confirm_home_snapshot_create; then
             printf 'SNAPSHOT_CREATE_RESULT_HOME=DECLINED\n'
@@ -52302,8 +52371,10 @@ create_snapshot_host_home()
 
     if (( auto_enable == 1 )); then
         after="$(home_store_snapshot_count "${HOME_ENABLE_HOME_NAME}")"
+        after_ids="$(snapshot_dir_numeric_ids "${home_base:-}")"
     else
         after="$(snapshot_store_snapshot_count "${home_store%/.snapshots}")"
+        after_ids="$(snapshot_dir_numeric_ids "$home_store")"
     fi
     [[ "$after" -gt "$before" ]] \
         || { if (( auto_enable == 1 )); then
@@ -52313,6 +52384,7 @@ create_snapshot_host_home()
              fail "Snapper reported success but the home store's snapshot count did not increase; refusing to report success."; }
     repair_change_status snapshots-create changed
     msg_log snapshot-create-complete "$ROOT_DEVICE"
+    snapshot_emit_created_id HOME "$before_ids" "$after_ids"
     printf 'SNAPSHOT_CREATE_RESULT_HOME=SUCCESS\n'
 }
 

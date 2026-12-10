@@ -20198,6 +20198,10 @@ void MainWindow::clearSnapshotResults()
     // inventory they were loaded with — a scope change clears them too.
     m_snapshotHomeState = QStringLiteral("none");
     m_snapshotHomeStorePresent = false;
+    // The snapshot-list-integration round: a pending snapshot-action
+    // reconciliation belongs to the scope it was armed for — a scope
+    // change clears it (the new scope's own preload serves it).
+    m_snapshotReconciliationPending = false;
     if (m_snapshotTable) {
         m_snapshotTable->setRowCount(0);
     }
@@ -21490,59 +21494,7 @@ void MainWindow::populateSnapshotTable(const QList<SnapshotInventoryRow> &rows)
     m_snapshotTable->setSortingEnabled(false);
     m_snapshotTable->setRowCount(0);
     for (const SnapshotInventoryRow &snapshot : ordered) {
-        const int row = m_snapshotTable->rowCount();
-        m_snapshotTable->insertRow(row);
-
-        // Snapshot numbers sort numerically and the creation timestamp sorts
-        // chronologically; the display text keeps its original formatting.
-        auto *idItem = new SortableTableItem(snapshot.id, numericSortKey(snapshot.id));
-        idItem->setData(Qt::UserRole, snapshot.id);
-        idItem->setData(Qt::UserRole + 1, snapshot.relativePath);
-        // F5 P1: the per-row scope tag — applySnapshotFilter() composes it
-        // (AND) with the type filter and the action gates read it.
-        idItem->setData(Qt::UserRole + 2,
-                        snapshot.scope.isEmpty() ? QStringLiteral("root")
-                                                 : snapshot.scope);
-        m_snapshotTable->setItem(row, 0, idItem);
-        m_snapshotTable->setItem(row, 1, new SortableTableItem(
-            snapshot.created, QVariant::fromValue(snapshotCreatedDateTime(snapshot.created))));
-        // Round 146 (ITEM 2): the raw type stays in the Type cell's UserRole
-        // so applySnapshotFilter() can filter rows by the exact type.
-        auto *typeItem = new SortableTableItem(snapshot.type);
-        typeItem->setData(Qt::UserRole, snapshot.type);
-        m_snapshotTable->setItem(row, 2, typeItem);
-        m_snapshotTable->setItem(row, 3, new SortableTableItem(snapshot.description));
-        m_snapshotTable->setItem(row, 4, new SortableTableItem(snapshot.status));
-        // Column-specific hover hints, mirroring the boot-entries table: the
-        // Snapshot ID (first) column carries a brief verbatim summary of every
-        // field — the number IS the Snapper-assigned snapshot id (the store's
-        // absolute id, never a table position; snapper never re-indexes after
-        // deletions), named explicitly so a post-delete numbering like
-        // 1, 8, 9 reads as ids, not positions — and each other column carries
-        // its own exact data.
-        const QString briefDate = snapshot.created.left(16);
-        QString summary = tr("Snapshot ID %1 · %2").arg(snapshot.id, briefDate);
-        if (!snapshot.type.isEmpty()) {
-            summary += QStringLiteral(" · ") + snapshot.type;
-        }
-        if (!snapshot.description.isEmpty()) {
-            summary += QStringLiteral(" · ") + snapshot.description;
-        }
-        if (!snapshot.status.isEmpty()) {
-            summary += QStringLiteral(" · ") + snapshot.status;
-        }
-        const QStringList columnTooltips = {
-            summary,
-            snapshot.created,
-            snapshot.type,
-            snapshot.description,
-            snapshot.status
-        };
-        for (int column = 0; column < m_snapshotTable->columnCount(); ++column) {
-            if (QTableWidgetItem *cell = m_snapshotTable->item(row, column)) {
-                cell->setToolTip(columnTooltips.value(column));
-            }
-        }
+        appendSnapshotTableRow(snapshot);
     }
     // Round 146 (ITEM 2) + the round-14b reconciliation: re-enable sorting
     // and let applyActiveSort restore the header's sort indicator — the
@@ -21558,6 +21510,136 @@ void MainWindow::populateSnapshotTable(const QList<SnapshotInventoryRow> &rows)
     // Compute compact one-line rows after all columns have been populated.
     // This also deliberately shrinks rows that were measured while the tab
     // was hidden at a narrow width.
+    resizeSnapshotRows();
+}
+
+// The snapshot-list-integration round: ONE row renderer shared by the
+// authoritative populate (populateSnapshotTable) and the optimistic
+// create-completion add — identical cells, roles and tooltips, so the
+// reconciliation can never produce a different row shape for the same id.
+void MainWindow::appendSnapshotTableRow(const SnapshotInventoryRow &snapshot)
+{
+    if (!m_snapshotTable) {
+        return;
+    }
+    const int row = m_snapshotTable->rowCount();
+    m_snapshotTable->insertRow(row);
+
+    // Snapshot numbers sort numerically and the creation timestamp sorts
+    // chronologically; the display text keeps its original formatting.
+    auto *idItem = new SortableTableItem(snapshot.id, numericSortKey(snapshot.id));
+    idItem->setData(Qt::UserRole, snapshot.id);
+    idItem->setData(Qt::UserRole + 1, snapshot.relativePath);
+    // F5 P1: the per-row scope tag — applySnapshotFilter() composes it
+    // (AND) with the type filter and the action gates read it.
+    idItem->setData(Qt::UserRole + 2,
+                    snapshot.scope.isEmpty() ? QStringLiteral("root")
+                                             : snapshot.scope);
+    m_snapshotTable->setItem(row, 0, idItem);
+    m_snapshotTable->setItem(row, 1, new SortableTableItem(
+        snapshot.created, QVariant::fromValue(snapshotCreatedDateTime(snapshot.created))));
+    // Round 146 (ITEM 2): the raw type stays in the Type cell's UserRole
+    // so applySnapshotFilter() can filter rows by the exact type.
+    auto *typeItem = new SortableTableItem(snapshot.type);
+    typeItem->setData(Qt::UserRole, snapshot.type);
+    m_snapshotTable->setItem(row, 2, typeItem);
+    m_snapshotTable->setItem(row, 3, new SortableTableItem(snapshot.description));
+    m_snapshotTable->setItem(row, 4, new SortableTableItem(snapshot.status));
+    // Column-specific hover hints, mirroring the boot-entries table: the
+    // Snapshot ID (first) column carries a brief verbatim summary of every
+    // field — the number IS the Snapper-assigned snapshot id (the store's
+    // absolute id, never a table position; snapper never re-indexes after
+    // deletions), named explicitly so a post-delete numbering like
+    // 1, 8, 9 reads as ids, not positions — and each other column carries
+    // its own exact data.
+    const QString briefDate = snapshot.created.left(16);
+    QString summary = tr("Snapshot ID %1 · %2").arg(snapshot.id, briefDate);
+    if (!snapshot.type.isEmpty()) {
+        summary += QStringLiteral(" · ") + snapshot.type;
+    }
+    if (!snapshot.description.isEmpty()) {
+        summary += QStringLiteral(" · ") + snapshot.description;
+    }
+    if (!snapshot.status.isEmpty()) {
+        summary += QStringLiteral(" · ") + snapshot.status;
+    }
+    const QStringList columnTooltips = {
+        summary,
+        snapshot.created,
+        snapshot.type,
+        snapshot.description,
+        snapshot.status
+    };
+    for (int column = 0; column < m_snapshotTable->columnCount(); ++column) {
+        if (QTableWidgetItem *cell = m_snapshotTable->item(row, column)) {
+            cell->setToolTip(columnTooltips.value(column));
+        }
+    }
+}
+
+// The snapshot-list-integration round (design point 1, the optimistic add):
+// the create completion's VERIFIED created-id evidence updates the list
+// IMMEDIATELY — before the scoped re-gen and the X3 inventory reload
+// finish.  Never fabricated: only the caller-parsed
+// SNAPSHOT_CREATED_ID[_HOME] line (the action's own output) may add a row;
+// a snapshot the action did not report creating never appears.  The row is
+// reconciliation-safe: the X3 reload re-baselines the table wholesale, and
+// an id the table already carries is never duplicated.
+void MainWindow::addOptimisticSnapshotRow(const SnapshotInventoryRow &row)
+{
+    if (!m_snapshotTable || row.id.isEmpty()) {
+        return;
+    }
+    // The optimistic row belongs to the scope the action ran in: a scope
+    // whose inventory was loaded (and still matches) gets the add; a
+    // mid-flow scope change drops it (the new scope's reload re-baselines).
+    // An empty identity with an empty table (no load completed yet) is the
+    // harmless corner — the row is honest (the action verified it) and the
+    // reload completes the table.
+    if (!m_snapshotResultIdentity.isEmpty()
+        && m_snapshotResultIdentity != snapshotScopeIdentity()) {
+        return;
+    }
+    for (int existing = 0; existing < m_snapshotTable->rowCount(); ++existing) {
+        const QTableWidgetItem *idItem = m_snapshotTable->item(existing, 0);
+        if (idItem && idItem->data(Qt::UserRole).toString() == row.id
+            && idItem->data(Qt::UserRole + 2).toString() == row.scope) {
+            return;
+        }
+    }
+    m_snapshotTable->setSortingEnabled(false);
+    appendSnapshotTableRow(row);
+    m_snapshotTable->setSortingEnabled(true);
+    applyActiveSort(m_snapshotTable, -1, Qt::DescendingOrder);
+    applySnapshotFilter();
+    resizeSnapshotRows();
+}
+
+// The snapshot-list-integration round (design point 1, the optimistic
+// remove): the delete completion's per-id `deleted` outcomes remove the
+// deleted rows IMMEDIATELY.  Only the action's own verified outcome lines
+// may remove rows; the reconciliation (the X3 reload) re-baselines the
+// table afterwards.  The identity is pinned FIRST (the clearSnapshotResults
+// discipline) so the row removal's selectionChanged re-entrancy can never
+// clear the table mid-removal.
+void MainWindow::removeSnapshotRowsByIds(const QStringList &ids)
+{
+    if (!m_snapshotTable || ids.isEmpty()) {
+        return;
+    }
+    if (!m_snapshotResultIdentity.isEmpty()
+        && m_snapshotResultIdentity != snapshotScopeIdentity()) {
+        return;
+    }
+    m_snapshotResultIdentity = snapshotScopeIdentity();
+    const QSet<QString> removed(ids.begin(), ids.end());
+    for (int row = m_snapshotTable->rowCount() - 1; row >= 0; --row) {
+        const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+        if (idItem && removed.contains(idItem->data(Qt::UserRole).toString())) {
+            m_snapshotTable->removeRow(row);
+        }
+    }
+    applySnapshotFilter();
     resizeSnapshotRows();
 }
 
@@ -21863,15 +21945,40 @@ void MainWindow::selectLatestVisibleSnapshotAndInspect()
     m_snapshotTable->selectRow(firstVisible);
     m_snapshotTable->setCurrentCell(firstVisible, 0);
     m_snapshotTable->scrollToItem(idItem);
-    bool succeeded = false;
-    const QString output = runSnapshotInspectRequest(snapshotId, &succeeded, rowScope);
-    if (succeeded && renderSnapshotInspectDetails(output)) {
-        return;
-    }
-    m_snapshotDetails->setPlainText(m_snapshotDetails->toPlainText()
-        + QStringLiteral("\n\n")
-        + tr("The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.")
-              .arg(snapshotId));
+    // The snapshot-list-integration round (design point 3, the lazy
+    // details): the auto-select lands synchronously (the list paints and
+    // stays interactive immediately); the read-only inspect + the pane
+    // render run on the NEXT event-loop turn, so the details resolution
+    // never blocks the list's appearance.  The row and the scope identity
+    // are re-checked at the deferred tick: a user selection made in
+    // between is never overridden (the round-12b details-vs-selection
+    // alignment), and a scope change drops the inspect entirely (the
+    // same numeric id exists in BOTH stores — never resolve a foreign
+    // scope's row).
+    const QString capturedIdentity = snapshotScopeIdentity();
+    QTimer::singleShot(0, this, [this, snapshotId, rowScope, capturedIdentity] {
+        if (!m_snapshotTable || !m_snapshotDetails
+            || capturedIdentity != snapshotScopeIdentity()) {
+            return;
+        }
+        const int currentRow = m_snapshotTable->currentRow();
+        const QTableWidgetItem *currentIdItem = currentRow >= 0
+            ? m_snapshotTable->item(currentRow, 0) : nullptr;
+        if (!currentIdItem
+            || currentIdItem->data(Qt::UserRole).toString() != snapshotId
+            || currentIdItem->data(Qt::UserRole + 2).toString() != rowScope) {
+            return;
+        }
+        bool succeeded = false;
+        const QString output = runSnapshotInspectRequest(snapshotId, &succeeded, rowScope);
+        if (succeeded && renderSnapshotInspectDetails(output)) {
+            return;
+        }
+        m_snapshotDetails->setPlainText(m_snapshotDetails->toPlainText()
+            + QStringLiteral("\n\n")
+            + tr("The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.")
+                  .arg(snapshotId));
+    });
 }
 
 // Round 12b/13 (the maintainer's UX rulings): the completion auto-inspect.
@@ -23645,6 +23752,45 @@ void MainWindow::createSnapshot()
         if (m_repairSuccessTerminalHandled) {
             m_repairSuccessTerminalHandled = false;
         }
+        // The snapshot-list-integration round (design point 1): the
+        // action's own verified created-id evidence lists the new snapshot
+        // IMMEDIATELY — before the scoped re-gen and the X3 reload finish.
+        // The marker kind names the row's scope: the HOME marker for a
+        // home-store create, the root marker otherwise (the ride-the-root
+        // home create lands in the root store and carries the ROOT marker
+        // with the root description).  No marker → no optimistic row (the
+        // reload remains the only source; never fabricate).
+        QString createdId;
+        QString createdScope = QStringLiteral("root");
+        const QString createdMarkerHome = QStringLiteral("SNAPSHOT_CREATED_ID_HOME=");
+        const QString createdMarkerRoot = QStringLiteral("SNAPSHOT_CREATED_ID=");
+        const QStringList outputLines = output.split(QLatin1Char('\n'));
+        for (const QString &line : outputLines) {
+            if (line.startsWith(createdMarkerHome)) {
+                createdId = line.mid(createdMarkerHome.size()).trimmed();
+                createdScope = QStringLiteral("home");
+            } else if (createdId.isEmpty() && line.startsWith(createdMarkerRoot)) {
+                createdId = line.mid(createdMarkerRoot.size()).trimmed();
+                createdScope = QStringLiteral("root");
+            }
+        }
+        bool numeric = false;
+        createdId.toULongLong(&numeric);
+        if (!createdId.isEmpty() && numeric) {
+            SnapshotInventoryRow createdRow;
+            createdRow.id = createdId;
+            createdRow.created = QDateTime::currentDateTime()
+                .toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
+            createdRow.type = QStringLiteral("single");
+            createdRow.description = createdScope == QStringLiteral("home")
+                ? QStringLiteral("Boot Bitch manual home snapshot")
+                : QStringLiteral("Boot Bitch manual snapshot");
+            createdRow.status = createdScope == QStringLiteral("home")
+                ? QStringLiteral("Home snapshot")
+                : QStringLiteral("Linux root snapshot");
+            createdRow.scope = createdScope;
+            addOptimisticSnapshotRow(createdRow);
+        }
         const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
         m_snapshotDetails->setPlainText(homeScope
             ? tr("Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.")
@@ -23656,6 +23802,8 @@ void MainWindow::createSnapshot()
                       : tr("The manual snapshot was created; the snapshot inventory is reloaded in the background."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         ++m_snapshotScopeGeneration;
+        m_snapshotReconciliationPending = true;
+        updateSnapshotControls();
         scheduleSnapshotPreload();
         // Round 12b (the maintainer's UX ruling): after the background
         // reload the newly created snapshot is inspected automatically and
@@ -23918,11 +24066,14 @@ void MainWindow::deleteSelectedSnapshots()
         });
 
     // One localized summary line from the parsed per-id outcomes; the raw
-    // transcript below stays authoritative.
+    // transcript below stays authoritative.  The `deleted` ids are also the
+    // optimistic-remove evidence (the snapshot-list-integration round): only
+    // the action's own verified outcome lines may remove rows from the list.
     int deleted = 0;
     int unchanged = 0;
     int failedCount = 0;
     QStringList failedDetails;
+    QStringList deletedIds;
     const QStringList outcomeLines = output.split(QLatin1Char('\n'));
     for (const QString &line : outcomeLines) {
         if (!line.startsWith(QStringLiteral("SNAPSHOT_DELETE_OUTCOME="))) {
@@ -23937,6 +24088,9 @@ void MainWindow::deleteSelectedSnapshots()
         const QString verdict = record.mid(colon + 1);
         if (verdict.startsWith(QStringLiteral("deleted"))) {
             ++deleted;
+            if (!deletedIds.contains(id)) {
+                deletedIds.append(id);
+            }
         } else if (verdict.startsWith(QStringLiteral("unchanged"))) {
             ++unchanged;
         } else if (verdict.startsWith(QStringLiteral("failed"))) {
@@ -23966,12 +24120,19 @@ void MainWindow::deleteSelectedSnapshots()
             ? tr("Home snapshot deletion complete: %1\n\n%2")
             : tr("Snapshot deletion complete: %1\n\n%2"))
                                            .arg(stamp, summary);
+        // The snapshot-list-integration round (design point 1): the
+        // action's own verified `deleted` outcomes remove the rows
+        // IMMEDIATELY — before the scoped re-gen and the X3 reload finish.
+        // The reload re-baselines the table afterwards; a row the action
+        // did not report deleting never disappears.
+        removeSnapshotRowsByIds(deletedIds);
         m_snapshotDetails->setPlainText(conciseOutcome);
         appendLog(homeScope
                       ? tr("The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.").arg(summary)
                       : tr("The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.").arg(summary),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         ++m_snapshotScopeGeneration;
+        m_snapshotReconciliationPending = true;
         updateSnapshotControls();
         scheduleSnapshotPreload();
         scheduleSnapshotAutoInspect(
@@ -24022,6 +24183,11 @@ void MainWindow::deleteSelectedSnapshots()
                                            .arg(stamp, summary)
             + (failedList.isEmpty() ? QString()
                                     : QStringLiteral("\n\n") + failedList);
+        // The snapshot-list-integration round: a partial delete still
+        // changed the set — the verified `deleted` outcomes remove those
+        // rows immediately (the `failed` ids stay listed, the reload
+        // re-baselines).
+        removeSnapshotRowsByIds(deletedIds);
         m_snapshotDetails->setPlainText(conciseOutcome);
         appendLog(homeScope
                       ? tr("The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.").arg(summary)
@@ -24029,6 +24195,7 @@ void MainWindow::deleteSelectedSnapshots()
                   QStringLiteral("WARNING"), LogEntryKind::Snapshot);
         statusBar()->showMessage(tr("Snapshot deletion partially completed: %1").arg(summary), 8000);
         ++m_snapshotScopeGeneration;
+        m_snapshotReconciliationPending = true;
         updateSnapshotControls();
         scheduleSnapshotPreload();
         scheduleSnapshotAutoInspect(
@@ -28953,28 +29120,76 @@ void MainWindow::cacheFreshCapabilityPreamble(bool targetScope,
         times.insert(QStringLiteral("capabilities"), capturedAt);
         return;
     }
-    QSet<QString> freshKeys;
+    // The fresh line per key (the first one — the helper emits one line per
+    // key) and the fresh lines with no key (protocol noise, appended last).
     const QStringList freshLines = preamble.split(QLatin1Char('\n'));
+    QMap<QString, QString> freshByKey;
+    QStringList freshUnkeyed;
     for (const QString &line : freshLines) {
-        const int colon = line.indexOf(QLatin1Char(':'));
-        if (colon > 0) {
-            freshKeys.insert(line.left(colon + 1).trimmed());
+        const QString trimmed = line.trimmed();
+        if (trimmed.isEmpty()
+            || trimmed.startsWith(QStringLiteral("Scoped capability preamble:"))) {
+            // The scoped-preamble protocol marker is framing, not capability
+            // evidence: it is never cached, so the merged entry stays
+            // byte-identical to the last-known state when the re-emitted
+            // snapshot-domain values are unchanged.
+            continue;
+        }
+        const int colon = trimmed.indexOf(QLatin1Char(':'));
+        if (colon <= 0) {
+            freshUnkeyed.append(trimmed);
+            continue;
+        }
+        const QString key = trimmed.left(colon + 1).trimmed();
+        if (!freshByKey.contains(key)) {
+            freshByKey.insert(key, trimmed);
         }
     }
     QStringList merged;
-    const QStringList existingLines = cache.value(QStringLiteral("capabilities"))
+    // The 0.2.35 scoped-regen capability regression (the user's TUXEDO
+    // finding): the scoped re-gen's initiation cleared the dedicated
+    // `capabilities` entry (markDiagnosticSectionsStale removes it), so
+    // merging over the entry directly rebuilt it from the SCOPED preamble
+    // alone — every un-emitted `Repair tool <key>:` gate line (dkms, grub,
+    // bootstack, ...) vanished and ALL repairs flipped to "run diagnostics
+    // first" at once, until any single diagnostic re-populated the entry.
+    // The cache is the LAST-KNOWN state: the merge base is the dedicated
+    // entry when it survived, else the combined report's still-intact
+    // capability preamble (the most recent full diagnostic run) — the
+    // un-emitted lines are preserved per the affected-set contract.  A full
+    // diagnostic that genuinely never ran leaves both sources empty, so the
+    // entry stays scoped-only and the gates fail closed honestly.
+    QString mergeBase = cache.value(QStringLiteral("capabilities"));
+    if (mergeBase.trimmed().isEmpty()) {
+        QString ignoredBody;
+        splitDiagnosticCapabilityPreamble(cache.value(QStringLiteral("report")),
+                                          &ignoredBody, &mergeBase);
+    }
+    const QStringList existingLines = mergeBase
         .split(QLatin1Char('\n'), Qt::SkipEmptyParts);
+    QSet<QString> consumedKeys;
     for (const QString &line : existingLines) {
         const int colon = line.indexOf(QLatin1Char(':'));
-        if (colon > 0 && freshKeys.contains(line.left(colon + 1).trimmed())) {
-            continue;  // the fresh preamble re-emitted this key — replaced below
+        const QString key = colon > 0 ? line.left(colon + 1).trimmed() : QString();
+        if (!key.isEmpty() && freshByKey.contains(key)) {
+            // In-place replacement: the fresh value takes the base line's
+            // position, so the merged entry stays byte-identical whenever
+            // the fresh values match the base (the header keeps its place at
+            // the top — never re-appended after the gate lines).
+            merged.append(freshByKey.value(key));
+            consumedKeys.insert(key);
+            continue;
         }
         merged.append(line);
     }
-    for (const QString &line : freshLines) {
-        if (!line.trimmed().isEmpty()) {
-            merged.append(line.trimmed());
+    // Brand-new fresh keys (never in the base) append at the end.
+    for (auto it = freshByKey.constBegin(); it != freshByKey.constEnd(); ++it) {
+        if (!consumedKeys.contains(it.key())) {
+            merged.append(it.value());
         }
+    }
+    for (const QString &line : freshUnkeyed) {
+        merged.append(line);
     }
     cache.insert(QStringLiteral("capabilities"), merged.join(QLatin1Char('\n')));
     times.insert(QStringLiteral("capabilities"), capturedAt);
@@ -32011,6 +32226,21 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
           || sections.contains(QStringLiteral("kernel"))
           || sections.contains(QStringLiteral("grub"))
           || sections.contains(QStringLiteral("uki"));
+    // The snapshot-list-integration round (design point 2, the
+    // section-streamed reconciliation): a pending snapshot-action
+    // reconciliation rides the snapshot-evidence section's completion — the
+    // moment the btrfs section committed, arm the authoritative inventory
+    // reload (the X3 preload) so it resolves the list at the earliest
+    // gate-free turn, never behind the rest of the pass's completion
+    // bookkeeping.  The other sections keep their normal resolution order;
+    // the reload dedupes by the scope generation, and the boot-stack reads
+    // stay skipped on the pure create/delete paths (the gate below).
+    if (!targetDiagnosticsFailed
+        && m_snapshotReconciliationPending
+        && sections.contains(QStringLiteral("btrfs"))) {
+        m_snapshotReconciliationPending = false;
+        scheduleSnapshotPreload();
+    }
     if (!targetScope || !targetDiagnosticsFailed) {
         if (bootStackEvidenceRegenerated) {
             scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));

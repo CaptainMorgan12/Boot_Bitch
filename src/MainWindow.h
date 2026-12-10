@@ -869,6 +869,20 @@ private:
     // keys and the round-146 single-first default ordering; the type filter
     // and the row visibility are applied by applySnapshotFilter().
     void populateSnapshotTable(const QList<SnapshotInventoryRow> &rows);
+    // The snapshot-list-integration round: ONE row renderer shared by
+    // populateSnapshotTable() and the optimistic create-completion add —
+    // identical cells, roles and tooltips, so the reconciliation never
+    // produces a different row shape.
+    void appendSnapshotTableRow(const SnapshotInventoryRow &snapshot);
+    // The optimistic create-completion add: the action's own verified
+    // SNAPSHOT_CREATED_ID[_HOME] evidence lists the created snapshot
+    // IMMEDIATELY (before the reload); never fabricated, duplicate-safe and
+    // re-baselined by the X3 reload.
+    void addOptimisticSnapshotRow(const SnapshotInventoryRow &row);
+    // The optimistic delete-completion remove: the action's own verified
+    // per-id `deleted` outcomes remove the rows IMMEDIATELY; re-baselined
+    // by the X3 reload.
+    void removeSnapshotRowsByIds(const QStringList &ids);
     // Round 146 (ITEM 2) + F5 P1: applies the All/Single/Pre/Post type filter
     // AND the Root/Home scope filter to the snapshot inventory rows (the raw
     // type stored in the Type column's UserRole, the per-row scope tag in the
@@ -2403,6 +2417,12 @@ private:
     QString m_snapshotHomeState;
     bool m_snapshotHomeStorePresent = false;
     bool m_snapshotPreloadScheduled = false;
+    // The snapshot-list-integration round (the section-streamed
+    // reconciliation): set by the snapshot create/delete success
+    // completions; the scoped re-gen's completion arms the authoritative
+    // inventory reload the moment its btrfs (snapshot-evidence) section
+    // committed — never behind the other sections' completion bookkeeping.
+    bool m_snapshotReconciliationPending = false;
     // Btrfs inventory dedupe. m_snapshotScopeGeneration is bumped on every
     // target/scope change (see updateSnapshotControls()); a completed
     // automatic preload records the generation it served in
