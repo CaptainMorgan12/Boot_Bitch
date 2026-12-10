@@ -22012,7 +22012,6 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
     connect(m_snapshotAutoInspectTimer, &QTimer::timeout, this,
             [this, outcomeText, resolveLatestRemaining, unresolvedNote,
              inspectFailedNote, emptyNote, expectedDescription, previousSiblingId] {
-        ++m_snapshotAutoInspectTicks;
         // A scope change while the reload was in flight belongs to the NEW
         // scope's pane state — drop the pending auto-inspect silently (the
         // scope change already cleared the pane).
@@ -22044,9 +22043,22 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
             // The bounded wait: the reload is fast, the single-request
             // gate is only ever briefly held by the deferred regeneration,
             // and the create path additionally waits out its own scheduled
-            // capability regeneration.  Give up honestly after the
-            // deadline — the concise outcome plus a one-line note.
-            if (m_snapshotAutoInspectTicks > 200) { // 50 ms * 200 = 10 s
+            // capability regeneration.  The snapshot-list-integration round
+            // (the target-scope follow-up): the deadline clock runs ONLY
+            // once the reload has completed and the gate is STILL held — the
+            // reload's own wall time and its completion follow-ups (the
+            // staged-state probe, another privileged request) are chain
+            // legs with their own bounds, never the auto-inspect's failure
+            // window.  The user's TUXEDO session showed the failure shape:
+            // the reload (5 s) + the staged-state probe (6 s) held the gate
+            // past the old 10 s deadline and the create's auto-inspect gave
+            // up honestly without inspecting the new snapshot.  Give up
+            // honestly after the post-reload deadline — the concise outcome
+            // plus a one-line note.
+            if (reloaded && !gateFree) {
+                ++m_snapshotAutoInspectTicks;
+            }
+            if (m_snapshotAutoInspectTicks > 200) { // 50 ms * 200 = 10 s of post-reload gate wait
                 cancelSnapshotAutoInspect();
                 m_snapshotDetails->setPlainText(outcomeText
                     + QStringLiteral("\n\n") + unresolvedNote);
@@ -23724,6 +23736,47 @@ void MainWindow::createSnapshot()
             if (!transcript.contains(resultMarker + QStringLiteral("=SUCCESS"))) {
                 return;
             }
+            // The snapshot-list-integration round (the target-scope
+            // regression follow-up): the optimistic add lands at the DONE
+            // RECORD — the earliest moment the action's own verified output
+            // is complete — not at the popup close.  While the user still
+            // reviews the popup, the created row is already listed (and the
+            // reload that follows re-baselines it).  Scope-neutral by
+            // construction: the same hook runs for the host and the target
+            // create.  The completion block below repeats the parse and the
+            // add as the idempotent fallback (the duplicate guard makes a
+            // second add a no-op) — no marker means no row, never fabricate.
+            QString createdId;
+            QString createdScope = QStringLiteral("root");
+            const QString createdMarkerHome = QStringLiteral("SNAPSHOT_CREATED_ID_HOME=");
+            const QString createdMarkerRoot = QStringLiteral("SNAPSHOT_CREATED_ID=");
+            const QStringList transcriptLines = transcript.split(QLatin1Char('\n'));
+            for (const QString &line : transcriptLines) {
+                if (line.startsWith(createdMarkerHome)) {
+                    createdId = line.mid(createdMarkerHome.size()).trimmed();
+                    createdScope = QStringLiteral("home");
+                } else if (createdId.isEmpty() && line.startsWith(createdMarkerRoot)) {
+                    createdId = line.mid(createdMarkerRoot.size()).trimmed();
+                    createdScope = QStringLiteral("root");
+                }
+            }
+            bool numeric = false;
+            createdId.toULongLong(&numeric);
+            if (!createdId.isEmpty() && numeric) {
+                SnapshotInventoryRow createdRow;
+                createdRow.id = createdId;
+                createdRow.created = QDateTime::currentDateTime()
+                    .toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
+                createdRow.type = QStringLiteral("single");
+                createdRow.description = createdScope == QStringLiteral("home")
+                    ? QStringLiteral("Boot Bitch manual home snapshot")
+                    : QStringLiteral("Boot Bitch manual snapshot");
+                createdRow.status = createdScope == QStringLiteral("home")
+                    ? QStringLiteral("Home snapshot")
+                    : QStringLiteral("Linux root snapshot");
+                createdRow.scope = createdScope;
+                addOptimisticSnapshotRow(createdRow);
+            }
             handleIndividualRepairSuccessTerminal(
                 {QStringLiteral("snapshots-create")}, transcript,
                 LogEntryKind::Snapshot);
@@ -24060,6 +24113,34 @@ void MainWindow::deleteSelectedSnapshots()
         // is unchanged — the scope rides the --scope argument).
         QStringList{QStringLiteral("snapshot-delete")},
         [this](const QString &transcript) {
+            // The snapshot-list-integration round (the target-scope
+            // regression follow-up): the optimistic remove lands at the DONE
+            // RECORD — the earliest moment the action's own verified
+            // per-id outcomes are complete — not at the popup close.  Only
+            // `deleted` outcomes remove rows; a `failed` outcome (the
+            // staged-snapshot refusal) never removes anything.  The
+            // completion branches below repeat the remove as the idempotent
+            // fallback.  Scope-neutral: the same hook runs for the host and
+            // the target delete.
+            QStringList removedIds;
+            const QStringList transcriptLines = transcript.split(QLatin1Char('\n'));
+            for (const QString &line : transcriptLines) {
+                if (!line.startsWith(QStringLiteral("SNAPSHOT_DELETE_OUTCOME="))) {
+                    continue;
+                }
+                const QString record = line.mid(QStringLiteral("SNAPSHOT_DELETE_OUTCOME=").size());
+                const int colon = record.indexOf(QLatin1Char(':'));
+                if (colon < 0) {
+                    continue;
+                }
+                if (record.mid(colon + 1).startsWith(QStringLiteral("deleted"))) {
+                    const QString id = record.left(colon);
+                    if (!removedIds.contains(id)) {
+                        removedIds.append(id);
+                    }
+                }
+            }
+            removeSnapshotRowsByIds(removedIds);
             handleIndividualRepairSuccessTerminal(
                 {QStringLiteral("snapshot-delete")}, transcript,
                 LogEntryKind::Snapshot);
@@ -24242,10 +24323,24 @@ void MainWindow::deleteSelectedSnapshots()
     // Round 228 (ITEM 3): the pane outcome write restored (the round-226
     // curated-only sweep removed it).  Round 13 (the round-12 mirror): the
     // pane outcome is the concise one-liner — no raw transcript, no
-    // auto-inspect.
+    // auto-inspect.  The snapshot-list-integration round (the honesty
+    // follow-up): a REFUSED delete (the staged-snapshot refusal class) names
+    // each failed id with its reason in the pane — the refused snapshots
+    // stay listed (only `deleted` outcomes ever remove rows) and the reason
+    // stays visible, never a bare "did not complete".
     const QString stamp = QDateTime::currentDateTime().toString(QStringLiteral("yyyy-MM-dd HH:mm:ss"));
-    m_snapshotDetails->setPlainText(tr("Snapshot deletion failed: %1 — the deletion did not complete.")
-                                        .arg(stamp));
+    QString failedText = (homeScope
+        ? tr("Home snapshot deletion failed: %1 — the deletion did not complete.")
+        : tr("Snapshot deletion failed: %1 — the deletion did not complete."))
+                             .arg(stamp);
+    if (failedCount > 0) {
+        failedText += QStringLiteral("\n\n") + summary;
+        if (!failedDetails.isEmpty()) {
+            failedText += QStringLiteral("\n") + tr("Failed: %1")
+                .arg(failedDetails.join(QStringLiteral(", ")));
+        }
+    }
+    m_snapshotDetails->setPlainText(failedText);
     const bool anyDeleteChange = repairTranscriptHasChangedStatus(output);
     if (anyDeleteChange) {
         invalidateDiagnosticsForRepair({QStringLiteral("snapshot-delete")},
