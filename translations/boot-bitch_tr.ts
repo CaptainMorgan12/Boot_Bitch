@@ -7184,16 +7184,8 @@
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Beklenmeyen geri dönüş: korunmuş ön kayıt kökü kök varsayılan olarak restore edilir, bu nedenle bir sonraki yeniden başlatma orijinal sistemi başlatır.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Onarım hedefi kapsamına yeniden girilene kadar hatırlatmayı gizle.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Geri alma hatırlatması gizlendi; hazırlanan hedef geri alımı yürürlükte kalır.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10911"/>
         <location filename="../src/MainWindow.cpp" line="20214"/>
@@ -15681,11 +15673,7 @@ Yalnızca hazırlanan geri alımı değiştirmek istiyorsanız devam edin.</tran
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Onarım hedefi kapsamına yeniden girilene kadar geri alma hatırlatmasını gizler; hazırlanan geri alım yürürlükte kalır.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="24928"/>
         <source>Requesting an explicit running-host reboot.</source>

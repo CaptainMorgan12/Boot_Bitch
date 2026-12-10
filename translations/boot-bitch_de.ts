@@ -7184,16 +7184,8 @@
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Das ausstehende Rollback zurücksetzen: Die erhaltene Pre-Rollback-Root wird als Standard-Root wiederhergestellt, sodass der nächste Neustart das ursprüngliche System startet.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Erinnerung ausblenden, bis der Reparaturziel-Bereich erneut betreten wird.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Rollback-Erinnerung ausgeblendet; das bereitgestellte Ziel-Rollback bleibt in Kraft.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10911"/>
         <location filename="../src/MainWindow.cpp" line="20214"/>
@@ -15732,11 +15724,7 @@ Fahren Sie nur fort, wenn Sie das bereitgestellte Rollback ersetzen möchten.</t
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Blendet die Rollback-Erinnerung aus, bis der Reparaturziel-Bereich erneut betreten wird; das bereitgestellte Rollback bleibt in Kraft.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="24928"/>
         <source>Requesting an explicit running-host reboot.</source>

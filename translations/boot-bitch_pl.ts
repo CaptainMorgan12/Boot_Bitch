@@ -7184,16 +7184,8 @@
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Odwołanie oczekującego rollbacka: zachowany przedrollback root jest przywrócony jako domyślny root, więc następny reboot uruchamia oryginalny system.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Ukryj przypomnienie do ponownego wejścia w zakres celu naprawy.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Przypomnienie o rollbacku ukryte; przygotowane wycofanie celu pozostaje w mocy.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10911"/>
         <location filename="../src/MainWindow.cpp" line="20214"/>
@@ -15681,11 +15673,7 @@ Kontynuuj tylko wtedy, gdy masz zamiar zastąpić przygotowany rollback.</transl
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Ukrywa przypomnienie o rollbacku do ponownego wejścia w zakres celu; przygotowane wycofanie pozostaje w mocy.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="24928"/>
         <source>Requesting an explicit running-host reboot.</source>

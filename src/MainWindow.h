@@ -735,6 +735,14 @@ private:
     // fail closed on missing evidence.
     bool homeSnapshotRollbackAvailable(QString *reason = nullptr) const;
     bool manualHomeSnapshotCreateAvailable(QString *reason = nullptr) const;
+    // The cached home store-state line for the active scope (the `Snapshot
+    // home store state:` / `Host snapshot home store state:` capability
+    // evidence — the same single truth the home create-gate consumes); empty
+    // when the evidence is absent.  The Home-scope dropdown gating consumes
+    // it: a state that PROVES no separate home store disables the Home
+    // option with the honest reason (never a Home view that silently rides
+    // the root).
+    QString cachedHomeStoreStateLine() const;
     // Running-host rollback flow and its persisted reboot-required state.
     void rollbackHostSnapshot(const QString &snapshotId);
     // F5 B2 (P5): the home snapshot rollback flow (the plan/confirm surface,
@@ -2565,17 +2573,15 @@ private:
     // deliberate un-stage (the round-189 host cancel machinery, target
     // scope).  The Reboot Now affordance stays HOST-only (the
     // round-171/174 ruling): the recovery host never reboots the offline
-    // target, and the CANCEL (the un-stage) is not a reboot.  The Later
-    // dismissal joined the row in the banner-unification round (below).
+    // target, and the CANCEL (the un-stage) is not a reboot.
     QPushButton *m_targetRollbackCancelButton = nullptr;
     // D7b (the one-cancel-path ruling, target twin): the banner's button row
-    // mirrors the host's settled two-button shape — Later + the single Cancel
-    // (the Abbrechen routes the un-stage by the current staged state; the
-    // hidden home button below carries the busy-state gating only).
-    QPushButton *m_targetRollbackLaterButton = nullptr;
-    // Later hides the staged banner until the next staging in this scope (the
-    // session-scoped twin of m_hostRebootBannerDismissed).
-    bool m_targetRollbackBannerDismissed = false;
+    // is the SINGLE Cancel — the Abbrechen routes the un-stage by the current
+    // staged state (the hidden home button below carries the busy-state
+    // gating only).  No Later here: the recovery host never reboots the
+    // offline target, so the reboot-reminder dismissal has no meaning on
+    // the target scope (the follow-up TUXEDO finding; the host keeps its
+    // Reboot Now | Later pair unchanged).
     bool m_targetRollbackStaged = false;
     QString m_targetRollbackSnapshotId;
     // D7 (the home cancel): the target banner's home un-stage button + the

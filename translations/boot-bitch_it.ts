@@ -7184,16 +7184,8 @@
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Annulla la predisposizione del rollback in sospeso: la radice pre-rollback conservata viene ripristinata come radice predefinita, quindi il riavvio successivo inizia il sistema originale.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Nascondi il promemoria fino al rientro nell&apos;ambito della destinazione di riparazione.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Promemoria di rollback nascosto; il rollback predisposto della destinazione resta in vigore.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10911"/>
         <location filename="../src/MainWindow.cpp" line="20214"/>
@@ -15681,11 +15673,7 @@ Continuare solo se si intende sostituire il rollback predisposto.</translation>
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Nasconde il promemoria di rollback fino al rientro nell&apos;ambito della destinazione; il rollback predisposto resta in vigore.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="24928"/>
         <source>Requesting an explicit running-host reboot.</source>

@@ -7184,16 +7184,8 @@
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Desventaja el rollo pendiente: la raíz pre-rollback preservada se restaura como la raíz predeterminada, por lo que el siguiente reinicio comienza el sistema original.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Ocultar el recordatorio hasta que se vuelva a entrar en el ámbito del objetivo de reparación.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Recordatorio de rollback oculto; el rollback de destino preparado sigue en vigor.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10911"/>
         <location filename="../src/MainWindow.cpp" line="20214"/>
@@ -15732,11 +15724,7 @@ Continúe solo si tiene la intención de reemplazar el rollback preparado.</tran
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Oculta el recordatorio de rollback hasta que se vuelva a entrar en el ámbito del objetivo; el rollback preparado sigue en vigor.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="24928"/>
         <source>Requesting an explicit running-host reboot.</source>

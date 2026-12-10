@@ -49,6 +49,18 @@ struct Capability
     // are the recovery host's — a target-routed Install would fix the wrong
     // scope).  The GUI routes these rows to install-host-package.
     bool installOnRecoveryHost = false;
+    // The no-separate-home shape gate (the Fedora round's adjacent note):
+    // when the per-scope home store-state line proves /home is NOT a separate
+    // Btrfs subvolume (reason:home-fstab-entry-missing /
+    // reason:home-not-a-subvolume / reason:home-not-btrfs — the same evidence
+    // the Scope dropdown's Home gating consumes), the helper's Enable verb
+    // would refuse the shape, so the capability table's render leaves the
+    // row's Action cell empty (no Enable/Install affordance) and the row's
+    // note names the honest shape reason.  The side-channel flags above stay
+    // set on that shape so every other consumer (the Snapshots tab's
+    // scope-capable gate, the STATUS column) stays byte-identical; a
+    // separate home (the TUXEDO shape) never sets this flag.
+    bool homeEnableShapeRefused = false;
     // D10 (the home Enable): true when the /home snapshot row's Enable/Install
     // runs the guarded home enable verbs (enable-home-snapshot-config /
     // enable-host-home-snapshot-config) — the home-style side-channels

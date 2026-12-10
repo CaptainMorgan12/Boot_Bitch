@@ -7184,16 +7184,8 @@
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Ακύρωση της εκκρεμούσας αναδρομής: η διατηρημένη ρίζα προ-rollback αποκαθίσταται ως προεπιλεγμένη ρίζα, έτσι η επόμενη επανεκκίνηση ξεκινά το αρχικό σύστημα.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Απόκρυψη της υπενθύμισης μέχρι να εισέλθετε ξανά στο πεδίο του στόχου επισκευής.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Η υπενθύμιση επαναφοράς αποκρύφθηκε· η προετοιμασμένη επαναφορά στόχου παραμένει σε ισχύ.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10911"/>
         <location filename="../src/MainWindow.cpp" line="20214"/>
@@ -15681,11 +15673,7 @@ Continue only if you intend to replace the staged rollback.</source>
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
         <translation type="unfinished"></translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Αποκρύπτει την υπενθύμιση επαναφοράς μέχρι να εισέλθετε ξανά στο πεδίο του στόχου· η προετοιμασμένη επαναφορά παραμένει σε ισχύ.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="24928"/>
         <source>Requesting an explicit running-host reboot.</source>

@@ -21,6 +21,7 @@
 #include <QColor>
 #include <QPalette>
 #include <QComboBox>
+#include <QStandardItemModel>
 #include <QDateTime>
 #include <QDialog>
 #include <QDialogButtonBox>
@@ -2384,22 +2385,30 @@ private:
         return sum;
     }
 
+    // A missing second row button reads as an absent button (nullptr) — the
+    // single-Abbrechen target banner passes one row button (the follow-up
+    // TUXEDO finding); the host's Reboot Now | Later pair is untouched.
+    QWidget *rowButton(int index) const
+    {
+        return index < m_rowButtons.size() ? m_rowButtons.at(index) : nullptr;
+    }
+
     // The WIDE fit requirement: the label's comfortable share plus all
-    // three buttons' FULL hints (the label's own hint is the bounded
+    // the buttons' FULL hints (the label's own hint is the bounded
     // natural width and would never allow the single row to wrap).  The
     // NARROW form is the fallback and has no fit requirement of its own
     // (the label owns the full row and the button row shrinks to its
     // floors as the last resort).
     int requirement(int stage) const
     {
-        if (!m_label || m_rowButtons.size() < 2) {
+        if (!m_label || m_rowButtons.isEmpty()) {
             return 0;
         }
         if (stage > 0) {
             return 0;
         }
         return gridSpacing() + kRebootBannerLabelComfortShare
-            + hintSum({m_rowButtons.at(0), m_rowButtons.at(1), m_wrapButton});
+            + hintSum({rowButton(0), rowButton(1), m_wrapButton});
     }
 
     int pickStage() const
@@ -2432,7 +2441,7 @@ private:
     void updatePlacement()
     {
         if (!m_grid || !m_label || !m_row0Layout || !m_row1Layout
-            || m_rowButtons.size() < 2) {
+            || m_rowButtons.isEmpty()) {
             return;
         }
         const int stage = pickStage();
@@ -2458,26 +2467,26 @@ private:
         if (stage == 0) {
             // WIDE — the single tight row: the label absorbs the row's
             // slack so the text wraps inline there (the stretch item, no
-            // alignment — the T3.3 fill rule), and all three buttons
-            // keep their full hints beside it, vertically centered
+            // alignment — the T3.3 fill rule), and the buttons keep
+            // their full hints beside it, vertically centered
             // against the label.  D7: the home cancel rides the same row
             // when visible (its own visibility is the caller's).
             m_row0Layout->addWidget(m_label, 1);
-            addCentered(m_row0Layout, m_rowButtons.at(0));
-            addCentered(m_row0Layout, m_rowButtons.at(1));
+            addCentered(m_row0Layout, rowButton(0));
+            addCentered(m_row0Layout, rowButton(1));
             addCentered(m_row0Layout, m_wrapButton);
             addCentered(m_row0Layout, m_wrapButton2);
         } else {
             // NARROW — exactly two rows, never a third: row 0 = the
-            // label alone owning the FULL width; row 1 = all three
-            // buttons together on the ONE right-anchored row below
+            // label alone owning the FULL width; row 1 = the buttons
+            // together on the ONE right-anchored row below
             // (the pinned-right pattern — the trailing Cancel hugs the
             // frame's inner right edge), tight under the first row (the
             // grid's 2-px vertical spacing + the label's visual hug).
             m_row0Layout->addWidget(m_label, 1);
             m_row1Layout->addStretch(1);
-            addCentered(m_row1Layout, m_rowButtons.at(0));
-            addCentered(m_row1Layout, m_rowButtons.at(1));
+            addCentered(m_row1Layout, rowButton(0));
+            addCentered(m_row1Layout, rowButton(1));
             addCentered(m_row1Layout, m_wrapButton);
             addCentered(m_row1Layout, m_wrapButton2);
         }
@@ -10884,11 +10893,14 @@ QWidget *MainWindow::buildSnapshotsPage()
     // like the host's; the Reboot Now button stays HOST-only.
     // Banner unification (the user's TUXEDO finding): the target banner
     // mirrors the host's settled shape — ONE surface: the wrapped label (the
-    // staged state, root and/or home line) + the host's Later | Cancel pair
-    // placed by the shared RebootBannerReflow (row 0 while the pair fits,
-    // its own tight right-anchored row below at the floor — the host's
-    // alignment) — and the SINGLE Abbrechen dispatches the un-stage for the
-    // current staged state (confirmAndCancelCurrentTargetRollback, the
+    // staged state, root and/or home line) + the SINGLE Abbrechen placed by
+    // the shared RebootBannerReflow (row 0 while it fits, its own tight
+    // right-anchored row below at the floor — the host's alignment).  No
+    // Later here: the recovery host never reboots the offline target, so
+    // the reboot-reminder dismissal has no meaning on the target scope
+    // (the follow-up TUXEDO finding; the host keeps its Reboot Now | Later
+    // pair unchanged).  The SINGLE Abbrechen dispatches the un-stage for
+    // the current staged state (confirmAndCancelCurrentTargetRollback, the
     // home-first rule).  No duplicate banner, no duplicate button.
     m_targetRollbackBanner = new QFrame;
     m_targetRollbackBanner->setObjectName(QStringLiteral("targetRollbackBanner"));
@@ -10899,14 +10911,6 @@ QWidget *MainWindow::buildSnapshotsPage()
     targetBannerLayout->setSpacing(8);
     m_targetRollbackBannerLabel = new WrappedDialogLabel;
     m_targetRollbackBannerLabel->setAccessibleName(tr("Snapshot rollback staged"));
-    m_targetRollbackLaterButton = new ElidedPushButton(tr("Later"));
-    m_targetRollbackLaterButton->setToolTip(tr("Hide the reminder until the repair target scope is re-entered."));
-    makeButtonShrinkable(m_targetRollbackLaterButton);
-    connect(m_targetRollbackLaterButton, &QPushButton::clicked, this, [this] {
-        m_targetRollbackBannerDismissed = true;
-        updateTargetRollbackBanner();
-        statusBar()->showMessage(tr("Rollback reminder hidden; the staged target rollback stays in effect."), 5000);
-    });
     m_targetRollbackCancelButton = new ElidedPushButton(tr("Cancel"));
     m_targetRollbackCancelButton->setToolTip(tr("Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots."));
     makeButtonShrinkable(m_targetRollbackCancelButton);
@@ -10918,13 +10922,13 @@ QWidget *MainWindow::buildSnapshotsPage()
     // banner button — the hidden object only carries the busy-state gating).
     m_targetHomeRollbackCancelButton = new QPushButton(tr("Cancel home rollback"));
     m_targetHomeRollbackCancelButton->setToolTip(tr("Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots."));
-    // The reflow owns the button placement (the host's Later | Cancel pair,
-    // the hidden home button riding along).  The object is parented to the
+    // The reflow owns the button placement (the single Abbrechen; the hidden
+    // home button riding along).  The object is parented to the
     // frame and lives as long as the banner (the ResponsiveHeaderReflow
     // pattern).
     new RebootBannerReflow(m_targetRollbackBanner, targetBannerLayout,
                            m_targetRollbackBannerLabel,
-                           {m_targetRollbackLaterButton, m_targetRollbackCancelButton},
+                           {m_targetRollbackCancelButton},
                            nullptr,
                            m_targetHomeRollbackCancelButton);
     m_targetRollbackBanner->setVisible(false);
@@ -20166,6 +20170,21 @@ QString MainWindow::snapshotTabBusyReason() const
     return tr("A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.");
 }
 
+// Finding-2 (the honest scope dropdown): the home store-state values that
+// PROVE the scope has no separate home store — /home lives inside the root
+// subvolume (no btrfs /home entry / the entry names no subvolume) or on a
+// non-Btrfs filesystem — so no home snapshot store can ever exist there and
+// the Home scope option is disabled with the honest reason.  Every other
+// state keeps the option enabled (fail closed toward the working separate-
+// home shape: the config-missing no-snapper-home-config may still have a
+// separate home the Enable flow serves).
+static bool homeStoreStateProvesNoSeparateHome(const QString &stateLine)
+{
+    return stateLine == QStringLiteral("reason:home-fstab-entry-missing")
+        || stateLine == QStringLiteral("reason:home-not-a-subvolume")
+        || stateLine == QStringLiteral("reason:home-not-btrfs");
+}
+
 void MainWindow::updateSnapshotControls()
 {
     if (!m_snapshotLoadButton || !m_snapshotInspectButton || !m_snapshotRollbackButton
@@ -20184,6 +20203,35 @@ void MainWindow::updateSnapshotControls()
         // load from the previous scope can never satisfy the new one.
         ++m_snapshotScopeGeneration;
         clearSnapshotResults();
+    }
+
+    // Finding-2 (the honest scope dropdown): the Home option reflects the
+    // single-truth store-state evidence — a scope with NO separate home store
+    // (the helper's shape reasons: no btrfs /home entry / no home subvolume /
+    // a non-Btrfs /home) disables Home with the honest reason, so a Home view
+    // that would silently ride the root is never offered.  Every other state
+    // (ok, the config-missing no-snapper-home-config — a separate home may
+    // exist and the Enable flow serves it — or absent evidence) keeps the
+    // option enabled: the TUXEDO separate-home shape is byte-unchanged.
+    const QString homeStateLine = cachedHomeStoreStateLine();
+    const bool homeOptionDisabled = homeStoreStateProvesNoSeparateHome(homeStateLine);
+    if (auto *scopeModel = qobject_cast<QStandardItemModel *>(m_snapshotScopeCombo->model())) {
+        QStandardItem *homeItem = scopeModel->item(1);
+        if (homeItem) {
+            const Qt::ItemFlags homeFlags = homeItem->flags();
+            homeItem->setFlags(homeOptionDisabled
+                ? (homeFlags & ~Qt::ItemIsEnabled)
+                : (homeFlags | Qt::ItemIsEnabled));
+            homeItem->setData(homeOptionDisabled ? localizedReason(homeStateLine) : QString(),
+                              Qt::ToolTipRole);
+        }
+    }
+    if (homeOptionDisabled
+        && m_snapshotScopeCombo->currentData().toString() == QStringLiteral("home")) {
+        // A disabled Home can never stay the active scope — the combo falls
+        // back to Root (the signal re-runs the filter and the controls with
+        // the corrected scope; the nested pass is idempotent).
+        m_snapshotScopeCombo->setCurrentIndex(0);
     }
 
     // Round 232 follow-up (the coordinator's routing): the banner un-stage
@@ -22167,9 +22215,9 @@ void MainWindow::rollbackSelectedSnapshot()
         if (targetUndoMatch.hasMatch()) {
             undoPoint = targetUndoMatch.captured(1);
         }
-        // The host's setHostRebootRequired mirror: a fresh staging un-hides
-        // the reminder (the Later dismissal latches only until this moment).
-        m_targetRollbackBannerDismissed = false;
+        // The host's setHostRebootRequired mirror: a fresh staging shows the
+        // staged banner (no Later dismissal on the target scope — the
+        // recovery host never reboots the offline target).
         setTargetRollbackStaged(snapshotId, undoPoint);
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Snapshot rollback staged. Review the output, then close this window."));
@@ -22410,9 +22458,6 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         if (m_hostMaintenanceMode) {
             setHostHomeRollbackStaged(snapshotId);
         } else {
-            // A fresh target staging un-hides the reminder (the host's
-            // setHostRebootRequired mirror, target scope).
-            m_targetRollbackBannerDismissed = false;
             setTargetHomeRollbackStaged(snapshotId);
         }
         finalizeSnapshotRollbackDialog(planDialog, tr(
@@ -22961,6 +23006,32 @@ bool MainWindow::manualHomeSnapshotCreateAvailable(QString *reason) const
         : (m_hostMaintenanceMode
             ? tr("Run running-host diagnostics in Host Maintenance first.")
             : tr("Run read-only diagnostics for the selected target first.")));
+}
+
+// Finding-2 (the honest scope dropdown): the cached home store-state line
+// for the active scope — the same capability evidence the home create-gate
+// consumes (`Snapshot home store state:` target / `Host snapshot home store
+// state:` host).  Empty when the evidence is absent (the dropdown gate then
+// keeps the Home option enabled — fail closed toward the working shape).
+QString MainWindow::cachedHomeStoreStateLine() const
+{
+    const QString statePrefix = m_hostMaintenanceMode
+        ? QStringLiteral("Host snapshot home store state: ")
+        : QStringLiteral("Snapshot home store state: ");
+    const QMap<QString, QString> &cache = m_hostMaintenanceMode
+        ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    if (!m_hostMaintenanceMode
+        && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
+        return QString();
+    }
+    for (const QString &evidence : cache) {
+        for (const QString &line : evidence.split(QLatin1Char('\n'))) {
+            if (line.startsWith(statePrefix)) {
+                return line.mid(statePrefix.size()).trimmed();
+            }
+        }
+    }
+    return QString();
 }
 
 // The Snapshots tab is reachable when the active scope has an inventory/store
@@ -24739,9 +24810,6 @@ void MainWindow::clearTargetRollbackStaged()
     m_targetRollbackStaged = false;
     m_targetRollbackSnapshotId.clear();
     m_targetRollbackUndoPoint.clear();
-    // The host's clearHostRebootRequired mirror: the dismissal latch clears
-    // with the staged state (a future fresh staging re-arms the banner).
-    m_targetRollbackBannerDismissed = false;
     updateTargetRollbackBanner();
 }
 
@@ -24754,10 +24822,11 @@ void MainWindow::updateTargetRollbackBanner()
     // EITHER staged state (the root staging or the home staging — one frame,
     // one state per line, the host's shape) and the SINGLE Abbrechen serves
     // both — the routing by the current staged state lives in
-    // confirmAndCancelCurrentTargetRollback.  Later hides the reminder until
-    // the next staging in this scope (the host's dismissal).
+    // confirmAndCancelCurrentTargetRollback.  No Later: the recovery host
+    // never reboots the offline target, so the reboot-reminder dismissal
+    // has no meaning on the target scope (the follow-up TUXEDO finding).
     const bool visible = (m_targetRollbackStaged || m_targetHomeRollbackStaged)
-        && !m_hostMaintenanceMode && !m_targetRollbackBannerDismissed;
+        && !m_hostMaintenanceMode;
     m_targetRollbackBanner->setVisible(visible);
     if (!visible) {
         return;
@@ -24794,7 +24863,6 @@ void MainWindow::updateTargetRollbackBanner()
     // banner's trio (the Reboot Now description stays host-only).
     m_targetRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root."));
     m_targetHomeRollbackCancelButton->setAccessibleDescription(QStringLiteral("Un-stages the pending target /home rollback after an in-window confirmation; the preserved pre-rollback home subvolume returns as /home."));
-    m_targetRollbackLaterButton->setAccessibleDescription(tr("Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect."));
 }
 
 // D7 (the home cancel): the session-scoped home staged state setters (the
@@ -27199,16 +27267,26 @@ void MainWindow::refreshCapabilities()
             if (!capability.available && capability.homeSnapshotEnable) {
                 // D10 (the home Enable): the /home row's guarded full-enable
                 // verbs (the Enable label when the packages are present, the
-                // Install label when the flow installs them too).
-                const QString action = capability.snapshotFullEnable
-                    ? QStringLiteral("enable-full-home") : QStringLiteral("enable-config-home");
-                featureItem->setData(CapabilityActionPayloadRole,
-                                     suggestedPackage + QChar(0x1f)
-                                         + (capability.targetScope ? QStringLiteral("1") : QStringLiteral("0"))
-                                         + QChar(0x1f) + action
-                                         + QChar(0x1f) + routing);
-                installMissingCapabilityCellWidget(row, suggestedPackage, capability.targetScope,
-                                                   action, routing);
+                // Install label when the flow installs them too).  The
+                // no-separate-home shape gate (the Fedora round's adjacent
+                // note) leaves the Action cell empty on that shape: the
+                // helper's Enable verb refuses it (the store-state evidence
+                // the Scope dropdown's Home gating consumes), and the row's
+                // note names the honest shape reason.  The refused shape
+                // never falls through to the root-row Enable branches below.
+                if (!capability.homeEnableShapeRefused) {
+                    const QString action = capability.snapshotFullEnable
+                        ? QStringLiteral("enable-full-home") : QStringLiteral("enable-config-home");
+                    featureItem->setData(CapabilityActionPayloadRole,
+                                         suggestedPackage + QChar(0x1f)
+                                             + (capability.targetScope ? QStringLiteral("1") : QStringLiteral("0"))
+                                             + QChar(0x1f) + action
+                                             + QChar(0x1f) + routing);
+                    installMissingCapabilityCellWidget(row, suggestedPackage, capability.targetScope,
+                                                       action, routing);
+                } else {
+                    featureItem->setData(CapabilityActionPayloadRole, QString());
+                }
             } else if (!capability.available && capability.enableSnapshotConfig) {
                 featureItem->setData(CapabilityActionPayloadRole,
                                      suggestedPackage + QChar(0x1f)

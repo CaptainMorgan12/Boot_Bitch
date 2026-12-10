@@ -503,7 +503,20 @@ Capability snapshotRollbackCapability(const QString &preamble,
 // side-channels (`snapshot-enable-packages-home` +
 // `snapshot-config-enableable-home`, the round-141 fail-closed rule —
 // a reason alone never offers anything); the Packages cell names the
-// complete derived set in every state.
+// complete derived set in every state.  The no-separate-home shape gate
+// (the Fedora round's adjacent note): the helper's Enable verb refuses a
+// config-less scope whose /home is NOT a separate Btrfs subvolume, and the
+// per-scope store-state line (`Snapshot home store state:` target /
+// `Host snapshot home store state:` host) names that shape
+// (home-fstab-entry-missing / home-not-a-subvolume / home-not-btrfs) — the
+// SAME evidence the Scope dropdown's Home gating consumes.  On that shape
+// the row's Enable/Install AFFORDANCE is refused (homeEnableShapeRefused —
+// the capability table's render leaves the Action cell empty) and the note
+// names the honest shape reason instead of the config-missing token; the
+// side-channel flags stay set so every other consumer (the Snapshots tab's
+// scope-capable gate, the STATUS column) is byte-unchanged.  A separate
+// home (the TUXEDO shape — the state line keeps no-snapper-home-config)
+// keeps the affordance exactly as before.
 Capability homeSnapshotRollbackCapability(const QString &preamble,
                                           const QString &scopeLabel,
                                           bool targetScope,
@@ -515,19 +528,36 @@ Capability homeSnapshotRollbackCapability(const QString &preamble,
         : QStringLiteral("Host home snapshot rollback");
     const QString markerColon = marker + QLatin1Char(':');
     const QString markerEvidence = marker + QStringLiteral(" evidence:");
+    const QString storeStatePrefix = targetScope
+        ? QStringLiteral("Snapshot home store state:")
+        : QStringLiteral("Host snapshot home store state:");
     QString state;
     QString evidenceText;
+    QString storeState;
     for (const QString &rawLine : preamble.split(QLatin1Char('\n'))) {
         const QString line = rawLine.trimmed();
         if (line.startsWith(markerEvidence)) {
             evidenceText = line.mid(markerEvidence.size()).trimmed();
         } else if (line.startsWith(markerColon)) {
             state = line.mid(markerColon.size()).trimmed();
+        } else if (line.startsWith(storeStatePrefix)) {
+            storeState = line.mid(storeStatePrefix.size()).trimmed();
         }
     }
     if (state.isEmpty()) {
         return {};
     }
+    // The no-separate-home shape proof (the Fedora round's adjacent note):
+    // the helper's Enable verb refuses exactly these three shapes, so the
+    // row's Enable/Install AFFORDANCE is refused on the same store-state
+    // evidence the Scope dropdown's Home gating consumes (the side-channel
+    // flags stay untouched — see homeEnableShapeRefused).  Absent or other
+    // evidence (ok, no-snapper-home-config on a separate home, unknown)
+    // keeps the historical behavior — fail closed toward the working
+    // separate-home shape.
+    const bool noSeparateHomeShape = storeState == QStringLiteral("reason:home-fstab-entry-missing")
+        || storeState == QStringLiteral("reason:home-not-a-subvolume")
+        || storeState == QStringLiteral("reason:home-not-btrfs");
     Capability capability;
     capability.feature = QCoreApplication::translate("CapabilityChecker", "Snapshot rollback — /home");
     capability.scope = scopeLabel.isEmpty()
@@ -565,9 +595,15 @@ Capability homeSnapshotRollbackCapability(const QString &preamble,
     capability.note = QCoreApplication::translate("CapabilityChecker",
                                                   "Optional Btrfs snapshot rollback support for the /home store");
     if (!capability.available) {
-        const QString reason = state.startsWith(QStringLiteral("unavailable|"))
-            ? state.mid(QStringLiteral("unavailable|").size())
-            : state;
+        // The no-separate-home shape names its honest shape reason in the
+        // note (the rollback-line token would keep saying
+        // no-snapper-home-config, which the Enable could never serve); every
+        // other state keeps the rollback-line reason verbatim.
+        const QString reason = noSeparateHomeShape
+            ? storeState
+            : (state.startsWith(QStringLiteral("unavailable|"))
+                ? state.mid(QStringLiteral("unavailable|").size())
+                : state);
         if (!reason.isEmpty()) {
             capability.note += QStringLiteral(" (") + reason + QStringLiteral(")");
         }
@@ -576,6 +612,13 @@ Capability homeSnapshotRollbackCapability(const QString &preamble,
         // the packages installable.
         capability.missingPackageStatus = reasonKey == QStringLiteral("missing-snapper")
             || reasonKey == QStringLiteral("missing-btrfs-progs");
+        // The no-separate-home shape REFUSES the affordance: the flag is
+        // consumed by the capability table's render (the Action cell stays
+        // empty — the Enable verb would refuse the shape) while the
+        // side-channel flags below stay set so every other consumer (the
+        // Snapshots tab's scope-capable gate, the STATUS column) sees the
+        // byte-identical state it saw before the gate existed.
+        capability.homeEnableShapeRefused = noSeparateHomeShape;
         // D10: the home full-enable reason set (the round-143 root-row
         // pattern) — all of them offer ONE guarded home enable verb through
         // the derived home side-channels.

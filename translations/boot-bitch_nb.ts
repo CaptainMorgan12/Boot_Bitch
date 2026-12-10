@@ -7977,16 +7977,8 @@
         <source>Inspect Btrfs root snapshots and perform a transactional rollback. Rollback keeps the source snapshot unchanged, preserves the current @ root, promotes a writable copy to @, rebuilds the boot stack and automatically restores the old root if post-switch validation fails. In Host Maintenance the same workflow targets the running host through Snapper @ snapshots and Boot Bitch @rollback-before-* undo points; the running host starts the promoted root only after a reboot.</source>
         <translation>Inspeksjon btrfs rotbilder og utføre en transaksjonsrulle tilbake. Rulle tilbake holder kildebildet uendret, bevarer gjeldende @ rot, fremmer en skrivbar kopi til @, gjenoppbygger oppstartsstabelen og gjenoppretter automatisk den gamle roten hvis validering etter bryter mislykkes. I vertsvedlikehold måler den samme arbeidsflyten den løpende verten gjennom Snapper @ øyeblikksbilder og Boot Bitch @rollback-for-* angrepunkter; den kjører verten starter den promoterte roten først etter en omstart.</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10903"/>
-        <source>Hide the reminder until the repair target scope is re-entered.</source>
-        <translation>Skjul påminnelsen til reparasjonsmålets omfang åpnes på nytt.</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="10908"/>
-        <source>Rollback reminder hidden; the staged target rollback stays in effect.</source>
-        <translation>Tilbakerullingspåminnelse skjult; den klargjorte måltilbakerullingen forblir i kraft.</translation>
-    </message>
+
+
     <message>
         <location filename="../src/MainWindow.cpp" line="10935"/>
         <source>Snapshot ID</source>
@@ -12155,11 +12147,7 @@ Ingenting ble endret, og Stale restart påminnelsen og dets banner ble ryddet. S
         <source>Current repaired-system folder: %1</source>
         <translation>Gjeldende reparert systemmappe: %1</translation>
     </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="24797"/>
-        <source>Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.</source>
-        <translation>Skjuler tilbakerullingspåminnelsen til målets omfang åpnes på nytt; den klargjorte tilbakerullingen forblir i kraft.</translation>
-    </message>
+
     <message>
         <location filename="../src/MainWindow.cpp" line="25117"/>
         <source>Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required.</source>

@@ -16286,7 +16286,7 @@ snapshot_enable_wording()
 # into the STORE-state line; those facts belong to their own lines.
 snapshot_home_store_state()
 {
-    local proof_rc=0
+    local proof_rc=0 shape=""
     if (( RUNNING_HOST_MODE == 1 )); then
         if ! home_snapshot_snapper_config_ok; then
             printf 'reason:no-snapper-home-config\n'
@@ -16331,7 +16331,24 @@ snapshot_home_store_state()
     fi
     case "${SNAPSHOT_HOME_STATE:-}" in
         ok) printf 'ok\n' ;;
-        no-snapper-home-config) printf 'reason:no-snapper-home-config\n' ;;
+        no-snapper-home-config)
+            # The no-separate-home shape refinement: a config-less scope whose
+            # /home is NOT a separate Btrfs subvolume on the root device (no
+            # btrfs /home entry, an entry naming no subvolume, or a non-Btrfs
+            # /home) names the SHAPE reason — no home snapshot store can ever
+            # exist there, the single truth the GUI's Home-scope dropdown
+            # gating consumes (a Home view that silently rides the root is
+            # never offered).  A config-less scope with a SEPARATE home keeps
+            # the historical config-missing reason (the Enable/auto-enable
+            # flow serves it).  The same class set the home create verb's
+            # ride-the-root arm uses, so the capability and the verbs agree.
+            shape="$(home_scope_snapshot_feasible 2>/dev/null || true)"
+            case "$shape" in
+                home-fstab-entry-missing|home-not-a-subvolume|home-not-btrfs)
+                    printf 'reason:%s\n' "$shape" ;;
+                *) printf 'reason:no-snapper-home-config\n' ;;
+            esac
+            ;;
         home-config-name-unknown) printf 'reason:home-config-name-unknown\n' ;;
         home-store-cannot-verify) printf 'reason:home-store-cannot-verify\n' ;;
         *) printf 'unknown\n' ;;
@@ -49959,6 +49976,16 @@ snapshot_has_separate_boot()
 
 # Safety bound for one /boot capture archive (env-overridable for the tests).
 SNAPSHOT_BOOT_CAPTURE_MAX_BYTES="${BOOT_BITCH_BOOT_CAPTURE_MAX_BYTES:-1073741824}"
+# The adaptive-bound companions (env-overridable for the tests).  A separate
+# /boot whose boot material legitimately exceeds the flat bound (the
+# multi-kernel anaconda Fedora shape — measured ~1035 MiB against the 1024 MiB
+# flat bound) still fits: the feasibility bound adapts upward to the MEASURED
+# boot content plus the honest margin below, never above the hard ceiling.
+# The ceiling keeps the fail-closed guard for the genuinely-infeasible shapes
+# (a /boot stuffed with non-boot material), and the session-space check below
+# stays the dynamic constraint — the guard is never removed.
+SNAPSHOT_BOOT_CAPTURE_ADAPT_MARGIN_BYTES="${BOOT_BITCH_BOOT_CAPTURE_MARGIN_BYTES:-134217728}"
+SNAPSHOT_BOOT_CAPTURE_HARD_CEILING_BYTES="${BOOT_BITCH_BOOT_CAPTURE_CEILING_BYTES:-2147483648}"
 
 # Total byte size of a mounted /boot tree (du -sk, BusyBox-safe); prints
 # nothing on failure so callers fail closed instead of guessing.
@@ -49969,6 +49996,35 @@ snapshot_boot_tree_size()
     kib="$(du -sk -- "$root" 2>/dev/null | awk '{ print $1 }')"
     [[ "$kib" =~ ^[0-9]+$ ]] || return 1
     printf '%s\n' "$(( kib * 1024 ))"
+    return 0
+}
+
+# The boot-material content size of a mounted separate /boot tree: one du
+# pass over the entries a boot filesystem legitimately carries — the kernel
+# images, the initramfs images, the kernel metadata, the loader/GRUB2
+# material, the microcode and the memtest images.  Prints the byte sum or
+# nothing on failure (callers keep the flat bound — fail closed).  The
+# adaptive bound counts ONLY this content into its allowance: any /boot
+# material beyond these classes counts against the honest margin, never into
+# the bound, so a junked /boot still refuses.
+snapshot_boot_content_size()
+{
+    local root="$1" read_kib
+    [[ -n "$root" && -d "$root" ]] || return 1
+    # The literal globs expand at parse time; an unmatched glob stays literal
+    # and du reports it on stderr (suppressed) with no size line, so the awk
+    # sum skips it.  One du process for the whole class set.
+    read_kib="$(du -sk -- \
+        "$root"/vmlinuz* "$root"/vmlinux* "$root"/kernel* "$root"/bzImage* \
+        "$root"/initramfs* "$root"/initrd* "$root"/ramdisk* \
+        "$root"/System.map* "$root"/config-* "$root"/symvers-* "$root"/abi-* \
+        "$root"/.vmlinuz-*.hmac \
+        "$root"/grub "$root"/grub2 "$root"/loader "$root"/EFI "$root"/efi \
+        "$root"/*ucode* "$root"/memtest* 2>/dev/null \
+        | awk '{ s += $1 } END { print s + 0 }')"
+    [[ "$read_kib" =~ ^[0-9]+$ ]] || return 1
+    (( read_kib > 0 )) || return 1
+    printf '%s\n' "$(( read_kib * 1024 ))"
     return 0
 }
 
@@ -49996,7 +50052,7 @@ snapshot_boot_submount()
 # capability probe and re-checked by the plan/rollback, fail-closed).
 snapshot_boot_capture_feasible()
 {
-    local source="$1" total avail_kib submount
+    local source="$1" total avail_kib submount bound=0 content=0
     [[ -n "$source" && -d "$source" ]] || { reason boot-capture-source-missing; return 1; }
     submount="$(snapshot_boot_submount "$source" 2>/dev/null || true)"
     if [[ -n "$submount" ]]; then
@@ -50008,8 +50064,29 @@ snapshot_boot_capture_feasible()
         reason boot-capture-size-unreadable
         return 1
     fi
-    if (( total > SNAPSHOT_BOOT_CAPTURE_MAX_BYTES )); then
-        reason boot-capture-too-large "$(( (total + 1048575) / 1048576 ))" "$(( SNAPSHOT_BOOT_CAPTURE_MAX_BYTES / 1048576 ))"
+    bound="$SNAPSHOT_BOOT_CAPTURE_MAX_BYTES"
+    if (( total > bound )); then
+        # The adaptive bound: a separate /boot beyond the flat bound is still
+        # feasible when its MEASURED boot material explains the size (the
+        # multi-kernel Fedora shape — the kernels, the initramfs images and
+        # the loader files legitimately exceed 1 GiB).  The allowance scales
+        # to that content plus the honest margin (the non-boot stragglers)
+        # and never exceeds the hard ceiling — the genuinely-infeasible
+        # shapes (a junked /boot, an unmeasurable content) keep the flat
+        # bound and refuse honestly.
+        content="$(snapshot_boot_content_size "$source" 2>/dev/null || true)"
+        if [[ "$content" =~ ^[0-9]+$ ]] && (( content > 0 )); then
+            bound=$(( content + SNAPSHOT_BOOT_CAPTURE_ADAPT_MARGIN_BYTES ))
+            if (( bound < SNAPSHOT_BOOT_CAPTURE_MAX_BYTES )); then
+                bound="$SNAPSHOT_BOOT_CAPTURE_MAX_BYTES"
+            fi
+            if (( bound > SNAPSHOT_BOOT_CAPTURE_HARD_CEILING_BYTES )); then
+                bound="$SNAPSHOT_BOOT_CAPTURE_HARD_CEILING_BYTES"
+            fi
+        fi
+    fi
+    if (( total > bound )); then
+        reason boot-capture-too-large "$(( (total + 1048575) / 1048576 ))" "$(( bound / 1048576 ))"
         return 1
     fi
     [[ -n "$SESSION_DIR" && -d "$SESSION_DIR" ]] || { reason boot-capture-no-session; return 1; }

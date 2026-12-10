@@ -1350,4 +1350,3 @@ void MainWindowUiTest::closeDuringDiagnosticShowsCancelState()
     // The progress-detail state is active (it would render in the busy slot).
     QVERIFY(window.m_progressDetailActive);
 }
-
