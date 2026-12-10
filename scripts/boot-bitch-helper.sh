@@ -7413,6 +7413,17 @@ repair_log_filter()
     # buffer was the "output arrives all at once" defect).  stdbuf is
     # coreutils — present on every supported family (the package depends on
     # it); the fallback keeps the historical block-buffered shape.
+    # Round 236 (W3, the one-line IO-error observation): the helper's snapper
+    # invocations all route through this filter, and snapper's raw stderr line
+    # `IO error (.snapshots is not a btrfs subvolume)` (libsnapper's
+    # openInfosDir throw — it also fires while the store is mid-provisioning:
+    # the helper's own store step, or a concurrent distribution apt snapper
+    # hook/timer probing the transitional store) previously passed through
+    # unchanged as one unexplained console line during a create.  The F1/F2
+    # guards close the helper's OWN failure shapes; this filter now suppresses
+    # the residual raw line and replaces it with ONE honest note (counted) —
+    # the snapshot action's real outcome stays the command's exit code and
+    # the store's post-verification, which the callers still enforce loudly.
     local awk_runner=(awk)
     command -v stdbuf >/dev/null 2>&1 && awk_runner=(stdbuf -oL -eL awk)
     "${awk_runner[@]}" '
@@ -7427,6 +7438,9 @@ repair_log_filter()
     }
     function is_error_line(line) {
         return line ~ /[Ee]rror|[Ff]ail|[Ww]arn|[Ff]atal|[Dd]enied|[Rr]efus|[Cc]annot/
+    }
+    function is_snap_store_io_line(line) {
+        return line ~ /IO[[:space:]]+[Ee]rror[[:space:]]*\([^)]*\.snapshots is not a btrfs subvolume\)/ || line ~ /(^|[^a-z])\.snapshots is not a btrfs subvolume/
     }
     function field_value(line,    value) {
         value = line
@@ -7453,9 +7467,14 @@ repair_log_filter()
         pcr_bank = ""
         primary_alg = ""
         keyslot = ""
+        snap_io_suppressed = 0
     }
     {
         line = $0
+        if (is_snap_store_io_line(line)) {
+            snap_io_suppressed++
+            next
+        }
         if (!in_block && is_block_start(line) && !is_error_line(line)) {
             in_block = 1
         }
@@ -7485,6 +7504,9 @@ repair_log_filter()
     END {
         if (in_block && suppressed > 0) {
             emit_summary()
+        }
+        if (snap_io_suppressed > 0) {
+            printf "Suppressed %d raw snapper line(s) from the store probe (the store was mid-provisioning — the store step of this action itself, or a concurrent distribution snapper hook or timer); the real outcome is the command exit code and the store verification below.\n", snap_io_suppressed
         }
     }
     '
@@ -15204,7 +15226,7 @@ enable_host_snapshot_config()
         fail "$(reason snapshot-store-exists). The existing .snapshots store is left untouched; no automatic merge is attempted."
     fi
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     snapshot_config_file_ok "" && config_exists=true
     ( host_package_manager_gate ) >/dev/null 2>&1 \
@@ -15515,7 +15537,7 @@ home_snapshot_enable_preflight()
     fi
     home_snapshot_snapper_config_ok && HOME_ENABLE_CONFIG_EXISTS=true
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     return 0
 }
@@ -31096,15 +31118,18 @@ diagnostic_host_snapshot_capability_lines()
     # so the home line is never merged into the root line (one store's
     # gate must never mask the other's); the home actions consume THIS
     # line, never the root line.
-    if host_reason="$(host_home_snapshot_rollback_unavailable_reason)"; then
+    # Round 236 (M4-2): the probe runs in THIS shell (never a command
+    # substitution) so the detected home name survives into the evidence
+    # line below; the reason travels through the global.
+    if host_home_snapshot_rollback_unavailable_reason; then
         printf 'Host home snapshot rollback: available\n'
     else
-        printf 'Host home snapshot rollback: unavailable|%s\n' "$host_reason"
+        printf 'Host home snapshot rollback: unavailable|%s\n' "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-reason:unknown}"
     fi
     printf 'Host home snapshot rollback evidence: %s\n' "$(host_home_snapshot_rollback_evidence)"
     # Round 230: the HOME store-state line (the ROOT line's twin — the
     # config/store facts the home create gate consumes).
-    printf 'Host snapshot home store state: %s\n' "$(snapshot_home_store_state "$host_reason")"
+    printf 'Host snapshot home store state: %s\n' "$(snapshot_home_store_state "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}")"
     # D10: the home-style FULL-ENABLE side-channels for the /home row
     # (the round-146 root-row pattern: emitted in EVERY host state so the
     # Packages cell always names the complete derived set; the
@@ -36133,6 +36158,31 @@ boot_history_collect()
             BOOT_HISTORY_FREEZE_LINES+=("Boot history freeze signature: $kernel (boot $offset): $freeze_evidence")
         fi
     done
+
+    # Round 236 (M4-1, the TARGET-own-boot extension): the host scope's
+    # `-b 0` is the RUNNING boot (no end state — correctly excluded), but the
+    # TARGET scope's `-b 0` is the target's OWN most recent boot — a COMPLETE
+    # boot, exactly the one where a freeze would be recorded (the TUXEDO
+    # freeze hunt: selecting the frozen disk as a repair target must not lose
+    # the evidence).  The freeze-signature check covers it with the same
+    # three-part positive evidence; the failure classification stays
+    # prior-boots-only (KERNEL_BROKEN is a repair gate — unchanged).
+    if (( RUNNING_HOST_MODE != 1 )); then
+        boot_raw="$(journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager 2>/dev/null \
+            | head -n 8000 | journal_cancel_guard || true)"
+        if [[ -n "$boot_raw" ]]; then
+            boot_tail="$(journalctl --root="$TARGET_ROOT" -b 0 -n "$BOOT_HISTORY_FREEZE_TAIL_LINES" -o json --no-pager 2>/dev/null \
+                | journal_cancel_guard || true)"
+            boot_text="$(printf '%s\n' "$boot_raw" | journal_boot_relevant_filter 2>/dev/null || true)"
+            kernel="$(boot_kernel_version_for_journal "$boot_text" || true)"
+            if [[ -n "$kernel" ]]; then
+                freeze_evidence="$(boot_freeze_signature "$boot_raw" "$boot_tail" 2>/dev/null || true)"
+                if [[ -n "$freeze_evidence" ]]; then
+                    BOOT_HISTORY_FREEZE_LINES+=("Boot history freeze signature: $kernel (boot 0): $freeze_evidence")
+                fi
+            fi
+        fi
+    fi
 }
 
 # Freeze-signature evidence for one COMPLETE boot (the TUXEDO freeze hunt —
@@ -51227,7 +51277,7 @@ home_snapshot_rollback_plan_target()
     # plan/rollback-time full detection).
     snapshot_detect_target_root_name 2>/dev/null || true
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     home_snapshot_subvolid_pinned \
         && fail "$(reason home-subvolid-pinned). A name-preserving home rollback cannot change a subvolid= binding."
@@ -51785,7 +51835,7 @@ create_snapshot_host()
         fi
     fi
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host snapshot creation."
@@ -51944,7 +51994,7 @@ create_snapshot_target_home()
     target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
         || fail "$(reason missing-btrfs-progs). Home snapshot creation requires btrfs-progs."
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
 
     # The ride-the-root arm (the no-separate-home shape): when the scope's
@@ -52159,7 +52209,7 @@ create_snapshot_host_home()
     command -v btrfs >/dev/null 2>&1 \
         || fail "$(reason missing-btrfs-progs). Host home snapshot creation requires btrfs-progs."
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot creation."
@@ -52597,6 +52647,15 @@ snapshot_delete_batch()
         if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
             fail "Could not remount the Btrfs top level writable for the staged home snapshot deletion; no snapshot was deleted."
         fi
+    elif (( confirmed == 1 )); then
+        # Round 236 (the target-twin double promotion): the remount arm's
+        # caller (home_delete_remount_arm) already promoted the target rw /
+        # prepared the host guard before the store remount — re-running the
+        # promotion here stacks the target's mounts a second time (the host
+        # twin's guard is the round-R-234 idempotent no-op, but the target's
+        # promote_target_rw is not).  The --confirmed arm is only ever
+        # dispatched by that caller, so skipping keeps both twins single.
+        :
     elif (( RUNNING_HOST_MODE == 1 )); then
         prepare_host_command_guard
     else
@@ -52711,7 +52770,7 @@ delete_snapshot_target()
     [[ -d "$TARGET_ROOT/.snapshots" ]] \
         || fail "$(reason no-snapshot-store). The .snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
 
     for id in "$@"; do
@@ -52753,7 +52812,7 @@ delete_snapshot_target_home()
             || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
     done
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
 
     mount_snapshot_top
@@ -52798,7 +52857,7 @@ delete_snapshot_host()
     [[ -d /.snapshots && -z "${FAKE_NO_RUNNING_STORE:-}" ]] \
         || fail "$(reason no-snapshot-store). The /.snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host snapshot deletion."
@@ -52840,7 +52899,7 @@ delete_snapshot_host_home()
     command -v btrfs >/dev/null 2>&1 \
         || fail "$(reason missing-btrfs-progs). Host home snapshot deletion requires btrfs-progs."
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home snapshot deletion."
@@ -53777,19 +53836,27 @@ host_home_staged_state()
 # store.  The round-146 create/delete gating split is mirrored (a
 # rollback-only refusal never blocks the home create/delete verbs); F5 B2
 # (P5): the home-subvolid pin check + the §8 missing-/home-entry gate
-# joined the probe.  Returns 0 (available) with no output, or 1 with the
-# exact missing prerequisite on stdout (the host_snapshot_rollback_
-# unavailable_reason contract).
+# joined the probe.
+# Round 236 (M4-2, the capture fix): the reason is PUBLISHED through the
+# HOST_HOME_SNAPSHOT_ROLLBACK_REASON global (the target twin's
+# TARGET_HOME_SNAPSHOT_ROLLBACK_REASON pattern) instead of stdout, so the
+# caller runs this probe in ITS OWN shell — the here-set SNAPSHOT_HOME_NAME
+# (the detected home name) survives natively into the evidence line's
+# command substitution instead of dying with the probe's substitution
+# subshell (the loss behind the "home subvolume not detected" cosmetic).
+# Returns 0 (available) with the global empty, or 1 with the exact missing
+# prerequisite in the global.
 host_home_snapshot_rollback_unavailable_reason()
 {
     local fstype feasible
+    HOST_HOME_SNAPSHOT_ROLLBACK_REASON=""
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     if [[ "$fstype" != "btrfs" ]]; then
-        reason not-btrfs-root "${fstype:-unknown}"
+        HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason not-btrfs-root "${fstype:-unknown}")"
         return 1
     fi
-    command -v btrfs >/dev/null 2>&1 || { reason missing-btrfs-progs; return 1; }
-    command -v snapper >/dev/null 2>&1 || { reason missing-snapper; return 1; }
+    command -v btrfs >/dev/null 2>&1 || { HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason missing-btrfs-progs)"; return 1; }
+    command -v snapper >/dev/null 2>&1 || { HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason missing-snapper)"; return 1; }
     # D10 (the Sparky LUKS2-ext4 honesty): the /home-subvolume probe runs
     # BEFORE the config gate — a scope whose /home can never be a home
     # snapshot scope names the honest NON-enable-able reason instead of the
@@ -53799,15 +53866,15 @@ host_home_snapshot_rollback_unavailable_reason()
     # live /home mount).
     if ! feasible="$(home_scope_snapshot_feasible)"; then
         case "$feasible" in
-            home-not-btrfs) reason home-not-btrfs ;;
-            home-not-a-subvolume) reason home-not-a-subvolume ;;
-            home-config-name-unknown) reason home-config-name-unknown ;;
-            *) reason home-fstab-entry-missing ;;
+            home-not-btrfs) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-not-btrfs)" ;;
+            home-not-a-subvolume) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-not-a-subvolume)" ;;
+            home-config-name-unknown) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-config-name-unknown)" ;;
+            *) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-fstab-entry-missing)" ;;
         esac
         return 1
     fi
     SNAPSHOT_HOME_NAME="$feasible"
-    home_snapshot_snapper_config_ok || { reason no-snapper-home-config; return 1; }
+    home_snapshot_snapper_config_ok || { HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-snapper-home-config)"; return 1; }
     # The pending staged HOME rollback (the host-root round-152.3 twin): the
     # store rode the promote into the promoted (unmounted) home, so the live
     # home-store proof is gone BY DESIGN — the staged state is the
@@ -53817,30 +53884,30 @@ host_home_snapshot_rollback_unavailable_reason()
         # E8-4: the cannot-verify state names itself — never the no-store lie.
         if ! snapshot_resolve_home_scope; then
             case "${SNAPSHOT_HOME_STATE:-}" in
-                no-snapper-home-config) reason no-snapper-home-config ;;
-                home-config-name-unknown) reason home-config-name-unknown ;;
-                home-store-cannot-verify) reason home-store-cannot-verify ;;
-                *) reason no-home-snapshot-store ;;
+                no-snapper-home-config) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-snapper-home-config)" ;;
+                home-config-name-unknown) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-config-name-unknown)" ;;
+                home-store-cannot-verify) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-store-cannot-verify)" ;;
+                *) HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)" ;;
             esac
             return 1
         fi
         host_home_store_path >/dev/null 2>&1 \
-            || { reason no-home-snapshot-store; return 1; }
+            || { HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason no-home-snapshot-store)"; return 1; }
     fi
     # F5 B2 (P5): the home-subvolid pin check + the §8 missing-entry gate
     # (the live host fstab).
     if home_snapshot_subvolid_pinned; then
-        reason home-subvolid-pinned
+        HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-subvolid-pinned)"
         return 1
     fi
     [[ -n "$(snapshot_home_fstab_subvol 2>/dev/null || true)" ]] \
-        || { reason home-fstab-entry-missing; return 1; }
+        || { HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason home-fstab-entry-missing)"; return 1; }
     if pgrep -x snapper >/dev/null 2>&1; then
-        reason snapper-running
+        HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason snapper-running)"
         return 1
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
-        || { reason package-lock-active; return 1; }
+        || { HOST_HOME_SNAPSHOT_ROLLBACK_REASON="$(reason package-lock-active)"; return 1; }
     return 0
 }
 
@@ -53850,15 +53917,12 @@ host_home_snapshot_rollback_evidence()
 {
     local version feasible home_name running
     version="$(LC_ALL=C snapper --version 2>/dev/null | head -n1 || true)"
-    # The evidence line runs inside a command substitution, so the home
-    # probe's here-set SNAPSHOT_HOME_NAME global never survives into it (a
-    # here-set global dies with the substitution's subshell — the user's
-    # TUXEDO log printed "home subvolume not detected" directly below the
-    # available row).  Derive the DETECTED home name through the same stdout
-    # publication the reason probe uses (the captured
-    # home_scope_snapshot_feasible value, which survives the substitution),
-    # so the line carries the name; an infeasible /home keeps the honest
-    # not-detected wording.
+    # The evidence line runs inside a command substitution; since the round-
+    # 236 M4-2 capture fix the host home probe runs in the caller's shell, so
+    # its here-set SNAPSHOT_HOME_NAME survives natively.  The fallback below
+    # (the same stdout publication the reason probe used before the fix)
+    # stays as the defense for any call path where the probe did not run —
+    # an infeasible /home keeps the honest not-detected wording.
     home_name="${SNAPSHOT_HOME_NAME:-}"
     if [[ -z "$home_name" ]]; then
         if feasible="$(home_scope_snapshot_feasible)"; then
@@ -55458,7 +55522,7 @@ home_rollback_cancel_target()
     home_name="$SNAPSHOT_HOME_NAME"
     snapshot_detect_target_root_name 2>/dev/null || true
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
 
     undo_name="$(snapshot_home_undo_name_newest "$home_name" 2>/dev/null)" || home_rc=$?
@@ -55576,7 +55640,7 @@ host_home_rollback_cancel()
         || fail "$(home_snapshot_action_reason). The home store could not be resolved; refusing the host home rollback cancel."
     home_name="$SNAPSHOT_HOME_NAME"
     if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction."
+        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
     fi
     ( host_package_manager_gate ) >/dev/null 2>&1 \
         || fail "A package manager or package-manager lock is active; refusing a concurrent host home rollback cancel."

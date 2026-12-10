@@ -4,6 +4,11 @@
 
 - (no unreleased changes yet)
 
+## 0.2.35 — (unreleased)
+
+- Fixes: the snapshot store's residual one-line "IO error (.snapshots is not a btrfs subvolume)" transcript leak is suppressed and replaced by one honest explanation (the real outcome stays the exit code and the store post-verification); the hidden reboot banners clear their accessibility labels on hide; the target home-delete remount rung no longer promotes the target root writable twice; the freeze-signature detection also covers the repair target's own last boot; the home capability row resolves its subvolume name in the caller's shell instead of a lost command substitution; and the concurrent-Snapper refusal names the likely cause on hosts with apt snapshot hooks and timers.
+- Planned scope for this development cycle: the kernel manager (the selective kernel-hold design with the graphical module-build availability view, D1–D10 pending the user's rulings), the per-repair top-level evidence blocks in the GUI detail views, the shared-plan-dialog closeAllowed hardening, the snapshot create/delete boot-stack-read skip, the universal async-chain scheduling tightening, the promote-verb and fr/ar translation rollovers, the stale rollback-staging cleanup, the doc-staleness and test-surface lean-out passes, the build-tree pruning, and the carried walls from the 0.2.34 round reports.
+
 ## 0.2.34 — 2026-12-08
 
 - Interactive repairs: every mutating action in the interactive repair menus now asks one uniform per-action confirmation before the first change, a decline re-offers the menu instead of ending the session, the per-request prompt budget is raised so long sessions stay reliable, and the four longest repair descriptions are rewritten to the brevity contract, rendering within the five-line bar in German.

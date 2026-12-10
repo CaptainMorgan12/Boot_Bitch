@@ -3650,7 +3650,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "separate-boot", QT_TRANSLATE_NOOP("MainWindow", "The running host has a separate /boot filesystem outside the root snapshot.") },
     { "shell-no-filesystem-change", QT_TRANSLATE_NOOP("MainWindow", "The shell command made no diagnostic-relevant filesystem change.") },
     { "shell-package-manager-noop", QT_TRANSLATE_NOOP("MainWindow", "The package-manager command reported that there was nothing to do; no package or metadata change was applied.") },
-    { "snapper-running", QT_TRANSLATE_NOOP("MainWindow", "Another snapper command is running.") },
+    { "snapper-running", QT_TRANSLATE_NOOP("MainWindow", "Another Snapper command is running (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry.") },
     { "snapper-refused", QT_TRANSLATE_NOOP("MainWindow", "snapper refused the deletion (exit code %1).") },
     { "snapshot-config-declined", QT_TRANSLATE_NOOP("MainWindow", "The snapshot configuration change was declined; nothing was changed.") },
     // Round 231 (P2): the stale SNAPPER_CONFIGS registry reconciliation
@@ -24755,6 +24755,12 @@ void MainWindow::updateHostRebootBanner()
     if (rollbackVisible) {
         m_hostRebootBannerLabel->setText(rollbackLines.join(QLatin1Char('\n')));
         m_hostRebootBannerLabel->setAccessibleDescription(rollbackLines.join(QLatin1Char('\n')));
+    } else {
+        // Round 236 (the hidden-banner label residue): the hidden banner kept
+        // its stale a11y text after the state clear — clear the label on hide
+        // so a screen reader never reads the residue.
+        m_hostRebootBannerLabel->clear();
+        m_hostRebootBannerLabel->setAccessibleDescription(QString());
     }
     // The Cancel button is the rollback's deliberate un-stage — it shows
     // only while a rollback entry is actually pending (a numlock/input/...
@@ -24781,6 +24787,12 @@ void MainWindow::updateHostRebootBanner()
         if (repairVisible) {
             m_repairRebootBannerLabel->setText(repairLines.join(QLatin1Char('\n')));
             m_repairRebootBannerLabel->setAccessibleDescription(repairLines.join(QLatin1Char('\n')));
+        } else {
+            // Round 236 (the hidden-banner label residue, the host banner's
+            // twin): clear the label on hide so the a11y tree never carries
+            // the stale text after the state clear.
+            m_repairRebootBannerLabel->clear();
+            m_repairRebootBannerLabel->setAccessibleDescription(QString());
         }
     }
 

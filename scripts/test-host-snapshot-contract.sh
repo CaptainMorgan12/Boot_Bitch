@@ -1245,13 +1245,16 @@ if grep -q '^reason:' <<<"$home_probe_avail"; then
     echo 'FAIL: the host home probe printed a reason while available' >&2
     exit 1
 fi
+# Round 236 (M4-2): the probe publishes the reason through the
+# HOST_HOME_SNAPSHOT_ROLLBACK_REASON global (the target twin's pattern), so
+# the harness code strings print the global after the call.
 build_home_host_fixture
-home_probe_noconfig="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_noconfig="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_CONFIG_RC=1; host_home_snapshot_rollback_unavailable_reason || true; printf "%s\n" "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}"' 2>&1 || true)"
 grep -Fq 'reason:no-snapper-home-config' <<<"$home_probe_noconfig" \
     || { echo 'FAIL: the no-config host home probe reason is missing' >&2; printf '%s\n' "$home_probe_noconfig" >&2; exit 1; }
 build_home_host_fixture
 rm -rf -- "$sandbox/top/@home"
-home_probe_nameless="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=home; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_nameless="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=home; host_home_snapshot_rollback_unavailable_reason || true; printf "%s\n" "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}"' 2>&1 || true)"
 grep -Fq 'reason:home-config-name-unknown' <<<"$home_probe_nameless" \
     || { echo 'FAIL: the contradicting-name host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nameless" >&2; exit 1; }
 # D10 (the Sparky ext4-home honesty): a /home entry that resolves no Btrfs
@@ -1259,21 +1262,21 @@ grep -Fq 'reason:home-config-name-unknown' <<<"$home_probe_nameless" \
 # no-snapper-home-config.
 build_home_host_fixture
 printf '/dev/test-root /home ext4 defaults 0 0\n' > "$sandbox/home-fstab-ext4"
-home_probe_ext4="$(run_harness "RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; FAKE_HOME_SCOPE_FSTAB=\"$sandbox/home-fstab-ext4\"; host_home_snapshot_rollback_unavailable_reason" 2>&1 || true)"
+home_probe_ext4="$(run_harness "RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB_RC=1; FAKE_HOME_MOUNT_RC=1; FAKE_HOME_SCOPE_FSTAB=\"$sandbox/home-fstab-ext4\"; host_home_snapshot_rollback_unavailable_reason || true; printf '%s\n' \"\${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}\"" 2>&1 || true)"
 grep -Fq 'reason:home-not-btrfs' <<<"$home_probe_ext4" \
     || { echo 'FAIL: the ext4-/home host home probe did not name the honest reason' >&2; printf '%s\n' "$home_probe_ext4" >&2; exit 1; }
 build_home_host_fixture
-home_probe_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_nostore="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_NO_RUNNING_HOME_STORE=1; host_home_snapshot_rollback_unavailable_reason || true; printf "%s\n" "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}"' 2>&1 || true)"
 grep -Fq 'reason:no-home-snapshot-store' <<<"$home_probe_nostore" \
     || { echo 'FAIL: the missing-store host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nostore" >&2; exit 1; }
 # F5 B2 (P5): the pin failure + the §8 missing-entry gate (the honest
 # rollback-only refusals the create/delete verbs never consume).
 build_home_host_fixture
-home_probe_pinned="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_SUBVOLID_RC=0; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_pinned="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_SUBVOLID_RC=0; host_home_snapshot_rollback_unavailable_reason || true; printf "%s\n" "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}"' 2>&1 || true)"
 grep -Fq 'reason:home-subvolid-pinned' <<<"$home_probe_pinned" \
     || { echo 'FAIL: the pinned host home probe reason is missing' >&2; printf '%s\n' "$home_probe_pinned" >&2; exit 1; }
 build_home_host_fixture
-home_probe_nofstab="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL_RC=1; host_home_snapshot_rollback_unavailable_reason' 2>&1 || true)"
+home_probe_nofstab="$(run_harness 'RUNNING_HOST_MODE=1; FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; FAKE_HOME_FSTAB_SUBVOL_RC=1; host_home_snapshot_rollback_unavailable_reason || true; printf "%s\n" "${HOST_HOME_SNAPSHOT_ROLLBACK_REASON:-}"' 2>&1 || true)"
 grep -Fq 'reason:home-fstab-entry-missing' <<<"$home_probe_nofstab" \
     || { echo 'FAIL: the missing-/home-entry host home probe reason is missing' >&2; printf '%s\n' "$home_probe_nofstab" >&2; exit 1; }
 
