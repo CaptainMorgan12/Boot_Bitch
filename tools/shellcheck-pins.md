@@ -116,3 +116,10 @@ file) now reports zero findings at `-S warning` — verified file-by-file.
 | SC2016 (overlay.sh) | the usage/header block (163–223) | The single-quoted usage text documents literal `$`-forms — the quotes are the text. |
 | SC2016 (port.sh) | every `apply_sed` program line, including the D-C3-edited case-conversion lines (296–298) | The sed programs are single-quoted BY CONTRACT — `${\1[\2]}` and friends must reach sed literally; double-quoting them would rewrite what sed receives (the same pinned class as §1.3's literal grep pins).  The D-C3 edit changed these lines' TEXT but not their class: the finding remains info-level, below the gate, and pinned here. |
 
+
+### `scripts/test-chroot-shell-contract.sh` (the CI full-set run, 2026-12-10)
+
+| Finding | Sites | Triage |
+| --- | --- | --- |
+| SC2140 (`"A"B"C"`) | the D10 home-store fixture paths (5 sites) | FIXED — the mixed-quoting forms rewritten to the single-quoted-path form `"$d10_root/home/.snapshots"` (the same value, shellcheck-clean). |
+| SC2294 (`eval "$@"`) | the d10_run/d10_cancel_run dispatch helpers (2 sites) | PINNED with the inline disable + the rationale: the fixture callers construct env-prefixed compound command strings (`'D10_HOME_FSTAB=@home; …; enable_home_snapshot_config'`) — arrays cannot carry that shell syntax, so the eval is the deliberate dispatch mechanism. |

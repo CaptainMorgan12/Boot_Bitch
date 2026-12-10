@@ -3897,7 +3897,7 @@ d10_env()
     home_scope_fstab() { [[ -n "${D10_SCOPE_FSTAB:-}" ]] && printf '%s\n' "$D10_SCOPE_FSTAB"; return "${D10_SCOPE_FSTAB_RC:-1}"; }
     home_enable_fstab_file() { printf '%s\n' "$d10_root/etc/fstab"; }
     home_enable_config_file() { printf '%s\n' "$d10_root/etc/snapper/configs/home"; }
-    home_enable_store_mount_path() { printf '%s\n' "$d10_root"/home"/.snapshots"; }
+    home_enable_store_mount_path() { printf '%s\n' "$d10_root/home/.snapshots"; }
     home_snapshot_snapper_config_ok() {
         if [[ -n "${D10_HOME_CONFIG_RC:-}" && "$D10_HOME_CONFIG_RC" != 0 ]]; then
             [[ -f "$d10_root/etc/snapper/configs/home" ]] && return 0
@@ -3922,7 +3922,7 @@ d10_env()
     snapper() {
         if [[ "${*}" == *"-c home create-config"* ]]; then
             local cfg="$d10_root/etc/snapper/configs/home"
-            mkdir -p "$(dirname -- "$cfg")" "$d10_root"/home"/.snapshots"
+            mkdir -p "$(dirname -- "$cfg")" "$d10_root/home/.snapshots"
             {
                 printf 'SUBVOLUME="/home"\n'
                 printf 'FSTYPE="btrfs"\n'
@@ -3931,7 +3931,7 @@ d10_env()
             return "${D10_CREATE_CONFIG_RC:-0}"
         fi
         if [[ "${*}" == *"-c home create"* ]]; then
-            local store="$d10_root"/home"/.snapshots"
+            local store="$d10_root/home/.snapshots"
             [[ -d "$d10_top/@home-snapshots" ]] && store="$d10_top/@home-snapshots"
             local max=0 next
             mkdir -p "$store"
@@ -3966,6 +3966,9 @@ d10_env()
         return 0
     }
 }
+# The fixture dispatch evaluates the caller's compound command string
+# (env-prefixed function calls); arrays cannot carry that shell syntax.
+# shellcheck disable=SC2294
 d10_run() { ( d10_env; eval "$@" ); }
 build_d10_enable_fixture() {
     rm -rf -- "$d10_root" "$d10_top" "$d10_top_root/commands.log" "$d10_top_root/state"
@@ -3983,7 +3986,7 @@ grep -Fq 'SUBVOLUME="/home"' "$d10_root/etc/snapper/configs/home" \
     || { echo 'FAIL: the target home enable did not write the home config' >&2; exit 1; }
 [[ -f "$d10_top/@home-snapshots/1/info.xml" && -d "$d10_top/@home-snapshots/1/snapshot" ]] \
     || { echo 'FAIL: the target home enable did not create the sibling store with the first snapshot' >&2; exit 1; }
-[[ ! -e "$d10_root"/home"/.snapshots"/1 ]] \
+[[ ! -e "$d10_root/home/.snapshots"/1 ]] \
     || { echo 'FAIL: the target home enable left the nested store populated' >&2; exit 1; }
 grep -Fq 'subvol=@home-snapshots' "$d10_root/etc/fstab" \
     || { echo 'FAIL: the target home enable fstab entry does not name the sibling store' >&2; exit 1; }
@@ -4046,6 +4049,8 @@ d10_cancel_env()
     d10_env
     snapshot_resolve_home_scope() { SNAPSHOT_HOME_NAME="@home"; SNAPSHOT_HOME_STATE="ok"; return 0; }
 }
+# Same rationale as d10_run.
+# shellcheck disable=SC2294
 d10_cancel_run() { ( d10_cancel_env; eval "$@" ); }
 build_d10_cancel_fixture
 d10_cancel="$(d10_cancel_run 'D10_FSTAB_SUBVOL=@home; run_snapshots cancel --scope home')"
