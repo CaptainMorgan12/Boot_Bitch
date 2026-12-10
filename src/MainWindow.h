@@ -2806,8 +2806,21 @@ private:
     // window in which a repair click would be refused by the single-request
     // gate and fail (forcing a full diagnostic regeneration).
     bool m_bootEntriesRefreshInFlight = false;
+    // The 0.2.35 universal async-chain tightening: set when the scheduled
+    // boot-entries refresh (the diagnostic→boot-evidence handoff) fired while
+    // a privileged request or diagnostics still owned the gate.  The refresh
+    // then defers to the request's COMPLETION hook (the single-request gate
+    // release dispatches runDeferredPrivilegedWork) instead of re-arming the
+    // coalescing timer and polling the next tick.
+    bool m_bootEntriesRefreshPending = false;
     bool m_evidenceRefreshPending = false;
     bool m_evidenceRefreshInProgress = false;
+    // The gate-busy twin of m_evidenceRefreshPending (which waits for
+    // administrator authorization): set when the scheduled evidence refresh
+    // fired while a privileged request or another diagnostics run owned the
+    // gate — the re-dispatch rides the request's completion hook instead of
+    // re-arming the coalescing timer.
+    bool m_evidenceRefreshGatePending = false;
     // Set when a scope switch (host↔target or a repair-target selection)
     // requests an automatic diagnostics regeneration that must run even though
     // the current scope's cached evidence is still fresh. It latches across the

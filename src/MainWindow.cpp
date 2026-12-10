@@ -19631,8 +19631,13 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
     // Background work that arrived while this request owned the gate was
     // refused rather than queued. Run it once for the now-current scope on the
     // next event-loop turn, after the gate guard above has cleared the busy
-    // state.
-    if (m_snapshotPreloadDeferred || m_scopeChangeRefreshPending) {
+    // state.  The 0.2.35 universal async-chain tightening: the gate-busy
+    // re-dispatch of the boot-entries refresh (the diagnostic→boot-evidence
+    // handoff) and the evidence refresh rides THIS completion hook — the two
+    // timers no longer re-arm and poll the next tick while a request owns
+    // the gate.
+    if (m_snapshotPreloadDeferred || m_scopeChangeRefreshPending
+        || m_bootEntriesRefreshPending || m_evidenceRefreshGatePending) {
         QTimer::singleShot(0, this, &MainWindow::runDeferredPrivilegedWork);
     }
     // Round 51 (modern-side log deletion): once a privileged request has
@@ -31966,8 +31971,28 @@ void MainWindow::runDiagnosticSections(const QStringList &sections)
         m_inFlightDiagnosticKey.clear();
         clearProgressDetail();
     }
+    // The 0.2.35 polish batch (the snapshot create/delete boot-stack-read
+    // skip): the diagnostic→boot-evidence handoff (the firmware-entry +
+    // GRUB-menu loads) rides only the regeneration passes that actually
+    // re-probed boot-stack-relevant evidence.  A pure snapshot create/delete
+    // regeneration re-probes {btrfs, usage, capabilities} only — the boot
+    // entries and the boot menu are unchanged by construction (the snapshots
+    // are Btrfs subvolumes; the kernels/menuentries are untouched), so the
+    // EFI/boot-menu refresh is skipped there.  The rollback/cancel regen
+    // sets carry boot-evidence and the boot-stack repair rows carry
+    // uki/grub/boot-evidence/kernel/boot — those keep their refresh (the
+    // design answer: the EFI/boot-entry re-gen rides ONLY the boot-stack-
+    // changing paths, scoped to the changed evidence).
+    const bool bootStackEvidenceRegenerated
+        = sections.contains(QStringLiteral("boot"))
+          || sections.contains(QStringLiteral("boot-evidence"))
+          || sections.contains(QStringLiteral("kernel"))
+          || sections.contains(QStringLiteral("grub"))
+          || sections.contains(QStringLiteral("uki"));
     if (!targetScope || !targetDiagnosticsFailed) {
-        scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));
+        if (bootStackEvidenceRegenerated) {
+            scheduleBootEntriesRefresh(QStringLiteral("read-only diagnostics completed"));
+        }
     } else {
         clearBootEntriesAfterFailedTargetDiagnostics();
     }
@@ -33093,10 +33118,14 @@ void MainWindow::runScheduledEvidenceRefresh()
 {
     if (m_evidenceRefreshInProgress || m_diagnosticsRunInProgress || m_privilegedOperationActive) {
         // A manual run or privileged operation currently owns the helper.
-        // Keep the refresh queued instead of nesting or dropping it.
-        if (m_evidenceRefreshTimer) {
-            m_evidenceRefreshTimer->start(m_evidenceRefreshDelayMs);
-        }
+        // The 0.2.35 universal async-chain tightening: keep the refresh
+        // queued through the request's COMPLETION hook (the gate release
+        // dispatches runDeferredPrivilegedWork, which re-invokes this pass)
+        // instead of re-arming the coalescing timer and polling the next
+        // tick.  The latched m_evidenceRefreshReason stays untouched until
+        // the deferred pass consumes it, so the log wording keeps its
+        // original reason.
+        m_evidenceRefreshGatePending = true;
         return;
     }
     if (!shouldScheduleEvidenceRefresh(nullptr, m_forceScopeEvidenceRefresh)) {
@@ -33226,6 +33255,14 @@ void MainWindow::scheduleBootEntriesRefresh(const QString &reason)
     }
 
     m_bootEntriesRefreshReason = reason;
+    // The 0.2.35 universal async-chain tightening: when the refresh is
+    // already pending on the completion hook (it fired while a privileged
+    // request owned the gate), the armed deferred dispatch serves the next
+    // reload — never start a second timer for the same pass (two boot-stack
+    // read passes).
+    if (m_bootEntriesRefreshPending) {
+        return;
+    }
     // Restarting the single-shot timer coalesces bursts of completion signals
     // into one read-only reload; the callback re-checks the gate, the session
     // and the scope before issuing any request.
@@ -33235,11 +33272,12 @@ void MainWindow::scheduleBootEntriesRefresh(const QString &reason)
 void MainWindow::runScheduledBootEntriesRefresh()
 {
     if (m_privilegedOperationActive || m_diagnosticsRunInProgress || m_evidenceRefreshInProgress) {
-        // A privileged request or diagnostics still owns the helper. Re-arm the
-        // timer instead of nesting or dropping the refresh.
-        if (m_bootEntriesRefreshTimer) {
-            m_bootEntriesRefreshTimer->start(m_bootEntriesRefreshDelayMs);
-        }
+        // A privileged request or diagnostics still owns the helper. The
+        // 0.2.35 universal async-chain tightening: defer the refresh to the
+        // request's COMPLETION hook (the single-request gate release
+        // dispatches runDeferredPrivilegedWork) instead of re-arming the
+        // coalescing timer and polling the next tick.
+        m_bootEntriesRefreshPending = true;
         return;
     }
 
@@ -33278,6 +33316,11 @@ bool MainWindow::postDiagnosticsChainPending() const
 {
     return (m_bootEntriesRefreshTimer && m_bootEntriesRefreshTimer->isActive())
         || m_bootEntriesRefreshInFlight
+        // The 0.2.35 tightening twin: a boot-entries refresh deferred to the
+        // completion hook is still a pending chain leg — the repair gates
+        // stay closed through it exactly like through the armed timer window
+        // it replaces.
+        || m_bootEntriesRefreshPending
         || m_snapshotPreloadDeferred
         || m_snapshotInventoryInFlight;
 }
@@ -33298,6 +33341,24 @@ void MainWindow::runDeferredPrivilegedWork()
         const QString reason = m_scopeChangeRefreshReason;
         m_scopeChangeRefreshReason.clear();
         scheduleEvidenceRefresh(reason);
+    }
+    // The 0.2.35 universal async-chain tightening: the evidence-refresh
+    // re-dispatch first (its completion re-schedules the boot-entries
+    // handoff when the regen re-probed boot-stack evidence), then the
+    // boot-entries refresh.  A fresh coalescing timer armed by that
+    // completion takes precedence — the pending dispatch is dropped when one
+    // is already armed, so exactly one boot-stack read pass runs.
+    if (m_evidenceRefreshGatePending) {
+        m_evidenceRefreshGatePending = false;
+        if (!(m_evidenceRefreshTimer && m_evidenceRefreshTimer->isActive())) {
+            runScheduledEvidenceRefresh();
+        }
+    }
+    if (m_bootEntriesRefreshPending) {
+        m_bootEntriesRefreshPending = false;
+        if (!(m_bootEntriesRefreshTimer && m_bootEntriesRefreshTimer->isActive())) {
+            runScheduledBootEntriesRefresh();
+        }
     }
     // Round 232 (the snapshot-tab button gating): the deferred chain state
     // flipped (the preload is re-dispatched on the next turn, the refresh

@@ -3709,3 +3709,4 @@ The running-host /home rollback cancel took effect at boot %1; the running host 
 Hide the reminder until the repair target scope is re-entered.
 Rollback reminder hidden; the staged target rollback stays in effect.
 Hides the rollback reminder until the repair target scope is re-entered; the staged rollback stays in effect.
+Another Snapper command is running (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry.
