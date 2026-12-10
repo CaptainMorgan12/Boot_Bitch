@@ -38807,10 +38807,16 @@ gpu_interactive_menu()
         # action, even when the re-collected evidence re-renders the same
         # menu; only a repeated no-op (unchanged + byte-identical menu)
         # counts toward the limit.
+        # W3 (the wedge close-out, the network menu's twin): the guard
+        # counts a byte-identical menu re-presentation toward the limit
+        # REGARDLESS of the last verdict — the `changed`-verdict reset is
+        # removed (a changed-every-time action re-rendering the identical
+        # menu reset the streak forever and the session never terminated);
+        # the first re-render after a dispatch still differs through the
+        # (tried)/last-attempt feedback, so the walk-through re-prompt
+        # contract is preserved.
         if (( dispatched == 1 )); then
-            if [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-                no_progress_streak=0
-            elif [[ "$menu" == "$prev_menu" ]]; then
+            if [[ "$menu" == "$prev_menu" ]]; then
                 no_progress_streak=$((no_progress_streak + 1))
             else
                 no_progress_streak=0
@@ -44944,10 +44950,16 @@ input_interactive_menu()
         # round-97 shape): the last dispatched sub-action's status line is
         # the accurate final state, and the verify terminal above still
         # handles the nothing-actionable-left case with the honest wording.
+        # W3 (the wedge close-out, the network menu's twin): the guard
+        # counts a byte-identical menu re-presentation toward the limit
+        # REGARDLESS of the last verdict — the `changed`-verdict reset is
+        # removed (a changed-every-time action re-rendering the identical
+        # menu reset the streak forever and the session never terminated);
+        # the first re-render after a dispatch still differs through the
+        # (tried)/last-attempt feedback, so the walk-through re-prompt
+        # contract is preserved.
         if (( dispatched == 1 )); then
-            if [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-                no_progress_streak=0
-            elif [[ "$menu" == "$prev_menu" ]]; then
+            if [[ "$menu" == "$prev_menu" ]]; then
                 no_progress_streak=$((no_progress_streak + 1))
             else
                 no_progress_streak=0
@@ -47196,22 +47208,39 @@ network_interactive_menu()
             menu+="$((idx + 1))) ${labels[$idx]}"$'\n'
         done
         menu+="0) Abort"
+        # W4 (the honest host-arm fact): the RUNNING-host arm of the
+        # module-load/remove-blacklist actions writes the module
+        # configuration only — it never rebuilds the initramfs (the rebuild
+        # is target-only there) — so the in-window note names the module
+        # change alone; every other action (and every target arm) rebuilds
+        # and keeps the combined wording.
+        local menu_reboot_detail="network-module and initramfs changes"
+        if (( RUNNING_HOST_MODE == 1 )) \
+            && { [[ "$choice" == module-load || "$choice" == remove-blacklist ]]; }; then
+            menu_reboot_detail="network-module changes"
+        fi
         if (( reboot_pending == 1 )); then
             # Informational in-window note, never a popup.
-            menu+=$'\n'"Note: network-module and initramfs changes take effect on the next boot — reboot to verify the fix."
+            menu+=$'\n'"Note: ${menu_reboot_detail} take effect on the next boot — reboot to verify the fix."
         fi
 
         # Round 114 (ITEM 2, the round-97 no-progress guard): see the
         # preamble comment (the input menu's guard, mirrored).
-        # Round 212 (the re-prompt fix): a COMPLETED action (the dispatched
-        # action's own final status reads `changed`) resets the guard — the
-        # session never ends after a successful action, even when the
-        # re-rendered menu is byte-identical; only a repeated no-op
-        # (unchanged + byte-identical menu) counts toward the limit.
+        # W3 (the wedge close-out): the guard counts a byte-identical menu
+        # re-presentation toward the limit REGARDLESS of the last verdict.
+        # The round-212 `changed`-verdict reset is removed — a dispatched
+        # action that keeps reporting `changed` while the re-collected
+        # evidence re-renders the byte-identical menu (the user-observed
+        # ~30 identical re-prompts) reset the streak every iteration and
+        # the session never terminated.  The walk-through contract is
+        # preserved without the reset: the `(tried)` annotation and the
+        # `last attempt:` Found line make the first re-render after ANY
+        # dispatch byte-DIFFERENT from the pre-dispatch menu, so the
+        # session still re-prompts after a successful action; only a
+        # genuinely no-progress loop (byte-identical re-presentations)
+        # counts toward the limit and ends the session cleanly.
         if (( dispatched == 1 )); then
-            if [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-                no_progress_streak=0
-            elif [[ "$menu" == "$prev_menu" ]]; then
+            if [[ "$menu" == "$prev_menu" ]]; then
                 no_progress_streak=$((no_progress_streak + 1))
             else
                 no_progress_streak=0
@@ -47297,8 +47326,18 @@ network_interactive_menu()
         # F1 (P1): the reboot-required marker rides the CHANGED verdict of a
         # reboot-requiring sub-action only (D4 — an unchanged no-op emits
         # nothing, while the informational menu note above stays as today).
+        # W4 (the honest host-arm fact): the RUNNING-host arm of the
+        # module-load/remove-blacklist actions writes the module config
+        # only — no initramfs rebuild (target-only there) — so the marker
+        # names the module change alone; every other action keeps the
+        # combined wording.
         if (( reboot_pending == 1 )) && [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-            repair_reboot_required_emit network "network-module and initramfs changes"
+            if (( RUNNING_HOST_MODE == 1 )) \
+                && { [[ "$choice" == module-load || "$choice" == remove-blacklist ]]; }; then
+                repair_reboot_required_emit network "network-module changes"
+            else
+                repair_reboot_required_emit network "network-module and initramfs changes"
+            fi
         fi
         # Round 91 (ITEM 3d): record the attempted step (annotation) and the
         # failing action's status for the next prompt.
@@ -47335,12 +47374,18 @@ adaptive_network_repair()
     case "$NETWORK_FAILURE_CLASS" in
         module-blacklisted)
             network_repair_remove_blacklist
-            # F1 (P1): the blacklist removal rebuilds the initramfs, so the
-            # automated path rides the same reboot-required marker as the
-            # interactive menu — on the CHANGED verdict only (an unchanged
-            # no-op emits nothing, D4).
+            # F1 (P1): the blacklist removal rebuilds the initramfs on the
+            # TARGET; the RUNNING-host arm writes the module config only.
+            # The automated path rides the same reboot-required marker as
+            # the interactive menu — on the CHANGED verdict only (an
+            # unchanged no-op emits nothing, D4) — with the W4 honest
+            # host-arm wording.
             if [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-                repair_reboot_required_emit network "network-module and initramfs changes"
+                if (( RUNNING_HOST_MODE == 1 )); then
+                    repair_reboot_required_emit network "network-module changes"
+                else
+                    repair_reboot_required_emit network "network-module and initramfs changes"
+                fi
             fi
             return 0
             ;;
@@ -69243,16 +69288,20 @@ kernel_interactive_menu()
         # re-presented KERNEL_MENU_NO_PROGRESS_LIMIT times in a row (a repeated
         # no-op), which keeps the loop bounded. Real progress (a different menu)
         # resets the streak and re-prompts as before.
-        # Round 212 (the re-prompt fix): a COMPLETED action (the dispatched
-        # action's own status history reads `changed`) resets the guard too —
+        # Round 212 (the re-prompt fix): a COMPLETED action re-prompts —
         # the session never ends after a successful action, even when the
-        # re-collected evidence re-renders the same menu; only a repeated
-        # no-op (unchanged + byte-identical menu) counts toward the limit
-        # (the GPU/input/network round-212 pattern, mirrored).
+        # re-collected evidence re-renders the same menu.
+        # W3 (the wedge close-out, the network menu's twin): the guard
+        # counts a byte-identical menu re-presentation toward the limit
+        # REGARDLESS of the last verdict — the `changed`-history reset is
+        # removed (a changed-every-time action re-rendering the identical
+        # menu reset the streak forever and the session never terminated);
+        # the fresh-inventory re-render after a real change still differs,
+        # so the re-prompt contract is preserved and only a genuinely
+        # no-progress loop (byte-identical re-presentations) counts toward
+        # the limit.
         if (( dispatched == 1 )); then
-            if kernel_status_history_changed; then
-                no_progress_streak=0
-            elif [[ "$menu" == "$prev_menu" ]]; then
+            if [[ "$menu" == "$prev_menu" ]]; then
                 no_progress_streak=$((no_progress_streak + 1))
             else
                 no_progress_streak=0
@@ -74176,6 +74225,88 @@ session_run_cancellable_mutating()
     return "$rc"
 }
 
+# W1 (the wedge close-out): the plain dispatch — every verb that does not
+# ride the cancellable diagnostic or mutating dispatch (the snapshot
+# rollback/delete/cancel/create verbs, the unlock/validate/config/browse/
+# inspect verbs, the boot-list verbs).  These used to run through a
+# synchronous foreground pipeline (`child 2>&1 | forwarder`), whose terminal
+# was hostage to the pipeline's EOF: any descendant of the child that
+# outlived it holding the child's merged stdout/stderr (the §30/§33
+# pipe-stall class) kept the forwarder's read from ever reaching EOF, so the
+# broker never printed the request's DONE record and the GUI's request loop
+# held the single-request gate forever — the wedge.  The child now runs in
+# the background with the same out_fifo + forwarder shape as the cancellable
+# dispatches, and the completed child's process tree is swept BEFORE the
+# forwarder wait (the round-212 ordering), so the transport closes and the
+# terminal always arrives after the child dies.  The child's stdin stays the
+# protocol pipe itself (`<&0` — the ANSWER records reach the child's prompt
+# reads exactly as before; a secret-carrying request keeps its secret
+# pipeline), so no input pump is added and the record semantics are
+# unchanged.  Returns 126 when the FIFO could not be created so the caller
+# falls back to the synchronous pipeline.
+session_run_plain_dispatch()
+{
+    local request_id="$1" command="$2" has_secret="$3" secret="$4" dispatch_setsid="$5"
+    shift 5
+    local out_fifo="" child_pid=0 forwarder_pid=0 rc=0 child_leader=0
+    local leader_tries=0
+    local -a dispatch_cmd
+
+    dispatch_cmd=(bash "$SESSION_HELPER_COPY" "$command")
+    [[ -n "$dispatch_setsid" ]] \
+        && dispatch_cmd=(setsid bash "$SESSION_HELPER_COPY" "$command")
+
+    out_fifo="$STATE_ROOT/session-fifo.$$"
+    rm -f -- "$out_fifo"
+    if ! mkfifo -- "$out_fifo" 2>/dev/null; then
+        return 126
+    fi
+
+    # Round 121 (ITEM 4): reset the broker's ignored SIGPIPE for the spawn
+    # (the same round-121 rationale as the cancellable dispatches), then
+    # re-ignore before anything else runs.
+    trap - PIPE
+    if [[ "$has_secret" == "1" ]]; then
+        printf '%s' "$secret" |
+            BOOT_BITCH_SESSION_PROTOCOL=1 BOOT_BITCH_SESSION_REQUEST="$request_id" BOOT_BITCH_SESSION_BROKER="$$" \
+            "${dispatch_cmd[@]:-}" "$@" > "$out_fifo" 2>&1 &
+    else
+        BOOT_BITCH_SESSION_PROTOCOL=1 BOOT_BITCH_SESSION_REQUEST="$request_id" BOOT_BITCH_SESSION_BROKER="$$" \
+            "${dispatch_cmd[@]:-}" "$@" <&0 > "$out_fifo" 2>&1 &
+    fi
+    trap '' PIPE
+    child_pid=$!
+    # Round 212 (the tool-side reaping): the settle-retry leader capture (see
+    # the cancellable dispatches — the ps read races the fresh setsid).
+    child_leader=0
+    leader_tries=0
+    while (( leader_tries < 5 )); do
+        if is_process_group_leader "$child_pid"; then
+            child_leader=1
+            break
+        fi
+        kill -0 "$child_pid" 2>/dev/null || break
+        sleep 0.02
+        leader_tries=$((leader_tries + 1))
+    done
+
+    # The forwarder reads the FIFO; the framing and the final DONE record
+    # are identical to the old foreground pipeline.
+    session_forward_request "$request_id" < "$out_fifo" &
+    forwarder_pid=$!
+
+    wait "$child_pid"
+    rc=$?
+    # W1: the completed request's helper tree must not survive it (see
+    # sweep_completed_child_tree); the sweep runs BEFORE the forwarder wait
+    # so a stray holding the output FIFO open can never block the
+    # forwarder's EOF and hold the request terminal hostage.
+    sweep_completed_child_tree "$child_pid" "$child_leader"
+    wait "$forwarder_pid" 2>/dev/null || true
+    rm -f -- "$out_fifo"
+    return "$rc"
+}
+
 # Round 125 (ITEM 25): re-exec the broker into the CURRENT tree when the
 # installed helper changed underneath it.  The round-123 hardening re-snapshots
 # the CHILD copy per request (msg:helper-resnapshot), but the broker's own
@@ -74692,10 +74823,24 @@ session_server()
             dispatch_rc_set=1
         fi
         if (( dispatch_rc_set == 0 )) || (( rc == 126 )); then
-            # Round 121 (ITEM 4): the foreground fallback spawns the child the
-            # same way — reset the broker's ignored SIGPIPE so the child's
-            # bounded pipelines stop at their bounds, then restore the guard
-            # (PIPESTATUS is captured first: a trap command would reset it).
+            # W1 (the wedge close-out): the plain dispatch — the same
+            # background-child + FIFO + forwarder shape as the cancellable
+            # dispatches with the completed-tree sweep, so the request
+            # terminal can never be held hostage by a surviving descendant's
+            # pipe (the old synchronous pipeline's stall class).  The child
+            # keeps the protocol pipe as its stdin, so the ANSWER/CANCEL
+            # record semantics are unchanged; the 126 fallback below keeps
+            # the old synchronous pipeline for a FIFO-less environment.
+            session_run_plain_dispatch "$request_id" "$command" "$has_secret" "$secret" "$dispatch_setsid" "${op_args[@]:-}"
+            rc=$?
+            dispatch_rc_set=1
+        fi
+        if (( dispatch_rc_set == 0 )) || (( rc == 126 )); then
+            # Round 121 (ITEM 4): the synchronous foreground fallback spawns
+            # the child the same way — reset the broker's ignored SIGPIPE so
+            # the child's bounded pipelines stop at their bounds, then
+            # restore the guard (PIPESTATUS is captured first: a trap command
+            # would reset it).
             trap - PIPE
             if [[ "$has_secret" == "1" ]]; then
                 printf '%s' "$secret" |

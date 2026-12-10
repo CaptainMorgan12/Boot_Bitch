@@ -8570,8 +8570,18 @@ void RepairProgressDialog::setCloseAllowed(bool allowed)
     m_closeAllowed = allowed;
 }
 
+void RepairProgressDialog::setBusyGate(bool busy)
+{
+    m_busyGate = busy;
+}
+
 void RepairProgressDialog::reject()
 {
+    // W2 (the mid-flight Close close-out): while a request is running the
+    // dialog refuses to close — the busy gate outranks any enabled button.
+    if (m_busyGate) {
+        return;
+    }
     if (m_closeAllowed) {
         QDialog::reject();
     }
@@ -8579,6 +8589,10 @@ void RepairProgressDialog::reject()
 
 void RepairProgressDialog::closeEvent(QCloseEvent *event)
 {
+    if (m_busyGate) {
+        event->ignore();
+        return;
+    }
     if (m_closeAllowed) {
         QDialog::closeEvent(event);
     } else {
@@ -18565,6 +18579,10 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                 return;
             }
             requestTimedOut = true;
+            // W2: the watchdog terminal clears the busy gate — the teardown
+            // below closes the unresponsive session and the dialog takes its
+            // close state from the timeout paths.
+            renderDialog->setBusyGate(false);
             const QString limitText = timeoutLimitText();
             if (regenActivityOverridden) {
                 setProgressDetail(regenPreProgressDetail);
@@ -19187,6 +19205,9 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                 // next request at start; the Shell/Diagnostics Cancel buttons
                 // are disarmed by the gate guard when the frame ends.
                 renderDialog->setCancelEnabled(false);
+                // W2: the request reached its terminal — the busy gate clears
+                // (the Close enable/refuse state takes over from here).
+                renderDialog->setBusyGate(false);
                 // If a prompt was waiting (the helper aborted its own answer
                 // window), unblock the prompt wait so the handler can observe
                 // requestDone and skip sending a stray ANSWER record. Quit the
@@ -19279,6 +19300,10 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
             // A12-02: the session ended without a DONE record — nothing is
             // cancellable anymore, so the dialog's Cancel disarms too.
             renderDialog->setCancelEnabled(false);
+            // W2: the session terminal clears the busy gate — the request
+            // frame ends here (no DONE will arrive) and the dialog takes its
+            // close state from the paths below.
+            renderDialog->setBusyGate(false);
             // Unblock a pending prompt wait (a prompt whose helper died while
             // waiting for the answer) and the outer request wait.
             promptWaitLoop.quit();
@@ -19304,6 +19329,14 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
         connect(renderDialog->cancelButton(), &QPushButton::clicked, &requestContext,
                 [this] { cancelRunningPrivilegedOperation(); });
     }
+
+    // W2 (the mid-flight Close close-out): arm the busy gate for the whole
+    // request — from the moment the request records are written until the
+    // request terminal (the DONE record, the session end or the watchdog
+    // teardown).  While the gate holds, the dialog refuses Close (the
+    // button, the window X and Esc) even if a path wrongly enabled it, so
+    // the request can never be abandoned mid-run.
+    renderDialog->setBusyGate(true);
 
     QByteArray header = "BEGIN\t" + requestId + "\t" + QByteArray::number(arguments.size())
         + "\t" + (hasSecret ? QByteArrayLiteral("1") : QByteArrayLiteral("0")) + "\n";

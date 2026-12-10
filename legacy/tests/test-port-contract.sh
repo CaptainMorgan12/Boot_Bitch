@@ -211,6 +211,9 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # rpm_transaction_try streaming port reworded via a stdbuf awk runner — the
 # removed sed site also cancels the batch's +1 drift; legacy_sed_ext stays
 # 183).  No other audited count changed.
+# the W1-W4 close-out (2026-12-09): array [@] expansions 1271 -> 1274 (the
+# session_run_plain_dispatch conversion — its two "${dispatch_cmd[@]}"
+# spawns + the "${op_args[@]}" call site).  No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -240,7 +243,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1271' \
+    'array \[@\] expansions \(all forms\) +1274' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

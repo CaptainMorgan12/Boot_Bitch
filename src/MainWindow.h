@@ -67,6 +67,13 @@ public:
     explicit RepairProgressDialog(const QString &title, QWidget *parent = nullptr);
 
     void setCloseAllowed(bool allowed);
+    // W2 (the mid-flight Close close-out): the busy gate — while a privileged
+    // request is running, the dialog refuses Close (the button, the window X
+    // and Esc) regardless of the closeAllowed state, so no path can abandon
+    // the request mid-run.  The request frame arms it at the request start
+    // and clears it at the request terminal (the DONE record, the session
+    // end or the watchdog teardown).
+    void setBusyGate(bool busy);
     // A8-04: the Cancel affordance for a running request.  Disabled until the
     // request owner arms it; the click routes to
     // MainWindow::cancelRunningPrivilegedOperation().
@@ -96,6 +103,7 @@ private:
     QLineEdit *m_promptInput = nullptr;
     QPushButton *m_promptSend = nullptr;
     bool m_closeAllowed = false;
+    bool m_busyGate = false;
 };
 
 // Numeric-aware sort support shared by every sortable table and tree in the
