@@ -558,11 +558,16 @@ fi
     fi
 )
 
-# FINDING 1 — the gdm3-vs-gdm purge deferral: the session-serving canonical
-# gdm.service must defer its gdm3 ALIAS member (the §15.6 pair collapse —
-# the round-83c Ubuntu breach killed the live GNOME session through the
-# alias name).  The CONTROL: a different serving manager leaves the gdm3
-# stray stoppable.
+# FINDING 1 — the staged-switch purge on the RUNNING host (round 237, the
+# user's Fedora live finding): NO running display manager is ever stopped —
+# the session-serving canonical gdm.service's gdm3 ALIAS member was already
+# deferred (the round-83c breach class); the round-237 ruling extends the
+# deferral to EVERY running DM and to the template-instance class (the
+# ly@tty2 shape), while the offline disable still removes the enablement
+# (persistent-only).  The CONTROL: a different serving manager leaves the
+# non-serving gdm3 stray ALIVE too — never stopped on the running host
+# (the staged semantics; the pin changed from the pre-round-237 stoppable
+# shape to the deferral).
 (
     if [[ ! -d /run/systemd/system ]]; then
         echo 'SKIP: non-systemd host (OpenRC/Alpine) — the running-session purge deferral is a systemd-only path.'
@@ -575,20 +580,28 @@ fi
     SESSION_LOG="$pr_root/session.log"; : > "$SESSION_LOG"
     SESSION_DIR="$pr_root/session"; mkdir -p "$SESSION_DIR"
     STATE_ROOT="$pr_root/state"; mkdir -p "$STATE_ROOT"
-    mkdir -p "$pr_root/etc/systemd/system"
+    mkdir -p "$pr_root/etc/systemd/system/multi-user.target.wants"
+    ln -sfn /usr/lib/systemd/system/ly@.service \
+        "$pr_root/etc/systemd/system/multi-user.target.wants/ly@tty2.service"
     TARGET_ROOT="$pr_root"
     RUNNING_HOST_MODE=1
     stopped=()
     systemctl() {
-        if [[ "$1" == "--root" ]]; then
-            shift 2
+        local cmd="${1:-}" unit="${2:-}"
+        if [[ "$cmd" == --root || "$cmd" == --root=* ]]; then
+            cmd="${2:-}"
+            unit="${3:-}"
         fi
-        if [[ "$1" == "stop" ]]; then
-            stopped+=("$2")
+        if [[ "$cmd" == "stop" ]]; then
+            stopped+=("$unit")
             return 0
         fi
-        if [[ "$1" == "is-enabled" ]]; then
+        if [[ "$cmd" == "is-enabled" ]]; then
             printf 'disabled\n'
+            return 0
+        fi
+        if [[ "$cmd" == "disable" ]]; then
+            rm -f "$pr_root/etc/systemd/system/multi-user.target.wants/$unit" 2>/dev/null
             return 0
         fi
         return 1
@@ -599,14 +612,40 @@ fi
     mutating_cancel_checkpoint() { return 0; }
     display_manager_purge_others greetd.service
     ((${#stopped[@]} == 0)) \
-        || { echo "FAIL: the session-serving GDM alias (gdm3) was stopped: ${stopped[*]}" >&2; exit 1; }
+        || { echo "FAIL: a running DM was stopped on the running host: ${stopped[*]}" >&2; exit 1; }
     grep -Fq 'msg:dm-purge-session-deferred|param:GDM3' "$SESSION_LOG" \
         || { echo 'FAIL: the gdm3 alias of the session-serving GDM was not deferred' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+    grep -Fq 'deferred gdm3.service' "$STATE_ROOT/dm-deferred-state" \
+        || { echo 'FAIL: the deferred marker lacks the gdm3 record' >&2; cat "$STATE_ROOT/dm-deferred-state" >&2; exit 1; }
+    # The round-237 template-instance class: with the ly daemon running (the
+    # pgrep stub is re-armed for ly in this leg) the instance is never
+    # stopped while its enablement is persistent-removed.  The wants
+    # symlink is re-created for this leg (the purge's own disable is what
+    # removes it).
     stopped=()
+    ln -sfn /usr/lib/systemd/system/ly@.service \
+        "$pr_root/etc/systemd/system/multi-user.target.wants/ly@tty2.service"
+    pgrep() { [[ "$1" == "-x" && "$2" == "ly" ]] && return 0; return 1; }
     display_manager_session_serving_service() { printf 'lightdm.service\n'; }
     display_manager_purge_others greetd.service
-    [[ " ${stopped[*]} " == *"gdm3.service"* || " ${stopped[*]} " == *" gdm3 "* ]] \
-        || { echo "FAIL: the non-serving gdm3 stray was not stopped: ${stopped[*]}" >&2; exit 1; }
+    [[ " ${stopped[*]} " != *" ly@tty2.service "* ]] \
+        || { echo "FAIL: the running ly@tty2 instance was stopped: ${stopped[*]}" >&2; exit 1; }
+    [[ ! -e "$pr_root/etc/systemd/system/multi-user.target.wants/ly@tty2.service" ]] \
+        || { echo 'FAIL: the ly@tty2 enablement was not persistent-removed' >&2; exit 1; }
+    grep -Fq 'deferred ly.service' "$STATE_ROOT/dm-deferred-state" \
+        || { echo 'FAIL: the deferred marker lacks the ly record' >&2; cat "$STATE_ROOT/dm-deferred-state" >&2; exit 1; }
+    grep -Fq 'instance ly@tty2.service' "$STATE_ROOT/dm-deferred-state" \
+        || { echo 'FAIL: the deferred marker lacks the instance record' >&2; cat "$STATE_ROOT/dm-deferred-state" >&2; exit 1; }
+    # The CONTROL (round-237 semantics): a different serving manager leaves
+    # the non-serving gdm3 stray ALIVE too — the staged switch never stops a
+    # running DM; the stop-note names the deferral.
+    stopped=()
+    pgrep() { [[ "$1" == "-x" && "$2" == "gdm3" ]] && return 0; return 1; }
+    display_manager_purge_others greetd.service
+    ((${#stopped[@]} == 0)) \
+        || { echo "FAIL: the non-serving gdm3 stray was stopped on the running host: ${stopped[*]}" >&2; exit 1; }
+    grep -Fq 'msg:dm-purge-stop-note|param:GDM3' "$SESSION_LOG" \
+        || { echo 'FAIL: the deferred non-serving gdm3 stray lacks the stop-note' >&2; cat "$SESSION_LOG" >&2; exit 1; }
 )
 
 # FINDING 2 — the Ubuntu /etc/gdm3/custom.conf autologin path: a GDM landing

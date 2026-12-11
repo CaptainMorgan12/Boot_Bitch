@@ -22959,7 +22959,7 @@ confirm_display_manager_switch()
     local purge_set=""
     purge_set="$(display_manager_purge_summary "$to_service" 2>/dev/null || true)"
     if [[ -n "$purge_set" ]]; then
-        prompt_text+=" The single-primary rule: the other installed display manager(s) ($purge_set) are disabled and stopped as part of this switch (services only — no packages are removed), leaving ${to_label} the only primary."
+        prompt_text+=" The single-primary rule: the other installed display manager(s) ($purge_set) are disabled as part of this switch (services only — no packages are removed); their running processes end at the next reboot, leaving ${to_label} the only primary."
     fi
     prompt_text+=$'\n'
     prompt_text+="Answer: type y or yes to proceed with the switch; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the current manager unchanged."
@@ -24742,8 +24742,8 @@ display_manager_resolve_conflict()
 
     prompt_text="Resolve the display manager conflict from ${from_names} to ${target_label}?"$'\n'
     prompt_text+="Found: $DISPLAY_MANAGER_CONFLICT_LINE."$'\n'
-    prompt_text+="Plan: disable the conflicting unit(s), stop the stray display-manager process(es), enable ${target_label} (${target_source}) and repoint display-manager.service — offline; no display manager is started here."$'\n'
-    prompt_text+="The single-primary rule: every other installed display manager is then disabled and stopped (services only — no packages are removed), leaving ${target_label} the only primary."$'\n'
+    prompt_text+="Plan: disable the conflicting unit(s), enable ${target_label} (${target_source}) and repoint display-manager.service — offline; no display manager is started here, and no running display-manager process is stopped (the switch takes effect at the next reboot)."$'\n'
+    prompt_text+="The single-primary rule: every other installed display manager is then disabled (services only — no packages are removed); their running processes end at the next reboot, leaving ${target_label} the only primary."$'\n'
     prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         repair_change_status display "unchanged|$(reason user-declined)"
@@ -24793,8 +24793,17 @@ display_manager_resolve_conflict()
             fail "Unable to disable the conflicting display-manager template instance $stray_inst."
         fi
         if (( RUNNING_HOST_MODE == 1 )); then
-            systemctl stop "$stray_inst" 2>/dev/null || true
-            msg_log dm-conflict-instance-stopped "$stray_inst"
+            # Round 237 (the staged-switch ruling): on the RUNNING host no
+            # display-manager instance is ever stopped — the offline disable
+            # above stands and the running instance ends at the reboot (the
+            # same deferral the stray-daemon loop below carries, applied to
+            # the template shape).
+            if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
+                && display_manager_services_same_manager "$inst_base.service" "$DISPLAY_MANAGER_SESSION_SERVING"; then
+                msg_log dm-conflict-session-deferred "$(display_manager_label_for_service "$inst_base.service")"
+            else
+                msg_log dm-conflict-stop-note "$(display_manager_label_for_service "$inst_base.service")"
+            fi
         fi
         any_stray=true
     done
@@ -24808,31 +24817,17 @@ display_manager_resolve_conflict()
         for stray_svc in "${DISPLAY_MANAGER_CONFLICT_STRAY_RUNNING[@]:-}"; do
             [[ -n "$stray_svc" && "$stray_svc" != "$target_service" ]] || continue
             mutating_cancel_checkpoint
-            stray_bin="${stray_svc%.service}"
-            # Round 50 (the never-kill-your-own-session rule): a stray whose
-            # daemon serves the LIVE logind session is never stopped — the
-            # offline disable stands, the stop is deferred to the reboot.
-            # Round 83c (FINDING 1): the same §15.6 alias-pair collapse as
-            # the purge — the session-serving daemon is deferred under its
-            # alias name too (never a byte-level compare).
+            # Round 50 (the never-kill-your-own-session rule) + round 237
+            # (the staged-switch ruling): no running display-manager process
+            # is ever stopped on the running host — the session-serving DM
+            # is deferred (its session survives) and every other stray ends
+            # at the next reboot; the offline disables above remove the
+            # enablement, the reboot starts the staged manager.
             if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
                 && display_manager_services_same_manager "$stray_svc" "$DISPLAY_MANAGER_SESSION_SERVING"; then
                 msg_log dm-conflict-session-deferred "$(display_manager_label_for_service "$stray_svc")"
-                any_stray=true
-                continue
-            fi
-            # Round 48: BOTH shapes are stopped — the instance glob AND the
-            # bare daemon (a non-matching glob exits 0 and must never skip
-            # the pkill; the either-or form left the bare daemons alive).
-            local conflict_stopped=false
-            systemctl stop "${stray_bin}@*.service" 2>/dev/null && conflict_stopped=true || true
-            if command -v pkill >/dev/null 2>&1 && pkill -x -- "$stray_bin" 2>/dev/null; then
-                conflict_stopped=true
-            fi
-            if [[ "$conflict_stopped" == true ]]; then
-                msg_log dm-conflict-stopped "$stray_bin"
             else
-                msg_log dm-conflict-stop-note "$stray_bin"
+                msg_log dm-conflict-stop-note "$(display_manager_label_for_service "$stray_svc")"
             fi
             any_stray=true
         done
@@ -24843,6 +24838,23 @@ display_manager_resolve_conflict()
     # round-195 pattern; the restore body below contributes its own
     # evidence when it mutates).
     [[ "$any_stray" == true ]] && repair_change_status_force display-switch changed
+
+    # Round 237 (the staged-switch ruling): the deferred strays join the
+    # persistent marker so the next display reads the tool's own staged
+    # transition, never a fresh conflict (the round-52 suppression model).
+    if (( RUNNING_HOST_MODE == 1 )) && [[ -n "${SESSION_DIR:-}" ]]; then
+        local rec_svc="" rec_inst=""
+        for rec_svc in "${DISPLAY_MANAGER_CONFLICT_STRAY_RUNNING[@]:-}"; do
+            [[ -n "$rec_svc" ]] || continue
+            printf 'deferred %s\n' "$rec_svc" \
+                >> "${STATE_ROOT:-/run/boot-bitch}/dm-deferred-state" 2>/dev/null || true
+        done
+        for rec_inst in "${DISPLAY_MANAGER_CONFLICT_STRAY_INSTANCES[@]:-}"; do
+            [[ -n "$rec_inst" ]] || continue
+            printf 'instance %s\n' "$rec_inst" \
+                >> "${STATE_ROOT:-/run/boot-bitch}/dm-deferred-state" 2>/dev/null || true
+        done
+    fi
 
     # 3. The restore-to-target dance (the enable + the alias + the
     # post-verify + the autologin preservation + the X11 registry).
@@ -25007,30 +25019,56 @@ display_manager_purge_others()
         for svc in "${purge_sockets[@]:-}"; do
             printf 'socket %s\n' "$svc" >> "$purge_state_file" 2>/dev/null || true
         done
-        # Round 52 (the deferred-transition evidence model): the
-        # session-serving DM whose stop is DEFERRED is recorded with its own
-        # marker — the conflict evidence's suppression discriminator (the
-        # tool's own staged state, never a heuristic).  The marker lives at
-        # the PERSISTENT state root (the session dir is deleted at the
+        # Round 52 (the deferred-transition evidence model): the RUNNING DMs
+        # whose stop is DEFERRED are recorded with their own marker — the
+        # conflict evidence's suppression discriminator (the tool's own
+        # staged state, never a heuristic).  The marker lives at the
+        # PERSISTENT state root (the session dir is deleted at the
         # helper's exit — the later diagnostic must still see the deferral).
-        if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
-            && [[ "$chosen" != "$DISPLAY_MANAGER_SESSION_SERVING" ]]; then
-            # The append joins the landing's earlier staged-instance record
-            # (the round-54 template-shape) — the landing's own truncate at
-            # its mutation start owns the marker's reset.
-            printf 'deferred %s\n' "$DISPLAY_MANAGER_SESSION_SERVING" \
-                >> "${STATE_ROOT:-/run/boot-bitch}/dm-deferred-state" 2>/dev/null || true
+        # Round 237 (the staged DM switch — the user's ruling): on the
+        # running host EVERY running display manager is deferred now, so the
+        # whole purge_running set — never only the session-serving one —
+        # joins the marker.
+        if (( RUNNING_HOST_MODE == 1 )); then
+            local defer_svc=""
+            for defer_svc in "${purge_running[@]:-}"; do
+                display_manager_services_same_manager "$defer_svc" "$chosen" && continue
+                printf 'deferred %s\n' "$defer_svc" \
+                    >> "${STATE_ROOT:-/run/boot-bitch}/dm-deferred-state" 2>/dev/null || true
+            done
+            # The deferred DMs' RUNNING template instances join the marker
+            # too so the round-52 transition suppression recognizes them as
+            # the tool's own staged shape — a surviving ly@tty2 must never
+            # read as a conflict on the next display.
+            local defer_inst=""
+            for defer_inst in "${purge_instances[@]:-}"; do
+                for defer_svc in "${purge_running[@]:-}"; do
+                    if display_manager_services_same_manager "${defer_inst%@*}.service" "$defer_svc"; then
+                        printf 'instance %s\n' "$defer_inst" \
+                            >> "${STATE_ROOT:-/run/boot-bitch}/dm-deferred-state" 2>/dev/null || true
+                        break
+                    fi
+                done
+            done
         fi
     fi
-    # Round 48 (the socket-respawn shape): the sockets are stopped AND
-    # disabled FIRST — a killed daemon respawns from its socket (the Fedora
-    # greetd/sddm shape: the pkill'd greeter came right back until the
-    # socket was gone), so the socket must die before the daemons.
+    # Round 48 (the socket-respawn shape) + round 237 (the staged switch):
+    # the sockets are DISABLED first — a disabled socket can never respawn a
+    # daemon after the reboot; on the running host nothing is stopped, so
+    # the enablement removal is what prevents the respawn.
     for svc in "${purge_sockets[@]:-}"; do
         mutating_cancel_checkpoint
         msg_log dm-purge-socket-disable "$svc"
         if (( RUNNING_HOST_MODE == 1 )); then
-            systemctl stop "$svc" 2>/dev/null || true
+            # Round 237 (the staged DM switch — the user's ruling): no
+            # display-manager socket is ever stopped on the running host —
+            # the disable above is the persistent-only removal and the
+            # socket ends at the next reboot (a killed-daemon respawn path
+            # is never displaced mid-session).
+            if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
+                && display_manager_services_same_manager "${svc%.socket}.service" "$DISPLAY_MANAGER_SESSION_SERVING"; then
+                msg_log dm-purge-session-deferred "$(display_manager_label_for_service "${svc%.socket}.service")"
+            fi
         fi
         if ! systemctl --root="$TARGET_ROOT" disable "$svc" 2>&1 | tee -a "$SESSION_LOG" >/dev/null; then
             msg_log dm-static-unit "$svc"
@@ -25054,14 +25092,24 @@ display_manager_purge_others()
             fail "Unable to disable the display-manager template instance $inst_link_base."
         fi
         if (( RUNNING_HOST_MODE == 1 )); then
-            systemctl stop "$inst_link_base" 2>/dev/null || true
-            msg_log dm-purge-instance-stopped "$inst_link_base"
+            # Round 237 (the user's Fedora live finding — the staged DM
+            # switch): on the RUNNING host no display-manager instance is
+            # ever stopped — the offline disable above is the persistent-only
+            # removal and the running instance ends at the next reboot (the
+            # user's ruling: the switch stages the config, the running DM is
+            # never displaced).  The session survives the repair; the switch
+            # materializes at the next boot.
+            if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
+                && display_manager_services_same_manager "${inst_link_base%@*}.service" "$DISPLAY_MANAGER_SESSION_SERVING"; then
+                msg_log dm-purge-session-deferred "$(display_manager_label_for_service "${inst_link_base%@*}.service")"
+            else
+                msg_log dm-purge-stop-note "$(display_manager_label_for_service "${inst_link_base%@*}.service")"
+            fi
         fi
     done
     if (( RUNNING_HOST_MODE == 1 )); then
         for svc in "${purge_running[@]:-}"; do
             mutating_cancel_checkpoint
-            bin="${svc%.service}"
             # Round 50 (the never-kill-your-own-session rule): the DM
             # serving the LIVE logind session is never stopped here — its
             # offline disable + the alias repoint stand, the stop is
@@ -25071,25 +25119,17 @@ display_manager_purge_others()
             # even when this loop carries its alias name (the round-83c
             # Ubuntu breach: `gdm3.service` vs the canonical `gdm.service`
             # byte-compare missed and the live GNOME session was killed).
+            # Round 237 (the staged DM switch — the user's ruling): the same
+            # deferral now covers EVERY running display manager on the
+            # running host, serving or not — the switch is a reboot-gated
+            # change and never eliminates a running DM here; the offline
+            # disables above remove their enablement, the reboot ends their
+            # processes and starts the staged manager.
             if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
                 && display_manager_services_same_manager "$svc" "$DISPLAY_MANAGER_SESSION_SERVING"; then
                 msg_log dm-purge-session-deferred "$(display_manager_label_for_service "$svc")"
-                continue
-            fi
-            # Round 48: the SERVICE unit stop first (the reliable systemd
-            # kill — a bare pkill's TERM lets a socket respawn the daemon),
-            # then the instance glob, then the pkill last for a stray
-            # started without any unit.
-            local purge_stopped=false
-            systemctl stop "$svc" 2>/dev/null && purge_stopped=true || true
-            systemctl stop "${bin}@*.service" 2>/dev/null && purge_stopped=true || true
-            if command -v pkill >/dev/null 2>&1 && pkill -x -- "$bin" 2>/dev/null; then
-                purge_stopped=true
-            fi
-            if [[ "$purge_stopped" == true ]]; then
-                msg_log dm-purge-stopped "$bin"
             else
-                msg_log dm-purge-stop-note "$bin"
+                msg_log dm-purge-stop-note "$(display_manager_label_for_service "$svc")"
             fi
         done
     fi
@@ -25145,20 +25185,54 @@ display_manager_session_serving_service()
     return 0
 }
 
+# Round 237 (the staged DM switch): the RUNNING display-manager evidence on
+# the running host — the session-serving DM first (the logind truth), else
+# the live daemon evidence (the login-screen class: a template-unit DM like
+# ly serves tty2 with NO registered logind session until a user logs in).
+# Prints the base service or nothing; target scopes never invent live
+# evidence.  The reboot-required outcome and the deferred-transition
+# machinery consume this, so a switch staged away from a session-less
+# running DM still emits its reboot record.
+display_manager_running_service()
+{
+    local svc=""
+    svc="$(display_manager_session_serving_service 2>/dev/null || true)"
+    [[ -n "$svc" ]] && { printf '%s\n' "$svc"; return 0; }
+    (( RUNNING_HOST_MODE == 1 )) || return 0
+    [[ -d /run/systemd/system ]] || return 0
+    command -v pgrep >/dev/null 2>&1 || return 0
+    local -a known=(sddm.service gdm.service gdm3.service lightdm.service greetd.service ly.service)
+    local -a known_bin=(sddm gdm gdm3 lightdm greetd ly)
+    local idx=0 bin=""
+    for idx in "${!known[@]}"; do
+        bin="${known_bin[$idx]}"
+        pgrep -x "$bin" >/dev/null 2>&1 || continue
+        printf '%s\n' "${known[$idx]}"
+        return 0
+    done
+    return 0
+}
+
 # Publish the reboot-required outcome of a completed DM transition.  A clear
-# is emitted only when the landed/configured manager is the SAME manager still
-# serving the live session (the alias-aware pair comparison included), which
-# proves the previous staged switch was reverted and a reboot would not change
-# the DM state.  A different landed manager keeps the existing marker.  An
-# empty detail requests clear-only semantics for the already-configured/no-op
-# restore paths; target scopes never invent a live-session proof.
+# is emitted only when the landed/configured manager is the SAME manager
+# still running (the alias-aware pair comparison included — round 237: the
+# logind serving DM, else the live daemon), which proves the previous staged
+# switch was reverted and a reboot would not change the DM state.  A
+# different landed manager keeps the existing marker.  An empty detail
+# requests clear-only semantics for the already-configured/no-op restore
+# paths; target scopes never invent a live-session proof.
 display_manager_reboot_transition_outcome()
 {
     local landed_service="${1:-}" detail="${2:-}"
     local session_service="" configured_service="" display_link=""
     (( RUNNING_HOST_MODE == 1 )) || return 0
     [[ -n "$landed_service" ]] || return 0
-    session_service="$(display_manager_session_serving_service 2>/dev/null || true)"
+    # Round 237 (the staged DM switch): the running-DM evidence — the
+    # logind session-serving DM, else the live daemon (the login-screen
+    # class) — decides the outcome: a landing on the still-running manager
+    # proves the previous staged switch was reverted (clear), a different
+    # landing keeps/emits the reboot marker.
+    session_service="$(display_manager_running_service 2>/dev/null || true)"
     [[ -n "$session_service" ]] || return 0
 
     if display_manager_services_same_manager "$landed_service" "$session_service"; then
@@ -25432,9 +25506,18 @@ display_manager_deferred_transition()
             continue
         fi
         # The deferred DM must still be serving (running) — the staged shape.
+        # Round 237 (the template-shape gap): a template-unit DM serves
+        # through its INSTANCE (<base>@<tty>.service), never the plain unit —
+        # the is-active check falls back to the running daemon (the pgrep
+        # shape the conflict evidence uses) so a surviving ly session still
+        # reads as the deferred transition, never a conflict.
         if (( RUNNING_HOST_MODE == 1 )) && [[ -d /run/systemd/system ]] \
             && command -v systemctl >/dev/null 2>&1; then
-            systemctl is-active --quiet "$deferred_svc" 2>/dev/null || continue
+            if ! systemctl is-active --quiet "$deferred_svc" 2>/dev/null \
+                && ! { command -v pgrep >/dev/null 2>&1 \
+                       && pgrep -x "${deferred_svc%.service}" >/dev/null 2>&1; }; then
+                continue
+            fi
         fi
         local staged_inst_list=""
         if ((${#staged_instances[@]} > 0)); then
@@ -25525,7 +25608,7 @@ display_manager_restore_default()
             default_label="$(display_manager_label_for_service "$default_service")"
             local restore_prompt=""
             restore_prompt="Restore the vendor default graphical login manager (${default_label})?"$'\n'
-            restore_prompt+="This REPLACES the configured and currently used display manager (${current_label}): its unit is disabled offline, ${default_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). The display manager serving this live session is never stopped here; the next boot runs ${default_label} as the only primary."$'\n'
+            restore_prompt+="This REPLACES the configured and currently used display manager (${current_label}): its unit is disabled offline, ${default_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). No display-manager process is stopped here; the next boot runs ${default_label} as the only primary."$'\n'
             restore_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current manager unchanged."
             if ! helper_menu_prompt "$restore_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
                 repair_change_status display "unchanged|$(reason user-declined)"
@@ -25592,7 +25675,7 @@ display_manager_restore_default()
         # walk-through alive; the menu re-prompts).
         local fallback_prompt=""
         fallback_prompt="Restore the configured graphical login manager (${current_label})?"$'\n'
-        fallback_prompt+="The vendor default cannot be derived from the installed package evidence, so the restore falls back to the configured manager. This REPLACES the in-use display-manager configuration: ${current_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). The display manager serving this live session is never stopped here; the next boot runs ${current_label} as the only primary."$'\n'
+        fallback_prompt+="The vendor default cannot be derived from the installed package evidence, so the restore falls back to the configured manager. This REPLACES the in-use display-manager configuration: ${current_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). No display-manager process is stopped here; the next boot runs ${current_label} as the only primary."$'\n'
         fallback_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
         if ! helper_menu_prompt "$fallback_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
             repair_change_status display "unchanged|$(reason user-declined)"

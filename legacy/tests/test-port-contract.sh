@@ -222,6 +222,12 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # 1275 -> 1280 (the display_manager_alias_classify known-set loops + the
 # resolve's enabled-instance tier — the three "${known[@]}" sites and the
 # "${instance_services[*]}" expansion).  No other audited count changed.
+# the staged-DM-switch round (2026-12-11): array [@] expansions 1280 -> 1285
+# (the running-host staged switch — the purge's deferred-record loops over
+# "${purge_running[@]}" + "${purge_instances[@]}", the resolve-conflict
+# stray-record loops and the running-service probe's known-set loop: no
+# running display manager is ever stopped on the running host).  No other
+# audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -251,7 +257,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1280' \
+    'array \[@\] expansions \(all forms\) +1286' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
