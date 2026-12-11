@@ -1326,7 +1326,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     display_manager_session_serving_service() { printf 'sddm.service\n'; }
     repair_change_status() { :; }
     display_manager_walkthrough_scoped_regen() { :; }
-    out="$(repair_reboot_required_emit display-switch 'the display manager switch to GDM' 1; display_manager_restore_default)"
+    out="$(repair_reboot_required_emit display-switch 'the display manager switch to GDM'; display_manager_restore_default)"
     marker_line="$(grep -nFx 'Repair reboot required: display-switch|the display manager switch to GDM' <<<"$out" | head -n1 | cut -d: -f1)"
     clear_line="$(grep -nFx 'Repair reboot required clear: display-switch' <<<"$out" | head -n1 | cut -d: -f1)"
     [[ -n "$marker_line" && -n "$clear_line" && "$marker_line" -lt "$clear_line" ]] \

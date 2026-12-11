@@ -2015,31 +2015,25 @@ boot_space_remedy_hint()
 # kernels boot-entry-save); $2 = the honest per-repair WHAT detail (plain
 # text, appended raw by the GUI — never a msg/reason key, never translated).
 # D4: callers emit ONLY on the actually-changed paths, never an unchanged
-# no-op.  F1 D (the scope-tracked evidence): the emitter appends the honest
-# SCOPE clause (the running host vs the repair target — the design §3.3
-# split), so the raw line is truthful without the GUI's interpretation; the
-# GUI routes by the run's scope, never by parsing this wording.  The detail
-# is newline/tab-stripped so the line stays a single machine-parseable
-# record (the GUI regex is ^Repair reboot required: <key>|<detail>$).
-# $3 = 1 requests the DETAIL-ONLY record — the scope clause is dropped and
-# the detail stands alone (the display-switch record's minimal-label shape,
-# the user's 2026-12-11 ruling: the detail is only the action naming, the
-# landing promise lives in the CONFIRM text and the walk-through transcript).
+# no-op.  The minimal-label generalization (the user's 2026-12-11 ruling,
+# the round-16 display-switch shape applied to EVERY record): the record is
+# DETAIL-ONLY — the em-dash scope tail is gone (the GUI's own "Reboot
+# required for …" prefix already carries the landing promise, and the tail
+# rode untranslated English through the German UI), and the generic
+# artifact detail goes too (the repair's name names the repair; the
+# artifacts live in the repair transcript + the diagnostics).  A record
+# that names a real identifier keeps it in the detail (the kernel version,
+# the snapshot id, the preserved-root name); a record with nothing to add
+# passes an EMPTY detail and the GUI renders just the repair name.  The GUI
+# routes by the run's scope, never by parsing this wording.  The detail is
+# newline/tab-stripped so the line stays a single machine-parseable record
+# (the GUI regex is ^Repair reboot required: <key>|<detail>$).
 repair_reboot_required_emit()
 {
-    local key="$1" detail="$2" scope_clause="" detail_only="${3:-0}"
+    local key="$1" detail="$2"
     [[ -n "$key" ]] || return 0
     detail="${detail//[$'\n'$'\r'$'\t']/ }"
-    if [[ "$detail_only" == 1 ]]; then
-        printf 'Repair reboot required: %s|%s\n' "$key" "$detail"
-        return 0
-    fi
-    if (( RUNNING_HOST_MODE == 1 )); then
-        scope_clause="takes effect at the next reboot/login of the running host"
-    else
-        scope_clause="takes effect at the repair target's next boot"
-    fi
-    printf 'Repair reboot required: %s|%s\n' "$key" "${detail:+$detail — $scope_clause}"
+    printf 'Repair reboot required: %s|%s\n' "$key" "$detail"
 }
 
 # Ordered clear counterpart to the marker above.  A repair emits this only
@@ -2062,19 +2056,23 @@ repair_reboot_required_clear()
 # carry theirs at their own changed sites.  The stage-level emit keeps ONE
 # marker per executed stage even when the stage internally chains its
 # components (the boot-stack reconciliation runs initramfs/grub/efi pieces but
-# reports the single bootstack verdict).
+# reports the single bootstack verdict).  The minimal-label ruling (the
+# user's 2026-12-11): the stage records carry an EMPTY detail — the repair
+# name says which repair and the stage transcript + the diagnostics name the
+# rebuilt/reinstalled artifacts, so a per-stage artifact phrase would only
+# duplicate them.
 repair_reboot_required_stage_emit()
 {
     [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]] || return 0
     case "${CURRENT_STAGE:-}" in
-        dkms) repair_reboot_required_emit dkms "the rebuilt driver module" ;;
-        initramfs) repair_reboot_required_emit initramfs "the rebuilt initramfs images" ;;
-        efi) repair_reboot_required_emit efi "the reinstalled bootloader artifacts" ;;
-        grub|grub\ \(EFI\ follow-up\)) repair_reboot_required_emit grub "the regenerated GRUB configuration" ;;
-        extlinux) repair_reboot_required_emit extlinux "the regenerated extlinux configuration" ;;
-        boot-stack) repair_reboot_required_emit bootstack "the reconciled boot artifacts" ;;
-        gpu|gpu-replace-kernel|gpu-remove-older-kernel) repair_reboot_required_emit gpu "the graphics driver change" ;;
-        nomodeset) repair_reboot_required_emit gpu "the one-boot nomodeset fallback" ;;
+        dkms) repair_reboot_required_emit dkms "" ;;
+        initramfs) repair_reboot_required_emit initramfs "" ;;
+        efi) repair_reboot_required_emit efi "" ;;
+        grub|grub\ \(EFI\ follow-up\)) repair_reboot_required_emit grub "" ;;
+        extlinux) repair_reboot_required_emit extlinux "" ;;
+        boot-stack) repair_reboot_required_emit bootstack "" ;;
+        gpu|gpu-replace-kernel|gpu-remove-older-kernel) repair_reboot_required_emit gpu "" ;;
+        nomodeset) repair_reboot_required_emit gpu "" ;;
     esac
 }
 
@@ -18444,7 +18442,9 @@ run_numlock_repair()
         msg_log numlock-pending-reboot
         # F1 (P1): the generalized marker rides the CHANGED fallback apply
         # (D4 — the already-enabled short-circuit above emits nothing).
-        repair_reboot_required_emit numlock "the Num Lock early-boot change"
+        # The minimal-label ruling (the user's 2026-12-11): the record
+        # carries no detail — the repair name says which repair.
+        repair_reboot_required_emit numlock ""
         return 0
     fi
 
@@ -18490,8 +18490,10 @@ run_numlock_repair()
     msg_log numlock-applied "$TARGET_INITRAMFS_BACKEND"
     msg_log numlock-pending-reboot
     # F1 (P1): the generalized marker rides the CHANGED integration apply
-    # (D4 — never the already-enabled no-op short-circuit).
-    repair_reboot_required_emit numlock "the Num Lock early-boot change"
+    # (D4 — never the already-enabled no-op short-circuit).  The
+    # minimal-label ruling (the user's 2026-12-11): the record carries no
+    # detail — the repair name says which repair.
+    repair_reboot_required_emit numlock ""
 }
 
 preflight_dkms()
@@ -25155,8 +25157,9 @@ display_manager_running_service()
 # requests clear-only semantics for the already-configured/no-op restore
 # paths; target scopes never invent a live-session proof.  The emitted
 # display-switch record carries the detail ONLY (the minimal action naming —
-# no scope clause; the user's 2026-12-11 ruling: the landing promise lives
-# in the CONFIRM text and the walk-through transcript).
+# the user's 2026-12-11 ruling: the landing promise lives in the CONFIRM
+# text and the walk-through transcript; the round-16 shape is now the
+# universal record shape — every reboot-required record is detail-only).
 display_manager_reboot_transition_outcome()
 {
     local landed_service="${1:-}" detail="${2:-}"
@@ -25186,7 +25189,7 @@ display_manager_reboot_transition_outcome()
     fi
 
     [[ -n "$detail" ]] || return 0
-    repair_reboot_required_emit display-switch "$detail" 1
+    repair_reboot_required_emit display-switch "$detail"
 }
 
 # Round 239 (the user's Fedora finding — the autologin-residue class): the DM
@@ -27986,7 +27989,9 @@ fedora_default_entry_ensure()
     msg_log fedora-grubenv-preserved "${after_sha:0:12}"
     repair_change_status host-default "changed|$(reason fedora-saved-entry-set "$target")"
     # F1 (P1): the saved_entry change picks the booted kernel at the NEXT boot.
-    repair_reboot_required_emit host-default "the changed boot default"
+    # The minimal-label ruling (the user's 2026-12-11): the record carries no
+    # detail — the repair name says which repair.
+    repair_reboot_required_emit host-default ""
 }
 
 # ---------------------------------------------------------------------------
@@ -28911,7 +28916,9 @@ extlinux_default_entry_ensure()
     else
         repair_change_status host-default "changed|$(reason extlinux-default-set "$label")"
         # F1 (P1): the extlinux default label takes effect at the NEXT boot.
-        repair_reboot_required_emit host-default "the changed boot default"
+        # The minimal-label ruling (the user's 2026-12-11): the record
+        # carries no detail — the repair name says which repair.
+        repair_reboot_required_emit host-default ""
     fi
 }
 
@@ -39731,8 +39738,11 @@ gpu_interactive_menu()
             # F1 (P1): the GPU actions rewrite drivers/initramfs/bootloader
             # artifacts that take effect at the next boot — the reboot-
             # required marker rides the CHANGED verdict of the dispatched
-            # action (a proven no-op emits nothing, D4).
-            repair_reboot_required_emit gpu "the graphics driver change"
+            # action (a proven no-op emits nothing, D4).  The minimal-label
+            # ruling (the user's 2026-12-11): the record carries no detail —
+            # the repair name says which repair and the action's transcript
+            # names the changed artifacts.
+            repair_reboot_required_emit gpu ""
         fi
         # The chosen sub-action may have mutated the target: drop the cached
         # baseline so the next display re-collects fresh and no later sub-action
@@ -45891,8 +45901,11 @@ input_interactive_menu()
         # F1 (P1): the reboot-required marker rides the CHANGED verdict of a
         # reboot-requiring sub-action only (D4 — an unchanged no-op emits
         # nothing, while the informational menu note above stays as today).
+        # The minimal-label ruling (the user's 2026-12-11): the record
+        # carries no detail — the repair name says which repair and the
+        # action's transcript names the module/initramfs changes.
         if (( reboot_pending == 1 )) && [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-            repair_reboot_required_emit input-devices "input-module and initramfs changes"
+            repair_reboot_required_emit input-devices ""
         fi
         # Round 91 (ITEM 3d): record the attempted step (annotation) and the
         # failing action's status for the next prompt.
@@ -48174,16 +48187,13 @@ network_interactive_menu()
         # nothing, while the informational menu note above stays as today).
         # W4 (the honest host-arm fact): the RUNNING-host arm of the
         # module-load/remove-blacklist actions writes the module config
-        # only — no initramfs rebuild (target-only there) — so the marker
-        # names the module change alone; every other action keeps the
-        # combined wording.
+        # only — no initramfs rebuild (target-only there) — and the
+        # in-window note above names that split.  The minimal-label ruling
+        # (the user's 2026-12-11): the record itself carries no detail —
+        # the repair name says which repair and the note/transcript name
+        # the module-vs-initramfs scope of the change.
         if (( reboot_pending == 1 )) && [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-            if (( RUNNING_HOST_MODE == 1 )) \
-                && { [[ "$choice" == module-load || "$choice" == remove-blacklist ]]; }; then
-                repair_reboot_required_emit network "network-module changes"
-            else
-                repair_reboot_required_emit network "network-module and initramfs changes"
-            fi
+            repair_reboot_required_emit network ""
         fi
         # Round 91 (ITEM 3d): record the attempted step (annotation) and the
         # failing action's status for the next prompt.
@@ -48224,14 +48234,12 @@ adaptive_network_repair()
             # TARGET; the RUNNING-host arm writes the module config only.
             # The automated path rides the same reboot-required marker as
             # the interactive menu — on the CHANGED verdict only (an
-            # unchanged no-op emits nothing, D4) — with the W4 honest
-            # host-arm wording.
+            # unchanged no-op emits nothing, D4).  The minimal-label ruling
+            # (the user's 2026-12-11): the record carries no detail — the
+            # repair name says which repair and the transcript names the
+            # host-arm vs target scope of the change.
             if [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]]; then
-                if (( RUNNING_HOST_MODE == 1 )); then
-                    repair_reboot_required_emit network "network-module changes"
-                else
-                    repair_reboot_required_emit network "network-module and initramfs changes"
-                fi
+                repair_reboot_required_emit network ""
             fi
             return 0
             ;;
@@ -57484,10 +57492,10 @@ host_rollback_snapshot()
     printf 'HOST_ROLLBACK_NEW_ROOT=%s\n' "$root_name"
     printf 'HOST_ROLLBACK_BACKUP_ROOT=%s\n' "$backup_name"
     printf 'HOST_ROLLBACK_REBOOT_REQUIRED=1\n'
-    # F1 (P1): the generalized marker rides the SAME success path while the
-    # legacy line above stays byte-exactly (the round-143-era rollback
-    # fixtures keep grepping it).
-    repair_reboot_required_emit rollback "the rolled-back snapshot becomes the running root"
+    # F1 (P1): the generalized marker rides the SAME success path while the legacy line above
+    # stays byte-exactly (the round-143-era fixtures keep grepping it).  Minimal-label ruling
+    # (the user's 2026-12-11): no detail — the banner composes its own rollback wording.
+    repair_reboot_required_emit rollback ""
     printf 'HOST_ROLLBACK_RESULT=SUCCESS\n'
     repair_change_status snapshots changed
 }
@@ -57896,7 +57904,11 @@ host_home_rollback_snapshot()
             || msg_log snapshot-staged-source-record-failed
     fi
     printf 'HOME_ROLLBACK_REBOOT_REQUIRED=1\n'
-    repair_reboot_required_emit home-rollback "the rolled-back /home snapshot becomes the running /home"
+    # The minimal-label ruling (the user's 2026-12-11): the generalized
+    # marker carries no detail — the GUI's home-rollback banner composes
+    # its own wording from the home snapshot id + the preserved-home name
+    # it already records.
+    repair_reboot_required_emit home-rollback ""
     printf 'HOME_ROLLBACK_RESULT=SUCCESS\n'
     repair_change_status snapshots changed
 }
@@ -72765,14 +72777,18 @@ run_host_default_modern()
         if [[ "${HOST_REPOINT_OUTCOME:-}" == repoint-changed* ]]; then
             repair_change_status host-default "changed|$(reason grub-saved-entry-repointed "$HOST_REPOINT_STALE" "$HOST_REPOINT_TARGET")"
             # F1 (P1): the re-pointed saved_entry takes effect at the NEXT boot.
-            repair_reboot_required_emit host-default "the changed boot default"
+            # The minimal-label ruling (the user's 2026-12-11): the record
+            # carries no detail — the repair name says which repair.
+            repair_reboot_required_emit host-default ""
         else
             repair_change_status host-default "unchanged|$(reason host-default-already-correct)"
         fi
     else
         repair_change_status host-default changed
         # F1 (P1): the firmware BootOrder change takes effect at the NEXT boot.
-        repair_reboot_required_emit host-default "the changed boot default"
+        # The minimal-label ruling (the user's 2026-12-11): the record
+        # carries no detail — the repair name says which repair.
+        repair_reboot_required_emit host-default ""
     fi
 }
 
@@ -73595,8 +73611,9 @@ run_grub_reorder()
     repair_change_status grub-reorder changed
     # F1 (P1): the boot menu order takes effect at the next boot (the
     # changed path — D4: the unchanged same-order return above emits
-    # nothing).
-    repair_reboot_required_emit boot-entry-save "the boot menu order"
+    # nothing).  The minimal-label ruling (the user's 2026-12-11): the
+    # record carries no detail — the repair name says which repair.
+    repair_reboot_required_emit boot-entry-save ""
 }
 
 # Round 79: re-apply the saved boot menu order after the tool's own
@@ -74084,8 +74101,9 @@ run_efi_reorder()
     repair_change_status efi-reorder changed
     # F1 (P1): the firmware BootOrder change takes effect at the next boot
     # (the changed path — D4: the unchanged same-order return above emits
-    # nothing).
-    repair_reboot_required_emit boot-entry-save "the firmware boot-order change"
+    # nothing).  The minimal-label ruling (the user's 2026-12-11): the
+    # record carries no detail — the repair name says which repair.
+    repair_reboot_required_emit boot-entry-save ""
 }
 
 # Delete exactly one firmware entry.  Safety: the active (BootCurrent) and
@@ -74168,8 +74186,9 @@ run_efi_delete()
     msg_log efi-entry-deleted "$bootnum"
     repair_change_status efi-delete changed
     # F1 (P1): the firmware entry removal takes effect at the next boot (the
-    # changed path — D4).
-    repair_reboot_required_emit boot-entry-save "the firmware boot-entry change"
+    # changed path — D4).  The minimal-label ruling (the user's 2026-12-11):
+    # the record carries no detail — the repair name says which repair.
+    repair_reboot_required_emit boot-entry-save ""
 }
 
 # Rename exactly one firmware entry.  Safety: a blank label is refused, the
@@ -74259,8 +74278,9 @@ run_efi_rename()
     repair_change_status efi-rename changed
     # F1 (P1): the firmware entry rename takes effect at the next boot (the
     # changed path — D4: the already-renamed no-op return above emits
-    # nothing).
-    repair_reboot_required_emit boot-entry-save "the firmware boot-entry change"
+    # nothing).  The minimal-label ruling (the user's 2026-12-11): the
+    # record carries no detail — the repair name says which repair.
+    repair_reboot_required_emit boot-entry-save ""
 }
 
 # repair entry point: enforce safe stage ordering, run every mandatory

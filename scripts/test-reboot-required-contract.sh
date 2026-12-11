@@ -90,17 +90,22 @@ grep -q 'repair_reboot_required_emit network ' "$HELPER" \
 # The DM switch and the numlock no-op short-circuits stay marker-free (D4).
 grep -q 'repair_reboot_required_emit display-switch ' "$HELPER" \
     || fail 'the display-switch marker call is missing'
-# The display-switch record is the minimal-label exception (the user's
-# 2026-12-11 ruling): the call passes the detail-only flag so the record
-# drops the scope clause and keeps only the action naming.
-grep -q 'repair_reboot_required_emit display-switch "\$detail" 1' "$HELPER" \
-    || fail 'the display-switch record must pass the detail-only flag'
-# F1 D: the emitted line names the scope in the wording itself (the emitter
-# appends the honest per-scope clause; the GUI routes by the run scope).
-grep -q 'takes effect at the next reboot/login of the running host' "$HELPER" \
-    || fail 'the emitter must carry the HOST scope clause (F1 D)'
-grep -q "takes effect at the repair target's next boot" "$HELPER" \
-    || fail 'the emitter must carry the TARGET scope clause (F1 D)'
+# The minimal-label generalization (the user's 2026-12-11 ruling, the
+# round-16 display-switch shape applied to EVERY record): the emitter is
+# DETAIL-ONLY — the scope clauses are gone (the GUI's "Reboot required
+# for …" prefix carries the landing promise and the clauses rode
+# untranslated English through the German UI), and the generic per-repair
+# artifact phrases are gone too (the repair name names the repair; the
+# artifacts live in the transcript + the diagnostics).  A real identifier
+# (the kernel version, the display manager name) stays in the detail.
+if grep -q 'takes effect at the next reboot/login of the running host' "$HELPER"; then
+    fail 'the emitter must NOT carry the HOST scope clause anymore (the minimal-label ruling)'
+fi
+if grep -q "takes effect at the repair target's next boot" "$HELPER"; then
+    fail 'the emitter must NOT carry the TARGET scope clause anymore (the minimal-label ruling)'
+fi
+grep -q 'repair_reboot_required_emit display-switch "\$detail"' "$HELPER" \
+    || fail 'the display-switch record must carry its action naming as the detail'
 
 # ---------------------------------------------------------------------------
 # Behavioural harness
@@ -147,28 +152,38 @@ shell_interactive_enabled() { [[ "${BOOT_BITCH_SESSION_PROTOCOL:-0}" == 1 ]]; }
 interactive_menu_scoped_regen() { :; }
 
 # ---- the emitter unit -------------------------------------------------------
+# The minimal-label ruling (the user's 2026-12-11): EVERY record is
+# detail-only — the scope clause and the em-dash tail are gone, and the
+# emitted shape is IDENTICAL in host and target mode (the GUI routes by
+# the run's scope, never by parsing wording).
 out="$(repair_reboot_required_emit numlock 'the change takes effect at boot')"
-[[ "$out" == 'Repair reboot required: numlock|the change takes effect at boot — takes effect at the repair target'\''s next boot' ]] \
+[[ "$out" == 'Repair reboot required: numlock|the change takes effect at boot' ]] \
     || fail "emitter shape: [$out]"
 RUNNING_HOST_MODE=1
 out="$(repair_reboot_required_emit kernels 'a kernel change')"
-[[ "$out" == 'Repair reboot required: kernels|a kernel change — takes effect at the next reboot/login of the running host' ]] \
-    || fail "emitter host clause: [$out]"
+[[ "$out" == 'Repair reboot required: kernels|a kernel change' ]] \
+    || fail "emitter host-mode shape (the tail must be gone): [$out]"
+out="$(repair_reboot_required_emit numlock 'the change takes effect at boot')"
+[[ "$out" == 'Repair reboot required: numlock|the change takes effect at boot' ]] \
+    || fail "emitter host-mode parity (no scope clause): [$out]"
 RUNNING_HOST_MODE=0
 out="$(repair_reboot_required_emit kernels $'line1\nline2\tmore')"
-[[ "$out" == "Repair reboot required: kernels|line1 line2 more — takes effect at the repair target's next boot" ]] \
+[[ "$out" == 'Repair reboot required: kernels|line1 line2 more' ]] \
     || fail "emitter detail sanitization: [$out]"
-# The detail-only flag (the display-switch minimal-label shape): the
-# flag-on record drops the scope clause and carries only the action
-# naming; the flag-off shape keeps the standard clause (the A/B pair).
-RUNNING_HOST_MODE=1
-out="$(repair_reboot_required_emit display-switch 'the display manager switch to SDDM' 1)"
-[[ "$out" == 'Repair reboot required: display-switch|the display manager switch to SDDM' ]] \
-    || fail "emitter display-switch detail-only shape: [$out]"
+# The detail-bearing records keep ONLY their informative specifics — the
+# action naming (the display switch) and the real identifier (the kernel
+# version) — with no tail appended.
 out="$(repair_reboot_required_emit display-switch 'the display manager switch to SDDM')"
-[[ "$out" == 'Repair reboot required: display-switch|the display manager switch to SDDM — takes effect at the next reboot/login of the running host' ]] \
-    || fail "emitter display-switch flag-off shape: [$out]"
-RUNNING_HOST_MODE=0
+[[ "$out" == 'Repair reboot required: display-switch|the display manager switch to SDDM' ]] \
+    || fail "emitter display-switch shape: [$out]"
+out="$(repair_reboot_required_emit kernels 'the prior compatible kernel 7.2.12+deb14-amd64')"
+[[ "$out" == 'Repair reboot required: kernels|the prior compatible kernel 7.2.12+deb14-amd64' ]] \
+    || fail "emitter kernels identifier shape: [$out]"
+# The empty-detail record (the generic-detail drop): the line stays a
+# single machine-parseable record with the empty detail after the pipe.
+out="$(repair_reboot_required_emit initramfs '')"
+[[ "$out" == 'Repair reboot required: initramfs|' ]] \
+    || fail "emitter empty-detail shape: [$out]"
 out="$(repair_reboot_required_emit '' whatever)"
 [[ -z "$out" ]] || fail 'an empty key must emit nothing'
 out="$(repair_reboot_required_clear display-switch)"
@@ -193,8 +208,8 @@ numlock_mechanism_present() {
     return 0
 }
 numlock_out="$(run_numlock_repair)"
-grep -q '^Repair reboot required: numlock|the Num Lock early-boot change — takes effect at the repair target'\''s next boot$' <<<"$numlock_out" \
-    || fail "the numlock changed apply must emit the marker (got: $numlock_out)"
+grep -q '^Repair reboot required: numlock|$' <<<"$numlock_out" \
+    || fail "the numlock changed apply must emit the minimal-label marker (got: $numlock_out)"
 grep -q '^Repair change status numlock: changed$' <<<"$numlock_out" \
     || fail 'the numlock apply must report changed'
 # The already-enabled no-op short-circuit emits no marker (D4).
@@ -255,8 +270,8 @@ input_repair_include_initramfs() {
 INPUT_INCLUDE_STUB_STATE=changed
 rm -f "$sandbox/prompt-calls" "$sandbox/input-state-calls"
 input_out="$(input_interactive_menu 2>/dev/null || true)"
-grep -q '^Repair reboot required: input-devices|input-module and initramfs changes — takes effect at the repair target'\''s next boot$' <<<"$input_out" \
-    || fail "the changed input include-initramfs must emit the marker (got: $input_out)"
+grep -q '^Repair reboot required: input-devices|$' <<<"$input_out" \
+    || fail "the changed input include-initramfs must emit the minimal-label marker (got: $input_out)"
 # The unchanged no-op emits no marker (D4).
 INPUT_INCLUDE_STUB_STATE='unchanged|reason:input-no-op'
 rm -f "$sandbox/input-state-calls" "$sandbox/prompt-calls"
@@ -301,8 +316,8 @@ network_repair_remove_blacklist() {
 NETWORK_INCLUDE_STUB_STATE=changed
 rm -f "$sandbox/prompt-calls" "$sandbox/network-state-calls"
 network_out="$(network_interactive_menu 2>/dev/null || true)"
-grep -q '^Repair reboot required: network|network-module and initramfs changes — takes effect at the repair target'\''s next boot$' <<<"$network_out" \
-    || fail "the changed network include-initramfs must emit the marker (got: $network_out)"
+grep -q '^Repair reboot required: network|$' <<<"$network_out" \
+    || fail "the changed network include-initramfs must emit the minimal-label marker (got: $network_out)"
 NETWORK_INCLUDE_STUB_STATE='unchanged|reason:network-no-op'
 rm -f "$sandbox/network-state-calls" "$sandbox/prompt-calls"
 network_out="$(network_interactive_menu 2>/dev/null || true)"
@@ -344,8 +359,8 @@ if (( drive_rc != 0 )); then
 fi
 grep -q '^Network repair:$' "$sandbox/network-menu-log" \
     || fail "the host network menu first render must reach the menu (got: [$(tr '\n' '|' < "$sandbox/network-menu-log" 2>/dev/null)])"
-grep -q '^Repair reboot required: network|network-module changes — takes effect at the next reboot/login of the running host$' <<<"$network_out" \
-    || fail "the changed host remove-blacklist must emit the host W4 marker (got: $network_out)"
+grep -q '^Repair reboot required: network|$' <<<"$network_out" \
+    || fail "the changed host remove-blacklist must emit the host W4 minimal-label marker (got: $network_out)"
 grep -q '^Note: network-module changes take effect on the next boot — reboot to verify the fix\.$' "$sandbox/network-menu-log" \
     || fail "the host W4 in-window note must name the module change alone (got: [$(tr '\n' '|' < "$sandbox/network-menu-log" 2>/dev/null)])"
 RUNNING_HOST_MODE=0
@@ -364,8 +379,8 @@ safe_apt_install_packages() {
 }
 SAFE_APT_INSTALL_NO_CHANGES_STUB=0
 kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
-grep -q '^Repair reboot required: kernels|the prior compatible kernel 7.2.12+deb14-amd64 — takes effect at the repair target'\''s next boot$' <<<"$kernel_out" \
-    || fail "the prior-kernel install must emit the kernels marker (got: $kernel_out)"
+grep -q '^Repair reboot required: kernels|the prior compatible kernel 7.2.12+deb14-amd64$' <<<"$kernel_out" \
+    || fail "the prior-kernel install must emit the kernels marker with the real identifier (got: $kernel_out)"
 SAFE_APT_INSTALL_NO_CHANGES_STUB=1
 kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
 if grep -q '^Repair reboot required: ' <<<"$kernel_out"; then
@@ -379,8 +394,8 @@ dkms_incompat_prior_kernel_resolved() { printf '7.2.12+deb14-amd64\n'; }
 dkms_incompat_prior_kernel_installed() { return 0; }
 dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched\n'; }
 kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"
-grep -q '^Repair reboot required: kernels|the next-boot default now boots the prior compatible kernel 7.2.12+deb14-amd64 — takes effect at the repair target'\''s next boot$' <<<"$kernel_out" \
-    || fail "the changed boot-default switch must emit the kernels marker (got: $kernel_out)"
+grep -q '^Repair reboot required: kernels|the next-boot default now boots the prior compatible kernel 7.2.12+deb14-amd64$' <<<"$kernel_out" \
+    || fail "the changed boot-default switch must emit the kernels marker with the real identifier (got: $kernel_out)"
 dkms_incompat_prior_kernel_boot_default_ensure() { printf 'reason:no-grubenv\n'; }
 prior_kernel_switch_reason_words() { printf 'no-grubenv\n'; }
 kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"

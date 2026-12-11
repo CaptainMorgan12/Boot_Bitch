@@ -849,6 +849,17 @@ private:
     // therefore returns empty and never raises the reboot popup.
     QStringList recordRebootRequiredFromOutput(const QString &output, bool hostScope);
     QString rebootRepairLabel(const QString &key) const;
+    // The minimal-label rendering (the user's 2026-12-11 ruling): the
+    // reboot-required record's detail carries only a real identifier (the
+    // kernel version, the display manager name, ...) or nothing at all —
+    // the generic artifact phrases and the scope tail are gone.  An empty
+    // detail renders as just "Reboot required for <repair>": the existing
+    // translated format string must not dangle its detail separator, so the
+    // empty-detail line is trimmed of the trailing separator the empty %2
+    // substitution leaves behind (every catalog places %2 last, so the
+    // residue is only the colon + surrounding whitespace).
+    QString rebootRequiredEntryLine(const QString &key,
+                                    const QString &detail) const;
     // F1 (P2): the shared completion popup (Reboot Now / Later) for host
     // markers that survive a completed repair transcript — the same surface
     // the runRepairHelper completion shows; the per-flow completions

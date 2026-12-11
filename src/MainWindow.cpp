@@ -24586,6 +24586,22 @@ QString MainWindow::rebootRepairLabel(const QString &key) const
     return key;
 }
 
+QString MainWindow::rebootRequiredEntryLine(const QString &key,
+                                            const QString &detail) const
+{
+    QString line = tr("Reboot required for %1: %2")
+                       .arg(rebootRepairLabel(key), detail);
+    if (detail.isEmpty()) {
+        // The minimal-label record (the user's 2026-12-11 ruling): the
+        // banner/popup line shows just the repair name — no dangling
+        // detail separator.  The separator residue after the empty %2
+        // substitution is only a colon plus surrounding whitespace in
+        // every catalog (each places %2 last).
+        line.remove(QRegularExpression(QStringLiteral("[\\s:：]+$")));
+    }
+    return line;
+}
+
 // F1 (D2): the ONE-TIME migration — the pre-F1 rollback store
 // (host/rebootRequired*) folds onto the generalized store.  The legacy keys
 // STAY (the rollback's operational record: the snapshot id, the undo point
@@ -24898,8 +24914,7 @@ QStringList MainWindow::recordRebootRequiredFromOutput(const QString &output,
             recordRebootRequired(markerKey, markerDetail, hostScope);
             if (hostScope) {
                 hostEntryKeys << markerKey;
-                hostEntries << tr("Reboot required for %1: %2")
-                                   .arg(rebootRepairLabel(markerKey), markerDetail);
+                hostEntries << rebootRequiredEntryLine(markerKey, markerDetail);
             }
             continue;
         }
@@ -25227,8 +25242,7 @@ void MainWindow::updateHostRebootBanner()
                                     .arg(m_hostHomeRollbackSnapshotId);
             }
         } else {
-            repairLines << tr("Reboot required for %1: %2")
-                              .arg(rebootRepairLabel(entry.key), entry.detail);
+            repairLines << rebootRequiredEntryLine(entry.key, entry.detail);
         }
     }
 
@@ -25581,8 +25595,7 @@ void MainWindow::confirmAndRebootHost()
         }
         QStringList repairLines;
         for (const PendingRebootEntry &entry : m_pendingReboots) {
-            repairLines << tr("Reboot required for %1: %2")
-                               .arg(rebootRepairLabel(entry.key), entry.detail);
+            repairLines << rebootRequiredEntryLine(entry.key, entry.detail);
         }
         if (!runConfirmDialog(this, tr("Reboot the running host now?"),
                               tr("Reboot the running host now?"),
