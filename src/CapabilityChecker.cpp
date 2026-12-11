@@ -1130,6 +1130,32 @@ QList<Capability> CapabilityChecker::capabilitiesFromRepairEvidence(const QStrin
                                               "Packages not available in this system's repositories")
                 + QStringLiteral(")");
         }
+        // The /boot-space suggestion (the user's Fedora finding — an
+        // out-of-space /boot must SUGGEST the old-kernel cleanup as the proven
+        // remedy): the helper's `kernels-cleanup-suggested` side-channel
+        // carries the honest numbers (<free_mib>|<needed_mib>|available) and is
+        // emitted only when the kernels repair itself is available (the
+        // round-141 fail-closed rule — the suggestion is never shown without
+        // the proof).  Folded into the kernels row's note.
+        if (key == QStringLiteral("kernels") && !unavailable) {
+            const QString suggestion =
+                evidence.value(key + QStringLiteral("-cleanup-suggested")).trimmed();
+            if (!suggestion.isEmpty()) {
+                const QStringList suggestionParts = suggestion.split(QLatin1Char('|'));
+                if (suggestionParts.size() >= 2) {
+                    const QString freeMib = suggestionParts.at(0).trimmed();
+                    const QString neededMib = suggestionParts.at(1).trimmed();
+                    if (!freeMib.isEmpty() && !neededMib.isEmpty()) {
+                        capability.note += QStringLiteral(" (")
+                            + QCoreApplication::translate(
+                                "CapabilityChecker",
+                                "Suggested: /boot is low on space (%1 MiB free, %2 MiB needed) — run the Kernel repair to remove old kernels")
+                                  .arg(freeMib, neededMib)
+                            + QStringLiteral(")");
+                    }
+                }
+            }
+        }
         capabilities.append(capability);
     }
 

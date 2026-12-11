@@ -56,7 +56,11 @@ fail_test() { echo "FAIL: $*" >&2; exit 1; }
 # count moved 28 -> 29).
 # ---------------------------------------------------------------------------
 grep -q '^repair_log_filter()' "$HELPER" || fail_test 'missing repair_log_filter helper'
-filtered_pipelines="$(grep -c 'repair_log_filter | tee -a "\$SESSION_LOG"' "$HELPER" || true)"
+# The 2026-12-10 session-storage round: the rollback transaction's filtered
+# pipelines feed the session log through session_log_tee (the ENOSPC-degrading
+# tee) instead of a bare tee, so the count matches either tee form — the
+# invariant is the FILTER, not the tee spelling.
+filtered_pipelines="$(grep -cE 'repair_log_filter \| (tee -a "\$SESSION_LOG"|session_log_tee)' "$HELPER" || true)"
 [[ "$filtered_pipelines" -eq 29 ]] \
     || fail_test "expected 29 filtered transcript pipelines, found $filtered_pipelines"
 

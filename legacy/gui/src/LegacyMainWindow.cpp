@@ -14388,7 +14388,8 @@ const LegacyReasonSpec legacyReasonSpecs[] = {
     { "accounts-record-missing", QT_TRANSLATE_NOOP("LegacyMainWindow", "the account record for %1 is no longer present in the scope") },
     { "accounts-source-vanished", QT_TRANSLATE_NOOP("LegacyMainWindow", "the chosen backup source (%1) no longer contains the missing home") },
     { "routes-to-home-rollback", QT_TRANSLATE_NOOP("LegacyMainWindow", "the missing home routes to the home snapshot rollback; this walk-through made no changes") },
-    { "user-declined", QT_TRANSLATE_NOOP("LegacyMainWindow", "the confirmation was declined or timed out; nothing was changed") }
+    { "user-declined", QT_TRANSLATE_NOOP("LegacyMainWindow", "the confirmation was declined or timed out; nothing was changed") },
+    { "session-storage-insufficient", QT_TRANSLATE_NOOP("LegacyMainWindow", "Not enough temporary session storage for this operation: %1 MiB required, %2 MiB available.") }
 };
 const int legacyReasonSpecCount = sizeof(legacyReasonSpecs) / sizeof(legacyReasonSpecs[0]);
 

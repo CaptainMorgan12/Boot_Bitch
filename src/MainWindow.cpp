@@ -3396,6 +3396,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "boot-capture-size-unreadable", QT_TRANSLATE_NOOP("MainWindow", "The size of the separate /boot filesystem could not be determined for the bounded capture.") },
     { "boot-capture-source-missing", QT_TRANSLATE_NOOP("MainWindow", "The separate /boot filesystem is not mounted; the bounded capture cannot read it.") },
     { "boot-capture-space-insufficient", QT_TRANSLATE_NOOP("MainWindow", "The session directory cannot hold the separate /boot capture.") },
+    { "session-storage-insufficient", QT_TRANSLATE_NOOP("MainWindow", "Not enough temporary session storage for this operation: %1 MiB required, %2 MiB available.") },
     { "boot-capture-submount", QT_TRANSLATE_NOOP("MainWindow", "A filesystem is mounted beneath /boot (%1); the bounded capture refuses to cross a mount boundary.") },
     { "boot-capture-too-large", QT_TRANSLATE_NOOP("MainWindow", "The separate /boot content (%1 MiB) exceeds the bounded capture limit (%2 MiB).") },
     { "bootstack-efi-identical", QT_TRANSLATE_NOOP("MainWindow", "initramfs, EFI/UKI and GRUB artifacts are byte-identical.") },

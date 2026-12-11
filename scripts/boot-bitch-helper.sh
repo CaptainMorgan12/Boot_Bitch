@@ -407,6 +407,26 @@ msg_log()
     fi
 }
 
+# Tee that degrades on a full session tmpfs: the log misses the line but the
+# pipeline's status stays the upstream command's — under `set -o pipefail` an
+# ENOSPC'd tee must never flip a mutation branch (the rollback's
+# `subvolume snapshot | tee -a "$SESSION_LOG"` died on exactly that when the
+# session artifacts filled /run).  The rollback transaction pipelines use
+# this; the teardown itself never depends on a tmpfs write.
+session_log_tee()
+{
+    tee -a "${SESSION_LOG:-/dev/null}" 2>/dev/null || true
+}
+
+# The remedy hint for a refused /boot-space preflight (the user's Fedora
+# finding — an out-of-space /boot must SUGGEST the old-kernel cleanup as the
+# proven remedy, matching the kernels-cleanup-suggested capability
+# side-channel).  Plain helper prose appended to the honest refusal line.
+boot_space_remedy_hint()
+{
+    printf '%s' 'Run the Kernel repair to remove old kernels; it frees /boot space.'
+}
+
 # F1 (plan-reboot-required-evidence, P1): the ONE generalized staged-repair
 # evidence marker.  Every reboot-requiring repair's SUCCESS path emits this
 # stable evidence line; the GUI parses it into the persistent reboot-required
@@ -1404,8 +1424,11 @@ mount_cleanup_leak_evidence()
     evidence="MOUNT_LEAK path=$mountpoint source=${source:-unknown} options=${options:-unknown} id=${id:-unknown}"
     log "$evidence"
     printf '%s\n' "$evidence" >&2
+    # The session-log mirror degrades on a full tmpfs (the -w test cannot see
+    # ENOSPC): the evidence on stdout/stderr and the state-root record below
+    # survive, and the teardown never depends on this write.
     [[ -n "$SESSION_LOG" && -w "$SESSION_LOG" ]] \
-        && printf '%s\n' "$evidence" >> "$SESSION_LOG"
+        && printf '%s\n' "$evidence" >> "$SESSION_LOG" 2>/dev/null || true
     if [[ -n "$STATE_ROOT" ]]; then
         mkdir -p -- "$STATE_ROOT" 2>/dev/null || true
         printf '%s %s\n' "$(date --iso-8601=seconds 2>/dev/null || date)" "$evidence" \
@@ -1706,6 +1729,13 @@ cleanup()
     # in place with its MOUNT_LEAK evidence for the next request's
     # sweep_stale_target_mounts to retry; the session directory is only removed
     # once every helper-owned mount has actually been released.
+    # The bounded artifact STORE is reclaimed FIRST, on EVERY exit path: its
+    # contents are the session's own bulk (the boot capture + the before-image
+    # backups), its sized tmpfs was detached by the unmount loop above, and the
+    # unlink needs no space on a full tmpfs — so even when a busy target mount
+    # keeps the session directory itself, the store never survives this run
+    # (the teardown's reclaim never depends on writing to the tmpfs).
+    release_session_store
     local still_mounted=false leftover_mountpoint
     for leftover_mountpoint in "${MOUNTS[@]:-}"; do
         [[ -n "$leftover_mountpoint" ]] || continue
@@ -5072,6 +5102,150 @@ session_owner_alive()
     return 0
 }
 
+# ---------------------------------------------------------------------------
+# Bounded session-storage budget (the never-fill-up rule)
+# ---------------------------------------------------------------------------
+# The rollback — and the kernel/initramfs stages that write session artifacts
+# — computes the REQUIRED space (the boot-capture size + the per-kernel
+# before-image sizes + the margins) and PROVES the budget against the ACTUAL
+# available space on the session filesystem BEFORE the first write: a
+# shortage refuses with the honest numbers (a too-small /run names them),
+# never an ENOSPC mid-transaction.  The artifacts live in ONE sized store —
+# a dedicated tmpfs mounted at $SESSION_DIR/boot-store sized to the proven
+# budget (the round-41 dedicated-tmpfs pattern extended to the before-image
+# backups and the capture — never the plain /run): the store cannot grow
+# past its cap, and cleanup() reclaims it on EVERY exit path, including the
+# failure/ENOSPC path, so the teardown never depends on writing to a full
+# tmpfs and a leaked full session cannot exist by construction.  The
+# stale-session sweep (sweep_orphaned_session_artifacts, the session-startup
+# cadence) stays the recovery for pre-existing leaks, and never touches the
+# live session's infra or the persisted label/record state (the three-tier
+# reclaim boundary — see the sweep's comment block).
+SESSION_STORE_PREPARED=0
+SESSION_STORE_MOUNTED=0
+SESSION_STORE_SIZE_KIB=0
+# The store margin carried on top of the measured requirement: a 64 MiB
+# working margin plus a 64 MiB overhead margin (the tar headers/listing and
+# the session-log growth) — the two-margin shape of the round-41 formula.
+SESSION_STORE_MARGIN_BYTES="${BOOT_BITCH_SESSION_STORE_MARGIN_BYTES:-134217728}"
+
+session_store_path()
+{
+    printf '%s\n' "$SESSION_DIR/boot-store"
+}
+
+# Bytes available on the session directory's filesystem (the /run tmpfs the
+# session dir lives on).  Prints nothing on failure — callers fail closed.
+session_fs_available_bytes()
+{
+    local avail_kib
+    [[ -n "${SESSION_DIR:-}" && -d "$SESSION_DIR" ]] || return 1
+    avail_kib="$(df -Pk -- "$SESSION_DIR" 2>/dev/null | awk 'NR==2 { print $4 }')"
+    [[ "$avail_kib" =~ ^[0-9]+$ ]] || return 1
+    printf '%s\n' "$(( avail_kib * 1024 ))"
+    return 0
+}
+
+# The budget proof: the required bytes plus the store margin must fit the
+# actual available session space.  Runs BEFORE any artifact write — a
+# shortage refuses with the honest reason naming the required and the
+# available numbers (a too-small /run names the actual numbers).
+session_store_budget_prove()
+{
+    local required="$1" label="$2" available=""
+    [[ "$required" =~ ^[0-9]+$ ]] \
+        || fail "The session storage requirement for $label is unreadable; refusing before any write."
+    available="$(session_fs_available_bytes)" \
+        || fail "The session filesystem's available space is unreadable; refusing $label before any write."
+    if (( available < required + SESSION_STORE_MARGIN_BYTES )); then
+        fail "$(reason session-storage-insufficient \
+            "$(( (required + SESSION_STORE_MARGIN_BYTES + 1048575) / 1048576 ))" \
+            "$(( available / 1048576 ))") $label."
+    fi
+    return 0
+}
+
+# Prepare (or reuse) the sized session artifact store for `required` bytes.
+# The store is one dedicated tmpfs mounted at $SESSION_DIR/boot-store sized
+# from the measured requirement; a mount-less environment (an unprivileged
+# harness) falls back to the plain session directory with the budget proof
+# above as the guard.  A later consumer with a LARGER requirement than the
+# proven cap fails closed — the budget is computed once and proven once,
+# never grown behind the preflight's back.
+session_store_prepare()
+{
+    local required="$1" label="$2" store_dir store_kb
+    [[ "$required" =~ ^[0-9]+$ ]] \
+        || fail "The session storage requirement for $label is unreadable; refusing before any write."
+    store_dir="$(session_store_path)"
+    if (( SESSION_STORE_PREPARED == 1 )); then
+        [[ -d "$store_dir" ]] \
+            || fail "The prepared session artifact store is missing ($store_dir); refusing before any write."
+        if (( SESSION_STORE_SIZE_KIB * 1024 >= required )); then
+            return 0
+        fi
+        fail "$(reason session-storage-insufficient \
+            "$(( (required + SESSION_STORE_MARGIN_BYTES + 1048575) / 1048576 ))" \
+            "$(( SESSION_STORE_SIZE_KIB * 1024 / 1048576 ))") $label (the prepared store is smaller than the requirement)."
+    fi
+    session_store_budget_prove "$required" "$label"
+    store_kb=$(( (required + SESSION_STORE_MARGIN_BYTES + 1023) / 1024 ))
+    mkdir -p -- "$store_dir"
+    if mount -t tmpfs -o mode=700,nosuid,nodev,size="${store_kb}k" tmpfs "$store_dir" 2>/dev/null; then
+        # Registered in MOUNTS so cleanup()'s unmount loop detaches it
+        # (peel-until-none) before the session directory is removed; the
+        # store directory itself is removed on EVERY exit path
+        # (release_session_store below), independent of the busy-mount
+        # session-dir refusal.
+        MOUNTS+=("$store_dir")
+        SESSION_STORE_MOUNTED=1
+    else
+        log "Note: the dedicated session artifact store tmpfs could not be mounted; using the plain session directory (the budget preflight remains the guard)."
+    fi
+    SESSION_STORE_SIZE_KIB="$store_kb"
+    SESSION_STORE_PREPARED=1
+    return 0
+}
+
+# The bytes the per-kernel dracut before-image backups will occupy: the sum
+# of the installed initramfs image sizes (every rebuilt kernel whose image
+# differs is backed up — the sum covers the worst case).  0 for non-dracut
+# backends (their rebuilds write /boot in place and take no session backup).
+session_store_dracut_backup_bytes()
+{
+    local image size total=0
+    [[ "${TARGET_INITRAMFS_BACKEND:-}" == dracut ]] || { printf '0\n'; return 0; }
+    while IFS= read -r image; do
+        [[ -n "$image" ]] || continue
+        size="$(stat -c '%s' "$TARGET_ROOT/boot/$image" 2>/dev/null || printf '0')"
+        [[ "$size" =~ ^[0-9]+$ ]] || size=0
+        total=$(( total + size ))
+    done < <(find "$TARGET_ROOT/boot" -maxdepth 1 -type f -name 'initramfs-*.img' -printf '%f\n' 2>/dev/null | LC_ALL=C sort)
+    printf '%s\n' "$total"
+    return 0
+}
+
+# cleanup()'s store release: the artifact store is reclaimed on EVERY exit
+# path — even when a busy target mount keeps the session directory itself.
+# The store carries no mount beneath it (its own sized tmpfs is in MOUNTS
+# and detached by the unmount loop before this runs); if that tmpfs refused
+# to detach the remove is refused too (the never-rm-through-a-mount
+# invariant), with the leak evidence already recorded.  The remove needs no
+# space on a full tmpfs (unlink), so a full /run can never keep the store
+# alive.
+release_session_store()
+{
+    local store_dir
+    [[ -n "${SESSION_DIR:-}" && -d "$SESSION_DIR" ]] || return 0
+    store_dir="$(session_store_path)"
+    [[ -d "$store_dir" ]] || return 0
+    if mountpoint -q "$store_dir" 2>/dev/null; then
+        return 0
+    fi
+    rm -rf -- "$store_dir" 2>/dev/null || true
+    return 0
+}
+
 # Defensive self-heal for a leaked prior session.  A helper whose EXIT trap
 # never ran (SIGKILL during an interactive hang, a wedged broker, a crash)
 # leaves its /run/boot-bitch/session.* mounts behind; the next request for the
@@ -5359,6 +5533,27 @@ path_is_mountpoint()
 # session.* entries, O(1) work per entry, no process kill, no mount detach,
 # no lazy umount.
 #
+# The reclaim boundary (the user's three-tier rule, 2026-12-10):
+#   1. The LIVE session's infra — its own session-helper.<pid>.<token> helper
+#      copy, its session directory, its cache and every function a running
+#      app uses — is NEVER wiped.  Every artifact class is gated on a proven
+#      DEAD owner (the pid token + the live-helper cmdline proof — a recycled
+#      pid with an unrelated cmdline reads as dead, the round-6 guard); a
+#      live broker's helper copy is kept exactly like a live session dir.
+#   2. The OLDER/DEAD sessions' leftovers (dead-owner session dirs, dead
+#      helper snapshots, dead evidence-cache fallbacks) are wiped — the
+#      reclaim's only allow-list.  A session dir whose recorded owner is
+#      alive (or whose ownership cannot be proven dead) is never touched.
+#   3. The PERSISTED label/record state — the pending-reboot records, the
+#      banner labels' QSettings source (rebootRequired/pending-reboot, the
+#      preserved-root/undo-point names), anything the UI's label persistence
+#      depends on across sessions — is NEVER wiped AT ALL: it lives outside
+#      /run (the user's config store) and this sweep cannot reach it by
+#      construction (it scans STATE_ROOT sessions only).  That state is
+#      superseded ONLY by the honest live-evidence reconciliation (the
+#      stale-record cross-check re-derives the staged state from the
+#      helper's live evidence) — never by a blind wipe, never by this sweep.
+#
 # D-C29/D-C31 (the residue-wave extension): the sweep additionally covers the
 # dead-run evidence-cache fallback dirs (both the state-root and the /tmp
 # locations — the $$ ownership token with the same live-helper proof) and the
@@ -5440,6 +5635,22 @@ sweep_orphaned_session_artifacts()
             continue
         fi
         session_owner_alive "$entry" && continue
+        # The dead session's bounded artifact store: its sized tmpfs has no
+        # possible holder (the owning helper is dead and the store only ever
+        # held that session's own artifacts) — detach it first and reclaim
+        # the store directory, so a SIGKILLed rollback's store cannot keep
+        # its pages allocated under a mount-proof dead session dir.  The
+        # store mount is NOT disk-backed, so the disk-scoped mount-side
+        # reaper never sees it; this plain umount is the store's own reaper.
+        # The general never-rm-rf-through-a-mount refusal below stays for
+        # every OTHER mount (the disk-backed target mounts remain the
+        # mount-side reaper's).
+        if mountpoint -q "$entry/boot-store" 2>/dev/null; then
+            if umount "$entry/boot-store" 2>/dev/null; then
+                rm -rf -- "$entry/boot-store" 2>/dev/null || true
+                msg_log session-artifact-reaped "$entry/boot-store" dead-session-store
+            fi
+        fi
         # The never-rm-rf-through-a-mount invariant: refuse the recursive
         # delete while ANY mount is attached at or beneath the directory in
         # this namespace.  A still-mounted dead session stays visible as the
@@ -9179,7 +9390,7 @@ alpine_apk_preflight()
     required_kb=$(( (largest * 2 + 1023) / 1024 + 65536 ))
     free_kb="$(df -Pk "$TARGET_ROOT/boot" 2>/dev/null | awk 'NR==2 {print $4}' | head -n1 || true)"
     if [[ "$free_kb" =~ ^[0-9]+$ ]] && (( free_kb < required_kb )); then
-        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe package transaction."
+        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe package transaction. $(boot_space_remedy_hint)"
     fi
     run_chroot_try "$(msg record-alpine-apk-version)" apk --version
     msg_log apk-preflight "$(sed -n '1p' <<<"$CHROOT_TRY_OUTPUT")"
@@ -9585,7 +9796,7 @@ rpm_preflight()
     required_kb=$(( (largest * 2 + 1023) / 1024 + 131072 ))
     free_kb="$(df -Pk "$TARGET_ROOT/boot" 2>/dev/null | awk 'NR==2 {print $4}' | head -n1 || true)"
     if [[ "$free_kb" =~ ^[0-9]+$ ]] && (( free_kb < required_kb )); then
-        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe package transaction."
+        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe package transaction. $(boot_space_remedy_hint)"
     fi
     run_chroot_try "$(msg record-dnf5-version)" "$RPM_DNF_TOOL" --version
     (( CHROOT_TRY_RC == 0 )) \
@@ -24403,7 +24614,7 @@ preflight_dracut_initramfs()
     (( required_kb < 65536 )) && required_kb=65536
     free_kb="$(df -Pk "$TARGET_ROOT/boot" 2>/dev/null | awk 'NR==2 {print $4}' | head -n1 || true)"
     if [[ "$free_kb" =~ ^[0-9]+$ ]] && (( free_kb < required_kb )); then
-        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe dracut rebuild."
+        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe dracut rebuild. $(boot_space_remedy_hint)"
     fi
 
     msg_log dracut-simulate "${#pairs[@]}"
@@ -24431,6 +24642,15 @@ adaptive_dracut_initramfs_repair()
 
     preflight_dracut_initramfs
     mapfile -t pairs < <(rpm_kernel_pairs_cached)
+
+    # The never-fill-up budget: the per-kernel before-image backups land in
+    # the bounded session store — sized from the measured requirement and
+    # proven against the actual available session space BEFORE the first
+    # build (the rollback prepares a larger store covering the capture too;
+    # a store prepared smaller fails closed here, never grown behind the
+    # preflight).  Standalone runs (the initramfs repair, the kernel-removal
+    # regen) prepare their own store the same way.
+    session_store_prepare "$(session_store_dracut_backup_bytes)" "the initramfs before-image backups"
 
     # Round 41 (Fedora #1/#2): the repair chroot's /run tmpfs is a FIXED
     # 64 MiB mount (mount_special tmpfs) — far too small for a Fedora dracut
@@ -24476,7 +24696,7 @@ adaptive_dracut_initramfs_repair()
         read -r kver vmlinuz image <<<"$pair"
         [[ -n "$kver" ]] || continue
         build_path="$build_dir/initramfs-$kver.img"
-        backup="$SESSION_DIR/initramfs-before-$kver.img"
+        backup="$(session_store_path)/initramfs-before-$kver.img"
 
         # 1. One build per kernel, into the temporary path only.  A build must
         #    never touch /boot: prove every image fingerprint is unchanged
@@ -25417,7 +25637,7 @@ preflight_fedora_grub()
         || fail "The target /boot is not mounted read-write; refusing a GRUB2 regeneration."
     free_kb="$(df -Pk "$TARGET_ROOT/boot" 2>/dev/null | awk 'NR==2 {print $4}' | head -n1 || true)"
     if [[ "$free_kb" =~ ^[0-9]+$ ]] && (( free_kb < required_kb )); then
-        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe GRUB2 regeneration."
+        fail "The target /boot has ${free_kb} KiB free; at least ${required_kb} KiB is required for a safe GRUB2 regeneration. $(boot_space_remedy_hint)"
     fi
     validate_mapper_crypttab
 
@@ -31654,6 +31874,35 @@ diagnostic_repair_capabilities()
             printf 'Repair capability evidence mdadm-installable: mdadm|unavailable\n'
         fi
     fi
+
+    # The /boot-space suggestion (the user's Fedora finding — an out-of-space
+    # /boot should SUGGEST the old-kernel cleanup as the PROVEN remedy): when
+    # the scope's /boot cannot host another kernel/initramfs transaction
+    # (free < 2× the largest initramfs image + a 64 MiB working margin — the
+    # same formula the dracut/package preflights refuse on) AND the kernels
+    # repair itself is available (the remedy is proven — the round-141
+    # fail-closed rule: the suggestion never fires without the proof), emit
+    # the side-channel naming the suggestion with the honest numbers.  The
+    # GUI surfaces it on the kernels capability row; the value carries
+    # <free_mib>|<needed_mib>|available.
+    if [[ "${reasons[kernels]}" == "available" && -d "$TARGET_ROOT/boot" ]]; then
+        local boot_suggest_largest=0 boot_suggest_size boot_suggest_free_kib boot_suggest_required_kib
+        while IFS= read -r image; do
+            [[ -n "$image" ]] || continue
+            boot_suggest_size="$(stat -c '%s' "$TARGET_ROOT/boot/$image" 2>/dev/null || printf '0')"
+            [[ "$boot_suggest_size" =~ ^[0-9]+$ ]] || boot_suggest_size=0
+            (( boot_suggest_size > boot_suggest_largest )) && boot_suggest_largest="$boot_suggest_size"
+        done < <(find "$TARGET_ROOT/boot" -maxdepth 1 -type f -name 'initramfs-*.img' -printf '%f\n' 2>/dev/null | LC_ALL=C sort)
+        boot_suggest_required_kib=$(( (boot_suggest_largest * 2 + 1023) / 1024 ))
+        (( boot_suggest_required_kib < 65536 )) && boot_suggest_required_kib=65536
+        boot_suggest_required_kib=$(( boot_suggest_required_kib + 65536 ))
+        boot_suggest_free_kib="$(df -Pk "$TARGET_ROOT/boot" 2>/dev/null | awk 'NR==2 { print $4 }' | head -n1 || true)"
+        if [[ "$boot_suggest_free_kib" =~ ^[0-9]+$ ]] \
+            && (( boot_suggest_free_kib < boot_suggest_required_kib )); then
+            printf 'Repair capability evidence kernels-cleanup-suggested: %s|%s|available\n' \
+                "$(( boot_suggest_free_kib / 1024 ))" "$(( boot_suggest_required_kib / 1024 ))"
+        fi
+    fi
     BOOT_BITCH_CAPABILITY_REPORT_ACTIVE="$previous_capability_report_active"
     BOOT_BITCH_CAPABILITY_REPORT_PROFILED="$previous_capability_report_profiled"
 }
@@ -31889,25 +32138,36 @@ journal_cache_dir()
     printf '%s\n' "$JOURNAL_CACHE_DIR"
 }
 
-# The `--since` bound of the current boot, as an "@<epoch>" journalctl
-# timestamp (empty when the boot start cannot be derived — callers then keep
-# the unbounded -b 0 capture, which is the previous behavior).
-journal_current_boot_since()
+# The `--since` bound of one --list-boots line, as an "@<epoch>" journalctl
+# timestamp (empty when the epoch cannot be derived — callers then keep the
+# unbounded capture, which is the previous behavior).  Shared by the
+# current-boot captures and the prior-boot history pass.
+journal_boot_since_for_line()
 {
-    local boots_file="$1" line="" date_part="" tz_part="" epoch=""
-    [[ -s "$boots_file" ]] || { printf ''; return 0; }
-    line="$(tail -n 1 "$boots_file" 2>/dev/null || true)"
+    local line="$1" date_part="" tz_part="" epoch=""
     # --list-boots lines: "<offset> <boot-id> <Dow> <YYYY-MM-DD> <HH:MM:SS> <TZ> <host>"
+    [[ -n "$line" ]] || { printf ''; return 0; }
     read -r _ _ _ date_part _ tz_part _ <<<"$line" || true
     [[ -n "$date_part" && -n "$tz_part" ]] || { printf ''; return 0; }
     # GNU date derives the epoch; BusyBox date cannot parse this shape, and the
     # unbounded fallback keeps working there.  A two-second margin covers the
     # second-precision truncation of the --list-boots FIRST ENTRY column, so
     # the bounded capture always starts at or before the boot's real first
-    # entry (-b 0 still constrains it to the current boot).
+    # entry (the -b <offset> still constrains it to that boot).
     epoch="$(date -d "$date_part $tz_part" +%s 2>/dev/null || true)"
     [[ "$epoch" =~ ^[0-9]+$ ]] || { printf ''; return 0; }
     printf '@%s\n' "$((epoch - 2))"
+}
+
+# The `--since` bound of the current boot, as an "@<epoch>" journalctl
+# timestamp (empty when the boot start cannot be derived — callers then keep
+# the unbounded -b 0 capture, which is the previous behavior).
+journal_current_boot_since()
+{
+    local boots_file="$1" line=""
+    [[ -s "$boots_file" ]] || { printf ''; return 0; }
+    line="$(tail -n 1 "$boots_file" 2>/dev/null || true)"
+    journal_boot_since_for_line "$line"
 }
 
 # Pipeline stage that stops the journal stream early once a diagnostic cancel
@@ -31931,50 +32191,87 @@ journal_cancel_guard()
     '
 }
 
-# Fetch the three bounded raw journal shapes once per request.  Display streams
-# use one additional tagged, server-side-filtered pass below; GPU/error/boot
-# consumers reuse these raw dumps and their filtered memo files.
-journal_cache_fetch()
+# Fetch one bounded raw journal shape on first demand.  The three heavy
+# shapes — the newest-1600 window, the boot-head-4000 and the errors-200
+# stream — are fetched independently, each under its own completion-marker
+# file (visible across pipeline subshells, the round-16 fetch-once rule), so
+# a scoped regeneration fetches ONLY the shape its consumers need: the
+# boot-evidence section reads the window, the display pass needs none of the
+# three (its tagged scan is its own bounded pass), the errors section reads
+# the errors stream and the boot-history pass reads the boot-ID inventory.
+# The boot-ID inventory (--list-boots) is the shared cheap prerequisite —
+# the --since seek bound derives from it and every shape shares it.
+journal_cache_fetch_shape()
 {
-    local cache_dir window_file head_file err_file boots_file
-    local since="" fetch_marker=""
+    local shape="$1" cache_dir marker since="" boots_file
     journal_cancel_requested && return 1
     cache_dir="$(journal_cache_dir)" || return 1
-    fetch_marker="$cache_dir/.fetched"
-    [[ -e "$fetch_marker" ]] && { JOURNAL_CACHE_FETCHED=1; return 0; }
     command -v journalctl >/dev/null 2>&1 || return 1
     target_journal_evidence_present || return 1
-    window_file="$cache_dir/window-1600.json"
-    head_file="$cache_dir/boot-head-4000.json"
-    err_file="$cache_dir/errors-priority.json"
     boots_file="$cache_dir/list-boots.txt"
-    journalctl --root="$TARGET_ROOT" --list-boots --no-pager \
-        > "$boots_file" 2>&1 || true
-    since="$(journal_current_boot_since "$boots_file")"
-    if [[ -n "$since" ]]; then
-        journal_cancel_requested && return 1
-        journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -o json --no-pager -n 1600 \
-            > "$window_file" 2>/dev/null || true
-        journal_cancel_requested && return 1
-        journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -o json --no-pager 2>/dev/null | head -n 4000 > "$head_file" || true
-        journal_cancel_requested && return 1
-        journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -p err -n 200 -o json --no-pager \
-            > "$err_file" 2>&1 || true
-    else
-        journal_cancel_requested && return 1
-        journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager -n 1600 \
-            > "$window_file" 2>/dev/null || true
-        journal_cancel_requested && return 1
-        journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager 2>/dev/null | head -n 4000 > "$head_file" || true
-        journal_cancel_requested && return 1
-        journalctl --root="$TARGET_ROOT" -b 0 -p err -n 200 -o json --no-pager \
-            > "$err_file" 2>&1 || true
+    if [[ ! -e "$cache_dir/.fetched-boots" ]]; then
+        journalctl --root="$TARGET_ROOT" --list-boots --no-pager \
+            > "$boots_file" 2>&1 || true
+        : > "$cache_dir/.fetched-boots"
     fi
+    case "$shape" in
+        window) marker="$cache_dir/.fetched-window" ;;
+        head)   marker="$cache_dir/.fetched-head" ;;
+        errors) marker="$cache_dir/.fetched-errors" ;;
+        boots)  JOURNAL_CACHE_FETCHED=1; return 0 ;;
+        *) return 1 ;;
+    esac
+    [[ -e "$marker" ]] && { JOURNAL_CACHE_FETCHED=1; return 0; }
+    since="$(journal_current_boot_since "$boots_file")"
+    case "$shape" in
+        window)
+            if [[ -n "$since" ]]; then
+                journal_cancel_requested && return 1
+                journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -o json --no-pager -n 1600 \
+                    > "$cache_dir/window-1600.json" 2>/dev/null || true
+            else
+                journal_cancel_requested && return 1
+                journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager -n 1600 \
+                    > "$cache_dir/window-1600.json" 2>/dev/null || true
+            fi
+            ;;
+        head)
+            if [[ -n "$since" ]]; then
+                journal_cancel_requested && return 1
+                journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -o json --no-pager 2>/dev/null | head -n 4000 > "$cache_dir/boot-head-4000.json" || true
+            else
+                journal_cancel_requested && return 1
+                journalctl --root="$TARGET_ROOT" -b 0 -o json --no-pager 2>/dev/null | head -n 4000 > "$cache_dir/boot-head-4000.json" || true
+            fi
+            ;;
+        errors)
+            if [[ -n "$since" ]]; then
+                journal_cancel_requested && return 1
+                journalctl --root="$TARGET_ROOT" -b 0 --since="$since" -p err -n 200 -o json --no-pager \
+                    > "$cache_dir/errors-priority.json" 2>&1 || true
+            else
+                journal_cancel_requested && return 1
+                journalctl --root="$TARGET_ROOT" -b 0 -p err -n 200 -o json --no-pager \
+                    > "$cache_dir/errors-priority.json" 2>&1 || true
+            fi
+            ;;
+    esac
     journal_cancel_requested && return 1
-    : > "$fetch_marker"
+    : > "$marker"
     # shellcheck disable=SC2034 # marker-file guard; retained for fixture resets
     JOURNAL_CACHE_FETCHED=1
     return 0
+}
+
+# Fetch the three bounded raw journal shapes once per request (the union —
+# kept for the full diagnostic and any caller that genuinely needs every
+# shape; the per-shape fetch above is the scoped-regeneration path).
+journal_cache_fetch()
+{
+    journal_cache_fetch_shape boots || return 1
+    journal_cache_fetch_shape window || return 1
+    journal_cache_fetch_shape head || return 1
+    journal_cache_fetch_shape errors || return 1
 }
 
 # Last N entries of the cached full-window dump.  The 1200/500-entry windows
@@ -31982,7 +32279,7 @@ journal_cache_fetch()
 journal_cached_window_lines()
 {
     local n="${1:-1600}" cache_dir
-    if journal_cache_fetch && cache_dir="$(journal_cache_dir)"; then
+    if journal_cache_fetch_shape window && cache_dir="$(journal_cache_dir)"; then
         tail -n "$n" "$cache_dir/window-1600.json" 2>/dev/null || true
     fi
     return 0
@@ -31994,7 +32291,7 @@ journal_cached_window_lines()
 journal_cached_boot_head_lines()
 {
     local n="${1:-4000}" cache_dir
-    if journal_cache_fetch && cache_dir="$(journal_cache_dir)"; then
+    if journal_cache_fetch_shape head && cache_dir="$(journal_cache_dir)"; then
         head -n "$n" "$cache_dir/boot-head-4000.json" 2>/dev/null || true
     fi
     return 0
@@ -32003,7 +32300,7 @@ journal_cached_boot_head_lines()
 journal_cached_error_lines()
 {
     local cache_dir
-    if journal_cache_fetch && cache_dir="$(journal_cache_dir)"; then
+    if journal_cache_fetch_shape errors && cache_dir="$(journal_cache_dir)"; then
         cat -- "$cache_dir/errors-priority.json" 2>/dev/null || true
     fi
     return 0
@@ -32012,7 +32309,7 @@ journal_cached_error_lines()
 journal_cached_boot_ids()
 {
     local cache_dir
-    if journal_cache_fetch && cache_dir="$(journal_cache_dir)"; then
+    if journal_cache_fetch_shape boots && cache_dir="$(journal_cache_dir)"; then
         cat -- "$cache_dir/list-boots.txt" 2>/dev/null || true
     fi
     return 0
@@ -32133,7 +32430,11 @@ journal_display_cache_fetch()
     local -a journal_args=()
     local -a statuses=()
     journal_cancel_requested && return 1
-    journal_cache_fetch || return 1
+    # The tagged pass needs only the boot-ID inventory (its --since bound):
+    # the heavy window/head/errors dumps are other sections' evidence, never
+    # this pass's — a scoped display regeneration fetches no shape it does
+    # not consume.
+    journal_cache_fetch_shape boots || return 1
     cache_dir="$(journal_cache_dir)" || return 1
     marker="$cache_dir/.display.fetched"
     [[ -e "$marker" ]] && return 0
@@ -36168,15 +36469,21 @@ boot_history_collect()
     [[ "$(target_logging_backend)" == journald ]] || return 0
     target_journal_evidence_present || return 0
 
-    local line offset rest count i boot_raw boot_text boot_tail kernel level freeze_evidence
-    local -a offsets=()
+    local line offset rest count i boot_raw boot_text boot_tail kernel level freeze_evidence since
+    local -a offsets=() boot_lines=()
     # Enumerate prior boots from the cached boot-ID inventory (never a fresh
     # --list-boots spawn): journalctl lists boots oldest-first, so collect the
-    # negative offsets and walk them newest-first below.
+    # negative offsets and walk them newest-first below.  The full inventory
+    # line is kept per offset so each capture can carry the boot's own
+    # `--since` seek bound (the round-16 pattern: journalctl seeks to the
+    # boot instead of scanning from the journal start on a huge journal).
     while IFS= read -r line; do
         [[ -n "$line" ]] || continue
         read -r offset rest <<<"$line"
-        [[ "$offset" == -* ]] && offsets+=("$offset")
+        if [[ "$offset" == -* ]]; then
+            offsets+=("$offset")
+            boot_lines+=("$line")
+        fi
     done < <(journal_cached_boot_ids 2>/dev/null || true)
 
     count=0
@@ -36188,14 +36495,22 @@ boot_history_collect()
         journal_cancel_requested && break
         offset="${offsets[$i]}"
         count=$((count + 1))
+        since="$(journal_boot_since_for_line "${boot_lines[$i]}" 2>/dev/null || true)"
         # Bounded boot-head capture: the boot-complete markers land early, so the
         # first 8000 journal entries cover them; journalctl stops on the broken
         # pipe so this stays cheap.  Read-only.  The RAW capture is kept (the
         # freeze-signature check below reads the unfiltered stream — the kwin
         # user-session lines are excluded by the boot-relevant filter upstream)
-        # and the classifier consumes the filtered projection.
-        boot_raw="$(journalctl --root="$TARGET_ROOT" -b "$offset" -o json --no-pager 2>/dev/null \
-            | head -n 8000 | journal_cancel_guard || true)"
+        # and the classifier consumes the filtered projection.  The boot's own
+        # `--since` bound makes journalctl SEEK to the boot's first entry on a
+        # huge multi-boot journal instead of scanning to it.
+        if [[ -n "$since" ]]; then
+            boot_raw="$(journalctl --root="$TARGET_ROOT" -b "$offset" --since="$since" -o json --no-pager 2>/dev/null \
+                | head -n 8000 | journal_cancel_guard || true)"
+        else
+            boot_raw="$(journalctl --root="$TARGET_ROOT" -b "$offset" -o json --no-pager 2>/dev/null \
+                | head -n 8000 | journal_cancel_guard || true)"
+        fi
         [[ -n "$boot_raw" ]] || continue
         boot_text="$(printf '%s\n' "$boot_raw" | journal_boot_relevant_filter 2>/dev/null || true)"
         kernel="$(boot_kernel_version_for_journal "$boot_text" || true)"
@@ -48628,6 +48943,32 @@ snapshot_boot_submount()
     return 1
 }
 
+# The rollback's session-artifact budget (the never-fill-up rule): the
+# separate-/boot capture bytes (measured) plus the per-kernel dracut
+# before-image bytes (measured) plus the store margin, PROVEN against the
+# actual available session space BEFORE the first artifact write.  $1 = the
+# mounted capture source when a separate /boot exists (empty otherwise);
+# $2 = prepare (the apply path — proves, then mounts the sized store) or
+# prove (the plan path — the read-only df check only).
+snapshot_rollback_session_budget()
+{
+    local capture_source="$1" mode="${2:-prepare}" capture_bytes=0 backup_bytes=0
+    if [[ -n "$capture_source" ]]; then
+        capture_bytes="$(snapshot_boot_tree_size "$capture_source" 2>/dev/null || true)"
+        [[ "$capture_bytes" =~ ^[0-9]+$ ]] \
+            || fail "The separate /boot capture size could not be measured; refusing before any session write."
+    fi
+    backup_bytes="$(session_store_dracut_backup_bytes)"
+    [[ "$backup_bytes" =~ ^[0-9]+$ ]] \
+        || fail "The per-kernel before-image requirement could not be measured; refusing before any session write."
+    if [[ "$mode" == prove ]]; then
+        session_store_budget_prove "$(( capture_bytes + backup_bytes ))" "the rollback session artifacts"
+        return 0
+    fi
+    session_store_prepare "$(( capture_bytes + backup_bytes ))" "the rollback session artifacts"
+    return 0
+}
+
 # Capture feasibility gate for one mounted separate /boot tree: the content
 # must fit the safety bound, carry no submount and the session directory
 # must hold the archive plus a working margin.  On failure prints a
@@ -48690,10 +49031,11 @@ snapshot_boot_capture_feasible()
 # target is still untouched (the capture is a pure read of /boot).
 snapshot_boot_capture()
 {
-    local source="$1" entries
-    local archive="$SESSION_DIR/boot-capture.tar"
-    local listing="$SESSION_DIR/boot-capture.listing"
-    local digest="$SESSION_DIR/boot-capture.sha256"
+    local source="$1" entries store_dir
+    store_dir="$(session_store_path)"
+    local archive="$store_dir/boot-capture.tar"
+    local listing="$store_dir/boot-capture.listing"
+    local digest="$store_dir/boot-capture.sha256"
     rm -f -- "$archive" "$listing" "$digest" 2>/dev/null || true
     [[ -n "$source" && -d "$source" ]] \
         || fail "Boot capture requires a mounted separate /boot filesystem; $source is not a directory."
@@ -48725,8 +49067,10 @@ snapshot_boot_capture()
 # True when a verified /boot capture exists for this transaction.
 snapshot_boot_capture_present()
 {
-    [[ -s "$SESSION_DIR/boot-capture.tar" && -s "$SESSION_DIR/boot-capture.listing" \
-        && -s "$SESSION_DIR/boot-capture.sha256" ]]
+    local store_dir
+    store_dir="$(session_store_path)"
+    [[ -s "$store_dir/boot-capture.tar" && -s "$store_dir/boot-capture.listing" \
+        && -s "$store_dir/boot-capture.sha256" ]]
 }
 
 # Restore the captured /boot content over a MOUNTED separate /boot
@@ -48739,9 +49083,10 @@ snapshot_boot_capture_present()
 # listing comparison must match exactly.
 snapshot_boot_restore_capture()
 {
-    local dest="$1" root_src boot_src submount restored_listing
-    local archive="$SESSION_DIR/boot-capture.tar"
-    local listing="$SESSION_DIR/boot-capture.listing"
+    local dest="$1" root_src boot_src submount restored_listing store_dir
+    store_dir="$(session_store_path)"
+    local archive="$store_dir/boot-capture.tar"
+    local listing="$store_dir/boot-capture.listing"
     [[ -s "$archive" && -s "$listing" ]] \
         || fail "Boot restore: no verified /boot capture exists in this session."
     [[ -n "$dest" && -d "$dest" ]] || fail "Boot restore: destination $dest is not a directory."
@@ -49515,8 +49860,18 @@ snapshot_rollback_plan()
             mount_records_prune
             fail "The separate /boot capture is not feasible on this target; refusing transactional rollback."
         fi
+        # The never-fill-up budget (the plan-side proof, read-only): the
+        # capture + the per-kernel before-image requirement + the margins
+        # must fit the ACTUAL available session space — a too-small /run
+        # refuses HERE, before the user confirms, naming the numbers.
+        snapshot_rollback_session_budget "$SESSION_DIR/boot-capture-src" prove
         umount "$SESSION_DIR/boot-capture-src" 2>/dev/null || true
         mount_records_prune
+    else
+        # No separate /boot: the session artifacts are the per-kernel
+        # before-image backups only — still proven up front so a too-small
+        # /run refuses at the plan, never at the reconcile.
+        snapshot_rollback_session_budget "" prove
     fi
 
     info="$(snapshot_info_file "$snap" || true)"
@@ -49777,7 +50132,7 @@ snapshot_post_switch_reconcile()
     if [[ -x "$TARGET_ROOT/usr/bin/dpkg" || -x "$TARGET_ROOT/usr/bin/dpkg-query" ]]; then
         audit="$(run_selected_chroot /usr/bin/env PATH=/usr/sbin:/usr/bin:/sbin:/bin dpkg --audit 2>/dev/null || true)"
         if [[ -n "$audit" ]]; then
-            printf '%s\n' "$audit" | tee -a "$SESSION_LOG"
+            printf '%s\n' "$audit" | session_log_tee
             fail "The selected snapshot contains an incomplete dpkg state; repair packages before relying on this rollback."
         fi
     fi
@@ -50042,7 +50397,7 @@ snapshot_restore_preserved_root()
 
     if [[ "$old_default_id" =~ ^[0-9]+$ ]]; then
         set +e
-        "$tool" subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"
+        "$tool" subvolume set-default "$old_default_id" "$top" 2>&1 | session_log_tee
         restore_rc=${PIPESTATUS[0]}
         set -e
         if (( restore_rc != 0 )); then
@@ -50059,7 +50414,7 @@ snapshot_restore_preserved_root()
         current_id="$(btrfs_subvol_id "$top/$root_name" || true)"
         if [[ -n "$current_id" ]]; then
             set +e
-            "$tool" subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"
+            "$tool" subvolume set-default "$current_id" "$top" 2>&1 | session_log_tee
             restore_rc=${PIPESTATUS[0]}
             set -e
             if (( restore_rc != 0 )); then
@@ -50095,7 +50450,7 @@ snapshot_restore_preserved_root()
         return 1
     fi
     set +e
-    ( snapshot_post_switch_reconcile ) 2>&1 | tee -a "$SESSION_LOG"
+    ( snapshot_post_switch_reconcile ) 2>&1 | session_log_tee
     restore_rc=${PIPESTATUS[0]}
     set -e
     if ((restore_rc != 0)); then
@@ -50363,7 +50718,7 @@ snapshot_cancel_restage_recovery()
             msg_log rollback-cannot-determine-id
             return 1
         fi
-        if ! "$tool" subvolume set-default "$id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! "$tool" subvolume set-default "$id" "$top" 2>&1 | session_log_tee; then
             msg_log rollback-cannot-restore-default
             return 1
         fi
@@ -50433,7 +50788,7 @@ snapshot_cancel_restage_recovery()
     SNAPSHOT_ROOT_NAME="$promoted_name"
     snapshot_mount_promoted_root_rw || return 1
     set +e
-    ( snapshot_post_switch_reconcile ) 2>&1 | tee -a "$SESSION_LOG"
+    ( snapshot_post_switch_reconcile ) 2>&1 | session_log_tee
     restore_rc=${PIPESTATUS[0]}
     set -e
     if ((restore_rc != 0)); then
@@ -50892,7 +51247,7 @@ rollback_snapshot()
     # the open plan popup (the package-stage channel).  A decline/expiry emits
     # the honest skipped/aborted outcome and never touches the target.
     if ! confirm_snapshot_rollback; then
-        log "ROLLBACK_RESULT=DECLINED" | tee -a "$SESSION_LOG"
+        log "ROLLBACK_RESULT=DECLINED" | session_log_tee
         msg_log snapshot-rollback-declined
         return 0
     fi
@@ -50914,9 +51269,19 @@ rollback_snapshot()
             xfs) boot_mount_options+=",norecovery" ;;
         esac
         mount_recorded "$boot_dev" "$SESSION_DIR/boot-capture-src" -o "$boot_mount_options"
+        # The never-fill-up store: sized from the measured capture + the
+        # per-kernel before-image requirement and PROVEN against the actual
+        # available session space BEFORE the first artifact write (the plan
+        # already proved it read-only; the sized store mount enforces it).
+        snapshot_rollback_session_budget "$SESSION_DIR/boot-capture-src" prepare
         snapshot_boot_capture "$SESSION_DIR/boot-capture-src"
         umount "$SESSION_DIR/boot-capture-src" 2>/dev/null || true
         mount_records_prune
+    else
+        # No separate /boot: the session artifacts are the per-kernel
+        # before-image backups only — the store is prepared up front so the
+        # reconcile's backups land in the bounded store, never the plain /run.
+        snapshot_rollback_session_budget "" prepare
     fi
 
     # This is the exact point where rollback crosses from read-only planning to
@@ -50925,7 +51290,7 @@ rollback_snapshot()
     TARGET_WRITE_INTENT=1
     mount -o remount,rw "$SNAPSHOT_TOP"
     msg_log rollback-creating-candidate "$candidate_name"
-    "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | session_log_tee
     # E11-B (the seam): the candidate validation carries the three-way
     # classification too — rc 2 is the tool-side cannot-verify, never the
     # snapshot-blamed text.
@@ -51060,7 +51425,7 @@ rollback_snapshot()
             snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
             fail "Could not preserve the current /home subvolume $SNAPSHOT_HOME_SUBVOL. Original root restoration was attempted."
         fi
-        if ! "$tool" subvolume create "$SNAPSHOT_TOP/$SNAPSHOT_HOME_SUBVOL" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! "$tool" subvolume create "$SNAPSHOT_TOP/$SNAPSHOT_HOME_SUBVOL" 2>&1 | session_log_tee; then
             mv -- "$SNAPSHOT_TOP/$SNAPSHOT_HOME_BACKUP" "$SNAPSHOT_TOP/$SNAPSHOT_HOME_SUBVOL" 2>/dev/null || true
             snapshot_restore_preserved_root "$SNAPSHOT_TOP" "$backup_name" "$failed_name" "$old_default_id" || true
             fail "Could not create the promoted /home subvolume $SNAPSHOT_HOME_SUBVOL. Original root and /home restoration was attempted."
@@ -51090,7 +51455,7 @@ rollback_snapshot()
     fi
 
     set +e
-    "$tool" subvolume set-default "$candidate_id" "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    "$tool" subvolume set-default "$candidate_id" "$SNAPSHOT_TOP" 2>&1 | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     if ((rc != 0)); then
@@ -51138,7 +51503,7 @@ rollback_snapshot()
     output="$( ( snapshot_post_switch_reconcile ) 2>&1 )"
     rc=$?
     set -e
-    printf '%s\n' "$output" | tee -a "$SESSION_LOG"
+    printf '%s\n' "$output" | session_log_tee
 
     if ((rc != 0)); then
         msg_log rollback-candidate-validation-failed
@@ -51170,7 +51535,7 @@ rollback_snapshot()
         snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" \
             || msg_log snapshot-staged-source-record-failed
     fi
-    log "ROLLBACK_RESULT=SUCCESS" | tee -a "$SESSION_LOG"
+    log "ROLLBACK_RESULT=SUCCESS" | session_log_tee
 }
 
 # ---------------------------------------------------------------------------
@@ -51500,7 +51865,7 @@ home_rollback_snapshot_target()
     # displayed and BEFORE any mutation.  A decline/expiry emits the honest
     # skipped/aborted outcome and never touches the target.
     if ! confirm_home_snapshot_rollback; then
-        log "HOME_ROLLBACK_RESULT=DECLINED" | tee -a "$SESSION_LOG"
+        log "HOME_ROLLBACK_RESULT=DECLINED" | session_log_tee
         msg_log home-rollback-declined
         return 0
     fi
@@ -51515,7 +51880,7 @@ home_rollback_snapshot_target()
 
     mount -o remount,rw "$SNAPSHOT_TOP"
     msg_log rollback-creating-candidate "$candidate_name"
-    "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    "$tool" subvolume snapshot "$snap" "$candidate_path" 2>&1 | session_log_tee
     if ! "$tool" subvolume show "$candidate_path" >/dev/null 2>&1; then
         # X13-X3 (the delete swallow, the home twin): a failed candidate
         # delete is named — the staged home candidate survives at its -new-
@@ -51673,7 +52038,7 @@ home_rollback_snapshot_target()
         snapshot_staged_source_record "${ROOT_CANONICAL:-}" "$requested" home \
             || msg_log snapshot-staged-source-record-failed
     fi
-    log "HOME_ROLLBACK_RESULT=SUCCESS" | tee -a "$SESSION_LOG"
+    log "HOME_ROLLBACK_RESULT=SUCCESS" | session_log_tee
 }
 
 # Round 146 (ITEM 2): the guarded MANUAL snapshot creation.  Creates ONE
@@ -51762,7 +52127,7 @@ create_snapshot_target()
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
-        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     ((rc == 0)) || fail "The target's snapper failed to create the manual snapshot with exit code $rc; no snapshot was created."
@@ -51837,7 +52202,7 @@ create_snapshot_host_staged()
         || fail "Could not create the snapshot directory in the store; no snapshot was created."
 
     src="$SNAPSHOT_TOP/$running"
-    if ! btrfs subvolume snapshot -r "$src" "$dest/snapshot" 2>&1 | tee -a "$SESSION_LOG"; then
+    if ! btrfs subvolume snapshot -r "$src" "$dest/snapshot" 2>&1 | session_log_tee; then
         rmdir -- "$dest" 2>/dev/null || true
         fail "The read-only btrfs snapshot of the running root failed; no snapshot was created."
     fi
@@ -51975,7 +52340,7 @@ create_snapshot_host()
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
-        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     ((rc == 0)) || fail "snapper failed to create the manual snapshot with exit code $rc on the running host; no snapshot was created."
@@ -52050,7 +52415,7 @@ create_snapshot_target_home_rides_root()
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
-        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        snapper --no-dbus -c root create --type single --description 'Boot Bitch manual snapshot' 2>&1 | repair_log_filter | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     ((rc == 0)) || fail "The target's snapper failed to create the manual snapshot with exit code $rc; no snapshot was created."
@@ -52185,7 +52550,7 @@ create_snapshot_target_home()
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
-        snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     if (( rc != 0 )); then
@@ -52274,7 +52639,7 @@ create_snapshot_host_home_staged()
         || fail "Could not create the home snapshot directory in the store; no snapshot was created."
 
     src="$SNAPSHOT_TOP/$running"
-    if ! btrfs subvolume snapshot -r "$src" "$dest/snapshot" 2>&1 | tee -a "$SESSION_LOG"; then
+    if ! btrfs subvolume snapshot -r "$src" "$dest/snapshot" 2>&1 | session_log_tee; then
         rmdir -- "$dest" 2>/dev/null || true
         fail "The read-only btrfs snapshot of the running home failed; no snapshot was created."
     fi
@@ -52402,7 +52767,7 @@ create_snapshot_host_home()
         HOME=/root \
         PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
         LC_ALL=C \
-        snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+        snapper --no-dbus -c home create --type single --description 'Boot Bitch manual home snapshot' 2>&1 | repair_log_filter | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     if (( rc != 0 )); then
@@ -52796,7 +53161,7 @@ snapshot_delete_batch()
             # unmounted store — delete the snapshot NATIVELY through the
             # scope's btrfs (the subvolume) and remove the id's metadata
             # dir (the staged create's btrfs-native twin, in reverse).
-            if scope_btrfs_subvolume_mutate delete "$store_root/.snapshots/$id/snapshot" 2>&1 | tee -a "$SESSION_LOG"; then
+            if scope_btrfs_subvolume_mutate delete "$store_root/.snapshots/$id/snapshot" 2>&1 | session_log_tee; then
                 rm -rf -- "$store_root/.snapshots/$id" 2>/dev/null || true
                 rc=0
             else
@@ -52807,7 +53172,7 @@ snapshot_delete_batch()
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \
-                snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+                snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | session_log_tee
         else
             # Round 230 (F2b): the chrooted snapper delete runs inside the
             # mount-info-isolated namespace (the recovery host's mount table
@@ -52816,7 +53181,7 @@ snapshot_delete_batch()
                 HOME=/root \
                 PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
                 LC_ALL=C \
-                snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | tee -a "$SESSION_LOG"
+                snapper --no-dbus -c "$config" delete "$id" 2>&1 | repair_log_filter | session_log_tee
         fi
         rc=${PIPESTATUS[0]}
         set -e
@@ -54302,6 +54667,13 @@ host_snapshot_rollback_plan()
             || fail "The running host has a separate /boot filesystem that is not currently mounted; refusing host rollback."
         snapshot_boot_capture_feasible /boot \
             || fail "The separate /boot capture is not feasible on this host; refusing host rollback."
+        # The never-fill-up budget (the host-plan-side proof, read-only): the
+        # capture + the per-kernel before-image requirement + the margins
+        # must fit the ACTUAL available session space — a too-small /run
+        # refuses HERE, before the user confirms, naming the numbers.
+        snapshot_rollback_session_budget /boot prove
+    else
+        snapshot_rollback_session_budget "" prove
     fi
     target_path_is_mounted_rw / \
         || fail "The running host root filesystem is read-only; refusing host rollback."
@@ -54611,14 +54983,14 @@ host_snapshot_restore_preserved_root()
     mv -- "$top/$backup_name" "$top/$root_name" || return 1
 
     if [[ "$old_default_id" =~ ^[0-9]+$ ]]; then
-        if ! btrfs subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! btrfs subvolume set-default "$old_default_id" "$top" 2>&1 | session_log_tee; then
             msg_log rollback-cannot-restore-default
             return 1
         fi
     else
         current_id="$(btrfs_subvol_id "$top/$root_name" || true)"
         if [[ -n "$current_id" ]]; then
-            if ! btrfs subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+            if ! btrfs subvolume set-default "$current_id" "$top" 2>&1 | session_log_tee; then
                 msg_log rollback-cannot-restore-default
                 return 1
             fi
@@ -54637,7 +55009,7 @@ host_snapshot_restore_preserved_root()
         return 1
     fi
     set +e
-    ( snapshot_post_switch_reconcile ) 2>&1 | tee -a "$SESSION_LOG"
+    ( snapshot_post_switch_reconcile ) 2>&1 | session_log_tee
     restore_rc=${PIPESTATUS[0]}
     set -e
     if ((restore_rc != 0)); then
@@ -54732,14 +55104,14 @@ host_snapshot_restore_preserved_root_chained()
     mv -- "$top/$backup_name" "$top/$running_staging" || return 1
 
     if [[ "$old_default_id" =~ ^[0-9]+$ ]]; then
-        if ! btrfs subvolume set-default "$old_default_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! btrfs subvolume set-default "$old_default_id" "$top" 2>&1 | session_log_tee; then
             msg_log rollback-cannot-restore-default
             return 1
         fi
     else
         current_id="$(btrfs_subvol_id "$top/$root_name" || true)"
         if [[ -n "$current_id" ]]; then
-            if ! btrfs subvolume set-default "$current_id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+            if ! btrfs subvolume set-default "$current_id" "$top" 2>&1 | session_log_tee; then
                 msg_log rollback-cannot-restore-default
                 return 1
             fi
@@ -54755,7 +55127,7 @@ host_snapshot_restore_preserved_root_chained()
         return 1
     fi
     set +e
-    ( snapshot_post_switch_reconcile ) 2>&1 | tee -a "$SESSION_LOG"
+    ( snapshot_post_switch_reconcile ) 2>&1 | session_log_tee
     restore_rc=${PIPESTATUS[0]}
     set -e
     if ((restore_rc != 0)); then
@@ -54840,17 +55212,24 @@ host_rollback_snapshot()
     # deterministic baseline the promote-step restore materializes before the
     # boot-stack reconcile.  The capture is a pure read of the live /boot; a
     # failure aborts the rollback with the running host untouched.
+    # The never-fill-up budget: the capture + the per-kernel before-image
+    # requirement are PROVEN against the actual session space and land in the
+    # bounded store BEFORE the first artifact write (the host plan proved it
+    # read-only; the sized store mount enforces it here).
     if host_snapshot_has_separate_boot; then
+        snapshot_rollback_session_budget /boot prepare
         snapshot_boot_capture /boot
+    else
+        snapshot_rollback_session_budget "" prepare
     fi
 
     # This is the exact point where the host rollback crosses from read-only
     # planning to a modifying transaction.
     TARGET_WRITE_INTENT=1
-    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | session_log_tee
 
     msg_log rollback-creating-candidate "$candidate_name"
-    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | session_log_tee
     # E11-B (the seam): the candidate validation carries the three-way
     # classification too — rc 2 is the tool-side cannot-verify, never the
     # snapshot-blamed text.
@@ -54957,7 +55336,7 @@ host_rollback_snapshot()
         fail "Unable to determine the promoted $root_name subvolume ID. Original root restoration was attempted."
     fi
     set +e
-    btrfs subvolume set-default "$candidate_id" "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    btrfs subvolume set-default "$candidate_id" "$SNAPSHOT_TOP" 2>&1 | session_log_tee
     rc=${PIPESTATUS[0]}
     set -e
     if ((rc != 0)); then
@@ -54997,7 +55376,7 @@ host_rollback_snapshot()
     output="$( ( snapshot_post_switch_reconcile ) 2>&1 )"
     rc=$?
     set -e
-    printf '%s\n' "$output" | tee -a "$SESSION_LOG"
+    printf '%s\n' "$output" | session_log_tee
 
     if ((rc != 0)); then
         msg_log host-rollback-validation-failed
@@ -55291,10 +55670,10 @@ host_home_rollback_snapshot()
     # read-only planning to a modifying transaction.
     TARGET_WRITE_INTENT=1
     repair_change_status_force snapshot-rollback-home changed
-    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | tee -a "$SESSION_LOG"
+    mount -o remount,rw "$SNAPSHOT_TOP" 2>&1 | session_log_tee
 
     msg_log rollback-creating-candidate "$candidate_name"
-    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | tee -a "$SESSION_LOG"
+    btrfs subvolume snapshot "$snap" "$candidate_path" 2>&1 | session_log_tee
     if ! btrfs subvolume show "$candidate_path" >/dev/null 2>&1; then
         # X13-X3 (the delete swallow, the host home validation twin): name a
         # failed candidate delete, never a silent -new- survivor.
@@ -55934,7 +56313,7 @@ host_snapshot_cancel_restage_recovery()
             msg_log host-rollback-cannot-determine-id
             return 1
         fi
-        if ! btrfs subvolume set-default "$id" "$top" 2>&1 | tee -a "$SESSION_LOG"; then
+        if ! btrfs subvolume set-default "$id" "$top" 2>&1 | session_log_tee; then
             msg_log host-rollback-cannot-restore-default
             return 1
         fi
@@ -55986,7 +56365,7 @@ host_snapshot_cancel_restage_recovery()
     SNAPSHOT_ROOT_NAME="$promoted_name"
     host_snapshot_mount_promoted_root_rw || return 1
     set +e
-    ( snapshot_post_switch_reconcile ) 2>&1 | tee -a "$SESSION_LOG"
+    ( snapshot_post_switch_reconcile ) 2>&1 | session_log_tee
     restore_rc=${PIPESTATUS[0]}
     set -e
     if ((restore_rc != 0)); then

@@ -238,7 +238,7 @@ for rule in \
     'assoc accesses: removed_seen +4' \
     'assoc accesses: current_by_id +3' \
     'assoc accesses: order_index +5' \
-    'assoc accesses: reasons +53' \
+    'assoc accesses: reasons +54' \
     'assoc accesses: seen +10' \
     'assoc accesses: seen_namespaces +2' \
     'assoc accesses: emitted +4' \
@@ -283,7 +283,7 @@ for rule in \
     'shim calls: legacy_lc +86' \
     'shim calls: legacy_uc +20' \
     'shim calls: legacy_ucfirst +24' \
-    'shim calls: legacy_assoc_get +53' \
+    'shim calls: legacy_assoc_get +54' \
     'shim calls: legacy_assoc_get_num +2' \
     'shim calls: legacy_assoc_keys +4' \
     'shim calls: legacy_assoc_has +2' \
