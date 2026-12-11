@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- (no unreleased changes yet)
+- Display manager: the graphical-login walk-through no longer preserves or migrates an automatic login — the switch/restore/resolve landings now CLEAR every identified automatic-login configuration on the scope (the landing manager's own `autologin-user=`/`[Autologin]`/GDM knobs and the other display managers' residue, the single-primary hygiene), each cleared surface is reported with its file and knob, a surface that cannot be safely identified is reported and left untouched (fail-closed), and the switch's confirmation plus the reboot record name the plain-login landing — the next boot shows the login screen and a working password login.
 
 ## 0.2.35 — (unreleased)
 

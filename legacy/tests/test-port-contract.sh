@@ -233,6 +233,12 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # serving-deferred collection loop, the staged-instances landing-fallback
 # loop and the pair's instance-list join replacing the alias-only shape).
 # No other audited count changed.
+# round 239 (2026-12-11, the autologin-residue clearing): the round-193
+# carry-over migration is REMOVED (the landing clears the residue instead of
+# preserving it) — the deleted write/migration machinery drops eleven
+# sed -i -E sites (12 -> 1), the sddm session-derivation array loop drops
+# one array [@] expansion (1289 -> 1288), and legacy_sed_ext 183 -> 172.
+# No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -262,12 +268,12 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1289' \
+    'array \[@\] expansions \(all forms\) +1288' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
-    'sed -i -E +12' \
+    'sed -i -E +1' \
     'sed -nE +130' \
     'sed -E +40' \
     'sort -V +23' \
@@ -292,7 +298,7 @@ for rule in \
     'shim calls: legacy_readarray +110' \
     'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
-    'shim calls: legacy_sed_ext +183' \
+    'shim calls: legacy_sed_ext +172' \
     'shim calls: legacy_sort_versions +23' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +86' \

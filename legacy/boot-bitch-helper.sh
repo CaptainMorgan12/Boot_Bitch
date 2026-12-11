@@ -20978,9 +20978,13 @@ adaptive_display_manager_repair_modern()
     # while the Ubuntu walk-through flow did — the marker was missing here.
     # The no-op restore (the links + the X11 registry proven unchanged) skips
     # the purge exactly like the walk-through's already-configured
-    # short-circuit.
+    # short-circuit.  Round 239: the landing's autologin-residue sweep joins
+    # the changed proof — a restore that cleared residue is a real change
+    # (the user's ruling: the residue the repair encounters is fixed BY the
+    # repair), never the unchanged already-correct verdict.
     if [[ "$links_before" != true || "$links_after" != true \
-        || "$x11_stale_before" == true || "$DISPLAY_MANAGER_PACKAGE_WORK" == true ]]; then
+        || "$x11_stale_before" == true || "$DISPLAY_MANAGER_PACKAGE_WORK" == true \
+        || "${DISPLAY_MANAGER_AUTOLOGIN_CLEARED:-false}" == true ]]; then
         # Round 238 (the single-truth marker): the adaptive landing stages
         # exactly like the walk-through actions — the marker reset + the
         # landing record before the purge appends the deferred shape.
@@ -20995,12 +20999,14 @@ adaptive_display_manager_repair_modern()
         # A landing on the still-serving manager proves the previous staged
         # switch was reverted; a different landing keeps the reboot marker.
         display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" \
-            "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")"
+            "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE") — the next boot shows the login screen (no automatic login)"
     fi
     # Only the offline links are proven unchanged; a preflight package install
-    # is a system change even when the links happened to be correct already.
+    # is a system change even when the links happened to be correct already,
+    # and a residue-clearing landing (round 239) is a change too.
     if [[ "$links_before" == true && "$links_after" == true \
-        && "$x11_stale_before" != true && "$DISPLAY_MANAGER_PACKAGE_WORK" != true ]]; then
+        && "$x11_stale_before" != true && "$DISPLAY_MANAGER_PACKAGE_WORK" != true \
+        && "${DISPLAY_MANAGER_AUTOLOGIN_CLEARED:-false}" != true ]]; then
         # The already-configured automated restore is the same net-zero proof
         # as the walk-through no-op: clear a stale display-switch reminder when
         # this manager is still serving the live session.
@@ -22992,6 +22998,12 @@ confirm_display_manager_switch()
     if [[ -n "$purge_set" ]]; then
         prompt_text+=" The single-primary rule: the other installed display manager(s) ($purge_set) are disabled as part of this switch (services only — no packages are removed); their running processes end at the next reboot, leaving ${to_label} the only primary."
     fi
+    # Round 239 (the user's Fedora finding — the autologin-residue class):
+    # the CONFIRM names the plain-login landing — the next boot shows the
+    # login screen, never an automatic login; any automatic-login
+    # configuration found on this scope (the landing manager's own and
+    # every other display manager's) is cleared as part of the switch.
+    prompt_text+=" The next boot lands on the ${to_label} login screen: any automatic-login configuration found on this scope is cleared as part of the switch, so the login screen prompts for the password — no automatic login."
     prompt_text+=$'\n'
     prompt_text+="Answer: type y or yes to proceed with the switch; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the current manager unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
@@ -23222,153 +23234,6 @@ display_manager_autologin_user()
         printf '%s\n' "$user"
     fi
     return 0
-}
-
-# Write the autologin equivalent for one display manager (guarded: backup +
-# fingerprint).  The known shapes: lightdm autologin-user=; gdm custom.conf /
-# gdm3 daemon.conf AutomaticLoginEnable + AutomaticLogin; sddm — the STOCK
-# /etc/sddm.conf [Autologin] section when the file exists (a conf.d-only write
-# is silently ignored there — the round-192 Sparky trap), else a new
-# /etc/sddm.conf.d/autologin.conf.  Returns 0 on success, 1 when the shape is
-# unknown (greetd/ly — the caller reports the honest note) or when the SDDM
-# Session= entry cannot be derived (the round-58 no-partial-write rule: the
-# complete config or nothing, never the User-only half-write that boots with
-# "Unable to find autologin session entry" + "Autologin failed!").
-# Round 58 (ITEM 4): derive the SDDM autologin Session= value (the .desktop
-# base name) from (1) the active logind session's Desktop property — the
-# session being migrated carries its own desktop — mapped onto the target's
-# installed session files (case-insensitive), (2) the target's exactly-one
-# installed session file.  Anything else (multiple sessions with no desktop
-# match) derives NOTHING — no autologin is written at all.
-sddm_autologin_session()
-{
-    local sess_id="" desktop="" name="" base=""
-    if (( RUNNING_HOST_MODE == 1 )) && [[ -d /run/systemd/system ]] \
-        && command -v loginctl >/dev/null 2>&1; then
-        while IFS= read -r sess_id; do
-            [[ -n "$sess_id" ]] || continue
-            desktop="$(loginctl show-session "$sess_id" -p Desktop --value 2>/dev/null || true)"
-            [[ -n "$desktop" ]] || continue
-            # The logind Desktop property carries the colon-joined multi-
-            # desktop form ("GNOME-Classic:GNOME:") — the first value names
-            # the session's desktop; the match is case-insensitive (the
-            # legacy-safe grep -Fix, never the bash-4 lowercase expansion).
-            desktop="${desktop%%:*}"
-            [[ -n "$desktop" ]] || continue
-            for name in "$TARGET_ROOT"/usr/share/wayland-sessions/*.desktop \
-                        "$TARGET_ROOT"/usr/share/xsessions/*.desktop; do
-                [[ -f "$name" ]] || continue
-                base="$(basename "$name" .desktop)"
-                if printf '%s\n' "$base" | grep -Fixq -- "$desktop"; then
-                    printf '%s\n' "$(basename "$name")"
-                    return 0
-                fi
-            done
-        done < <(loginctl list-sessions --no-legend 2>/dev/null | awk '{print $1}')
-    fi
-    local -a found=()
-    for name in "$TARGET_ROOT"/usr/share/wayland-sessions/*.desktop \
-                "$TARGET_ROOT"/usr/share/xsessions/*.desktop; do
-        [[ -f "$name" ]] || continue
-        [[ " ${found[*]} " == *" $(basename "$name") "* ]] && continue
-        found+=("$(basename "$name")")
-    done
-    (( ${#found[@]} == 1 )) && { printf '%s\n' "${found[0]}"; return 0; }
-    return 0
-}
-
-display_manager_write_autologin()
-{
-    local service="$1" user="$2" conf="" tmp="" before="" after=""
-    [[ -n "$user" ]] || return 1
-    case "$service" in
-        lightdm.service)
-            conf="$TARGET_ROOT/etc/lightdm/lightdm.conf"
-            mkdir -p -- "$(dirname -- "$conf")"
-            [[ -f "$conf" ]] && cp -a -- "$conf" "$SESSION_DIR/lightdm-autologin.conf.bak"
-            before="$(repair_file_fingerprint "$conf")"
-            if [[ -f "$conf" ]] && grep -Eq '^[[:space:]]*\[Seat:\*\]' "$conf"; then
-                if grep -Eq '^[[:space:]]*autologin-user[[:space:]]*=' "$conf"; then
-                    legacy_sed_ext -i "s|^([[:space:]]*autologin-user[[:space:]]*=).*|\1$user|" "$conf"
-                else
-                    legacy_sed_ext -i "s|^([[:space:]]*\[Seat:\*\][[:space:]]*)$|\1\nautologin-user=$user|" "$conf"
-                fi
-            else
-                printf '[Seat:*]\nautologin-user=%s\n' "$user" >> "$conf"
-            fi
-            ;;
-        gdm.service|gdm3.service)
-            conf="$TARGET_ROOT/etc/gdm/custom.conf"
-            [[ -f "$conf" ]] || conf="$TARGET_ROOT/etc/gdm3/daemon.conf"
-            mkdir -p -- "$(dirname -- "$conf")"
-            [[ -f "$conf" ]] && cp -a -- "$conf" "$SESSION_DIR/gdm-autologin.conf.bak"
-            before="$(repair_file_fingerprint "$conf")"
-            if [[ -f "$conf" ]] && grep -Eq '^[[:space:]]*\[daemon\]' "$conf"; then
-                if grep -Eq '^[[:space:]]*AutomaticLogin[[:space:]]*=' "$conf"; then
-                    legacy_sed_ext -i "s|^([[:space:]]*AutomaticLogin[[:space:]]*=).*|\1$user|" "$conf"
-                else
-                    legacy_sed_ext -i "s|^([[:space:]]*\[daemon\][[:space:]]*)$|\1\nAutomaticLogin=$user|" "$conf"
-                fi
-                grep -Eq '^[[:space:]]*AutomaticLoginEnable[[:space:]]*=' "$conf" \
-                    || legacy_sed_ext -i "s|^([[:space:]]*\[daemon\][[:space:]]*)$|\1\nAutomaticLoginEnable=True|" "$conf"
-            else
-                printf '[daemon]\nAutomaticLoginEnable=True\nAutomaticLogin=%s\n' "$user" >> "$conf"
-            fi
-            ;;
-        sddm.service)
-            # Round 58 (ITEM 4): SDDM requires BOTH the User and the Session
-            # entries.  A Session that cannot be derived honestly means NO
-            # autologin write at all (the caller reports the honest
-            # migration-unknown note) — never the partial half-write that
-            # boots with "Unable to find autologin session entry" +
-            # "Autologin failed!".
-            local session_entry=""
-            session_entry="$(sddm_autologin_session || true)"
-            if [[ -z "$session_entry" ]]; then
-                # The no-partial-write rule covers the EXISTING partial too: a
-                # pre-round-58 landing's User-only [Autologin] section (or a
-                # user-made one) is the provably-broken shape — SDDM can never
-                # use it — so the landing removes the User line(s) from any
-                # [Autologin] section that carries no Session= line (the
-                # guarded write), leaving the autologin ABSENT instead of
-                # broken.  The complete-or-absent state, never the half-write.
-                display_manager_sddm_remove_partial_autologin
-                return 1
-            fi
-            if [[ -f "$TARGET_ROOT/etc/sddm.conf" ]]; then
-                conf="$TARGET_ROOT/etc/sddm.conf"
-                cp -a -- "$conf" "$SESSION_DIR/sddm-autologin.conf.bak"
-                before="$(repair_file_fingerprint "$conf")"
-                if grep -Eq '^[[:space:]]*\[Autologin\]' "$conf"; then
-                    if grep -Eq '^[[:space:]]*User[[:space:]]*=' "$conf"; then
-                        legacy_sed_ext -i "s|^([[:space:]]*User[[:space:]]*=).*|\1$user|" "$conf"
-                    else
-                        legacy_sed_ext -i "s|^([[:space:]]*\[Autologin\][[:space:]]*)$|\1\nUser=$user|" "$conf"
-                    fi
-                    if grep -Eq '^[[:space:]]*Session[[:space:]]*=' "$conf"; then
-                        legacy_sed_ext -i "s|^([[:space:]]*Session[[:space:]]*=).*|\1$session_entry|" "$conf"
-                    else
-                        legacy_sed_ext -i "s|^([[:space:]]*User[[:space:]]*=.*)$|\1\nSession=$session_entry|" "$conf"
-                    fi
-                else
-                    printf '[Autologin]\nUser=%s\nSession=%s\n' "$user" "$session_entry" >> "$conf"
-                fi
-            else
-                conf="$TARGET_ROOT/etc/sddm.conf.d/boot-bitch-autologin.conf"
-                mkdir -p -- "$(dirname -- "$conf")"
-                before="$(repair_file_fingerprint "$conf")"
-                tmp="$conf.boot-bitch-tmp"
-                printf '[Autologin]\nUser=%s\nSession=%s\n' "$user" "$session_entry" > "$tmp"
-                install -m 0644 "$tmp" "$conf"
-                rm -f -- "$tmp"
-            fi
-            ;;
-        *)
-            return 1
-            ;;
-    esac
-    after="$(repair_file_fingerprint "$conf")"
-    [[ "$before" != "$after" ]]
 }
 
 # Round 200 (ITEM 1): remove a stale display-manager.service ALIAS symlink
@@ -23608,7 +23473,9 @@ display_manager_x11_stale_repair()
 # display_manager_install_service proves the unit exists before the dance),
 # disable the from-manager BEFORE enabling the to-manager (the round-192
 # Debian dance — enabling while the alias still points at the old manager
-# fails), repoint display-manager.service, verify, and migrate the autologin.
+# fails), repoint display-manager.service, verify, and clear the autologin
+# residue on the scope (round 239 — the landing is the plain login screen,
+# never an automatic login).
 # Offline: no manager is ever started.  Round 194 (ITEM 1): the pre-round-194
 # order refused an installable candidate outright ("no unit file in the
 # target") BEFORE the install could run; the install now happens HERE, right
@@ -23779,25 +23646,13 @@ display_manager_switch()
         fail "$from_label has no unit file ($from_service) in the target; refusing the switch."
     fi
 
-    # Migrate the autologin BEFORE the alias change so the from-manager's
-    # config is still intact while it is read.  The `|| true` is the
-    # round-201 set -e belt-and-braces on top of the probe's own clean-0
-    # contract: a nonzero return from this substitution assignment would
-    # abort the whole helper silently (the ly->X class), and "no autologin"
-    # must never cost the walk-through its session.
-    local autologin_user=""
-    autologin_user="$(display_manager_autologin_user "$from_service" || true)"
-    if [[ -n "$autologin_user" ]] \
-        && [[ "$to_service" != gdm.service && "$to_service" != gdm3.service ]]; then
-        # Round 50: the carry-over never writes the autologin into the GDM
-        # (the rig-proven broken registration class — the stale automatic
-        # login bounces the login screen); the GDM landing disables it.
-        if display_manager_write_autologin "$to_service" "$autologin_user"; then
-            msg_log dm-autologin-preserved "$autologin_user" "$to_label"
-        else
-            msg_log dm-autologin-migration-unknown "$to_label"
-        fi
-    fi
+    # Round 239 (the user's Fedora finding — the autologin-residue class):
+    # the pre-round-239 carry-over migration is GONE — the switch never
+    # preserves an automatic login.  The landing sweep below
+    # (display_manager_landing_normalize_autologin) actively CLEARS every
+    # identified automatic-login configuration on the scope (the landing
+    # DM's own and the other DMs' — the single-primary hygiene), so the
+    # next boot lands on the plain login screen.
 
     msg_log dm-walkthrough-switch "$from_label" "$to_label"
     if [[ -n "$from_instance" ]]; then
@@ -23895,7 +23750,11 @@ display_manager_switch()
     # alone.  An unresolvable ExecStart fails the switch closed.
     display_manager_x11_registry_reconcile "$unit" "$to_label"
     # Round 50: the landing normalizes the to-DM's autologin (the GDM class
-    # disabled — the rig-proven broken session registration).
+    # disabled — the rig-proven broken session registration).  Round 239:
+    # the normalization is the SCOPE-WIDE residue sweep — the landing DM's
+    # own autologin residue cleared fail-closed (the plain-login landing),
+    # every other DM's cleared too (the single-primary hygiene; the user's
+    # Fedora lightdm-crash residue class).
     display_manager_landing_normalize_autologin "$to_service"
     # Round 48 (the single-primary rule): after the chosen manager landed,
     # every OTHER installed DM is purged (disabled + stopped — services,
@@ -23911,7 +23770,7 @@ display_manager_switch()
     # A switch back to the manager still serving this session is net-zero:
     # clear the stale reminder instead of staging another reboot.
     display_manager_reboot_transition_outcome "$to_service" \
-        "the display manager switch to $to_label"
+        "the display manager switch to $to_label — the next boot shows the $to_label login screen (no automatic login)"
     msg_log dm-switch-complete "$from_label" "$to_label"
     msg_log dm-link-pass "$link"
     repair_change_status display changed
@@ -23933,48 +23792,6 @@ display_manager_switch()
     # commits them while the walk-through stays open and the menu loop
     # returns to the next prompt afterwards (the re-run never ends it).
     display_manager_walkthrough_scoped_regen
-}
-
-# Round 58 (ITEM 4): the existing-partial cleanup — remove the User= line(s)
-# from every [Autologin] section that carries no Session= line (the
-# provably-broken half-write shape: SDDM can never use it).  Guarded: the
-# backup + the fingerprint + the sed rewrite + the post-write verification.
-# A complete [Autologin] section (User AND Session) is left untouched.
-display_manager_sddm_remove_partial_autologin()
-{
-    local conf="$TARGET_ROOT/etc/sddm.conf"
-    local tmp="" before="" after="" section="" removed=false
-    [[ -f "$conf" ]] || return 0
-    cp -a -- "$conf" "$SESSION_DIR/sddm-autologin-remove.bak" 2>/dev/null || true
-    before="$(repair_file_fingerprint "$conf")"
-    tmp="$(mktemp "$conf.tmp.XXXXXX" 2>/dev/null || true)"
-    [[ -n "$tmp" ]] || return 0
-    while IFS= read -r line; do
-        line="${line%$'\r'}"
-        case "$line" in
-            '['*']')
-                section="${line#\[}"
-                section="${section%%\]*}"
-                printf '%s\n' "$line" >> "$tmp"
-                continue
-                ;;
-        esac
-        if [[ "$section" == Autologin ]] \
-            && [[ "$line" =~ ^[[:space:]]*User[[:space:]]*= ]] \
-            && ! grep -Eq '^[[:space:]]*Session[[:space:]]*=' "$conf"; then
-            removed=true
-            continue
-        fi
-        printf '%s\n' "$line" >> "$tmp"
-    done < "$conf"
-    [[ "$removed" == true ]] || { rm -f -- "$tmp"; return 0; }
-    chmod --reference="$conf" "$tmp" 2>/dev/null || chmod 0644 "$tmp"
-    mv -f -- "$tmp" "$conf"
-    after="$(repair_file_fingerprint "$conf")"
-    [[ "$before" != "$after" ]] \
-        || fail "The SDDM autologin half-write removal did not change the configuration."
-    msg_log dm-autologin-partial-removed "SDDM"
-    return 0
 }
 
 # Round 58 (ITEM 1 — the §15.8 requirement): a greetd landing brings a
@@ -24779,6 +24596,11 @@ display_manager_resolve_conflict()
     prompt_text+="Found: $DISPLAY_MANAGER_CONFLICT_LINE."$'\n'
     prompt_text+="Plan: disable the conflicting unit(s), enable ${target_label} (${target_source}) and repoint display-manager.service — offline; no display manager is started here, and no running display-manager process is stopped (the switch takes effect at the next reboot)."$'\n'
     prompt_text+="The single-primary rule: every other installed display manager is then disabled (services only — no packages are removed); their running processes end at the next reboot, leaving ${target_label} the only primary."$'\n'
+    # Round 239 (the user's Fedora finding — the autologin-residue class):
+    # the resolution CONFIRM names the plain-login landing — any
+    # automatic-login configuration found on this scope is cleared as part
+    # of the resolution.
+    prompt_text+="The next boot lands on the ${target_label} login screen (no automatic login — any automatic-login configuration found on this scope is cleared as part of the resolution)."$'\n'
     prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         repair_change_status display "unchanged|$(reason user-declined)"
@@ -24912,7 +24734,7 @@ display_manager_resolve_conflict()
         msg_log dm-staged-completion "$target_label" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
     fi
     display_manager_reboot_transition_outcome "$target_service" \
-        "the display manager restore to $target_label"
+        "the display manager restore to $target_label — the next boot shows the $target_label login screen (no automatic login)"
 
     # 4. The outcome + the at-marker scoped regeneration (the changed-restore
     # pattern; the round-196 cache-drop so the re-displayed Found block
@@ -25356,58 +25178,289 @@ display_manager_reboot_transition_outcome()
     repair_reboot_required_emit display-switch "$detail"
 }
 
-# Round 50 (the reported rig login loop): the DM landing must never leave a
-# STALE BROKEN autologin.  The rig evidence (2026-11-22): the GDM's
-# automatic login (the rig's provisioning custom.conf pair, dormant while
-# the lightdm was the DM, resurrected by the landing) opens its session, the
-# gnome-shell falls to the public X11 display and the session never
-# registers with the GDM — "Session never registered, failing" — the login
-# screen bounces on every attempt.  The A/B proof: the autologin OFF -> the
-# clean registered greeter; the autologin ON -> the failure.  The landing
-# therefore DISABLES the GDM's automatic login (the guarded offline write:
-# AutomaticLoginEnable=False + the AutomaticLogin line removed) — the
-# round-44 historical success predates the current stack's regression, and
-# the lightdm's autologin (the working class) stays untouched.  The
-# carry-over preservation below never writes the autologin into the GDM.
-display_manager_disable_autologin()
+# Round 239 (the user's Fedora finding — the autologin-residue class): the DM
+# landing must never carry a STALE automatic login.  The rig evidence
+# (2026-12-11): a leftover `autologin-user=fedora` in
+# /etc/lightdm/lightdm.conf crashed the landed LightDM at its start (the
+# pam_selinux autologin session failed, the daemon core-dumped and restarted
+# crippled, the login hung and dropped to the tty), and a leftover
+# [Autologin] User=fedora in /etc/sddm.conf auto-logged SDDM in.  The user's
+# rulings: (1) "autologin not default when switching" — the switch lands on
+# the PLAIN login screen, so the repair actively CLEARS the landing DM's
+# pre-existing autologin residue (the autologin-user= / [Autologin] / GDM
+# knobs) as part of the staged switch; (2) the residue cleanup is part of
+# the repair's staged application — the residue the repair encounters on its
+# scope is fixed BY the repair and materializes at the reboot with the rest
+# of the staged change, the scope's OTHER display managers' residue included
+# (the single-primary hygiene: a dormant DM's autologin resurrects when it
+# is landed later).  This REPLACES the round-193 carry-over migration (the
+# autologin was preserved from-manager -> to-manager) and the round-50
+# GDM-only disable: the landing never preserves, it clears.
+
+# The guarded per-file autologin-knob removal for ONE config surface of ONE
+# display manager.
+#   $1 file     — the absolute config path under TARGET_ROOT
+#   $2 kind     — lightdm | gdm | sddm (the knob vocabulary below)
+#   $3 label    — the manager label for the notes
+#   $4 landing  — 1 when the surface belongs to the LANDING DM (a refusal
+#                 then FAILS the landing: the plain-login landing cannot be
+#                 guaranteed), 0 for the other DMs (the refusal is a note
+#                 only — the single-primary purge disables those managers
+#                 anyway).
+# Knobs per kind (the same surfaces display_manager_autologin_user reads):
+#   lightdm: autologin-user= removed from any line.
+#   gdm:     AutomaticLoginEnable= rewritten to False; AutomaticLogin= removed.
+#   sddm:    User=/Session= removed ONLY inside the [Autologin] section
+#            (a User= outside that section is never touched).
+# A surface that exists but cannot be safely identified (a symbolic link to
+# an unknown target, a directory, a fifo, an unreadable/unwritable file, an
+# impossible temp file) is NEVER edited: it emits msg:dm-autologin-clear-
+# refused naming the file and the reason, and the landing flag turns the
+# refusal into a hard failure.  The guarded write: the backup into
+# SESSION_DIR, the before/after fingerprints, the temp-file filter + chmod
+# --reference + atomic mv, and the post-write absence verification.  Sets
+# DISPLAY_MANAGER_AUTOLOGIN_CLEARED=true when a file was actually rewritten.
+display_manager_clear_autologin_file()
 {
-    local service="$1" conf="" before="" after="" changed=false
-    case "$service" in
-        gdm.service|gdm3.service) ;;
-        *) return 0 ;;
-    esac
-    # Round 83c (FINDING 2): the probe list covers BOTH Debian-family GDM
-    # config layouts — /etc/gdm/custom.conf (Fedora/RHEL), /etc/gdm3/
-    # daemon.conf (the older Debian shape) AND /etc/gdm3/custom.conf (the
-    # Ubuntu 26.04 shape — the previous round's rig carried its autologin
-    # there, untouched by the GDM landing).
-    conf="$TARGET_ROOT/etc/gdm/custom.conf"
-    [[ -f "$conf" ]] || conf="$TARGET_ROOT/etc/gdm3/daemon.conf"
-    [[ -f "$conf" ]] || conf="$TARGET_ROOT/etc/gdm3/custom.conf"
-    [[ -f "$conf" ]] || return 0
-    if ! grep -Eq '^[[:space:]]*(AutomaticLoginEnable|AutomaticLogin)[[:space:]]*=' "$conf"; then
+    local file="$1" kind="$2" label="$3" landing="${4:-0}"
+    local file_display="${file#"$TARGET_ROOT"}"
+    local tmp="" before="" after="" section="" line="" knob_desc=""
+    local check_section="" check_line="" refuse_reason=""
+    local rem_login=false rem_enable=false rem_user=false rem_session=false
+    # An absent surface is the clean no-op (nothing to clear, no note).
+    if [[ ! -e "$file" && ! -L "$file" ]]; then
         return 0
     fi
-    [[ -n "${SESSION_DIR:-}" ]] && mkdir -p "$SESSION_DIR" 2>/dev/null
-    [[ -n "${SESSION_DIR:-}" ]] && cp -a -- "$conf" "$SESSION_DIR/gdm-autologin-disabled.conf.bak" 2>/dev/null || true
-    before="$(repair_file_fingerprint "$conf")"
-    legacy_sed_ext -i 's|^([[:space:]]*AutomaticLoginEnable[[:space:]]*=).*|\1False|' "$conf"
-    legacy_sed_ext -i '/^[[:space:]]*AutomaticLogin[[:space:]]*=/d' "$conf"
-    after="$(repair_file_fingerprint "$conf")"
-    [[ "$before" != "$after" ]] && changed=true
-    if [[ "$changed" == true ]]; then
-        msg_log dm-autologin-disabled "GDM"
+    if [[ -L "$file" ]]; then
+        refuse_reason="it is a symbolic link, so the configuration cannot be safely identified"
+    elif [[ ! -f "$file" ]]; then
+        refuse_reason="the path is not a regular file"
+    elif [[ ! -r "$file" || ! -w "$file" ]]; then
+        refuse_reason="the file is not readable and writable"
     fi
+    if [[ -n "$refuse_reason" ]]; then
+        msg_log dm-autologin-clear-refused "$label" "$file_display" "$refuse_reason"
+        if [[ "$landing" == 1 ]]; then
+            return 1
+        fi
+        return 0
+    fi
+    before="$(repair_file_fingerprint "$file")"
+    tmp="$(mktemp "$file.tmp.XXXXXX" 2>/dev/null || true)"
+    if [[ -z "$tmp" ]]; then
+        msg_log dm-autologin-clear-refused "$label" "$file_display" "the temporary rewrite file could not be created"
+        if [[ "$landing" == 1 ]]; then
+            return 1
+        fi
+        return 0
+    fi
+    # The line filter: section headers tracked for the sddm scope rule; the
+    # removed knobs recorded per file for the honest note.  The =~ shapes
+    # mirror the probe's own reads (display_manager_autologin_user), so a
+    # knob the probe reports is a knob the sweep clears.  The regexes carry
+    # no unquoted `(`/`|` (the bash-3.1 port rule).
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        case "$line" in
+            '['*']')
+                if [[ "$kind" == sddm ]]; then
+                    section="${line#\[}"
+                    section="${section%%\]*}"
+                fi
+                printf '%s\n' "$line" >> "$tmp"
+                continue
+                ;;
+        esac
+        case "$kind" in
+            lightdm)
+                if [[ "$line" =~ ^[[:space:]]*autologin-user[[:space:]]*= ]]; then
+                    rem_login=true
+                    continue
+                fi
+                ;;
+            gdm)
+                if [[ "$line" =~ ^[[:space:]]*AutomaticLoginEnable[[:space:]]*= ]]; then
+                    # An already-disabled value is the clean state — keep the
+                    # line byte-identical (a no-change rewrite would fail the
+                    # fingerprint verification below); any other value is
+                    # residue and becomes False.
+                    enable_val="${line#*=}"
+                    enable_val="${enable_val%"${enable_val##*[![:space:]]}"}"
+                    enable_val="${enable_val#"${enable_val%%[![:space:]]*}"}"
+                    case "$enable_val" in
+                        False|false|0)
+                            printf '%s\n' "$line" >> "$tmp"
+                            ;;
+                        *)
+                            rem_enable=true
+                            printf '%s\n' "${line%%=*}=False" >> "$tmp"
+                            ;;
+                    esac
+                    continue
+                fi
+                if [[ "$line" =~ ^[[:space:]]*AutomaticLogin[[:space:]]*= ]]; then
+                    rem_login=true
+                    continue
+                fi
+                ;;
+            sddm)
+                if [[ "$section" == Autologin ]]; then
+                    if [[ "$line" =~ ^[[:space:]]*User[[:space:]]*= ]]; then
+                        rem_user=true
+                        continue
+                    fi
+                    if [[ "$line" =~ ^[[:space:]]*Session[[:space:]]*= ]]; then
+                        rem_session=true
+                        continue
+                    fi
+                fi
+                ;;
+        esac
+        printf '%s\n' "$line" >> "$tmp"
+    done < "$file"
+    case "$kind" in
+        lightdm)
+            [[ "$rem_login" == true ]] && knob_desc="autologin-user"
+            ;;
+        gdm)
+            [[ "$rem_enable" == true ]] && knob_desc+="${knob_desc:+, }AutomaticLoginEnable=False"
+            [[ "$rem_login" == true ]] && knob_desc+="${knob_desc:+, }AutomaticLogin removed"
+            ;;
+        sddm)
+            [[ "$rem_user" == true ]] && knob_desc+="${knob_desc:+, }User"
+            [[ "$rem_session" == true ]] && knob_desc+="${knob_desc:+, }Session"
+            ;;
+    esac
+    if [[ -z "$knob_desc" ]]; then
+        rm -f -- "$tmp"
+        return 0
+    fi
+    # A file we filtered but could not replace is never half-edited: the
+    # atomic mv keeps the old content intact on failure.
+    [[ -n "${SESSION_DIR:-}" ]] && mkdir -p "$SESSION_DIR" 2>/dev/null
+    [[ -n "${SESSION_DIR:-}" ]] \
+        && cp -a -- "$file" "$SESSION_DIR/${kind}-$(basename -- "$file").autologin-clear.bak" 2>/dev/null \
+        || true
+    chmod --reference="$file" "$tmp" 2>/dev/null || chmod 0644 "$tmp"
+    if ! mv -f -- "$tmp" "$file"; then
+        rm -f -- "$tmp"
+        msg_log dm-autologin-clear-refused "$label" "$file_display" "the rewritten file could not replace the original"
+        if [[ "$landing" == 1 ]]; then
+            return 1
+        fi
+        return 0
+    fi
+    after="$(repair_file_fingerprint "$file")"
+    if [[ "$before" == "$after" ]]; then
+        fail "The $label automatic-login residue removal did not change $file_display."
+    fi
+    # The post-write verification: the cleared knobs must be provably gone
+    # (the absence shapes match the probe's own reads).
+    case "$kind" in
+        lightdm)
+            grep -Eq '^[[:space:]]*autologin-user[[:space:]]*=' "$file" \
+                && fail "The autologin-user entry survived the residue removal in $file_display."
+            ;;
+        gdm)
+            grep -Eq '^[[:space:]]*AutomaticLogin[[:space:]]*=' "$file" \
+                && fail "The AutomaticLogin entry survived the residue removal in $file_display."
+            grep -Eq '^[[:space:]]*AutomaticLoginEnable[[:space:]]*=(True|true|1)[[:space:]]*$' "$file" \
+                && fail "AutomaticLoginEnable stayed enabled after the residue removal in $file_display."
+            ;;
+        sddm)
+            # The section-scoped re-read: a User=/Session= line inside
+            # [Autologin] must be gone.
+            while IFS= read -r check_line; do
+                check_line="${check_line%$'\r'}"
+                case "$check_line" in
+                    '['*']')
+                        check_section="${check_line#\[}"
+                        check_section="${check_section%%\]*}"
+                        continue
+                        ;;
+                esac
+                if [[ "$check_section" == Autologin ]]; then
+                    if [[ "$check_line" =~ ^[[:space:]]*User[[:space:]]*= ]] \
+                        || [[ "$check_line" =~ ^[[:space:]]*Session[[:space:]]*= ]]; then
+                        fail "The [Autologin] entry survived the residue removal in $file_display."
+                    fi
+                fi
+            done < "$file"
+            ;;
+    esac
+    DISPLAY_MANAGER_AUTOLOGIN_CLEARED=true
+    msg_log dm-autologin-cleared "$label" "$file_display" "$knob_desc"
     return 0
 }
 
-# The round-50 landing hook: normalize the to-DM's autologin (the GDM class
-# disabled — the rig-proven broken shape); the non-GDM landings keep their
-# autologin (the lightdm class stays working).
+# Round 239: clear ONE display manager's autologin residue across every
+# known config surface of that manager (the lightdm.conf + conf.d, the
+# sddm.conf + conf.d, the gdm/gdm3 custom.conf + daemon.conf layouts).
+# landing=1 fails on an unsafe surface (return 1); landing=0 reports the
+# refusal as a note and continues.  greetd/ly have no known autologin
+# config shape — nothing to clear, no note.
+display_manager_clear_autologin_residue()
+{
+    local service="$1" landing="${2:-0}" label="" file=""
+    label="$(display_manager_label_for_service "$service")"
+    case "$service" in
+        lightdm.service)
+            if ! display_manager_clear_autologin_file "$TARGET_ROOT/etc/lightdm/lightdm.conf" lightdm "$label" "$landing"; then
+                return 1
+            fi
+            for file in "$TARGET_ROOT"/etc/lightdm/lightdm.conf.d/*.conf; do
+                [[ -e "$file" || -L "$file" ]] || continue
+                if ! display_manager_clear_autologin_file "$file" lightdm "$label" "$landing"; then
+                    return 1
+                fi
+            done
+            ;;
+        gdm.service|gdm3.service)
+            for file in "$TARGET_ROOT/etc/gdm/custom.conf" "$TARGET_ROOT/etc/gdm3/daemon.conf" "$TARGET_ROOT/etc/gdm3/custom.conf"; do
+                if ! display_manager_clear_autologin_file "$file" gdm "$label" "$landing"; then
+                    return 1
+                fi
+            done
+            ;;
+        sddm.service)
+            if ! display_manager_clear_autologin_file "$TARGET_ROOT/etc/sddm.conf" sddm "$label" "$landing"; then
+                return 1
+            fi
+            for file in "$TARGET_ROOT"/etc/sddm.conf.d/*.conf; do
+                [[ -e "$file" || -L "$file" ]] || continue
+                if ! display_manager_clear_autologin_file "$file" sddm "$label" "$landing"; then
+                    return 1
+                fi
+            done
+            ;;
+        *) return 0 ;;
+    esac
+    return 0
+}
+
+# The round-50 landing hook, extended by round 239 to the SCOPE-WIDE
+# autologin-residue sweep: the landing DM's own residue is cleared
+# fail-closed (an unsafe surface fails the landing — the plain-login
+# landing must be guaranteed), and per the single-primary hygiene the
+# scope's OTHER display managers' residue is cleared with a note-only
+# refusal (a dormant DM's autologin resurrects when it is landed later —
+# the user's Fedora lightdm-crash residue class).
 display_manager_landing_normalize_autologin()
 {
-    local service="$1"
-    display_manager_disable_autologin "$service"
+    local service="${1:-}" svc=""
+    [[ -n "$service" ]] || return 0
+    if ! display_manager_clear_autologin_residue "$service" 1; then
+        fail "$(display_manager_label_for_service "$service")'s automatic-login configuration could not be safely cleared; the plain-login landing cannot be guaranteed."
+    fi
+    for svc in sddm.service gdm.service gdm3.service lightdm.service greetd.service ly.service; do
+        [[ "$svc" == "$service" ]] && continue
+        if [[ "$service" == gdm.service || "$service" == gdm3.service ]] \
+            && [[ "$svc" == gdm.service || "$svc" == gdm3.service ]]; then
+            continue
+        fi
+        display_manager_clear_autologin_residue "$svc" 0 || true
+    done
+    return 0
 }
 
 # Round 50 (the last-successful-login marker — the user's requirement): the
@@ -25762,6 +25815,10 @@ display_manager_restore_default()
             local restore_prompt=""
             restore_prompt="Restore the vendor default graphical login manager (${default_label})?"$'\n'
             restore_prompt+="This REPLACES the configured and currently used display manager (${current_label}): its unit is disabled offline, ${default_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). No display-manager process is stopped here; the next boot runs ${default_label} as the only primary."$'\n'
+            # Round 239 (the autologin-residue class): the CONFIRM names the
+            # plain-login landing — any automatic-login configuration found
+            # on this scope is cleared as part of the restore.
+            restore_prompt+="The next boot lands on the ${default_label} login screen (no automatic login — any automatic-login configuration found on this scope is cleared as part of the restore)."$'\n'
             restore_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current manager unchanged."
             if ! helper_menu_prompt "$restore_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
                 repair_change_status display "unchanged|$(reason user-declined)"
@@ -25795,7 +25852,7 @@ display_manager_restore_default()
             msg_log dm-staged-completion "$(display_manager_label_for_service "$default_service")" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
         fi
         display_manager_reboot_transition_outcome "$default_service" \
-            "the display manager restore to $(display_manager_label_for_service "$default_service")"
+            "the display manager restore to $(display_manager_label_for_service "$default_service") — the next boot shows the login screen (no automatic login)"
         repair_change_status display changed
         # Round 201: the explicit per-action outcome — the user reads the
         # restore result in THIS terminal at the marker, never from the
@@ -25835,6 +25892,9 @@ display_manager_restore_default()
         local fallback_prompt=""
         fallback_prompt="Restore the configured graphical login manager (${current_label})?"$'\n'
         fallback_prompt+="The vendor default cannot be derived from the installed package evidence, so the restore falls back to the configured manager. This REPLACES the in-use display-manager configuration: ${current_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). No display-manager process is stopped here; the next boot runs ${current_label} as the only primary."$'\n'
+        # Round 239 (the autologin-residue class): the fallback CONFIRM names
+        # the plain-login landing too.
+        fallback_prompt+="The next boot lands on the ${current_label} login screen (no automatic login — any automatic-login configuration found on this scope is cleared as part of the restore)."$'\n'
         fallback_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
         if ! helper_menu_prompt "$fallback_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
             repair_change_status display "unchanged|$(reason user-declined)"

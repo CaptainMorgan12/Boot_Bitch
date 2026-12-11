@@ -3973,8 +3973,13 @@ const MsgSpec kMsgSpecs[] = {
     { "display-console-syntax-check", QT_TRANSLATE_NOOP("MainWindow", "Check the edited /etc/default/grub shell syntax") },
     { "dm-active-overrides-configured", QT_TRANSLATE_NOOP("MainWindow", "The running host's active display manager is %1; the display-manager.service alias still points to %2, so the evidence follows the active manager.") },
     { "dm-already-configured", QT_TRANSLATE_NOOP("MainWindow", "%1 is already the configured display manager; nothing to change.") },
-    { "dm-autologin-migration-unknown", QT_TRANSLATE_NOOP("MainWindow", "Autologin migration for %1 is not supported; re-configure it manually if needed.") },
-    { "dm-autologin-preserved", QT_TRANSLATE_NOOP("MainWindow", "Autologin for %1 was migrated into the %2 configuration.") },
+    // Round 239 (the user's Fedora finding — the autologin-residue class):
+    // the DM landing clears every identified automatic-login configuration
+    // on the scope (the landing DM's own and the other DMs'); each cleared
+    // surface is named (file + knob), and a surface that cannot be safely
+    // identified is reported and left untouched (fail-closed).
+    { "dm-autologin-cleared", QT_TRANSLATE_NOOP("MainWindow", "Cleared the %1 automatic-login configuration in %2 (%3).") },
+    { "dm-autologin-clear-refused", QT_TRANSLATE_NOOP("MainWindow", "The %1 automatic-login configuration in %2 was not changed (%3); it could not be safely identified.") },
     { "dm-configured-offline", QT_TRANSLATE_NOOP("MainWindow", "%1 was configured offline only; Boot Bitch intentionally did not start a graphical session.") },
     { "dm-debconf-preseed", QT_TRANSLATE_NOOP("MainWindow", "Pre-seeded the target's debconf default display manager: %1.") },
     { "dm-configured-offline-chroot", QT_TRANSLATE_NOOP("MainWindow", "%1 was configured offline only; Boot Bitch intentionally did not start a graphical session inside the chroot.") },
@@ -4022,9 +4027,6 @@ const MsgSpec kMsgSpecs[] = {
     { "dm-purge-complete", QT_TRANSLATE_NOOP("MainWindow", "Single-primary rule applied: %1 is the only primary display manager.") },
     { "dm-purge-session-deferred", QT_TRANSLATE_NOOP("MainWindow", "%1 serves this live session — its stop is deferred to the reboot; the session survives the repair.") },
     { "dm-conflict-session-deferred", QT_TRANSLATE_NOOP("MainWindow", "%1 serves this live session — it is not stopped here; the stop happens at the next reboot.") },
-    { "dm-autologin-disabled", QT_TRANSLATE_NOOP("MainWindow", "Disabled the %1 automatic login (the stale automatic login breaks the session registration on this machine).") },
-    // Round 58 (ITEM 4): the SDDM no-partial-write cleanup message.
-    { "dm-autologin-partial-removed", QT_TRANSLATE_NOOP("MainWindow", "Removed the incomplete %1 automatic-login entry (the user entry without a session entry); no automatic login was left behind.") },
     // Round 58 (ITEM 1 — the greetd landing): the greeter install/config
     // outcomes (the switch/restore bring the graphical login screen).
     { "dm-greetd-greeter-install-plan", QT_TRANSLATE_NOOP("MainWindow", "Installing the wlgreet graphical greeter (the greetd login screen).") },

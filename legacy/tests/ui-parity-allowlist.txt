@@ -2721,8 +2721,12 @@ The running host's active display manager is %1; the display-manager.service ali
 # ported helper's msg lines verbatim); the reason + session strings are
 # [feature]/[status] — the legacy GUI keeps its own automated
 # display-manager stage (round-104 D2 family: no new legacy affordances). ---
-Autologin for %1 was migrated into the %2 configuration.
-Autologin migration for %1 is not supported; re-configure it manually if needed.
+# --- Round 239 (the user's Fedora finding — the autologin residue): the
+# landing clears the autologin residue instead of migrating it; the
+# dm-autologin-cleared / dm-autologin-clear-refused keys replace the
+# round-193 preserved/migration keys and the round-50/58 GDM/SDDM ones. ---
+Cleared the %1 automatic-login configuration in %2 (%3).
+The %1 automatic-login configuration in %2 was not changed (%3); it could not be safely identified.
 Installing the missing %1 display manager before the switch.
 No vendor default display manager could be derived from installed package evidence; restoring the configured manager %1.
 Pre-seeded the target's debconf default display manager: %1.
@@ -3159,7 +3163,6 @@ Single-primary rule applied: %1 is the only primary display manager.
 # (the round-104 D2 family).
 %1 serves this live session — its stop is deferred to the reboot; the session survives the repair.
 %1 serves this live session — it is not stopped here; the stop happens at the next reboot.
-Disabled the %1 automatic login (the stale automatic login breaks the session registration on this machine).
 # Round 52: the staged display-manager completion — the modern GUI's popup
 # strings (the legacy GUI renders the helper transcript and has no staged
 # popup; the round-104 D2 family evaluation).
@@ -3178,7 +3181,6 @@ The switch to %1 is applied: %2 is disabled and keeps serving the current sessio
 Added the greeter user %1 to the device-access groups (video, input, render) the graphical greeter requires.
 Install the wlgreet graphical greeter
 Installing the wlgreet graphical greeter (the greetd login screen).
-Removed the incomplete %1 automatic-login entry (the user entry without a session entry); no automatic login was left behind.
 Target capability evidence refreshed from the cached target diagnostics.
 The greetd graphical greeter is already configured (%1); nothing was changed.
 The wlgreet graphical greeter is installed and configured; greetd shows the graphical login screen at the next login/reboot.

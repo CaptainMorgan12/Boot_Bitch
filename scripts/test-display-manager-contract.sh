@@ -777,28 +777,178 @@ fi
         || { echo "FAIL: the marker suppressed with the landing no longer configured (got '${pair//$'\t'/,}')" >&2; exit 1; }
 )
 
-# FINDING 2 — the Ubuntu /etc/gdm3/custom.conf autologin path: a GDM landing
-# disables the autologin in EVERY GDM config layout, the Ubuntu custom.conf
-# included (AutomaticLoginEnable -> False + the AutomaticLogin line removed).
+# FINDING 2 (round 239 re-pin — the autologin-residue clearing): a GDM
+# landing CLEARS the automatic-login residue in EVERY GDM config layout, the
+# Ubuntu /etc/gdm3/custom.conf included (AutomaticLoginEnable -> False + the
+# AutomaticLogin line removed), and reports each cleared surface with the
+# file + the knob (msg:dm-autologin-cleared).
 (
     source <(sed '/^main "\$@"/d' "$HELPER")
     trap - EXIT INT TERM HUP
     al_root="$(mktemp -d)"
     trap 'rm -rf -- "$al_root"' EXIT
     SESSION_DIR="$al_root/session"; mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
     mkdir -p "$al_root/etc/gdm3"
     printf '[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=ubuntu\nWaylandEnable=true\n' \
         > "$al_root/etc/gdm3/custom.conf"
     TARGET_ROOT="$al_root"
     RUNNING_HOST_MODE=0
-    display_manager_disable_autologin gdm.service
+    display_manager_clear_autologin_residue gdm.service 1
     grep -Fxq 'AutomaticLoginEnable=False' "$al_root/etc/gdm3/custom.conf" \
         || { echo 'FAIL: the Ubuntu custom.conf autologin was not disabled' >&2; cat "$al_root/etc/gdm3/custom.conf" >&2; exit 1; }
     if grep -Fq 'AutomaticLogin=' "$al_root/etc/gdm3/custom.conf"; then
         echo 'FAIL: the Ubuntu custom.conf AutomaticLogin line survived' >&2
         exit 1
     fi
+    grep -Fq 'msg:dm-autologin-cleared|param:GDM|param:/etc/gdm3/custom.conf' "$SESSION_LOG" \
+        || { echo 'FAIL: the cleared GDM residue was not reported with its file' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+    [[ "$DISPLAY_MANAGER_AUTOLOGIN_CLEARED" == true ]] \
+        || { echo 'FAIL: the residue clearing did not set the changed-landing flag' >&2; exit 1; }
 )
+
+# ROUND 239 — the autologin-residue clearing (the user's Fedora finding: the
+# leftover autologin-user=fedora crashed the landed LightDM; the leftover
+# [Autologin] auto-logged SDDM).  The landing CLEARS every identified
+# automatic-login configuration on the scope — the landing DM's own
+# fail-closed, the other DMs' with a note-only refusal — and each cleared
+# surface is reported (file + knob); a surface that cannot be safely
+# identified is never edited and never guessed.
+
+# The lightdm residue: the autologin-user= line is removed from BOTH the
+# main lightdm.conf and every conf.d drop-in, other seat settings stay, and
+# the two cleared files are each reported with the knob name.
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    lm_root="$(mktemp -d)"
+    trap 'rm -rf -- "$lm_root"' EXIT
+    SESSION_DIR="$lm_root/session"; mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    mkdir -p "$lm_root/etc/lightdm/lightdm.conf.d"
+    printf '[Seat:*]\nallow-guest=false\nautologin-user=fedora\ngreeter-show-manual-login=true\n' \
+        > "$lm_root/etc/lightdm/lightdm.conf"
+    printf '[Seat:*]\nautologin-user=root\n' > "$lm_root/etc/lightdm/lightdm.conf.d/10-custom.conf"
+    TARGET_ROOT="$lm_root"
+    RUNNING_HOST_MODE=0
+    display_manager_clear_autologin_residue lightdm.service 1
+    if grep -Fq 'autologin-user' "$lm_root/etc/lightdm/lightdm.conf" "$lm_root/etc/lightdm/lightdm.conf.d/10-custom.conf"; then
+        echo 'FAIL: the lightdm autologin-user residue survived' >&2
+        exit 1
+    fi
+    grep -Fxq 'allow-guest=false' "$lm_root/etc/lightdm/lightdm.conf" \
+        || { echo 'FAIL: the lightdm clearing dropped an unrelated seat setting' >&2; cat "$lm_root/etc/lightdm/lightdm.conf" >&2; exit 1; }
+    grep -Fq 'msg:dm-autologin-cleared|param:LightDM|param:/etc/lightdm/lightdm.conf|param:autologin-user' "$SESSION_LOG" \
+        || { echo 'FAIL: the main lightdm.conf clearing was not reported with file + knob' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+    grep -Fq 'msg:dm-autologin-cleared|param:LightDM|param:/etc/lightdm/lightdm.conf.d/10-custom.conf|param:autologin-user' "$SESSION_LOG" \
+        || { echo 'FAIL: the lightdm conf.d clearing was not reported' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+)
+
+# The sddm residue: the [Autologin] User= AND Session= lines are removed
+# from the STOCK /etc/sddm.conf and from the conf.d drop-ins, section-scoped
+# (a User= line OUTSIDE [Autologin] is never touched), and the report names
+# the file + the removed knobs.
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    sd_root="$(mktemp -d)"
+    trap 'rm -rf -- "$sd_root"' EXIT
+    SESSION_DIR="$sd_root/session"; mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    mkdir -p "$sd_root/etc/sddm.conf.d"
+    printf '[Autologin]\nUser=fedora\nSession=plasma\n\n[Theme]\nCurrent=breeze\n' \
+        > "$sd_root/etc/sddm.conf"
+    printf '[Users]\nMaximumUid=60000\n\n[Autologin]\nUser=root\nSession=gnome\n' \
+        > "$sd_root/etc/sddm.conf.d/10-autologin.conf"
+    TARGET_ROOT="$sd_root"
+    RUNNING_HOST_MODE=0
+    display_manager_clear_autologin_residue sddm.service 1
+    grep -Fxq '[Autologin]' "$sd_root/etc/sddm.conf" \
+        || { echo 'FAIL: the sddm clearing removed the [Autologin] section header itself' >&2; exit 1; }
+    grep -Fq 'User=' "$sd_root/etc/sddm.conf" && { echo 'FAIL: the sddm [Autologin] User survived' >&2; exit 1; }
+    grep -Fq 'Session=' "$sd_root/etc/sddm.conf" && { echo 'FAIL: the sddm [Autologin] Session survived' >&2; exit 1; }
+    grep -Fxq 'MaximumUid=60000' "$sd_root/etc/sddm.conf.d/10-autologin.conf" \
+        || { echo 'FAIL: the sddm clearing dropped a non-Autologin section line' >&2; cat "$sd_root/etc/sddm.conf.d/10-autologin.conf" >&2; exit 1; }
+    grep -Fq 'msg:dm-autologin-cleared|param:SDDM|param:/etc/sddm.conf|param:User, Session' "$SESSION_LOG" \
+        || { echo 'FAIL: the sddm.conf clearing was not reported with file + knobs' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+    grep -Fq 'msg:dm-autologin-cleared|param:SDDM|param:/etc/sddm.conf.d/10-autologin.conf|param:User, Session' "$SESSION_LOG" \
+        || { echo 'FAIL: the sddm conf.d clearing was not reported' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+)
+
+# The scope-wide landing sweep: the landing DM's residue is cleared AND the
+# OTHER installed managers' residue too (the single-primary hygiene — the
+# user's Fedora shape: the sddm residue sat dormant while lightdm was the
+# landing and the lightdm residue crashed the later lightdm landing).
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    sw_root="$(mktemp -d)"
+    trap 'rm -rf -- "$sw_root"' EXIT
+    SESSION_DIR="$sw_root/session"; mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    mkdir -p "$sw_root/etc/lightdm" "$sw_root/etc/sddm.conf.d"
+    printf '[Seat:*]\nautologin-user=fedora\n' > "$sw_root/etc/lightdm/lightdm.conf"
+    printf '[Autologin]\nUser=fedora\nSession=plasma\n' > "$sw_root/etc/sddm.conf"
+    TARGET_ROOT="$sw_root"
+    RUNNING_HOST_MODE=0
+    display_manager_landing_normalize_autologin lightdm.service
+    if grep -Fq 'autologin-user' "$sw_root/etc/lightdm/lightdm.conf"; then
+        echo 'FAIL: the landing lightdm residue survived the sweep' >&2
+        exit 1
+    fi
+    if grep -Fq 'User=' "$sw_root/etc/sddm.conf"; then
+        echo 'FAIL: the other-DM sddm residue survived the landing sweep' >&2
+        cat "$sw_root/etc/sddm.conf" >&2
+        exit 1
+    fi
+)
+
+# The fail-closed refusal: a config surface that is a SYMBOLIC LINK (an
+# unidentifiable target) is never edited — the LANDING DM's surface fails
+# the sweep (return 1), the OTHER DM's surface is a note-only refusal
+# (msg:dm-autologin-clear-refused, the file untouched, the sweep continues).
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    fc_root="$(mktemp -d)"
+    trap 'rm -rf -- "$fc_root"' EXIT
+    SESSION_DIR="$fc_root/session"; mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    mkdir -p "$fc_root/etc/lightdm" "$fc_root/elsewhere"
+    printf '[Seat:*]\nautologin-user=fedora\n' > "$fc_root/elsewhere/lightdm.conf"
+    ln -s /elsewhere/lightdm.conf "$fc_root/etc/lightdm/lightdm.conf"
+    TARGET_ROOT="$fc_root"
+    RUNNING_HOST_MODE=0
+    rc=0
+    display_manager_clear_autologin_residue lightdm.service 1 || rc=$?
+    [[ "$rc" == 1 ]] \
+        || { echo 'FAIL: the landing DM symlink surface did not fail closed (rc='"$rc"')' >&2; exit 1; }
+    grep -Fq 'msg:dm-autologin-clear-refused|param:LightDM|param:/etc/lightdm/lightdm.conf' "$SESSION_LOG" \
+        || { echo 'FAIL: the landing refusal was not reported' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+    grep -Fq 'autologin-user=fedora' "$fc_root/elsewhere/lightdm.conf" \
+        || { echo 'FAIL: the symlinked config content was edited' >&2; exit 1; }
+    # The note-only leg: the same symlink surface on a NON-landing DM refuses
+    # with a note and does not fail the sweep (the landing DM here is SDDM,
+    # which has no config residue at all).
+    rc=0
+    display_manager_landing_normalize_autologin sddm.service || rc=$?
+    [[ "$rc" == 0 ]] \
+        || { echo 'FAIL: a note-only foreign-surface refusal failed the whole sweep (rc='"$rc"')' >&2; exit 1; }
+    grep -Fq 'msg:dm-autologin-clear-refused|param:LightDM|param:/etc/lightdm/lightdm.conf' "$SESSION_LOG" \
+        || { echo 'FAIL: the note-only foreign-surface refusal was not reported' >&2; cat "$SESSION_LOG" >&2; exit 1; }
+)
+
+# The pre-round-239 migration machinery is gone: the switch never preserves
+# an automatic login (the user's ruling: autologin is not the default when
+# switching), and the write/migration helpers no longer exist.
+if grep -q 'display_manager_write_autologin\|dm-autologin-preserved\|dm-autologin-migration-unknown\|dm-autologin-disabled\|dm-autologin-partial-removed' "$HELPER"; then
+    echo 'FAIL: the autologin carry-over migration machinery survived the round-239 reversal' >&2
+    exit 1
+fi
+grep -q 'dm-autologin-cleared' "$HELPER" \
+    || { echo 'FAIL: the dm-autologin-cleared reporting note is missing' >&2; exit 1; }
+grep -q 'dm-autologin-clear-refused' "$HELPER" \
+    || { echo 'FAIL: the dm-autologin-clear-refused fail-closed note is missing' >&2; exit 1; }
 
 # FINDING 5 — the candidate canonicalization: the gdm3 alias member of the
 # restore target (gdm) is never a separate switch candidate (the §15.6
