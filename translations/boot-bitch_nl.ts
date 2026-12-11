@@ -15697,7 +15697,7 @@ Ga alleen door als u van plan bent om de klaargezette terugrol te vervangen.</tr
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Home snapshot verwijdering is mislukt: %1 de verwijdering niet voltooid.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

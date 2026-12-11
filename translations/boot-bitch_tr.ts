@@ -15697,7 +15697,7 @@ Yalnızca hazırlanan geri alımı değiştirmek istiyorsanız devam edin.</tran
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Home snapshot deletion başarısız oldu: %1 - deletion tamamlanmadı.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

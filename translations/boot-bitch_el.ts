@@ -15697,7 +15697,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Η διαγραφή στιγμιότυπου Home απέτυχε: %1 — η διαγραφή δεν ολοκληρώθηκε.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

@@ -15697,7 +15697,7 @@ Jatka vain, jos aiot korvata valmistellun palautuksen.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Kotikuvan poisto epäonnistui: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

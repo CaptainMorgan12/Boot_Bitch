@@ -15695,7 +15695,7 @@ Fortsæt kun, hvis du agter at erstatte den klargjorte rollback.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hjem snapshot sletning mislykkedes: %1 - sletningen ikke fuldført.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

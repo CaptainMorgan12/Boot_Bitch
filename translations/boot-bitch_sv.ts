@@ -15697,7 +15697,7 @@ Fortsätt bara om du tänker ersätta den förberedda återställningen.</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Hem ögonblicksbild radering misslyckades: %1 - raderingen slutfördes inte.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

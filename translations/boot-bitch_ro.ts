@@ -15697,7 +15697,7 @@ Continuați numai dacă intenționați să înlocuiți rollback-ul pregătit.</t
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Deleția instantanee /home a eșuat: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

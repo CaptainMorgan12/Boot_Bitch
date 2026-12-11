@@ -15748,7 +15748,7 @@ Fahren Sie nur fort, wenn Sie das bereitgestellte Rollback ersetzen möchten.</t
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Home Snapshot Löschung fehlgeschlagen: %1 — die Löschung nicht abgeschlossen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

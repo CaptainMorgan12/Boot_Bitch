@@ -15695,7 +15695,7 @@ Pokračujte pouze, pokud máte v úmyslu nahradit připravený rollback.</transl
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Vymazání domácího snímku selhalo: %1 - výmaz nebyl dokončen.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

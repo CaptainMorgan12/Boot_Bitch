@@ -3468,6 +3468,12 @@ Home snapshot deletion complete: %1\n\n%2
 # [feature]
 Home snapshot deletion partially completed: %1\n\n%2
 # [feature]
+# (2026-12-10 W2): the leftover home-snapshot-deletion FAILED wording — the
+# home twin of the round-220 snapshot-deletion-failed entry; the same
+# modern-only snapshot-deletion chrome class (the legacy GUI has no /home
+# snapshot-deletion surface — Etch has no Btrfs/snapper).
+Home snapshot deletion failed: %1 — the deletion did not complete.
+# [feature]
 Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.
 # [feature]
 Home snapshot rollback has unknown capability evidence.

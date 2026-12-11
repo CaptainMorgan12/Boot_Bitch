@@ -15697,7 +15697,7 @@ Continue only if you intend to replace the staged rollback.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>홈 스냅샷 삭제 실패: %1 — 삭제가 완료되지 않았습니다.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

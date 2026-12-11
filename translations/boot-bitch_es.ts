@@ -15748,7 +15748,7 @@ Continúe solo si tiene la intención de reemplazar el rollback preparado.</tran
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>La eliminación de instantáneas /home falló: %1 — la eliminación no terminó.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

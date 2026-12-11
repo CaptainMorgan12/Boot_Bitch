@@ -15697,7 +15697,7 @@ Csak akkor folytassa, ha le akarja cserélni a beállított visszagördítést.<
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>Az otthoni pillanatfelvétel törlése nem sikerült: %1 - a törlés nem fejeződött be.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>

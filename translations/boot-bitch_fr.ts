@@ -15748,7 +15748,7 @@ Continuez seulement si vous avez l&apos;intention de remplacer le retour prépar
     <message>
         <location filename="../src/MainWindow.cpp" line="24500"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
-        <translation type="unfinished"></translation>
+        <translation>La suppression de l&apos;instantané de la maison a échoué : %1 — la suppression n&apos;a pas été terminée.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24560"/>
