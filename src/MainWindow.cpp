@@ -9563,14 +9563,61 @@ void MainWindow::endBusyOperation(const QString &label)
     updateBusyIndicator();
 }
 
+bool MainWindow::asyncActivityPending() const
+{
+    return m_privilegedOperationActive
+        || m_diagnosticsRunInProgress
+        || m_evidenceRefreshInProgress
+        || m_evidenceRefreshPending
+        || m_evidenceRefreshGatePending
+        || m_scopeChangeRefreshPending
+        || (m_evidenceRefreshTimer && m_evidenceRefreshTimer->isActive())
+        || m_runAllDiagnosticsQueued
+        || m_bootEntriesRefreshInFlight
+        || m_bootEntriesRefreshPending
+        || (m_bootEntriesRefreshTimer && m_bootEntriesRefreshTimer->isActive())
+        || m_snapshotInventoryInFlight
+        || m_snapshotPreloadDeferred
+        || m_snapshotPreloadScheduled
+        || m_snapshotReconciliationPending
+        || (m_snapshotAutoInspectTimer && m_snapshotAutoInspectTimer->isActive())
+        || m_fullRepairPlanInProgress
+        || m_filesystemRepairFlowActive
+        || m_unlockDeferralStarted.isValid()
+        || m_repairCompletionRegenPending;
+}
+
 void MainWindow::updateBusyIndicator()
 {
     if (!m_busyIndicator) {
         return;
     }
 
-    const bool busy = !m_activeBusyOperations.isEmpty();
-    const QString label = busy ? m_activeBusyOperations.constLast() : QString();
+    // The indicator's active state derives from the shared async-activity
+    // predicate: the reference-counted busy list (the label source) OR any
+    // pending activity form the predicate tracks (the gate's busy state, a
+    // quiet chain leg, a latched pending flag, an armed timer, a waiting
+    // loop).  The two can never disagree in the direction that matters: no
+    // window may exist where the gate refuses requests while the indicator
+    // shows idle.
+    const bool busy = !m_activeBusyOperations.isEmpty() || asyncActivityPending();
+    // The label clause (the user's ruling): the indicator's text names the
+    // ACTUAL operation.  While the busy list names an operation its label is
+    // shown and remembered; when the predicate alone keeps the indicator on
+    // (a chain leg, a waiting loop, a pending latch), the label ROLLS with
+    // the last actual operation's existing name — the chain's own operations
+    // only, in chain order, never a synthesized leg name and never the
+    // generic background text (that string stays the tooltip/accessibility
+    // default only).  A busy indicator with no operation name is impossible
+    // because every chain starts from a named operation or a named
+    // preparation.
+    QString label;
+    if (busy && !m_activeBusyOperations.isEmpty()) {
+        label = m_activeBusyOperations.constLast();
+        m_lastActivityLabel = label;
+    } else if (busy) {
+        label = m_lastActivityLabel;
+    }
     // The high-level progress-detail label is the sole operation indicator
     // while it carries a non-empty text: hide the reference-counted busy label
     // (rather than leaving it empty with its stretch slot) so exactly one
@@ -18254,6 +18301,10 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
             // (the decline it would produce is exactly the failure popup the
             // gating audit removes).
             window->updateSnapshotControls();
+            // The activity-indicator invariant: the gate flipped — the
+            // indicator re-derives from the shared predicate so it can never
+            // stay idle across a gate state change.
+            window->updateBusyIndicator();
         }
         ~GateGuard()
         {
@@ -18292,6 +18343,10 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
     // next event-loop turn can deliver a click) and re-enable when
     // GateGuard::release() clears the gate at the request end.
     updateSnapshotControls();
+    // The activity-indicator invariant: the gate was just claimed — the
+    // indicator re-derives from the shared predicate immediately (a quiet
+    // background request also counts as activity).
+    updateBusyIndicator();
 
     // Immediate feedback: the busy indicator state set above only paints on
     // the next event-loop turn. Flush the paint now — before the potentially
@@ -19135,6 +19190,12 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                     && !repairSuccessTerminalKeys.isEmpty()
                     && (terminalHookOnProvenNoOp
                         || !invalidatingRepairToolKeys(repairSuccessTerminalKeys, captured).isEmpty())) {
+                    // The completion chain (the scoped invalidation + the
+                    // coalesced regeneration) is armed NOW, before the gate
+                    // releases: the latch keeps the indicator continuous
+                    // across the deferred-hook turn (no idle tick between the
+                    // finishing request and its regeneration).
+                    m_repairCompletionRegenPending = true;
                     gate.release();
                     terminalReaderYielded = true;
                     const QString terminalTranscript = captured;
@@ -19149,6 +19210,11 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                            && !repairSuccessTerminalKeys.isEmpty()
                            && (repairSuccessTerminalKeys.contains(QStringLiteral("host-default"))
                                || !explicitlyChangedRepairToolKeys(captured).isEmpty())) {
+                    // The failure completion chain is armed NOW, before the
+                    // gate releases (the roll-over continuity clause — no
+                    // idle tick before the scoped invalidation dispatch).
+                    m_repairCompletionRegenPending = true;
+                    gate.release();
                     // Round 194 (ITEM 3): the FAILURE marker terminal — the
                     // round-188 pattern applied to the failed request's DONE
                     // record: when the transcript explicitly reports a
@@ -19194,6 +19260,9 @@ QString MainWindow::runPrivilegedRequest(const QString &title,
                     // cancel marker instead of waiting for the popup close.
                     // A cancel whose transcript reports no change keeps the
                     // pre-round-119 gate lifetime and invalidates NOTHING.
+                    // The cancel completion chain is armed NOW, before the
+                    // gate releases (the roll-over continuity clause).
+                    m_repairCompletionRegenPending = true;
                     gate.release();
                     terminalReaderYielded = true;
                     const QString cancelTerminalTranscript = captured;
@@ -20799,6 +20868,8 @@ void MainWindow::scheduleSnapshotPreload()
         // Round 232 (the snapshot-tab button gating): the deferred preload is a
         // pending chain leg — keep the action buttons disabled through it.
         updateSnapshotControls();
+        // The activity-indicator invariant: the latched deferral is activity.
+        updateBusyIndicator();
         return;
     }
     if (m_snapshotPreloadScheduled) {
@@ -20808,11 +20879,15 @@ void MainWindow::scheduleSnapshotPreload()
         return;
     }
     m_snapshotPreloadScheduled = true;
+    // The activity-indicator invariant: the scheduled preload (a waiting
+    // loop until the zero-delay dispatch) is activity.
+    updateBusyIndicator();
     if (m_snapshotDetails && m_snapshotTable->rowCount() == 0) {
         m_snapshotDetails->setPlainText(tr("Loading Btrfs snapshots in the background…"));
     }
     QTimer::singleShot(0, this, [this] {
         m_snapshotPreloadScheduled = false;
+        updateBusyIndicator();
         // Round 22: a previously deferred (gate-held) manual snapshot load is
         // now being resolved — whatever this pass decides (load,
         // not-applicable, or nothing to do) ends the armed queued state.
@@ -20978,6 +21053,15 @@ void MainWindow::loadSnapshots(bool background)
     const QString requestComponentPath = snapshotComponentPath();
     const QString helperCommand = snapshotHelperCommand();
     bool succeeded = false;
+    // The snapshot reconciliation request (the create/delete completions'
+    // latch) is SATISFIED the moment its authoritative inventory reload
+    // actually dispatches here — consume it so a completion whose scoped
+    // regeneration already ran at the DONE record (before the latch was
+    // set) can never leave it pending forever (the stuck blank-label busy
+    // indicator the user reported).  The regen-completion consumer
+    // (runDiagnosticSections' btrfs-commit hook) stays as the early path;
+    // this clear is the guaranteed drain every set is paired with.
+    m_snapshotReconciliationPending = false;
     m_snapshotInventoryInFlight = true;
     m_snapshotRequestScopeKey = requestScopeKey;
     // Round 232 (the snapshot-tab button gating): the inventory reload is now
@@ -20986,6 +21070,10 @@ void MainWindow::loadSnapshots(bool background)
     // click can race the reload's gate claim.  The completion branches below
     // re-enable them.
     updateSnapshotControls();
+    // The activity-indicator invariant: the reload chain leg is activity —
+    // the indicator follows even though the quiet background load never
+    // claims the busy label.
+    updateBusyIndicator();
     appendLog(hostScope
                   ? tr("Loading running-host Btrfs snapshots read-only for %1 (%2).")
                         .arg(requestTargetPath, requestComponentPath)
@@ -21009,6 +21097,10 @@ void MainWindow::loadSnapshots(bool background)
     // satisfied.
     m_snapshotInventoryInFlight = false;
     m_snapshotRequestScopeKey.clear();
+    // The activity-indicator invariant: the reload leg ended — re-derive
+    // (the staged-state probe that follows claims the gate on the next
+    // turn; the indicator stays on through it).
+    updateBusyIndicator();
     // Round 31 (TUXEDO post-diagnostics race): one chain piece has resolved.
     // Re-evaluate the repair gates now — the rest of this function runs
     // synchronously (no event-loop turn before it returns), so a click can
@@ -21249,6 +21341,24 @@ void MainWindow::loadSnapshots(bool background)
     // F5 P1: the Home-scope details-pane state follows the (possibly
     // home-active) filter after every completed load.
     updateSnapshotScopeDetails();
+    // The details-of-latest leg (the user's "takes forever until the
+    // details of the latest snapshot show"): the pending completion
+    // auto-inspect consumes THIS reload's inventory — dispatch it inline,
+    // at the reload's completion and before the staged-state probe (or any
+    // other chain leg) claims the single-request gate, so the latest
+    // snapshot's details render the moment the inventory lands instead of
+    // serializing behind the staged-state resolve and the firmware
+    // listing.  The inspect's own readiness conditions (the scope identity
+    // and the consumed regeneration) are re-checked inside; when they are
+    // not yet satisfied the bounded poll keeps waiting.
+    if (m_snapshotAutoInspectTimer && m_snapshotAutoInspectTimer->isActive()
+        && (m_snapshotAutoInspectResolveLatestRemaining
+            || (!m_evidenceRefreshInProgress
+                && !m_scopeChangeRefreshPending
+                && !m_evidenceRefreshPending
+                && !(m_evidenceRefreshTimer && m_evidenceRefreshTimer->isActive())))) {
+        runPendingSnapshotAutoInspect();
+    }
     // Round 228 (ITEM 2): the staged state must survive an app restart — the
     // target banner + Cancel are session-scoped GUI state while the staging
     // itself is on disk.  Re-resolve it through the helper's read-only
@@ -22007,11 +22117,19 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
     }
     m_snapshotAutoInspectScope = snapshotScopeIdentity();
     m_snapshotAutoInspectTicks = 0;
+    // Store the captured outcome parameters so the reload's completion can
+    // dispatch the inspect INLINE (the details-of-latest leg must not
+    // serialize behind the staged-state resolve and the firmware listing).
+    m_snapshotAutoInspectOutcomeText = outcomeText;
+    m_snapshotAutoInspectResolveLatestRemaining = resolveLatestRemaining;
+    m_snapshotAutoInspectUnresolvedNote = unresolvedNote;
+    m_snapshotAutoInspectInspectFailedNote = inspectFailedNote;
+    m_snapshotAutoInspectEmptyNote = emptyNote;
+    m_snapshotAutoInspectExpectedDescription = expectedDescription;
+    m_snapshotAutoInspectPreviousSiblingId = previousSiblingId;
     m_snapshotAutoInspectTimer = new QTimer(this);
     m_snapshotAutoInspectTimer->setInterval(50);
-    connect(m_snapshotAutoInspectTimer, &QTimer::timeout, this,
-            [this, outcomeText, resolveLatestRemaining, unresolvedNote,
-             inspectFailedNote, emptyNote, expectedDescription, previousSiblingId] {
+    connect(m_snapshotAutoInspectTimer, &QTimer::timeout, this, [this] {
         // A scope change while the reload was in flight belongs to the NEW
         // scope's pane state — drop the pending auto-inspect silently (the
         // scope change already cleared the pane).
@@ -22034,7 +22152,7 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
         // is unchanged — this only WAITS for the fresh evidence, never
         // guesses it.  The delete completion (resolveLatestRemaining) keeps
         // its exact pre-existing poll behaviour.
-        const bool regenConsumed = resolveLatestRemaining
+        const bool regenConsumed = m_snapshotAutoInspectResolveLatestRemaining
             || (!m_evidenceRefreshInProgress
                 && !m_scopeChangeRefreshPending
                 && !m_evidenceRefreshPending
@@ -22059,145 +22177,174 @@ void MainWindow::scheduleSnapshotAutoInspect(const QString &outcomeText,
                 ++m_snapshotAutoInspectTicks;
             }
             if (m_snapshotAutoInspectTicks > 200) { // 50 ms * 200 = 10 s of post-reload gate wait
+                const QString giveUpOutcome = m_snapshotAutoInspectOutcomeText;
+                const QString giveUpNote = m_snapshotAutoInspectUnresolvedNote;
                 cancelSnapshotAutoInspect();
-                m_snapshotDetails->setPlainText(outcomeText
-                    + QStringLiteral("\n\n") + unresolvedNote);
+                m_snapshotDetails->setPlainText(giveUpOutcome
+                    + QStringLiteral("\n\n") + giveUpNote);
             }
             return;
         }
-        cancelSnapshotAutoInspect();
-        // The empty store after a delete: the concise outcome + the honest
-        // "no snapshots remain" note, no inspect attempt.  Round 14b (the
-        // micro-edge fix): the check counts the VISIBLE rows — a table
-        // whose rows are ALL hidden by the active filter shows an empty
-        // list too, so it lands on the same honest empty note instead of
-        // the unresolved-id note.
-        int visibleRows = 0;
-        for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
-            if (!m_snapshotTable->isRowHidden(row)) {
-                ++visibleRows;
-            }
-        }
-        if (resolveLatestRemaining && visibleRows == 0 && !emptyNote.isEmpty()) {
-            m_snapshotDetails->setPlainText(outcomeText
-                + QStringLiteral("\n\n") + emptyNote);
-            return;
-        }
-        // Resolve the snapshot id from the reloaded inventory — the row the
-        // INSPECT renders and the list highlights is always the SAME row.
-        // The CREATE completion (resolveLatestRemaining=false) takes the
-        // newest matching "Boot Bitch manual snapshot" row (the create just
-        // succeeded, so the newest matching row IS the new snapshot).  The
-        // DELETE completion (the wave-B decision) takes the SELECTED
-        // sibling — the visible row that sat directly above the deleted
-        // range's topmost row, matched by its snapshot id in the reloaded
-        // table; with no sibling (the range started at the top, or the
-        // sibling vanished) the FIRST remaining visible row takes it — never
-        // the newest remaining row, which could differ from the selection
-        // and leave the pane rendering a different snapshot than the
-        // highlighted row.  Round 14 (item 1, the Sparky 300-vs-299
-        // finding): ONLY the VISIBLE rows count — filter-hidden rows
-        // (setRowHidden hides without removing) must never win over the
-        // snapshot the user actually sees.  F5 B1 (P4): the expected
-        // description parameterizes the create match (the home create
-        // writes 'Boot Bitch manual home snapshot'), and the resolved row's
-        // scope tag routes the inspect — a home row is inspected through
-        // `--scope home`, never the root verb.
-        QString resolvedId;
-        QString resolvedScope;
-        int resolvedRowIndex = -1;
-        if (!resolveLatestRemaining) {
-            quint64 newest = 0;
-            for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
-                if (m_snapshotTable->isRowHidden(row)) {
-                    continue;
-                }
-                const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
-                const QTableWidgetItem *descItem = m_snapshotTable->item(row, 3);
-                if (!idItem || !descItem) {
-                    continue;
-                }
-                if (descItem->text() != expectedDescription) {
-                    continue;
-                }
-                bool numeric = false;
-                const quint64 number = idItem->data(Qt::UserRole).toString().toULongLong(&numeric);
-                if (!numeric) {
-                    continue;
-                }
-                if (number >= newest) {
-                    newest = number;
-                    resolvedId = idItem->data(Qt::UserRole).toString();
-                    resolvedScope = idItem->data(Qt::UserRole + 2).toString();
-                    resolvedRowIndex = row;
-                }
-            }
-        } else {
-            for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
-                if (m_snapshotTable->isRowHidden(row)) {
-                    continue;
-                }
-                const QTableWidgetItem *rowIdItem = m_snapshotTable->item(row, 0);
-                if (!rowIdItem
-                    || (!previousSiblingId.isEmpty()
-                        && rowIdItem->data(Qt::UserRole).toString() != previousSiblingId)) {
-                    continue;
-                }
-                resolvedRowIndex = row;
-                break;
-            }
-            if (resolvedRowIndex < 0) {
-                // No sibling match (an empty sibling id or a sibling the
-                // reload no longer carries): the first remaining visible row.
-                for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
-                    if (!m_snapshotTable->isRowHidden(row)) {
-                        resolvedRowIndex = row;
-                        break;
-                    }
-                }
-            }
-            if (resolvedRowIndex >= 0) {
-                const QTableWidgetItem *idItem = m_snapshotTable->item(resolvedRowIndex, 0);
-                if (idItem) {
-                    resolvedId = idItem->data(Qt::UserRole).toString();
-                    resolvedScope = idItem->data(Qt::UserRole + 2).toString();
-                }
-            }
-        }
-        if (resolvedId.isEmpty()) {
-            m_snapshotDetails->setPlainText(outcomeText
-                + QStringLiteral("\n\n") + unresolvedNote);
-            return;
-        }
-        // The round-12b intent: the CREATE completion selects the new
-        // snapshot's row once the reloaded inventory backs it — the row is
-        // resolved FROM the reloaded table, never faked.  The DELETE
-        // completion selects the previous sibling (the wave-B decision) —
-        // the resolved row above — so the inspect below renders the exact
-        // snapshot the list highlights (the details-vs-selection
-        // alignment).  The selection signal re-evaluates the controls;
-        // because the readiness gate above consumed the pending capability
-        // regeneration, that evaluation sees the fresh evidence and the
-        // Roll Back button lands enabled.  A miss still fails honestly
-        // above with no selection.
-        if (resolvedRowIndex >= 0) {
-            m_snapshotTable->selectRow(resolvedRowIndex);
-            m_snapshotTable->setCurrentCell(resolvedRowIndex, 0);
-            m_snapshotTable->scrollToItem(m_snapshotTable->item(resolvedRowIndex, 0));
-        }
-        // The read-only inspect through the shared verb; the pane renders
-        // the PURE details on success.  A failed or line-less inspect keeps
-        // the concise outcome + the one-line honest note.
-        bool inspectSucceeded = false;
-        const QString inspectOutput = runSnapshotInspectRequest(resolvedId, &inspectSucceeded,
-                                                                resolvedScope);
-        if (inspectSucceeded && renderSnapshotInspectDetails(inspectOutput)) {
-            return;
-        }
-        m_snapshotDetails->setPlainText(outcomeText
-            + QStringLiteral("\n\n") + inspectFailedNote);
+        runPendingSnapshotAutoInspect();
     });
     m_snapshotAutoInspectTimer->start();
+    // The activity-indicator invariant: the bounded waiting loop is
+    // activity — the indicator follows it (it holds or waits on the gate).
+    updateBusyIndicator();
+}
+
+// The satisfied branch of the completion auto-inspect, shared by the
+// bounded poll and the reload's completion hook (which dispatches the
+// inspect the moment the inventory lands, BEFORE the staged-state resolve
+// and the firmware listing claim the gate — the details-of-latest leg must
+// never serialize behind those unrelated probes).
+void MainWindow::runPendingSnapshotAutoInspect()
+{
+    // A scope change drops the pending inspect silently (the scope change
+    // already cleared the pane).
+    if (m_snapshotResultIdentity != m_snapshotAutoInspectScope
+        || snapshotScopeIdentity() != m_snapshotAutoInspectScope) {
+        cancelSnapshotAutoInspect();
+        return;
+    }
+    const QString outcomeText = m_snapshotAutoInspectOutcomeText;
+    const bool resolveLatestRemaining = m_snapshotAutoInspectResolveLatestRemaining;
+    const QString unresolvedNote = m_snapshotAutoInspectUnresolvedNote;
+    const QString inspectFailedNote = m_snapshotAutoInspectInspectFailedNote;
+    const QString emptyNote = m_snapshotAutoInspectEmptyNote;
+    const QString expectedDescription = m_snapshotAutoInspectExpectedDescription;
+    const QString previousSiblingId = m_snapshotAutoInspectPreviousSiblingId;
+    cancelSnapshotAutoInspect();
+    // The empty store after a delete: the concise outcome + the honest
+    // "no snapshots remain" note, no inspect attempt.  Round 14b (the
+    // micro-edge fix): the check counts the VISIBLE rows — a table
+    // whose rows are ALL hidden by the active filter shows an empty
+    // list too, so it lands on the same honest empty note instead of
+    // the unresolved-id note.
+    int visibleRows = 0;
+    for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+        if (!m_snapshotTable->isRowHidden(row)) {
+            ++visibleRows;
+        }
+    }
+    if (resolveLatestRemaining && visibleRows == 0 && !emptyNote.isEmpty()) {
+        m_snapshotDetails->setPlainText(outcomeText
+            + QStringLiteral("\n\n") + emptyNote);
+        return;
+    }
+    // Resolve the snapshot id from the reloaded inventory — the row the
+    // INSPECT renders and the list highlights is always the SAME row.
+    // The CREATE completion (resolveLatestRemaining=false) takes the
+    // newest matching "Boot Bitch manual snapshot" row (the create just
+    // succeeded, so the newest matching row IS the new snapshot).  The
+    // DELETE completion (the wave-B decision) takes the SELECTED
+    // sibling — the visible row that sat directly above the deleted
+    // range's topmost row, matched by its snapshot id in the reloaded
+    // table; with no sibling (the range started at the top, or the
+    // sibling vanished) the FIRST remaining visible row takes it — never
+    // the newest remaining row, which could differ from the selection
+    // and leave the pane rendering a different snapshot than the
+    // highlighted row.  Round 14 (item 1, the Sparky 300-vs-299
+    // finding): ONLY the VISIBLE rows count — filter-hidden rows
+    // (setRowHidden hides without removing) must never win over the
+    // snapshot the user actually sees.  F5 B1 (P4): the expected
+    // description parameterizes the create match (the home create
+    // writes 'Boot Bitch manual home snapshot'), and the resolved row's
+    // scope tag routes the inspect — a home row is inspected through
+    // `--scope home`, never the root verb.
+    QString resolvedId;
+    QString resolvedScope;
+    int resolvedRowIndex = -1;
+    if (!resolveLatestRemaining) {
+        quint64 newest = 0;
+        for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+            if (m_snapshotTable->isRowHidden(row)) {
+                continue;
+            }
+            const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
+            const QTableWidgetItem *descItem = m_snapshotTable->item(row, 3);
+            if (!idItem || !descItem) {
+                continue;
+            }
+            if (descItem->text() != expectedDescription) {
+                continue;
+            }
+            bool numeric = false;
+            const quint64 number = idItem->data(Qt::UserRole).toString().toULongLong(&numeric);
+            if (!numeric) {
+                continue;
+            }
+            if (number >= newest) {
+                newest = number;
+                resolvedId = idItem->data(Qt::UserRole).toString();
+                resolvedScope = idItem->data(Qt::UserRole + 2).toString();
+                resolvedRowIndex = row;
+            }
+        }
+    } else {
+        for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+            if (m_snapshotTable->isRowHidden(row)) {
+                continue;
+            }
+            const QTableWidgetItem *rowIdItem = m_snapshotTable->item(row, 0);
+            if (!rowIdItem
+                || (!previousSiblingId.isEmpty()
+                    && rowIdItem->data(Qt::UserRole).toString() != previousSiblingId)) {
+                continue;
+            }
+            resolvedRowIndex = row;
+            break;
+        }
+        if (resolvedRowIndex < 0) {
+            // No sibling match (an empty sibling id or a sibling the
+            // reload no longer carries): the first remaining visible row.
+            for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
+                if (!m_snapshotTable->isRowHidden(row)) {
+                    resolvedRowIndex = row;
+                    break;
+                }
+            }
+        }
+        if (resolvedRowIndex >= 0) {
+            const QTableWidgetItem *idItem = m_snapshotTable->item(resolvedRowIndex, 0);
+            if (idItem) {
+                resolvedId = idItem->data(Qt::UserRole).toString();
+                resolvedScope = idItem->data(Qt::UserRole + 2).toString();
+            }
+        }
+    }
+    if (resolvedId.isEmpty()) {
+        m_snapshotDetails->setPlainText(outcomeText
+            + QStringLiteral("\n\n") + unresolvedNote);
+        return;
+    }
+    // The round-12b intent: the CREATE completion selects the new
+    // snapshot's row once the reloaded inventory backs it — the row is
+    // resolved FROM the reloaded table, never faked.  The DELETE
+    // completion selects the previous sibling (the wave-B decision) —
+    // the resolved row above — so the inspect below renders the exact
+    // snapshot the list highlights (the details-vs-selection
+    // alignment).  The selection signal re-evaluates the controls;
+    // because the readiness gate above consumed the pending capability
+    // regeneration, that evaluation sees the fresh evidence and the
+    // Roll Back button lands enabled.  A miss still fails honestly
+    // above with no selection.
+    if (resolvedRowIndex >= 0) {
+        m_snapshotTable->selectRow(resolvedRowIndex);
+        m_snapshotTable->setCurrentCell(resolvedRowIndex, 0);
+        m_snapshotTable->scrollToItem(m_snapshotTable->item(resolvedRowIndex, 0));
+    }
+    // The read-only inspect through the shared verb; the pane renders
+    // the PURE details on success.  A failed or line-less inspect keeps
+    // the concise outcome + the one-line honest note.
+    bool inspectSucceeded = false;
+    const QString inspectOutput = runSnapshotInspectRequest(resolvedId, &inspectSucceeded,
+                                                            resolvedScope);
+    if (inspectSucceeded && renderSnapshotInspectDetails(inspectOutput)) {
+        return;
+    }
+    m_snapshotDetails->setPlainText(outcomeText
+        + QStringLiteral("\n\n") + inspectFailedNote);
 }
 
 void MainWindow::cancelSnapshotAutoInspect()
@@ -22209,6 +22356,9 @@ void MainWindow::cancelSnapshotAutoInspect()
     }
     m_snapshotAutoInspectScope.clear();
     m_snapshotAutoInspectTicks = 0;
+    // The activity-indicator invariant: the bounded waiting loop ended —
+    // re-derive the indicator from the shared predicate.
+    updateBusyIndicator();
 }
 
 // Round 134 (ITEM R1/R2): ends the snapshot-rollback plan popup — the ONE
@@ -25908,6 +26058,12 @@ void MainWindow::confirmAndCancelTargetRollback()
 // tear down the session record; a DECLINED outcome stays untouched.
 void MainWindow::handleTargetRollbackCancelTerminal(const QString &transcript)
 {
+    // The cancel chain's funnel: consume the continuity latch (the
+    // invalidation below schedules the coalesced regeneration; its armed
+    // timer keeps the indicator on — or the chain resolves to nothing and
+    // the indicator drains honestly).
+    m_repairCompletionRegenPending = false;
+    updateBusyIndicator();
     const bool changed = transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=SUCCESS"));
     const bool provenGone = transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))
         || transcript.contains(QStringLiteral("ROLLBACK_CANCEL_RESULT=NOT_STAGED"));
@@ -26124,6 +26280,10 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
 // reminder (never the sibling root reminder).
 void MainWindow::handleHomeRollbackCancelTerminal(const QString &transcript)
 {
+    // The home-cancel chain's funnel: consume the continuity latch (see the
+    // root-cancel twin).
+    m_repairCompletionRegenPending = false;
+    updateBusyIndicator();
     const bool changed = transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=SUCCESS"));
     const bool provenGone = transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))
         || transcript.contains(QStringLiteral("HOME_ROLLBACK_CANCEL_RESULT=NOT_STAGED"));
@@ -31314,6 +31474,13 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
                                                       LogEntryKind kind, bool failed,
                                                       const QString &reason)
 {
+    // The completion chain's invalidation funnel runs NOW: the latch that
+    // kept the indicator continuous from the DONE-record terminal is
+    // consumed — every path below either schedules the coalesced
+    // regeneration (its armed timer keeps the indicator on) or resolves to
+    // nothing (the indicator drains honestly).
+    m_repairCompletionRegenPending = false;
+    updateBusyIndicator();
     if (failed) {
         // Round 194 (ITEM 3): the failure invalidation follows the explicit
         // change evidence — the scoped set for the stages the transcript
@@ -31417,6 +31584,11 @@ void MainWindow::handleIndividualRepairFailureTerminal(const QStringList &toolKe
 // the invalidation twice.
 void MainWindow::handleHostDefaultFailureTerminal()
 {
+    // The host-default failure chain's funnel: consume the continuity latch
+    // (the coalesced regeneration below keeps the indicator on through its
+    // armed timer).
+    m_repairCompletionRegenPending = false;
+    updateBusyIndicator();
     m_repairSuccessTerminalHandled = true;
     clearHostDiagnosticCache();
     scheduleEvidenceRefresh(QStringLiteral("running-host default boot entry change failed"));
@@ -31438,6 +31610,11 @@ void MainWindow::handleIndividualRepairCancelTerminal(const QStringList &toolKey
                                                       const QString &transcript,
                                                       LogEntryKind kind)
 {
+    // The cancel completion chain's funnel: consume the continuity latch —
+    // the invalidation below either schedules the coalesced regeneration
+    // (its armed timer keeps the indicator on) or resolves to nothing.
+    m_repairCompletionRegenPending = false;
+    updateBusyIndicator();
     m_repairCancelTerminalHandled = true;
     QStringList keys;
     for (const QString &key : toolKeys) {
@@ -31671,6 +31848,10 @@ void MainWindow::invalidateHostRollbackCancelDiagnostics(bool changed)
 // decline invalidates nothing — the round-97 rule).
 void MainWindow::handleHostRollbackCancelTerminal(const QString &transcript)
 {
+    // The running-host cancel chain's funnel: consume the continuity latch
+    // (see the target-cancel twin).
+    m_repairCompletionRegenPending = false;
+    updateBusyIndicator();
     const bool changed = transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=SUCCESS"));
     const bool provenGone = transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED"))
         || transcript.contains(QStringLiteral("HOST_ROLLBACK_CANCEL_RESULT=NOT_STAGED"));
@@ -33381,6 +33562,9 @@ void MainWindow::scheduleEvidenceRefresh(const QString &reason, bool force)
             }
             m_scopeChangeRefreshPending = true;
             m_scopeChangeRefreshReason = reason;
+            // The activity-indicator invariant: a latched pending form is
+            // activity — the indicator re-derives immediately.
+            updateBusyIndicator();
         } else if (!currentDiagnosticScopeReady()) {
             // Round 22: no scope will be ready when the gate releases — the
             // armed preparation has nothing to wait for; clear it instead of
@@ -33409,6 +33593,9 @@ void MainWindow::scheduleEvidenceRefresh(const QString &reason, bool force)
                             tr("Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).").arg(localizedEvidenceRefreshReason(reason)),
                             QStringLiteral("INFO"), LogEntryKind::Diagnostic);
         }
+        // The activity-indicator invariant: the pending latch is activity —
+        // the indicator re-derives immediately.
+        updateBusyIndicator();
         // Round 22: the deferred refresh now waits for authorization.  Make
         // the visible state say exactly that instead of a bare "Preparing…"
         // that would no longer describe the real state.
@@ -33438,6 +33625,9 @@ void MainWindow::scheduleEvidenceRefresh(const QString &reason, bool force)
     // repair/invalidation (or rapid scope-switch) requests restarts the short
     // adaptive coalescing window; the callback still re-checks every guard.
     m_evidenceRefreshTimer->start(firstScopeEntry ? 0 : m_evidenceRefreshDelayMs);
+    // The activity-indicator invariant: the armed coalescing timer is
+    // activity (a waiting loop counts) — the indicator re-derives now.
+    updateBusyIndicator();
     // Round 23 (ITEM 2): the pending run now resolves the preparation as armed
     // at THIS moment.  A later re-arm (a rapid scope switch) bumps the
     // generation, so this run will leave that newer preparation untouched.
@@ -33463,6 +33653,12 @@ void MainWindow::handlePrivilegedSessionEstablished()
 
 void MainWindow::runScheduledEvidenceRefresh()
 {
+    // Belt-and-braces for the continuity latch: the regeneration dispatch is
+    // itself a named activity — any terminal chain that reached this point
+    // has its own busy arm take over from here (every set is paired with a
+    // drain: the invalidation funnels, the terminal handlers, and this
+    // dispatch).
+    m_repairCompletionRegenPending = false;
     if (m_evidenceRefreshInProgress || m_diagnosticsRunInProgress || m_privilegedOperationActive) {
         // A manual run or privileged operation currently owns the helper.
         // The 0.2.35 universal async-chain tightening: keep the refresh
@@ -33473,6 +33669,9 @@ void MainWindow::runScheduledEvidenceRefresh()
         // the deferred pass consumes it, so the log wording keeps its
         // original reason.
         m_evidenceRefreshGatePending = true;
+        // The activity-indicator invariant: the latched gate-pending form is
+        // activity — the indicator re-derives immediately.
+        updateBusyIndicator();
         return;
     }
     if (!shouldScheduleEvidenceRefresh(nullptr, m_forceScopeEvidenceRefresh)) {
@@ -33489,6 +33688,8 @@ void MainWindow::runScheduledEvidenceRefresh()
     if (!m_privilegedSessionReady) {
         m_evidenceRefreshPending = true;
         m_evidenceRefreshReason.clear();
+        // The activity-indicator invariant: the pending latch is activity.
+        updateBusyIndicator();
         return;
     }
 
@@ -33584,6 +33785,10 @@ void MainWindow::runScheduledEvidenceRefresh()
     // deferred X3 inventory reload on the next turn, which disables them again
     // through its own in-flight flag).
     updateSnapshotControls();
+    // The activity-indicator invariant: the regeneration window closed — the
+    // indicator re-derives (any still-pending chain leg keeps it on; only a
+    // fully drained chain turns it off).
+    updateBusyIndicator();
 }
 
 void MainWindow::scheduleBootEntriesRefresh(const QString &reason)
@@ -33614,6 +33819,9 @@ void MainWindow::scheduleBootEntriesRefresh(const QString &reason)
     // into one read-only reload; the callback re-checks the gate, the session
     // and the scope before issuing any request.
     m_bootEntriesRefreshTimer->start(m_bootEntriesRefreshDelayMs);
+    // The activity-indicator invariant: the armed coalescing timer is
+    // activity (a waiting loop counts).
+    updateBusyIndicator();
 }
 
 void MainWindow::runScheduledBootEntriesRefresh()
@@ -33625,6 +33833,9 @@ void MainWindow::runScheduledBootEntriesRefresh()
         // dispatches runDeferredPrivilegedWork) instead of re-arming the
         // coalescing timer and polling the next tick.
         m_bootEntriesRefreshPending = true;
+        // The activity-indicator invariant: the latched pending form is
+        // activity.
+        updateBusyIndicator();
         return;
     }
 
@@ -33648,6 +33859,9 @@ void MainWindow::runScheduledBootEntriesRefresh()
     // (the individual Run Tool button and the Full Repair plan's Run button)
     // so they unlock now that no background request can hold the gate.
     updateFullRepairSummary();
+    // The activity-indicator invariant: the chain leg ended — re-derive
+    // (any other pending form keeps the indicator on).
+    updateBusyIndicator();
 }
 
 // Round 31 (TUXEDO post-diagnostics race): the deferred post-diagnostics
@@ -33712,6 +33926,10 @@ void MainWindow::runDeferredPrivilegedWork()
     // re-scheduled) — re-evaluate the snapshot actions for the gate-free
     // moment between the chain legs.
     updateSnapshotControls();
+    // The activity-indicator invariant: the deferred/pending flags flipped —
+    // re-derive the indicator from the shared predicate (the re-dispatched
+    // legs' timers/latches keep it on through the transition).
+    updateBusyIndicator();
 }
 
 void MainWindow::copyDiagnosticResults()

@@ -2440,6 +2440,21 @@ private:
     QTimer *m_snapshotAutoInspectTimer = nullptr;
     QString m_snapshotAutoInspectScope;
     int m_snapshotAutoInspectTicks = 0;
+    // The auto-inspect's captured outcome parameters, stored so the reload's
+    // completion can dispatch the inspect INLINE (the details-of-latest leg
+    // renders as soon as the inventory lands, not behind the staged-state
+    // resolve and the firmware listing).
+    QString m_snapshotAutoInspectOutcomeText;
+    bool m_snapshotAutoInspectResolveLatestRemaining = false;
+    QString m_snapshotAutoInspectUnresolvedNote;
+    QString m_snapshotAutoInspectInspectFailedNote;
+    QString m_snapshotAutoInspectEmptyNote;
+    QString m_snapshotAutoInspectExpectedDescription;
+    QString m_snapshotAutoInspectPreviousSiblingId;
+    // Resolves and dispatches the pending completion auto-inspect (the
+    // bounded poll's satisfied branch, shared with the reload's completion
+    // hook so the inspect never serializes behind unrelated chain legs).
+    void runPendingSnapshotAutoInspect();
 
     // ---- Boot entries (running-host UEFI firmware entry manager) -----------
     QComboBox *m_bootEntriesViewCombo = nullptr;
@@ -2872,6 +2887,28 @@ private:
     // currently painted as running ("…"); empty when no row is marked.
     QString m_progressiveRunningKey;
     bool m_privilegedOperationActive = false;
+    // The activity-indicator invariant (the user's 2026-12-10 ruling): the
+    // shared async-activity predicate — the indicator's active state derives
+    // from this ONE sum (the gate's busy state, the chain legs, deferred
+    // work, latched pending flags, armed coalescing timers and waiting
+    // loops), the same source of truth as the request gate's busy state.
+    // The indicator is active exactly while the sum is non-zero, and rolls
+    // continuously across a chain: a blank indicator while the gate refuses
+    // requests — or while any other activity form is pending — is a bug.
+    bool asyncActivityPending() const;
+    // Set by runPrivilegedRequest()'s DONE-record terminals the moment a
+    // scoped-regeneration completion chain is armed (BEFORE the gate
+    // releases), cleared when the chain's invalidation funnel runs.  The
+    // latch keeps the indicator continuous across the deferred-hook turn
+    // between the finishing request and its regeneration (the roll-over
+    // continuity clause: no idle tick in between).
+    bool m_repairCompletionRegenPending = false;
+    // The last ACTUAL operation's label, remembered so a chain leg or
+    // waiting loop whose own operation is unnamed (a quiet reload, an armed
+    // coalescing timer, a pending latch) keeps showing the chain's real
+    // operation name instead of a generic or empty text (the user's
+    // "the label names the actual operation" ruling — no new strings).
+    QString m_lastActivityLabel;
     // True while the request that owns the single-request gate is a read-only
     // diagnostic. Diagnostics are the only kind the close path may abort: they
     // are non-critical and read-only, so sending the helper QUIT and

@@ -6806,6 +6806,17 @@ sweep_stale_target_mounts_namespaces()
         [[ -z "$(legacy_assoc_get seen_namespaces "$ns_id")" ]] || continue
         legacy_assoc_set seen_namespaces "$ns_id" 1
 
+        # Fast-path (the same substring test the anchor loop applies): a
+        # namespace whose mountinfo carries no Boot Bitch session path can
+        # hold no propagated session mount — skip the per-line bash parse
+        # with ONE fixed-string grep.  The shipped parse spent ~1.6 s per
+        # request on the TUXEDO desktop (nine service namespaces with large
+        # mountinfo files); the prefilter keeps the exact same semantics at
+        # ~0.25 s.  (Round 118's per-line-awk elimination is the same class;
+        # the sweep discipline — dead sessions only, scoped to the selected
+        # target disk, plain non-lazy umount — is untouched.)
+        grep -q -- '/boot-bitch/session.' "$mntinfo" || continue
+
         # Anchor pass: a namespace is owned by this sweep only when it holds a
         # Boot Bitch session mount whose source resolves to the SELECTED
         # target disk.  That disk-backed mount is the anchor; its propagated
@@ -7246,6 +7257,16 @@ prepare_target()
     [[ "$fstype" != "crypto_LUKS" ]] || fail "The selected root component is still LUKS-encrypted. Unlock it first, then refresh and select the mapped Linux filesystem."
     [[ -n "$fstype" ]] || fail "No filesystem was detected on the selected root component."
 
+    # Emit the identity/intro progress lines BEFORE the self-heal sweep and
+    # the session isolation: the transcript's first line then arrives at the
+    # start of the request instead of after the silent preparation (the
+    # user's "nothing appears initially" finding).  The messages are
+    # display-only; the sweep/mount discipline below is unchanged and every
+    # following mount message still streams as it happens.
+    msg_log protected-host-check-pass
+    msg_log target-disk "$TARGET_DISK"
+    msg_log root-component "$ROOT_DEVICE" "$fstype"
+
     # Self-heal any helper-owned mounts a killed prior session left on this
     # disk before the first new mount; otherwise the root/ESP mount fails with
     # "already mounted on /run/boot-bitch/session.*" and read-only diagnostics
@@ -7263,10 +7284,6 @@ prepare_target()
     rm -f -- "$SESSION_DIR/cancel-requested" 2>/dev/null || true
     TARGET_DATA_MOUNTS=()
     isolate_session_mount_tree
-
-    msg_log protected-host-check-pass
-    msg_log target-disk "$TARGET_DISK"
-    msg_log root-component "$ROOT_DEVICE" "$fstype"
 
     mount_mode="$mode"
     root_mount_options="$mount_mode"
@@ -7507,6 +7524,17 @@ prepare_target_snapshots_only()
     [[ "$fstype" != "crypto_LUKS" ]] || fail "The selected root component is still LUKS-encrypted. Unlock it first, then refresh and select the mapped Linux filesystem."
     [[ -n "$fstype" ]] || fail "No filesystem was detected on the selected root component."
 
+    # Emit the identity/intro progress lines BEFORE the self-heal sweep and
+    # the session isolation (the same prepare_target reorder): the
+    # transcript's first line arrives at the start of the request, not after
+    # the silent preparation.  Display-only; the sweep/mount discipline
+    # below is unchanged.
+    if [[ "$mode" != "quiet" ]]; then
+        msg_log protected-host-check-pass
+        msg_log target-disk "$TARGET_DISK"
+        msg_log root-component "$ROOT_DEVICE" "$fstype"
+    fi
+
     # Self-heal any helper-owned mounts a killed prior session left on this
     # disk before the first new mount, exactly as prepare_target does; scoped to
     # the selected target disk (never a foreign session or the running host).
@@ -7522,12 +7550,6 @@ prepare_target_snapshots_only()
     rm -f -- "$SESSION_DIR/cancel-requested" 2>/dev/null || true
     TARGET_DATA_MOUNTS=()
     isolate_session_mount_tree
-
-    if [[ "$mode" != "quiet" ]]; then
-        msg_log protected-host-check-pass
-        msg_log target-disk "$TARGET_DISK"
-        msg_log root-component "$ROOT_DEVICE" "$fstype"
-    fi
 }
 
 # Prepare native running-host maintenance without mounting anything: prove the
@@ -48296,6 +48318,7 @@ run_one_target_diagnostic()
 target_root_needs_snapshot_recovery()
 {
     local canonical fstype mounted_root recovery=1 mnt still_mounted=false leftover
+    local external_mount=""
 
     # Fast Btrfs gate before any session setup or output: a non-Btrfs root takes
     # the normal prepare_target ro path without churning a session.
@@ -48303,6 +48326,22 @@ target_root_needs_snapshot_recovery()
     [[ -n "$canonical" ]] || return 1
     fstype="$(lsblk -ndo FSTYPE "$canonical" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] || return 1
+
+    # Fast HEALTHY-target gate (the evidence-consumption argument, the same
+    # positive evidence prepare_target's adoption consumes): the recovery
+    # report can only apply to a root with NO reachable /etc/os-release.
+    # When the component is already mounted outside this session (the user's
+    # desktop mount) AND that mount carries /etc/os-release, the root is
+    # PROVABLY healthy — skip the probe session entirely (it would be built,
+    # probed and torn down for nothing; on TUXEDO-class desktops the target
+    # is always mounted, and the probe's session was the biggest share of
+    # the diagnostic's silent preparation).  The full probe still runs
+    # whenever this proof is absent (an unmounted or a damaged root), so
+    # nothing is weakened: the damaged-target gate is unchanged.
+    external_mount="$(device_external_mount_target "$canonical" 2>/dev/null || true)"
+    if [[ -n "$external_mount" && -f "$external_mount/etc/os-release" ]]; then
+        return 1
+    fi
 
     prepare_target_snapshots_only quiet
 
