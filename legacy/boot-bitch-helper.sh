@@ -2021,16 +2021,24 @@ boot_space_remedy_hint()
 # GUI routes by the run's scope, never by parsing this wording.  The detail
 # is newline/tab-stripped so the line stays a single machine-parseable
 # record (the GUI regex is ^Repair reboot required: <key>|<detail>$).
+# $3 = 1 requests the DETAIL-ONLY record — the scope clause is dropped and
+# the detail stands alone (the display-switch record's minimal-label shape,
+# the user's 2026-12-11 ruling: the detail is only the action naming, the
+# landing promise lives in the CONFIRM text and the walk-through transcript).
 repair_reboot_required_emit()
 {
-    local key="$1" detail="$2" scope_clause=""
+    local key="$1" detail="$2" scope_clause="" detail_only="${3:-0}"
     [[ -n "$key" ]] || return 0
+    detail="${detail//[$'\n'$'\r'$'\t']/ }"
+    if [[ "$detail_only" == 1 ]]; then
+        printf 'Repair reboot required: %s|%s\n' "$key" "$detail"
+        return 0
+    fi
     if (( RUNNING_HOST_MODE == 1 )); then
         scope_clause="takes effect at the next reboot/login of the running host"
     else
         scope_clause="takes effect at the repair target's next boot"
     fi
-    detail="${detail//[$'\n'$'\r'$'\t']/ }"
     printf 'Repair reboot required: %s|%s\n' "$key" "${detail:+$detail — $scope_clause}"
 }
 
@@ -20999,7 +21007,7 @@ adaptive_display_manager_repair_modern()
         # A landing on the still-serving manager proves the previous staged
         # switch was reverted; a different landing keeps the reboot marker.
         display_manager_reboot_transition_outcome "$DISPLAY_MANAGER_SERVICE" \
-            "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE") — the next boot shows the login screen (no automatic login)"
+            "the display manager switch to $(display_manager_label_for_service "$DISPLAY_MANAGER_SERVICE")"
     fi
     # Only the offline links are proven unchanged; a preflight package install
     # is a system change even when the links happened to be correct already,
@@ -23770,7 +23778,7 @@ display_manager_switch()
     # A switch back to the manager still serving this session is net-zero:
     # clear the stale reminder instead of staging another reboot.
     display_manager_reboot_transition_outcome "$to_service" \
-        "the display manager switch to $to_label — the next boot shows the $to_label login screen (no automatic login)"
+        "the display manager switch to $to_label"
     msg_log dm-switch-complete "$from_label" "$to_label"
     msg_log dm-link-pass "$link"
     repair_change_status display changed
@@ -24734,7 +24742,7 @@ display_manager_resolve_conflict()
         msg_log dm-staged-completion "$target_label" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
     fi
     display_manager_reboot_transition_outcome "$target_service" \
-        "the display manager restore to $target_label — the next boot shows the $target_label login screen (no automatic login)"
+        "the display manager restore to $target_label"
 
     # 4. The outcome + the at-marker scoped regeneration (the changed-restore
     # pattern; the round-196 cache-drop so the re-displayed Found block
@@ -25145,7 +25153,10 @@ display_manager_running_service()
 # switch was reverted and a reboot would not change the DM state.  A
 # different landed manager keeps the existing marker.  An empty detail
 # requests clear-only semantics for the already-configured/no-op restore
-# paths; target scopes never invent a live-session proof.
+# paths; target scopes never invent a live-session proof.  The emitted
+# display-switch record carries the detail ONLY (the minimal action naming —
+# no scope clause; the user's 2026-12-11 ruling: the landing promise lives
+# in the CONFIRM text and the walk-through transcript).
 display_manager_reboot_transition_outcome()
 {
     local landed_service="${1:-}" detail="${2:-}"
@@ -25175,7 +25186,7 @@ display_manager_reboot_transition_outcome()
     fi
 
     [[ -n "$detail" ]] || return 0
-    repair_reboot_required_emit display-switch "$detail"
+    repair_reboot_required_emit display-switch "$detail" 1
 }
 
 # Round 239 (the user's Fedora finding — the autologin-residue class): the DM
@@ -25852,7 +25863,7 @@ display_manager_restore_default()
             msg_log dm-staged-completion "$(display_manager_label_for_service "$default_service")" "$(display_manager_label_for_service "$DISPLAY_MANAGER_SESSION_SERVING")"
         fi
         display_manager_reboot_transition_outcome "$default_service" \
-            "the display manager restore to $(display_manager_label_for_service "$default_service") — the next boot shows the login screen (no automatic login)"
+            "the display manager restore to $(display_manager_label_for_service "$default_service")"
         repair_change_status display changed
         # Round 201: the explicit per-action outcome — the user reads the
         # restore result in THIS terminal at the marker, never from the

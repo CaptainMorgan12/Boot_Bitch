@@ -90,6 +90,11 @@ grep -q 'repair_reboot_required_emit network ' "$HELPER" \
 # The DM switch and the numlock no-op short-circuits stay marker-free (D4).
 grep -q 'repair_reboot_required_emit display-switch ' "$HELPER" \
     || fail 'the display-switch marker call is missing'
+# The display-switch record is the minimal-label exception (the user's
+# 2026-12-11 ruling): the call passes the detail-only flag so the record
+# drops the scope clause and keeps only the action naming.
+grep -q 'repair_reboot_required_emit display-switch "\$detail" 1' "$HELPER" \
+    || fail 'the display-switch record must pass the detail-only flag'
 # F1 D: the emitted line names the scope in the wording itself (the emitter
 # appends the honest per-scope clause; the GUI routes by the run scope).
 grep -q 'takes effect at the next reboot/login of the running host' "$HELPER" \
@@ -153,6 +158,17 @@ RUNNING_HOST_MODE=0
 out="$(repair_reboot_required_emit kernels $'line1\nline2\tmore')"
 [[ "$out" == "Repair reboot required: kernels|line1 line2 more — takes effect at the repair target's next boot" ]] \
     || fail "emitter detail sanitization: [$out]"
+# The detail-only flag (the display-switch minimal-label shape): the
+# flag-on record drops the scope clause and carries only the action
+# naming; the flag-off shape keeps the standard clause (the A/B pair).
+RUNNING_HOST_MODE=1
+out="$(repair_reboot_required_emit display-switch 'the display manager switch to SDDM' 1)"
+[[ "$out" == 'Repair reboot required: display-switch|the display manager switch to SDDM' ]] \
+    || fail "emitter display-switch detail-only shape: [$out]"
+out="$(repair_reboot_required_emit display-switch 'the display manager switch to SDDM')"
+[[ "$out" == 'Repair reboot required: display-switch|the display manager switch to SDDM — takes effect at the next reboot/login of the running host' ]] \
+    || fail "emitter display-switch flag-off shape: [$out]"
+RUNNING_HOST_MODE=0
 out="$(repair_reboot_required_emit '' whatever)"
 [[ -z "$out" ]] || fail 'an empty key must emit nothing'
 out="$(repair_reboot_required_clear display-switch)"

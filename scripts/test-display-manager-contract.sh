@@ -1144,8 +1144,10 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
 
 # Ordered reboot-reminder outcome: a completed transition back to the manager
 # still serving the live session clears the stale reminder; a different new
-# switch keeps the marker.  The configured alias must agree too, and the
-# gdm/gdm3 alias pair compares as one manager.
+# switch keeps the marker — the MINIMAL record (the action naming only, no
+# landing promise, no scope clause; the user's 2026-12-11 ruling).  The
+# configured alias must agree too, and the gdm/gdm3 alias pair compares as
+# one manager.
 (
     source <(sed '/^main "$@"/d' "$HELPER")
     trap - EXIT INT TERM HUP
@@ -1165,7 +1167,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     fi
     display_manager_session_serving_service() { printf 'lightdm.service\n'; }
     out="$(display_manager_reboot_transition_outcome sddm.service 'the display manager switch to SDDM')"
-    grep -Fq 'Repair reboot required: display-switch|the display manager switch to SDDM' <<<"$out" \
+    grep -Fqx 'Repair reboot required: display-switch|the display manager switch to SDDM' <<<"$out" \
         || { echo 'FAIL: a different new switch lost its reboot marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
     if grep -Fq 'Repair reboot required clear:' <<<"$out"; then
         echo 'FAIL: a different new switch incorrectly cleared the reminder' >&2
@@ -1188,7 +1190,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     out="$(run_clear_then_different_switch)"
     [[ "$(sed -n '1p' <<<"$out")" == 'Repair reboot required clear: display-switch' ]] \
         || { echo 'FAIL: the ordered clear record is missing before the different switch' >&2; printf '%s\n' "$out" >&2; exit 1; }
-    grep -Fq 'Repair reboot required: display-switch|the display manager switch to SDDM' <<<"$out" \
+    grep -Fqx 'Repair reboot required: display-switch|the display manager switch to SDDM' <<<"$out" \
         || { echo 'FAIL: the different switch after a clear lost its new marker' >&2; printf '%s\n' "$out" >&2; exit 1; }
     rm -f "$outcome_root/etc/systemd/system/display-manager.service"
     ln -s /usr/lib/systemd/system/lightdm.service "$outcome_root/etc/systemd/system/display-manager.service"
@@ -1324,8 +1326,8 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     display_manager_session_serving_service() { printf 'sddm.service\n'; }
     repair_change_status() { :; }
     display_manager_walkthrough_scoped_regen() { :; }
-    out="$(repair_reboot_required_emit display-switch 'the display manager switch to GDM'; display_manager_restore_default)"
-    marker_line="$(grep -nF 'Repair reboot required: display-switch|the display manager switch to GDM' <<<"$out" | head -n1 | cut -d: -f1)"
+    out="$(repair_reboot_required_emit display-switch 'the display manager switch to GDM' 1; display_manager_restore_default)"
+    marker_line="$(grep -nFx 'Repair reboot required: display-switch|the display manager switch to GDM' <<<"$out" | head -n1 | cut -d: -f1)"
     clear_line="$(grep -nFx 'Repair reboot required clear: display-switch' <<<"$out" | head -n1 | cut -d: -f1)"
     [[ -n "$marker_line" && -n "$clear_line" && "$marker_line" -lt "$clear_line" ]] \
         || { echo 'FAIL: the changed restore back to the serving manager did not clear the earlier marker in order' >&2; printf '%s\n' "$out" >&2; exit 1; }
