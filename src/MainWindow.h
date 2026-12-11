@@ -1921,9 +1921,9 @@ private:
     // D7 (the home cancel): the /home staged-state setters (the home twins
     // of the round-222 target staged state) + the un-stage actions +
     // completion for the HOME_ROLLBACK_CANCEL_RESULT markers.
-    void setTargetHomeRollbackStaged(const QString &snapshotId);
+    void setTargetHomeRollbackStaged(const QString &snapshotId, const QString &undoPoint);
     void clearTargetHomeRollbackStaged();
-    void setHostHomeRollbackStaged(const QString &snapshotId);
+    void setHostHomeRollbackStaged(const QString &snapshotId, const QString &undoPoint);
     void clearHostHomeRollbackStaged();
     void confirmAndCancelHostHomeRollback();
     void confirmAndCancelTargetHomeRollback();
@@ -2599,6 +2599,13 @@ private:
     // at staging time so the persistent home banner names the snapshot across
     // application restarts (the root banner's numbered pattern).
     QString m_hostHomeRollbackSnapshotId;
+    // D7 (the home undo-point record): the preserved HOME undo-point NAME the
+    // home rollback transcript recorded at staging time (the helper's stable
+    // `rollback-preserved-name` line, the root's round-189 record pattern,
+    // home scope) — persisted so the stale home reminder can name the real
+    // preserved home subvolume (the number present, never a wildcard) and
+    // the cancel verb can pass the record to the helper.
+    QString m_hostHomeRollbackUndoPoint;
     // Round 232 (the stale-record lifecycle): the helper's live staged-state
     // verdict for the running-host HOME family (the last probe result):
     // empty = not probed yet, "staged" = the live /home mount resolves the
@@ -2657,6 +2664,11 @@ private:
     QPushButton *m_targetHomeRollbackCancelButton = nullptr;
     bool m_targetHomeRollbackStaged = false;
     QString m_targetHomeRollbackSnapshotId;
+    // D7 (the home undo-point record, target twin): the preserved HOME
+    // undo-point NAME recorded at the target home staging (the round-222
+    // record pattern, home scope) — session-scoped like the target staged
+    // state; the cancel verb prefers it over the snapshot id.
+    QString m_targetHomeRollbackUndoPoint;
     // D7: the staged home snapshot record both scopes' Cancel verbs pass to
     // the helper (the round-189/222 record pattern; session-scoped — the
     // helper's newest-stamp home undo detection stays authoritative).

@@ -15241,6 +15241,11 @@ void MainWindow::loadSettings()
     // staging time so the persistent home banner names the snapshot across
     // restarts.
     m_hostHomeRollbackSnapshotId = m_settings->value(QStringLiteral("host/homeRollbackSnapshotId")).toString();
+    // D7 (the home undo-point record): the preserved HOME undo-point NAME
+    // recorded at the home staging (the root's round-189 record pattern,
+    // home scope) — restored so the stale home reminder names the real
+    // preserved home subvolume across restarts.
+    m_hostHomeRollbackUndoPoint = m_settings->value(QStringLiteral("host/homeRollbackUndoPoint")).toString();
     // Round 189 (the robust cancel): the preserved undo-point NAME from the
     // rollback transcript, persisted at staging time so the cancel verb can
     // pass the GUI's staged record to the helper.
@@ -22716,9 +22721,9 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
                                            ? tr("an earlier snapshot")
                                            : tr("snapshot %1").arg(m_hostHomeRollbackSnapshotId)),
                               tr(
-            "Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\n"
+            "Rolling back again preserves the currently running %1 as a new timestamped home rollback undo point and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\n"
             "Continue only if you intend to replace the staged rollback.")
-                                  .arg(tr("Home"), QStringLiteral("@home-rollback-before-*")),
+                                  .arg(tr("Home")),
                               tr("Replace Staged Rollback"))) {
             appendLog(tr("Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect."),
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
@@ -22806,12 +22811,24 @@ void MainWindow::rollbackHomeSelectedSnapshot(const QString &snapshotId)
         scheduleSnapshotPreload();
         // D7: record the staged home state — the target-scope staged banner
         // (session-scoped) and the home staged snapshot record the Cancel
-        // verb passes to the helper.
+        // verb passes to the helper.  The preserved HOME undo-point NAME
+        // rides along (the root's round-189 record pattern, home scope):
+        // the helper's stable `msg:rollback-preserved-name|param:<name>`
+        // line names the real preserved home subvolume (the number present),
+        // so the stale home reminder can render it and the cancel verb can
+        // pass it as the record.
+        QString homeUndoPoint;
+        static const QRegularExpression homeUndoPointRe(
+            QStringLiteral("msg:rollback-preserved-name\\|param:([^ \\t\\n\\r]+)"));
+        const QRegularExpressionMatch homeUndoMatch = homeUndoPointRe.match(output);
+        if (homeUndoMatch.hasMatch()) {
+            homeUndoPoint = homeUndoMatch.captured(1);
+        }
         m_homeRollbackStagedSnapshotId = snapshotId;
         if (m_hostMaintenanceMode) {
-            setHostHomeRollbackStaged(snapshotId);
+            setHostHomeRollbackStaged(snapshotId, homeUndoPoint);
         } else {
-            setTargetHomeRollbackStaged(snapshotId);
+            setTargetHomeRollbackStaged(snapshotId, homeUndoPoint);
         }
         finalizeSnapshotRollbackDialog(planDialog, tr(
             "Home snapshot rollback staged. Review the output, then close this window."));
@@ -23555,9 +23572,9 @@ void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
                                            ? tr("an earlier snapshot")
                                            : tr("snapshot %1").arg(m_hostRebootSnapshotId)),
                               tr(
-            "Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\n"
+            "Rolling back again preserves the currently running %1 as a new timestamped rollback undo point and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\n"
             "Continue only if you intend to replace the staged rollback.")
-                                  .arg(tr("Root"), QStringLiteral("@rollback-before-*")),
+                                  .arg(tr("Root")),
                               tr("Replace Staged Rollback"))) {
             appendLog(tr("Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect."),
                       QStringLiteral("INFO"), LogEntryKind::Snapshot);
@@ -25142,12 +25159,30 @@ void MainWindow::updateHostRebootBanner()
         if (entry.key == QStringLiteral("rollback")) {
             rollbackPending = true;
             if (hostRebootRecordStaleAgainstEvidence()) {
-                rollbackLines << tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
+                // The user's live TUXEDO finding: the stale reminder names the
+                // REAL preserved-root subvolume (the number present) when the
+                // staging record carries it — never a wildcard.
+                if (m_hostRebootUndoPoint.isEmpty()) {
+                    rollbackLines << tr("Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.");
+                } else {
+                    rollbackLines << tr("Staged rollback already reversed — the running root is the Btrfs default root again (the preserved %1 undo point remains on disk), so nothing is pending. Cancel clears this stale reminder.")
+                                         .arg(m_hostRebootUndoPoint);
+                }
             } else {
                 const QString snapshot = m_hostRebootSnapshotId.isEmpty()
                     ? tr("the rolled-back snapshot")
                     : tr("snapshot %1").arg(m_hostRebootSnapshotId);
-                rollbackLines << tr("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.").arg(snapshot);
+                // The user's live TUXEDO finding: the staged line renders the
+                // REAL preserved-root name from the staging record (the
+                // helper's `rollback-preserved-name` line, the round-189
+                // record) — the numbered undo point, never the literal
+                // "@rollback-before-*" wildcard.  A record without the name
+                // (a pre-round-189 staging) renders the honest generic
+                // wording.
+                rollbackLines << tr("Reboot required — the running host will start %1 after the next reboot. The current root is preserved as the %2 undo point.")
+                                     .arg(snapshot, m_hostRebootUndoPoint.isEmpty()
+                                          ? tr("timestamped rollback")
+                                          : m_hostRebootUndoPoint);
             }
         } else if (entry.key == QStringLiteral("home-rollback")) {
             // D7: the home staged rollback renders on the Snapshots-tab
@@ -25172,7 +25207,16 @@ void MainWindow::updateHostRebootBanner()
             } else if (m_hostHomeStagedLiveState == QStringLiteral("none")
                        || (m_hostHomeStagedLiveState != QStringLiteral("staged")
                            && homeRebootRecordStaleAgainstEvidence())) {
-                rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
+                // The user's live TUXEDO finding (the home twin of the root
+                // stale line): the stale reminder names the REAL preserved
+                // home subvolume (the number present) when the staging record
+                // carries it — never a wildcard.
+                if (m_hostHomeRollbackUndoPoint.isEmpty()) {
+                    rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.");
+                } else {
+                    rollbackLines << tr("Staged home rollback already reversed — the running /home is the canonical home subvolume again (the preserved %1 undo point remains on disk), so nothing is pending. Cancel clears this stale reminder.")
+                                         .arg(m_hostHomeRollbackUndoPoint);
+                }
             } else if (m_hostHomeRollbackSnapshotId.isEmpty()) {
                 rollbackLines << tr("Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.");
             } else {
@@ -25241,8 +25285,11 @@ void MainWindow::updateHostRebootBanner()
 }
 
 // Round 189 (the robust cancel): the record-vs-helper cross-check.  The
-// persisted rebootRequired* record claims a staged rollback; the cached
-// running-host capability preamble carries the helper's own read-only probe
+// persisted rebootRequired* record AND/OR the generalized `rollback` pending
+// entry claim a staged rollback (the pending set is the record — the legacy
+// flag is one of its two homes, and the user's live TUXEDO shape had the
+// entry survive the flag's clear); the cached running-host capability
+// preamble carries the helper's own read-only probe
 // (`Host snapshot rollback evidence: ... running root <name>; ...`).  When
 // the evidence is present and reports a canonical running root (no
 // -rollback-before- marker — the round-152.3 staged state always runs from
@@ -25251,7 +25298,14 @@ void MainWindow::updateHostRebootBanner()
 // evidence fails closed to the record's claim (the pending wording).
 bool MainWindow::hostRebootRecordStaleAgainstEvidence() const
 {
-    if (!m_hostRebootRequired) {
+    // The record claims a staged rollback when EITHER the legacy
+    // host/rebootRequired flag OR a `rollback` pending entry exists — the
+    // user's live TUXEDO shape: the legacy flag was cleared while the
+    // generalized entry persisted (a phantom record), and the banner then
+    // rendered the WRONG non-stale claim while the evidence proved the
+    // staging reversed.  The pending set is the record; the legacy flag is
+    // one of its two homes.
+    if (!rollbackRebootPending()) {
         return false;
     }
     const QString evidence = m_hostDiagnosticCache.value(QStringLiteral("capabilities"));
@@ -25310,13 +25364,17 @@ bool MainWindow::homeRebootRecordStaleAgainstEvidence() const
 // (hostRebootRecordStaleAgainstEvidence): the helper's own read-only
 // running-root probe in the fresh capability preamble reports a canonical
 // running root while the record claims staged.  The ROOT reminder clears
-// on this proof (the root's established lifecycle); the home-rollback entry
-// stays visible with the stale wording + the Cancel until the user clears
-// it deliberately (the round-232 ruling — the Cancel's helper answer
-// performs no mutation on the already-resolved state).
+// on this proof (the root's established lifecycle) — BOTH record shapes:
+// the legacy flag AND the generalized `rollback` pending entry (the user's
+// live phantom-entry shape, where the legacy flag was cleared while the
+// entry persisted and the banner kept the WRONG non-stale claim); the
+// home-rollback entry stays visible with the stale wording + the Cancel
+// until the user clears it deliberately (the round-232 ruling — the
+// Cancel's helper answer performs no mutation on the already-resolved
+// state).
 void MainWindow::reconcileStaleHostRollbackReminder()
 {
-    if (m_hostRebootRequired && hostRebootRecordStaleAgainstEvidence()) {
+    if (rollbackRebootPending() && hostRebootRecordStaleAgainstEvidence()) {
         appendLog(tr("The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared."),
                   QStringLiteral("INFO"), LogEntryKind::Snapshot);
         clearHostRebootRequired();
@@ -25423,11 +25481,15 @@ void MainWindow::updateTargetRollbackBanner()
 }
 
 // D7 (the home cancel): the session-scoped home staged state setters (the
-// home twins of the round-222 root staged state).
-void MainWindow::setTargetHomeRollbackStaged(const QString &snapshotId)
+// home twins of the round-222 root staged state).  The preserved HOME
+// undo-point NAME rides along (the home twin of the round-222 root record)
+// so the cancel verb passes the real name as its record.
+void MainWindow::setTargetHomeRollbackStaged(const QString &snapshotId,
+                                             const QString &undoPoint)
 {
     m_targetHomeRollbackStaged = true;
     m_targetHomeRollbackSnapshotId = snapshotId;
+    m_targetHomeRollbackUndoPoint = undoPoint;
     updateTargetRollbackBanner();
 }
 
@@ -25435,6 +25497,7 @@ void MainWindow::clearTargetHomeRollbackStaged()
 {
     m_targetHomeRollbackStaged = false;
     m_targetHomeRollbackSnapshotId.clear();
+    m_targetHomeRollbackUndoPoint.clear();
     m_homeRollbackStagedSnapshotId.clear();
     updateTargetRollbackBanner();
 }
@@ -25447,13 +25510,19 @@ void MainWindow::clearTargetHomeRollbackStaged()
 // completion moment, exactly like setHostRebootRequired.  The staged
 // snapshot id additionally persists under its own key (the host twin of
 // host/rebootRequiredSnapshot) so the persistent banner names the snapshot
-// number across application restarts.
-void MainWindow::setHostHomeRollbackStaged(const QString &snapshotId)
+// number across application restarts, and the preserved HOME undo-point
+// NAME (the helper's `rollback-preserved-name` line) rides along — the
+// home twin of the round-189 root record: the stale reminder renders the
+// real preserved home subvolume and the cancel verb passes the record.
+void MainWindow::setHostHomeRollbackStaged(const QString &snapshotId,
+                                           const QString &undoPoint)
 {
     m_homeRollbackStagedSnapshotId = snapshotId;
     m_hostHomeRollbackSnapshotId = snapshotId;
+    m_hostHomeRollbackUndoPoint = undoPoint;
     if (m_settings) {
         m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), snapshotId);
+        m_settings->setValue(QStringLiteral("host/homeRollbackUndoPoint"), undoPoint);
         m_settings->sync();
     }
     // The same line the root's setHostRebootRequired runs — ONE shared
@@ -25466,8 +25535,10 @@ void MainWindow::clearHostHomeRollbackStaged()
 {
     m_homeRollbackStagedSnapshotId.clear();
     m_hostHomeRollbackSnapshotId.clear();
+    m_hostHomeRollbackUndoPoint.clear();
     if (m_settings) {
         m_settings->setValue(QStringLiteral("host/homeRollbackSnapshotId"), QString());
+        m_settings->setValue(QStringLiteral("host/homeRollbackUndoPoint"), QString());
         m_settings->sync();
     }
     for (int i = m_pendingReboots.size() - 1; i >= 0; --i) {
@@ -25658,7 +25729,18 @@ bool MainWindow::hostHomeRollbackStagedPending() const
 
 void MainWindow::confirmAndCancelHostRollback()
 {
-    if (!m_hostMaintenanceMode || !m_hostRebootRequired) {
+    if (!m_hostMaintenanceMode) {
+        return;
+    }
+    // The user's live TUXEDO finding (the no-op Abbrechen): the gate read
+    // ONLY the legacy m_hostRebootRequired flag, so a `rollback` pending
+    // entry whose legacy flag was cleared (the phantom-record shape the
+    // persisted set can hold) made the Cancel silently RETURN — the stale
+    // reminder stayed forever.  The pending set is the record: the cancel
+    // dispatches whenever a rollback entry claims staged (the flag or the
+    // generalized entry), and the helper's ALREADY_UNSTAGED/NOT_STAGED
+    // answer clears the record on the already-resolved state.
+    if (!rollbackRebootPending()) {
         return;
     }
 
@@ -26101,7 +26183,13 @@ void MainWindow::confirmAndCancelHostHomeRollback()
     QStringList cancelArgs{QStringLiteral("host-snapshots"), m_hostPrimaryPath,
                            m_hostPrimaryComponentPath, QStringLiteral("cancel"),
                            QStringLiteral("--scope"), QStringLiteral("home")};
-    if (!m_homeRollbackStagedSnapshotId.isEmpty()) {
+    // The round-189/222 record pattern, home scope: prefer the preserved
+    // HOME undo-point NAME when the staging record carries one (the real
+    // subvolume name the helper resolves exactly), else the staged snapshot
+    // id.
+    if (!m_hostHomeRollbackUndoPoint.isEmpty()) {
+        cancelArgs.append(m_hostHomeRollbackUndoPoint);
+    } else if (!m_homeRollbackStagedSnapshotId.isEmpty()) {
         cancelArgs.append(m_homeRollbackStagedSnapshotId);
     }
     const QString output = runPrivilegedRequest(
@@ -26199,7 +26287,11 @@ void MainWindow::confirmAndCancelTargetHomeRollback()
     QStringList cancelArgs{QStringLiteral("snapshots"), m_previewTargetPath,
                            m_previewTargetComponentPath, QStringLiteral("cancel"),
                            QStringLiteral("--scope"), QStringLiteral("home")};
-    if (!m_targetHomeRollbackSnapshotId.isEmpty()) {
+    // The round-189/222 record pattern, home scope, target twin: prefer the
+    // preserved HOME undo-point NAME, else the staged snapshot id.
+    if (!m_targetHomeRollbackUndoPoint.isEmpty()) {
+        cancelArgs.append(m_targetHomeRollbackUndoPoint);
+    } else if (!m_targetHomeRollbackSnapshotId.isEmpty()) {
         cancelArgs.append(m_targetHomeRollbackSnapshotId);
     }
     const QString output = runPrivilegedRequest(

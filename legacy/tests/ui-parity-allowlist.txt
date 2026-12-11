@@ -297,7 +297,11 @@ Reboot required — the running host will start snapshot %1 after the next reboo
 # P2b/T4 (2026-12-02): modern-only rollback-banner wording — the legacy Qt3 GUI
 # composes its own banner (staged wording + Cancel un-stage), so this modern
 # tr() literal has no legacy counterpart. N/A justification: modern-only chrome.
-Reboot required — the running host will start %1 after the next reboot. The current root is preserved as an @rollback-before-* undo point.
+# (2026-12-10 W2: the literal was reworded to render the REAL preserved-root
+# name — the same modern-only banner chrome class, the same N/A justification.)
+Reboot required — the running host will start %1 after the next reboot. The current root is preserved as the %2 undo point.
+timestamped rollback
+Staged rollback already reversed — the running root is the Btrfs default root again (the preserved %1 undo point remains on disk), so nothing is pending. Cancel clears this stale reminder.
 # P2b/T4 follow-up (2026-12-02): the same banner line's fallback + the three
 # reboot-banner accessible descriptions are modern-only chrome (the legacy
 # banner composes its own wording). N/A justification: modern-only.
@@ -392,7 +396,10 @@ Rollback attempt finished: %1\n\n%2\n\nCached diagnostics and snapshot inventory
 Rollback completed: %1\n\n%2\n\nSnapshot inventory was cleared because the active root changed. Choose Load Snapshots to refresh it.
 Rollback preflight captured: %1\n\n%2
 Rollback preflight failed
-Rolling back again preserves the currently running %1 as a new %2 backup and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\nContinue only if you intend to replace the staged rollback.
+Rolling back again preserves the currently running %1 as a new timestamped rollback undo point and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\nContinue only if you intend to replace the staged rollback.
+# (2026-12-10 W2): the home twin of the replacement warning — the same
+# modern-only replacement-warning chrome (Etch has no home-rollback surface).
+Rolling back again preserves the currently running %1 as a new timestamped home rollback undo point and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.\n\nContinue only if you intend to replace the staged rollback.
 Rolling back running-host snapshot %1
 Rolling back snapshot %1
 Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, Boot Bitch shows it in a popup and sends your answer back to the command; cancelling stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.
@@ -2995,6 +3002,11 @@ Un-stage the pending rollback: the preserved pre-rollback root is restored as th
 # family); the ported helper carries the verb for parity only.
 RUNNING-HOST ROLLBACK CANCEL: the staged rollback was already un-staged — the running %1 root is the Btrfs default root again; nothing was pending and nothing was changed.
 Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.
+# (2026-12-10 W2): the named variant of the stale line (the REAL preserved
+# root name) + the home stale twin — the same modern-only banner chrome class
+# (the legacy banner composes its own wording; Etch has no home-rollback
+# surface). N/A justification: modern-only chrome.
+Staged home rollback already reversed — the running /home is the canonical home subvolume again (the preserved %1 undo point remains on disk), so nothing is pending. Cancel clears this stale reminder.
 Running-host rollback cancel: %1\n\n%2\n\nThe staged rollback was already reversed — the running root is the Btrfs default root again, so nothing was pending and nothing was changed. The stale reboot reminder was cleared.
 The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.
 Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.

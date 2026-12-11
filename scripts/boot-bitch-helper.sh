@@ -8825,14 +8825,18 @@ run_chroot_try()
     # fix): the transcript streams LIVE.  The command's raw output is teed
     # into a session capture file (the byte-exact stream CHROOT_TRY_OUTPUT
     # parsers keep reading — CRLF included, byte-true) while the live view
-    # runs through shell_stream_filter (the same per-byte filter the shell
-    # path uses: a CRLF pair collapses into ONE newline, a lone CR progress
-    # update ends the line, ANSI/ESC and BEL are dropped, CR-terminated lines
-    # are right-trimmed) and the line-buffered repair_log_filter — so dnf5/
-    # apt/dkms output paints line-by-line WHILE the command runs (unbuffered
-    # bash prints — the earlier tr+awk pipeline both block-buffered on the
-    # session pipe, which is why the transcript arrived all at once, and its
-    # naive `tr '\r' '\n'` doubled every CRLF line — dkms writes CRLF — into
+    # runs through shell_stream_filter (the same filter the shell path
+    # uses: a CRLF pair collapses into ONE newline, CR progress segments
+    # are right-trimmed and emit per segment, ANSI/ESC and BEL are dropped,
+    # and since the LF-split streaming fix each LF line passes through the
+    # moment its LF arrives — an apt-get full-upgrade apply on a pipe emits
+    # no CR progress, so the earlier CR-split records held the whole
+    # transcript until EOF and the stage appeared silent) and the
+    # line-buffered repair_log_filter — so dnf5/apt/dkms output paints
+    # line-by-line WHILE the command runs (unbuffered bash prints — the
+    # earlier tr+awk pipeline both block-buffered on the session pipe,
+    # which is why the transcript arrived all at once, and its naive
+    # `tr '\r' '\n'` doubled every CRLF line — dkms writes CRLF — into
     # a blank line between every line).  The session log still receives the
     # raw output post-hoc (the evidence stays byte-true); only the live GUI
     # view is filtered.  When the session capture file cannot be created the
@@ -8930,11 +8934,12 @@ run_chroot_try_display_bounded()
 # command runs instead of appearing only when the stage completes (the
 # pre-round-149 capture-then-emit shape those runners still carried).
 # DELIBERATE deviation from run_chroot_try: the shell_stream_filter stage is
-# skipped here — its awk record splitter (RS="\r") holds an LF-only stream
-# (apt-get update/simulation transcripts emit no CR progress) as ONE record
-# until EOF, which would re-create the user's 31 s stage-end burst; the
-# repair_log_filter alone is stdbuf line-buffered (the round-213 fix) and
-# paints each LF line as it arrives.  The result lands in
+# skipped here — these capture-and-parse streams are CR-free LF transcripts,
+# so the repair_log_filter alone (stdbuf line-buffered, the round-213 fix)
+# paints each LF line as it arrives, and the live view stays the simplest
+# byte shape (the shell_stream_filter's CR-segment split is only needed
+# where the command may emit CR progress or CRLF — the run_chroot_try
+# applies).  The result lands in
 # STREAM_CAPTURE_OUTPUT / STREAM_CAPTURE_RC; the caller's parse logic reads
 # the same byte-true capture as before, so the simulation shapes are
 # unchanged.  The session log receives the transcript post-hoc through
@@ -56834,9 +56839,33 @@ shell_stream_filter()
     # trim, and the DEC alternate-charset box translation, byte-equivalent
     # for the package-manager shapes (the equivalence fixture is the
     # round-60 drill).
-    awk '
+    # The TUXEDO target upgrade-stage streaming gap (the user's Full-Repair
+    # report): the round-60 awk split records on CR alone
+    # (RS="\r"), so an LF-only stream — apt-get full-upgrade's apply
+    # transcript on a pipe (the Get:/Unpacking/Setting up lines; apt emits
+    # no CR progress off a TTY) — was held as ONE record until EOF and the
+    # whole transcript arrived at the stage's completion (the "TRY line,
+    # then silence" the user saw on the target while the host's
+    # round-234 capture runners streamed).  Records now split on LF
+    # (RS="\n" — a single-character RS every supported awk implements;
+    # mawk 1.3.4 treats a multi-character RS as a literal string, so the
+    # regex-RS form is not portable), and the CR progress updates are
+    # handled INSIDE each LF line: the segments before the final one are
+    # the CR progress-rewrite shape (right-trimmed, an empty rewrite emits
+    # nothing) and the final segment is the real line (trailing whitespace
+    # kept).  An LF line therefore streams the moment its LF arrives (the
+    # round-118/round-234 per-line streaming contract), and CRLF lines
+    # (dkms) collapse to one line exactly as before.  The print logic
+    # never consults RT (mawk 1.3.4 does not implement it), so the three
+    # supported awks (gawk/mawk/busybox) emit byte-identical output.  The
+    # awk is line-buffered via stdbuf when available (the round-213 fix)
+    # so each printed line leaves for the session pipe immediately
+    # instead of sitting in the awk output block buffer.
+    local awk_runner=(awk)
+    command -v stdbuf >/dev/null 2>&1 && awk_runner=(stdbuf -oL -eL awk)
+    "${awk_runner[@]}" '
     BEGIN {
-        RS = "\r"
+        RS = "\n"
         ORS = "\n"
     }
     {
@@ -56904,40 +56933,41 @@ shell_stream_filter()
         gsub(/\x1b[()]/, "", s)
         gsub(/\x1b/, "", s)
         gsub(/\a/, "", s)
-        n = split(s, lines, /\n/)
+        if (s == "") {
+            # A genuinely empty LF record is a real blank line.  (The
+            # check runs AFTER the escape strips so a line that was only
+            # an escape sequence — e.g. an OSC title — emits nothing, and
+            # BEFORE the split because split() of the empty string returns
+            # zero fields on gawk — the segment loop would never run.)
+            print ""
+            next
+        }
+        n = split(s, lines, /\r/)
         for (i = 1; i <= n; i++) {
             line = lines[i]
-            if (i == 1 && line == "" && NR > 1) {
-                # The companion LF of a CR opens the record (the byte loop
-                # skips it via the CR-pending state); the leading empty
-                # element is not a line.
-                continue
-            }
-            if (i == n && line == "") {
-                # The LF-terminated tail element is not a line.
-                continue
-            }
-            if (i == n && RT == "") {
-                # The last line of the final record: the LF-terminated shape keeps
-                # its newline, the unterminated shape (a prompt or the last
-                # progress update) ends without one — exactly the flush of
-                # the byte loop.
-                if (s ~ /\n$/) {
-                    print line
-                } else {
-                    printf "%s", line
-                }
-                continue
-            }
-            if (i == n && RT == "\r") {
-                # The CR-ended progress line: the trailing whitespace is
-                # dropped (the progress rewrite shape); an empty rewrite
-                # emits nothing.
+            if (i < n) {
+                # The CR-ended progress segment (the progress rewrite
+                # shape): the trailing whitespace is dropped; an empty
+                # rewrite emits nothing.
                 sub(/[ \t]+$/, "", line)
                 if (line != "") print line
-            } else {
-                print line
+                continue
             }
+            # i == n — the final segment of this LF-delimited record.
+            if (line == "") {
+                # An empty final segment is the CRLF companion (the record
+                # ended with \r) or an all-CR record — both emit nothing.
+                continue
+            }
+            # The LF-terminated real line (trailing whitespace kept).  A
+            # stream-final unterminated line also prints with its newline
+            # here — the newline-less prompt flush belongs to the
+            # interactive pump (shell_filter_byte, which still sees every
+            # byte); the consumers of the stream filter (the OUT-record
+            # broker, the tee session logs) are newline-tolerant, and
+            # always terminating keeps the mawk port (no RT variable)
+            # byte-identical to gawk/busybox.
+            print line
         }
     }
     '
