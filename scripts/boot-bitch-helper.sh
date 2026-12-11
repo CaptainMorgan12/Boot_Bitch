@@ -17760,6 +17760,68 @@ last_boot_display_manager_candidates()
     done
 }
 
+# Round 236b (the user's Fedora rig finding — the invalid ly@.service alias):
+# classify the display-manager.service ALIAS symlink read-only.  systemd's own
+# alias rule accepts the link only when the target unit exists AND (the names
+# match OR the target declares Alias=display-manager.service); every other
+# shape is REJECTED at load time ("symlink target name type … does not match
+# source", list-unit-files state "bad").  The repair must treat every
+# rejected shape as a stale artifact: the switch/restore dance removes the
+# link and the enable re-creates the correct alias (for a template-unit DM
+# the honest state is NO alias — a template file can never be a valid alias
+# target).  Prints one classification:
+#   absent               no symlink (a regular unit file is the admin's own)
+#   valid:<service>      the target is a KNOWN DM's concrete unit file
+#   template:<base>      the target is a KNOWN DM's template file
+#                        (<base>@.service) — systemd rejects it (the ly class)
+#   dangling:<target>    the target unit file does not exist
+#   unknown:<target>     the target names a unit that is not a known DM
+#   invalid:<target>     the target basename does not parse as a unit name
+display_manager_alias_classify()
+{
+    local link="" target="" base="" candidate
+    local -a known=(sddm.service gdm.service gdm3.service lightdm.service greetd.service ly.service)
+    [[ -L "$TARGET_ROOT/etc/systemd/system/display-manager.service" ]] || { printf 'absent\n'; return 0; }
+    link="$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)"
+    target="$(basename -- "$link" 2>/dev/null || true)"
+    if [[ ! "$target" =~ ^[[:alnum:]_.@:+-]+\.service$ ]]; then
+        printf 'invalid:%s\n' "${target:-<empty>}"
+        return 0
+    fi
+    if [[ "$target" == *@.service ]]; then
+        # The template shape.  A KNOWN DM's template file is an invalid alias
+        # (no instance name, no declared alias); classify it so the resolve
+        # can still name the manager (the round-199 reverse direction) while
+        # the dance removes the link.  A missing or non-DM template file is
+        # dangling/unknown respectively.
+        base="${target%@.service}.service"
+        for candidate in "${known[@]}"; do
+            [[ "$candidate" == "$base" ]] || continue
+            if [[ -f "$TARGET_ROOT/usr/lib/systemd/system/$target" || -f "$TARGET_ROOT/lib/systemd/system/$target" ]]; then
+                printf 'template:%s\n' "$base"
+            else
+                printf 'dangling:%s\n' "$target"
+            fi
+            return 0
+        done
+        printf 'unknown:%s\n' "$target"
+        return 0
+    fi
+    for candidate in "${known[@]}"; do
+        [[ "$candidate" == "$target" ]] || continue
+        if [[ -f "$TARGET_ROOT/usr/lib/systemd/system/$target" || -f "$TARGET_ROOT/lib/systemd/system/$target" ]]; then
+            printf 'valid:%s\n' "$target"
+            return 0
+        fi
+        printf 'dangling:%s\n' "$target"
+        return 0
+    done
+    # The target names an existing or missing unit that is NOT a display
+    # manager — never the configured manager; the repair removes the link.
+    printf 'unknown:%s\n' "$target"
+    return 0
+}
+
 # Discover the target's display manager from the existing
 # display-manager.service link, installed units and last-boot journal evidence.
 # Sets DISPLAY_MANAGER_SERVICE/PACKAGE/LABEL/UNIT_REL; fails instead of
@@ -17772,7 +17834,7 @@ last_boot_display_manager_candidates()
 # `Display manager decision:` line the repair baseline parses.
 resolve_display_manager()
 {
-    local configured_service="" link="" service="" package="" unit=""
+    local alias_shape="" service="" package="" unit=""
     local candidate installed_count=0 installed_service="" journal_count=0 journal_service=""
     local -a known_services=(sddm.service gdm.service gdm3.service lightdm.service greetd.service ly.service)
 
@@ -17782,35 +17844,108 @@ resolve_display_manager()
     DISPLAY_MANAGER_UNIT_REL=""
     DISPLAY_MANAGER_RESOLVE_REASON=""
 
-    if [[ -L "$TARGET_ROOT/etc/systemd/system/display-manager.service" ]]; then
-        link="$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)"
-        configured_service="$(basename -- "$link" 2>/dev/null || true)"
-        # Only accept a conventional unit basename.  The unit must still be
-        # present under the target's systemd unit directories below.
-        if [[ "$configured_service" =~ ^[[:alnum:]_.@:+-]+\.service$ ]]; then
-            unit="$(display_manager_unit_rel "$configured_service" || true)"
-            if [[ -n "$unit" ]]; then
-                service="$configured_service"
-                # Round 199 (the template-DM reverse direction): an alias
-                # pointing at a TEMPLATE file (<base>@.service — the round-198
-                # repoint for a template manager) resolves the manager as its
-                # BASE service (ly.service — the manager identity, not the
-                # unit-file name) while the unit stays the template file so
-                # the switch/restore template dance can run on it.
-                if [[ "$service" == *@.service && "$unit" == *"/$service" ]]; then
-                    local base_service="${service%@.service}.service"
-                    case "$base_service" in
-                        sddm.service|gdm.service|gdm3.service|lightdm.service|greetd.service|ly.service)
-                            service="$base_service"
-                            ;;
-                    esac
+    # Round 236b (the generalized invalid-alias rule): only a VALID alias
+    # names the configured manager.  An alias systemd rejects — the template
+    # shape, a dangling target, a non-DM unit, an unparseable name — never
+    # blocks the resolve: it is classified (the dance removes it regardless)
+    # and the conservative inference below decides the manager (the same
+    # policy as when no alias exists).  The template shape keeps the
+    # round-199 reverse direction: it still names the manager as its base
+    # service so the from-side template dance can run.
+    alias_shape="$(display_manager_alias_classify)"
+    case "$alias_shape" in
+        valid:*)
+            service="${alias_shape#valid:}"
+            unit="$(display_manager_unit_rel "$service" 2>/dev/null || true)"
+            [[ -n "$unit" ]] || service=""
+            ;;
+        template:*)
+            service="${alias_shape#template:}"
+            unit="$(display_manager_template_unit_rel "${service%.service}@.service" 2>/dev/null || true)"
+            ;;
+    esac
+
+    # Round 192: on the RUNNING systemd host the truthful display-manager
+    # evidence is the ACTIVE known manager, not the configured alias.  The
+    # Debian enable machinery normally keeps the alias coherent, but a
+    # start-without-enable or a later stop/start of another manager leaves
+    # the alias stale; the diagnostic decision and the repair baseline must
+    # then name the manager that is actually running (the probe-don't-
+    # prefilter rule), while the "Configured display manager:" section keeps
+    # showing the alias so both facts stay visible.
+    # Round 193 (cross-distribution): Debian/Ubuntu ship gdm3.service as a
+    # SYMLINK to gdm.service — one daemon, two unit names.  Counting both as
+    # two active managers kept the round-192 override from ever firing on the
+    # gdm3 layouts (the coherent decision was correct, the divergent case was
+    # silently wrong).  The active candidates are therefore deduplicated by
+    # their RESOLVED unit path, and the override fires only when the
+    # configured alias resolves to a DIFFERENT real unit than the active
+    # manager — an alias unit that is itself a symlink to the active unit is
+    # the same manager and must neither emit the divergence marker nor
+    # rewrite the decision.
+    # Round 236b (the ordering): the override now runs BEFORE the
+    # installed-candidate inference — an INVALID alias (the generalized
+    # shape) must never drive the ambiguous-refusal before the live
+    # active-manager evidence is heard.
+    if (( RUNNING_HOST_MODE == 1 )) && [[ -d /run/systemd/system ]] \
+        && command -v systemctl >/dev/null 2>&1; then
+        local active_count=0 active_service="" active_resolved=""
+        local configured_resolved="" seen_units=""
+        for candidate in "${known_services[@]}"; do
+            if systemctl is-active --quiet "$candidate" 2>/dev/null; then
+                local resolved=""
+                resolved="$(display_manager_unit_rel "$candidate" 2>/dev/null || true)"
+                if [[ -n "$resolved" ]]; then
+                    resolved="$(readlink -f "$TARGET_ROOT$resolved" 2>/dev/null || true)"
                 fi
-            else
-                DISPLAY_MANAGER_RESOLVE_REASON="display-manager.service points to missing target unit $configured_service; refusing to switch to another installed manager."
-                return 1
+                [[ -n "$resolved" ]] || resolved="$candidate"
+                if [[ "$seen_units" == *"|$resolved|"* ]]; then
+                    continue
+                fi
+                seen_units+="|$resolved|"
+                active_count=$((active_count + 1))
+                active_service="$candidate"
+                active_resolved="$resolved"
             fi
-        else
-            DISPLAY_MANAGER_RESOLVE_REASON="display-manager.service has an invalid target; refusing to switch to another installed manager."
+        done
+        if (( active_count == 1 )) \
+            && [[ -n "$(display_manager_unit_rel "$active_service" 2>/dev/null || true)" ]]; then
+            configured_resolved=""
+            if [[ -n "$service" ]]; then
+                configured_resolved="$(display_manager_unit_rel "$service" 2>/dev/null || true)"
+                if [[ -n "$configured_resolved" ]]; then
+                    configured_resolved="$(readlink -f "$TARGET_ROOT$configured_resolved" 2>/dev/null || true)"
+                fi
+                [[ -n "$configured_resolved" ]] || configured_resolved="$service"
+            fi
+            if [[ -n "$service" && "$configured_resolved" != "$active_resolved" ]]; then
+                msg_log dm-active-overrides-configured "$active_service" "$service"
+                service="$active_service"
+                unit="$(display_manager_unit_rel "$service")"
+            elif [[ -z "$service" ]]; then
+                service="$active_service"
+                unit="$(display_manager_unit_rel "$service")"
+            fi
+        fi
+    fi
+
+    if [[ -z "$service" ]]; then
+        # Round 236b (the enabled-instance tier): with no VALID alias, a
+        # template-unit DM is configured by its ENABLED INSTANCE
+        # (multi-user.target.wants/<base>@<tty>.service), never by the alias —
+        # the honest configured evidence for the ly class once the invalid
+        # template link is gone.
+        local -a instance_services=()
+        for candidate in "${known_services[@]}"; do
+            if display_manager_enabled_template_instance "${candidate%.service}" >/dev/null 2>&1; then
+                instance_services+=("$candidate")
+            fi
+        done
+        if ((${#instance_services[@]} == 1)); then
+            service="${instance_services[0]}"
+            unit="$(display_manager_template_unit_rel "${service%.service}@.service" 2>/dev/null || true)"
+        elif ((${#instance_services[@]} > 1)); then
+            DISPLAY_MANAGER_RESOLVE_REASON="Multiple display managers are configured through enabled template instances (${instance_services[*]}); refusing to guess."
             return 1
         fi
     fi
@@ -17854,66 +17989,6 @@ resolve_display_manager()
                 service="$journal_service"
                 unit="$(display_manager_unit_rel "$service")"
                 msg_log dm-selected "$service"
-            fi
-        fi
-    fi
-
-    # Round 192: on the RUNNING systemd host the truthful display-manager
-    # evidence is the ACTIVE known manager, not the configured alias.  The
-    # Debian enable machinery normally keeps the alias coherent, but a
-    # start-without-enable or a later stop/start of another manager leaves
-    # the alias stale; the diagnostic decision and the repair baseline must
-    # then name the manager that is actually running (the probe-don't-
-    # prefilter rule), while the "Configured display manager:" section keeps
-    # showing the alias so both facts stay visible.
-    # Round 193 (cross-distribution): Debian/Ubuntu ship gdm3.service as a
-    # SYMLINK to gdm.service — one daemon, two unit names.  Counting both as
-    # two active managers kept the round-192 override from ever firing on the
-    # gdm3 layouts (the coherent decision was correct, the divergent case was
-    # silently wrong).  The active candidates are therefore deduplicated by
-    # their RESOLVED unit path, and the override fires only when the
-    # configured alias resolves to a DIFFERENT real unit than the active
-    # manager — an alias unit that is itself a symlink to the active unit is
-    # the same manager and must neither emit the divergence marker nor
-    # rewrite the decision.
-    if (( RUNNING_HOST_MODE == 1 )) && [[ -d /run/systemd/system ]] \
-        && command -v systemctl >/dev/null 2>&1; then
-        local active_count=0 active_service="" active_resolved=""
-        local configured_resolved="" seen_units=""
-        for candidate in "${known_services[@]}"; do
-            if systemctl is-active --quiet "$candidate" 2>/dev/null; then
-                local resolved=""
-                resolved="$(display_manager_unit_rel "$candidate" 2>/dev/null || true)"
-                if [[ -n "$resolved" ]]; then
-                    resolved="$(readlink -f "$TARGET_ROOT$resolved" 2>/dev/null || true)"
-                fi
-                [[ -n "$resolved" ]] || resolved="$candidate"
-                if [[ "$seen_units" == *"|$resolved|"* ]]; then
-                    continue
-                fi
-                seen_units+="|$resolved|"
-                active_count=$((active_count + 1))
-                active_service="$candidate"
-                active_resolved="$resolved"
-            fi
-        done
-        if (( active_count == 1 )) \
-            && [[ -n "$(display_manager_unit_rel "$active_service" 2>/dev/null || true)" ]]; then
-            configured_resolved=""
-            if [[ -n "$service" ]]; then
-                configured_resolved="$(display_manager_unit_rel "$service" 2>/dev/null || true)"
-                if [[ -n "$configured_resolved" ]]; then
-                    configured_resolved="$(readlink -f "$TARGET_ROOT$configured_resolved" 2>/dev/null || true)"
-                fi
-                [[ -n "$configured_resolved" ]] || configured_resolved="$service"
-            fi
-            if [[ -n "$service" && "$configured_resolved" != "$active_resolved" ]]; then
-                msg_log dm-active-overrides-configured "$active_service" "$service"
-                service="$active_service"
-                unit="$(display_manager_unit_rel "$service")"
-            elif [[ -z "$service" ]]; then
-                service="$active_service"
-                unit="$(display_manager_unit_rel "$service")"
             fi
         fi
     fi
@@ -18618,14 +18693,22 @@ preflight_display_manager()
 # instead of the bare service name.
 display_manager_already_correct()
 {
-    local display_link default_link
-    display_link="$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)"
+    local default_link alias_shape=""
     default_link="$(readlink "$TARGET_ROOT/etc/systemd/system/default.target" 2>/dev/null || true)"
     [[ "$default_link" == *graphical.target ]] || return 1
+    # Round 236b (the generalized invalid-alias check): ANY alias shape
+    # systemd rejects — the template file, a dangling target, a non-DM unit,
+    # an unparseable name — is never "already correct": the repair must
+    # remove the link and re-create the correct alias (or, for a template
+    # manager, land the alias-free shape).
+    alias_shape="$(display_manager_alias_classify)"
+    [[ "$alias_shape" == valid:* || "$alias_shape" == absent ]] || return 1
     if [[ -n "$DISPLAY_MANAGER_UNIT_REL" && "$DISPLAY_MANAGER_UNIT_REL" == *@.service ]]; then
-        # Round 199: the alias resolves to the TEMPLATE file
-        # (<base>@.service); the instance's is-enabled state is the check.
-        [[ "$display_link" == *"${DISPLAY_MANAGER_SERVICE%.service}@.service" ]] || return 1
+        # Round 236b (the template-DM correct shape): a template manager is
+        # configured through its ENABLED INSTANCE — the alias must be ABSENT
+        # (a template file can never be a valid alias target; the round-199
+        # link-to-template acceptance is gone).
+        [[ "$alias_shape" == absent ]] || return 1
         if grep -Eq '^\[Install\][[:space:]]*$' "$TARGET_ROOT$DISPLAY_MANAGER_UNIT_REL" 2>/dev/null; then
             local instance_line="" instance=""
             if instance_line="$(display_manager_enabled_template_instance "${DISPLAY_MANAGER_SERVICE%.service}")"; then
@@ -18638,7 +18721,7 @@ display_manager_already_correct()
         fi
         return 0
     fi
-    [[ "$display_link" == *"$DISPLAY_MANAGER_SERVICE" ]] || return 1
+    [[ "$alias_shape" == valid:"$DISPLAY_MANAGER_SERVICE" ]] || return 1
     if grep -Eq '^\[Install\][[:space:]]*$' "$TARGET_ROOT$DISPLAY_MANAGER_UNIT_REL" 2>/dev/null; then
         systemctl --root="$TARGET_ROOT" is-enabled "$DISPLAY_MANAGER_SERVICE" 2>/dev/null \
             | grep -Exq 'enabled|enabled-runtime|alias|indirect' || return 1
@@ -21182,7 +21265,7 @@ confirm_display_manager_switch()
         # is missing); the getty on the display TTY (the conventional tty2
         # default, named in the terminal) is disabled and the documented
         # template instance is enabled.
-        prompt_text+="This switches the graphical login manager to ${to_label}, a TUI display manager that ships only a template unit: ${to_label} is installed first when it is missing (the guarded install), then the getty on the display TTY is disabled, the template instance is enabled, ${from_label} is disabled and display-manager.service is repointed to the template (offline; the manager is never started here)."
+        prompt_text+="This switches the graphical login manager to ${to_label}, a TUI display manager that ships only a template unit: ${to_label} is installed first when it is missing (the guarded install), then the getty on the display TTY is disabled and the template instance is enabled, ${from_label} is disabled, and the display-manager.service alias is removed (a template unit can never be a valid alias target — the enabled instance is the configuration; offline; the manager is never started here)."
     elif [[ "$to_state" == installed ]]; then
         prompt_text+="This enables ${to_label}, disables ${from_label} and repoints display-manager.service (offline; the manager is never started here)."
     else
@@ -22082,6 +22165,11 @@ display_manager_switch()
             fi
             msg_log dm-static-unit "$from_getty"
         fi
+    elif [[ -z "$from_unit" ]]; then
+        # Round 236b (the alias-only template shape): a template from-manager
+        # with NO enabled instance has nothing to disable — the honest no-op.
+        # The stale-alias removal below detaches the invalid template link.
+        :
     elif ! systemctl --root="$TARGET_ROOT" disable "$from_service" 2>&1 | tee -a "$SESSION_LOG" >/dev/null; then
         # A static from-unit has no enablement to remove; the alias repoint
         # below is what detaches it.  Only a hard disable failure on a unit
@@ -22115,13 +22203,23 @@ display_manager_switch()
 
     unit="$to_unit"
     mkdir -p "$TARGET_ROOT/etc/systemd/system"
-    ln -sfn "$unit" "$TARGET_ROOT/etc/systemd/system/display-manager.service"
+    if [[ -n "$to_instance" ]]; then
+        # Round 236b (the generalized alias rule): a template-unit DM can
+        # never be a VALID alias target — systemd rejects the link outright
+        # (the round-198 repoint-to-template was the invalid shape the user's
+        # Fedora rig hit).  The honest landing REMOVES the alias; the enabled
+        # instance is the configuration, and the resolve's enabled-instance
+        # tier reads it back on the next pass.
+        display_manager_remove_stale_alias
+    else
+        ln -sfn "$unit" "$TARGET_ROOT/etc/systemd/system/display-manager.service"
+    fi
 
     link="$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)"
     if [[ -n "$to_instance" ]]; then
-        # The alias for a template DM resolves to the TEMPLATE file; the
-        # link therefore carries the template name, not the instance name.
-        [[ -n "$to_template" && "$link" == *"$to_template"* ]] \
+        # The template landing's correct alias state is NO alias; a surviving
+        # link (the invalid template repoint) fails the switch.
+        [[ -z "$link" ]] \
             || fail "display-manager.service does not resolve to $to_label after the switch."
     else
         [[ "$link" == *"$to_service" ]] \
@@ -63415,14 +63513,21 @@ restore_display_manager_to()
     fi
 
     mkdir -p "$TARGET_ROOT/etc/systemd/system"
-    ln -sfn "$DISPLAY_MANAGER_UNIT_REL" "$TARGET_ROOT/etc/systemd/system/display-manager.service"
+    if [[ -n "$template_name" ]]; then
+        # Round 236b (the generalized alias rule): the template restore lands
+        # the alias-free shape — the enabled instance is the configuration,
+        # never the systemd-rejected template repoint (the round-198 shape).
+        display_manager_remove_stale_alias
+    else
+        ln -sfn "$DISPLAY_MANAGER_UNIT_REL" "$TARGET_ROOT/etc/systemd/system/display-manager.service"
+    fi
 
     display_link="$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)"
     default_link="$(readlink "$TARGET_ROOT/etc/systemd/system/default.target" 2>/dev/null || true)"
     if [[ -n "$template_name" ]]; then
-        # Round 199: the alias for a template manager resolves to the
-        # TEMPLATE file — the link carries the template name.
-        [[ "$display_link" == *"$template_name"* ]] \
+        # The template restore's correct alias state is NO alias; a surviving
+        # link (the invalid template repoint) fails the repair.
+        [[ -z "$display_link" ]] \
             || fail "display-manager.service does not resolve to $DISPLAY_MANAGER_LABEL after repair."
     else
         [[ "$display_link" == *"$DISPLAY_MANAGER_SERVICE" ]] \

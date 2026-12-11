@@ -218,6 +218,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # 1274 -> 1275 (the shell_stream_filter stdbuf awk runner — the second
 # "${awk_runner[@]}" site, mirroring the round-213 repair_log_filter one).
 # No other audited count changed.
+# the generalized invalid-alias round (2026-12-11): array [@] expansions
+# 1275 -> 1280 (the display_manager_alias_classify known-set loops + the
+# resolve's enabled-instance tier — the three "${known[@]}" sites and the
+# "${instance_services[*]}" expansion).  No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -247,7 +251,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1275' \
+    'array \[@\] expansions \(all forms\) +1280' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
