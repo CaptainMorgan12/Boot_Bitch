@@ -228,6 +228,11 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # stray-record loops and the running-service probe's known-set loop: no
 # running display manager is ever stopped on the running host).  No other
 # audited count changed.
+# round 238 (2026-12-11, the single-truth staged marker): array [@] expansions
+# 1286 -> 1289 (the marker-first deferred-transition derivation — the
+# serving-deferred collection loop, the staged-instances landing-fallback
+# loop and the pair's instance-list join replacing the alias-only shape).
+# No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -257,7 +262,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1286' \
+    'array \[@\] expansions \(all forms\) +1289' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

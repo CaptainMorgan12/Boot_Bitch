@@ -19547,6 +19547,33 @@ resolve_display_manager()
         fi
     fi
 
+    # Round 238 (the single-truth staged marker): the tool's OWN staged
+    # transition is the intentional configuration — while the marker's
+    # deferred DM still serves the session, the DECISION names the staged
+    # landing (the next-boot primary), never the still-running deferred DM.
+    # The round-192 active-override above must yield to the staged truth:
+    # without this correction the post-action re-display names the OLD
+    # manager as the decision and the conflict line re-derives from the
+    # enabled landing + the running deferred DM (the user's Fedora
+    # post-switch loop — the same conflict re-reported after the switch and
+    # after the resolve).
+    if (( RUNNING_HOST_MODE == 1 )); then
+        local staged_pair="" staged_landing="" staged_unit=""
+        if staged_pair="$(display_manager_deferred_transition 2>/dev/null || true)" \
+            && [[ -n "$staged_pair" ]]; then
+            staged_landing="${staged_pair%%$'\t'*}"
+            [[ -n "$staged_landing" ]] || staged_landing=""
+            staged_unit="$(display_manager_unit_rel "$staged_landing" 2>/dev/null || true)"
+            if [[ -z "$staged_unit" ]]; then
+                staged_unit="$(display_manager_template_unit_rel "${staged_landing%.service}@.service" 2>/dev/null || true)"
+            fi
+            if [[ -n "$staged_unit" ]]; then
+                service="$staged_landing"
+                unit="$staged_unit"
+            fi
+        fi
+    fi
+
     if [[ -z "$service" ]]; then
         # Round 236b (the enabled-instance tier): with no VALID alias, a
         # template-unit DM is configured by its ENABLED INSTANCE
@@ -19768,10 +19795,10 @@ display_manager_conflict_evidence()
     # Round 52 (the deferred-transition evidence model): the tool's OWN
     # staged state is the intentional transition, never a conflict — the
     # suppression is SCOPED: the stray set must be exactly the transition
-    # pair (the new DM enabled-but-not-running — the override flips the
-    # decision to the ACTIVE deferred DM, so the new DM reads as an enabled
-    # stray — plus the running deferred DM; no instances, no other strays),
-    # so a genuine conflict is never masked.
+    # pair (the landing DM's enabled shape — the round-238 marker-first
+    # derivation supplies the pair even for the alias-less template landing —
+    # plus the still-serving deferred DM; no instances beyond the recorded
+    # ones, no other strays), so a genuine conflict is never masked.
     local transition_pair="" trans_new="" trans_deferred="" trans_svc="" trans_clean=true
     local trans_instances="" trans_inst_one="" trans_rest=""
     transition_pair="$(display_manager_deferred_transition 2>/dev/null || true)"
@@ -20954,6 +20981,10 @@ adaptive_display_manager_repair_modern()
     # short-circuit.
     if [[ "$links_before" != true || "$links_after" != true \
         || "$x11_stale_before" == true || "$DISPLAY_MANAGER_PACKAGE_WORK" == true ]]; then
+        # Round 238 (the single-truth marker): the adaptive landing stages
+        # exactly like the walk-through actions — the marker reset + the
+        # landing record before the purge appends the deferred shape.
+        display_manager_stage_marker_reset_landing "$DISPLAY_MANAGER_SERVICE"
         display_manager_purge_others "$DISPLAY_MANAGER_SERVICE"
         if [[ -n "${DISPLAY_MANAGER_SESSION_SERVING:-}" ]] \
             && ! display_manager_services_same_manager "$DISPLAY_MANAGER_SERVICE" "$DISPLAY_MANAGER_SESSION_SERVING"; then
@@ -23676,8 +23707,12 @@ display_manager_switch()
     fi
     # Round 54: the landing owns the staged-marker reset — the deferred and
     # the template-instance records below are THIS landing's shape (a stale
-    # earlier marker never leaks into the next transition).
-    : > "${STATE_ROOT:-/run/boot-bitch}/dm-deferred-state" 2>/dev/null || true
+    # earlier marker never leaks into the next transition).  Round 238 (the
+    # single-truth marker): the reset now also records the LANDING (the
+    # next-boot primary) + the scope tag, so the alias-less template landing
+    # (the ly class — the alias is removed below) still derives its staged
+    # transition from the marker alone.
+    display_manager_stage_marker_reset_landing "$to_service"
 
     # Round 198 (the fail-closed-fast unit check): resolve BOTH units up
     # front — each a single bounded file test — so no step below can ever
@@ -24759,6 +24794,13 @@ display_manager_resolve_conflict()
     # Accepted conflict resolution is an actual mutating display action; only
     # now classify/repair the unlock-console routing.
     repair_unlock_console_routing
+    # Round 238 (the single-truth marker): the confirmed resolve stages the
+    # landing NOW — the marker resets to THIS action's shape (landing =
+    # the resolution target + the scope tag); the deferred/instance records
+    # below complete it, so the post-resolve re-display reads the staged
+    # transition from the marker and never re-derives the pre-action
+    # conflict (the user's Fedora post-resolve loop).
+    display_manager_stage_marker_reset_landing "$target_service"
 
     # 1. The stray ENABLED units (never the target): the guarded offline
     # disable, the round-192 order (the disables before the target's enable).
@@ -25150,6 +25192,67 @@ display_manager_record_staged_instance()
     return 0
 }
 
+# Round 238 (the single-truth staged-state marker): reset the persistent
+# dm-deferred-state marker to THIS staged action's shape and record the
+# landing DM (the next-boot primary).  The marker is the ONE authoritative
+# staged-state record both the conflict evidence and the post-action menu
+# rendering consume — a stale earlier shape never leaks into the next
+# transition (the round-54 rule), the scope tag keeps a host-scope marker
+# from reading as a target-scope transition (and vice versa), and the
+# landing record lets the alias-less template landing (the ly class — the
+# round-236b shape removes the alias) derive the transition pair from the
+# marker alone.  Written at every staged action's confirmed mutation start
+# (the switch, the resolve, the restore, the adaptive repair) — the purge's
+# deferred/instance records follow and complete the shape.
+display_manager_stage_marker_reset_landing()
+{
+    local landing="$1"
+    local state_root="${STATE_ROOT:-/run/boot-bitch}"
+    : > "$state_root/dm-deferred-state" 2>/dev/null || true
+    if (( RUNNING_HOST_MODE == 1 )); then
+        printf 'scope host\n' >> "$state_root/dm-deferred-state" 2>/dev/null || true
+    else
+        printf 'scope target\n' >> "$state_root/dm-deferred-state" 2>/dev/null || true
+    fi
+    [[ -n "$landing" ]] || return 0
+    printf 'landing %s\n' "$landing" >> "$state_root/dm-deferred-state" 2>/dev/null || true
+    return 0
+}
+
+# Round 238 (the single-truth staged marker): the landing DM is still the
+# configured primary on THIS scope — the marker stays authoritative only
+# while the staged configuration holds (a user-side revert or a foreign
+# configuration must fail the marker open and let the live evidence speak).
+# The template landing's configuration is its ENABLED INSTANCE (the alias
+# is removed by the round-236b landing), the plain landing's is the alias
+# target, else the enabled plain unit.
+display_manager_landing_still_configured()
+{
+    local landing="$1" landing_base="${landing%.service}"
+    [[ -n "$landing" ]] || return 1
+    if display_manager_enabled_template_instance "$landing_base" >/dev/null 2>&1; then
+        return 0
+    fi
+    if [[ -L "$TARGET_ROOT/etc/systemd/system/display-manager.service" ]]; then
+        local alias_target="" alias_service=""
+        alias_target="$(basename "$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)" 2>/dev/null || true)"
+        if [[ -n "$alias_target" ]]; then
+            if [[ "$alias_target" == *@.service ]]; then
+                alias_service="${alias_target%@.service}.service"
+            else
+                alias_service="$alias_target"
+            fi
+            display_manager_services_same_manager "$alias_service" "$landing" && return 0
+        fi
+    fi
+    local enabled_state=""
+    enabled_state="$(systemctl --root="$TARGET_ROOT" is-enabled "$landing" 2>/dev/null || true)"
+    case "$enabled_state" in
+        enabled|enabled-runtime|indirect) return 0 ;;
+    esac
+    return 1
+}
+
 # Round 50 (the never-kill-your-own-session rule): the display manager
 # serving the LIVE logind session (the repair's own session — the user's
 # re-test: the resolution purged the lightdm serving the running session and
@@ -25461,19 +25564,25 @@ display_manager_resolution_target()
 }
 
 # Round 52 (the deferred-transition evidence model): the tool's OWN staged
-# state — the session record's deferred DM (the dm-purge-state 'deferred'
-# entries from the current + the latest prior sessions) that is still
-# running while a DIFFERENT DM is enabled and the alias points there = the
-# intentional transition, never a conflict.  Prints
-# "<new_service><TAB><deferred_service>" for the matching shape; nothing
-# otherwise — the suppression is scoped to the deferral the tool itself
-# performed, so a genuine conflict is never masked.
+# state — the marker's deferred DM that is still running while a DIFFERENT
+# DM is staged as the landing (the next-boot primary) = the intentional
+# transition, never a conflict.  Round 238 (the single-truth marker): the
+# derivation reads the marker record FIRST — the landing record (the
+# round-238 write), else the pre-round-238 fallbacks (the alias target,
+# else the staged template instance — the alias-less ly shape) — and the
+# live evidence only fills the validation (the landing still configured,
+# the deferred still serving).  Prints
+# "<landing_service><TAB><deferred_service><TAB><staged_instances>" for the
+# matching shape; nothing otherwise — the suppression is scoped to the
+# deferral the tool itself performed, so a genuine conflict is never masked.
 display_manager_deferred_transition()
 {
     local state_root="${STATE_ROOT:-/run/boot-bitch}"
     local state_file="" kind="" svc="" deferred_svc=""
-    local alias_target="" alias_service=""
-    local -a deferred=() staged_instances=()
+    local marker_scope="" landing_record="" landing=""
+    local -a deferred=() staged_instances=() serving_deferred=()
+    local scope_marker="target"
+    (( RUNNING_HOST_MODE == 1 )) && scope_marker="host"
     [[ -d "$state_root" ]] || return 0
     # The PERSISTENT deferred marker (the session dirs are deleted at the
     # helper's exit) plus the live session's file (the same-run re-display).
@@ -25481,36 +25590,30 @@ display_manager_deferred_transition()
         [[ -f "$state_file" ]] || continue
         while IFS=' ' read -r kind svc; do
             [[ -n "$svc" ]] || continue
-            if [[ "$kind" == deferred ]]; then
-                deferred+=("$svc")
-            elif [[ "$kind" == instance ]]; then
-                staged_instances+=("$svc")
-            fi
+            case "$kind" in
+                scope) marker_scope="$svc" ; continue ;;
+                landing) landing_record="$svc" ; continue ;;
+                deferred) deferred+=("$svc") ; continue ;;
+                instance) staged_instances+=("$svc") ; continue ;;
+            esac
         done < "$state_file"
     done
-    ((${#deferred[@]} > 0)) || return 0
-    [[ -L "$TARGET_ROOT/etc/systemd/system/display-manager.service" ]] || return 0
-    alias_target="$(basename "$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)" 2>/dev/null || true)"
-    [[ -n "$alias_target" ]] || return 0
-    if [[ "$alias_target" == *@.service ]]; then
-        # The template-shaped alias (<base>@.service) collapses to its base
-        # service; a plain alias keeps its name as-is.
-        alias_service="${alias_target%@.service}.service"
-    else
-        alias_service="$alias_target"
+    # A staged action written for the OTHER scope (a host-scope switch read
+    # during a target-scope repair) never reads as this scope's transition;
+    # a pre-round-238 marker (no scope record) still applies (the round-52
+    # shape).
+    if [[ -n "$marker_scope" && "$marker_scope" != "$scope_marker" ]]; then
+        return 0
     fi
+    # The deferred DMs that are STILL serving (the staged shape — a deferred
+    # record whose daemon is gone is a completed transition, never the
+    # pending pair).  Round 237 (the template-shape gap): a template-unit DM
+    # serves through its INSTANCE (<base>@<tty>.service), never the plain
+    # unit — the is-active check falls back to the running daemon (the pgrep
+    # shape the conflict evidence uses) so a surviving ly session still
+    # reads as the deferred transition, never a conflict.
     for deferred_svc in "${deferred[@]:-}"; do
-        [[ -n "$deferred_svc" && "$deferred_svc" != "$alias_service" ]] || continue
-        if [[ "$deferred_svc" == gdm.service || "$deferred_svc" == gdm3.service ]] \
-            && [[ "$alias_service" == gdm.service || "$alias_service" == gdm3.service ]]; then
-            continue
-        fi
-        # The deferred DM must still be serving (running) — the staged shape.
-        # Round 237 (the template-shape gap): a template-unit DM serves
-        # through its INSTANCE (<base>@<tty>.service), never the plain unit —
-        # the is-active check falls back to the running daemon (the pgrep
-        # shape the conflict evidence uses) so a surviving ly session still
-        # reads as the deferred transition, never a conflict.
+        [[ -n "$deferred_svc" ]] || continue
         if (( RUNNING_HOST_MODE == 1 )) && [[ -d /run/systemd/system ]] \
             && command -v systemctl >/dev/null 2>&1; then
             if ! systemctl is-active --quiet "$deferred_svc" 2>/dev/null \
@@ -25519,16 +25622,66 @@ display_manager_deferred_transition()
                 continue
             fi
         fi
-        local staged_inst_list=""
-        if ((${#staged_instances[@]} > 0)); then
-            local staged_one=""
-            for staged_one in "${staged_instances[@]:-}"; do
-                staged_inst_list="${staged_inst_list:+$staged_inst_list,}$staged_one"
+        serving_deferred+=("$deferred_svc")
+    done
+    ((${#serving_deferred[@]} > 0)) || return 0
+    # The landing (the next-boot primary): the marker's own record first
+    # (the round-238 single truth — required for the alias-less template
+    # landing); a pre-round-238 marker falls back to the configured-primary
+    # evidence — the alias target (the plain-unit shape), else the staged
+    # template instance of a base that is not the deferred DM (the ly
+    # shape; several distinct staged bases are ambiguous and never guess).
+    if [[ -n "$landing_record" ]]; then
+        landing="$landing_record"
+    else
+        if [[ -L "$TARGET_ROOT/etc/systemd/system/display-manager.service" ]]; then
+            local alias_target="" alias_service=""
+            alias_target="$(basename "$(readlink "$TARGET_ROOT/etc/systemd/system/display-manager.service" 2>/dev/null || true)" 2>/dev/null || true)"
+            if [[ -n "$alias_target" ]]; then
+                if [[ "$alias_target" == *@.service ]]; then
+                    alias_service="${alias_target%@.service}.service"
+                else
+                    alias_service="$alias_target"
+                fi
+                landing="$alias_service"
+            fi
+        fi
+        if [[ -z "$landing" ]]; then
+            local inst_one="" inst_base="" inst_deferred=false
+            for inst_one in "${staged_instances[@]:-}"; do
+                [[ -n "$inst_one" ]] || continue
+                inst_base="${inst_one%@*}.service"
+                inst_deferred=false
+                for deferred_svc in "${serving_deferred[@]:-}"; do
+                    display_manager_services_same_manager "$inst_base" "$deferred_svc" \
+                        && inst_deferred=true
+                done
+                [[ "$inst_deferred" == false ]] || continue
+                if [[ -n "$landing" ]] \
+                    && ! display_manager_services_same_manager "$landing" "$inst_base"; then
+                    landing=""
+                    break
+                fi
+                landing="$inst_base"
             done
         fi
-        printf '%s\t%s\t%s\n' "$alias_service" "$deferred_svc" "$staged_inst_list"
-        return 0
+    fi
+    [[ -n "$landing" ]] || return 0
+    for deferred_svc in "${serving_deferred[@]:-}"; do
+        display_manager_services_same_manager "$landing" "$deferred_svc" && return 0
     done
+    # The landing must still be the configured primary on this scope — the
+    # marker stays authoritative only while the staged configuration holds.
+    display_manager_landing_still_configured "$landing" || return 0
+    deferred_svc="${serving_deferred[0]}"
+    local staged_inst_list=""
+    if ((${#staged_instances[@]} > 0)); then
+        local staged_one=""
+        for staged_one in "${staged_instances[@]:-}"; do
+            staged_inst_list="${staged_inst_list:+$staged_inst_list,}$staged_one"
+        done
+    fi
+    printf '%s\t%s\t%s\n' "$landing" "$deferred_svc" "$staged_inst_list"
     return 0
 }
 
@@ -25625,6 +25778,12 @@ display_manager_restore_default()
         # fallback below); console validation/repair belongs to this accepted
         # mutating path, never to menu rendering or an abort.
         repair_unlock_console_routing
+        # Round 238 (the single-truth marker): the confirmed restore stages
+        # the landing NOW (the same reset + landing record the switch and
+        # the resolve write) — the post-restore re-display derives the
+        # staged transition from the marker, never from a stale pre-action
+        # derivation.
+        display_manager_stage_marker_reset_landing "$default_service"
         # restore_display_manager_to re-points the restore globals at the
         # DERIVED default service before the shared body runs.
         restore_display_manager_to "$default_service"
@@ -25688,6 +25847,10 @@ display_manager_restore_default()
                 return 1 ;;
         esac
         repair_unlock_console_routing
+        # Round 238 (the single-truth marker): the confirmed fallback restore
+        # stages its landing the same way (the marker reset + the landing
+        # record) — the purge's deferred records below complete the shape.
+        display_manager_stage_marker_reset_landing "$DISPLAY_MANAGER_SERVICE"
         restore_display_manager_to "$DISPLAY_MANAGER_SERVICE"
         # Round 48 (the single-primary rule): every OTHER installed DM is
         # purged (disabled + stopped — services, never packages).

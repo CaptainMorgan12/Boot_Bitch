@@ -648,6 +648,135 @@ fi
         || { echo 'FAIL: the deferred non-serving gdm3 stray lacks the stop-note' >&2; cat "$SESSION_LOG" >&2; exit 1; }
 )
 
+# ROUND 238 — the single-truth staged marker (the user's Fedora post-action
+# loop): every staged action resets the marker to ITS shape (the scope tag +
+# the landing record; the purge's deferred/instance records complete it),
+# and the marker-first derivation renders the staged transition + suppresses
+# the conflict line for the tool's OWN staged state — including the
+# alias-less template landing (the ly class: the round-236b landing REMOVES
+# the alias the round-52 suppression depended on, so the pair must derive
+# from the marker, never the alias).  The post-action re-display shows the
+# staged transition with NO conflict re-offer (the user's finding: the same
+# conflict line + the same resolve entry re-appeared after the switch AND
+# after the resolve).
+(
+    source <(sed '/^main "$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    r238_root="$(mktemp -d)"
+    trap 'rm -rf -- "$r238_root"' EXIT
+    mkdir -p "$r238_root/session" "$r238_root/target/usr/lib/systemd/system" \
+        "$r238_root/target/etc/systemd/system/multi-user.target.wants"
+    SESSION_DIR="$r238_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    STATE_ROOT="$r238_root/state"; mkdir -p "$STATE_ROOT"
+    TARGET_ROOT="$r238_root/target"
+    RUNNING_HOST_MODE=1
+    # The staged shape: the alias-less template landing (ly@tty2 enabled, no
+    # display-manager.service alias), the sddm daemon still serving.
+    touch "$TARGET_ROOT/usr/lib/systemd/system/ly@.service" \
+        "$TARGET_ROOT/usr/lib/systemd/system/sddm.service" \
+        "$TARGET_ROOT/usr/lib/systemd/system/lightdm.service" \
+        "$TARGET_ROOT/usr/lib/systemd/system/gdm.service"
+    ln -sfn /usr/lib/systemd/system/ly@.service \
+        "$TARGET_ROOT/etc/systemd/system/multi-user.target.wants/ly@tty2.service"
+    systemctl() {
+        local cmd="${1:-}" unit="${2:-}"
+        if [[ "$cmd" == --root || "$cmd" == --root=* ]]; then
+            cmd="${2:-}"
+            unit="${3:-}"
+        fi
+        if [[ "$cmd" == "is-active" ]]; then
+            [[ "$unit" == "--quiet" ]] && unit="${4:-}"
+            [[ "$unit" == sddm.service ]] && return 0
+            return 1
+        fi
+        if [[ "$cmd" == "is-enabled" ]]; then
+            case "$unit" in
+                ly@tty2.service)
+                    [[ -L "$TARGET_ROOT/etc/systemd/system/multi-user.target.wants/ly@tty2.service" ]] \
+                        && printf 'enabled\n' || printf 'disabled\n' ;;
+                ly.service)
+                    [[ -L "$TARGET_ROOT/etc/systemd/system/multi-user.target.wants/ly@tty2.service" ]] \
+                        && printf 'indirect\n' || printf 'disabled\n' ;;
+                *) printf 'disabled\n' ;;
+            esac
+            return 0
+        fi
+        return 1
+    }
+    pgrep() { [[ "$1" == "-x" && "$2" == "sddm" ]] && return 0; return 1; }
+    display_manager_package_for_service() { printf '%s\n' "${1%.service}"; }
+    # The rig's CURRENT marker shape (the user's last action was the
+    # pre-round-238 resolve): deferred + instance records, NO landing and NO
+    # scope record — the fallback derivation must still read the staged pair.
+    printf 'deferred sddm.service\ninstance ly@tty2.service\n' > "$STATE_ROOT/dm-deferred-state"
+    pair="$(display_manager_deferred_transition)"
+    [[ "$pair" == $'ly.service\tsddm.service\tly@tty2.service' ]] \
+        || { echo "FAIL: the pre-round-238 marker did not derive the staged pair (got '${pair//$'\t'/,}')" >&2; exit 1; }
+    # The decision correction: the round-192 active override (sddm is still
+    # active) must yield to the staged landing — the resolve names ly.
+    resolve_display_manager \
+        || { echo "FAIL: the staged resolve refused (reason: $DISPLAY_MANAGER_RESOLVE_REASON)" >&2; exit 1; }
+    [[ "$DISPLAY_MANAGER_SERVICE" == ly.service ]] \
+        || { echo "FAIL: the staged decision did not name the landing (got $DISPLAY_MANAGER_SERVICE)" >&2; exit 1; }
+    # The marker-first conflict derivation: no conflict, the staged line.
+    display_manager_conflict_evidence
+    [[ -z "$DISPLAY_MANAGER_CONFLICT_LINE" ]] \
+        || { echo "FAIL: the staged state re-derived the conflict (${DISPLAY_MANAGER_CONFLICT_LINE})" >&2; exit 1; }
+    [[ "$DISPLAY_MANAGER_TRANSITION_LINE" == 'ly enabled — takes effect at the next login/reboot; SDDM still serving the current session' ]] \
+        || { echo "FAIL: the staged transition line did not render (got '${DISPLAY_MANAGER_TRANSITION_LINE}')" >&2; exit 1; }
+    # The post-action re-display (the walk-through menu the user saw after
+    # the switch): the Found block names the staged transition, the conflict
+    # line and the resolve entry are ABSENT.
+    : > "$r238_root/menu"
+    shell_interactive_enabled() { return 0; }
+    target_display_manager_backend() { printf 'systemd\n'; }
+    display_manager_vendor_default() { printf 'sddm.service\n'; }
+    display_manager_vendor_default_line() { printf 'SDDM (sddm.service)\n'; }
+    display_manager_switch_candidates() { return 0; }
+    boot_failure_classification() { BOOT_REACHED=desktop; }
+    helper_menu_prompt() { printf '%s\n' "$1" > "$r238_root/menu"; HELPER_MENU_ANSWER=0; return 0; }
+    repair_change_status() { :; }
+    unlock_console_display_final_status() { :; }
+    mutating_cancel_checkpoint() { :; }
+    display_manager_interactive_menu
+    grep -Fq 'current display manager: ly (ly.service)' "$r238_root/menu" \
+        || { echo 'FAIL: the staged re-display did not name the landing as the current manager' >&2; cat "$r238_root/menu" >&2; exit 1; }
+    grep -Fq 'pending display manager transition: ly enabled — takes effect at the next login/reboot; SDDM still serving the current session' "$r238_root/menu" \
+        || { echo 'FAIL: the staged re-display lacks the pending-transition line' >&2; cat "$r238_root/menu" >&2; exit 1; }
+    grep -Fq 'display manager conflict:' "$r238_root/menu" \
+        && { echo 'FAIL: the staged re-display re-reported the conflict line' >&2; cat "$r238_root/menu" >&2; exit 1; }
+    grep -Fq 'Resolve the display manager conflict' "$r238_root/menu" \
+        && { echo 'FAIL: the staged re-display re-offered the resolve entry' >&2; cat "$r238_root/menu" >&2; exit 1; }
+    grep -Fq 'Restore the default graphical login manager (SDDM)' "$r238_root/menu" \
+        || { echo 'FAIL: the staged re-display lost the explicit restore option' >&2; cat "$r238_root/menu" >&2; exit 1; }
+    # The staged-action marker reset: the switch/resolve/restore all reset
+    # the marker to THIS action's shape (the scope tag + the landing record;
+    # a stale earlier shape never leaks into the next transition).
+    printf 'deferred lightdm.service\n' > "$STATE_ROOT/dm-deferred-state"
+    display_manager_stage_marker_reset_landing lightdm.service
+    [[ "$(cat "$STATE_ROOT/dm-deferred-state")" == $'scope host\nlanding lightdm.service' ]] \
+        || { echo 'FAIL: the host-scope marker reset did not land the scope + landing records' >&2; cat "$STATE_ROOT/dm-deferred-state" >&2; exit 1; }
+    RUNNING_HOST_MODE=0
+    display_manager_stage_marker_reset_landing greetd.service
+    [[ "$(cat "$STATE_ROOT/dm-deferred-state")" == $'scope target\nlanding greetd.service' ]] \
+        || { echo 'FAIL: the target-scope marker reset did not land the scope + landing records' >&2; cat "$STATE_ROOT/dm-deferred-state" >&2; exit 1; }
+    # A foreign-scope marker never reads as this scope's transition (the
+    # cross-scope leak guard): the target-scope marker above must not
+    # suppress on the running host.
+    pair="$(display_manager_deferred_transition)"
+    [[ -z "$pair" ]] \
+        || { echo "FAIL: the target-scope marker leaked into the running-host derivation (got '${pair//$'\t'/,}')" >&2; exit 1; }
+    # The landing must still be the configured primary: with the enablement
+    # gone the marker fails open (a genuine conflict is never masked).
+    RUNNING_HOST_MODE=1
+    printf 'scope host\nlanding ly.service\ndeferred sddm.service\ninstance ly@tty2.service\n' > "$STATE_ROOT/dm-deferred-state"
+    rm -f "$TARGET_ROOT/etc/systemd/system/multi-user.target.wants/ly@tty2.service"
+    pair="$(display_manager_deferred_transition)"
+    [[ -z "$pair" ]] \
+        || { echo "FAIL: the marker suppressed with the landing no longer configured (got '${pair//$'\t'/,}')" >&2; exit 1; }
+)
+
 # FINDING 2 — the Ubuntu /etc/gdm3/custom.conf autologin path: a GDM landing
 # disables the autologin in EVERY GDM config layout, the Ubuntu custom.conf
 # included (AutomaticLoginEnable -> False + the AutomaticLogin line removed).
@@ -1027,6 +1156,7 @@ fi
     TARGET_ROOT="$changed_restore_root"
     SESSION_DIR="$changed_restore_root/session"
     SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    STATE_ROOT="$changed_restore_root/state"; mkdir -p "$STATE_ROOT"
     DISPLAY_BASELINE_B64=""
     RUNNING_HOST_MODE=1
     detect_display_manager() {
@@ -1223,6 +1353,7 @@ fi
     mkdir -p "$ud_root/session"
     SESSION_DIR="$ud_root/session"
     SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    STATE_ROOT="$ud_root/state"; mkdir -p "$STATE_ROOT"
     TARGET_ROOT="$ud_root"
     RUNNING_HOST_MODE=0
     DISPLAY_BASELINE_B64=""
