@@ -24653,6 +24653,17 @@ void MainWindow::loadPendingReboots()
         entry.bootId = m_settings->value(QStringLiteral("bootId")).toString();
         m_settings->endGroup();
         if (!entry.key.isEmpty()) {
+            // Load-time normalization (the user's TUXEDO finding): a
+            // pre-round-17 persisted record still carries the verbose
+            // detail (the generic artifact phrase + the em-dash scope
+            // tail).  Normalize the exact known old shapes BEFORE the
+            // render and persist the normalized detail back, so the
+            // banner renders the minimal form and the file self-cleans.
+            const QString normalizedDetail = normalizeRebootRequiredDetail(entry.detail);
+            if (normalizedDetail != entry.detail) {
+                entry.detail = normalizedDetail;
+                persistPendingReboot(entry);
+            }
             m_pendingReboots.append(entry);
         }
     }
@@ -24681,6 +24692,14 @@ void MainWindow::loadPendingReboots()
             entry.bootId.clear();
             m_settings->endGroup();
             if (!entry.key.isEmpty()) {
+                // The target-scope twin of the host load-time normalization
+                // above: the pre-round-17 target records carried the same
+                // generic phrases and the repair-target scope tail.
+                const QString normalizedDetail = normalizeRebootRequiredDetail(entry.detail);
+                if (normalizedDetail != entry.detail) {
+                    entry.detail = normalizedDetail;
+                    persistTargetPendingReboot(identity, entry);
+                }
                 entries.append(entry);
             }
         }
@@ -24688,6 +24707,62 @@ void MainWindow::loadPendingReboots()
             m_targetPendingReboots.insert(identity, entries);
         }
     }
+}
+
+// The load-time normalization (the user's TUXEDO finding — the old verbose
+// records kept rendering after the minimal-label upgrade).  The pre-round-17
+// helper emitted `<detail> — <scope tail>` for every record and a generic
+// artifact phrase as the detail for the stage records; the round-17 commit
+// (the minimal-label ruling) dropped both.  This normalizes ONLY the exact
+// known old shapes, at load, once per record: (1) the scope tail is stripped
+// from the detail (any dash variant of the em dash the emitter used); (2) a
+// detail that then matches one of the round-17 dropped generic phrases
+// becomes the EMPTY detail (the repair name alone — the round-17 minimal
+// emission stays); (3) anything else — an identifier-bearing detail (the
+// kernel version, the display manager name) or an unknown/future shape —
+// renders as-is (fail-safe: an unrecognized detail is never touched).
+QString MainWindow::normalizeRebootRequiredDetail(const QString &detail) const
+{
+    if (detail.isEmpty()) {
+        return detail;
+    }
+    // The emitter appended " — <tail>" with an em dash (U+2014); accept the
+    // en dash, the plain hyphen and surrounding whitespace as the known
+    // variants.  The tail itself is exact — the two scope clauses only.
+    // (The dashes are literal characters via C++ universal-character-names:
+    // PCRE2 does not accept \u escapes inside a character class.)
+    static const QRegularExpression tailRe(QStringLiteral(
+        "(?:[\\s\u2014\u2013-]*)(?:takes effect at the next reboot/login of the running host|takes effect at the repair target's next boot)[\\s]*$"));
+    QString normalized = detail;
+    normalized.remove(tailRe);
+    normalized = normalized.trimmed();
+    // The round-17 dropped generic artifact phrases, matched exactly (the
+    // 8ebf5c0 helper diff — the stage records, the numlock/rollback/home
+    // phrases and the boot-entry-save/network/input host-arm wordings).
+    static const QStringList genericPhrases = {
+        QStringLiteral("the rebuilt driver module"),
+        QStringLiteral("the rebuilt initramfs images"),
+        QStringLiteral("the reinstalled bootloader artifacts"),
+        QStringLiteral("the regenerated GRUB configuration"),
+        QStringLiteral("the regenerated extlinux configuration"),
+        QStringLiteral("the reconciled boot artifacts"),
+        QStringLiteral("the graphics driver change"),
+        QStringLiteral("the one-boot nomodeset fallback"),
+        QStringLiteral("the Num Lock early-boot change"),
+        QStringLiteral("the changed boot default"),
+        QStringLiteral("input-module and initramfs changes"),
+        QStringLiteral("network-module and initramfs changes"),
+        QStringLiteral("network-module changes"),
+        QStringLiteral("the rolled-back snapshot becomes the running root"),
+        QStringLiteral("the rolled-back /home snapshot becomes the running /home"),
+        QStringLiteral("the boot menu order"),
+        QStringLiteral("the firmware boot-order change"),
+        QStringLiteral("the firmware boot-entry change"),
+    };
+    if (genericPhrases.contains(normalized)) {
+        return QString();
+    }
+    return normalized;
 }
 
 void MainWindow::persistPendingReboot(const PendingRebootEntry &entry)

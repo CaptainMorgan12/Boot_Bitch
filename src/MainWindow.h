@@ -835,6 +835,16 @@ private:
         QString bootId;
     };
     void loadPendingReboots();
+    // The load-time normalization of persisted reboot-required records (the
+    // user's TUXEDO finding): a pre-round-17 record still carries the
+    // verbose detail (a generic artifact phrase + the em-dash scope tail).
+    // The load path strips the known scope tails and empties the exact
+    // round-17 dropped generic phrases — an identifier-bearing detail (the
+    // kernel version, the display manager name) or an unknown/future shape
+    // is returned as-is (fail-safe: never touch a detail we do not
+    // recognize).  The normalized value is persisted back, so the config
+    // self-cleans on the next save.
+    QString normalizeRebootRequiredDetail(const QString &detail) const;
     void migrateLegacyRollbackKeys();
     void persistPendingReboot(const PendingRebootEntry &entry);
     void persistTargetPendingReboot(const QString &identity,
