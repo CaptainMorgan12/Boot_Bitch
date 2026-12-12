@@ -249,7 +249,7 @@ grep -Eq "grep -Exq 'enabled\|enabled-runtime\|alias\|indirect'" "$HELPER" \
 # round-83b write-verify trap (the Debian-family config.toml whose
 # [default_session] is the LAST section) is pinned.
 # ---------------------------------------------------------------------------
-grep -q 'GREETD_LANDING_REFUSAL_RC=42' "$HELPER" \
+grep -q 'DM_LANDING_REFUSAL_RC=42' "$HELPER" \
     || { echo 'FAIL: greetd landing refusal code is missing' >&2; exit 1; }
 grep -q 'display_manager_greetd_write_session_command' "$HELPER" \
     || { echo 'FAIL: greetd session-command write is missing' >&2; exit 1; }
@@ -275,7 +275,7 @@ grep -q 'grep -Eq .*AutomaticLoginEnable' "$HELPER" \
     || { echo 'FAIL: the GDM autologin disable probe is missing' >&2; exit 1; }
 grep -q '/etc/gdm3/custom.conf' "$HELPER" \
     || { echo 'FAIL: the Ubuntu /etc/gdm3/custom.conf autologin path is not probed (the round-83c finding 2)' >&2; exit 1; }
-grep -q 'switch_rc == GREETD_LANDING_REFUSAL_RC' "$HELPER" \
+grep -q 'switch_rc == DM_LANDING_REFUSAL_RC' "$HELPER" \
     || { echo 'FAIL: the walk-through no longer re-displays the menu on a greetd-landing refusal' >&2; exit 1; }
 write_config_body="$(sed -n '/^display_manager_greetd_write_config()/,/^}/p' "$HELPER")"
 if grep -q '[[:space:]]fail ' <<<"$write_config_body"; then
@@ -286,6 +286,89 @@ if grep -q 'command = "wlgreet"' <<<"$write_config_body"; then
     echo 'FAIL: the greetd write still carries the bare-wlgreet tail-flush shape (the write-verify trap)' >&2
     exit 1
 fi
+
+# The DM-landing generalization: the per-DM landing dispatch, the LightDM
+# greeter machinery, the standard-DM presence checks and the ly template
+# confirmation must all exist.
+grep -q '^display_manager_landing_preflight()' "$HELPER" \
+    || { echo 'FAIL: the per-DM landing preflight dispatch is missing' >&2; exit 1; }
+grep -q '^display_manager_landing()' "$HELPER" \
+    || { echo 'FAIL: the per-DM landing dispatch is missing' >&2; exit 1; }
+grep -q '^lightdm_configured_greeter()' "$HELPER" \
+    || { echo 'FAIL: the LightDM greeter probe is missing' >&2; exit 1; }
+grep -q '^display_manager_lightdm_landing()' "$HELPER" \
+    || { echo 'FAIL: the LightDM landing is missing' >&2; exit 1; }
+grep -q '^display_manager_lightdm_write_greeter()' "$HELPER" \
+    || { echo 'FAIL: the LightDM greeter-session write is missing' >&2; exit 1; }
+grep -q 'greeter-session=' "$HELPER" \
+    || { echo 'FAIL: the LightDM greeter-session configuration is missing' >&2; exit 1; }
+grep -q 'reason lightdm-greeter-not-installable' "$HELPER" \
+    || { echo 'FAIL: the lightdm-greeter-not-installable refusal is missing' >&2; exit 1; }
+grep -q '^display_manager_standard_greeter_payload()' "$HELPER" \
+    || { echo 'FAIL: the standard-DM greeter presence probe is missing' >&2; exit 1; }
+grep -q '^display_manager_template_landing_confirm()' "$HELPER" \
+    || { echo 'FAIL: the ly template landing confirmation is missing' >&2; exit 1; }
+grep -q '^display_manager_dm_greeter_note()' "$HELPER" \
+    || { echo 'FAIL: the per-DM greeter-note dispatch is missing' >&2; exit 1; }
+
+# The install-candidate surface + the isolated foreign-package machinery:
+# the shared single entry point, the suite-named candidate states and
+# labels, the apply-time re-verification, and the MANUAL-ONLY install arm
+# (the automated dispatch paths must never reach it).
+grep -q '^isolated_apt_suite_flow()' "$HELPER" \
+    || { echo 'FAIL: the shared isolated foreign-package entry point is missing' >&2; exit 1; }
+grep -q '^display_manager_isolated_suite_verdict()' "$HELPER" \
+    || { echo 'FAIL: the isolated Debian-suite availability ladder is missing' >&2; exit 1; }
+grep -q '^display_manager_availability_install_state()' "$HELPER" \
+    || { echo 'FAIL: the candidate install-state classifier is missing' >&2; exit 1; }
+grep -q '^display_manager_install_candidate_preflight()' "$HELPER" \
+    || { echo 'FAIL: the install-candidate apply-time re-verification is missing' >&2; exit 1; }
+grep -q 'installable-trixie' "$HELPER" \
+    || { echo 'FAIL: the trixie suite-named candidate state is missing' >&2; exit 1; }
+grep -q 'installable-sid' "$HELPER" \
+    || { echo 'FAIL: the sid suite-named candidate state is missing' >&2; exit 1; }
+grep -Fq ' — isolated install)' "$HELPER" \
+    || { echo 'FAIL: the suite-named candidate label is missing' >&2; exit 1; }
+grep -Fq '(install from repositories)' "$HELPER" \
+    || { echo 'FAIL: the install-from-repositories candidate label is missing' >&2; exit 1; }
+grep -Fq 'repository availability is re-verified before any change' "$HELPER" \
+    || { echo 'FAIL: the CONFIRM no longer names the apply-time availability re-verification' >&2; exit 1; }
+grep -Fq 'the suite is scanned in a scratch directory and is never added to this system' "$HELPER" \
+    || { echo 'FAIL: the suite CONFIRM no longer names the isolated-install nature' >&2; exit 1; }
+grep -q 'reason dm-install-candidate-unavailable' "$HELPER" \
+    || { echo 'FAIL: the install-candidate refusal reason is missing' >&2; exit 1; }
+grep -q 'reason dm-isolated-dep-conflict' "$HELPER" \
+    || { echo 'FAIL: the isolated dependency-conflict refusal reason is missing' >&2; exit 1; }
+grep -q 'reason dm-isolated-install-unavailable' "$HELPER" \
+    || { echo 'FAIL: the isolated-install follow-up refusal reason is missing' >&2; exit 1; }
+# The MANUAL-ONLY contract: the install arm's mode=install is reachable ONLY
+# from the interactive walk-through path — the flow itself guards the
+# session flag and the single legal call site is the switch's
+# install-candidate preflight (the walk-through's own apply).
+manual_only_body="$(sed -n '/^display_manager_install_candidate_preflight()/,/^}/p' "$HELPER")"
+grep -Fq 'isolated_apt_suite_flow install' <<<"$manual_only_body" \
+    || { echo 'FAIL: the install-candidate preflight lost the install-arm reach' >&2; exit 1; }
+if grep -Eq '^run_repair|^adaptive_|^repair_boot_stack' "$HELPER" >/dev/null; then
+    flow_sites="$(grep -vE '^[[:space:]]*#' "$HELPER" | grep -cF 'isolated_apt_suite_flow install')"
+    [[ "$flow_sites" == 1 ]] \
+        || { echo "FAIL: the install arm has $flow_sites call sites — the MANUAL-ONLY contract requires exactly one" >&2; exit 1; }
+fi
+grep -q 'plan-refused-manual-only' "$HELPER" \
+    || { echo 'FAIL: the install arm lost the manual-only guard' >&2; exit 1; }
+grep -q 'apt_config_fingerprint' "$HELPER" \
+    || { echo 'FAIL: the apt-configuration fingerprint (the discriminating check) is missing' >&2; exit 1; }
+grep -q 'TEMP_TARGET_PATHS+=("\$scratch")' "$HELPER" \
+    || { echo 'FAIL: the isolated scratch is not registered for the EXIT-trap sweep' >&2; exit 1; }
+# The landing-verify ordering: the ly template-instance confirmation and the
+# standard-greeter presence checks verify the POST-DANCE state — the switch
+# must call display_manager_landing_verify AFTER the enable/repoint dance
+# (the X11 registry reconcile marks its end), never before the instance the
+# dance enables exists (the pre-dance slot would fail every ly switch).
+switch_body="$(sed -n '/^display_manager_switch()/,/^}/p' "$HELPER")"
+x11_ln="$(grep -n 'display_manager_x11_registry_reconcile "\$unit" "\$to_label"' <<<"$switch_body" | head -n1 | cut -d: -f1)"
+verify_ln="$(grep -n 'display_manager_landing_verify "\$to_service"' <<<"$switch_body" | head -n1 | cut -d: -f1)"
+[[ -n "$x11_ln" && -n "$verify_ln" && "$verify_ln" -gt "$x11_ln" ]] \
+    || { echo 'FAIL: the switch runs the landing verification before the enable/repoint dance' >&2; exit 1; }
 
 # The round-83b landing shape: the stock agreety greeter + the
 # [default_session]-LAST config.toml (the Debian-family trap shape) + the
@@ -381,15 +464,15 @@ fi
     repair_change_status() { printf 'Repair change status %s: %s\n' "$1" "$2"; }
     rc=0
     display_manager_greetd_landing_preflight || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo 'FAIL: the no-session-shell preflight did not refuse (rc='"$rc"')' >&2; exit 1; }
-    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-no-session-shell ]] \
+    [[ "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == greetd-no-session-shell ]] \
         || { echo 'FAIL: the no-session-shell refusal reason is missing' >&2; exit 1; }
     rc=0
     display_manager_greetd_landing || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo 'FAIL: the no-session-shell landing did not refuse (rc='"$rc"')' >&2; exit 1; }
-    emit_out="$(display_manager_greetd_emit_refusal_status)"
+    emit_out="$(display_manager_landing_emit_refusal_status)"
     grep -Fqx 'Repair change status display: unchanged|reason:greetd-no-session-shell' <<<"$emit_out" \
         || { echo 'FAIL: the no-session-shell refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
 )
@@ -446,11 +529,11 @@ fi
     repair_change_status() { printf 'Repair change status %s: %s\n' "$1" "$2"; }
     rc=0
     display_manager_greetd_landing || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo 'FAIL: the missing-config landing did not refuse (rc='"$rc"')' >&2; exit 1; }
-    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-config-missing ]] \
+    [[ "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == greetd-config-missing ]] \
         || { echo 'FAIL: the missing-config refusal reason is wrong' >&2; exit 1; }
-    emit_out="$(display_manager_greetd_emit_refusal_status)"
+    emit_out="$(display_manager_landing_emit_refusal_status)"
     grep -Fqx 'Repair change status display: unchanged|reason:greetd-config-missing' <<<"$emit_out" \
         || { echo 'FAIL: the missing-config refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
 )
@@ -534,15 +617,15 @@ fi
         || { echo 'FAIL: the gnome-session wayland shell was not classified GNOME-Wayland' >&2; exit 1; }
     rc=0
     display_manager_greetd_landing_preflight || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo 'FAIL: the GNOME-wayland preflight did not refuse (rc='"$rc"')' >&2; exit 1; }
-    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
+    [[ "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
         || { echo 'FAIL: the GNOME-wayland refusal reason is wrong' >&2; exit 1; }
     rc=0
     display_manager_greetd_landing || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo 'FAIL: the GNOME-wayland landing did not refuse (rc='"$rc"')' >&2; exit 1; }
-    emit_out="$(display_manager_greetd_emit_refusal_status)"
+    emit_out="$(display_manager_landing_emit_refusal_status)"
     grep -Fqx 'Repair change status display: unchanged|reason:greetd-gnome-wayland-unsupported|param:/usr/bin/gnome-session --session=ubuntu' <<<"$emit_out" \
         || { echo 'FAIL: the GNOME-wayland refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
     grep -Fq 'command = "sway"' "$gd_root/etc/greetd/wlgreet.toml" \
@@ -1658,9 +1741,9 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
         || { echo 'FAIL: the picked same-family variant was not classified GNOME-Wayland' >&2; exit 1; }
     rc=0
     display_manager_greetd_landing || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo "FAIL: the same-family GNOME landing did not refuse (rc=$rc)" >&2; exit 1; }
-    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
+    [[ "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
         || { echo 'FAIL: the same-family GNOME refusal reason is wrong' >&2; exit 1; }
     grep -Fq 'command = "sway"' "$gv_root/etc/greetd/wlgreet.toml" \
         || { echo 'FAIL: the same-family GNOME refusal wrote the wlgreet.toml' >&2; exit 1; }
@@ -1760,7 +1843,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     display_manager_greetd_landing_preflight || rc=$?
     [[ "$rc" == 0 ]] \
         || { echo "FAIL: the F4 preflight refused despite the proven X11 fallback (rc=$rc)" >&2; exit 1; }
-    [[ -z "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" ]] \
+    [[ -z "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" ]] \
         || { echo 'FAIL: the F4 preflight recorded a refusal reason' >&2; exit 1; }
     rc=0
     display_manager_greetd_landing || rc=$?
@@ -1835,15 +1918,15 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     fi
     rc=0
     display_manager_greetd_landing_preflight || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo "FAIL: the no-X11-GNOME preflight did not refuse (rc=$rc)" >&2; exit 1; }
-    [[ "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
+    [[ "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == greetd-gnome-wayland-unsupported ]] \
         || { echo 'FAIL: the no-X11-GNOME refusal reason is wrong' >&2; exit 1; }
     rc=0
     display_manager_greetd_landing || rc=$?
-    [[ "$rc" == "$GREETD_LANDING_REFUSAL_RC" ]] \
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
         || { echo "FAIL: the no-X11-GNOME landing did not refuse (rc=$rc)" >&2; exit 1; }
-    emit_out="$(display_manager_greetd_emit_refusal_status)"
+    emit_out="$(display_manager_landing_emit_refusal_status)"
     grep -Fqx 'Repair change status display: unchanged|reason:greetd-gnome-wayland-unsupported|param:/usr/bin/gnome-session --session=ubuntu' <<<"$emit_out" \
         || { echo 'FAIL: the no-X11-GNOME refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
     grep -Fq 'command = "sway"' "$fr_root/etc/greetd/wlgreet.toml" \
@@ -1863,6 +1946,409 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
         echo 'FAIL: the no-X11-GNOME CONFIRM named a fallback that does not exist' >&2
         exit 1
     fi
+)
+
+# ---------------------------------------------------------------------------
+# The DM-landing generalization: the LightDM greeter probe + the honest
+# installed-list annotation (the greetd warning's shape) — the configured
+# greeter named, the missing/broken greeter warned.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    note_root="$(mktemp -d)"
+    trap 'rm -rf -- "$note_root"' EXIT
+    mkdir -p "$note_root/etc/lightdm/lightdm.conf.d" "$note_root/usr/share/xgreeters"
+    printf '[Seat:*]\ngreeter-session=slick-greeter\n' > "$note_root/etc/lightdm/lightdm.conf"
+    : > "$note_root/usr/share/xgreeters/slick-greeter.desktop"
+    TARGET_ROOT="$note_root"
+    RUNNING_HOST_MODE=0
+    out="$(display_manager_lightdm_greeter_note lightdm.service)"
+    grep -Fq ' — greeter: slick-greeter' <<<"$out" \
+        || { echo 'FAIL: the configured LightDM greeter was not named' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    rm -f "$note_root/usr/share/xgreeters/slick-greeter.desktop"
+    out="$(display_manager_lightdm_greeter_note lightdm.service)"
+    grep -Fq 'WARNING: the configured greeter (slick-greeter) is not installed' <<<"$out" \
+        || { echo 'FAIL: the broken LightDM greeter was not warned' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    printf '[Seat:*]\n' > "$note_root/etc/lightdm/lightdm.conf"
+    out="$(display_manager_lightdm_greeter_note lightdm.service)"
+    grep -Fq 'WARNING: no greeter is configured' <<<"$out" \
+        || { echo 'FAIL: the missing LightDM greeter was not warned' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # The dispatch annotates only the matching DM shape (the SDDM row warns
+    # here — the fixture scope carries no SDDM greeter payload).
+    out="$(display_manager_dm_greeter_note sddm.service)"
+    grep -Fq 'WARNING: the SDDM greeter payload is missing' <<<"$out" \
+        || { echo 'FAIL: the greeter-note dispatch lost the SDDM warning' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
+# ---------------------------------------------------------------------------
+# The LightDM landing: a working configured greeter is kept; an INSTALLED
+# greeter package gets the guarded greeter-session drop-in write; the
+# guarded install runs where the repositories carry the greeter; the
+# component-level refusal fires where none is installable.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    ld_root="$(mktemp -d)"
+    trap 'rm -rf -- "$ld_root"' EXIT
+    mkdir -p "$ld_root/session" "$ld_root/etc/lightdm/lightdm.conf.d" "$ld_root/usr/share/xgreeters"
+    SESSION_DIR="$ld_root/session"
+    TARGET_ROOT="$ld_root"
+    RUNNING_HOST_MODE=0
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    # Shape 1: the configured + present greeter is kept (no write).
+    printf '[Seat:*]\ngreeter-session=slick-greeter\n' > "$ld_root/etc/lightdm/lightdm.conf"
+    : > "$ld_root/usr/share/xgreeters/slick-greeter.desktop"
+    display_manager_lightdm_landing
+    [[ ! -e "$ld_root/etc/lightdm/lightdm.conf.d/90-boot-bitch-greeter.conf" ]] \
+        || { echo 'FAIL: the configured LightDM greeter was rewritten' >&2; exit 1; }
+    # Shape 2: an installed greeter package + no config -> the drop-in write.
+    rm -f "$ld_root/etc/lightdm/lightdm.conf" "$ld_root/usr/share/xgreeters/slick-greeter.desktop"
+    target_package_installed() { [[ "$1" == slick-greeter || "$1" == lightdm-gtk-greeter || "$1" == lightdm ]]; }
+    display_manager_lightdm_landing
+    grep -Fxq 'greeter-session=slick-greeter' "$ld_root/etc/lightdm/lightdm.conf.d/90-boot-bitch-greeter.conf" \
+        || { echo 'FAIL: the LightDM greeter-session drop-in was not written' >&2; exit 1; }
+    # Shape 3: no greeter anywhere -> the guarded install of the proven
+    # repository greeter (the recorder proves the arm + the package).
+    rm -f "$ld_root/etc/lightdm/lightdm.conf.d/90-boot-bitch-greeter.conf"
+    : > "$ld_root/calls"
+    target_package_installed() { [[ "$1" == lightdm ]]; }
+    display_manager_repo_availability() { printf 'available (apt/dpkg)\n'; }
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    TARGET_PACKAGE_MANAGERS=(apt/dpkg)
+    safe_apt_install_packages() {
+        printf 'apt-install %s\n' "${@: -1}" >> "$ld_root/calls"
+        [[ "${@: -1}" == slick-greeter ]] \
+            && target_package_installed() { [[ "$1" == lightdm || "$1" == slick-greeter ]]; }
+        return 0
+    }
+    display_manager_lightdm_landing
+    grep -Fq 'apt-install slick-greeter' "$ld_root/calls" \
+        || { echo 'FAIL: the LightDM landing did not run the guarded greeter install' >&2; cat "$ld_root/calls" >&2; exit 1; }
+    grep -Fxq 'greeter-session=slick-greeter' "$ld_root/etc/lightdm/lightdm.conf.d/90-boot-bitch-greeter.conf" \
+        || { echo 'FAIL: the installed greeter was not written to greeter-session' >&2; exit 1; }
+    # Shape 4: nothing installable -> the component-level refusal.
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    target_package_installed() { [[ "$1" == lightdm ]]; }
+    display_manager_repo_availability() { printf 'not-available (apt/dpkg)\n'; }
+    rc=0
+    display_manager_lightdm_landing || rc=$?
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" ]] \
+        || { echo "FAIL: the uninstallable-greeter LightDM landing did not refuse (rc=$rc)" >&2; exit 1; }
+    [[ "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == lightdm-greeter-not-installable ]] \
+        || { echo 'FAIL: the LightDM greeter refusal reason is wrong' >&2; exit 1; }
+    emit_out="$(display_manager_landing_emit_refusal_status)"
+    grep -Fqx 'Repair change status display: unchanged|reason:lightdm-greeter-not-installable|param:slick-greeter: not-available (apt/dpkg); lightdm-gtk-greeter: not-available (apt/dpkg)' <<<"$emit_out" \
+        || { echo 'FAIL: the LightDM greeter refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
+    # The read-only preflight mirrors the decision before any evidence.
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    rc=0
+    display_manager_lightdm_landing_preflight || rc=$?
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" && "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == lightdm-greeter-not-installable ]] \
+        || { echo 'FAIL: the LightDM preflight refusal is wrong' >&2; exit 1; }
+)
+
+# ---------------------------------------------------------------------------
+# The standard-DM greeter payload presence check (GDM/GDM3/SDDM): the
+# greeter ships with the package — the landing is a presence verification
+# only, and a broken install refuses honestly.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    std_root="$(mktemp -d)"
+    trap 'rm -rf -- "$std_root"' EXIT
+    mkdir -p "$std_root/usr/lib/x86_64-linux-gnu/sddm" "$std_root/usr/lib/gdm" \
+        "$std_root/usr/bin" "$std_root/usr/libexec"
+    : > "$std_root/usr/lib/x86_64-linux-gnu/sddm/sddm-greeter"
+    : > "$std_root/usr/lib/gdm/gdm-wayland-session"
+    TARGET_ROOT="$std_root"
+    RUNNING_HOST_MODE=0
+    display_manager_standard_greeter_payload sddm.service \
+        || { echo 'FAIL: the present SDDM greeter payload was not detected' >&2; exit 1; }
+    display_manager_standard_greeter_payload gdm.service \
+        || { echo 'FAIL: the present GDM greeter payload was not detected' >&2; exit 1; }
+    # The Fedora shapes: /usr/bin/sddm-greeter-qt6 + /usr/libexec/gdm-*-session.
+    rm -f "$std_root/usr/lib/x86_64-linux-gnu/sddm/sddm-greeter" "$std_root/usr/lib/gdm/gdm-wayland-session"
+    : > "$std_root/usr/bin/sddm-greeter-qt6"
+    : > "$std_root/usr/libexec/gdm-wayland-session"
+    display_manager_standard_greeter_payload sddm.service \
+        || { echo 'FAIL: the Fedora SDDM greeter shape was not detected' >&2; exit 1; }
+    display_manager_standard_greeter_payload gdm.service \
+        || { echo 'FAIL: the Fedora GDM greeter shape was not detected' >&2; exit 1; }
+    display_manager_standard_greeter_landing_check sddm.service \
+        || { echo 'FAIL: the standard-DM landing check refused a present payload' >&2; exit 1; }
+    # The broken-install shape: every payload gone -> absent + the honest
+    # annotation + the landing refusal.
+    rm -f "$std_root/usr/bin/sddm-greeter-qt6" "$std_root/usr/libexec/gdm-wayland-session"
+    if display_manager_standard_greeter_payload sddm.service; then
+        echo 'FAIL: the missing SDDM greeter payload was reported present' >&2
+        exit 1
+    fi
+    out="$(display_manager_standard_greeter_note sddm.service)"
+    grep -Fq 'WARNING: the SDDM greeter payload is missing' <<<"$out" \
+        || { echo 'FAIL: the broken SDDM install was not annotated' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # The landing check fails the landing (a stage error, the non-walk-through
+    # shape — exercised through the fail() output in a subshell).
+    if ( display_manager_standard_greeter_landing_check sddm.service ) 2>/dev/null; then
+        echo 'FAIL: the standard-DM landing check passed a missing greeter' >&2
+        exit 1
+    fi
+)
+
+# ---------------------------------------------------------------------------
+# The ly template landing confirmation: the enabled template instance IS the
+# TUI login (nothing to configure) — confirmed when the instance is enabled,
+# failed honestly when no instance is enabled.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    ly_root="$(mktemp -d)"
+    trap 'rm -rf -- "$ly_root"' EXIT
+    mkdir -p "$ly_root/session" "$ly_root/target"
+    SESSION_DIR="$ly_root/session"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    TARGET_ROOT="$ly_root/target"
+    RUNNING_HOST_MODE=0
+    display_manager_label_for_service() { printf 'ly\n'; }
+    display_manager_enabled_template_instance() { printf 'ly@tty2.service|tty2\n'; return 0; }
+    display_manager_template_landing_confirm ly.service \
+        || { echo 'FAIL: the enabled ly template instance was not confirmed' >&2; exit 1; }
+    display_manager_enabled_template_instance() { return 1; }
+    if ( display_manager_template_landing_confirm ly.service ) 2>/dev/null; then
+        echo 'FAIL: the ly landing confirm passed a missing instance' >&2
+        exit 1
+    fi
+)
+
+# ---------------------------------------------------------------------------
+# The isolated foreign-package machinery: the plan proof shapes, the
+# scratch-dir isolation lifecycle (the sources byte-identical, the scratch
+# registered for the EXIT-trap sweep), and the MANUAL-ONLY install arm.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    iso_root="$(mktemp -d)"
+    trap 'rm -rf -- "$iso_root"' EXIT
+    mkdir -p "$iso_root/tmp" "$iso_root/session" "$iso_root/state" "$iso_root/etc/apt"
+    printf 'deb http://tuxedo.example stable main\n' > "$iso_root/etc/apt/sources.list"
+    SESSION_DIR="$iso_root/session"
+    TARGET_ROOT="$iso_root"
+    STATE_ROOT="$iso_root/state"
+    RUNNING_HOST_MODE=0
+    TEMP_TARGET_PATHS=()
+    ISOLATED_APT_SUITE_METADATA_CACHE=()
+    run_selected_chroot_bounded() {
+        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        if [[ "$*" == *"apt-get install --simulate"* ]]; then
+            printf 'The following NEW packages will be installed:\n'
+            printf '  lightdm slick-greeter\n'
+            printf 'Inst lightdm (1.32.0-2 Debian:13.0/stable [amd64])\n'
+            printf 'Inst slick-greeter (2.0.3-2 Debian:13.0/stable [amd64])\n'
+            printf 'Conf lightdm (1.32.0-2 Debian:13.0/stable [amd64])\n'
+            return 0
+        fi
+        return 1
+    }
+    out="$(isolated_apt_suite_flow plan trixie lightdm)"
+    grep -Fq 'plan-clean|lightdm=1.32.0-2 slick-greeter=2.0.3-2' <<<"$out" \
+        || { echo 'FAIL: the isolated plan proof failed' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fqx 'deb http://tuxedo.example stable main' "$iso_root/etc/apt/sources.list" \
+        || { echo 'FAIL: the isolated scan modified the scope sources' >&2; exit 1; }
+    # The scratch is registered in the per-target file registry (the probes
+    # run in command-substitution subshells — the registry bridges them to
+    # the EXIT-trap sweep), under our own /tmp/boot-bitch-isoapt-* shape.
+    if ! grep -qE '^trixie=.*/tmp/boot-bitch-isoapt-' "$iso_root/state/isolated-apt-scratch."*.list; then
+        echo 'FAIL: the isolated scratch was not registered for the EXIT-trap sweep' >&2
+        ls -la "$iso_root/state" >&2 || true
+        exit 1
+    fi
+    # The upgrade-pressure refusal (the dependency would force an upgrade).
+    run_selected_chroot_bounded() {
+        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        printf 'The following NEW packages will be installed:\n  lightdm\n'
+        printf 'The following packages will be upgraded:\n  libxcb-util1\n'
+        printf 'Inst lightdm (1.32.0-2 Debian:13.0/stable [amd64])\n'
+        return 0
+    }
+    ISOLATED_APT_SUITE_METADATA_CACHE=()
+    out="$(isolated_apt_suite_flow plan sid lightdm)"
+    grep -Fq 'plan-conflict|installing would upgrade libxcb-util1' <<<"$out" \
+        || { echo 'FAIL: the upgrade-pressure refusal is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # The absent shape (the suite does not carry the package).
+    run_selected_chroot_bounded() {
+        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        printf 'E: Unable to locate package lightdm\n'
+        return 100
+    }
+    ISOLATED_APT_SUITE_METADATA_CACHE=()
+    out="$(isolated_apt_suite_flow plan trixie lightdm)"
+    grep -Fq 'plan-absent|lightdm' <<<"$out" \
+        || { echo 'FAIL: the absent-package verdict is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # The unknown-dependency refusal (a dep the suite does not carry).
+    run_selected_chroot_bounded() {
+        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        printf "E: Package 'libxcb-util1' has no installation candidate\n"
+        return 100
+    }
+    ISOLATED_APT_SUITE_METADATA_CACHE=()
+    out="$(isolated_apt_suite_flow plan trixie lightdm)"
+    grep -Fq 'plan-conflict|the dependency libxcb-util1 is not available in Debian trixie' <<<"$out" \
+        || { echo 'FAIL: the unknown-dependency refusal is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # The install arm is MANUAL-ONLY: the interactive walk-through is the
+    # only legal caller; an automated path gets the refusal.
+    DISPLAY_WALKTHROUGH_SESSION=0
+    out="$(isolated_apt_suite_flow install trixie lightdm)"
+    grep -Fq 'plan-refused-manual-only' <<<"$out" \
+        || { echo 'FAIL: the install arm accepted a non-interactive caller' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    DISPLAY_WALKTHROUGH_SESSION=1
+    out="$(isolated_apt_suite_flow install trixie lightdm)"
+    grep -Fq 'plan-refused-not-shipped' <<<"$out" \
+        || { echo 'FAIL: the install arm lost the not-shipped refusal' >&2; printf '%s\n' "$out" >&2; exit 1; }
+)
+
+# ---------------------------------------------------------------------------
+# The isolated Debian-suite availability ladder + the candidate install-state
+# classifier: the configured verdict stays first; a clean trixie/sid plan is
+# the named positive shape; a not-clean plan, a probe failure and a probe-
+# unavailable shape never become candidates.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    ladder_root="$(mktemp -d)"
+    trap 'rm -rf -- "$ladder_root"' EXIT
+    mkdir -p "$ladder_root/session" "$ladder_root/state"
+    SESSION_DIR="$ladder_root/session"
+    TARGET_ROOT="$ladder_root"
+    STATE_ROOT="$ladder_root/state"
+    RUNNING_HOST_MODE=0
+    isolated_apt_suite_flow() {
+        case "$2" in
+            trixie) printf 'plan-clean|lightdm=1.32.0-2 slick-greeter=2.0.3-2\n'; return 0 ;;
+            sid) printf 'plan-absent|lightdm\n'; return 0 ;;
+        esac
+        return 1
+    }
+    out="$(display_manager_isolated_suite_verdict lightdm 'not-available (apt/dpkg)')"
+    grep -Fq 'available in Debian trixie (isolated)' <<<"$out" \
+        || { echo 'FAIL: the clean trixie plan verdict is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fqx 'lightdm=trixie:lightdm=1.32.0-2 slick-greeter=2.0.3-2' "$ladder_root/state/isolated-apt-plans."*.list \
+        || { echo 'FAIL: the proven plan was not cached for the CONFIRM data' >&2; ls -la "$ladder_root/state" >&2 || true; exit 1; }
+    isolated_apt_suite_flow() {
+        printf 'plan-conflict|installing would upgrade libxcb-util1\n'
+        return 0
+    }
+    rm -f "$ladder_root/state/isolated-apt-plans."*.list
+    out="$(display_manager_isolated_suite_verdict lightdm 'not-available (apt/dpkg)')"
+    grep -Fq 'available in Debian trixie (isolated; dependency plan not clean: installing would upgrade libxcb-util1)' <<<"$out" \
+        || { echo 'FAIL: the not-clean plan verdict is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    isolated_apt_suite_flow() {
+        printf 'plan-absent|lightdm\n'
+        return 0
+    }
+    rm -f "$ladder_root/state/isolated-apt-plans."*.list
+    out="$(display_manager_isolated_suite_verdict lightdm 'not-available (apt/dpkg)')"
+    grep -Fq 'not-available (apt/dpkg; not in the configured repositories, Debian trixie or Debian sid)' <<<"$out" \
+        || { echo 'FAIL: the both-suites-absent verdict is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # The classifier admits only the exact positive shapes.
+    [[ "$(display_manager_availability_install_state 'available (apt/dpkg)')" == configured ]] \
+        || { echo 'FAIL: the configured classifier shape is wrong' >&2; exit 1; }
+    [[ "$(display_manager_availability_install_state 'available in Debian trixie (isolated)')" == suite:trixie ]] \
+        || { echo 'FAIL: the trixie classifier shape is wrong' >&2; exit 1; }
+    [[ "$(display_manager_availability_install_state 'available in Debian sid (isolated)')" == suite:sid ]] \
+        || { echo 'FAIL: the sid classifier shape is wrong' >&2; exit 1; }
+    for bad in 'probe-unavailable (no lists)' 'available in Debian trixie (isolated; dependency plan not clean: x)' 'available' 'not-available (apt/dpkg)'; do
+        [[ "$(display_manager_availability_install_state "$bad")" == unavailable ]] \
+            || { echo "FAIL: the classifier admitted the non-positive verdict '$bad'" >&2; exit 1; }
+    done
+)
+
+# ---------------------------------------------------------------------------
+# The install-candidate apply-time re-verification: a failed probe, a
+# not-clean isolated plan and the not-yet-shipped isolated install flow all
+# refuse with the truthful unchanged status (the cache-gated candidate
+# re-proven at apply — never a dangling changed status).
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    ic_root="$(mktemp -d)"
+    trap 'rm -rf -- "$ic_root"' EXIT
+    mkdir -p "$ic_root/session"
+    SESSION_DIR="$ic_root/session"
+    TARGET_ROOT="$ic_root"
+    RUNNING_HOST_MODE=0
+    target_package_installed() { return 1; }
+    display_manager_package_for_service() { printf 'lightdm\n'; }
+    # Shape 1: the probe says unavailable -> dm-install-candidate-unavailable.
+    display_manager_repo_availability() { printf 'probe-unavailable (no package index lists in the scope)\n'; }
+    rc=0
+    display_manager_install_candidate_preflight lightdm.service || rc=$?
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" && "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == dm-install-candidate-unavailable ]] \
+        || { echo 'FAIL: the unavailable install candidate did not refuse honestly' >&2; exit 1; }
+    # Shape 2: the suite plan re-verify finds a conflict -> dm-isolated-dep-conflict.
+    display_manager_repo_availability() { printf 'available in Debian trixie (isolated)\n'; }
+    isolated_apt_suite_flow() {
+        [[ "$1" == plan ]] && { printf 'plan-conflict|installing would upgrade libxcb-util1\n'; return 0; }
+        printf 'flow-install-called\n'
+        return 0
+    }
+    rc=0
+    display_manager_install_candidate_preflight lightdm.service || rc=$?
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" && "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == dm-isolated-dep-conflict ]] \
+        || { echo 'FAIL: the dep-conflict install candidate did not refuse' >&2; exit 1; }
+    # Shape 3: the clean plan reaches the MANUAL-ONLY install arm -> the
+    # honest not-shipped refusal (the named follow-up).
+    isolated_apt_suite_flow() {
+        if [[ "$1" == plan ]]; then
+            printf 'plan-clean|lightdm=1.32.0-2\n'
+        else
+            printf 'plan-refused-not-shipped\n'
+        fi
+        return 0
+    }
+    rc=0
+    display_manager_install_candidate_preflight lightdm.service || rc=$?
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" && "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == dm-isolated-install-unavailable ]] \
+        || { echo 'FAIL: the clean-plan isolated candidate did not refuse with the follow-up marker' >&2; exit 1; }
+    emit_out="$(display_manager_landing_emit_refusal_status)"
+    grep -Fqx 'Repair change status display: unchanged|reason:dm-isolated-install-unavailable|param:trixie' <<<"$emit_out" \
+        || { echo 'FAIL: the isolated-install refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
+    # Shape 4: the configured-repository verdict passes (the guarded install
+    # follows in display_manager_install_service).
+    display_manager_repo_availability() { printf 'available (apt/dpkg)\n'; }
+    display_manager_install_candidate_preflight lightdm.service \
+        || { echo 'FAIL: the configured-repository install candidate did not pass the preflight' >&2; exit 1; }
+    # Shape 5: an already-installed candidate never re-probes.
+    target_package_installed() { return 0; }
+    display_manager_install_candidate_preflight lightdm.service \
+        || { echo 'FAIL: the installed candidate preflight failed' >&2; exit 1; }
+)
+
+# ---------------------------------------------------------------------------
+# The cache-gated suite candidate parsing: the isolated plans line is the
+# CONFIRM data; a suite candidate whose plan is missing fails closed.
+# ---------------------------------------------------------------------------
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    cp_root="$(mktemp -d)"
+    trap 'rm -rf -- "$cp_root"' EXIT
+    mkdir -p "$cp_root/session"
+    SESSION_DIR="$cp_root/session"
+    TARGET_ROOT="$cp_root"
+    RUNNING_HOST_MODE=0
+    # The CONFIRM-data helper reads the parsed plans.
+    DISPLAY_MANAGER_CACHED_PLANS=('lightdm.service=trixie:lightdm=1.32.0-2,slick-greeter=2.0.3-2')
+    out="$(display_manager_cached_isolated_plan lightdm.service)"
+    grep -Fqx 'trixie:lightdm=1.32.0-2,slick-greeter=2.0.3-2' <<<"$out" \
+        || { echo 'FAIL: the cached isolated plan was not resolved' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    [[ -z "$(display_manager_cached_isolated_plan sddm.service)" ]] \
+        || { echo 'FAIL: an unrelated service resolved a plan' >&2; exit 1; }
 )
 
 echo "PASS: graphical login manager detection, diagnostics, and repair contract is wired."

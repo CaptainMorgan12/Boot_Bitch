@@ -1781,6 +1781,10 @@ DISPLAY_MANAGER_RESOLVE_REASON=""
 # stays for a baseline-less direct CLI walk-through.
 DISPLAY_MANAGER_CACHED_PARSED=0
 DISPLAY_MANAGER_CACHED_CANDIDATES=()
+# The cached isolated Debian-suite plans (`<service>=<suite>:<pkg>=<ver> ...`
+# tokens from the optional `Display manager isolated plans:` line) — the
+# CONFIRM data for a suite-named install candidate.
+DISPLAY_MANAGER_CACHED_PLANS=()
 # Round 199 (gap 4/7): the vendor-default line reconstructed from the CACHED
 # `display` diagnostic section (the `Vendor default display manager:` line) —
 # the walk-through renders the vendor default from exactly this cached
@@ -3187,7 +3191,7 @@ sweep_own_descendants()
 cleanup_modern()
 {
     local rc="${LEGACY_CLEANUP_RC:-$?}"
-    local session_target_log session_root_real session_logdir_real registry_file
+    local session_target_log session_root_real session_logdir_real registry_file iso_registry iso_scratch_dir
     set +e
 
     # A5-02: reap registered still-alive helpers FIRST, before the session-log
@@ -3267,6 +3271,31 @@ cleanup_modern()
     for target_path in "${TEMP_TARGET_PATHS[@]:-}"; do
         [[ -n "$target_path" && ( -e "$target_path" || -L "$target_path" ) ]] \
             && rm -rf -- "$target_path" 2>/dev/null || true
+    done
+
+    # The isolated-apt scratch sweep: the Debian-suite scans live in scratch
+    # dirs under the target's /tmp, registered in the per-target file
+    # registry (the probes run in command-substitution subshells, so the
+    # in-memory TEMP_TARGET_PATHS alone cannot see them).  Removed on EVERY
+    # exit path while the target is still mounted — the unconditional
+    # teardown — and only ever OUR own /tmp/boot-bitch-isoapt-* dirs.
+    for iso_registry in "${STATE_ROOT:-/run/boot-bitch}"/isolated-apt-scratch.*.list; do
+        [[ -f "$iso_registry" ]] || continue
+        while IFS= read -r target_path; do
+            case "$target_path" in
+                *=*/tmp/boot-bitch-isoapt-*)
+                    iso_scratch_dir="${target_path#*=}"
+                    [[ -d "$iso_scratch_dir" ]] \
+                        && rm -rf -- "$iso_scratch_dir" 2>/dev/null || true
+                    ;;
+            esac
+        done < "$iso_registry"
+        rm -f -- "$iso_registry" 2>/dev/null || true
+    done
+    # The proven-plan cache file dies with the process too (it is only ever
+    # read by the diagnostic that wrote it).
+    for iso_registry in "${STATE_ROOT:-/run/boot-bitch}"/isolated-apt-plans.*.list; do
+        [[ -f "$iso_registry" ]] && rm -f -- "$iso_registry" 2>/dev/null || true
     done
 
     for (( idx=${#MOUNTS[@]}-1; idx>=0; --idx )); do
@@ -19974,6 +20003,7 @@ parse_cached_display_inventory()
     DISPLAY_MANAGER_UNIT_REL=""
     DISPLAY_MANAGER_CACHED_PARSED=0
     DISPLAY_MANAGER_CACHED_CANDIDATES=()
+    DISPLAY_MANAGER_CACHED_PLANS=()
     DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
     DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
     DISPLAY_MANAGER_CACHED_CONFLICT=""
@@ -20023,11 +20053,38 @@ parse_cached_display_inventory()
         local cand_token
         for cand_token in "${DISPLAY_MANAGER_CACHED_CANDIDATES[@]:-}"; do
             case "$cand_token" in
-                *:installed|*:installable|*:installable-template) ;;
+                *:installed|*:installable|*:installable-template|*:installable-trixie|*:installable-sid) ;;
                 *) fail "The cached display baseline carries an unrecognised switch candidate '$cand_token'; run the display diagnostic again." ;;
             esac
         done
     fi
+    # The isolated-plan evidence: the optional `Display manager isolated
+    # plans:` line carrying the proven Debian-suite dependency closures
+    # (`<service>=<suite>:<pkg>=<ver> ...` tokens).  Absent = no suite plan
+    # was proven at diagnostic time; a suite candidate whose plan is missing
+    # fails closed (the diagnostic that produced the candidate must have
+    # produced the plan).
+    DISPLAY_MANAGER_CACHED_PLANS=()
+    local plans_line=""
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ "$line" == "Display manager isolated plans:"* ]] || continue
+        plans_line="${line#Display manager isolated plans: }"
+        break
+    done <<<"$baseline"
+    [[ -n "$plans_line" ]] \
+        && IFS=' ' read -r -a DISPLAY_MANAGER_CACHED_PLANS <<<"$plans_line"
+    for cand_token in "${DISPLAY_MANAGER_CACHED_CANDIDATES[@]:-}"; do
+        [[ "$cand_token" == *:installable-trixie || "$cand_token" == *:installable-sid ]] || continue
+        local plan_service="${cand_token%%:*}"
+        local plan_found=""
+        for plan_found in "${DISPLAY_MANAGER_CACHED_PLANS[@]:-}"; do
+            [[ "$plan_found" == "$plan_service="* ]] && break
+            plan_found=""
+        done
+        [[ -n "$plan_found" ]] \
+            || fail "The cached display baseline carries a suite candidate '$cand_token' without its isolated-plan evidence; run the display diagnostic again."
+    done
 
     # Round 199 (gap 4/7): the vendor-default line — the walk-through renders
     # the vendor default from this cached payload (never a live re-derivation
@@ -22133,6 +22190,363 @@ display_manager_vendor_default_line()
     fi
 }
 
+# ===========================================================================
+# The generic isolated foreign-package machinery (the display-manager switch
+# is the FIRST consumer; the dkms/gpu/input/network repairs reuse it later).
+# ONE shared entry point:
+#
+#   isolated_apt_suite_flow <mode> <suite> <pkg> [<pkg>...]
+#
+#   mode=plan    — the read-only isolated scan + the simulation-first
+#                  dependency proof (the diagnostic probe, the apply-time
+#                  re-verify, the CONFIRM data).  Allowed everywhere.
+#   mode=install — the download + the local .deb apply arm.  MANUAL-ONLY:
+#                  reachable exclusively through the explicit interactive
+#                  walk-through (DISPLAY_WALKTHROUGH_SESSION==1); an
+#                  automated dispatch path must never call it (guarded here
+#                  AND at the call sites; the display-manager contract pins
+#                  that no automated stage dispatch reaches this arm).
+#                  This build refuses it honestly (the named follow-up).
+#
+# The contract (the input: the package list + the suite; the outputs: the
+# proof verdict / the refusal reason / the proven plan — one machine line):
+#   plan-clean|<pkg>=<ver> <pkg>=<ver> ...   the proven full dependency closure
+#   plan-absent|<pkg>                        the suite does not carry the
+#                                            requested package (the honest
+#                                            absence, never a guess)
+#   plan-conflict|<detail>                   the named refusal: a dependency
+#                                            is unknown OR would force an
+#                                            upgrade/removal of the installed
+#                                            versions (nothing downloaded)
+#   plan-refused-manual-only                 the install arm outside the
+#                                            interactive walk-through
+#   plan-refused-not-shipped                 the install arm follow-up marker
+#   plan-probe-failed|<reason>               the scan/proof failed — never a
+#                                            guess
+#
+# Isolation lifecycle (the scope's apt configuration stays byte-identical):
+# the scratch sources.list + the apt lists + the state dirs live in a
+# scratch directory under the target's /tmp (NEVER /etc/apt); the scratch is
+# registered for the unconditional EXIT-trap sweep (the success, the refusal
+# and the failure paths alike — the same teardown class as the session
+# storage) AND the flow asserts the scope's apt configuration fingerprint
+# before/after every apt run (a changed fingerprint fails closed with
+# evidence — the discriminating check).
+# ===========================================================================
+
+ISOLATED_APT_SUITE_TIMEOUT_SECONDS=90
+# "<suite>=<inner scratch path>" — the per-process metadata cache (the scan
+# runs once per suite per process; the bounded scratch persists for the
+# simulations and dies with the EXIT-trap sweep).
+ISOLATED_APT_SUITE_METADATA_CACHE=()
+
+# The hash fingerprint over the scope's apt configuration sources (the
+# discriminating check: the isolated flow must leave them byte-identical).
+# sha256sum first (every modern target), md5sum as the legacy-safe fallback;
+# with neither the fingerprint is unavailable and the flow refuses.
+apt_config_fingerprint()
+{
+    local f="" content="" first=""
+    if command -v sha256sum >/dev/null 2>&1; then
+        :
+    elif command -v md5sum >/dev/null 2>&1; then
+        :
+    else
+        printf 'unavailable\n'
+        return 0
+    fi
+    content=""
+    for f in "$TARGET_ROOT/etc/apt/sources.list" "$TARGET_ROOT"/etc/apt/sources.list.d/* \
+             "$TARGET_ROOT/etc/apt/preferences" "$TARGET_ROOT"/etc/apt/preferences.d/* \
+             "$TARGET_ROOT/etc/apt/trusted.gpg" "$TARGET_ROOT"/etc/apt/trusted.gpg.d/*; do
+        [[ -e "$f" || -L "$f" ]] || continue
+        content+="== $f"$'\n'
+        content+="$(cat -- "$f" 2>/dev/null || true)"$'\n'
+    done
+    if command -v sha256sum >/dev/null 2>&1; then
+        printf '%s' "$content" | sha256sum | awk '{print $1}'
+    else
+        printf '%s' "$content" | md5sum | awk '{print $1}'
+    fi
+}
+
+# The file-backed registry for the isolated scans: the probes run
+# inside command-substitution subshells (the availability verdicts), so the
+# in-memory TEMP_TARGET_PATHS registration would never reach the EXIT-trap
+# sweep — the registry file bridges the subshells, keyed per target root
+# (the per-disk serialization makes same-target concurrency impossible).
+isolated_apt_suite_scratch_registry()
+{
+    local target_tag=""
+    if command -v md5sum >/dev/null 2>&1; then
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | md5sum | awk '{print $1}')"
+    else
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | cksum | awk '{print $1}')"
+    fi
+    printf '%s\n' "${STATE_ROOT:-/run/boot-bitch}/isolated-apt-scratch.${target_tag}.list"
+}
+
+# The file-backed proven-plan cache (the CONFIRM data): the availability
+# probes run in command-substitution subshells, so the in-memory array
+# would lose every plan — the file bridges them, keyed per target root,
+# removed by the EXIT-trap sweep like the scratch registry.
+display_manager_plan_cache_file()
+{
+    local target_tag=""
+    if command -v md5sum >/dev/null 2>&1; then
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | md5sum | awk '{print $1}')"
+    else
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | cksum | awk '{print $1}')"
+    fi
+    printf '%s\n' "${STATE_ROOT:-/run/boot-bitch}/isolated-apt-plans.${target_tag}.list"
+}
+
+# The download-only suite metadata scan: one bounded `apt-get update`
+# against the scratch sources (the temp-list pattern — the scope's own
+# sources are never read by apt here and never modified).  Prints the
+# scratch path (absolute, as seen from the recovery host) on success;
+# prints fail:<reason> and returns 1 on failure.  Cached per process + suite
+# (the in-memory cache) AND per target root + suite (the file-backed
+# registry the command-substitution subshells share); cancel-aware.
+isolated_apt_suite_metadata()
+{
+    local suite="$1" cached="" scratch="" inner="" before="" after="" rc=0 out="" registry="" entry=""
+    for cached in "${ISOLATED_APT_SUITE_METADATA_CACHE[@]:-}"; do
+        [[ "$cached" == "$suite="* ]] || continue
+        cached="${cached#*=}"
+        [[ "$cached" == fail:* ]] && return 1
+        printf '%s\n' "$cached"
+        return 0
+    done
+    registry="$(isolated_apt_suite_scratch_registry)"
+    if [[ -f "$registry" ]]; then
+        while IFS= read -r entry; do
+            [[ "$entry" == "$suite="* ]] || continue
+            scratch="${entry#*=}"
+            if [[ -d "$scratch/lists" && -f "$scratch/sources.list" ]]; then
+                ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=$scratch")
+                printf '%s\n' "$scratch"
+                return 0
+            fi
+            break
+        done < "$registry"
+    fi
+    journal_cancel_requested && return 1
+    [[ -n "$suite" ]] || return 1
+    before="$(apt_config_fingerprint)"
+    [[ -n "$before" && "$before" != unavailable ]] || return 1
+    scratch="$(mktemp -d "$TARGET_ROOT/tmp/boot-bitch-isoapt-XXXXXX" 2>/dev/null || true)"
+    [[ -n "$scratch" ]] || return 1
+    # The EXIT-trap sweep removes the scratch on EVERY path (the success,
+    # the refusal, the failure) — the unconditional-teardown contract.  The
+    # in-memory registration covers the parent-process flows; the file
+    # registry covers the subshell probes (the sweep reads both).
+    TEMP_TARGET_PATHS+=("$scratch")
+    printf '%s=%s\n' "$suite" "$scratch" >> "$registry" 2>/dev/null || true
+    inner="${scratch#"$TARGET_ROOT"}"
+    mkdir -p "$scratch/lists/partial" "$scratch/cache/archives/partial" 2>/dev/null || true
+    # trusted=yes: the scan reads metadata only — the suite's Release
+    # signature is not trusted in this scope (the package-signature question
+    # belongs to the install arm's follow-up design, never the scan).
+    printf 'deb [trusted=yes] http://deb.debian.org/debian %s main\n' "$suite" > "$scratch/sources.list"
+    set +e
+    out="$(run_selected_chroot_bounded "$ISOLATED_APT_SUITE_TIMEOUT_SECONDS" /usr/bin/env \
+        LC_ALL=C DEBIAN_FRONTEND=noninteractive \
+        apt-get update \
+        -o "Dir::Etc::sourcelist=$inner/sources.list" \
+        -o "Dir::Etc::sourceparts=-" \
+        -o "Dir::State::lists=$inner/lists" \
+        -o "Dir::Cache=$inner/cache" \
+        -o "APT::Get::List-Cleanup=0" \
+        -o "Acquire::Retries=0" 2>&1)"
+    rc=$?
+    set -e
+    after="$(apt_config_fingerprint)"
+    if [[ "$before" != "$after" ]]; then
+        ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=fail:the apt configuration fingerprint changed during the isolated scan")
+        return 1
+    fi
+    if (( rc != 0 )); then
+        ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=fail:the isolated metadata scan failed (exit $rc)")
+        return 1
+    fi
+    ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=$inner")
+    printf '%s\n' "$inner"
+    return 0
+}
+
+# The simulation-first dependency proof: `apt-get install --simulate`
+# against ONE suite's scanned lists + the scope's own installed state (the
+# lists override means the DEPENDENCIES resolve from the suite + the
+# installed versions only — never the configured repositories).  Prints the
+# machine plan verdict (the isolated_apt_suite_flow contract); returns 0 on
+# a verdict, 1 on a hard probe failure.  Nothing is ever downloaded beyond
+# the metadata scan, and the apt configuration fingerprint is asserted
+# after the simulation (the discriminating check).
+isolated_apt_suite_simulate()
+{
+    local suite="$1" scratch="$2"; shift 2
+    local inner="${scratch#"$TARGET_ROOT"}"
+    local out="" rc=0 before="" after="" e_line="" upgradables="" removals="" pairs="" dep_line="" wanted="" pkg=""
+    before="$(apt_config_fingerprint)"
+    [[ -n "$before" && "$before" != unavailable ]] || { printf 'plan-probe-failed|the apt configuration fingerprint is unavailable\n'; return 1; }
+    set +e
+    out="$(run_selected_chroot_bounded "$ISOLATED_APT_SUITE_TIMEOUT_SECONDS" /usr/bin/env \
+        LC_ALL=C DEBIAN_FRONTEND=noninteractive \
+        apt-get install --simulate \
+        -o "Dir::Etc::sourcelist=$inner/sources.list" \
+        -o "Dir::Etc::sourceparts=-" \
+        -o "Dir::State::lists=$inner/lists" \
+        -o "Dir::Cache=$inner/cache" \
+        -o "APT::Get::List-Cleanup=0" \
+        -o "Debug::NoLocking=1" "$@" 2>&1)"
+    rc=$?
+    set -e
+    after="$(apt_config_fingerprint)"
+    if [[ "$before" != "$after" ]]; then
+        printf 'plan-probe-failed|the apt configuration fingerprint changed during the isolated simulation\n'
+        return 1
+    fi
+    if (( rc != 0 )); then
+        # The refused simulation: classify the named reason — a dependency
+        # that is unknown OR demands newer versions than the installed ones
+        # (the upgrade-pressure class) is the named refusal, never a guess.
+        e_line="$(printf '%s\n' "$out" | grep -E '^E: ' | head -n1 || true)"
+        if printf '%s\n' "$out" | grep -Eq '^E: Unable to locate package '; then
+            pkg_name="$(printf '%s\n' "$out" | grep -E '^E: Unable to locate package ' | head -n1 | sed 's/^E: Unable to locate package //')"
+            for wanted in "$@"; do
+                [[ "$wanted" == "$pkg_name" ]] && { printf 'plan-absent|%s\n' "$pkg_name"; return 0; }
+            done
+            printf 'plan-conflict|the dependency %s is not available in Debian %s\n' "$pkg_name" "$suite"
+            return 0
+        fi
+        if printf '%s\n' "$out" | grep -Eq "^E: Package '[^']*' has no installation candidate"; then
+            pkg_name="$(printf '%s\n' "$out" | grep -E "^E: Package '[^']*' has no installation candidate" | head -n1 | sed "s/^E: Package '\([^']*\)'.*/\1/")"
+            for wanted in "$@"; do
+                [[ "$wanted" == "$pkg_name" ]] && { printf 'plan-absent|%s\n' "$pkg_name"; return 0; }
+            done
+            printf 'plan-conflict|the dependency %s is not available in Debian %s\n' "$pkg_name" "$suite"
+            return 0
+        fi
+        # The held/broken class: a dependency demands a version the installed
+        # set cannot satisfy (the upgrade-pressure refusal)
+        dep_line="$(printf '%s\n' "$out" | grep -E ' : Depends:| : PreDepends:|but .* is to be installed|held broken packages' | head -n1 || true)"
+        if [[ -n "$dep_line" ]]; then
+            printf 'plan-conflict|%s\n' "$dep_line"
+        else
+            printf 'plan-conflict|%s\n' "${e_line:-the simulation refused the install (exit $rc)}"
+        fi
+        return 0
+    fi
+    upgradables="$(printf '%s\n' "$out" | awk '/^The following packages will be upgraded:/{f=1;next} /^[^ ]/{f=0} f{printf "%s ",$1}')"
+    removals="$(printf '%s\n' "$out" | awk '/^The following packages will be REMOVED:/{f=1;next} /^[^ ]/{f=0} f{printf "%s ",$1}')"
+    [[ -n "$upgradables" ]] && { printf 'plan-conflict|installing would upgrade %s\n' "$upgradables"; return 0; }
+    [[ -n "$removals" ]] && { printf 'plan-conflict|installing would remove %s\n' "$removals"; return 0; }
+    pairs="$(printf '%s\n' "$out" | grep -E '^Inst [^ ]+ \(' | legacy_sed_ext 's/^Inst ([^ (]+) \(([^ )]+).*/\1=\2/' | tr '\n' ' ' || true)"
+    pairs="${pairs%"${pairs##*[![:space:]]}"}"
+    if [[ -n "$pairs" ]]; then
+        printf 'plan-clean|%s\n' "$pairs"
+    else
+        printf 'plan-probe-failed|the isolated simulation produced no resolvable plan\n'
+        return 1
+    fi
+    return 0
+}
+
+# The flow:
+
+isolated_apt_suite_flow()
+{
+    local mode="$1" suite="$2"; shift 2
+    local inner=""
+    if [[ "$mode" == install ]]; then
+        # MANUAL-ONLY: the explicit interactive walk-through is the only
+        # legal caller of the install arm; an automated dispatch path must
+        # never reach it (the contract pins the call-site discipline too).
+        if (( DISPLAY_WALKTHROUGH_SESSION != 1 )); then
+            printf 'plan-refused-manual-only\n'
+            return 0
+        fi
+        # The download + local .deb apply arm is the named follow-up; until
+        # it ships, the honest refusal (the caller already re-proved the
+        # plan through mode=plan).
+        printf 'plan-refused-not-shipped\n'
+        return 0
+    fi
+    [[ "$mode" == plan ]] || { printf 'plan-probe-failed|unknown mode\n'; return 1; }
+    if ! inner="$(isolated_apt_suite_metadata "$suite")"; then
+        printf 'plan-probe-failed|the isolated Debian %s metadata scan failed\n' "$suite"
+        return 1
+    fi
+    isolated_apt_suite_simulate "$suite" "$inner" "$@"
+}
+
+# The isolated Debian-suite availability ladder for one package — the
+# configured repositories were probed first (the caller's verdict); the
+# suites answer the not-available/probe-unavailable configured shapes:
+# Debian trixie (stable) then Debian sid, each through the download-only
+# scan + the simulation-first dependency proof.  The first suite carrying
+# the package decides the verdict; a suite whose plan is not clean is
+# reported with the named conflict (the honest shape the candidate gate
+# excludes); a failed scan is named, never guessed.
+display_manager_isolated_suite_verdict()
+{
+    local pkg="$1" configured="$2" suite="" plan_out="" plan="" detail="" scan_failed=""
+    for suite in trixie sid; do
+        plan_out="$(isolated_apt_suite_flow plan "$suite" "$pkg" 2>/dev/null || true)"
+        [[ -n "$plan_out" ]] || plan_out="plan-probe-failed|the isolated scan produced no verdict"
+        case "$plan_out" in
+            plan-clean\|*)
+                plan="${plan_out#plan-clean|}"
+                printf '%s\n' "$pkg=$suite:$plan" >> "$(display_manager_plan_cache_file)" 2>/dev/null || true
+                printf 'available in Debian %s (isolated)\n' "$suite"
+                return 0
+                ;;
+            plan-absent\|*)
+                continue
+                ;;
+            plan-conflict\|*)
+                detail="${plan_out#plan-conflict|}"
+                printf 'available in Debian %s (isolated; dependency plan not clean: %s)\n' "$suite" "$detail"
+                return 0
+                ;;
+            plan-probe-failed\|*)
+                scan_failed="the isolated Debian $suite scan failed: ${plan_out#plan-probe-failed|}"
+                ;;
+            *)
+                scan_failed="the isolated Debian $suite scan produced an unrecognised verdict"
+                ;;
+        esac
+    done
+    if [[ -n "$scan_failed" ]]; then
+        printf 'probe-unavailable (%s)\n' "$scan_failed"
+        return 0
+    fi
+    if [[ "$configured" == not-available* ]]; then
+        printf 'not-available (apt/dpkg; not in the configured repositories, Debian trixie or Debian sid)\n'
+    else
+        printf 'probe-unavailable (the configured-repository probe failed and the isolated Debian-suite scans found no proven source)\n'
+    fi
+    return 0
+}
+
+# The candidate install-state classifier: which proven source carries the
+# package (the exact positive verdict shapes — a probe-unavailable or a
+# not-clean plan never counts as installable).
+display_manager_availability_install_state()
+{
+    case "$1" in
+        'available (apt/dpkg)'|'available (rpm)'|'available (pacman)')
+            printf 'configured\n' ;;
+        'available in Debian trixie (isolated)')
+            printf 'suite:trixie\n' ;;
+        'available in Debian sid (isolated)')
+            printf 'suite:sid\n' ;;
+        *)
+            printf 'unavailable\n' ;;
+    esac
+}
+
 # Round 195 (task 1a): read-only repository-availability probe for ONE
 # display-manager package, with an honest three-state verdict.  The round-141
 # fail-closed pattern: only an explicit "available" from the SCOPE's own
@@ -22185,6 +22599,16 @@ display_manager_repo_availability()
                 # display-manager names share ONE apt-cache invocation and ONE
                 # stanza parser through the request-scoped availability cache.
                 verdict="$(apt_availability_verdict "$pkg")"
+                # The Debian-suite dimension: a package the configured
+                # repositories do not carry (or whose configured probe
+                # failed) is answered per source next — Debian trixie then
+                # Debian sid through the isolated download-only scan + the
+                # simulation-first dependency proof (the shared
+                # isolated_apt_suite_flow machinery, never a repo added to
+                # the scope's sources).
+                if [[ "$verdict" != available* ]]; then
+                    verdict="$(display_manager_isolated_suite_verdict "$pkg" "$verdict")"
+                fi
                 break
                 ;;
             rpm)
@@ -22770,34 +23194,68 @@ diagnostic_display_manager_switch_candidates()
             state="installed"
         else
             verdict="$(display_manager_repo_availability "$pkg")"
-            if [[ "$verdict" == available* ]]; then
-                # Round 198 (the switchable-unit truth rule): an installable
-                # candidate must be derivable to a REAL unit — a package
-                # whose unit is missing/refuted/unprovable (the ly class,
-                # the rpm/pacman gdm3.service name) is EXCLUDED from the
-                # switchable set with the honest reason in the available
-                # section, never offered as a switch candidate.  A
-                # template-unit DM (ly@.service) carries the
-                # installable-template state: switchable via the
-                # template-instantiation flow.
-                bearing="$(display_manager_unit_bearing "$service")"
-                case "$bearing" in
-                    template:*) state="installable-template" ;;
-                    *)
-                        if display_manager_bearing_switchable "$bearing"; then
-                            state="installable"
-                        else
-                            continue
-                        fi
-                        ;;
-                esac
-            else
-                continue
-            fi
+            local state_cls=""
+            state_cls="$(display_manager_availability_install_state "$verdict")"
+            case "$state_cls" in
+                configured|suite:trixie|suite:sid)
+                    # Round 198 (the switchable-unit truth rule): an installable
+                    # candidate must be derivable to a REAL unit — a package
+                    # whose unit is missing/refuted/unprovable (the ly class,
+                    # the rpm/pacman gdm3.service name) is EXCLUDED from the
+                    # switchable set with the honest reason in the available
+                    # section, never offered as a switch candidate.  A
+                    # template-unit DM (ly@.service) carries the
+                    # installable-template state: switchable via the
+                    # template-instantiation flow.
+                    # The suite states name the proven source: a configured-
+                    # repository candidate is `installable`, a clean isolated
+                    # Debian-suite plan is `installable-trixie` /
+                    # `installable-sid` (the cached positive evidence gates
+                    # the walk-through's install option — never a
+                    # probe-unavailable shape).
+                    bearing="$(display_manager_unit_bearing "$service")"
+                    case "$bearing" in
+                        template:*) state="installable-template" ;;
+                        *)
+                            if display_manager_bearing_switchable "$bearing"; then
+                                case "$state_cls" in
+                                    configured) state="installable" ;;
+                                    suite:trixie) state="installable-trixie" ;;
+                                    suite:sid) state="installable-sid" ;;
+                                esac
+                            else
+                                continue
+                            fi
+                            ;;
+                    esac
+                    ;;
+                *)
+                    continue
+                    ;;
+            esac
         fi
         tokens+=("$service:$state")
     done < <(display_manager_known_services)
     printf 'Display manager switch candidates: %s\n' "${tokens[*]:-none}"
+    # The isolated-plan evidence: the proven Debian-suite dependency closures
+    # (the exact packages + versions) the walk-through's CONFIRM names for a
+    # suite candidate.  Optional machine line — absent when no suite plan
+    # was proven.  The plans come from the file-backed cache (the probes ran
+    # in command-substitution subshells — the file bridges them).
+    local plan_entry="" plan_service="" plan_pkg="" plan_file=""
+    local -a plan_parts=()
+    plan_file="$(display_manager_plan_cache_file)"
+    if [[ -f "$plan_file" ]]; then
+        while IFS= read -r plan_entry; do
+            [[ -n "$plan_entry" ]] || continue
+            plan_pkg="${plan_entry%%=*}"
+            plan_service="$(display_manager_service_for_package "$plan_pkg" 2>/dev/null || true)"
+            [[ -n "$plan_service" ]] || continue
+            plan_parts+=("$plan_service=${plan_entry#*=}")
+        done < "$plan_file"
+    fi
+    ((${#plan_parts[@]} > 0)) \
+        && printf 'Display manager isolated plans: %s\n' "${plan_parts[*]}"
 }
 
 # Enumerate the switch candidates: "service|label|state" rows where state is
@@ -22831,6 +23289,8 @@ display_manager_switch_candidates()
             [[ -n "$service" && "$state" == installed ]] \
                 || [[ -n "$service" && "$state" == installable ]] \
                 || [[ -n "$service" && "$state" == installable-template ]] \
+                || [[ -n "$service" && "$state" == installable-trixie ]] \
+                || [[ -n "$service" && "$state" == installable-sid ]] \
                 || continue
             # Round 83c (FINDING 5): the exclusions collapse the gdm/gdm3
             # alias pair through the §15.6 comparison — the alias member of
@@ -22881,27 +23341,37 @@ display_manager_switch_candidates()
         seen_dm_units+="|$resolved|"
         if target_package_installed "$pkg" && display_manager_unit_rel "$service" >/dev/null 2>&1; then
             state="installed"
-        elif ( (( RUNNING_HOST_MODE == 1 )) \
-                && host_package_available "$pkg" ) \
-             || ( (( RUNNING_HOST_MODE != 1 )) \
-                && target_package_available "$pkg" ); then
+        else
             # Round 198 (the switchable-unit truth rule): the live fallback
             # mirrors the diagnostic-time rule — only a unit-derivable
             # candidate is offered for the switch, and a template-unit DM
-            # carries the installable-template state.
+            # carries the installable-template state.  The SAME availability
+            # probe as the diagnostic feeds the state (the positive verdict
+            # shapes only — a probe-unavailable or a not-clean plan never
+            # becomes a candidate), and a proven isolated Debian-suite plan
+            # carries its suite-named state.
+            verdict="$(display_manager_repo_availability "$pkg")"
+            local state_cls=""
+            state_cls="$(display_manager_availability_install_state "$verdict")"
+            case "$state_cls" in
+                configured|suite:trixie|suite:sid) ;;
+                *) continue ;;
+            esac
             bearing="$(display_manager_unit_bearing "$service")"
             case "$bearing" in
                 template:*) state="installable-template" ;;
                 *)
                     if display_manager_bearing_switchable "$bearing"; then
-                        state="installable"
+                        case "$state_cls" in
+                            configured) state="installable" ;;
+                            suite:trixie) state="installable-trixie" ;;
+                            suite:sid) state="installable-sid" ;;
+                        esac
                     else
                         continue
                     fi
                     ;;
             esac
-        else
-            continue
         fi
         label="$(display_manager_label_for_service "$service")"
         cand_rows+=("$service|$label|$state")
@@ -22932,8 +23402,14 @@ confirm_display_manager_switch()
         prompt_text+="This switches the graphical login manager to ${to_label}, a TUI display manager that ships only a template unit: ${to_label} is installed first when it is missing (the guarded install), then the getty on the display TTY is disabled and the template instance is enabled, ${from_label} is disabled, and the display-manager.service alias is removed (a template unit can never be a valid alias target — the enabled instance is the configuration; offline; the manager is never started here)."
     elif [[ "$to_state" == installed ]]; then
         prompt_text+="This enables ${to_label}, disables ${from_label} and repoints display-manager.service (offline; the manager is never started here)."
+    elif [[ "$to_state" == installable-trixie || "$to_state" == installable-sid ]]; then
+        # The suite-named isolated install: the package is NOT in the
+        # configured repositories — the CONFIRM names the install nature,
+        # the re-verified dependency proof, and the honest refusals (the
+        # foreign repository is never added to this system's sources).
+        prompt_text+="This installs ${to_label} (not installed) from the Debian ${to_state#installable-} suite — the isolated install: the suite is scanned in a scratch directory and is never added to this system's sources. After you confirm, the complete dependency plan is re-verified against the installed packages before any change: the switch refuses honestly, without changing anything, when any dependency is unknown or would force an upgrade of the installed packages (or when the isolated install flow itself is unavailable). When the plan proves clean, ${from_label} is disabled, ${to_label} is enabled and display-manager.service is repointed (offline; the manager is never started here)."
     else
-        prompt_text+="This installs ${to_label} (not installed) and switches the graphical login manager to it: the guarded package install runs first, then ${from_label} is disabled, ${to_label} is enabled and display-manager.service is repointed (offline; the manager is never started here)."
+        prompt_text+="This installs ${to_label} (not installed) and switches the graphical login manager to it: the guarded package install runs first, then ${from_label} is disabled, ${to_label} is enabled and display-manager.service is repointed (offline; the manager is never started here). Its repository availability is re-verified before any change; if it is unavailable the switch refuses without changing the display manager."
     fi
     if [[ "$from_template" == 1 ]]; then
         # Round 199: the reverse direction — the template instance the current
@@ -22999,6 +23475,24 @@ confirm_display_manager_switch()
         else
             prompt_text+=" No installed desktop session was found in this scope — accepting this switch refuses with that reason (a greetd login would have no desktop shell to start)."
         fi
+    elif [[ "$to_service" == lightdm.service ]]; then
+        # The LightDM target names the greeter requirement the same way (the
+        # greetd warning's shape): LightDM serves no login screen without a
+        # greeter, so the CONFIRM names the configured/needed greeter and the
+        # honest refusal when none is installable.
+        local lightdm_greeter=""
+        lightdm_greeter="$(lightdm_configured_greeter || true)"
+        if [[ -n "$lightdm_greeter" ]] && lightdm_greeter_present "$lightdm_greeter"; then
+            prompt_text+=" LightDM keeps its already-configured graphical greeter ($lightdm_greeter)."
+        elif [[ -n "$lightdm_greeter" ]]; then
+            prompt_text+=" The configured LightDM greeter ($lightdm_greeter) is not installed in this scope; the landing installs/configures a working graphical greeter (slick-greeter or lightdm-gtk-greeter — the guarded install where the repositories carry it, never the broken configuration)."
+        else
+            prompt_text+=" This switch requires a LightDM greeter (slick-greeter or lightdm-gtk-greeter). After you confirm, its repository availability is verified before any change; if no greeter is installable the switch refuses without changing the display manager. When available, the guarded install runs first and the greeter-session is configured (offline — the greeter runs at the next login/reboot, never here). LightDM alone would otherwise fail to show a login screen."
+        fi
+    elif [[ "$to_service" == ly.service ]]; then
+        prompt_text+=" ly is the TUI login itself — no separate greeter exists."
+    elif [[ "$to_service" == sddm.service || "$to_service" == gdm.service || "$to_service" == gdm3.service ]]; then
+        prompt_text+=" ${to_label} ships its greeter with the package — no separate greeter is needed."
     fi
     # Round 48 (the single-primary rule): the CONFIRM names the purge set —
     # the OTHER installed DMs with live evidence, disabled + stopped as part
@@ -23537,20 +24031,30 @@ display_manager_switch()
     if ! target_package_installed "$(display_manager_package_for_service "$to_service")"; then
         preflight_package_manager_not_interrupted "$(gpu_install_backend || true)"
     fi
-    # Round 78 (cycle plan §13.7): the greetd landing's READ-ONLY refusal
-    # preflight runs BEFORE the pre-apply change evidence — a switch that
-    # refuses (the wlgreet graphical greeter not installable in this scope)
-    # publishes the truthful unchanged status and never prints a dangling
+    # The apply-time install-candidate re-verification: the cache-gated
+    # candidate's availability source is re-proven before any change
+    # evidence (the honest refusal where the probe fails — the round-195
+    # refusal shape, never a dangling `display-switch: changed`).
+    local install_candidate_rc=0
+    display_manager_install_candidate_preflight "$to_service" || install_candidate_rc=$?
+    if (( install_candidate_rc == DM_LANDING_REFUSAL_RC )); then
+        display_manager_landing_emit_refusal_status
+        return "$DM_LANDING_REFUSAL_RC"
+    elif (( install_candidate_rc != 0 )); then
+        fail "The install-candidate preflight failed (exit code $install_candidate_rc)."
+    fi
+    # Round 78 (cycle plan §13.7): the landing's READ-ONLY refusal preflight
+    # (the greetd wlgreet / the LightDM greeter availability decisions) runs
+    # BEFORE the pre-apply change evidence — a switch that refuses publishes
+    # the truthful unchanged status and never prints a dangling
     # `display-switch: changed` (the round-195 refusal shape).
-    if [[ "$to_service" == greetd.service ]]; then
-        local greetd_preflight_rc=0
-        display_manager_greetd_landing_preflight || greetd_preflight_rc=$?
-        if (( greetd_preflight_rc == GREETD_LANDING_REFUSAL_RC )); then
-            display_manager_greetd_emit_refusal_status
-            return "$GREETD_LANDING_REFUSAL_RC"
-        elif (( greetd_preflight_rc != 0 )); then
-            fail "The greetd landing preflight failed (exit code $greetd_preflight_rc)."
-        fi
+    local landing_preflight_rc=0
+    display_manager_landing_preflight "$to_service" || landing_preflight_rc=$?
+    if (( landing_preflight_rc == DM_LANDING_REFUSAL_RC )); then
+        display_manager_landing_emit_refusal_status
+        return "$DM_LANDING_REFUSAL_RC"
+    elif (( landing_preflight_rc != 0 )); then
+        fail "The ${to_label} landing preflight failed (exit code $landing_preflight_rc)."
     fi
     # Batch 3a: the walk-through reaches this function only after the user
     # confirmed the switch.  Console classification/repair therefore stays
@@ -23565,22 +24069,20 @@ display_manager_switch()
     # carries the status in the transcript for the GUI's scoped invalidation.
     repair_change_status_force display-switch changed
     display_manager_install_service "$to_service"
-    # Round 58 (ITEM 1 — the §15.8 requirement): the greetd landing brings
-    # the GRAPHICAL greeter — the wlgreet install + the config write are part
-    # of the switch, never a follow-up (the honest refusal names the reason
-    # when the greeter cannot be installed).  Round 78: the post-install
-    # refusal is propagated as the non-fatal outcome — the truthful unchanged
-    # status, while the pre-apply evidence stays (the guarded install was
-    # attempted — the round-195 mid-dance shape).
-    if [[ "$to_service" == greetd.service ]]; then
-        local greetd_landing_rc=0
-        display_manager_greetd_landing || greetd_landing_rc=$?
-        if (( greetd_landing_rc == GREETD_LANDING_REFUSAL_RC )); then
-            display_manager_greetd_emit_refusal_status
-            return "$GREETD_LANDING_REFUSAL_RC"
-        elif (( greetd_landing_rc != 0 )); then
-            fail "The greetd landing failed (exit code $greetd_landing_rc)."
-        fi
+    # Round 58 (ITEM 1 — the §15.8 requirement): the landing brings the
+    # graphical greeter — the wlgreet/greeter install + the config write are
+    # part of the switch, never a follow-up (the honest refusal names the
+    # reason when the greeter cannot be installed).  Round 78: the
+    # post-install refusal is propagated as the non-fatal outcome — the
+    # truthful unchanged status, while the pre-apply evidence stays (the
+    # guarded install was attempted — the round-195 mid-dance shape).
+    local landing_rc=0
+    display_manager_landing "$to_service" || landing_rc=$?
+    if (( landing_rc == DM_LANDING_REFUSAL_RC )); then
+        display_manager_landing_emit_refusal_status
+        return "$DM_LANDING_REFUSAL_RC"
+    elif (( landing_rc != 0 )); then
+        fail "The ${to_label} landing failed (exit code $landing_rc)."
     fi
     # Round 54: the landing owns the staged-marker reset — the deferred and
     # the template-instance records below are THIS landing's shape (a stale
@@ -23759,6 +24261,10 @@ display_manager_switch()
     # ExecStart, never a DM map); a target that never had the file is left
     # alone.  An unresolvable ExecStart fails the switch closed.
     display_manager_x11_registry_reconcile "$unit" "$to_label"
+    # The post-dance landing verification (the ly template instance the
+    # dance enabled, the standard managers' greeter payload presence) —
+    # a failed verification fails the landing honestly.
+    display_manager_landing_verify "$to_service"
     # Round 50: the landing normalizes the to-DM's autologin (the GDM class
     # disabled — the rig-proven broken session registration).  Round 239:
     # the normalization is the SCOPE-WIDE residue sweep — the landing DM's
@@ -23793,6 +24299,7 @@ display_manager_switch()
     # walk-through session; this reset covers the re-display inside THIS one.
     DISPLAY_MANAGER_CACHED_PARSED=0
     DISPLAY_MANAGER_CACHED_CANDIDATES=()
+    DISPLAY_MANAGER_CACHED_PLANS=()
     DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
     DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
     DISPLAY_MANAGER_CACHED_CONFLICT=""
@@ -23826,19 +24333,19 @@ display_manager_switch()
 # never a dangling pre-apply `changed`) and the walk-through re-displays the
 # candidate menu; the non-interactive restore converts the refusal back into
 # an honest stage failure with the same wording.
-GREETD_LANDING_REFUSAL_RC=42
-DISPLAY_MANAGER_GREETD_REFUSAL_REASON=""
-DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-DISPLAY_MANAGER_GREETD_REFUSAL_TEXT=""
+DM_LANDING_REFUSAL_RC=42
+DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+DISPLAY_MANAGER_LANDING_REFUSAL_TEXT=""
 
 # Publish the truthful display outcome for a recorded greetd-landing refusal
 # (the round-78 refusal shape — the display configuration was not changed;
 # the walk-through keeps running and the menu re-prompts).
-display_manager_greetd_emit_refusal_status()
+display_manager_landing_emit_refusal_status()
 {
-    case "${DISPLAY_MANAGER_GREETD_REFUSAL_REASON:-}" in
+    case "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" in
         greetd-wlgreet-not-installable)
-            repair_change_status display "unchanged|$(reason greetd-wlgreet-not-installable "${DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL:-unknown}")"
+            repair_change_status display "unchanged|$(reason greetd-wlgreet-not-installable "${DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL:-unknown}")"
             ;;
         greetd-wlgreet-not-installed)
             repair_change_status display "unchanged|$(reason greetd-wlgreet-not-installed)"
@@ -23856,7 +24363,28 @@ display_manager_greetd_emit_refusal_status()
             repair_change_status display "unchanged|$(reason greetd-config-write-verify-failed)"
             ;;
         greetd-gnome-wayland-unsupported)
-            repair_change_status display "unchanged|$(reason greetd-gnome-wayland-unsupported "${DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL:-unknown}")"
+            repair_change_status display "unchanged|$(reason greetd-gnome-wayland-unsupported "${DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL:-unknown}")"
+            ;;
+        lightdm-greeter-not-installable)
+            repair_change_status display "unchanged|$(reason lightdm-greeter-not-installable "${DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL:-unknown}")"
+            ;;
+        lightdm-greeter-not-installed)
+            repair_change_status display "unchanged|$(reason lightdm-greeter-not-installed)"
+            ;;
+        lightdm-greeter-config-write-failed)
+            repair_change_status display "unchanged|$(reason lightdm-greeter-config-write-failed)"
+            ;;
+        lightdm-greeter-config-write-verify-failed)
+            repair_change_status display "unchanged|$(reason lightdm-greeter-config-write-verify-failed)"
+            ;;
+        dm-install-candidate-unavailable)
+            repair_change_status display "unchanged|$(reason dm-install-candidate-unavailable "${DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL:-unknown}")"
+            ;;
+        dm-isolated-dep-conflict)
+            repair_change_status display "unchanged|$(reason dm-isolated-dep-conflict "${DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL:-unknown}")"
+            ;;
+        dm-isolated-install-unavailable)
+            repair_change_status display "unchanged|$(reason dm-isolated-install-unavailable "${DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL:-unknown}")"
             ;;
         *)
             repair_change_status display "unchanged|$(reason greetd-wlgreet-not-installable unknown)"
@@ -23867,9 +24395,9 @@ display_manager_greetd_emit_refusal_status()
 display_manager_greetd_landing()
 {
     local greeter="" avail=""
-    DISPLAY_MANAGER_GREETD_REFUSAL_REASON=""
-    DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-    DISPLAY_MANAGER_GREETD_REFUSAL_TEXT=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT=""
     greeter="$(greetd_configured_greeter || true)"
     # Round 83c (FINDING 3): the already-configured read ALSO refuses to
     # trust a BARE greeter client — the pre-fix tail-flush residue
@@ -23887,10 +24415,10 @@ display_manager_greetd_landing()
             available*)
                 ;;
             *)
-                DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-wlgreet-not-installable"
-                DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$avail"
-                DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The switch to greetd requires the wlgreet graphical greeter, but wlgreet is not installable in this scope (${avail}); refusing the greetd landing (the bundled agreety is a text login, not a graphical login screen)."
-                return "$GREETD_LANDING_REFUSAL_RC"
+                DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-wlgreet-not-installable"
+                DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$avail"
+                DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to greetd requires the wlgreet graphical greeter, but wlgreet is not installable in this scope (${avail}); refusing the greetd landing (the bundled agreety is a text login, not a graphical login screen)."
+                return "$DM_LANDING_REFUSAL_RC"
                 ;;
         esac
         if ! target_package_installed wlgreet; then
@@ -23919,10 +24447,10 @@ display_manager_greetd_landing()
             DISPLAY_MANAGER_PACKAGE_WORK=true
         fi
         target_package_installed wlgreet || {
-            DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-wlgreet-not-installed"
-            DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-            DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="wlgreet is not installed after the guarded install; refusing the greetd landing."
-            return "$GREETD_LANDING_REFUSAL_RC"
+            DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-wlgreet-not-installed"
+            DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+            DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="wlgreet is not installed after the guarded install; refusing the greetd landing."
+            return "$DM_LANDING_REFUSAL_RC"
         }
         display_manager_greetd_write_config || return $?
         display_manager_greetd_greeter_groups "$(display_manager_greetd_user)"
@@ -23953,19 +24481,19 @@ display_manager_greetd_landing()
 display_manager_greetd_landing_preflight()
 {
     local greeter="" avail="" session_shell="" existing_cmd=""
-    DISPLAY_MANAGER_GREETD_REFUSAL_REASON=""
-    DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-    DISPLAY_MANAGER_GREETD_REFUSAL_TEXT=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT=""
     greeter="$(greetd_configured_greeter || true)"
     if [[ -z "$greeter" ]] || greetd_greeter_is_agreety_shell "$greeter"; then
         avail="$(display_manager_repo_availability wlgreet)"
         case "$avail" in
             available*) ;;
             *)
-                DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-wlgreet-not-installable"
-                DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$avail"
-                DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The switch to greetd requires the wlgreet graphical greeter, but wlgreet is not installable in this scope (${avail}); refusing the greetd landing (the bundled agreety is a text login, not a graphical login screen)."
-                return "$GREETD_LANDING_REFUSAL_RC"
+                DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-wlgreet-not-installable"
+                DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$avail"
+                DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to greetd requires the wlgreet graphical greeter, but wlgreet is not installable in this scope (${avail}); refusing the greetd landing (the bundled agreety is a text login, not a graphical login screen)."
+                return "$DM_LANDING_REFUSAL_RC"
                 ;;
         esac
     fi
@@ -23978,10 +24506,10 @@ display_manager_greetd_landing_preflight()
     session_shell="$(display_manager_greetd_session_shell || true)"
     existing_cmd="$(display_manager_greetd_post_login_command || true)"
     if [[ -z "$session_shell" ]] && ! display_manager_greetd_command_resolvable "$existing_cmd"; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-no-session-shell"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="No installed desktop session was found in this scope (no session entries under /usr/share/wayland-sessions or /usr/share/xsessions); refusing the greetd landing (there would be no desktop shell to start after login)."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-no-session-shell"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="No installed desktop session was found in this scope (no session entries under /usr/share/wayland-sessions or /usr/share/xsessions); refusing the greetd landing (there would be no desktop shell to start after login)."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     # Round 83c (FINDING 4): the GNOME-Wayland-under-greetd refusal — the
     # detected shell is the GNOME Wayland session, which cannot run under
@@ -23995,10 +24523,10 @@ display_manager_greetd_landing_preflight()
     # Ubuntu shape: no X11 GNOME entry at all).
     if [[ -n "$session_shell" ]] && display_manager_greetd_shell_is_gnome_wayland "$session_shell"; then
         if [[ -z "$(display_manager_greetd_x11_shell || true)" ]]; then
-            DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
-            DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$session_shell"
-            DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
-            return "$GREETD_LANDING_REFUSAL_RC"
+            DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
+            DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$session_shell"
+            DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
+            return "$DM_LANDING_REFUSAL_RC"
         fi
     fi
     return 0
@@ -24103,19 +24631,19 @@ display_manager_greetd_write_config()
     local tmp="" before="" after="" line="" section="" saw_cmd=false saw_usr=false
     local -a out=()
     if [[ ! -f "$conf" ]]; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-missing"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The greetd configuration /etc/greetd/config.toml is missing from the target; refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-missing"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The greetd configuration /etc/greetd/config.toml is missing from the target; refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     cp -a -- "$conf" "$SESSION_DIR/greetd-config.toml.bak" 2>/dev/null || true
     before="$(repair_file_fingerprint "$conf")"
     tmp="$(mktemp "$conf.tmp.XXXXXX" 2>/dev/null || true)"
     if [[ -z "$tmp" ]]; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="Unable to create a temporary file beside the greetd configuration; it was not changed, refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="Unable to create a temporary file beside the greetd configuration; it was not changed, refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     while IFS= read -r line; do
         line="${line%$'\r'}"
@@ -24154,16 +24682,16 @@ display_manager_greetd_write_config()
     mv -f -- "$tmp" "$conf"
     after="$(repair_file_fingerprint "$conf")"
     if [[ "$before" == "$after" ]]; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The greetd configuration did not change after the greeter rewrite; refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The greetd configuration did not change after the greeter rewrite; refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     if ! grep -Eq '^[[:space:]]*command[[:space:]]*=[[:space:]]*"sway --config /etc/greetd/sway-config"' "$conf"; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-verify-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The greetd configuration does not carry the wlgreet greeter command after the write; refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-verify-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The greetd configuration does not carry the wlgreet greeter command after the write; refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     return 0
 }
@@ -24451,10 +24979,10 @@ display_manager_greetd_write_session_command()
             msg_log dm-greetd-session-custom-kept "$existing"
             return 0
         fi
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-no-session-shell"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="No installed desktop session was found in this scope (no session entries under /usr/share/wayland-sessions or /usr/share/xsessions); refusing the greetd landing (there would be no desktop shell to start after login)."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-no-session-shell"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="No installed desktop session was found in this scope (no session entries under /usr/share/wayland-sessions or /usr/share/xsessions); refusing the greetd landing (there would be no desktop shell to start after login)."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     # Round 83c (FINDING 4): the landing enforces the same GNOME-Wayland
     # refusal as the preflight — a session command that cannot start is
@@ -24468,10 +24996,10 @@ display_manager_greetd_write_session_command()
         local x11_shell=""
         x11_shell="$(display_manager_greetd_x11_shell || true)"
         if [[ -z "$x11_shell" ]]; then
-            DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
-            DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL="$session_shell"
-            DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
-            return "$GREETD_LANDING_REFUSAL_RC"
+            DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-gnome-wayland-unsupported"
+            DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$session_shell"
+            DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start)."
+            return "$DM_LANDING_REFUSAL_RC"
         fi
         msg_log dm-greetd-x11-fallback "$x11_shell"
         session_shell="$x11_shell"
@@ -24488,10 +25016,10 @@ display_manager_greetd_write_session_command()
     before="$(repair_file_fingerprint "$conf")"
     tmp="$(mktemp "$conf.tmp.XXXXXX" 2>/dev/null || true)"
     if [[ -z "$tmp" ]]; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="Unable to create a temporary file beside the wlgreet configuration; it was not changed, refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="Unable to create a temporary file beside the wlgreet configuration; it was not changed, refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     while IFS= read -r line; do
         line="${line%$'\r'}"
@@ -24508,29 +25036,434 @@ display_manager_greetd_write_session_command()
     done < "$conf"
     if [[ "$saw_cmd" == false ]]; then
         rm -f -- "$tmp"
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The wlgreet configuration carries no top-level command line to rewrite; it was not changed, refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The wlgreet configuration carries no top-level command line to rewrite; it was not changed, refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     printf '%s\n' "${out[@]:-}" > "$tmp"
     chmod --reference="$conf" "$tmp" 2>/dev/null || chmod 0644 "$tmp"
     mv -f -- "$tmp" "$conf"
     after="$(repair_file_fingerprint "$conf")"
     if [[ "$before" == "$after" ]]; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The wlgreet configuration did not change after the session-command rewrite; refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The wlgreet configuration did not change after the session-command rewrite; refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     if ! grep -Fq "command = \"$session_shell\"" "$conf"; then
-        DISPLAY_MANAGER_GREETD_REFUSAL_REASON="greetd-config-write-verify-failed"
-        DISPLAY_MANAGER_GREETD_REFUSAL_DETAIL=""
-        DISPLAY_MANAGER_GREETD_REFUSAL_TEXT="The wlgreet configuration does not carry the desktop session command after the write; refusing the greetd landing."
-        return "$GREETD_LANDING_REFUSAL_RC"
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="greetd-config-write-verify-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The wlgreet configuration does not carry the desktop session command after the write; refusing the greetd landing."
+        return "$DM_LANDING_REFUSAL_RC"
     fi
     msg_log dm-greetd-session-configured "$session_shell"
     return 0
+}
+
+# The configured LightDM greeter — the greeter-session value from the
+# scope's LightDM configuration (/etc/lightdm/lightdm.conf +
+# /etc/lightdm/lightdm.conf.d/*.conf).  Prints the greeter name or nothing
+# (the honest 0-for-no-result contract: a config without a greeter-session
+# is the same verdict as a missing config).  Probe-derived, never a
+# per-distribution table.
+lightdm_configured_greeter()
+{
+    grep -hsE '^[[:space:]]*greeter-session[[:space:]]*=' \
+        "$TARGET_ROOT/etc/lightdm/lightdm.conf" \
+        "$TARGET_ROOT"/etc/lightdm/lightdm.conf.d/*.conf 2>/dev/null \
+        | head -n1 | legacy_sed_ext 's/^[^=]*=[[:space:]]*"?([^"[:space:]]+).*/\1/'
+    return 0
+}
+
+# Is the greeter actually present in the scope?  LightDM greeters install
+# their session file under /usr/share/xgreeters/<greeter>.desktop — the
+# honest presence evidence (a configured name without the file cannot serve
+# the login screen).
+lightdm_greeter_present()
+{
+    local greeter="$1"
+    [[ -n "$greeter" ]] || return 1
+    [[ -f "$TARGET_ROOT/usr/share/xgreeters/$greeter.desktop" ]] && return 0
+    return 1
+}
+
+# The honest LightDM row annotation for the display diagnostic's
+# installed-DM list — the greetd greeter-note shape generalized: the row
+# names the configured greeter, and warns when NO greeter can serve a
+# graphical login (no greeter-session, or a configured greeter whose
+# session file is missing from the scope).  Read-only probes only.
+display_manager_lightdm_greeter_note()
+{
+    local service="$1" greeter=""
+    [[ "$service" == lightdm.service ]] || return 0
+    greeter="$(lightdm_configured_greeter || true)"
+    if [[ -z "$greeter" ]]; then
+        printf '%s\n' " — WARNING: no greeter is configured (no greeter-session in the LightDM configuration); LightDM cannot show a graphical login screen. Install/configure a greeter (e.g. slick-greeter or lightdm-gtk-greeter) or run the graphical-login repair."
+        return 0
+    elif ! lightdm_greeter_present "$greeter"; then
+        printf '%s\n' " — WARNING: the configured greeter ($greeter) is not installed in this scope (no /usr/share/xgreeters/$greeter.desktop); LightDM cannot show the login screen. Install the greeter or run the graphical-login repair."
+        return 0
+    fi
+    printf '%s\n' " — greeter: $greeter"
+    return 0
+}
+
+# The read-only refusal preflight for a LightDM landing — the same
+# component-level decision the landing's head makes, with NO mutation and NO
+# log noise, so the interactive switch can decide the refusal BEFORE the
+# pre-apply change evidence (the round-195 refusal shape).  Returns 0 when
+# the landing can proceed (a working greeter is configured, a greeter
+# package is installed, or one is provably installable through the
+# configured repositories); records the refusal evidence and returns the
+# distinguished refusal code otherwise.  LightDM itself is never claimed
+# unavailable — the failing COMPONENT is the greeter, with its availability
+# state.
+display_manager_lightdm_landing_preflight()
+{
+    local greeter="" greeter_pkg="" verdict="" state_cls="" probe_detail=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT=""
+    greeter="$(lightdm_configured_greeter || true)"
+    if [[ -n "$greeter" ]] && lightdm_greeter_present "$greeter"; then
+        return 0
+    fi
+    for greeter_pkg in slick-greeter lightdm-gtk-greeter; do
+        target_package_installed "$greeter_pkg" && return 0
+        verdict="$(display_manager_repo_availability "$greeter_pkg")"
+        probe_detail="${probe_detail:+$probe_detail; }$greeter_pkg: ${verdict}"
+        state_cls="$(display_manager_availability_install_state "$verdict")"
+        [[ "$state_cls" == configured ]] && return 0
+    done
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON="lightdm-greeter-not-installable"
+    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$probe_detail"
+    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to LightDM requires a graphical greeter (slick-greeter or lightdm-gtk-greeter), and none is installable in this scope ($probe_detail); refusing the LightDM landing (LightDM cannot show a graphical login screen without a greeter)."
+    return "$DM_LANDING_REFUSAL_RC"
+}
+
+# Write the LightDM greeter configuration: the guarded drop-in
+# /etc/lightdm/lightdm.conf.d/90-boot-bitch-greeter.conf carries the
+# greeter-session for the chosen greeter (never a rewrite of the user's
+# main lightdm.conf).  Guarded: the backup + the fingerprint + the atomic
+# temp+mv write + the post-write verification; every failure routes through
+# the component-level refusal (the distinguished exit + the truthful
+# unchanged status) — never a stage ERROR.
+display_manager_lightdm_write_greeter()
+{
+    local greeter="$1" dir="$TARGET_ROOT/etc/lightdm/lightdm.conf.d"
+    local conf="$dir/90-boot-bitch-greeter.conf" tmp="" before="" after=""
+    [[ -n "$greeter" ]] || return 0
+    mkdir -p "$dir" 2>/dev/null || true
+    if [[ -f "$conf" ]] \
+        && grep -Eq '^[[:space:]]*greeter-session[[:space:]]*=[[:space:]]*"?'"$greeter"'"?[[:space:]]*$' "$conf"; then
+        return 0
+    fi
+    cp -a -- "$conf" "$SESSION_DIR/lightdm-greeter.conf.bak" 2>/dev/null || true
+    before="$(repair_file_fingerprint "$conf" 2>/dev/null || true)"
+    tmp="$(mktemp "$conf.tmp.XXXXXX" 2>/dev/null || true)"
+    if [[ -z "$tmp" ]]; then
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="lightdm-greeter-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="Unable to create a temporary file beside the LightDM greeter configuration; it was not changed, refusing the LightDM landing."
+        return "$DM_LANDING_REFUSAL_RC"
+    fi
+    {
+        printf '[Seat:*]\n'
+        printf 'greeter-session=%s\n' "$greeter"
+    } > "$tmp"
+    chmod --reference="$conf" "$tmp" 2>/dev/null || chmod 0644 "$tmp"
+    mv -f -- "$tmp" "$conf"
+    after="$(repair_file_fingerprint "$conf" 2>/dev/null || true)"
+    if [[ "$before" == "$after" ]]; then
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="lightdm-greeter-config-write-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The LightDM greeter configuration did not change after the write; refusing the LightDM landing."
+        return "$DM_LANDING_REFUSAL_RC"
+    fi
+    if ! grep -Eq '^[[:space:]]*greeter-session[[:space:]]*=[[:space:]]*"?'"$greeter"'"?[[:space:]]*$' "$conf"; then
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="lightdm-greeter-config-write-verify-failed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The LightDM greeter configuration does not carry the expected greeter-session after the write; refusing the LightDM landing."
+        return "$DM_LANDING_REFUSAL_RC"
+    fi
+    return 0
+}
+
+# The LightDM landing — the greetd pattern generalized: a LightDM landing
+# brings a WORKING greeter.  A configured + present greeter is kept; a
+# missing/broken one falls back to an INSTALLED greeter package (the
+# greeter-session write only) or the guarded install of the first
+# proven-installable greeter (the configured repositories carry it), then
+# the greeter-session drop-in is written and verified.  A greeter that
+# cannot be installed (or is reachable only through the isolated
+# Debian-suite install — the named follow-up) fails closed with the named
+# reason — never a LightDM landing that cannot show a login screen.
+display_manager_lightdm_landing()
+{
+    local greeter="" greeter_pkg="" chosen="" verdict="" state_cls="" probe_detail=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT=""
+    greeter="$(lightdm_configured_greeter || true)"
+    if [[ -n "$greeter" ]] && lightdm_greeter_present "$greeter"; then
+        msg_log dm-lightdm-greeter-already-configured "$greeter"
+        return 0
+    fi
+    chosen=""
+    for greeter_pkg in slick-greeter lightdm-gtk-greeter; do
+        if target_package_installed "$greeter_pkg"; then
+            chosen="$greeter_pkg"
+            break
+        fi
+        verdict="$(display_manager_repo_availability "$greeter_pkg")"
+        probe_detail="${probe_detail:+$probe_detail; }$greeter_pkg: ${verdict}"
+        state_cls="$(display_manager_availability_install_state "$verdict")"
+        [[ "$state_cls" == configured ]] && { chosen="$greeter_pkg"; break; }
+    done
+    if [[ -z "$chosen" ]]; then
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="lightdm-greeter-not-installable"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$probe_detail"
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to LightDM requires a graphical greeter (slick-greeter or lightdm-gtk-greeter), and none is installable in this scope ($probe_detail); refusing the LightDM landing (LightDM cannot show a graphical login screen without a greeter)."
+        return "$DM_LANDING_REFUSAL_RC"
+    fi
+    if ! target_package_installed "$chosen"; then
+        msg_log dm-lightdm-greeter-install-plan "$chosen"
+        repair_change_status_force install-target-package changed
+        case "${TARGET_PACKAGE_MANAGER:-}" in
+            apt/dpkg)
+                safe_apt_install_packages "$(msg install-missing-lightdm-greeter "$chosen")" "Install the $chosen graphical greeter" no "$chosen"
+                ;;
+            rpm)
+                guarded_rpm_install_packages "$chosen" \
+                    || fail "The guarded rpm install of $chosen failed."
+                ;;
+            pacman)
+                guarded_pacman_install_packages "$chosen" \
+                    || fail "The guarded pacman install of $chosen failed."
+                ;;
+            apk)
+                guarded_apk_install_packages "$chosen" \
+                    || fail "The guarded apk install of $chosen failed."
+                ;;
+            *)
+                fail "No guarded package-manager backend can install $chosen (detected: ${TARGET_PACKAGE_MANAGERS[*]:-none})."
+                ;;
+        esac
+        DISPLAY_MANAGER_PACKAGE_WORK=true
+    fi
+    target_package_installed "$chosen" || {
+        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="lightdm-greeter-not-installed"
+        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="$chosen is not installed after the guarded install; refusing the LightDM landing."
+        return "$DM_LANDING_REFUSAL_RC"
+    }
+    display_manager_lightdm_write_greeter "$chosen" || return $?
+    msg_log dm-lightdm-greeter-configured "$chosen"
+    return 0
+}
+
+# The standard-DM greeter payload presence probe (GDM/GDM3/SDDM): the
+# greeter ships WITH the package, so the landing check is a presence
+# verification only (no config write) — a missing payload is a broken
+# install, named honestly.  Read-only.
+display_manager_standard_greeter_payload()
+{
+    local service="$1" f=""
+    case "$service" in
+        sddm.service)
+            # The greeter binary across the layouts: /usr/bin/sddm-greeter*
+            # (Fedora), /usr/lib/sddm/sddm-greeter* (Arch), and the Debian
+            # multiarch /usr/lib/<triplet>/sddm/sddm-greeter.
+            for f in "$TARGET_ROOT/usr/bin/sddm-greeter"* \
+                     "$TARGET_ROOT"/usr/lib*/sddm/sddm-greeter* \
+                     "$TARGET_ROOT"/usr/lib/*/sddm/sddm-greeter*; do
+                [[ -e "$f" || -L "$f" ]] && return 0
+            done
+            return 1
+            ;;
+        gdm.service|gdm3.service)
+            # The GDM greeter session files: /usr/libexec/gdm-*-session
+            # (Fedora) and /usr/lib/gdm*/gdm-*-session (Debian/Ubuntu
+            # /usr/lib/gdm3/...).
+            for f in "$TARGET_ROOT/usr/libexec/gdm-x-session" \
+                     "$TARGET_ROOT/usr/libexec/gdm-wayland-session" \
+                     "$TARGET_ROOT"/usr/lib/gdm*/gdm-*-session; do
+                [[ -e "$f" || -L "$f" ]] && return 0
+            done
+            return 1
+            ;;
+        *) return 1 ;;
+    esac
+}
+
+# The standard-DM row annotation for the diagnostic's installed-DM list —
+# the honest broken-install warning only (the greeter ships with the
+# package; a present payload keeps the row clean, the minimal-label rule).
+display_manager_standard_greeter_note()
+{
+    local service="$1" label=""
+    [[ "$service" == sddm.service || "$service" == gdm.service || "$service" == gdm3.service ]] || return 0
+    display_manager_standard_greeter_payload "$service" && return 0
+    label="$(display_manager_label_for_service "$service")"
+    printf '%s\n' " — WARNING: the $label greeter payload is missing from this scope (a broken install — the greeter ships with the package); $label cannot serve the login screen. Reinstall $label or run the graphical-login repair."
+}
+
+# The standard-DM landing check (GDM/GDM3/SDDM): the presence verification
+# only — the standard greeter ships with the package, so there is nothing
+# to configure; a missing payload is a broken install and refuses the
+# landing honestly.
+display_manager_standard_greeter_landing_check()
+{
+    local service="$1" label=""
+    label="$(display_manager_label_for_service "$service")"
+    display_manager_standard_greeter_payload "$service" \
+        || fail "$label is installed but its greeter payload is missing from the target (a broken install); refusing the $label landing."
+}
+
+# The template-DM landing check (ly): the enabled template instance IS the
+# TUI login — nothing to configure.  Re-confirm the instance the switch
+# dance enabled; a missing instance fails honestly.
+display_manager_template_landing_confirm()
+{
+    local service="$1" base="" instance=""
+    base="${service%.service}"
+    if ! instance="$(display_manager_enabled_template_instance "$base")"; then
+        fail "$(display_manager_label_for_service "$service") is installed as a template unit but no instance is enabled after the switch; the TUI login was not configured."
+    fi
+    msg_log dm-template-landing-confirmed "${instance%%|*}"
+    return 0
+}
+
+# The per-DM landing preflight dispatch (read-only; runs before the
+# pre-apply change evidence — the greetd/lightdm greeter refusals).  A DM
+# without a greeter-shaped preflight passes through.
+display_manager_landing_preflight()
+{
+    local service="$1"
+    case "$service" in
+        greetd.service) display_manager_greetd_landing_preflight || return $? ;;
+        lightdm.service) display_manager_lightdm_landing_preflight || return $? ;;
+        *) return 0 ;;
+    esac
+}
+
+# The per-DM greeter landing dispatch (the mutation side — the greeter
+# install + config for greetd/LightDM).  Runs BEFORE the unit dance (the
+# greeter setup is independent of the enable ordering).
+display_manager_landing()
+{
+    local service="$1"
+    case "$service" in
+        greetd.service) display_manager_greetd_landing || return $? ;;
+        lightdm.service) display_manager_lightdm_landing || return $? ;;
+        *) return 0 ;;
+    esac
+}
+
+# The per-DM landing verification dispatch (the post-dance state checks —
+# the ly template instance the dance just enabled, the standard managers'
+# greeter payload presence).  Runs AFTER the enable/repoint dance.
+display_manager_landing_verify()
+{
+    local service="$1"
+    case "$service" in
+        ly.service) display_manager_template_landing_confirm "$service" || return $? ;;
+        sddm.service|gdm.service|gdm3.service)
+            display_manager_standard_greeter_landing_check "$service" || return $?
+            ;;
+        *) return 0 ;;
+    esac
+}
+
+# The install-candidate apply-time re-verification (all DMs): a candidate
+# whose package is not installed re-proves its availability source before
+# any change evidence — a configured-repository verdict passes (the guarded
+# install follows), a proven isolated Debian-suite plan re-runs the
+# dependency proof and then reaches the MANUAL-ONLY install arm
+# (isolated_apt_suite_flow install — the named follow-up; the honest
+# refusal this build), and a failed/absent verdict refuses with the
+# truthful unchanged status (the round-195 refusal shape, the cache-gated
+# candidate appearance re-verified at apply).
+display_manager_install_candidate_preflight()
+{
+    local service="$1" pkg="" verdict="" state_cls="" suite="" plan_out=""
+    pkg="$(display_manager_package_for_service "$service")"
+    [[ -n "$pkg" ]] || return 0
+    target_package_installed "$pkg" && return 0
+    DISPLAY_MANAGER_LANDING_REFUSAL_REASON=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL=""
+    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT=""
+    verdict="$(display_manager_repo_availability "$pkg")"
+    state_cls="$(display_manager_availability_install_state "$verdict")"
+    case "$state_cls" in
+        configured)
+            return 0
+            ;;
+        suite:trixie|suite:sid)
+            suite="${state_cls#suite:}"
+            # The apply re-proves the dependency plan (the same simulation-
+            # first closure the diagnostic cached) BEFORE anything happens.
+            plan_out="$(isolated_apt_suite_flow plan "$suite" "$pkg" 2>/dev/null || true)"
+            case "$plan_out" in
+                plan-conflict\|*)
+                    DISPLAY_MANAGER_LANDING_REFUSAL_REASON="dm-isolated-dep-conflict"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="Debian $suite: ${plan_out#plan-conflict|}"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The isolated Debian $suite install of $service could not prove a clean dependency plan (${plan_out#plan-conflict|}); refusing the switch (the foreign repository is never added to this system's sources)."
+                    return "$DM_LANDING_REFUSAL_RC"
+                    ;;
+                plan-clean\|*)
+                    # The proven-clean plan reaches the MANUAL-ONLY install
+                    # arm — the named follow-up; the honest refusal until it
+                    # ships.
+                    plan_out="$(isolated_apt_suite_flow install "$suite" "$pkg" 2>/dev/null || true)"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_REASON="dm-isolated-install-unavailable"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$suite"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to $service would use the isolated Debian $suite install (the package is not in the configured repositories), which this build does not ship yet; refusing the switch (nothing was changed)."
+                    return "$DM_LANDING_REFUSAL_RC"
+                    ;;
+                *)
+                    DISPLAY_MANAGER_LANDING_REFUSAL_REASON="dm-install-candidate-unavailable"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$verdict"
+                    DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to $service requires installing it from the repositories, but the availability could not be re-verified in this scope ($verdict); refusing the switch."
+                    return "$DM_LANDING_REFUSAL_RC"
+                    ;;
+            esac
+            ;;
+        *)
+            DISPLAY_MANAGER_LANDING_REFUSAL_REASON="dm-install-candidate-unavailable"
+            DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$verdict"
+            DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to $service requires installing it from the repositories, but the package is not installable in this scope ($verdict); refusing the switch (the availability was re-verified before any change)."
+            return "$DM_LANDING_REFUSAL_RC"
+            ;;
+    esac
+}
+
+# The cached isolated Debian-suite plan for one candidate service
+# (`<suite>:<pkg>=<ver> ...` or empty) — the CONFIRM data the walk-through
+# names for a suite-named install candidate.
+display_manager_cached_isolated_plan()
+{
+    local service="$1" entry=""
+    for entry in "${DISPLAY_MANAGER_CACHED_PLANS[@]:-}"; do
+        [[ "$entry" == "$service="* ]] && { printf '%s\n' "${entry#*=}"; return 0; }
+    done
+    return 0
+}
+
+# The per-DM greeter-state annotation for the diagnostic's installed-DM
+# list — the greetd greeter note generalized (the honest greeter-state
+# wording per DM, the greetd warning's shape; the minimal-label rule keeps
+# a clean row where nothing is broken).
+display_manager_dm_greeter_note()
+{
+    local service="$1"
+    case "$service" in
+        greetd.service) display_manager_greetd_greeter_note "$service" ;;
+        lightdm.service) display_manager_lightdm_greeter_note "$service" ;;
+        sddm.service|gdm.service|gdm3.service) display_manager_standard_greeter_note "$service" ;;
+        *) return 0 ;;
+    esac
 }
 
 # Round 39 (the user's Fedora finding): resolve the display-manager CONFLICT
@@ -24753,6 +25686,7 @@ display_manager_resolve_conflict()
     msg_log dm-conflict-resolved "$target_label"
     DISPLAY_MANAGER_CACHED_PARSED=0
     DISPLAY_MANAGER_CACHED_CANDIDATES=()
+    DISPLAY_MANAGER_CACHED_PLANS=()
     DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
     DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
     DISPLAY_MANAGER_CACHED_CONFLICT=""
@@ -25878,6 +26812,7 @@ display_manager_restore_default()
         # the fresh state, the exclusion rule being the CURRENT manager only.
         DISPLAY_MANAGER_CACHED_PARSED=0
         DISPLAY_MANAGER_CACHED_CANDIDATES=()
+        DISPLAY_MANAGER_CACHED_PLANS=()
         DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
         DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
         # Round 200 (ITEM 3): the changed restore re-emits the scoped
@@ -25939,6 +26874,7 @@ display_manager_restore_default()
         msg_log dm-restore-outcome "$current_label"
         DISPLAY_MANAGER_CACHED_PARSED=0
         DISPLAY_MANAGER_CACHED_CANDIDATES=()
+        DISPLAY_MANAGER_CACHED_PLANS=()
         DISPLAY_MANAGER_CACHED_VENDOR_DEFAULT=""
         DISPLAY_MANAGER_CACHED_VENDOR_SERVICE=""
         display_manager_walkthrough_scoped_regen
@@ -26264,8 +27200,15 @@ display_manager_abort_drop_collected_display()
                         # conditional — the switch installs the package only
                         # when it is missing).
                         cmenu+="$((cidx + 1))) $cand_label (TUI display manager, template unit)"$'\n'
+                    elif [[ "$cand_state" == installable-trixie || "$cand_state" == installable-sid ]]; then
+                        # The suite-named install option: the package is NOT
+                        # in the configured repositories — the cached
+                        # isolated-scan evidence proved the clean dependency
+                        # plan for the named Debian suite (the honest label
+                        # names the install nature + the source).
+                        cmenu+="$((cidx + 1))) $cand_label (available in Debian ${cand_state#installable-} — isolated install)"$'\n'
                     else
-                        cmenu+="$((cidx + 1))) $cand_label (install)"$'\n'
+                        cmenu+="$((cidx + 1))) $cand_label (install from repositories)"$'\n'
                     fi
                 done
                 cmenu+="0) Back"
@@ -26299,15 +27242,17 @@ display_manager_abort_drop_collected_display()
                         continue
                     fi
                     ensure_target_rw_for_mutation
-                    # Round 78 (cycle plan §13.7): a greetd-landing refusal is
-                    # a NON-fatal outcome — print the refusal line and
-                    # re-display the candidate menu (the loop continues; the
-                    # Found block re-derives from the fresh state) so the user
-                    # can pick GDM/SDDM or abort.  Never a stage ERROR.
+                    # Round 78 (cycle plan §13.7): a landing refusal (the
+                    # greetd wlgreeter / the LightDM greeter / the install-
+                    # candidate availability) is a NON-fatal outcome — print
+                    # the refusal line and re-display the candidate menu (the
+                    # loop continues; the Found block re-derives from the
+                    # fresh state) so the user can pick another manager or
+                    # abort.  Never a stage ERROR.
                     local switch_rc=0
                     display_manager_switch "$DISPLAY_MANAGER_SERVICE" "$cand_service" || switch_rc=$?
-                    if (( switch_rc == GREETD_LANDING_REFUSAL_RC )); then
-                        msg_log dm-greetd-landing-refused "${DISPLAY_MANAGER_GREETD_REFUSAL_TEXT:-the greetd landing was refused.}"
+                    if (( switch_rc == DM_LANDING_REFUSAL_RC )); then
+                        msg_log dm-landing-refused "${DISPLAY_MANAGER_LANDING_REFUSAL_TEXT:-the graphical-login landing was refused.}"
                         continue
                     fi
                     (( switch_rc == 0 )) \
@@ -37360,7 +38305,7 @@ diagnostic_display()
                     local cell=""
                     local greeter_note=""
                     cell="$(display_manager_installed_unit_cell "$service" "$configured_manager")"
-                    greeter_note="$(display_manager_greetd_greeter_note "$service" 2>/dev/null || true)"
+                    greeter_note="$(display_manager_dm_greeter_note "$service" 2>/dev/null || true)"
                     printf '%s: package=%s unit=%s%s%s\n' \
                         "$(display_manager_label_for_service "$service")" \
                         "${status:-not-installed}" "${cell%%|*}" "${cell#*|}" \
@@ -37377,7 +38322,7 @@ diagnostic_display()
                     local cell=""
                     local greeter_note=""
                     cell="$(display_manager_installed_unit_cell "$service" "$configured_manager")"
-                    greeter_note="$(display_manager_greetd_greeter_note "$service" 2>/dev/null || true)"
+                    greeter_note="$(display_manager_dm_greeter_note "$service" 2>/dev/null || true)"
                     printf '%s: package=%s unit=%s%s%s\n' \
                         "$(display_manager_label_for_service "$service")" \
                         "${status:-not-installed}" "${cell%%|*}" "${cell#*|}" \
@@ -37401,7 +38346,7 @@ diagnostic_display()
                 local cell=""
                 local greeter_note=""
                 cell="$(display_manager_installed_unit_cell "$service" "$configured_manager")"
-                greeter_note="$(display_manager_greetd_greeter_note "$service" 2>/dev/null || true)"
+                greeter_note="$(display_manager_dm_greeter_note "$service" 2>/dev/null || true)"
                 printf '%s: package=%s unit=%s%s%s\n' \
                     "$(display_manager_label_for_service "$service")" \
                     "$status" "${cell%%|*}" "${cell#*|}" \
@@ -37449,21 +38394,31 @@ diagnostic_display()
         avail_verdict="$(display_manager_repo_availability "$avail_pkg")"
         avail_suffix=""
         if [[ "$avail_verdict" == available* ]]; then
-            avail_bearing="$(display_manager_unit_bearing "$service")"
-            case "$avail_bearing" in
-                refuted:*)
-                    avail_suffix=" — not switchable: ${avail_bearing#refuted:}"
-                    ;;
-                unprovable:*)
-                    avail_suffix=" — not switchable: unit-bearing not provable (${avail_bearing#unprovable:})"
-                    ;;
-                template:*)
-                    # Round 198: the TUI/template-unit annotation — the
-                    # package ships only the template unit; switching uses
-                    # the template-instantiation flow.
-                    avail_suffix=" — TUI display manager (template unit ${avail_bearing#template:}; switches via the template flow)"
-                    ;;
-            esac
+            local avail_state_cls=""
+            avail_state_cls="$(display_manager_availability_install_state "$avail_verdict")"
+            if [[ "$avail_state_cls" == unavailable ]]; then
+                # The suite-carried package whose dependency plan is NOT
+                # clean (the named conflict) — honestly reported, never a
+                # candidate (the candidate gate admits only the proven-clean
+                # positive shapes).
+                avail_suffix=" — not switchable: dependency plan not clean (${avail_verdict#*not clean: })"
+            else
+                avail_bearing="$(display_manager_unit_bearing "$service")"
+                case "$avail_bearing" in
+                    refuted:*)
+                        avail_suffix=" — not switchable: ${avail_bearing#refuted:}"
+                        ;;
+                    unprovable:*)
+                        avail_suffix=" — not switchable: unit-bearing not provable (${avail_bearing#unprovable:})"
+                        ;;
+                    template:*)
+                        # Round 198: the TUI/template-unit annotation — the
+                        # package ships only the template unit; switching uses
+                        # the template-instantiation flow.
+                        avail_suffix=" — TUI display manager (template unit ${avail_bearing#template:}; switches via the template flow)"
+                        ;;
+                esac
+            fi
         fi
         printf '%s: package=%s repository=%s%s\n' \
             "$(display_manager_label_for_service "$service")" \
@@ -65529,19 +66484,22 @@ restore_display_manager_to()
     # enable/repoint dance) — the restore-default path changes the configured
     # manager exactly like the switch, so the file must follow it.
     display_manager_x11_registry_reconcile "$DISPLAY_MANAGER_UNIT_REL" "$DISPLAY_MANAGER_LABEL"
-    # Round 58 (ITEM 1 — the §15.8 requirement): ANY greetd landing (the
-    # restore-to-greetd included) brings the graphical greeter the same way
-    # the switch does.  Round 78: the non-interactive stage has no menu —
-    # a landing refusal stays a stage failure, converted back into the
-    # honest fail with the SAME named reason.
-    if [[ "$DISPLAY_MANAGER_SERVICE" == greetd.service ]]; then
-        local restore_greetd_rc=0
-        display_manager_greetd_landing || restore_greetd_rc=$?
-        if (( restore_greetd_rc == GREETD_LANDING_REFUSAL_RC )); then
-            fail "${DISPLAY_MANAGER_GREETD_REFUSAL_TEXT:-the greetd landing was refused.}"
-        elif (( restore_greetd_rc != 0 )); then
-            fail "The greetd landing failed (exit code $restore_greetd_rc)."
-        fi
+    # The landing verification (the ly template instance, the standard
+    # managers' greeter payload) — the restore's enable dance already ran.
+    display_manager_landing_verify "$DISPLAY_MANAGER_SERVICE"
+    # Round 58 (ITEM 1 — the §15.8 requirement): ANY landing (the
+    # restore-to-greetd/LightDM included) brings the graphical greeter the
+    # same way the switch does; the ly landing re-confirms the template
+    # instance and the standard managers verify the greeter payload.  Round
+    # 78: the non-interactive stage has no menu — a landing refusal stays a
+    # stage failure, converted back into the honest fail with the SAME named
+    # reason.
+    local restore_landing_rc=0
+    display_manager_landing "$DISPLAY_MANAGER_SERVICE" || restore_landing_rc=$?
+    if (( restore_landing_rc == DM_LANDING_REFUSAL_RC )); then
+        fail "${DISPLAY_MANAGER_LANDING_REFUSAL_TEXT:-the graphical-login landing was refused.}"
+    elif (( restore_landing_rc != 0 )); then
+        fail "The graphical-login landing failed (exit code $restore_landing_rc)."
     fi
     # Round 50: the landing normalizes the to-DM's autologin (the GDM class
     # disabled — the rig-proven broken session registration).

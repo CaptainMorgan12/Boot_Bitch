@@ -1592,7 +1592,7 @@ sweep_own_descendants()
 cleanup()
 {
     local rc=$?
-    local session_target_log session_root_real session_logdir_real registry_file
+    local session_target_log session_root_real session_logdir_real registry_file iso_registry iso_scratch_dir
     set +e
 
     # A5-02: reap registered still-alive helpers FIRST, before the session-log
@@ -1672,6 +1672,31 @@ cleanup()
     for target_path in "${TEMP_TARGET_PATHS[@]:-}"; do
         [[ -n "$target_path" && ( -e "$target_path" || -L "$target_path" ) ]] \
             && rm -rf -- "$target_path" 2>/dev/null || true
+    done
+
+    # The isolated-apt scratch sweep: the Debian-suite scans live in scratch
+    # dirs under the target's /tmp, registered in the per-target file
+    # registry (the probes run in command-substitution subshells, so the
+    # in-memory TEMP_TARGET_PATHS alone cannot see them).  Removed on EVERY
+    # exit path while the target is still mounted — the unconditional
+    # teardown — and only ever OUR own /tmp/boot-bitch-isoapt-* dirs.
+    for iso_registry in "${STATE_ROOT:-/run/boot-bitch}"/isolated-apt-scratch.*.list; do
+        [[ -f "$iso_registry" ]] || continue
+        while IFS= read -r target_path; do
+            case "$target_path" in
+                *=*/tmp/boot-bitch-isoapt-*)
+                    iso_scratch_dir="${target_path#*=}"
+                    [[ -d "$iso_scratch_dir" ]] \
+                        && rm -rf -- "$iso_scratch_dir" 2>/dev/null || true
+                    ;;
+            esac
+        done < "$iso_registry"
+        rm -f -- "$iso_registry" 2>/dev/null || true
+    done
+    # The proven-plan cache file dies with the process too (it is only ever
+    # read by the diagnostic that wrote it).
+    for iso_registry in "${STATE_ROOT:-/run/boot-bitch}"/isolated-apt-plans.*.list; do
+        [[ -f "$iso_registry" ]] && rm -f -- "$iso_registry" 2>/dev/null || true
     done
 
     for (( idx=${#MOUNTS[@]}-1; idx>=0; --idx )); do
@@ -20597,9 +20622,6 @@ ISOLATED_APT_SUITE_TIMEOUT_SECONDS=90
 # runs once per suite per process; the bounded scratch persists for the
 # simulations and dies with the EXIT-trap sweep).
 ISOLATED_APT_SUITE_METADATA_CACHE=()
-# "<pkg>=<suite>:<pkg>=<ver> ..." — the proven isolated plans the diagnostic
-# emits for the switch candidates' CONFIRM data.
-DISPLAY_MANAGER_PLAN_CACHE=()
 
 # The hash fingerprint over the scope's apt configuration sources (the
 # discriminating check: the isolated flow must leave them byte-identical).
@@ -20631,14 +20653,47 @@ apt_config_fingerprint()
     fi
 }
 
+# The file-backed registry for the isolated scans: the probes run
+# inside command-substitution subshells (the availability verdicts), so the
+# in-memory TEMP_TARGET_PATHS registration would never reach the EXIT-trap
+# sweep — the registry file bridges the subshells, keyed per target root
+# (the per-disk serialization makes same-target concurrency impossible).
+isolated_apt_suite_scratch_registry()
+{
+    local target_tag=""
+    if command -v md5sum >/dev/null 2>&1; then
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | md5sum | awk '{print $1}')"
+    else
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | cksum | awk '{print $1}')"
+    fi
+    printf '%s\n' "${STATE_ROOT:-/run/boot-bitch}/isolated-apt-scratch.${target_tag}.list"
+}
+
+# The file-backed proven-plan cache (the CONFIRM data): the availability
+# probes run in command-substitution subshells, so the in-memory array
+# would lose every plan — the file bridges them, keyed per target root,
+# removed by the EXIT-trap sweep like the scratch registry.
+display_manager_plan_cache_file()
+{
+    local target_tag=""
+    if command -v md5sum >/dev/null 2>&1; then
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | md5sum | awk '{print $1}')"
+    else
+        target_tag="$(printf '%s' "${TARGET_ROOT:-/}" | cksum | awk '{print $1}')"
+    fi
+    printf '%s\n' "${STATE_ROOT:-/run/boot-bitch}/isolated-apt-plans.${target_tag}.list"
+}
+
 # The download-only suite metadata scan: one bounded `apt-get update`
 # against the scratch sources (the temp-list pattern — the scope's own
 # sources are never read by apt here and never modified).  Prints the
-# scratch path as seen INSIDE the chroot on success; prints fail:<reason>
-# and returns 1 on failure.  Cached per process + suite; cancel-aware.
+# scratch path (absolute, as seen from the recovery host) on success;
+# prints fail:<reason> and returns 1 on failure.  Cached per process + suite
+# (the in-memory cache) AND per target root + suite (the file-backed
+# registry the command-substitution subshells share); cancel-aware.
 isolated_apt_suite_metadata()
 {
-    local suite="$1" cached="" scratch="" inner="" before="" after="" rc=0 out=""
+    local suite="$1" cached="" scratch="" inner="" before="" after="" rc=0 out="" registry="" entry=""
     for cached in "${ISOLATED_APT_SUITE_METADATA_CACHE[@]:-}"; do
         [[ "$cached" == "$suite="* ]] || continue
         cached="${cached#*=}"
@@ -20646,6 +20701,19 @@ isolated_apt_suite_metadata()
         printf '%s\n' "$cached"
         return 0
     done
+    registry="$(isolated_apt_suite_scratch_registry)"
+    if [[ -f "$registry" ]]; then
+        while IFS= read -r entry; do
+            [[ "$entry" == "$suite="* ]] || continue
+            scratch="${entry#*=}"
+            if [[ -d "$scratch/lists" && -f "$scratch/sources.list" ]]; then
+                ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=$scratch")
+                printf '%s\n' "$scratch"
+                return 0
+            fi
+            break
+        done < "$registry"
+    fi
     journal_cancel_requested && return 1
     [[ -n "$suite" ]] || return 1
     before="$(apt_config_fingerprint)"
@@ -20653,8 +20721,11 @@ isolated_apt_suite_metadata()
     scratch="$(mktemp -d "$TARGET_ROOT/tmp/boot-bitch-isoapt-XXXXXX" 2>/dev/null || true)"
     [[ -n "$scratch" ]] || return 1
     # The EXIT-trap sweep removes the scratch on EVERY path (the success,
-    # the refusal, the failure) — the unconditional-teardown contract.
+    # the refusal, the failure) — the unconditional-teardown contract.  The
+    # in-memory registration covers the parent-process flows; the file
+    # registry covers the subshell probes (the sweep reads both).
     TEMP_TARGET_PATHS+=("$scratch")
+    printf '%s=%s\n' "$suite" "$scratch" >> "$registry" 2>/dev/null || true
     inner="${scratch#"$TARGET_ROOT"}"
     mkdir -p "$scratch/lists/partial" "$scratch/cache/archives/partial" 2>/dev/null || true
     # trusted=yes: the scan reads metadata only — the suite's Release
@@ -20697,7 +20768,8 @@ isolated_apt_suite_metadata()
 # after the simulation (the discriminating check).
 isolated_apt_suite_simulate()
 {
-    local suite="$1" inner="$2"; shift 2
+    local suite="$1" scratch="$2"; shift 2
+    local inner="${scratch#"$TARGET_ROOT"}"
     local out="" rc=0 before="" after="" e_line="" upgradables="" removals="" pairs="" dep_line="" wanted="" pkg=""
     before="$(apt_config_fingerprint)"
     [[ -n "$before" && "$before" != unavailable ]] || { printf 'plan-probe-failed|the apt configuration fingerprint is unavailable\n'; return 1; }
@@ -20722,25 +20794,7 @@ isolated_apt_suite_simulate()
         # The refused simulation: classify the named reason — a dependency
         # that is unknown OR demands newer versions than the installed ones
         # (the upgrade-pressure class) is the named refusal, never a guess.
-        if e_line="$(grep -E '^E: (Unable to locate package|Package .* has no installation candidate)' <<<"$out" | head -n1)"; then
-            wanted="$(printf '%s\n' "$@" | grep -Fxo "$(printf '%s\n' "$e_line" | sed -E 's/^E: (Unable to locate package|Package '\''([^'\'']+)'\'' has no installation candidate).*/\2/')" || true)"
-            ...
-```
-
-Hmm, this is getting convoluted. Let me simplify the error classification with a cleaner approach — I'll write it out properly in the actual edit, with careful parsing:
-
-```bash
-    if (( rc != 0 )); then
         e_line="$(printf '%s\n' "$out" | grep -E '^E: ' | head -n1 || true)"
-        if [[ "$e_line" == *"Unable to locate package"* || "$e_line" == *"has no installation candidate"* ]]; then
-            named="$(printf '%s\n' "$e_line" | sed -n "s/^E: .*package[' ]\{0,1\}\([A-Za-z0-9.+-]\+\)[' ]\{0,1\}.*$/\1/p" | head -n1)"
-```
-
-Ugh. Let me be pragmatic: two fixed shapes:
-- `E: Unable to locate package lightdm`
-- `E: Package 'libxcb-util1' has no installation candidate`
-
-```bash
         if printf '%s\n' "$out" | grep -Eq '^E: Unable to locate package '; then
             pkg_name="$(printf '%s\n' "$out" | grep -E '^E: Unable to locate package ' | head -n1 | sed 's/^E: Unable to locate package //')"
             for wanted in "$@"; do
@@ -20757,7 +20811,7 @@ Ugh. Let me be pragmatic: two fixed shapes:
             printf 'plan-conflict|the dependency %s is not available in Debian %s\n' "$pkg_name" "$suite"
             return 0
         fi
-        # the held/broken class: a dependency demands a version the installed
+        # The held/broken class: a dependency demands a version the installed
         # set cannot satisfy (the upgrade-pressure refusal)
         dep_line="$(printf '%s\n' "$out" | grep -E ' : Depends:| : PreDepends:|but .* is to be installed|held broken packages' | head -n1 || true)"
         if [[ -n "$dep_line" ]]; then
@@ -20767,11 +20821,6 @@ Ugh. Let me be pragmatic: two fixed shapes:
         fi
         return 0
     fi
-```
-
-Then the rc==0 parse:
-
-```bash
     upgradables="$(printf '%s\n' "$out" | awk '/^The following packages will be upgraded:/{f=1;next} /^[^ ]/{f=0} f{printf "%s ",$1}')"
     removals="$(printf '%s\n' "$out" | awk '/^The following packages will be REMOVED:/{f=1;next} /^[^ ]/{f=0} f{printf "%s ",$1}')"
     [[ -n "$upgradables" ]] && { printf 'plan-conflict|installing would upgrade %s\n' "$upgradables"; return 0; }
@@ -20785,11 +20834,10 @@ Then the rc==0 parse:
         return 1
     fi
     return 0
-```
+}
 
-The flow:
+# The flow:
 
-```bash
 isolated_apt_suite_flow()
 {
     local mode="$1" suite="$2"; shift 2
@@ -20833,7 +20881,7 @@ display_manager_isolated_suite_verdict()
         case "$plan_out" in
             plan-clean\|*)
                 plan="${plan_out#plan-clean|}"
-                DISPLAY_MANAGER_PLAN_CACHE+=("$pkg=$suite:$plan")
+                printf '%s\n' "$pkg=$suite:$plan" >> "$(display_manager_plan_cache_file)" 2>/dev/null || true
                 printf 'available in Debian %s (isolated)\n' "$suite"
                 return 0
                 ;;
@@ -21575,15 +21623,20 @@ diagnostic_display_manager_switch_candidates()
     # The isolated-plan evidence: the proven Debian-suite dependency closures
     # (the exact packages + versions) the walk-through's CONFIRM names for a
     # suite candidate.  Optional machine line — absent when no suite plan
-    # was proven.
-    local plan_entry="" plan_tokens="" plan_service="" plan_pkg=""
+    # was proven.  The plans come from the file-backed cache (the probes ran
+    # in command-substitution subshells — the file bridges them).
+    local plan_entry="" plan_service="" plan_pkg="" plan_file=""
     local -a plan_parts=()
-    for plan_entry in "${DISPLAY_MANAGER_PLAN_CACHE[@]:-}"; do
-        plan_pkg="${plan_entry%%=*}"
-        plan_service="$(display_manager_service_for_package "$plan_pkg" 2>/dev/null || true)"
-        [[ -n "$plan_service" ]] || continue
-        plan_parts+=("$plan_service=${plan_entry#*=}")
-    done
+    plan_file="$(display_manager_plan_cache_file)"
+    if [[ -f "$plan_file" ]]; then
+        while IFS= read -r plan_entry; do
+            [[ -n "$plan_entry" ]] || continue
+            plan_pkg="${plan_entry%%=*}"
+            plan_service="$(display_manager_service_for_package "$plan_pkg" 2>/dev/null || true)"
+            [[ -n "$plan_service" ]] || continue
+            plan_parts+=("$plan_service=${plan_entry#*=}")
+        done < "$plan_file"
+    fi
     ((${#plan_parts[@]} > 0)) \
         && printf 'Display manager isolated plans: %s\n' "${plan_parts[*]}"
 }
@@ -21805,6 +21858,24 @@ confirm_display_manager_switch()
         else
             prompt_text+=" No installed desktop session was found in this scope — accepting this switch refuses with that reason (a greetd login would have no desktop shell to start)."
         fi
+    elif [[ "$to_service" == lightdm.service ]]; then
+        # The LightDM target names the greeter requirement the same way (the
+        # greetd warning's shape): LightDM serves no login screen without a
+        # greeter, so the CONFIRM names the configured/needed greeter and the
+        # honest refusal when none is installable.
+        local lightdm_greeter=""
+        lightdm_greeter="$(lightdm_configured_greeter || true)"
+        if [[ -n "$lightdm_greeter" ]] && lightdm_greeter_present "$lightdm_greeter"; then
+            prompt_text+=" LightDM keeps its already-configured graphical greeter ($lightdm_greeter)."
+        elif [[ -n "$lightdm_greeter" ]]; then
+            prompt_text+=" The configured LightDM greeter ($lightdm_greeter) is not installed in this scope; the landing installs/configures a working graphical greeter (slick-greeter or lightdm-gtk-greeter — the guarded install where the repositories carry it, never the broken configuration)."
+        else
+            prompt_text+=" This switch requires a LightDM greeter (slick-greeter or lightdm-gtk-greeter). After you confirm, its repository availability is verified before any change; if no greeter is installable the switch refuses without changing the display manager. When available, the guarded install runs first and the greeter-session is configured (offline — the greeter runs at the next login/reboot, never here). LightDM alone would otherwise fail to show a login screen."
+        fi
+    elif [[ "$to_service" == ly.service ]]; then
+        prompt_text+=" ly is the TUI login itself — no separate greeter exists."
+    elif [[ "$to_service" == sddm.service || "$to_service" == gdm.service || "$to_service" == gdm3.service ]]; then
+        prompt_text+=" ${to_label} ships its greeter with the package — no separate greeter is needed."
     fi
     # Round 48 (the single-primary rule): the CONFIRM names the purge set —
     # the OTHER installed DMs with live evidence, disabled + stopped as part
@@ -22573,6 +22644,10 @@ display_manager_switch()
     # ExecStart, never a DM map); a target that never had the file is left
     # alone.  An unresolvable ExecStart fails the switch closed.
     display_manager_x11_registry_reconcile "$unit" "$to_label"
+    # The post-dance landing verification (the ly template instance the
+    # dance enabled, the standard managers' greeter payload presence) —
+    # a failed verification fails the landing honestly.
+    display_manager_landing_verify "$to_service"
     # Round 50: the landing normalizes the to-DM's autologin (the GDM class
     # disabled — the rig-proven broken session registration).  Round 239:
     # the normalization is the SCOPE-WIDE residue sweep — the landing DM's
@@ -23580,13 +23655,23 @@ display_manager_standard_greeter_payload()
     local service="$1" f=""
     case "$service" in
         sddm.service)
-            for f in "$TARGET_ROOT"/usr/lib*/sddm/sddm-greeter*; do
+            # The greeter binary across the layouts: /usr/bin/sddm-greeter*
+            # (Fedora), /usr/lib/sddm/sddm-greeter* (Arch), and the Debian
+            # multiarch /usr/lib/<triplet>/sddm/sddm-greeter.
+            for f in "$TARGET_ROOT/usr/bin/sddm-greeter"* \
+                     "$TARGET_ROOT"/usr/lib*/sddm/sddm-greeter* \
+                     "$TARGET_ROOT"/usr/lib/*/sddm/sddm-greeter*; do
                 [[ -e "$f" || -L "$f" ]] && return 0
             done
             return 1
             ;;
         gdm.service|gdm3.service)
-            for f in "$TARGET_ROOT"/usr/lib/gdm*/gdm-*-session; do
+            # The GDM greeter session files: /usr/libexec/gdm-*-session
+            # (Fedora) and /usr/lib/gdm*/gdm-*-session (Debian/Ubuntu
+            # /usr/lib/gdm3/...).
+            for f in "$TARGET_ROOT/usr/libexec/gdm-x-session" \
+                     "$TARGET_ROOT/usr/libexec/gdm-wayland-session" \
+                     "$TARGET_ROOT"/usr/lib/gdm*/gdm-*-session; do
                 [[ -e "$f" || -L "$f" ]] && return 0
             done
             return 1
@@ -23646,14 +23731,26 @@ display_manager_landing_preflight()
     esac
 }
 
-# The per-DM landing dispatch (the mutation side — the greeter install +
-# config for greetd/LightDM, the presence confirmations for the rest).
+# The per-DM greeter landing dispatch (the mutation side — the greeter
+# install + config for greetd/LightDM).  Runs BEFORE the unit dance (the
+# greeter setup is independent of the enable ordering).
 display_manager_landing()
 {
     local service="$1"
     case "$service" in
         greetd.service) display_manager_greetd_landing || return $? ;;
         lightdm.service) display_manager_lightdm_landing || return $? ;;
+        *) return 0 ;;
+    esac
+}
+
+# The per-DM landing verification dispatch (the post-dance state checks —
+# the ly template instance the dance just enabled, the standard managers'
+# greeter payload presence).  Runs AFTER the enable/repoint dance.
+display_manager_landing_verify()
+{
+    local service="$1"
+    case "$service" in
         ly.service) display_manager_template_landing_confirm "$service" || return $? ;;
         sddm.service|gdm.service|gdm3.service)
             display_manager_standard_greeter_landing_check "$service" || return $?
@@ -36680,21 +36777,31 @@ diagnostic_display()
         avail_verdict="$(display_manager_repo_availability "$avail_pkg")"
         avail_suffix=""
         if [[ "$avail_verdict" == available* ]]; then
-            avail_bearing="$(display_manager_unit_bearing "$service")"
-            case "$avail_bearing" in
-                refuted:*)
-                    avail_suffix=" — not switchable: ${avail_bearing#refuted:}"
-                    ;;
-                unprovable:*)
-                    avail_suffix=" — not switchable: unit-bearing not provable (${avail_bearing#unprovable:})"
-                    ;;
-                template:*)
-                    # Round 198: the TUI/template-unit annotation — the
-                    # package ships only the template unit; switching uses
-                    # the template-instantiation flow.
-                    avail_suffix=" — TUI display manager (template unit ${avail_bearing#template:}; switches via the template flow)"
-                    ;;
-            esac
+            local avail_state_cls=""
+            avail_state_cls="$(display_manager_availability_install_state "$avail_verdict")"
+            if [[ "$avail_state_cls" == unavailable ]]; then
+                # The suite-carried package whose dependency plan is NOT
+                # clean (the named conflict) — honestly reported, never a
+                # candidate (the candidate gate admits only the proven-clean
+                # positive shapes).
+                avail_suffix=" — not switchable: dependency plan not clean (${avail_verdict#*not clean: })"
+            else
+                avail_bearing="$(display_manager_unit_bearing "$service")"
+                case "$avail_bearing" in
+                    refuted:*)
+                        avail_suffix=" — not switchable: ${avail_bearing#refuted:}"
+                        ;;
+                    unprovable:*)
+                        avail_suffix=" — not switchable: unit-bearing not provable (${avail_bearing#unprovable:})"
+                        ;;
+                    template:*)
+                        # Round 198: the TUI/template-unit annotation — the
+                        # package ships only the template unit; switching uses
+                        # the template-instantiation flow.
+                        avail_suffix=" — TUI display manager (template unit ${avail_bearing#template:}; switches via the template flow)"
+                        ;;
+                esac
+            fi
         fi
         printf '%s: package=%s repository=%s%s\n' \
             "$(display_manager_label_for_service "$service")" \
@@ -64725,6 +64832,9 @@ restore_display_manager_to()
     # enable/repoint dance) — the restore-default path changes the configured
     # manager exactly like the switch, so the file must follow it.
     display_manager_x11_registry_reconcile "$DISPLAY_MANAGER_UNIT_REL" "$DISPLAY_MANAGER_LABEL"
+    # The landing verification (the ly template instance, the standard
+    # managers' greeter payload) — the restore's enable dance already ran.
+    display_manager_landing_verify "$DISPLAY_MANAGER_SERVICE"
     # Round 58 (ITEM 1 — the §15.8 requirement): ANY landing (the
     # restore-to-greetd/LightDM included) brings the graphical greeter the
     # same way the switch does; the ly landing re-confirms the template

@@ -3769,3 +3769,19 @@ Unlock console routing: the disk-unlock prompt is routed to a non-visible consol
 Unlock console routing: the effective console layout could not be determined read-only.
 Unlock console routing: the unlock prompt stays on the visible screen (the last registered console is tty0).
 Vendor default display manager: %1.
+# The DM-landing generalization + the install-candidate/isolated-suite keys —
+# the [helper] bucket (the legacy GUI shows the helper's reason:/msg: lines
+# verbatim; the raw render is the accepted contract-enforced behavior).
+Install the missing LightDM graphical greeter (%1).
+Installing the %1 graphical greeter (the LightDM login screen).
+No LightDM greeter is installed after the guarded install; refusing the LightDM landing.
+The %1 graphical greeter is installed and configured; LightDM shows the graphical login screen at the next login/reboot.
+The %1 template instance is enabled; the TUI login is configured (nothing else is needed).
+The LightDM graphical greeter is already configured (%1); nothing was changed.
+The LightDM greeter configuration does not carry the expected greeter-session after the write; refusing the LightDM landing.
+The graphical-login landing was refused: %1 (no display manager change was applied; pick another candidate or abort).
+The guarded write of the LightDM greeter configuration failed (the file was not changed); refusing the LightDM landing.
+The isolated Debian-suite install could not prove a clean dependency plan (%1); refusing the switch (the foreign repository is never added to this system's sources).
+The switch requires installing the display manager from the repositories, but the package is not installable in this scope (%1); refusing the switch (the availability was re-verified before any change).
+The switch to LightDM requires a graphical greeter (slick-greeter or lightdm-gtk-greeter), and none is installable in this scope (%1); refusing the LightDM landing (LightDM cannot show a graphical login screen without a greeter).
+The switch would use the isolated Debian %1 install (the package is not in the configured repositories), which this build does not ship yet; refusing the switch (nothing was changed).

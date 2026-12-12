@@ -3488,6 +3488,22 @@ const ReasonSpec kReasonSpecs[] = {
     // login authenticates then bounces); the honest component-level
     // refusal, never a write of an unusable session command.
     { "greetd-gnome-wayland-unsupported", QT_TRANSLATE_NOOP("MainWindow", "The detected desktop session (%1) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); refusing the greetd landing (a greetd login would lead to a session that fails to start).") },
+    // The LightDM landing (the greetd pattern generalized): a LightDM landing
+    // brings a WORKING greeter — the component-level refusals name the
+    // greeter state (the configured greeter, the guarded install, the
+    // greeter-session write), never LightDM itself.
+    { "lightdm-greeter-not-installable", QT_TRANSLATE_NOOP("MainWindow", "The switch to LightDM requires a graphical greeter (slick-greeter or lightdm-gtk-greeter), and none is installable in this scope (%1); refusing the LightDM landing (LightDM cannot show a graphical login screen without a greeter).") },
+    { "lightdm-greeter-not-installed", QT_TRANSLATE_NOOP("MainWindow", "No LightDM greeter is installed after the guarded install; refusing the LightDM landing.") },
+    { "lightdm-greeter-config-write-failed", QT_TRANSLATE_NOOP("MainWindow", "The guarded write of the LightDM greeter configuration failed (the file was not changed); refusing the LightDM landing.") },
+    { "lightdm-greeter-config-write-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "The LightDM greeter configuration does not carry the expected greeter-session after the write; refusing the LightDM landing.") },
+    // The install-candidate apply-time refusals: the cache-gated candidate
+    // re-proves its availability source before any change — the honest
+    // unchanged status for a failed probe, an unclean isolated dependency
+    // plan, or the not-yet-shipped isolated install flow (the named
+    // follow-up).
+    { "dm-install-candidate-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The switch requires installing the display manager from the repositories, but the package is not installable in this scope (%1); refusing the switch (the availability was re-verified before any change).") },
+    { "dm-isolated-dep-conflict", QT_TRANSLATE_NOOP("MainWindow", "The isolated Debian-suite install could not prove a clean dependency plan (%1); refusing the switch (the foreign repository is never added to this system's sources).") },
+    { "dm-isolated-install-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The switch would use the isolated Debian %1 install (the package is not in the configured repositories), which this build does not ship yet; refusing the switch (nothing was changed).") },
     { "headers-package-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The matching header package for kernel %1 is not available from any enabled repository (the kernel's source repository may be disabled).") },
     { "host-default-already-correct", QT_TRANSLATE_NOOP("MainWindow", "BootOrder, labels and registrations already correct.") },
     { "host-esp-unresolved", QT_TRANSLATE_NOOP("MainWindow", "The running host EFI System Partition could not be resolved.") },
@@ -4047,11 +4063,21 @@ const MsgSpec kMsgSpecs[] = {
     { "dm-greetd-greeter-residue-heal", QT_TRANSLATE_NOOP("MainWindow", "The configured greeter command was a bare wlgreet client with no compositor (%1) — it cannot show a login screen; the greeter was reconfigured through the guarded write.") },
     { "dm-greetd-greeter-already-configured", QT_TRANSLATE_NOOP("MainWindow", "The greetd graphical greeter is already configured (%1); nothing was changed.") },
     { "dm-greetd-greeter-groups", QT_TRANSLATE_NOOP("MainWindow", "Added the greeter user %1 to the device-access groups (video, input, render) the graphical greeter requires.") },
-    // Round 78 (cycle plan §13.7): the greetd-landing refusal outcome — the
+    // Round 78 (cycle plan §13.7): the landing-refusal outcome — the
     // walk-through prints it and re-displays the candidate menu (the refusal
-    // names the GRAPHICAL COMPONENT — the wlgreet greeter — never greetd
-    // itself, which is often installable/installed).
-    { "dm-greetd-landing-refused", QT_TRANSLATE_NOOP("MainWindow", "The greetd landing was refused: %1 (no display manager change was applied; pick another candidate or abort).") },
+    // names the failing COMPONENT — the wlgreet greeter for greetd, the
+    // LightDM greeter, or the install-candidate availability — never the
+    // display manager itself, which is often installable/installed).
+    { "dm-landing-refused", QT_TRANSLATE_NOOP("MainWindow", "The graphical-login landing was refused: %1 (no display manager change was applied; pick another candidate or abort).") },
+    // The LightDM landing outcomes (the greetd pattern generalized): the
+    // greeter install/config results.
+    { "dm-lightdm-greeter-install-plan", QT_TRANSLATE_NOOP("MainWindow", "Installing the %1 graphical greeter (the LightDM login screen).") },
+    { "dm-lightdm-greeter-configured", QT_TRANSLATE_NOOP("MainWindow", "The %1 graphical greeter is installed and configured; LightDM shows the graphical login screen at the next login/reboot.") },
+    { "dm-lightdm-greeter-already-configured", QT_TRANSLATE_NOOP("MainWindow", "The LightDM graphical greeter is already configured (%1); nothing was changed.") },
+    { "install-missing-lightdm-greeter", QT_TRANSLATE_NOOP("MainWindow", "Install the missing LightDM graphical greeter (%1).") },
+    // The ly landing confirmation: the enabled template instance IS the TUI
+    // login (nothing else to configure).
+    { "dm-template-landing-confirmed", QT_TRANSLATE_NOOP("MainWindow", "The %1 template instance is enabled; the TUI login is configured (nothing else is needed).") },
     // Round 83b (ITEM 1): the post-login session-command outcomes (the
     // login must land in the detected desktop shell — never a bare
     // compositor).

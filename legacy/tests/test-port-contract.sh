@@ -273,14 +273,14 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1289' \
+    'array \[@\] expansions \(all forms\) +1292' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
     'sed -i -E +1' \
     'sed -nE +130' \
-    'sed -E +40' \
+    'sed -E +42' \
     'sort -V +23' \
     'date --iso-8601 +5' \
     '=~ regex literal hoists +15' \
@@ -303,7 +303,7 @@ for rule in \
     'shim calls: legacy_readarray +110' \
     'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
-    'shim calls: legacy_sed_ext +172' \
+    'shim calls: legacy_sed_ext +174' \
     'shim calls: legacy_sort_versions +23' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +86' \
