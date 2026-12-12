@@ -239,6 +239,11 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # sed -i -E sites (12 -> 1), the sddm session-derivation array loop drops
 # one array [@] expansion (1289 -> 1288), and legacy_sed_ext 183 -> 172.
 # No other audited count changed.
+# the boot-entry delete batch (2026-12-11): the single-request efi-delete
+# (the delete-batch shape) splits the old shared ids array into the batch id
+# list + the BootOrder order-ids list — one extra array [@] expansion
+# (1288 -> 1289).  No other audited count changed (the two ${id^^} sites and
+# the four sed -nE sites of the single-entry function are unchanged).
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -268,7 +273,7 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1288' \
+    'array \[@\] expansions \(all forms\) +1289' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

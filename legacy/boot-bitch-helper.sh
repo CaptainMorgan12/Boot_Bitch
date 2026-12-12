@@ -2782,7 +2782,7 @@ Usage:
   $PROGRAM_NAME grub-legacy-list <disk> <root-device>
   $PROGRAM_NAME efi-reorder  <disk> <root-device> <csv-bootorder>
   $PROGRAM_NAME grub-reorder <disk> <root-device> <csv-grub-anchors>
-  $PROGRAM_NAME efi-delete   <disk> <root-device> <boot####>
+  $PROGRAM_NAME efi-delete   <disk> <root-device> <boot####> [<boot####> ...]
   $PROGRAM_NAME efi-rename   <disk> <root-device> <boot####> <label>
   $PROGRAM_NAME fs-inspect   <disk> <root-device>
   $PROGRAM_NAME fs-repair    <disk> <root-device> <device> <mode>
@@ -74106,15 +74106,28 @@ run_efi_reorder()
     repair_reboot_required_emit boot-entry-save ""
 }
 
-# Delete exactly one firmware entry.  Safety: the active (BootCurrent) and
-# next (BootNext) entries are refused, the complete definition is captured
-# before the delete so a removal the firmware does not confirm can be
-# recreated, and the re-read must prove the ID is gone.
+# Delete one or more firmware entries in ONE request (the delete-batch shape,
+# the same class as the snapshot batch): a single privileged request covers
+# every pending delete, so the GUI shows ONE terminal popup for the whole
+# staged set.  Each id's outcome is published as an
+# EFI_DELETE_OUTCOME=<id>:<verdict> line (deleted / failed|reason:<key>), and
+# the batch emits ONE aggregate repair-change status and ONE reboot-required
+# record.  The per-entry safety rules are unchanged: the active (BootCurrent)
+# and next (BootNext) entries are refused, a selected repair target never
+# deletes the running host's own entry, a missing entry is a failed outcome,
+# the complete definition is captured before every delete so a removal the
+# firmware does not confirm can be recreated, the re-read must prove each ID
+# is gone, and BootOrder is kept free of every removed ID in one pass.  A
+# batch with any failed id exits nonzero so the GUI's incomplete-batch
+# handling is byte-for-byte the pre-batch behavior.
 run_efi_delete()
 {
-    local raw_disk="$1" raw_root="$2" bootnum="$3"
+    local raw_disk="$1" raw_root="$2"
+    shift 2
     local current current_id next_id line order verify new_order id class
-    local -a ids=()
+    local -a ids=() order_ids=()
+    local seen_ids="" deleted_ids=""
+    local deleted=0 failed=0
 
     CURRENT_STAGE="boot entry delete"
     if is_running_host_target "$raw_disk" "$raw_root"; then
@@ -74130,65 +74143,105 @@ run_efi_delete()
     command -v efibootmgr >/dev/null 2>&1 \
         || fail "efibootmgr is not installed; the boot entry cannot be deleted."
 
-    bootnum="$(legacy_uc "$bootnum")"
-    [[ "$bootnum" =~ ^[0-9A-F]{4}$ ]] || fail "Invalid Boot#### ID: ${bootnum:-missing}"
+    # Validate and normalize the whole id list before any privileged work: a
+    # malformed or duplicated id fails the request loudly (the single-entry
+    # contract), never half-deletes a batch.
+    for id in "$@"; do
+        id="$(legacy_uc "$id")"
+        [[ "$id" =~ ^[0-9A-F]{4}$ ]] || fail "Invalid Boot#### ID: ${id:-missing}"
+        case " $seen_ids " in
+            *" $id "*) fail "Duplicate Boot#### ID in the deletion batch: $id." ;;
+        esac
+        seen_ids+=" $id"
+        ids+=("$id")
+    done
 
     current="$(efibootmgr -v 2>/dev/null || true)"
     current_id="$(legacy_sed_ext -n 's/^BootCurrent: ([0-9A-Fa-f]{4}).*/\1/p' <<<"$current" | head -n1 | tr '[:lower:]' '[:upper:]' || true)"
     next_id="$(legacy_sed_ext -n 's/^BootNext: ([0-9A-Fa-f]{4}).*/\1/p' <<<"$current" | head -n1 | tr '[:lower:]' '[:upper:]' || true)"
-    [[ "$bootnum" != "$current_id" ]] \
-        || fail "Refusing to delete the active firmware entry Boot$bootnum (BootCurrent)."
-    [[ "$bootnum" != "$next_id" ]] \
-        || fail "Refusing to delete the next-boot firmware entry Boot$bootnum (BootNext)."
 
-    line="$(grep -E "^Boot${bootnum}\*?[[:space:]]" <<<"$current" | head -n1 || true)"
-    [[ -n "$line" ]] || fail "Firmware entry Boot$bootnum does not exist."
+    for id in "${ids[@]:-}"; do
+        [[ "$id" != "$current_id" ]] \
+            || { printf 'EFI_DELETE_OUTCOME=%s:failed|%s\n' "$id" "$(reason efi-delete-active-entry "$id")"; failed=$((failed + 1)); continue; }
+        [[ "$id" != "$next_id" ]] \
+            || { printf 'EFI_DELETE_OUTCOME=%s:failed|%s\n' "$id" "$(reason efi-delete-next-entry "$id")"; failed=$((failed + 1)); continue; }
 
-    if [[ "$RUNNING_HOST_MODE" == 0 ]]; then
-        # Target scope: a repair target has no firmware of its own — its "boot
-        # entries" are NVRAM entries whose PARTUUID points at the target ESP.
-        # Never let a selected target delete the running host's own entry.
-        class="$(efi_entry_class_line "$line" "$EFI_HOST_ESP_PARTUUID" "$EFI_TARGET_ESP_PARTUUID")"
-        [[ "$class" != host ]] \
-            || fail "Refusing to modify the running host's own firmware entry Boot$bootnum while a repair target is selected."
-    fi
+        line="$(grep -E "^Boot${id}\*?[[:space:]]" <<<"$current" | head -n1 || true)"
+        if [[ -z "$line" ]]; then
+            printf 'EFI_DELETE_OUTCOME=%s:failed|%s\n' "$id" "$(reason efi-delete-missing "$id")"
+            failed=$((failed + 1))
+            continue
+        fi
 
-    # Capture the complete definition before deleting so a removal the firmware
-    # does not confirm can be recreated.
-    efibootmgr -b "$bootnum" -B 2>&1 | tee -a "$SESSION_LOG" \
-        || fail "efibootmgr could not delete Boot$bootnum."
+        if [[ "$RUNNING_HOST_MODE" == 0 ]]; then
+            # Target scope: a repair target has no firmware of its own — its
+            # "boot entries" are NVRAM entries whose PARTUUID points at the
+            # target ESP.  Never let a selected target delete the running
+            # host's own entry.
+            class="$(efi_entry_class_line "$line" "$EFI_HOST_ESP_PARTUUID" "$EFI_TARGET_ESP_PARTUUID")"
+            if [[ "$class" == host ]]; then
+                printf 'EFI_DELETE_OUTCOME=%s:failed|%s\n' "$id" "$(reason efi-delete-host-entry "$id")"
+                failed=$((failed + 1))
+                continue
+            fi
+        fi
 
-    verify="$(efibootmgr -v 2>/dev/null || true)"
-    if grep -Eq "^Boot${bootnum}\*?[[:space:]]" <<<"$verify"; then
-        efi_create_entry_from_definition "$line" deleted || true
-        fail "Firmware still reports Boot$bootnum after deletion; the entry was recreated from its captured definition and the delete was aborted."
-    fi
+        # Capture the complete definition before deleting so a removal the
+        # firmware does not confirm can be recreated.
+        efibootmgr -b "$id" -B 2>&1 | tee -a "$SESSION_LOG" \
+            || { printf 'EFI_DELETE_OUTCOME=%s:failed|%s\n' "$id" "$(reason efi-delete-efibootmgr-failed "$id")"; failed=$((failed + 1)); continue; }
 
-    # Keep BootOrder free of the removed ID, mirroring destination maintenance.
-    order="$(sed -n 's/^BootOrder: //p' <<<"$verify" | head -n1 || true)"
-    if [[ -n "$order" ]]; then
-        IFS=',' read -ra ids <<< "$order"
-        new_order=""
-        for id in "${ids[@]:-}"; do
-            id="$(legacy_uc "$id")"
-            [[ "$id" == "$bootnum" ]] && continue
-            new_order+="${new_order:+,}$id"
-        done
-        if [[ "$new_order" != "$order" ]]; then
-            efibootmgr -o "$new_order" 2>&1 | tee -a "$SESSION_LOG" \
-                || fail "Unable to remove Boot$bootnum from BootOrder after deletion."
-            verify="$(efibootmgr -v 2>/dev/null || true)"
-            [[ "$(sed -n 's/^BootOrder: //p' <<<"$verify" | head -n1 || true)" == "$new_order" ]] \
-                || fail "BootOrder still references the deleted entry Boot$bootnum after cleanup."
+        verify="$(efibootmgr -v 2>/dev/null || true)"
+        if grep -Eq "^Boot${id}\*?[[:space:]]" <<<"$verify"; then
+            efi_create_entry_from_definition "$line" deleted || true
+            printf 'EFI_DELETE_OUTCOME=%s:failed|%s\n' "$id" "$(reason efi-delete-verify-failed "$id")"
+            failed=$((failed + 1))
+            continue
+        fi
+
+        printf 'EFI_DELETE_OUTCOME=%s:deleted\n' "$id"
+        msg_log efi-entry-deleted "$id"
+        deleted=$((deleted + 1))
+        deleted_ids+=",$id"
+    done
+
+    # Keep BootOrder free of every removed ID in ONE pass, mirroring the
+    # single-entry destination maintenance.
+    if (( deleted > 0 )); then
+        order="$(sed -n 's/^BootOrder: //p' <<<"$verify" | head -n1 || true)"
+        if [[ -n "$order" ]]; then
+            IFS=',' read -ra order_ids <<< "$order"
+            new_order=""
+            for id in "${order_ids[@]:-}"; do
+                id="$(legacy_uc "$id")"
+                [[ "$id" =~ ^[0-9A-F]{4}$ ]] || continue
+                [[ ",$deleted_ids," == *",$id,"* ]] && continue
+                new_order+="${new_order:+,}$id"
+            done
+            if [[ "$new_order" != "$order" ]]; then
+                efibootmgr -o "$new_order" 2>&1 | tee -a "$SESSION_LOG" \
+                    || fail "Unable to remove the deleted entries from BootOrder after deletion."
+                verify="$(efibootmgr -v 2>/dev/null || true)"
+                [[ "$(sed -n 's/^BootOrder: //p' <<<"$verify" | head -n1 || true)" == "$new_order" ]] \
+                    || fail "BootOrder still references a deleted entry after cleanup."
+            fi
         fi
     fi
 
-    msg_log efi-entry-deleted "$bootnum"
-    repair_change_status efi-delete changed
-    # F1 (P1): the firmware entry removal takes effect at the next boot (the
-    # changed path — D4).  The minimal-label ruling (the user's 2026-12-11):
-    # the record carries no detail — the repair name says which repair.
-    repair_reboot_required_emit boot-entry-save ""
+    if (( deleted > 0 )); then
+        repair_change_status efi-delete changed
+        # F1 (P1): the firmware entry removals take effect at the next boot
+        # (the changed path — D4).  The minimal-label ruling (the user's
+        # 2026-12-11): the record carries no detail — the repair name says
+        # which repair.  ONE record for the whole batch.
+        repair_reboot_required_emit boot-entry-save ""
+    fi
+    if (( failed > 0 )); then
+        # The per-id outcomes above name each refusal; the batch is
+        # incomplete and reports failure so the GUI keeps the pending
+        # state for retry (the pre-batch partial-failure behavior).
+        fail "One or more boot entries in the deletion batch could not be deleted; the per-id outcomes above name each refusal."
+    fi
 }
 
 # Rename exactly one firmware entry.  Safety: a blank label is refused, the
@@ -76171,8 +76224,8 @@ main()
             run_grub_reorder "$TARGET_DISK" "$ROOT_DEVICE" "$1"
             ;;
         efi-delete)
-            [[ $# -eq 1 ]] || fail "efi-delete requires exactly one Boot#### ID."
-            run_efi_delete "$TARGET_DISK" "$ROOT_DEVICE" "$1"
+            [[ $# -ge 1 ]] || fail "efi-delete requires at least one Boot#### ID."
+            run_efi_delete "$TARGET_DISK" "$ROOT_DEVICE" "$@"
             ;;
         efi-rename)
             [[ $# -eq 2 ]] || fail "efi-rename requires exactly one Boot#### ID and a label."

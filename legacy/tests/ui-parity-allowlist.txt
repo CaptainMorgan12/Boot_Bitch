@@ -151,6 +151,10 @@ Dangerous Btrfs repair
 Default
 Delete Boot%1 (%2)
 Delete firmware boot entry
+# Boot-entry save delete batch (the single-request delete popup): the plural
+# request title + the no-outcome aggregate failure line.
+Delete firmware boot entries
+delete: %1
 Deletion of Boot%1 cancelled.
 Detect the distribution, bootloader, ESP and current repair capability.
 Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.
@@ -887,6 +891,15 @@ EFI Boot%1 already names selected model; leaving label '%2' unchanged.
 EFI BootOrder already matches the requested order %1.
 EFI System Partition: %1 (%2)
 EFI boot artifacts and firmware entries are byte-identical.
+# Boot-entry delete batch: the per-id refusal reasons the batch transcript
+# carries — the legacy GUI shows the helper's reason: prose verbatim and the
+# legacyReasonSpecs carries no efi-delete keys.
+Firmware entry Boot%1 does not exist.
+Refusing to delete the active firmware entry Boot%1 (BootCurrent).
+Refusing to delete the next-boot firmware entry Boot%1 (BootNext).
+Refusing to modify the running host's own firmware entry Boot%1 while a repair target is selected.
+efibootmgr could not delete Boot%1.
+Firmware still reports Boot%1 after deletion; the entry was recreated from its captured definition and the delete was aborted.
 EFI bootloader ID: %1
 EFI entry identity preserved while firmware ID changed: Boot%1 -> Boot%2.
 EFI grouping did not retain Boot%1 first; re-promoting it once.
@@ -2815,6 +2828,7 @@ The manual snapshot was created; the snapshot inventory is reloaded in the backg
 A manual snapshot can be created on the repair target after the confirmation.
 A manual snapshot can be created on the running host after the confirmation.
 All snapshots
+Backups
 Create Snapshot
 Create a manual snapshot on the repair target
 Create a manual snapshot on the running host

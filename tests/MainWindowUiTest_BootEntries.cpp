@@ -99,6 +99,11 @@ while IFS= read -r line; do
       printf 'DONE\t%s\t0\n' "$id"
       ;;
     *efi-delete*)
+      set -- $args
+      shift 3
+      for entry in "$@"; do
+        printf 'OUT\t%s\tEFI_DELETE_OUTCOME=%s:deleted\n' "$id" "$entry"
+      done
       printf 'OUT\t%s\tRepair change status efi-delete: changed\n' "$id"
       printf 'DONE\t%s\t0\n' "$id"
       ;;
@@ -1537,9 +1542,10 @@ void MainWindowUiTest::bootEntriesRenameStagesPendingWithoutHelperWrite()
     QVERIFY(!window.m_bootEntriesTable->item(0, 1)->font().italic());
 }
 
-// Save issues the staged set in order — reorder CSV first, then efi-delete per
-// pending id, then efi-rename per pending id — and clears the pending state on
-// success. The Save button label is "Save".
+// Save issues the staged set in order — reorder CSV first, then ONE
+// efi-delete request carrying every pending id (the delete-batch shape), then
+// efi-rename per pending id — and clears the pending state on success. The
+// Save button label is "Save".
 void MainWindowUiTest::bootEntriesSaveIssuesReorderDeleteRenameAndClearsPending()
 {
     ScopedSessionLogDir logDir;

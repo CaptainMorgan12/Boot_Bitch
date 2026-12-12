@@ -3425,6 +3425,16 @@ const ReasonSpec kReasonSpecs[] = {
     { "dpkg-not-on-fedora", QT_TRANSLATE_NOOP("MainWindow", "Fedora uses rpm/dnf; dpkg configuration is not available.") },
     { "dpkg-state-blocked", QT_TRANSLATE_NOOP("MainWindow", "The target carries half-configured package(s) %1: the DKMS module %2's build was blocked by an inconsistent kernel state for kernel %3 (the build log references a missing half-configured kernel build tree — a state artifact, not a module failure). Removing the offending kernel through the kernel repair unblocks the build; run the Fix Broken Packages repair again afterwards.") },
     { "efi-artifacts-identical", QT_TRANSLATE_NOOP("MainWindow", "EFI boot artifacts and firmware entries are byte-identical.") },
+    // The boot-entry delete batch (the single-request EFI_DELETE_OUTCOME
+    // shape): each per-id refusal rides a reason key so the GUI renders the
+    // same per-entry failure lines the previous one-entry-per-request flow
+    // produced.
+    { "efi-delete-active-entry", QT_TRANSLATE_NOOP("MainWindow", "Refusing to delete the active firmware entry Boot%1 (BootCurrent).") },
+    { "efi-delete-next-entry", QT_TRANSLATE_NOOP("MainWindow", "Refusing to delete the next-boot firmware entry Boot%1 (BootNext).") },
+    { "efi-delete-missing", QT_TRANSLATE_NOOP("MainWindow", "Firmware entry Boot%1 does not exist.") },
+    { "efi-delete-host-entry", QT_TRANSLATE_NOOP("MainWindow", "Refusing to modify the running host's own firmware entry Boot%1 while a repair target is selected.") },
+    { "efi-delete-efibootmgr-failed", QT_TRANSLATE_NOOP("MainWindow", "efibootmgr could not delete Boot%1.") },
+    { "efi-delete-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "Firmware still reports Boot%1 after deletion; the entry was recreated from its captured definition and the delete was aborted.") },
     { "efi-stub-needs-efibootmgr", QT_TRANSLATE_NOOP("MainWindow", "EFI-stub entry repair requires efibootmgr in the recovery host.") },
     { "efi-stub-needs-uefi", QT_TRANSLATE_NOOP("MainWindow", "EFI-stub boot requires UEFI firmware; the recovery host booted in legacy BIOS mode.") },
     { "extlinux-conf-identical", QT_TRANSLATE_NOOP("MainWindow", "extlinux.conf is byte-identical.") },
@@ -11127,7 +11137,11 @@ QWidget *MainWindow::buildSnapshotsPage()
     // Round 146 (ITEM 2): the type filter.  Single is the default: the
     // manual snapshots and Snapper singles are the ordinary rollback
     // targets; Pre/Post/All cover the pair snapshots and the rollback
-    // backup undo points.
+    // backup undo points.  The user's hide-the-backups ruling: the combo
+    // additionally gains the Backups view key — the rollback-backup rows
+    // (the undo points) appear ONLY under it, so the snapshot views stay
+    // uncluttered (the ~20-backups-vs-4-snapshots TUXEDO case); All keeps
+    // its historical everything-inclusive behavior (its name says so).
     auto *snapshotFilterLabel = new QLabel(tr("Show:"));
     snapshotFilterLabel->setSizePolicy(QSizePolicy::Fixed, QSizePolicy::Fixed);
     // Round 219 (plan §1 item 11c): the disciplined-minimum combo — its
@@ -11138,6 +11152,9 @@ QWidget *MainWindow::buildSnapshotsPage()
     m_snapshotFilterCombo->addItem(tr("Single snapshots"), QStringLiteral("single"));
     m_snapshotFilterCombo->addItem(tr("Pre snapshots"), QStringLiteral("pre"));
     m_snapshotFilterCombo->addItem(tr("Post snapshots"), QStringLiteral("post"));
+    // The Backups view key: appended LAST so every existing option keeps
+    // its index and the default selection (Single) stays unchanged.
+    m_snapshotFilterCombo->addItem(tr("Backups"), QStringLiteral("backups"));
     m_snapshotFilterCombo->setCurrentIndex(1);
     m_snapshotFilterCombo->setToolTip(tr("Filter the snapshot list by Snapper type."));
     connect(m_snapshotFilterCombo, &QComboBox::currentIndexChanged,
@@ -13380,7 +13397,7 @@ void MainWindow::applyBootEntryOrder()
         }
     }
     const int batchRequestsTotal = (orderChanged ? 1 : 0)
-        + pendingDeleteIds.size() + pendingRenameIds.size();
+        + (pendingDeleteIds.isEmpty() ? 0 : 1) + pendingRenameIds.size();
     int batchRequestsDone = 0;
     const auto batchAllSucceeded = std::make_shared<bool>(true);
     const auto saveTerminal = [this, batchAllSucceeded, isHost](const QString &) {
@@ -13461,21 +13478,48 @@ void MainWindow::applyBootEntryOrder()
         }
     }
 
-    // (2) Deletes, in table order.
-    for (const BootEntryRow &entry : m_bootEntriesInventory.rows) {
-        if (!m_bootEntriesPendingDelete.contains(entry.id)) {
-            continue;
+    // (2) Deletes: ONE request for the whole staged delete set (the
+    // delete-batch shape — a single terminal popup covers every pending
+    // delete; the per-id EFI_DELETE_OUTCOME lines ride the transcript).
+    // The helper exits nonzero when any entry failed, so the request verdict
+    // keeps the pre-batch partial-failure behavior, and the outcome parse
+    // reproduces the per-entry failure lines verbatim.
+    if (!pendingDeleteIds.isEmpty()) {
+        QStringList deleteArgs;
+        deleteArgs.reserve(3 + pendingDeleteIds.size());
+        deleteArgs << QStringLiteral("efi-delete") << disk << root;
+        for (const QString &id : pendingDeleteIds) {
+            deleteArgs << id;
         }
         bool succeeded = false;
         const bool lastRequest = (++batchRequestsDone == batchRequestsTotal);
         const QString output = runPrivilegedRequest(
-            tr("Delete firmware boot entry"),
-            {QStringLiteral("efi-delete"), disk, root, entry.id},
-            QByteArray(), &succeeded, true, LogEntryKind::Repair, QString(), nullptr,
-            false, nullptr, nullptr,
+            pendingDeleteIds.size() == 1 ? tr("Delete firmware boot entry")
+                                         : tr("Delete firmware boot entries"),
+            deleteArgs, QByteArray(), &succeeded, true, LogEntryKind::Repair,
+            QString(), nullptr, false, nullptr, nullptr,
             lastRequest ? QStringList{QStringLiteral("boot-entry-save")} : QStringList(),
             lastRequest ? saveTerminal : std::function<void(const QString &)>());
         *batchAllSucceeded = *batchAllSucceeded && succeeded;
+        bool anyOutcomeParsed = false;
+        const QStringList outcomeLines = output.split(QLatin1Char('\n'));
+        for (const QString &line : outcomeLines) {
+            if (!line.startsWith(QStringLiteral("EFI_DELETE_OUTCOME="))) {
+                continue;
+            }
+            const QString record = line.mid(QStringLiteral("EFI_DELETE_OUTCOME=").size());
+            const int colon = record.indexOf(QLatin1Char(':'));
+            if (colon < 0) {
+                continue;
+            }
+            const QString id = record.left(colon);
+            const QString verdict = record.mid(colon + 1);
+            if (verdict.startsWith(QStringLiteral("failed"))) {
+                failures << tr("delete Boot%1: %2").arg(
+                    id, localizedReason(verdict.mid(QStringLiteral("failed|").size())));
+            }
+            anyOutcomeParsed = true;
+        }
         const RepairResultCategory result = categorizeRepairResult(
             succeeded, {QStringLiteral("efi-delete")}, output,
             m_lastPrivilegedRequestUserCancelled);
@@ -13489,7 +13533,12 @@ void MainWindow::applyBootEntryOrder()
             << recordRebootRequiredFromOutput(output, isHost);
         if (!succeeded) {
             allSucceeded = false;
-            failures << tr("delete Boot%1: %2").arg(entry.id, shortRepairFailureReason(output));
+            if (!anyOutcomeParsed) {
+                // No per-id outcome lines in the transcript (an interrupted
+                // request or a pre-batch helper): keep an aggregate failure
+                // line so the failure summary never renders empty.
+                failures << tr("delete: %1").arg(shortRepairFailureReason(output));
+            }
         }
     }
 
@@ -21772,6 +21821,13 @@ void MainWindow::removeSnapshotRowsByIds(const QStringList &ids)
 // F5 P1: the Scope filter composes (AND) with the type filter — Root shows
 // {root, undo-point} (the undo points stay root-scope artifacts), Home shows
 // {home}.  Still row visibility only, still never re-entering the controls.
+// The user's hide-the-backups ruling: the rollback-backup class (the helper's
+// undo points — type "rollback-backup" and/or scope "undo-point", the same
+// classification loadSnapshots() uses for the split summary) is visible ONLY
+// under the Backups view key; the snapshot views (single/pre/post) already
+// exclude it by type and All keeps its historical everything-inclusive
+// behavior.  Under Backups the scope selector keeps composing: Root shows
+// the root undo points, Home the home rollback backups.
 void MainWindow::applySnapshotFilter()
 {
     if (!m_snapshotTable || !m_snapshotFilterCombo || !m_snapshotScopeCombo) {
@@ -21779,14 +21835,26 @@ void MainWindow::applySnapshotFilter()
     }
     const QString filter = m_snapshotFilterCombo->currentData().toString();
     const QString scope = m_snapshotScopeCombo->currentData().toString();
+    const auto backupClass = [](const QString &type, const QString &rowScope) {
+        return rowScope == QStringLiteral("undo-point")
+            || type == QStringLiteral("rollback-backup");
+    };
     for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
         const QTableWidgetItem *typeItem = m_snapshotTable->item(row, 2);
         const QString type = typeItem ? typeItem->data(Qt::UserRole).toString() : QString();
-        const bool typeVisible = filter == QStringLiteral("all") || type == filter;
         const QTableWidgetItem *idItem = m_snapshotTable->item(row, 0);
         const QString rowScope = idItem
             ? idItem->data(Qt::UserRole + 2).toString()
             : QStringLiteral("root");
+        // The Backups view shows ONLY the rollback-backup rows (with their
+        // honest undo-point state details); every other selection keeps the
+        // historical type semantics unchanged.
+        bool typeVisible;
+        if (filter == QStringLiteral("backups")) {
+            typeVisible = backupClass(type, rowScope);
+        } else {
+            typeVisible = filter == QStringLiteral("all") || type == filter;
+        }
         const bool scopeVisible = scope == QStringLiteral("home")
             ? rowScope == QStringLiteral("home")
             : (rowScope == QStringLiteral("root")
