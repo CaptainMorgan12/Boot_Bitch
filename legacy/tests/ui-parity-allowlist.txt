@@ -3785,3 +3785,85 @@ The isolated Debian-suite install could not prove a clean dependency plan (%1); 
 The switch requires installing the display manager from the repositories, but the package is not installable in this scope (%1); refusing the switch (the availability was re-verified before any change).
 The switch to LightDM requires a graphical greeter (slick-greeter or lightdm-gtk-greeter), and none is installable in this scope (%1); refusing the LightDM landing (LightDM cannot show a graphical login screen without a greeter).
 The switch would use the isolated Debian %1 install (the package is not in the configured repositories), which this build does not ship yet; refusing the switch (nothing was changed).
+
+# --- [feature] the 0.2.35 kernel-manager Kernels tab (the D1 surface; the
+# legacy GUI gains no new affordances — the D6 ruling) ---
+Boot into it next reboot
+Hold
+Hold kernel
+Hold the kernel upgrade chain
+Install older kernel
+Kernel
+Kernels
+Kernel manager
+Kernel manager status
+Kernel manager table
+Kernel manager unavailable
+Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).
+Manage installed kernels: holds, the module-build state, removals and cleanup.
+Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel for a kernel whose module build is provably incompatible, and boot it next (the round-72 remedy).\n• Boot into it next reboot — switch the next-boot default to an installed older kernel.\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation.
+No kernel holds exist.
+No orphaned headers are installed.
+No orphaned kernel build support is installed.
+No orphaned kernel components are installed.
+Release kernel hold
+Release the kernel holds
+Remove kernel
+Remove orphaned build support
+Run the %1 diagnostic before using the Kernel manager.
+Run the kernel diagnostic for the current scope first.
+Scope: running host
+Select an installed kernel with a proven module-build incompatibility.
+Select an installed kernel.
+Select an installed older kernel.
+Select and commit a repair target, then run its diagnostics.
+State
+The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.
+The kernel metapackage chain is already fully held.
+This kernel has no held packages.
+This kernel has no proven module-build incompatibility evidence; the prior-kernel remedy does not apply.
+This kernel is not a removal candidate (it is protected as running/newest, or healthy).
+This kernel's packages are already held.
+This kernel's packages are held; release the hold first (a hold is never lifted automatically).
+This scope's package backend has no kernel hold mechanism.
+Boot into applies to an installed older kernel while an incompatible module build blocks a newer one.
+%1 KiB
+%1 MiB
+%1 · %2 · %3
+broken
+held (%1)
+incomplete
+missing headers
+newest
+none selected
+not held
+not held (not installed)
+not installed
+orphaned residue
+removable
+repository-latest %1
+repository-latest %1 · not installed
+running
+stale
+unsupported (%1)
+
+# --- [helper] the 0.2.35 kernel-manager reason/msg-key registry prose (the
+# legacy GUI shows the helper tokens verbatim; the modern GUI localizes) ---
+Applying the kernel %1 through apt-mark (the guarded package-selection pin)
+Applying the kernel %1 through dnf5 versionlock
+Kernel %1 has no positive module-build incompatibility evidence, so the prior-kernel remedy does not apply; nothing was changed.
+Kernel %1 is not installed in the selected scope; nothing was changed.
+Kernel holds are not supported on this scope: %1
+Kernel holds: %1.
+Kernel holds: none.
+Kernel holds: unsupported (%1).
+Kernel package %1 is held; its removal is refused. Release the hold in the Kernel manager first (a hold is never lifted automatically).
+Kernel removal refused: %1 is held (release the hold first).
+No kernel packages resolve for the requested hold/release target (%1); nothing was changed.
+The guarded %1 configuration edit failed; the original file was left in place.
+The hold/release is not supported on this scope: %1. Nothing was changed.
+The kernel %1 is not supported on this scope's hold backend (%2); nothing was changed.
+The kernel %1 is not supported on this scope: %2
+The kernel %1 write could not be verified by read-back; the original state was restored.
+The kernel %1 write failed; nothing was changed.
+The kernel hold was already %1: the target state was proven present, so nothing was written.

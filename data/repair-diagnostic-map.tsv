@@ -223,6 +223,15 @@ kernels	kernel	kernel usage boot boot-evidence grub uki
 # Every kernel sub-action (remove-oldest, remove-newest, remove-orphaned-*,
 # install-headers, reinstall, install-repo-latest) folds onto 'kernels'.
 kernels:*	kernel	kernel usage boot boot-evidence grub uki
+# D10 (plan-kernel-manager §6): the kernel-manager hold verbs.  A hold
+# writes the package-selection state (dpkg extended_states / the versionlock
+# list / pacman.conf IgnorePkg) — no package transaction runs, so the
+# round-18/19 quartet's usage/backend members stay out — and the kernel
+# section's hold lines + the upgrade-capability simulations re-derive from
+# it.  The exact rows win over the `kernels:*` prefix row (the loader's
+# longest-prefix rule); every OTHER kernel sub-action keeps the kernels set.
+kernels:hold	kernel	kernel package capabilities
+kernels:unhold	kernel	kernel package capabilities
 # Make Default (firmware BootOrder / extlinux default / Fedora BLS
 # saved_entry): deliberately broad.
 host-default	report	all

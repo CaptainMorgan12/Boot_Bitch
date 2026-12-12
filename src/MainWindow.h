@@ -544,6 +544,15 @@ private:
     // store stays reachable exactly when that row offers the enable flow.
     bool snapshotScopeCapable() const;
     bool bootEntriesTabVisible() const;
+    // The 0.2.35 Kernels tab (the kernel-manager table): visible only when
+    // the cached kernel section carries the D9 manager evidence lines
+    // (fail closed — an older baseline never guesses a manager surface).
+    bool kernelsTabVisible() const;
+    QWidget *buildKernelsPage();
+    void refreshKernelManagerTable();
+    void updateKernelManagerActions();
+    void dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion);
+    QString kernelManagerGateReason() const;
     // Stable logical-tab model. The AppTab enum stays the fixed logical index;
     // these map between the logical identity and the QTabWidget's actual index
     // (which shifts when a dynamic tab is removed/inserted).
@@ -2206,6 +2215,8 @@ private:
     // the enum value so the actual indices can shift freely.
     QWidget *m_systemsPage = nullptr;
     QWidget *m_diagnosticsPage = nullptr;
+    QWidget *m_kernelsPage = nullptr;
+    QWidget *m_bootEntriesPage = nullptr;
     // Round 218 (plan §1 item 9): the Diagnostics page's scroll-area content
     // widget and its stacked content floor (a construction-time constant that
     // feeds the internal vertical scrollbar's trigger timing only — applied
@@ -2215,7 +2226,6 @@ private:
     // Round 9 (the T3.22 class): the Repair page's scroll-area content
     // widget — the repair-side floor pass target (the wrapped reboot banner).
     QWidget *m_repairScrollContent = nullptr;
-    QWidget *m_bootEntriesPage = nullptr;
     QWidget *m_repairPage = nullptr;
     QWidget *m_snapshotsPage = nullptr;
     QWidget *m_chrootShellPage = nullptr;
@@ -2520,6 +2530,54 @@ private:
     QSet<QString> m_bootEntriesPendingDelete;
     QHash<QString, QString> m_bootEntriesPendingRename; // id -> trimmed new label
     QStringList m_bootEntriesSavedOrder;
+
+    // ---- Kernel manager (the 0.2.35 dedicated Kernels table) ---------------
+    // The D1 surface: the per-kernel rows (installed state + hold state + the
+    // module-build availability matrix cells + the would-build repository-
+    // latest pseudo-row), the capability-row hold state, and the three
+    // actions (install-older / boot-into / hold-release) plus the removal +
+    // cleanup actions wired from the kernel-repair machinery (the
+    // coordinator's steer).  The table is the graphical layer; the kernel
+    // walk-through keeps the existing menu verbs.
+    QTableWidget *m_kernelManagerTable = nullptr;
+    QLabel *m_kernelManagerStatusLabel = nullptr;
+    QLabel *m_kernelManagerScopeLabel = nullptr;
+    QPushButton *m_kernelHoldChainButton = nullptr;
+    QPushButton *m_kernelReleaseHoldsButton = nullptr;
+    QPushButton *m_kernelCleanupHeadersButton = nullptr;
+    QPushButton *m_kernelCleanupKernelsButton = nullptr;
+    QPushButton *m_kernelCleanupSupportButton = nullptr;
+    QPushButton *m_kernelInstallOlderButton = nullptr;
+    QPushButton *m_kernelBootIntoButton = nullptr;
+    QPushButton *m_kernelHoldButton = nullptr;
+    QPushButton *m_kernelReleaseButton = nullptr;
+    QPushButton *m_kernelRemoveButton = nullptr;
+    // The parsed per-row model (the cached kernel section only — fail closed).
+    struct KernelManagerRow {
+        QString version;        // empty for the repository-latest pseudo-row
+        bool repoLatest = false;
+        QString role;           // running|latest|older (display)
+        QString state;          // the installed-state summary
+        QString holdState;      // the localized hold cell
+        bool held = false;
+        bool removable = false; // removable/stale/broken/incomplete candidates
+        bool hasIncompat = false;
+        QHash<QString, QString> cells; // module -> matrix state token
+    };
+    QList<KernelManagerRow> m_kernelManagerRows;
+    QHash<QString, QString> m_kernelManagerMatrixCells; // "version\u001fmodule" -> state
+    QString m_kernelManagerHoldBackend;
+    QString m_kernelManagerHoldUnsupported;
+    QStringList m_kernelManagerHeldPackages;
+    QStringList m_kernelManagerModules;
+    QStringList m_kernelManagerMetas;
+    QStringList m_kernelManagerOrphanedHeaders;
+    QStringList m_kernelManagerOrphanedKernels;
+    QStringList m_kernelManagerOrphanedSupport;
+    bool m_kernelManagerAnyIncompat = false;
+    // The scope identity the rendered rows belong to; a scope change
+    // re-renders from the incoming scope's cache.
+    QString m_kernelManagerScopeKey;
 
     // ---- GRUB boot-menu view (host and target scope) -----------------------
     QTreeWidget *m_grubMenuTree = nullptr;

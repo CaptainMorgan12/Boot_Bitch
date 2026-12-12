@@ -12885,6 +12885,18 @@ KERNEL_CLEANUP_APPLIED=false
 # apt_install_missing_latest_headers when it returns 2; read by
 # repair_kernel_install_headers so the unavailable case reports a distinct reason).
 KERNEL_HEADERS_UNAVAILABLE=""
+# The 0.2.35 kernel-manager evidence (the D9 ruling): the hold state, the hold
+# backend and the module-build availability matrix ride the `kernel` diagnostic
+# section.  Filled read-only by kernel_hold_state_probe() /
+# kernel_module_build_matrix_collect(); parsed back by
+# parse_cached_kernel_inventory (soft requirement — an older baseline without
+# the lines keeps the kernel REPAIR working; only the manager surface fails
+# closed on their absence).
+KERNEL_HELD=()               # currently held kernel-related package names
+KERNEL_HOLD_BACKEND=""       # apt-mark|dnf5-versionlock|dnf-excludepkgs|pacman-ignorepkg|none
+KERNEL_HOLD_UNSUPPORTED=""   # the apk honest hold-unsupported reason (empty elsewhere)
+KERNEL_MODULE_MATRIX=()      # "<kver>|<mod>:<state>[|bound=<v>]" evidence lines
+KERNEL_MATRIX_BUILD_SYSTEM="" # the detected build system the matrix covers (dkms|akmods|akms|none)
 
 # True when the supplied kernel version's headers/build tree are INSTALLED on
 # the target (backend-aware, mirroring the missing-headers probe): the rpm
@@ -13028,6 +13040,13 @@ kernel_inventory_collect()
     KERNEL_MODULE_INCOMPAT_KVER=()
     KERNEL_MODULE_INCOMPAT_PKGS=()
     KERNEL_NO_INITRD=()
+    # The kernel-manager evidence re-derives with the inventory (the hold
+    # state and the matrix describe the same package/module state).
+    KERNEL_HELD=()
+    KERNEL_HOLD_BACKEND=""
+    KERNEL_HOLD_UNSUPPORTED=""
+    KERNEL_MODULE_MATRIX=()
+    KERNEL_MATRIX_BUILD_SYSTEM=""
 
     profile_target_backends
 
@@ -13811,6 +13830,14 @@ parse_cached_kernel_inventory()
     KERNEL_MODULE_INCOMPAT_KVER=()
     KERNEL_MODULE_INCOMPAT_PKGS=()
     KERNEL_NO_INITRD=()
+    # The kernel-manager evidence parses back from the cached section; the
+    # lines are a SOFT requirement for the kernel repair (an older baseline
+    # without them still repairs — only the manager surface fails closed).
+    KERNEL_HELD=()
+    KERNEL_HOLD_BACKEND=""
+    KERNEL_HOLD_UNSUPPORTED=""
+    KERNEL_MODULE_MATRIX=()
+    KERNEL_MATRIX_BUILD_SYSTEM=""
 
     while IFS= read -r line; do
         line="${line%$'\r'}"
@@ -13907,6 +13934,23 @@ parse_cached_kernel_inventory()
                 ;;
             "Kernel initramfs missing: "*)
                 KERNEL_NO_INITRD+=("${line#Kernel initramfs missing: }")
+                ;;
+            "Kernel held: "*)
+                rest="${line#Kernel held: }"
+                [[ "$rest" == none ]] && continue
+                while IFS= read -r p; do
+                    [[ -n "$p" ]] && KERNEL_HELD+=("$p")
+                done <<<"$(tr ' ' '\n' <<<"$rest")"
+                ;;
+            "Kernel hold backend: "*)
+                KERNEL_HOLD_BACKEND="${line#Kernel hold backend: }"
+                ;;
+            "Kernel hold: unsupported ("*)
+                KERNEL_HOLD_UNSUPPORTED="${line#Kernel hold: unsupported (}"
+                KERNEL_HOLD_UNSUPPORTED="${KERNEL_HOLD_UNSUPPORTED%)}"
+                ;;
+            "Kernel module build matrix: "*)
+                KERNEL_MODULE_MATRIX+=("${line#Kernel module build matrix: }")
                 ;;
         esac
     done <<<"$baseline"
@@ -19001,9 +19045,9 @@ dkms_repair_failure_resolution()
         # without the channel or the evidence the failure names the verdict +
         # the direction (the kernel repair's per-kernel rows) and stops.
         if [[ -n "$verdict_bound" && "$verdict_bound" != unknown ]]; then
-            fail "The DKMS module $verdict_mod genuinely cannot build against kernel $verdict_kver (the module's own declared highest compatible kernel version is $verdict_bound). The kernel repair's per-kernel actions resolve it: install the prior repository kernel the module still supports (with the next-boot default switch) or update the module's package; then re-run the module rebuild."
+            fail "The DKMS module $verdict_mod genuinely cannot build against kernel $verdict_kver (the module's own declared highest compatible kernel version is $verdict_bound). The kernel repair's per-kernel actions resolve it: install the prior repository kernel the module still supports (with the next-boot default switch) or update the module's package — or hold the kernel upgrade chain until the module supports the newer kernel — then re-run the module rebuild."
         fi
-        fail "The DKMS module $verdict_mod genuinely cannot build against kernel $verdict_kver. The kernel repair's per-kernel actions resolve it: install the prior repository kernel the module still supports (with the next-boot default switch) or update the module's package; then re-run the module rebuild."
+        fail "The DKMS module $verdict_mod genuinely cannot build against kernel $verdict_kver. The kernel repair's per-kernel actions resolve it: install the prior repository kernel the module still supports (with the next-boot default switch) or update the module's package — or hold the kernel upgrade chain until the module supports the newer kernel — then re-run the module rebuild."
     fi
 
     # The remedy menu: Round 75 (the user's ruling — the dkms repair must NOT
@@ -26795,11 +26839,13 @@ display_manager_restore_default()
             default_label="$(display_manager_label_for_service "$default_service")"
             local restore_prompt=""
             restore_prompt="Restore the vendor default graphical login manager (${default_label})?"$'\n'
-            restore_prompt+="This REPLACES the configured and currently used display manager (${current_label}): its unit is disabled offline, ${default_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). No display-manager process is stopped here; the next boot runs ${default_label} as the only primary."$'\n'
-            # Round 239 (the autologin-residue class): the CONFIRM names the
-            # plain-login landing — any automatic-login configuration found
-            # on this scope is cleared as part of the restore.
-            restore_prompt+="The next boot lands on the ${default_label} login screen (no automatic login — any automatic-login configuration found on this scope is cleared as part of the restore)."$'\n'
+            # Round 20 (the user's CONFIRM ruling): ONE tight plan sentence —
+            # the what (the REPLACES warning, the round-50 fix) + the
+            # staged/reboot landing; the single-primary rule (the purge) and
+            # the autologin clearing stay in the diagnostics/transcript where
+            # they already live (the round-239 landing sweep + the purge
+            # messages).
+            restore_prompt+="This REPLACES the configured and currently used display manager (${current_label}): its unit is disabled offline and ${default_label} is enabled and repointed. No display-manager process is stopped here; the next boot runs ${default_label}."$'\n'
             restore_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current manager unchanged."
             if ! helper_menu_prompt "$restore_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
                 repair_change_status display "unchanged|$(reason user-declined)"
@@ -26873,10 +26919,11 @@ display_manager_restore_default()
         # walk-through alive; the menu re-prompts).
         local fallback_prompt=""
         fallback_prompt="Restore the configured graphical login manager (${current_label})?"$'\n'
-        fallback_prompt+="The vendor default cannot be derived from the installed package evidence, so the restore falls back to the configured manager. This REPLACES the in-use display-manager configuration: ${current_label} is enabled and repointed, and every other installed display manager is purged (services only — no packages are removed). No display-manager process is stopped here; the next boot runs ${current_label} as the only primary."$'\n'
-        # Round 239 (the autologin-residue class): the fallback CONFIRM names
-        # the plain-login landing too.
-        fallback_prompt+="The next boot lands on the ${current_label} login screen (no automatic login — any automatic-login configuration found on this scope is cleared as part of the restore)."$'\n'
+        # Round 20 (the user's CONFIRM ruling): the same ONE tight plan
+        # sentence shape — the honest fallback note + the what + the
+        # staged/reboot landing; the single-primary rule (the purge) and the
+        # autologin clearing stay in the diagnostics/transcript.
+        fallback_prompt+="The vendor default cannot be derived from the installed package evidence, so the restore falls back to the configured manager. This REPLACES the in-use display-manager configuration: ${current_label} is enabled and repointed. No display-manager process is stopped here; the next boot runs ${current_label}."$'\n'
         fallback_prompt+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
         if ! helper_menu_prompt "$fallback_prompt" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
             repair_change_status display "unchanged|$(reason user-declined)"
@@ -36885,7 +36932,7 @@ kernel_dkms_empty_dir_note()
 # `kernel` diagnostic carries the complete kernel picture.  Read-only.
 diagnostic_kernel_inventory()
 {
-    local i v role managed m meta total_kernels removable_kernels
+    local i v role managed m meta total_kernels removable_kernels line
     kernel_inventory_collect
     # Informational repository evidence (read-only apt-cache on dpkg targets,
     # read-only dnf5 repoquery on rpm targets, sandboxed pacman -Sy on pacman
@@ -36935,6 +36982,24 @@ diagnostic_kernel_inventory()
     else
         echo "Kernel build compiler: ${KERNEL_BUILD_COMPILER} (required for kernel headers and DKMS builds)"
     fi
+    # The 0.2.35 kernel-manager evidence (the D9 lines): the hold state, the
+    # hold backend and the module-build availability matrix.  Read-only
+    # probes; the manager surface fails closed on their absence while the
+    # kernel repair treats them as a soft addition.
+    kernel_hold_state_probe
+    echo "Kernel hold backend: ${KERNEL_HOLD_BACKEND:-none}"
+    if [[ -n "$KERNEL_HOLD_UNSUPPORTED" ]]; then
+        echo "Kernel hold: unsupported ($KERNEL_HOLD_UNSUPPORTED)"
+    fi
+    if ((${#KERNEL_HELD[@]} > 0)); then
+        echo "Kernel held: ${KERNEL_HELD[*]}"
+    else
+        echo "Kernel held: none"
+    fi
+    kernel_module_build_matrix_collect
+    for line in "${KERNEL_MODULE_MATRIX[@]:-}"; do
+        [[ -n "$line" ]] && echo "Kernel module build matrix: $line"
+    done
     for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
         v="${KERNEL_INVENTORY_VERSIONS[$i]}"
         role=""
@@ -62712,6 +62777,12 @@ REPAIR_POST_EFI=false
 REPAIR_INSTALL_LATEST_HEADERS=false
 REPAIR_REMOVE_NEWEST=false
 REPAIR_CLEAN_ORPHANED_HEADERS=false
+# The 0.2.35 kernel-manager verb selectors: the hold ring (meta|versioned|all),
+# and the target kernel version for the per-kernel verbs (kernel-hold /
+# kernel-unhold / kernel-install-prior / kernel-boot-prior / kernel-remove).
+REPAIR_HOLD_RING="meta"
+REPAIR_UNHOLD_RING="all"
+REPAIR_KERNEL_VERSION=""
 BOOT_STACK_POST_EFI=false
 # Base64-serialized cached `kernel` diagnostic section handed in by the GUI via
 # --baseline <value>.  It is the single source of truth the interactive kernel
@@ -62839,6 +62910,9 @@ parse_repair_arguments()
     REPAIR_INSTALL_LATEST_HEADERS=false
     REPAIR_REMOVE_NEWEST=false
     REPAIR_CLEAN_ORPHANED_HEADERS=false
+    REPAIR_HOLD_RING="meta"
+    REPAIR_UNHOLD_RING="all"
+    REPAIR_KERNEL_VERSION=""
     KERNEL_BASELINE_B64=""
     GPU_BASELINE_B64=""
     INPUT_BASELINE_B64=""
@@ -62876,6 +62950,25 @@ parse_repair_arguments()
             --install-latest-headers) REPAIR_INSTALL_LATEST_HEADERS=true ;;
             --remove-newest) REPAIR_REMOVE_NEWEST=true ;;
             --clean-orphaned-headers) REPAIR_CLEAN_ORPHANED_HEADERS=true ;;
+            --hold-ring)
+                (($# > 0)) || fail "The --hold-ring kernel hold selector requires a value."
+                case "$1" in meta|versioned|all) REPAIR_HOLD_RING="$1" ;;
+                    *) fail "Unknown kernel hold ring: $1 (meta|versioned|all)." ;;
+                esac
+                shift
+                ;;
+            --unhold-ring)
+                (($# > 0)) || fail "The --unhold-ring kernel release selector requires a value."
+                case "$1" in meta|versioned|all) REPAIR_UNHOLD_RING="$1" ;;
+                    *) fail "Unknown kernel release ring: $1 (meta|versioned|all)." ;;
+                esac
+                shift
+                ;;
+            --kernel)
+                (($# > 0)) || fail "The --kernel per-kernel verb selector requires a kernel version."
+                REPAIR_KERNEL_VERSION="$1"
+                shift
+                ;;
             --baseline)
                 (($# > 0)) || fail "The --baseline kernel repair mode hint requires a value."
                 KERNEL_BASELINE_B64="$1"
@@ -62970,7 +63063,7 @@ validate_repair_stages_against_backends()
                     fail "$reason."
                 fi
                 ;;
-            kernels|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest)
+            kernels|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest|kernel-hold|kernel-unhold|kernel-install-prior|kernel-boot-prior|kernel-remove)
                 if ! reason="$(kernels_unavailable_reason)"; then
                     fail "$reason."
                 fi
@@ -69325,6 +69418,13 @@ apt_kernel_cleanup_stage()
     fi
     KERNEL_REMOVAL_PLAN_PKGS=("${remove_packages[@]:-}")
 
+    # D4 (the kernel-manager ruling): a HELD package refuses ordinary
+    # removal — the plan must never silently fight the hold.  Refuse with
+    # the honest named reason; never an automatic unhold.
+    if kernel_held_removal_refusal_emit "${remove_packages[@]:-}"; then
+        return 0
+    fi
+
     if ((${#remove_packages[@]} == 0)); then
         repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason no-removable-kernels)"
         return 0
@@ -70043,6 +70143,13 @@ rpm_kernel_cleanup_stage()
         return 0
     fi
 
+    # D4 (the kernel-manager ruling): a HELD package refuses ordinary
+    # removal — the plan must never silently fight the hold.  Refuse with
+    # the honest named reason; never an automatic unhold.
+    if kernel_held_removal_refusal_emit "${remove_packages[@]:-}"; then
+        return 0
+    fi
+
     msg_log kernel-cleanup-plan "${#remove_packages[@]}" "${remove_packages[*]}"
 
     rpm_preflight
@@ -70491,6 +70598,13 @@ pacman_kernel_cleanup_stage()
         return 0
     fi
 
+    # D4 (the kernel-manager ruling): a HELD package refuses ordinary
+    # removal — the plan must never silently fight the hold.  Refuse with
+    # the honest named reason; never an automatic unhold.
+    if kernel_held_removal_refusal_emit "${remove_packages[@]:-}"; then
+        return 0
+    fi
+
     msg_log kernel-cleanup-plan "${#remove_packages[@]}" "${remove_packages[*]}"
 
     # Simulation first, inside the sandbox: no mutation happens before the plan
@@ -70631,7 +70745,7 @@ kernel_size_human()
 # payload bound.
 kernel_menu_state()
 {
-    local v="$1" ki="$2" state="" reason=""
+    local v="$1" ki="$2" state="" reason="" held_note=""
     [[ "$v" == "$KERNEL_RUNNING" ]] && state="running"
     [[ "$v" == "$KERNEL_LATEST" ]] && state="${state:+$state,}newest"
     if kernel_is_removable "$v"; then
@@ -70651,6 +70765,10 @@ kernel_menu_state()
     # Round 66 (Finding 2): the missing-initramfs flag propagates into the
     # per-kernel state annotation (the honest state shape the user asked for).
     kernel_in_list "$v" "${KERNEL_NO_INITRD[@]:-}" && state="${state:+$state,}no initramfs"
+    # The 0.2.35 kernel-manager hold state rides the per-kernel annotation
+    # (held packages named — the honest held shape, never a silent pin).
+    held_note="$(kernel_hold_menu_state "$ki" 2>/dev/null || true)"
+    [[ -n "$held_note" ]] && state="${state:+$state,}$held_note"
     printf '%s' "${state:-none}"
 }
 
@@ -70677,19 +70795,28 @@ kernel_survivor_version()
 kernel_menu_action_keys()
 {
     local v="$1" action_keys=""
+    local ki="${2:-0}"
+    # D4 (the kernel-manager ruling): a HELD kernel's removal refuses with
+    # the honest held reason — the removal rows are suppressed for it
+    # (never an automatic unhold); the release row is the resolution.
+    local held_gate=0
+    if kernel_hold_kernel_has_held "$ki"; then
+        held_gate=1
+    fi
     if [[ "$v" == "$KERNEL_LATEST" ]] && kernel_newest_is_removable; then
         # Round 80 (the stuck re-prompt): a predicted managed-metapackage-
         # cascade refusal suppresses the remove-newest offer — the row stays
         # listed with the honest annotation (the caller adds the note), never
         # a forever-re-offerable action that can only refuse.
-        if [[ -z "$(apt_kernel_remove_newest_refusal_reason "$v" 2>/dev/null || true)" ]]; then
+        if (( held_gate == 0 )) \
+            && [[ -z "$(apt_kernel_remove_newest_refusal_reason "$v" 2>/dev/null || true)" ]]; then
             action_keys+="remove-newest "
         fi
     fi
-    kernel_is_stale "$v" && action_keys+="remove-stale "
+    (( held_gate == 0 )) && kernel_is_stale "$v" && action_keys+="remove-stale "
     # A removable superseded kernel (never the running kernel; never the newest;
     # never stale) gets a per-kernel "remove this" action.
-    if kernel_is_removable "$v" && [[ "$v" != "$KERNEL_LATEST" ]] && ! kernel_is_stale "$v"; then
+    if (( held_gate == 0 )) && kernel_is_removable "$v" && [[ "$v" != "$KERNEL_LATEST" ]] && ! kernel_is_stale "$v"; then
         action_keys+="remove-this "
     fi
     # An incomplete (partial) kernel offers a reinstall (restore its missing
@@ -70723,9 +70850,10 @@ kernel_menu_action_keys()
         fi
         if kernel_in_list "$v" "${KERNEL_PARTIAL[@]:-}"; then
             action_keys+="reinstall "
-            [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]] && action_keys+="remove-partial "
+            (( held_gate == 0 )) && [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]] && action_keys+="remove-partial "
         fi
-    elif kernel_in_list "$v" "${KERNEL_PARTIAL[@]:-}" && [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
+    elif (( held_gate == 0 )) \
+        && kernel_in_list "$v" "${KERNEL_PARTIAL[@]:-}" && [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
         action_keys+="remove-partial "
     fi
     # Round 64 (Finding 2, the user's ruling — the per-kernel action row, never
@@ -70764,6 +70892,22 @@ kernel_menu_action_keys()
         if [[ "$prior_installed" == false ]] \
             && dkms_incompat_prior_kernel_available "$v" 2>/dev/null; then
             action_keys+="prior-and-monitor "
+        fi
+    fi
+    # The 0.2.35 kernel-manager per-kernel hold rows (the D8 versioned ring):
+    # the WORKING kernel offers the hold (its own package set — the
+    # autoremove protection); any kernel whose grouped packages are held
+    # offers the release.  Gated on the hold backend evidence (never an
+    # offer on the apk unsupported shape or an older baseline).
+    if [[ -z "$KERNEL_HOLD_UNSUPPORTED" ]] \
+        && [[ -n "$KERNEL_HOLD_BACKEND" && "$KERNEL_HOLD_BACKEND" != none ]]; then
+        if [[ "$v" == "$KERNEL_LATEST" ]] \
+            && [[ -n "$(kernel_hold_target_packages versioned 2>/dev/null || true)" ]] \
+            && ! kernel_hold_set_fully_held "$(kernel_hold_target_packages versioned 2>/dev/null || true)"; then
+            action_keys+="hold-this "
+        fi
+        if kernel_hold_kernel_has_held "$ki"; then
+            action_keys+="release-this "
         fi
     fi
     printf '%s' "$action_keys"
@@ -70839,6 +70983,12 @@ kernel_action_label()
             printf 'Switch the next-boot default to the prior compatible kernel %s — the system boots it on the next reboot (the kernel is already installed)' \
                 "$(dkms_incompat_prior_kernel_resolved "${2:-$KERNEL_REMOVE_THIS_VERSION}" 2>/dev/null || true)"
             ;;
+        hold-this)
+            printf 'Hold this kernel (%s) — pin it against upgrades and autoremoval' "${2:-$KERNEL_REMOVE_THIS_VERSION}"
+            ;;
+        release-this)
+            printf 'Release the hold on this kernel (%s)' "${2:-$KERNEL_REMOVE_THIS_VERSION}"
+            ;;
     esac
 }
 
@@ -70856,6 +71006,8 @@ kernel_action_short()
         install-prior-kernel) printf 'install prior compatible kernel + boot it next' ;;
         prior-and-monitor) printf 'prior kernel + monitor update' ;;
         switch-prior-boot-default) printf 'switch next-boot default to prior kernel' ;;
+        hold-this) printf 'hold this kernel' ;;
+        release-this) printf 'release the hold' ;;
     esac
 }
 
@@ -70969,6 +71121,1116 @@ kernel_menu_action_confirm()
     interactive_menu_action_confirm "$action_label" "$action_detail"
 }
 
+# ============================================================================
+# The 0.2.35 kernel manager (the selective kernel-upgrade hold + the
+# module-build availability matrix — plan-kernel-manager.md).
+#
+# The hold is a STATE the package manager already knows, never a Boot Bitch
+# invention: the tool reads it (read-only probes), writes it guarded
+# (read -> derive -> CONFIRM -> pre-apply status -> write -> read-back ->
+# outcome + the C5 re-collection) and reads it back.  The D9 evidence lines
+# (`Kernel held:` / `Kernel hold backend:` / `Kernel module build matrix:`)
+# ride the `kernel` diagnostic section; the D10 map rows (`kernels:hold` /
+# `kernels:unhold` -> `kernel package capabilities`) scope the cache
+# invalidation.  Every probe here is read-only and bounded; every write
+# follows the never-prompt/bounded discipline of the package backends.
+# ============================================================================
+
+# The kernel package universe for the hold (the intersection set of the
+# per-backend hold queries).  Space-joined; empty when the backend cannot
+# name one.  Read-only (derived from the collected inventory).
+kernel_hold_package_universe()
+{
+    local i p joined=""
+    for p in "${KERNEL_METAPACKAGES[@]:-}"; do
+        [[ -n "$p" ]] || continue
+        [[ " $joined " == *" $p "* ]] || joined="${joined:+$joined }$p"
+    done
+    for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
+        while IFS= read -r p; do
+            [[ -n "$p" ]] || continue
+            [[ " $joined " == *" $p "* ]] || joined="${joined:+$joined }$p"
+        done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$i]:-}")
+    done
+    # rpm: the unversioned kernel metas are the meta-ring members (the
+    # inventory's per-version lists carry only the versioned NEVRAs).
+    if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
+        for p in kernel kernel-devel-matched; do
+            if target_rpm_package_installed "$p" 2>/dev/null; then
+                [[ " $joined " == *" $p "* ]] || joined="${joined:+$joined }$p"
+            fi
+        done
+    fi
+    printf '%s' "$joined"
+}
+
+# Read-only probe of the scope's current kernel hold state.  Fills
+# KERNEL_HELD (the held kernel-related package names), KERNEL_HOLD_BACKEND
+# (apt-mark|dnf5-versionlock|dnf-excludepkgs|pacman-ignorepkg|none) and, on
+# apk, KERNEL_HOLD_UNSUPPORTED (the honest named reason + the manual
+# world-pin alternative).  Bounded; never mutates the scope; a missing probe
+# tool yields `none`, never an error.
+kernel_hold_state_probe()
+{
+    local universe="" output rc line held="" backend="none" unsupported=""
+    KERNEL_HELD=()
+    KERNEL_HOLD_BACKEND=""
+    KERNEL_HOLD_UNSUPPORTED=""
+    universe="$(kernel_hold_package_universe)"
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            if target_has_executable /usr/bin/apt-mark /usr/sbin/apt-mark /bin/apt-mark; then
+                backend="apt-mark"
+                set +e
+                output="$(RUN_SELECTED_CHROOT_BOUND=15 run_selected_chroot /usr/bin/env \
+                    HOME=/root LC_ALL=C \
+                    PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                    apt-mark showhold 2>/dev/null)"
+                rc=$?
+                set -e
+                if (( rc == 0 )); then
+                    while IFS= read -r line; do
+                        line="${line%$'\r'}"
+                        [[ -n "$line" ]] || continue
+                        [[ " $universe " == *" $line "* ]] && held="${held:+$held }$line"
+                    done <<<"$output"
+                fi
+            else
+                # The D6 Etch evaluation: apt 0.6-era targets ship no apt-mark
+                # — the honest hold-unsupported (never a fake hold, never a
+                # silent absence).
+                unsupported="apt-mark is not installed in this scope (apt < 1.1, e.g. Debian Etch); pin the kernel packages manually"
+            fi
+            ;;
+        rpm)
+            if rpm_dnf_tool >/dev/null; then
+                local dnf_tool="$(rpm_dnf_tool)"
+                set +e
+                output="$(RUN_SELECTED_CHROOT_BOUND=15 run_selected_chroot /usr/bin/env \
+                    HOME=/root LC_ALL=C \
+                    PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                    "$dnf_tool" versionlock list 2>&1)"
+                rc=$?
+                set -e
+                if (( rc == 0 )) && ! grep -Eqi 'unknown (command|argument)|no such command|versionlock.*not.*(installed|found)' <<<"$output"; then
+                    # versionlock usable.  The dnf5 list output carries two
+                    # shapes: the NEVRA line and the name/evr pair
+                    # ("Package name: <name>" + "evr = <ver-rel>") — parse
+                    # both (the name match, never a version guess).
+                    backend="dnf5-versionlock"
+                    local pkg_name=""
+                    while IFS= read -r line; do
+                        line="${line%$'\r'}"
+                        [[ -n "$line" ]] || continue
+                        case "$line" in
+                            "Package name: "*)
+                                pkg_name="${line#Package name: }"
+                                pkg_name="${pkg_name#"${pkg_name%%[![:space:]]*}"}"
+                                pkg_name="${pkg_name%"${pkg_name##*[![:space:]]}"}"
+                                kernel_hold_universe_matches "$pkg_name" "$universe" \
+                                    && held="${held:+$held }$pkg_name"
+                                ;;
+                            "evr = "*|\#*)
+                                ;;
+                            *)
+                                kernel_hold_universe_matches "$line" "$universe" \
+                                    && held="${held:+$held }$line"
+                                ;;
+                        esac
+                    done <<<"$output"
+                elif [[ -f "$TARGET_ROOT/etc/dnf/dnf.conf" ]]; then
+                    # The D2 honest fallback: the excludepkgs= list in dnf.conf.
+                    local excl=""
+                    excl="$(legacy_sed_ext -n 's/^[[:space:]]*excludepkgs[[:space:]]*=[[:space:]]*(.*)[[:space:]]*$/\1/p' "$TARGET_ROOT/etc/dnf/dnf.conf" | tail -n1)"
+                    if [[ -n "$excl" ]]; then
+                        backend="dnf-excludepkgs"
+                        while IFS= read -r line; do
+                            [[ -n "$line" ]] || continue
+                            kernel_hold_universe_matches "$line" "$universe" \
+                                && held="${held:+$held }$line"
+                        done < <(tr ',' '\n' <<<"$excl" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//')
+                    fi
+                fi
+            fi
+            ;;
+        pacman)
+            if [[ -f "$TARGET_ROOT/etc/pacman.conf" ]]; then
+                backend="pacman-ignorepkg"
+                local ignore=""
+                ignore="$(pacman_conf_ignorepkg_read)"
+                if [[ -n "$ignore" ]]; then
+                    while IFS= read -r line; do
+                        [[ -n "$line" ]] || continue
+                        [[ " $universe " == *" $line "* ]] && held="${held:+$held }$line"
+                    done <<<"$(tr ' ' '\n' <<<"$ignore")"
+                fi
+            fi
+            ;;
+        apk)
+            # apk has no hold/ignore mechanism — the honest evaluation, never
+            # a fake hold.  The manual alternative is the world-file pin.
+            unsupported="apk has no hold mechanism; pin the kernel version in /etc/apk/world (linux-<flavor>=<version>) to keep it from being upgraded"
+            ;;
+        *)
+            ;;
+    esac
+    KERNEL_HOLD_BACKEND="$backend"
+    KERNEL_HOLD_UNSUPPORTED="$unsupported"
+    if [[ -n "$held" ]]; then
+        while IFS= read -r line; do
+            [[ -n "$line" ]] && KERNEL_HELD+=("$line")
+        done < <(tr ' ' '\n' <<<"$held" | LC_ALL=C sort -u)
+    fi
+}
+
+# True when a versionlock/excludepkgs entry names a kernel universe member:
+# the exact NEVRA, or the same NAME (the NEVRA's name part matches a universe
+# entry's name part).  Never a version guess.
+kernel_hold_universe_matches()
+{
+    local entry="$1" universe="$2" u name u_name
+    [[ -n "$entry" && -n "$universe" ]] || return 1
+    for u in $universe; do
+        [[ "$u" == "$entry" ]] && return 0
+    done
+    # name = the NEVRA minus its version-release part: kernel-6.12.0-…-fc42.x86_64
+    # -> kernel (the last two hyphen-separated tokens are the version/release).
+    name="$(legacy_sed_ext 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$entry" 2>/dev/null || true)"
+    [[ -n "$name" ]] || return 1
+    for u in $universe; do
+        [[ "$u" == "$name" ]] && return 0
+        # The unversioned meta entry in the universe matches by name too.
+        u_name="$(legacy_sed_ext 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$u" 2>/dev/null || true)"
+        [[ "$u_name" == "$name" ]] && return 0
+    done
+    return 1
+}
+
+# Read the IgnorePkg list of the scope's /etc/pacman.conf [options] section
+# (space-joined, the first line only — pacman's own convention).  Read-only.
+pacman_conf_ignorepkg_read()
+{
+    awk '
+        function trim(   line) {
+            line = $0
+            sub(/^[[:space:]]+/, "", line)
+            sub(/[[:space:]]+$/, "", line)
+            return line
+        }
+        {
+            line = trim()
+            if (line == "[options]") { in_options = 1; next }
+            if (in_options && index(line, "[") == 1) { exit }
+            if (in_options && $0 ~ /^[[:space:]]*IgnorePkg[[:space:]]*=/) {
+                sub(/^[^=]*=[[:space:]]*/, "")
+                sub(/[[:space:]]*$/, "")
+                print
+                exit
+            }
+        }
+    ' "$TARGET_ROOT/etc/pacman.conf" 2>/dev/null || true
+}
+
+# The guarded single-line config edit (the pacman IgnorePkg / dnf
+# excludepkgs writes): backup + fingerprint, write, and the caller restores
+# the backup on a failed read-back (the byte-identical restore discipline).
+# $1 = the TARGET_ROOT-relative file; $2 = the line key regex
+# (e.g. "IgnorePkg[[:space:]]*="); $3 = the new full line ("" removes the
+# existing line); $4 = the section header matched LITERALLY ("" = any line).
+# Prints the backup path; returns 1 when the file is missing.
+kernel_hold_config_write()
+{
+    local file="$1" key_re="$2" new_line="$3" section_re="$4"
+    local abs="$TARGET_ROOT$file" backup tmp
+    [[ -f "$abs" ]] || return 1
+    backup="$(mktemp "${SESSION_DIR:-/tmp}/kernel-hold-edit.XXXXXX" 2>/dev/null || true)"
+    [[ -n "$backup" ]] || return 1
+    cp -p -- "$abs" "$backup" 2>/dev/null || { rm -f -- "$backup"; return 1; }
+    tmp="$(mktemp "${SESSION_DIR:-/tmp}/kernel-hold-new.XXXXXX" 2>/dev/null || true)"
+    [[ -n "$tmp" ]] || { rm -f -- "$backup"; return 1; }
+    awk -v key_re="$key_re" -v new_line="$new_line" -v section_re="$section_re" \
+        -e 'function trim(   line) {
+            line = $0
+            sub(/^[[:space:]]+/, "", line)
+            sub(/[[:space:]]+$/, "", line)
+            return line
+        }' \
+        -e '{
+            line = trim()
+            if (section_re != "" && line == section_re) { in_options = 1; print; next }
+            if (in_options && index(line, "[") == 1) {
+                # Leaving the section without finding the key line: insert the
+                # new line at the section end (inside the section, never after
+                # the following sections).
+                if (!done && new_line != "") print new_line
+                done = 1
+                in_options = 0
+            }
+            if (in_options && !done && $0 ~ key_re) {
+                if (new_line != "") print new_line
+                done = 1
+                next
+            }
+            print
+        }
+        END { if (!done && new_line != "") print new_line }' \
+        "$abs" > "$tmp" || { rm -f -- "$backup" "$tmp"; return 1; }
+    mv -- "$tmp" "$abs" || { rm -f -- "$backup" "$tmp"; return 1; }
+    printf '%s\n' "$backup"
+    return 0
+}
+
+# Write the IgnorePkg list of the scope's /etc/pacman.conf [options] section.
+# $@ = the new space-joined package list (empty removes the line).  Prints
+# the backup path; returns 1 on failure.
+pacman_conf_ignorepkg_write()
+{
+    local newlist="$*" line=""
+    [[ -n "$newlist" ]] && line="IgnorePkg = $newlist"
+    kernel_hold_config_write "/etc/pacman.conf" '^[[:space:]]*IgnorePkg[[:space:]]*=' "$line" "[options]"
+}
+
+# Write the excludepkgs line of the scope's /etc/dnf/dnf.conf (the D2 honest
+# fallback).  $@ = the new space-joined entry list (empty removes the line).
+# Prints the backup path; returns 1 on failure.
+dnf_conf_excludepkgs_write()
+{
+    local newlist="$(printf '%s' "$*" | tr ' ' ',')" line=""
+    [[ -n "$newlist" ]] && line="excludepkgs=$newlist"
+    kernel_hold_config_write "/etc/dnf/dnf.conf" '^[[:space:]]*excludepkgs[[:space:]]*=' "$line" "[main]"
+}
+
+# The hold TARGET set per ring (the D8 granularity): the META chain ring
+# (what pulls the next kernel in) and the VERSIONED ring (the current
+# working kernel's own packages — the autoremove protection).  Space-joined,
+# sorted; empty when the backend cannot name the ring.  Read-only.
+kernel_hold_target_packages()
+{
+    local ring="$1" i joined="" p
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            if [[ "$ring" == meta || "$ring" == all ]]; then
+                for p in "${KERNEL_METAPACKAGES[@]:-}"; do
+                    [[ -n "$p" ]] && joined="${joined:+$joined }$p"
+                done
+            fi
+            if [[ "$ring" == versioned || "$ring" == all ]]; then
+                for p in "${KERNEL_LATEST_PKGS[@]:-}"; do
+                    [[ -n "$p" ]] && joined="${joined:+$joined }$p"
+                done
+            fi
+            ;;
+        rpm)
+            # The meta ring = the unversioned metas; the versioned ring = the
+            # working kernel's NEVRAs (from the inventory's per-version set).
+            if [[ "$ring" == meta || "$ring" == all ]]; then
+                for p in kernel kernel-devel-matched; do
+                    target_rpm_package_installed "$p" 2>/dev/null \
+                        && joined="${joined:+$joined }$p"
+                done
+            fi
+            if [[ "$ring" == versioned || "$ring" == all ]]; then
+                for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
+                    [[ "${KERNEL_INVENTORY_VERSIONS[$i]}" == "$KERNEL_LATEST" ]] || continue
+                    while IFS= read -r p; do
+                        [[ -n "$p" ]] && joined="${joined:+$joined }$p"
+                    done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$i]:-}")
+                    break
+                done
+            fi
+            ;;
+        pacman)
+            # Arch kernels are single unversioned packages: the meta chain and
+            # the versioned ring coincide (the kernel package itself).
+            for p in $(kernel_hold_package_universe); do
+                joined="${joined:+$joined }$p"
+            done
+            ;;
+        apk)
+            ;;
+    esac
+    [[ -n "$joined" ]] && joined="$(tr ' ' '\n' <<<"$joined" | LC_ALL=C sort -u | tr '\n' ' ' | sed 's/ $//')"
+    printf '%s' "$joined"
+}
+
+# Comma-joined human form of a space-joined package list (the menu labels).
+kernel_hold_pretty()
+{
+    printf '%s' "$*" | tr ' ' ','
+}
+
+# True when every target package of the supplied space-joined set is held.
+kernel_hold_set_fully_held()
+{
+    local targets="$1" t
+    [[ -n "$targets" ]] || return 1
+    for t in $targets; do
+        kernel_in_list "$t" "${KERNEL_HELD[@]:-}" || return 1
+    done
+    return 0
+}
+
+# True when any of the kernel's grouped packages is held (the per-kernel
+# release rows' gate).
+kernel_hold_kernel_has_held()
+{
+    local ki="$1" p
+    for p in ${KERNEL_INVENTORY_PKGS[$ki]:-}; do
+        kernel_in_list "$p" "${KERNEL_HELD[@]:-}" && return 0
+    done
+    return 1
+}
+
+# The kernel's grouped packages (space-joined) — the per-kernel release
+# targets.
+kernel_hold_kernel_pkgs()
+{
+    local ki="$1" joined="" p
+    for p in ${KERNEL_INVENTORY_PKGS[$ki]:-}; do
+        [[ -n "$p" ]] && joined="${joined:+$joined }$p"
+    done
+    printf '%s' "$joined"
+}
+
+# The D3 self-clearing re-check offer gate: the cached evidence proves a hold
+# exists (the caller gated that) AND the module-vs-kernel evidence no longer
+# proves the next upgrade breaks the build (no positive bound evidence
+# against the repository-latest kernel).  The offer never self-clears — the
+# user's confirmed unhold is the only release path.  Read-only.
+kernel_hold_recheck_evidence_flipped()
+{
+    local repo="${KERNEL_REPO_LATEST:-}"
+    [[ -n "$repo" && "$repo" != "$KERNEL_LATEST" ]] || return 1
+    # The F2 warning lookup: fires only on the POSITIVE evidence that the
+    # repo-latest kernel exceeds a module's declared ceiling.  Empty = no
+    # positive proof the next upgrade breaks the build = the flipped shape.
+    [[ -z "$(dkms_incompat_repo_latest_warning "$repo" 2>/dev/null || true)" ]]
+}
+
+# The dispatch-level CONFIRM for the hold/unhold actions (the D8 rings named
+# distinctly; the M-class uniform dispatch CONFIRM — a decline is a
+# per-action decline, never a session abort).  Returns 0 = proceed, 1 =
+# decline.  $1 = hold|unhold, $2 = meta|versioned|all|recheck|this, $3 = the
+# resolved target list, $4 = the kernel version label (the per-kernel rows).
+kernel_hold_confirm()
+{
+    local direction="$1" ring="$2" targets="$3" kernel_label="${4:-$KERNEL_LATEST}" action_label="" action_detail=""
+    case "$direction:$ring" in
+        hold:meta)
+            action_label="Hold the kernel upgrade chain ($(kernel_hold_pretty $targets))"
+            action_detail="This pins the kernel metapackage chain ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold so the next distribution upgrade cannot pull a newer kernel in."
+            ;;
+        hold:versioned|hold:this)
+            action_label="Hold the kernel ${kernel_label} ($(kernel_hold_pretty $targets))"
+            action_detail="This pins the installed working kernel ${kernel_label}'s own package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold so an upgrade or autoremove cannot remove the one kernel that still works."
+            ;;
+        hold:all)
+            action_label="Hold the kernel upgrade chain and the working kernel ($(kernel_hold_pretty $targets))"
+            action_detail="This pins both the kernel metapackage chain and the installed working kernel ${KERNEL_LATEST}'s package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold."
+            ;;
+        unhold:*)
+            action_label="Release the kernel holds ($(kernel_hold_pretty $targets))"
+            action_detail="This releases the kernel holds on $(kernel_hold_pretty $targets) through the ${KERNEL_HOLD_BACKEND} backend. Kernel upgrades (and the autoremoval of superseded kernels) can arrive again afterwards."
+            ;;
+        *)
+            return 0
+            ;;
+    esac
+    # The temporary nature + the re-check promise ride every hold CONFIRM.
+    if [[ "$direction" == hold ]]; then
+        action_detail+=" This is a temporary, reversible pin; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel."
+    fi
+    interactive_menu_action_confirm "$action_label" "$action_detail"
+}
+
+# The backend write: apply the hold/unhold for the supplied packages.
+# Returns 0 on success (idempotent — apt-mark prints "<pkg> was already set
+# on hold." with rc 0); 1 on a guarded refusal/failure.  Never prompts.
+kernel_hold_write()
+{
+    local direction="$1"; shift
+    (($# > 0)) || return 1
+    local -a pkgs=("$@")
+    local backend="$KERNEL_HOLD_BACKEND" dnf_tool=""
+    case "$backend" in
+        apt-mark)
+            RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
+                "$(msg kernel-hold-aptmark "$direction")" \
+                apt-mark "$direction" "${pkgs[@]:-}"
+            (( CHROOT_TRY_RC == 0 ))
+            ;;
+        dnf5-versionlock)
+            dnf_tool="$(rpm_dnf_tool)"
+            RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
+                "$(msg kernel-hold-versionlock "$direction")" \
+                "$dnf_tool" versionlock "$([[ "$direction" == hold ]] && printf 'add' || printf 'delete')" "${pkgs[@]:-}"
+            (( CHROOT_TRY_RC == 0 ))
+            ;;
+        dnf-excludepkgs)
+            kernel_hold_write_excludepkgs "$direction" "${pkgs[@]:-}"
+            ;;
+        pacman-ignorepkg)
+            kernel_hold_write_ignorepkg "$direction" "${pkgs[@]:-}"
+            ;;
+        *)
+            msg_log kernel-hold-backend-refused "$direction" "${backend:-none}"
+            return 1
+            ;;
+    esac
+}
+
+# The excludepkgs fallback write: merge into (hold) or drop from (unhold)
+# the existing excludepkgs line, guarded with backup + byte-identical
+# restore on failure.
+kernel_hold_write_excludepkgs()
+{
+    local direction="$1"; shift
+    local -a pkgs=("$@")
+    local excl="" entries="" p backup
+    excl="$(legacy_sed_ext -n 's/^[[:space:]]*excludepkgs[[:space:]]*=[[:space:]]*(.*)[[:space:]]*$/\1/p' "$TARGET_ROOT/etc/dnf/dnf.conf" | tail -n1)"
+    entries="$(tr ',' '\n' <<<"$excl" | sed 's/^[[:space:]]*//;s/[[:space:]]*$//' | grep -v '^$' || true)"
+    if [[ "$direction" == hold ]]; then
+        entries="$(printf '%s\n%s\n' "$entries" "${pkgs[@]:-}" | LC_ALL=C sort -u | tr '\n' ' ' | sed 's/ $//')"
+    else
+        local kept=""
+        for p in ${entries:-}; do
+            kernel_in_list "$p" "${pkgs[@]:-}" || kept="${kept:+$kept }$p"
+        done
+        entries="$kept"
+    fi
+    if ! backup="$(dnf_conf_excludepkgs_write ${entries:-})"; then
+        msg_log kernel-hold-config-edit-failed excludepkgs
+        return 1
+    fi
+    printf '%s\n' "$backup"
+    return 0
+}
+
+# The pacman IgnorePkg write: merge into (hold) or drop from (unhold) the
+# existing IgnorePkg line, guarded with backup + byte-identical restore on
+# failure.
+kernel_hold_write_ignorepkg()
+{
+    local direction="$1"; shift
+    local -a pkgs=("$@")
+    local ignore="" entries="" p backup
+    ignore="$(pacman_conf_ignorepkg_read)"
+    entries="$(printf '%s' "$ignore" | tr ' ' '\n' | grep -v '^$' || true)"
+    if [[ "$direction" == hold ]]; then
+        entries="$(printf '%s\n%s\n' "$entries" "${pkgs[@]:-}" | LC_ALL=C sort -u | tr '\n' ' ' | sed 's/ $//')"
+    else
+        local kept=""
+        for p in ${entries:-}; do
+            kernel_in_list "$p" "${pkgs[@]:-}" || kept="${kept:+$kept }$p"
+        done
+        entries="$kept"
+    fi
+    if ! backup="$(pacman_conf_ignorepkg_write ${entries:-})"; then
+        msg_log kernel-hold-config-edit-failed IgnorePkg
+        return 1
+    fi
+    printf '%s\n' "$backup"
+    return 0
+}
+
+# The guarded write contract (plan §3.5): read -> derive -> pre-apply status
+# -> write -> read-back -> the honest outcome.  The dispatch-level CONFIRM
+# runs BEFORE this call (the G1 rule); the C5 re-collection is the caller's
+# loop (the menu) or the map-row regeneration (a direct verb).  $1 =
+# hold|unhold; $2 = meta|versioned|all|recheck; $3 = an explicit target
+# override (the per-kernel release rows — empty derives from the ring).
+# Emits the terminal outcome line + the kernels:<direction> change status.
+# Returns 0 on a resolved verdict, 1 on a guarded failure.
+kernel_hold_apply()
+{
+    local direction="$1" ring="$2" explicit_targets="${3:-}"
+    local targets="" t backup="" verify_ok=true
+    local -a delta_pkgs=()
+    kernel_hold_state_probe || fail "The kernel hold state could not be read."
+    if [[ -n "$KERNEL_HOLD_UNSUPPORTED" ]]; then
+        repair_change_status "kernels:$direction" "unchanged|$(reason kernel-hold-unsupported "$KERNEL_HOLD_UNSUPPORTED")"
+        msg_log kernel-hold-unsupported "$direction" "$KERNEL_HOLD_UNSUPPORTED"
+        return 0
+    fi
+    if [[ -n "$explicit_targets" ]]; then
+        targets="$explicit_targets"
+    elif [[ "$direction" == unhold && "$ring" == all ]]; then
+        # Release everything held: the held set itself is the target.
+        targets="$(printf '%s ' "${KERNEL_HELD[@]:-}")"
+    elif [[ "$ring" == recheck ]]; then
+        # The D3 re-check release: every held kernel package is released.
+        targets="$(printf '%s ' "${KERNEL_HELD[@]:-}")"
+    else
+        targets="$(kernel_hold_target_packages "$ring")"
+    fi
+    targets="${targets% }"
+    if [[ -z "$targets" ]]; then
+        repair_change_status "kernels:$direction" "unchanged|$(reason kernel-hold-no-targets "$ring")"
+        return 0
+    fi
+    # Derive the delta: the packages the write actually adds/removes.  An
+    # empty delta is the proven no-op — no write, no pre-apply status.
+    if [[ "$direction" == hold ]]; then
+        for t in $targets; do
+            kernel_in_list "$t" "${KERNEL_HELD[@]:-}" || delta_pkgs+=("$t")
+        done
+    else
+        for t in $targets; do
+            kernel_in_list "$t" "${KERNEL_HELD[@]:-}" && delta_pkgs+=("$t")
+        done
+    fi
+    if ((${#delta_pkgs[@]} == 0)); then
+        # The proven no-op: already held / already released — the truthful
+        # unchanged verdict (nothing invalidated, the round-195 rule).
+        if [[ "$direction" == hold ]]; then
+            repair_change_status "kernels:$direction" "unchanged|$(reason kernel-hold-already "held")"
+        else
+            repair_change_status "kernels:$direction" "unchanged|$(reason kernel-hold-already "released")"
+        fi
+        return 0
+    fi
+    # The pre-apply change status (the round-194 pattern): a cancel/failure
+    # mid-write still carries the scoped set.
+    repair_change_status_force "kernels:$direction" changed
+    # Write (the config-edit backends return the backup path).
+    if ! backup="$(kernel_hold_write "$direction" "${delta_pkgs[@]:-}")"; then
+        msg_log kernel-hold-write-failed "$direction"
+        return 1
+    fi
+    # Read back and verify the exact target state (an unverifiable write
+    # fails closed — the config-edit class restores the byte-identical
+    # backup first).
+    kernel_hold_state_probe
+    if [[ "$direction" == hold ]]; then
+        for t in "${delta_pkgs[@]:-}"; do
+            kernel_in_list "$t" "${KERNEL_HELD[@]:-}" || verify_ok=false
+        done
+    else
+        for t in "${delta_pkgs[@]:-}"; do
+            kernel_in_list "$t" "${KERNEL_HELD[@]:-}" && verify_ok=false
+        done
+    fi
+    if [[ "$verify_ok" != true ]]; then
+        # The honest failure recovery: the config-edit backends restore the
+        # byte-identical backup; the command backends roll the just-written
+        # delta back symmetrically (the unhold of the delta) — a failed
+        # read-back never leaves a silent partial pin.
+        case "$KERNEL_HOLD_BACKEND" in
+            apt-mark)
+                RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
+                    "$(msg kernel-hold-aptmark rollback)" \
+                    apt-mark unhold "${delta_pkgs[@]:-}" || true
+                ;;
+            dnf5-versionlock)
+                local dnf_tool="$(rpm_dnf_tool)"
+                RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
+                    "$(msg kernel-hold-versionlock rollback)" \
+                    "$dnf_tool" versionlock delete "${delta_pkgs[@]:-}" || true
+                ;;
+            pacman-ignorepkg|dnf-excludepkgs)
+                if [[ -n "$backup" && -f "$backup" ]]; then
+                    # The edited file derives from the hold backend (the write
+                    # ran in a command-substitution subshell, so a global
+                    # cannot carry the path back).
+                    local restore_file=""
+                    [[ "$KERNEL_HOLD_BACKEND" == pacman-ignorepkg ]] && restore_file="/etc/pacman.conf"
+                    [[ "$KERNEL_HOLD_BACKEND" == dnf-excludepkgs ]] && restore_file="/etc/dnf/dnf.conf"
+                    if [[ -n "$restore_file" && -f "$TARGET_ROOT$restore_file" ]]; then
+                        cp -p -- "$backup" "$TARGET_ROOT$restore_file" 2>/dev/null || true
+                    fi
+                    rm -f -- "$backup" || true
+                fi
+                ;;
+        esac
+        msg_log kernel-hold-readback-failed "$direction"
+        return 1
+    fi
+    # The backup file exists only for the config-edit backends (the command
+    # backends' stdout is the live transcript, never a path).
+    if [[ "$KERNEL_HOLD_BACKEND" == pacman-ignorepkg || "$KERNEL_HOLD_BACKEND" == dnf-excludepkgs ]]; then
+        [[ -n "$backup" ]] && rm -f -- "$backup" || true
+    fi
+    # The terminal outcome line at the marker + the honest change status.
+    if [[ "$direction" == hold ]]; then
+        printf 'Kernel upgrades held: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")"
+        repair_change_status "kernels:hold" changed
+    else
+        printf 'Kernel holds released: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")"
+        repair_change_status "kernels:unhold" changed
+    fi
+    return 0
+}
+
+# The D4 removal interplay: a HELD package refuses ordinary removal (the
+# removal plan must never silently fight the hold — never an automatic
+# unhold).  Prints the first held package of the supplied candidate list;
+# empty when none is held.  Read-only (the live hold probe).
+kernel_held_among_packages()
+{
+    local p
+    kernel_hold_state_probe || return 1
+    for p in "$@"; do
+        [[ -n "$p" ]] || continue
+        kernel_in_list "$p" "${KERNEL_HELD[@]:-}" && { printf '%s\n' "$p"; return 0; }
+    done
+    return 1
+}
+
+# The D4 refusal verdict for one removal stage: prints the unchanged
+# kernels:<step> status with the honest kernel-held reason when a candidate
+# is held, and returns 0 after emitting it (the caller then returns).
+# Returns 1 when no candidate is held (the caller proceeds).
+kernel_held_removal_refusal_emit()
+{
+    local held_pkg=""
+    held_pkg="$(kernel_held_among_packages "$@" 2>/dev/null || true)"
+    [[ -n "$held_pkg" ]] || return 1
+    repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason kernel-held "$held_pkg")"
+    msg_log kernel-held-removal-refused "$held_pkg"
+    return 0
+}
+
+# The per-kernel hold state annotation for the menu rows: "held (<pkgs>)"
+# when the kernel's grouped packages are held, empty otherwise.
+kernel_hold_menu_state()
+{
+    local ki="$1" held_here="" p
+    for p in ${KERNEL_INVENTORY_PKGS[$ki]:-}; do
+        kernel_in_list "$p" "${KERNEL_HELD[@]:-}" && held_here="${held_here:+$held_here }$p"
+    done
+    [[ -n "$held_here" ]] && { printf 'held (%s)' "$(kernel_hold_pretty $held_here)"; return 0; }
+    return 0
+}
+
+# ============================================================================
+# The kernel-manager top-level verbs (the Kernels table's dispatch targets —
+# the graphical layer over the kernel walk-through; the menu remains the
+# terminal path).  Each consumes the cached kernel baseline (when supplied),
+# re-verifies the fresh state fail-closed and carries the dispatch-level
+# CONFIRM (the G1 contract).
+# ============================================================================
+
+# Prepare the inventory for a direct kernel-manager verb: the cached baseline
+# when the caller supplied one, a live collection otherwise.
+kernel_manager_prepare_inventory()
+{
+    if [[ -n "${KERNEL_BASELINE_B64:-}" ]]; then
+        parse_cached_kernel_inventory
+    else
+        kernel_inventory_collect
+    fi
+    kernel_hold_state_probe || true
+    # The incompatibility arrays may be cold in the cached baseline (an older
+    # diagnostic): re-probe the live positive evidence when the remedy verbs
+    # need it (the round-42 fail-closed pattern).
+    ((${#KERNEL_MODULE_INCOMPAT_KVER[@]} > 0)) || kernel_module_incompatibilities || true
+}
+
+# `kernel-hold` — the guarded hold (the D8 ring or the selected kernel's own
+# package set).  CONFIRM at dispatch, pre-apply status, read-back verify.
+repair_kernel_hold()
+{
+    local ring="${REPAIR_HOLD_RING:-meta}" targets="" ki
+    kernel_manager_prepare_inventory
+    if [[ -n "${REPAIR_KERNEL_VERSION:-}" ]]; then
+        targets=""
+        for ki in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
+            [[ "${KERNEL_INVENTORY_VERSIONS[$ki]}" == "$REPAIR_KERNEL_VERSION" ]] || continue
+            targets="$(kernel_hold_kernel_pkgs "$ki")"
+            break
+        done
+        if [[ -z "$targets" ]]; then
+            repair_change_status "kernels:hold" "unchanged|$(reason kernel-hold-no-targets "$REPAIR_KERNEL_VERSION")"
+            return 0
+        fi
+        if ! kernel_hold_confirm hold this "$targets" "$REPAIR_KERNEL_VERSION"; then
+            repair_change_status "kernels:hold" "unchanged|$(reason user-declined)"
+            return 0
+        fi
+        ensure_target_rw_for_mutation
+        kernel_hold_apply hold this "$targets"
+        return 0
+    fi
+    targets="$(kernel_hold_target_packages "$ring")"
+    if ! kernel_hold_confirm hold "$ring" "$targets"; then
+        repair_change_status "kernels:hold" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    ensure_target_rw_for_mutation
+    kernel_hold_apply hold "$ring"
+    return 0
+}
+
+# `kernel-unhold` — the guarded release (the D8 ring or the selected
+# kernel's own package set).
+repair_kernel_unhold()
+{
+    local ring="${REPAIR_UNHOLD_RING:-all}" targets="" ki
+    kernel_manager_prepare_inventory
+    if [[ -n "${REPAIR_KERNEL_VERSION:-}" ]]; then
+        targets=""
+        for ki in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
+            [[ "${KERNEL_INVENTORY_VERSIONS[$ki]}" == "$REPAIR_KERNEL_VERSION" ]] || continue
+            targets="$(kernel_hold_kernel_pkgs "$ki")"
+            break
+        done
+        if [[ -z "$targets" ]]; then
+            repair_change_status "kernels:unhold" "unchanged|$(reason kernel-hold-no-targets "$REPAIR_KERNEL_VERSION")"
+            return 0
+        fi
+        if ! kernel_hold_confirm unhold this "$targets" "$REPAIR_KERNEL_VERSION"; then
+            repair_change_status "kernels:unhold" "unchanged|$(reason user-declined)"
+            return 0
+        fi
+        ensure_target_rw_for_mutation
+        kernel_hold_apply unhold this "$targets"
+        return 0
+    fi
+    if ! kernel_hold_confirm unhold "$ring" "$(printf '%s ' "${KERNEL_HELD[@]:-}")"; then
+        repair_change_status "kernels:unhold" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    ensure_target_rw_for_mutation
+    kernel_hold_apply unhold "$ring"
+    return 0
+}
+
+# `kernel-install-prior` — the round-72 prior-compatible-kernel install for
+# the selected kernel (its own CONFIRM rides inside the remedy).
+repair_kernel_install_prior()
+{
+    local kver="${REPAIR_KERNEL_VERSION:-$KERNEL_LATEST}"
+    kernel_manager_prepare_inventory
+    [[ -n "$kver" ]] || { repair_change_status "kernels:install-prior" "unchanged|$(reason kernel-hold-no-targets "")"; return 0; }
+    if ! dkms_incompat_for_kernel "$kver" >/dev/null 2>&1; then
+        repair_change_status "kernels:install-prior" "unchanged|$(reason prior-kernel-no-evidence "$kver")"
+        return 0
+    fi
+    KERNEL_STAGE_STATUS_KEY="kernels:install-prior"
+    ensure_target_rw_for_mutation
+    dkms_incompat_remedy_install_prior_kernel "$kver" "kernels:install-prior"
+    return 0
+}
+
+# `kernel-boot-prior` — the round-72 next-boot default switch to the prior
+# compatible kernel (its own CONFIRM rides inside the remedy).
+repair_kernel_boot_prior()
+{
+    local kver="${REPAIR_KERNEL_VERSION:-$KERNEL_LATEST}"
+    kernel_manager_prepare_inventory
+    [[ -n "$kver" ]] || { repair_change_status "kernels:boot-prior" "unchanged|$(reason kernel-hold-no-targets "")"; return 0; }
+    if ! dkms_incompat_for_kernel "$kver" >/dev/null 2>&1; then
+        repair_change_status "kernels:boot-prior" "unchanged|$(reason prior-kernel-no-evidence "$kver")"
+        return 0
+    fi
+    KERNEL_STAGE_STATUS_KEY="kernels:boot-prior"
+    ensure_target_rw_for_mutation
+    dkms_incompat_remedy_switch_prior_boot_default "$kver" "kernels:boot-prior"
+    return 0
+}
+
+# `kernel-remove` — the per-kernel remove action of the Kernels table (the
+# selected kernel's guarded removal; the D4 held refusal applies).
+repair_kernel_remove_verb()
+{
+    local kver="${REPAIR_KERNEL_VERSION:-}" held_pkg=""
+    kernel_manager_prepare_inventory
+    [[ -n "$kver" ]] || { repair_change_status "kernels:remove-this" "unchanged|$(reason kernel-hold-no-targets "")"; return 0; }
+    kernel_in_list "$kver" "${KERNEL_INVENTORY_VERSIONS[@]:-}" \
+        || { repair_change_status "kernels:remove-this" "unchanged|$(reason kernel-not-installed "$kver")"; return 0; }
+    held_pkg="$(kernel_held_among_packages $(kernel_hold_kernel_pkgs_for_version "$kver") 2>/dev/null || true)"
+    if [[ -n "$held_pkg" ]]; then
+        repair_change_status "kernels:remove-this" "unchanged|$(reason kernel-held "$held_pkg")"
+        msg_log kernel-held-removal-refused "$held_pkg"
+        return 0
+    fi
+    KERNEL_STAGE_STATUS_KEY="kernels:remove-this"
+    KERNEL_REMOVE_THIS_VERSION="$kver"
+    ensure_target_rw_for_mutation
+    repair_kernel_remove_this "$kver"
+    return 0
+}
+
+# The grouped packages of one named kernel version (space-joined).
+kernel_hold_kernel_pkgs_for_version()
+{
+    local kver="$1" ki
+    for ki in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
+        [[ "${KERNEL_INVENTORY_VERSIONS[$ki]}" == "$kver" ]] || continue
+        kernel_hold_kernel_pkgs "$ki"
+        return 0
+    done
+    return 0
+}
+
+# ============================================================================
+# The module-build availability matrix (the D9 payload — plan §2.2/§2.4).
+# One `Kernel module build matrix:` line per kernel × module cell the build
+# system's OWN status transcript proves, plus the repository-latest
+# pseudo-row (`<kver>=repo-latest`).  The states: `built`, `absent`,
+# `failed-<class>[|bound=<v>]`, `not-installable`, `not-available`,
+# `unknown`.  Probe-derived per backend, never a hardcoded module table; a
+# probe failure collapses to `unknown` (the three-state honesty — never a
+# guessed `not-available`).  Read-only and bounded.
+# ============================================================================
+
+kernel_module_build_matrix_collect()
+{
+    KERNEL_MODULE_MATRIX=()
+    KERNEL_MATRIX_BUILD_SYSTEM="$(module_build_system)"
+    case "$KERNEL_MATRIX_BUILD_SYSTEM" in
+        dkms)   kernel_module_matrix_dkms ;;
+        akmods) kernel_module_matrix_akmods ;;
+        akms)   kernel_module_matrix_akms ;;
+        none)   return 0 ;;
+    esac
+}
+
+# The per-kernel cell state of one dkms module: the positive status entry,
+# the genuine incompatibility verdict (with the declared bound) or the
+# honest `absent`.  Read-only parsing of the already-captured transcripts.
+kernel_matrix_dkms_kernel_state()
+{
+    local mod="$1" ver="$2" kver="$3" status_file="$4" i
+    # The strongest evidence first: the genuine-failure verdict names the
+    # module + the kernel + the bound.
+    for i in "${!KERNEL_MODULE_INCOMPAT[@]}"; do
+        [[ "${KERNEL_MODULE_INCOMPAT[$i]}" == "$mod $ver" ]] || continue
+        [[ "${KERNEL_MODULE_INCOMPAT_KVER[$i]}" == "$kver" ]] || continue
+        local bound=""
+        bound="$(dkms_incompat_bound_for_kernel "$kver" 2>/dev/null || true)"
+        if [[ -n "$bound" ]]; then
+            printf 'failed-genuine-incompatibility|bound=%s' "$bound"
+        else
+            printf 'failed-genuine-incompatibility'
+        fi
+        return 0
+    done
+    # The status transcript: `<mod>/<ver>, <kver>, <arch>: <state>`.
+    local line state=""
+    if [[ -n "$status_file" && -s "$status_file" ]]; then
+        while IFS= read -r line; do
+            line="${line%$'\r'}"
+            [[ -n "$line" ]] || continue
+            [[ "$line" == "$mod/$ver,"* ]] || continue
+            [[ ",$line," == *", $kver, "* ]] || continue
+            state="${line##*: }"
+            state="${state%% *}"
+            break
+        done < "$status_file"
+    fi
+    case "$state" in
+        installed|built) printf 'built' ;;
+        added) printf 'absent' ;;
+        *) printf 'absent' ;;
+    esac
+    return 0
+}
+
+# The repository-latest pseudo-row cell of one dkms module: the would-build
+# verdict from the declared bound (the series-aware compare), the proven
+# not-installable kernel, the proven not-available module, or the honest
+# `unknown`.  Read-only.
+kernel_matrix_repo_latest_cell()
+{
+    local mod="$1" ver="$2" repo="${KERNEL_REPO_LATEST:-}" bound="" pkgs="" pkg verdict
+    [[ -n "$repo" ]] || { printf 'unknown'; return 0; }
+    if [[ "$KERNEL_REPO_LATEST_INSTALLABILITY" == not-installable:* ]]; then
+        printf 'not-installable'
+        return 0
+    fi
+    # The declared bound: any make.log of this module that names the ceiling.
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        bound="$(dkms_make_log_compat_bound "$(head -c "$DKMS_MAKELOG_READ_BOUND" -- "$line" 2>/dev/null || true)" 2>/dev/null || true)"
+        [[ -n "$bound" ]] && break
+    done < <(find -L "$TARGET_ROOT/var/lib/dkms/$mod" -mindepth 3 -maxdepth 3 -type f -name make.log -path '*/build/make.log' 2>/dev/null | LC_ALL=C sort)
+    if [[ -n "$bound" ]]; then
+        if dkms_kernel_within_bound "$repo" "$bound" 2>/dev/null; then
+            printf 'would-build'
+        else
+            printf 'would-fail'
+        fi
+        return 0
+    fi
+    # No bound: the module's availability in the scope's repositories decides
+    # the honest not-available vs unknown (a probe failure collapses to
+    # `unknown`, never a guessed `not-available`).
+    pkgs="$(dkms_module_owning_packages "$mod" "$ver" 2>/dev/null || true)"
+    pkg="${pkgs%%,*}"
+    if [[ -n "$pkg" ]]; then
+        verdict="$(apt_availability_verdict "$pkg" 2>/dev/null || true)"
+        case "$verdict" in
+            unavailable*) printf 'not-available' ;;
+            *) printf 'unknown' ;;
+        esac
+        return 0
+    fi
+    printf 'unknown'
+    return 0
+}
+
+# The dkms matrix: the module universe from the status transcript + the
+# make.log tree; one line per installed kernel × module plus the
+# repository-latest pseudo-row.
+kernel_module_matrix_dkms()
+{
+    local status_file line mod ver state rest mv ki kver
+    local -a vers=() mods=() uniq_mods=()
+    ((${#KERNEL_INVENTORY_VERSIONS[@]} > 0)) && vers=("${KERNEL_INVENTORY_VERSIONS[@]:-}")
+    ((${#vers[@]} > 0)) || return 0
+    status_file="$(evidence_dkms_status 2>/dev/null || true)"
+    if [[ -n "$status_file" && -s "$status_file" ]]; then
+        while IFS= read -r line; do
+            line="${line%$'\r'}"
+            [[ -n "$line" ]] || continue
+            if [[ "$line" == */*,\ *,*:* ]]; then
+                mod="${line%%/*}"
+                rest="${line#*/}"
+                ver="${rest%%,*}"
+                [[ -n "$mod" && -n "$ver" ]] && mods+=("$mod $ver")
+            elif [[ "$line" == *:* ]]; then
+                state="${line##*: }"
+                state="${state%% *}"
+                [[ "$state" == added ]] || continue
+                mod="${line%%/*}"
+                ver="${line#*/}"
+                ver="${ver%%:*}"
+                [[ -n "$mod" && -n "$ver" ]] && mods+=("$mod $ver")
+            fi
+        done < "$status_file"
+    fi
+    # The make.log tree (the authoritative module set when the transcript is
+    # empty — the round-71 shape).
+    while IFS= read -r line; do
+        mod="$(legacy_sed_ext -n 's|^.*/var/lib/dkms/([^/]+)/([^/]+)/build/make\.log$|\1|p' <<<"$line")"
+        ver="$(legacy_sed_ext -n 's|^.*/var/lib/dkms/([^/]+)/([^/]+)/build/make\.log$|\2|p' <<<"$line")"
+        [[ -n "$mod" && -n "$ver" ]] && mods+=("$mod $ver")
+    done < <(find -L "$TARGET_ROOT/var/lib/dkms" -mindepth 4 -maxdepth 4 -type f -name make.log -path '*/build/make.log' 2>/dev/null | LC_ALL=C sort)
+    for mv in "${mods[@]:-}"; do
+        kernel_in_list "$mv" "${uniq_mods[@]:-}" || uniq_mods+=("$mv")
+    done
+    ((${#uniq_mods[@]} > 0)) || return 0
+    for mv in "${uniq_mods[@]:-}"; do
+        mod="${mv%% *}"
+        ver="${mv#* }"
+        for ki in "${!vers[@]}"; do
+            kver="${vers[$ki]}"
+            KERNEL_MODULE_MATRIX+=("$kver|$mod:$(kernel_matrix_dkms_kernel_state "$mod" "$ver" "$kver" "$status_file")")
+        done
+        KERNEL_MODULE_MATRIX+=("repo-latest|$mod:$(kernel_matrix_repo_latest_cell "$mod" "$ver")")
+    done
+    return 0
+}
+
+# The akmods (rpm) matrix: the kmod-<mod>-<kver> presence per kernel from
+# the cached rpm package list.  Read-only; no per-module bound evidence
+# exists on akmods, so the repository-latest cell stays the honest
+# not-installable/unknown.
+kernel_module_matrix_akmods()
+{
+    local list_file line name mod ki kver
+    local -a vers=() mods=() uniq_mods=()
+    ((${#KERNEL_INVENTORY_VERSIONS[@]} > 0)) && vers=("${KERNEL_INVENTORY_VERSIONS[@]:-}")
+    ((${#vers[@]} > 0)) || return 0
+    list_file="$(evidence_package_list rpm 2>/dev/null || true)"
+    [[ -n "$list_file" && -s "$list_file" ]] || return 0
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        name="${line%%@*}"
+        [[ "$name" == kmod-* ]] || continue
+        mod="$name"
+        # kmod-<mod>-<kver>: strip the trailing kernel-version suffix when it
+        # matches an installed kernel version.
+        for ki in "${!vers[@]}"; do
+            if [[ "$mod" == "kmod-"*"-${vers[$ki]}" ]]; then
+                mod="${mod#kmod-}"
+                mod="${mod%-${vers[$ki]}}"
+                break
+            fi
+        done
+        [[ "$mod" != "$name" ]] || continue
+        kernel_in_list "$mod" "${mods[@]:-}" || mods+=("$mod")
+    done < "$list_file"
+    for mod in "${mods[@]:-}"; do
+        for ki in "${!vers[@]}"; do
+            kver="${vers[$ki]}"
+            if grep -qx "kmod-${mod}-${kver}@.*" "$list_file" 2>/dev/null; then
+                KERNEL_MODULE_MATRIX+=("$kver|$mod:built")
+            else
+                KERNEL_MODULE_MATRIX+=("$kver|$mod:absent")
+            fi
+        done
+        if [[ "$KERNEL_REPO_LATEST_INSTALLABILITY" == not-installable:* ]]; then
+            KERNEL_MODULE_MATRIX+=("repo-latest|$mod:not-installable")
+        else
+            KERNEL_MODULE_MATRIX+=("repo-latest|$mod:unknown")
+        fi
+    done
+    return 0
+}
+
+# The akms (apk) matrix: the `akms status` transcript per kernel.  The
+# lenient parse accepts the `<mod>: <kver>: <state>` shape; anything else
+# yields the honest empty matrix (unknown, never a guess).
+kernel_module_matrix_akms()
+{
+    local output rc line mod kver state
+    local -a vers=() mods=() uniq_mods=()
+    ((${#KERNEL_INVENTORY_VERSIONS[@]} > 0)) && vers=("${KERNEL_INVENTORY_VERSIONS[@]:-}")
+    ((${#vers[@]} > 0)) || return 0
+    set +e
+    output="$(RUN_SELECTED_CHROOT_BOUND=15 run_selected_chroot /usr/bin/env \
+        HOME=/root LC_ALL=C \
+        PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+        akms status 2>&1)"
+    rc=$?
+    set -e
+    (( rc == 0 )) || return 0
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ -n "$line" ]] || continue
+        mod="${line%%:*}"
+        rest="${line#*:}"
+        kver="${rest%%:*}"
+        kver="${kver#"${kver%%[![:space:]]*}"}"
+        state="${rest#*:}"
+        state="${state#"${state%%[![:space:]]*}"}"
+        [[ -n "$mod" && -n "$kver" && -n "$state" ]] || continue
+        kernel_in_list "$kver" "${vers[@]:-}" || continue
+        kernel_in_list "$mod" "${mods[@]:-}" || mods+=("$mod")
+    done <<<"$output"
+    for mod in "${mods[@]:-}"; do
+        for kver in "${vers[@]:-}"; do
+            state="$(awk -F: -v m="$mod" -v k="$kver" '
+                $1 == m {
+                    kv = $2
+                    gsub(/^[[:space:]]+|[[:space:]]+$/, "", kv)
+                    if (kv == k) {
+                        st = $3
+                        gsub(/^[[:space:]]+|[[:space:]]+$/, "", st)
+                        print st
+                        exit
+                    }
+                }
+            ' <<<"$output" 2>/dev/null || true)"
+            if [[ "$state" == OK || "$state" == ok || "$state" == built ]]; then
+                KERNEL_MODULE_MATRIX+=("$kver|$mod:built")
+            elif [[ -n "$state" ]]; then
+                KERNEL_MODULE_MATRIX+=("$kver|$mod:failed-state-blocker")
+            else
+                KERNEL_MODULE_MATRIX+=("$kver|$mod:absent")
+            fi
+        done
+        if [[ "$KERNEL_REPO_LATEST_INSTALLABILITY" == not-installable:* ]]; then
+            KERNEL_MODULE_MATRIX+=("repo-latest|$mod:not-installable")
+        else
+            KERNEL_MODULE_MATRIX+=("repo-latest|$mod:unknown")
+        fi
+    done
+    return 0
+}
+
 # Interactive `kernels` repair session.  Derives the evidence-driven actions
 # from the cached `kernel` diagnostic baseline and presents them as a two-level
 # menu over the shared PROMPT/ANSWER channel: a kernel-selection prompt (each
@@ -71051,6 +72313,7 @@ kernel_interactive_menu()
     local -a global_labels=() global_stages=()
     local -a kern_versions=() kern_states=() kern_action_lists=()
     local -a kern_refusal_notes=()
+    local -a kern_held_notes=()
     local -a partial_versions=()
     local -a ka_labels=() ka_stages=()
     local any_actionable=false kactions k_menu kanswer kchoice total num_partials num_globals ann pv pi
@@ -71067,6 +72330,10 @@ kernel_interactive_menu()
         else
             # Post-mutation display: reflect the then-current target state.
             kernel_inventory_collect
+            # The kernel-manager hold state is LIVE state (apt-mark showhold /
+            # the versionlock list / pacman.conf): the re-collected inventory
+            # does not carry it, so probe it fresh for the re-displayed menu.
+            kernel_hold_state_probe || true
         fi
         global_labels=()
         global_stages=()
@@ -71074,6 +72341,7 @@ kernel_interactive_menu()
         kern_states=()
         kern_action_lists=()
         kern_refusal_notes=()
+        kern_held_notes=()
         partial_versions=()
         any_actionable=false
 
@@ -71157,6 +72425,43 @@ kernel_interactive_menu()
             esac
         fi
 
+        # The 0.2.35 kernel-manager hold actions (the D8 rings + the D3
+        # re-check offer).  Offered only from the hold evidence (the cached
+        # `Kernel hold backend:` line or the live probe — never a guess; an
+        # older baseline without the line fails closed with no offer).  The
+        # backend's honest refusal (apk) is annotated, never a fake action.
+        local hold_meta_targets="" hold_reason_suffix="" holds_block=""
+        hold_meta_targets="$(kernel_hold_target_packages meta 2>/dev/null || true)"
+        if [[ -n "$KERNEL_HOLD_UNSUPPORTED" ]]; then
+            holds_block+="kernel holds: unsupported ($KERNEL_HOLD_UNSUPPORTED)"$'\n'
+        elif [[ -n "$KERNEL_HOLD_BACKEND" && "$KERNEL_HOLD_BACKEND" != none ]]; then
+            if ((${#KERNEL_HELD[@]} > 0)); then
+                holds_block+="kernel holds: $(kernel_hold_pretty "${KERNEL_HELD[*]}") (backend ${KERNEL_HOLD_BACKEND})"$'\n'
+            fi
+            if [[ -n "$hold_meta_targets" ]] && ! kernel_hold_set_fully_held "$hold_meta_targets"; then
+                # The evidence-driven reason names the module + the bound when
+                # the positive incompatibility evidence proves the next
+                # upgrade would break the build (the F2 warning).
+                if [[ -n "$(dkms_incompat_repo_latest_warning "${KERNEL_REPO_LATEST:-}" 2>/dev/null || true)" ]]; then
+                    hold_reason_suffix=" — stops the breaking upgrade"
+                fi
+                global_labels+=("Hold the kernel upgrade chain ($(kernel_hold_pretty $hold_meta_targets))${hold_reason_suffix}")
+                global_stages+=("hold-meta")
+            fi
+            if ((${#KERNEL_HELD[@]} > 0)); then
+                global_labels+=("Release the kernel holds ($(kernel_hold_pretty "${KERNEL_HELD[*]}"))")
+                global_stages+=("release-holds")
+                # D3 (the self-clearing re-check offer): a hold exists AND the
+                # module-vs-kernel evidence flipped (no positive proof the next
+                # kernel breaks the build) — the release offer names the
+                # re-check.  Never an automatic clear.
+                if kernel_hold_recheck_evidence_flipped; then
+                    global_labels+=("Release the kernel holds + re-check (the module now supports the newer kernel)")
+                    global_stages+=("recheck-hold")
+                fi
+            fi
+        fi
+
         # Round 70 (the user's finding: "no option to roll back or install
         # prior kernel" — the consistent-inventory shortcut bypassed the menu
         # while the dkms-incompatibility evidence existed).  The cached
@@ -71180,16 +72485,20 @@ kernel_interactive_menu()
         local krefusal=""
         for ki in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
             kv="${KERNEL_INVENTORY_VERSIONS[$ki]}"
-            kactions="$(kernel_menu_action_keys "$kv")"
+            kactions="$(kernel_menu_action_keys "$kv" "$ki")"
             # Round 80 (the stuck re-prompt): the predicted cascade refusal
             # keeps the row listed (with the honest annotation) even when no
             # action remains — the reason stays visible, never a silent drop.
             krefusal="$(apt_kernel_remove_newest_refusal_reason "$kv" 2>/dev/null || true)"
-            [[ -n "$kactions" || -n "$krefusal" ]] || continue
+            # D4: a held kernel whose removal rows are suppressed stays
+            # listed with the honest held annotation (the round-80
+            # predicted-refusal pattern) — never a silent drop.
+            [[ -n "$kactions" || -n "$krefusal" || -n "$(kernel_hold_menu_state "$ki" 2>/dev/null || true)" ]] || continue
             kern_versions+=("$kv")
             kern_states+=("$(kernel_menu_state "$kv" "$ki")")
             kern_action_lists+=("$kactions")
             kern_refusal_notes+=("$krefusal")
+            kern_held_notes+=("$(kernel_hold_menu_state "$ki" 2>/dev/null || true)")
             any_actionable=true
         done
         # Incomplete (partial) kernels are surfaced in their own section.  A
@@ -71222,6 +72531,9 @@ kernel_interactive_menu()
         global_stages+=("verify-kernel")
 
         menu=""
+        # The kernel-manager holds block (the level-1 state section — the
+        # hold state + backend, or the honest unsupported note).
+        menu+="${holds_block:-}"
         # Concise level-1 diagnostic-state summary.  The old flat menu dumped
         # every removable kernel's full pkgs= list here, which base64-exceeded
         # the GUI's PROMPT payload bound at 3+ kernels.  The full per-kernel
@@ -71381,6 +72693,11 @@ kernel_interactive_menu()
                     # once, then return to the menu (never a dead selection).
                     if [[ -n "${kern_refusal_notes[$ki]}" ]]; then
                         helper_menu_prompt "Kernel $kv — removal refused:$'\n'$(kernel_remove_newest_refusal_words "${kern_refusal_notes[$ki]}")"$'\n'"0) Back" "$MENU_ANSWER_WINDOW_SECONDS" MENU >/dev/null 2>&1 || true
+                    elif [[ -n "${kern_held_notes[$ki]:-}" ]]; then
+                        # D4: a row listed only for its held state — the
+                        # removal is refused, the release row is the
+                        # resolution (never an automatic unhold).
+                        helper_menu_prompt "Kernel $kv — removal refused: this kernel's packages are held (${kern_held_notes[$ki]#held })."$'\n'"Release the hold through the kernel-manager release action first."$'\n'"0) Back" "$MENU_ANSWER_WINDOW_SECONDS" MENU >/dev/null 2>&1 || true
                     fi
                     continue
                 fi
@@ -71409,6 +72726,11 @@ kernel_interactive_menu()
                 if [[ -n "${kern_refusal_notes[$ki]}" ]]; then
                     k_menu+="$(kernel_remove_newest_refusal_words "${kern_refusal_notes[$ki]}")"$'\n'
                 fi
+                # D4: the held state rides the level-2 menu (the removal rows
+                # are suppressed; the reason stays visible).
+                if [[ -n "${kern_held_notes[$ki]:-}" ]]; then
+                    k_menu+="held kernel (${kern_held_notes[$ki]#held }) — removal is refused; use the release action to lift the hold"$'\n'
+                fi
                 k_menu+="0) Back"
                 while :; do
                     if ! helper_menu_prompt "$k_menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU || [[ -z "$HELPER_MENU_ANSWER" ]]; then
@@ -71425,7 +72747,27 @@ kernel_interactive_menu()
                         # per-kernel actions.  A decline is a per-action
                         # decline: the unchanged verdict is reported and the
                         # level-2 menu re-prompts (never a session abort).
-                        if ! kernel_menu_action_confirm "$choice" "$kv"; then
+                        # The 0.2.35 kernel-manager hold rows carry their own
+                        # D8 CONFIRM (the rings named distinctly).
+                        local hold_confirmed=0
+                        case "$choice" in
+                            hold-this)
+                                if kernel_hold_confirm hold versioned "$(kernel_hold_target_packages versioned 2>/dev/null || true)"; then
+                                    hold_confirmed=1
+                                fi
+                                ;;
+                            release-this)
+                                if kernel_hold_confirm unhold this "$(kernel_hold_kernel_pkgs "$ki")"; then
+                                    hold_confirmed=1
+                                fi
+                                ;;
+                            *)
+                                if kernel_menu_action_confirm "$choice" "$kv"; then
+                                    hold_confirmed=1
+                                fi
+                                ;;
+                        esac
+                        if (( hold_confirmed == 0 )); then
                             repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
                             continue
                         fi
@@ -71449,6 +72791,8 @@ kernel_interactive_menu()
                             install-prior-kernel) ( dkms_incompat_remedy_install_prior_kernel "$kv" "$KERNEL_STAGE_STATUS_KEY" ) || true ;;
                             prior-and-monitor) ( dkms_incompat_remedy_prior_and_monitor "$kv" "$KERNEL_STAGE_STATUS_KEY" ) || true ;;
                             switch-prior-boot-default) ( dkms_incompat_remedy_switch_prior_boot_default "$kv" "$KERNEL_STAGE_STATUS_KEY" ) || true ;;
+                            hold-this) ( kernel_hold_apply hold versioned ) || true ;;
+                            release-this) ( kernel_hold_apply unhold this "$(kernel_hold_kernel_pkgs "$ki")" ) || true ;;
                         esac
                         # The chosen sub-action may have mutated the target: drop
                         # the cached baseline so the next display re-collects
@@ -71474,6 +72818,7 @@ kernel_interactive_menu()
                                     # initrd is the second casualty of the same
                                     # root cause; the rebuild generates it).
                                     ( adaptive_initramfs_repair ) || true
+                                    interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
                                     ;;
                                 install-prior-kernel|prior-and-monitor)
                                     # Round 69 (Finding 3): the prior kernel was
@@ -71490,9 +72835,19 @@ kernel_interactive_menu()
                                     else
                                         ( adaptive_grub_stage ) || true
                                     fi
+                                    interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
+                                    ;;
+                                hold-this|release-this)
+                                    # D10 (the scoped-cache plan): the hold
+                                    # changes the package-selection state only
+                                    # — the `kernel package capabilities` set at
+                                    # the marker, never the kernels set.
+                                    interactive_menu_scoped_regen "kernel package capabilities"
+                                    ;;
+                                *)
+                                    interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
                                     ;;
                             esac
-                            interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
                         fi
                         break
                     fi
@@ -71571,8 +72926,20 @@ kernel_interactive_menu()
                 # and remove-orphaned-support (its own MENU gate) pass
                 # through.  A decline is a per-action decline: the
                 # unchanged verdict is reported and the level-1 menu
-                # re-prompts (never a session abort).
-                if ! kernel_menu_action_confirm "$choice" "" "${warning_lines:-}"; then
+                # re-prompts (never a session abort).  The 0.2.35
+                # kernel-manager hold actions carry their own D8 CONFIRM.
+                if [[ "$choice" == hold-meta || "$choice" == release-holds || "$choice" == recheck-hold ]]; then
+                    local hold_dir="" hold_ring="" hold_targets=""
+                    case "$choice" in
+                        hold-meta) hold_dir=hold; hold_ring=meta; hold_targets="$(kernel_hold_target_packages meta 2>/dev/null || true)" ;;
+                        release-holds) hold_dir=unhold; hold_ring=all; hold_targets="$(printf '%s ' "${KERNEL_HELD[@]:-}")" ;;
+                        recheck-hold) hold_dir=unhold; hold_ring=recheck; hold_targets="$(printf '%s ' "${KERNEL_HELD[@]:-}")" ;;
+                    esac
+                    if ! kernel_hold_confirm "$hold_dir" "$hold_ring" "${hold_targets% }"; then
+                        repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
+                        continue
+                    fi
+                elif ! kernel_menu_action_confirm "$choice" "" "${warning_lines:-}"; then
                     repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
                     continue
                 fi
@@ -71590,6 +72957,9 @@ kernel_interactive_menu()
                     remove-orphaned-support) ( kernel_orphaned_support_confirm && repair_kernel_remove_orphaned_support ) || true ;;
                     install-repo-latest) ( KERNEL_REPO_LATEST_PRE_CONFIRMED=1 repair_kernel_install_repo_latest ) || true ;;
                     verify-kernel) ( repair_kernel_verify ) || true ;;
+                    hold-meta) ( kernel_hold_apply hold meta ) || true ;;
+                    release-holds) ( kernel_hold_apply unhold all ) || true ;;
+                    recheck-hold) ( kernel_hold_apply unhold recheck ) || true ;;
                 esac
                 # The chosen sub-action may have mutated the target: drop the
                 # cached baseline so the next display re-collects fresh.
@@ -71600,9 +72970,18 @@ kernel_interactive_menu()
                 dispatched=1
                 # Round 211: the changed-action in-terminal scoped regen (the
                 # verify-kernel read-only action reports unchanged, so it never
-                # triggers the re-emit — the round-195 no-change rule).
+                # triggers the re-emit — the round-195 no-change rule).  The
+                # hold actions emit the D10 scoped set instead of the kernels
+                # set (the exact-row contract).
                 if kernel_status_history_changed; then
-                    interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
+                    case "$choice" in
+                        hold-meta|release-holds|recheck-hold)
+                            interactive_menu_scoped_regen "kernel package capabilities"
+                            ;;
+                        *)
+                            interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
+                            ;;
+                    esac
                 fi
                 continue
             fi
@@ -72883,6 +74262,12 @@ run_host_repair_modern()
             kernel-install-headers) repair_kernel_install_headers ;;
             kernel-reinstall) repair_kernel_reinstall ;;
             kernel-install-repo-latest) repair_kernel_install_repo_latest ;;
+            # The 0.2.35 kernel-manager verbs (the Kernels table's dispatch).
+            kernel-hold) repair_kernel_hold ;;
+            kernel-unhold) repair_kernel_unhold ;;
+            kernel-install-prior) repair_kernel_install_prior ;;
+            kernel-boot-prior) repair_kernel_boot_prior ;;
+            kernel-remove) repair_kernel_remove_verb ;;
             gpu) gpu_interactive_menu ;;
             input-devices) input_interactive_menu ;;
             network) network_interactive_menu ;;

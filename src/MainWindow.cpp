@@ -121,6 +121,7 @@ enum AppTab {
     SystemsTab = 0,
     DiagnosticsTab,
     BootEntriesTab,
+    KernelsTab,
     RepairTab,
     SnapshotsTab,
     ChrootShellTab,
@@ -3403,6 +3404,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "bootstack-grub2-identical", QT_TRANSLATE_NOOP("MainWindow", "initramfs and GRUB2 artifacts are byte-identical.") },
     { "bootstack-needs-initramfs-grub", QT_TRANSLATE_NOOP("MainWindow", "Requires available initramfs and GRUB repair prerequisites.") },
     { "no-initramfs-integration-path", QT_TRANSLATE_NOOP("MainWindow", "No Num Lock initramfs integration path is available for the detected initramfs backend.") },
+    { "prior-kernel-no-evidence", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 has no positive module-build incompatibility evidence, so the prior-kernel remedy does not apply; nothing was changed.") },
     { "cmdline-luks-mismatch", QT_TRANSLATE_NOOP("MainWindow", "Embedded cmdline does not reference the live LUKS UUID %1.") },
     { "cmdline-root-mismatch", QT_TRANSLATE_NOOP("MainWindow", "Embedded cmdline does not reference the live root UUID %1.") },
     { "cmdline-subvol-mismatch", QT_TRANSLATE_NOOP("MainWindow", "Embedded cmdline does not select the live Btrfs subvolume /%1.") },
@@ -3518,7 +3520,12 @@ const ReasonSpec kReasonSpecs[] = {
     { "insufficient-btrfs-space", QT_TRANSLATE_NOOP("MainWindow", "Less than 1 GiB of free Btrfs space is available.") },
     { "invalid-grubenv", QT_TRANSLATE_NOOP("MainWindow", "The grubenv file is missing or not a valid GRUB environment block.") },
     { "kernel-components-remain", QT_TRANSLATE_NOOP("MainWindow", "The running and newest kernels are intact, but incomplete or orphaned kernel components still need to be reinstalled or cleaned up.") },
+    { "kernel-held", QT_TRANSLATE_NOOP("MainWindow", "Kernel package %1 is held; its removal is refused. Release the hold in the Kernel manager first (a hold is never lifted automatically).") },
+    { "kernel-hold-already", QT_TRANSLATE_NOOP("MainWindow", "The kernel hold was already %1: the target state was proven present, so nothing was written.") },
+    { "kernel-hold-no-targets", QT_TRANSLATE_NOOP("MainWindow", "No kernel packages resolve for the requested hold/release target (%1); nothing was changed.") },
+    { "kernel-hold-unsupported", QT_TRANSLATE_NOOP("MainWindow", "The hold/release is not supported on this scope: %1. Nothing was changed.") },
     { "kernel-incomplete-no-initramfs", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 is installed but incomplete: the matching initramfs is missing. Run the Initramfs repair to generate it.") },
+    { "kernel-not-installed", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 is not installed in the selected scope; nothing was changed.") },
     { "kernel-removal-no-changes", QT_TRANSLATE_NOOP("MainWindow", "The simulated kernel-removal transaction proposed no package changes.") },
     { "kernel-verified", QT_TRANSLATE_NOOP("MainWindow", "The current kernel is intact; no removable, incomplete or orphaned kernel components were found.") },
     { "kernels-aborted", QT_TRANSLATE_NOOP("MainWindow", "The kernel repair was cancelled; no changes were made.") },
@@ -4345,6 +4352,14 @@ const MsgSpec kMsgSpecs[] = {
     { "initramfs-zcat-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: initramfs %1 verified by zcat/cpio listing") },
     { "initrd-missing", QT_TRANSLATE_NOOP("MainWindow", "KNOWN ISSUE: initrd.img-%1 is missing; creating it instead of attempting an update.") },
     { "kernel-cleanup-plan", QT_TRANSLATE_NOOP("MainWindow", "Kernel cleanup plan: removing %1 versioned kernel package(s): %2") },
+    { "kernel-held-removal-refused", QT_TRANSLATE_NOOP("MainWindow", "Kernel removal refused: %1 is held (release the hold first).") },
+    { "kernel-hold-aptmark", QT_TRANSLATE_NOOP("MainWindow", "Applying the kernel %1 through apt-mark (the guarded package-selection pin)") },
+    { "kernel-hold-backend-refused", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 is not supported on this scope's hold backend (%2); nothing was changed.") },
+    { "kernel-hold-config-edit-failed", QT_TRANSLATE_NOOP("MainWindow", "The guarded %1 configuration edit failed; the original file was left in place.") },
+    { "kernel-hold-readback-failed", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 write could not be verified by read-back; the original state was restored.") },
+    { "kernel-hold-unsupported", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 is not supported on this scope: %2") },
+    { "kernel-hold-versionlock", QT_TRANSLATE_NOOP("MainWindow", "Applying the kernel %1 through dnf5 versionlock") },
+    { "kernel-hold-write-failed", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 write failed; nothing was changed.") },
     { "kernel-headers-install", QT_TRANSLATE_NOOP("MainWindow", "Installing the missing headers for the newest kernel: %1") },
     { "kernel-install-repo-latest", QT_TRANSLATE_NOOP("MainWindow", "Installing the repository-latest kernel image: %1") },
     { "kernel-orphaned-plan", QT_TRANSLATE_NOOP("MainWindow", "Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.") },
@@ -9265,6 +9280,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_systemsPage = buildSystemsPage();
     m_diagnosticsPage = buildDiagnosticsPage();
     m_bootEntriesPage = buildBootEntriesPage();
+    m_kernelsPage = buildKernelsPage();
     m_repairPage = buildRepairPage();
     m_snapshotsPage = buildSnapshotsPage();
     m_chrootShellPage = buildChrootShellPage();
@@ -9274,6 +9290,7 @@ MainWindow::MainWindow(QWidget *parent)
     m_tabs->addTab(m_systemsPage, themedIcon(QStringLiteral("drive-harddisk")), tr("Systems"));
     m_tabs->addTab(m_diagnosticsPage, themedIcon(QStringLiteral("tools-report-bug")), tr("Diagnostics"));
     m_tabs->addTab(m_bootEntriesPage, themedIcon(QStringLiteral("view-list-details")), tr("EFI boot entries"));
+    m_tabs->addTab(m_kernelsPage, themedIcon(QStringLiteral("application-x-executable")), tr("Kernels"));
     m_tabs->addTab(m_repairPage, themedIcon(QStringLiteral("tools-wizard")), tr("Repair", "tab noun"));
     m_tabs->addTab(m_snapshotsPage, themedIcon(QStringLiteral("document-revert")), tr("Snapshots"));
     m_tabs->addTab(m_chrootShellPage, themedIcon(QStringLiteral("utilities-terminal")), tr("Chroot Shell"));
@@ -9286,6 +9303,7 @@ MainWindow::MainWindow(QWidget *parent)
         tr("Select and inspect the protected host and repair targets."),
         tr("Run read-only diagnostics for the current scope."),
         tr("Manage UEFI firmware boot entries and view the boot menu."),
+        tr("Manage installed kernels: holds, the module-build state, removals and cleanup."),
         tr("Run guarded repair tools and the Full Repair plan."),
         tr("Inspect and roll back Btrfs root snapshots."),
         tr("Execute a command inside the selected repair system as root."),
@@ -18085,6 +18103,12 @@ bool MainWindow::safeHelperArgument(const QStringList &arguments, int index, QSt
                                                  QStringLiteral("--input-baseline"),
                                                  QStringLiteral("--network-baseline"),
                                                  QStringLiteral("--evidence"),
+                                                 // The 0.2.35 kernel-manager verb selectors
+                                                 // (the Kernels table's dispatch): the hold
+                                                 // ring and the per-kernel target version.
+                                                 QStringLiteral("--hold-ring"),
+                                                 QStringLiteral("--unhold-ring"),
+                                                 QStringLiteral("--kernel"),
                                                   // Opt-in compound read-only boot inventory.
                                                   QStringLiteral("--include-grub"),
                                                   // F5 (D4): the snapshot verbs' scope routing flag —
@@ -23574,6 +23598,9 @@ bool MainWindow::logicalTabPresent(int logicalIndex) const{
     if (logicalIndex == BootEntriesTab) {
         return bootEntriesTabVisible();
     }
+    if (logicalIndex == KernelsTab) {
+        return kernelsTabVisible();
+    }
     if (logicalIndex == SnapshotsTab) {
         return snapshotsTabVisible();
     }
@@ -23618,6 +23645,7 @@ void MainWindow::showLogicalTab(int logicalIndex)
         case SystemsTab: page = m_systemsPage; break;
         case DiagnosticsTab: page = m_diagnosticsPage; break;
         case BootEntriesTab: page = m_bootEntriesPage; break;
+        case KernelsTab: page = m_kernelsPage; break;
         case RepairTab: page = m_repairPage; break;
         case SnapshotsTab: page = m_snapshotsPage; break;
         case ChrootShellTab: page = m_chrootShellPage; break;
@@ -23646,6 +23674,12 @@ void MainWindow::updateTabVisibility()
     applyTabVisibility(BootEntriesTab, bootEntriesTabVisible(), m_bootEntriesPage,
                        QStringLiteral("view-list-details"), tr("EFI boot entries"),
                        tr("Manage UEFI firmware boot entries and view the boot menu."));
+    // The Kernels tab (the 0.2.35 dedicated kernel-manager table): visible
+    // only when the cached kernel section carries the D9 manager evidence
+    // (fail closed — an older baseline never guesses a manager surface).
+    applyTabVisibility(KernelsTab, kernelsTabVisible(), m_kernelsPage,
+                       QStringLiteral("application-x-executable"), tr("Kernels"),
+                       tr("Manage installed kernels: holds, the module-build state, removals and cleanup."));
     applyTabVisibility(SnapshotsTab, snapshotsTabVisible(), m_snapshotsPage,
                        QStringLiteral("document-revert"), tr("Snapshots"),
                        tr("Inspect and roll back Btrfs root snapshots."));
@@ -23654,6 +23688,10 @@ void MainWindow::updateTabVisibility()
     if (!currentPage || m_tabs->indexOf(currentPage) < 0) {
         showLogicalTab(SystemsTab);
     }
+    // The Kernels table re-renders from the active scope's cached kernel
+    // section whenever the tab visibility pass runs (the same hook the
+    // capabilities table uses).
+    refreshKernelManagerTable();
 }
 
 void MainWindow::rollbackHostSnapshot(const QString &snapshotId)
@@ -28067,6 +28105,38 @@ void MainWindow::refreshCapabilities()
         m_capabilityTable->setItem(0, 5, readOnlyItem(placeholderNote));
     } else {
         m_capabilityTable->setRowCount(capabilities.size());
+        // D1 (plan-kernel-manager §4.3): the one-line hold state on the
+        // module-build capability row — derived from the cached kernel
+        // section's D9 hold lines (the same single source the Kernels table
+        // consumes; never a side store).
+        QString kernelHoldNote;
+        {
+            const QString kernelSection = hostScope
+                ? m_hostDiagnosticCache.value(QStringLiteral("kernel"))
+                : m_targetDiagnosticCache.value(QStringLiteral("kernel"));
+            QString holdBackend;
+            QString held;
+            QString unsupported;
+            for (const QString &rawLine : kernelSection.split(QLatin1Char('\n'))) {
+                const QString line = rawLine.trimmed();
+                if (line.startsWith(QStringLiteral("Kernel hold backend:"))) {
+                    holdBackend = line.mid(20).trimmed();
+                } else if (line.startsWith(QStringLiteral("Kernel hold: unsupported ("))) {
+                    unsupported = line.mid(26).chopped(1).trimmed();
+                } else if (line.startsWith(QStringLiteral("Kernel held:"))) {
+                    held = line.mid(12).trimmed();
+                }
+            }
+            if (!holdBackend.isEmpty()) {
+                if (!unsupported.isEmpty()) {
+                    kernelHoldNote = tr("Kernel holds: unsupported (%1).").arg(unsupported);
+                } else if (held.isEmpty() || held == QStringLiteral("none")) {
+                    kernelHoldNote = tr("Kernel holds: none.");
+                } else {
+                    kernelHoldNote = tr("Kernel holds: %1.").arg(held);
+                }
+            }
+        }
         for (int row = 0; row < capabilities.size(); ++row) {
             const Capability &capability = capabilities.at(row);
 
@@ -28165,7 +28235,19 @@ void MainWindow::refreshCapabilities()
             m_capabilityTable->setItem(row, 2, readOnlyItem(capability.scope));
             m_capabilityTable->setItem(row, 3, readOnlyItem(capabilityStatusText(capability)));
             m_capabilityTable->setItem(row, 4, readOnlyItem(capability.packageName));
-            m_capabilityTable->setItem(row, 5, readOnlyItem(capability.note));
+            // D1: the hold state appends to the module-build row's Notes cell
+            // (the row's command names the detected build system).
+            if (!kernelHoldNote.isEmpty()
+                && (capability.command == QStringLiteral("dkms")
+                    || capability.command == QStringLiteral("akmods")
+                    || capability.command == QStringLiteral("akms"))) {
+                const QString note = capability.note.trimmed().isEmpty()
+                    ? kernelHoldNote
+                    : capability.note.trimmed() + QLatin1Char(' ') + kernelHoldNote;
+                m_capabilityTable->setItem(row, 5, readOnlyItem(note));
+            } else {
+                m_capabilityTable->setItem(row, 5, readOnlyItem(capability.note));
+            }
             if (!capability.available) {
                 for (int column = 0; column < m_capabilityTable->columnCount(); ++column) {
                     QTableWidgetItem *item = m_capabilityTable->item(row, column);
@@ -30834,11 +30916,15 @@ QStringList MainWindow::cancelledRepairAffectedSectionsForArguments(const QStrin
             // --baseline, --gpu-baseline, --input-baseline and
             // --network-baseline carry the serialized diagnostic section as
             // their next argument; --evidence carries a section key and a
-            // base64 payload.  None of those payloads is a repair stage.
+            // base64 payload; --kernel, --hold-ring and --unhold-ring carry
+            // their value.  None of those payloads is a repair stage.
             if (argument == QStringLiteral("--baseline")
                 || argument == QStringLiteral("--gpu-baseline")
                 || argument == QStringLiteral("--input-baseline")
-                || argument == QStringLiteral("--network-baseline")) {
+                || argument == QStringLiteral("--network-baseline")
+                || argument == QStringLiteral("--kernel")
+                || argument == QStringLiteral("--hold-ring")
+                || argument == QStringLiteral("--unhold-ring")) {
                 skipNextCount = 1;
                 continue;
             }
@@ -30895,6 +30981,17 @@ QString MainWindow::repairToolKeyForStage(const QString &stage)
         {QStringLiteral("kernel-install-headers"), QStringLiteral("kernels")},
         {QStringLiteral("kernel-reinstall"), QStringLiteral("kernels")},
         {QStringLiteral("kernel-install-repo-latest"), QStringLiteral("kernels")},
+        // D10 (plan-kernel-manager §6): the kernel-manager hold verbs map to
+        // their EXACT map rows (kernel package capabilities) — the
+        // requested-key completion path resolves the scoped set, never the
+        // kernels set (see the normalization guard below).
+        {QStringLiteral("kernel-hold"), QStringLiteral("kernels:hold")},
+        {QStringLiteral("kernel-unhold"), QStringLiteral("kernels:unhold")},
+        // The per-kernel install/remove/boot verbs fold onto the kernels
+        // set (a kernel install/removal changes the boot state).
+        {QStringLiteral("kernel-install-prior"), QStringLiteral("kernels")},
+        {QStringLiteral("kernel-boot-prior"), QStringLiteral("kernels")},
+        {QStringLiteral("kernel-remove"), QStringLiteral("kernels")},
         // Round 213 (the interactive-repair alignment — the named deviation
         // CLOSED): the GPU session's one-boot nomodeset action belongs to
         // the gpu sub-action family (the map's own note), so it folds onto
@@ -30908,8 +31005,13 @@ QString MainWindow::repairToolKeyForStage(const QString &stage)
     };
     QString result = stageToTool.value(stage, stage);
     // The helper reports each kernel sub-action as `kernels:<step>`; normalize
-    // the change-status key to the same capability key.
-    if (result.startsWith(QStringLiteral("kernels:"))) {
+    // the change-status key to the same capability key.  The kernel-manager
+    // hold keys (kernels:hold / kernels:unhold) are the D10 EXACT map rows —
+    // they stay un-normalized so the completion resolves the scoped
+    // `kernel package capabilities` set (never the kernels set).
+    if (result.startsWith(QStringLiteral("kernels:"))
+        && result != QStringLiteral("kernels:hold")
+        && result != QStringLiteral("kernels:unhold")) {
         result = QStringLiteral("kernels");
     }
     // Round 213: the GPU session's sub-actions report `gpu:<step>`; fold
@@ -39170,6 +39272,707 @@ void MainWindow::runKernelRepairSession()
     runRepairHelper(tr("Kernel repair"), arguments, LogEntryKind::Repair, QStringLiteral("kernels"));
 }
 
+// ============================================================================
+// The kernel manager (the 0.2.35 dedicated Kernels table — the D1 surface).
+// The graphical layer over the kernel walk-through: the per-kernel rows
+// (installed state + hold state + the module-build availability cells + the
+// repository-latest would-build pseudo-row) and the three actions
+// (install-older / boot-into / hold-release) plus the removal + cleanup
+// actions wired from the kernel-repair machinery.  Every cell derives from
+// the CACHED kernel diagnostic section (the single source of truth) — the
+// surface fails closed without the D9 evidence lines (an older baseline
+// never guesses a manager view).
+// ============================================================================
+
+// Whether the active scope's cached kernel section carries the D9 manager
+// evidence (the `Kernel hold backend:` line) — the fail-closed gate for the
+// Kernels tab.
+bool MainWindow::kernelsTabVisible() const
+{
+    if (!m_hostMaintenanceMode
+        && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
+        return false;
+    }
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString section = cache.value(QStringLiteral("kernel"));
+    return section.contains(QStringLiteral("Kernel hold backend:"));
+}
+
+// The human-readable gate reason when the manager surface cannot render
+// (empty when the evidence is present).
+QString MainWindow::kernelManagerGateReason() const
+{
+    if (!m_hostMaintenanceMode
+        && m_targetDiagnosticCacheIdentity != currentTargetDiagnosticCacheIdentity()) {
+        return tr("Select and commit a repair target, then run its diagnostics.");
+    }
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString section = cache.value(QStringLiteral("kernel"));
+    if (section.trimmed().isEmpty()) {
+        return tr("Run the kernel diagnostic for the current scope first.");
+    }
+    if (!section.contains(QStringLiteral("Kernel hold backend:"))) {
+        return tr("The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.");
+    }
+    return QString();
+}
+
+// The localized display text of one module-build matrix state token.
+static QString kernelManagerMatrixCellText(const QString &state)
+{
+    if (state == QStringLiteral("built")) {
+        return QCoreApplication::translate("MainWindow", "built");
+    }
+    if (state == QStringLiteral("absent")) {
+        return QCoreApplication::translate("MainWindow", "not built");
+    }
+    if (state == QStringLiteral("failed-state-blocker")) {
+        return QCoreApplication::translate("MainWindow", "failed (state blocker)");
+    }
+    if (state.startsWith(QStringLiteral("failed-genuine-incompatibility"))) {
+        const int boundPos = state.indexOf(QStringLiteral("bound="));
+        if (boundPos >= 0) {
+            return QCoreApplication::translate("MainWindow", "failed (incompatible; ceiling %1)")
+                .arg(state.mid(boundPos + 6));
+        }
+        return QCoreApplication::translate("MainWindow", "failed (incompatible)");
+    }
+    if (state == QStringLiteral("not-installable")) {
+        return QCoreApplication::translate("MainWindow", "not installable");
+    }
+    if (state == QStringLiteral("not-available")) {
+        return QCoreApplication::translate("MainWindow", "not available");
+    }
+    if (state == QStringLiteral("would-build")) {
+        return QCoreApplication::translate("MainWindow", "would build");
+    }
+    if (state == QStringLiteral("would-fail")) {
+        return QCoreApplication::translate("MainWindow", "would fail");
+    }
+    if (state == QStringLiteral("unknown")) {
+        return QCoreApplication::translate("MainWindow", "unknown");
+    }
+    return state;
+}
+
+QWidget *MainWindow::buildKernelsPage()
+{
+    auto *page = new QWidget;
+    auto *outerLayout = new QVBoxLayout(page);
+    outerLayout->setContentsMargins(8, 8, 8, 8);
+
+    // The window-shrinking contract (§2.1): the page content lives in a
+    // scroll area with the internal VERTICAL scrollbar (as-needed, never a
+    // window-minimum change) and the horizontal bar off; the wide matrix
+    // table scrolls horizontally inside ITS own viewport, never the page.
+    auto *scroll = new QScrollArea;
+    scroll->setWidgetResizable(true);
+    scroll->setFrameShape(QFrame::NoFrame);
+    scroll->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
+    scroll->setVerticalScrollBarPolicy(Qt::ScrollBarAsNeeded);
+    outerLayout->addWidget(scroll);
+
+    auto *content = new QWidget;
+    scroll->setWidget(content);
+    // Pin the inner frame to the viewport width (the Repair-page pattern):
+    // the wide matrix table shrinks inside ITS OWN viewport and scrolls
+    // horizontally there — the page itself never grows a horizontal range.
+    content->setMinimumWidth(0);
+    content->setSizePolicy(QSizePolicy::Ignored, QSizePolicy::Preferred);
+    auto *layout = new QVBoxLayout(content);
+    layout->setContentsMargins(0, 0, 6, 0);
+    layout->setSpacing(8);
+
+    // Responsive title row (the Diagnostics/File Copy/boot-entries pattern):
+    // title + help share the first row; the scope label reflows to a second
+    // right-aligned row on narrow widths (ResponsiveHeaderReflow).
+    auto *heading = new QGridLayout;
+    heading->setContentsMargins(0, 0, 0, 0);
+    QLabel *kernelsHeading = sectionTitle(tr("Kernel manager"));
+    heading->addWidget(kernelsHeading, 0, 0);
+    QToolButton *kernelsHelp = contextHelpButton(page, tr("Kernel manager"),
+        tr("Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n"
+           "\n"
+           "Actions:\n"
+           "• Install older kernel — install the prior compatible repository kernel for a kernel whose module build is provably incompatible, and boot it next (the round-72 remedy).\n"
+           "• Boot into it next reboot — switch the next-boot default to an installed older kernel.\n"
+           "• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n"
+           "• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n"
+           "• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n"
+           "\n"
+           "Hold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation."));
+    heading->addWidget(kernelsHelp, 0, 1);
+    m_kernelManagerScopeLabel = new WrappedScopeLabel(tr("Target: none selected"));
+    heading->addWidget(m_kernelManagerScopeLabel, 0, 2, Qt::AlignRight | Qt::AlignVCenter);
+    heading->setColumnStretch(2, 1);
+    layout->addLayout(heading);
+    new ResponsiveHeaderReflow(content, layout, heading, kernelsHeading,
+                               kernelsHelp, m_kernelManagerScopeLabel, {});
+
+    m_kernelManagerStatusLabel = new QLabel;
+    m_kernelManagerStatusLabel->setWordWrap(true);
+    m_kernelManagerStatusLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_kernelManagerStatusLabel->setAccessibleName(tr("Kernel manager status"));
+    layout->addWidget(m_kernelManagerStatusLabel);
+
+    m_kernelManagerTable = new QTableWidget(0, 3);
+    m_kernelManagerTable->setObjectName(QStringLiteral("kernelManagerTable"));
+    m_kernelManagerTable->setAccessibleName(tr("Kernel manager table"));
+    m_kernelManagerTable->setHorizontalHeaderLabels({
+        tr("Kernel"), tr("State"), tr("Hold")
+    });
+    m_kernelManagerTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    m_kernelManagerTable->setAlternatingRowColors(true);
+    m_kernelManagerTable->setSelectionBehavior(QAbstractItemView::SelectRows);
+    m_kernelManagerTable->setSelectionMode(QAbstractItemView::SingleSelection);
+    m_kernelManagerTable->setWordWrap(true);
+    m_kernelManagerTable->setTextElideMode(Qt::ElideRight);
+    m_kernelManagerTable->setFrameShape(QFrame::StyledPanel);
+    m_kernelManagerTable->setFrameShadow(QFrame::Plain);
+    installCopyAction(m_kernelManagerTable);
+    // A sensible floor (a few rows visible at the minimum window height; the
+    // page scrolls below it) — the capability table's floor pattern.  The
+    // zero minimum width lets the table shrink to the pinned content width
+    // (its own horizontal viewport scrolls, never the page).
+    const QFontMetrics kernelRowMetrics(m_kernelManagerTable->font());
+    m_kernelManagerTable->setMinimumHeight(4 * (kernelRowMetrics.lineSpacing() + 10));
+    m_kernelManagerTable->setMinimumWidth(0);
+    QHeaderView *kernelHeader = m_kernelManagerTable->horizontalHeader();
+    kernelHeader->setSectionResizeMode(0, QHeaderView::Interactive);
+    kernelHeader->setSectionResizeMode(1, QHeaderView::Interactive);
+    kernelHeader->setSectionResizeMode(2, QHeaderView::Interactive);
+    kernelHeader->setStretchLastSection(true);
+    kernelHeader->setMinimumSectionSize(64);
+    kernelHeader->resizeSection(0, qMax(150, kernelRowMetrics.horizontalAdvance(tr("Kernel")) + 24));
+    layout->addWidget(m_kernelManagerTable, 1);
+
+    // The global actions (the meta-chain hold, the release, the cleanups).
+    auto *globalRow = new QHBoxLayout;
+    globalRow->setSpacing(8);
+    m_kernelHoldChainButton = new ElidedPushButton(tr("Hold the kernel upgrade chain"));
+    m_kernelReleaseHoldsButton = new ElidedPushButton(tr("Release the kernel holds"));
+    m_kernelCleanupHeadersButton = new ElidedPushButton(tr("Remove orphaned headers"));
+    m_kernelCleanupKernelsButton = new ElidedPushButton(tr("Remove orphaned kernel components"));
+    m_kernelCleanupSupportButton = new ElidedPushButton(tr("Remove orphaned build support"));
+    for (QPushButton *button : {m_kernelHoldChainButton, m_kernelReleaseHoldsButton,
+                                m_kernelCleanupHeadersButton, m_kernelCleanupKernelsButton,
+                                m_kernelCleanupSupportButton}) {
+        makeButtonShrinkable(button);
+        globalRow->addWidget(button);
+    }
+    globalRow->addStretch(1);
+    layout->addLayout(globalRow);
+
+    // The selection-scoped per-kernel actions.
+    auto *selectionRow = new QHBoxLayout;
+    selectionRow->setSpacing(8);
+    m_kernelInstallOlderButton = new ElidedPushButton(tr("Install older kernel"));
+    m_kernelBootIntoButton = new ElidedPushButton(tr("Boot into it next reboot"));
+    m_kernelHoldButton = new ElidedPushButton(tr("Hold kernel"));
+    m_kernelReleaseButton = new ElidedPushButton(tr("Release kernel hold"));
+    m_kernelRemoveButton = new ElidedPushButton(tr("Remove kernel"));
+    for (QPushButton *button : {m_kernelInstallOlderButton, m_kernelBootIntoButton,
+                                m_kernelHoldButton, m_kernelReleaseButton,
+                                m_kernelRemoveButton}) {
+        makeButtonShrinkable(button);
+        selectionRow->addWidget(button);
+    }
+    selectionRow->addStretch(1);
+    layout->addLayout(selectionRow);
+
+    m_kernelHoldChainButton->setAccessibleName(tr("Hold the kernel upgrade chain"));
+    m_kernelReleaseHoldsButton->setAccessibleName(tr("Release the kernel holds"));
+    m_kernelCleanupHeadersButton->setAccessibleName(tr("Remove orphaned headers"));
+    m_kernelCleanupKernelsButton->setAccessibleName(tr("Remove orphaned kernel components"));
+    m_kernelCleanupSupportButton->setAccessibleName(tr("Remove orphaned build support"));
+    m_kernelInstallOlderButton->setAccessibleName(tr("Install older kernel"));
+    m_kernelBootIntoButton->setAccessibleName(tr("Boot into it next reboot"));
+    m_kernelHoldButton->setAccessibleName(tr("Hold kernel"));
+    m_kernelReleaseButton->setAccessibleName(tr("Release kernel hold"));
+    m_kernelRemoveButton->setAccessibleName(tr("Remove kernel"));
+
+    connect(m_kernelHoldChainButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-hold"), QString());
+    });
+    connect(m_kernelReleaseHoldsButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-unhold"), QString());
+    });
+    connect(m_kernelCleanupHeadersButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-headers"), QString());
+    });
+    connect(m_kernelCleanupKernelsButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-kernels"), QString());
+    });
+    connect(m_kernelCleanupSupportButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-support"), QString());
+    });
+    connect(m_kernelInstallOlderButton, &QPushButton::clicked, this, [this] {
+        const QString version = m_kernelManagerTable->currentRow() >= 0
+            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
+            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
+            : QString();
+        if (!version.isEmpty()) {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-install-prior"), version);
+        }
+    });
+    connect(m_kernelBootIntoButton, &QPushButton::clicked, this, [this] {
+        const QString version = m_kernelManagerTable->currentRow() >= 0
+            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
+            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
+            : QString();
+        if (!version.isEmpty()) {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-boot-prior"), version);
+        }
+    });
+    connect(m_kernelHoldButton, &QPushButton::clicked, this, [this] {
+        const QString version = m_kernelManagerTable->currentRow() >= 0
+            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
+            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
+            : QString();
+        if (!version.isEmpty()) {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-hold"), version);
+        }
+    });
+    connect(m_kernelReleaseButton, &QPushButton::clicked, this, [this] {
+        const QString version = m_kernelManagerTable->currentRow() >= 0
+            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
+            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
+            : QString();
+        if (!version.isEmpty()) {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-unhold"), version);
+        }
+    });
+    connect(m_kernelRemoveButton, &QPushButton::clicked, this, [this] {
+        const QString version = m_kernelManagerTable->currentRow() >= 0
+            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
+            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
+            : QString();
+        if (!version.isEmpty()) {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-remove"), version);
+        }
+    });
+    connect(m_kernelManagerTable, &QTableWidget::itemSelectionChanged,
+            this, &MainWindow::updateKernelManagerActions);
+
+    updateKernelManagerActions();
+    return page;
+}
+
+// Re-render the table + the action gating from the cached kernel section
+// (the fail-closed single source of truth).
+void MainWindow::refreshKernelManagerTable()
+{
+    if (!m_kernelManagerTable) {
+        return;
+    }
+    const QString scopeKey = m_hostMaintenanceMode
+        ? QStringLiteral("host")
+        : QStringLiteral("target:") + currentTargetDiagnosticCacheIdentity();
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QString section = cache.value(QStringLiteral("kernel"));
+    const QString gateReason = kernelManagerGateReason();
+    m_kernelManagerRows.clear();
+    m_kernelManagerModules.clear();
+    m_kernelManagerMatrixCells.clear();
+    m_kernelManagerHoldBackend.clear();
+    m_kernelManagerHoldUnsupported.clear();
+    m_kernelManagerHeldPackages.clear();
+    m_kernelManagerMetas.clear();
+    m_kernelManagerOrphanedHeaders.clear();
+    m_kernelManagerOrphanedKernels.clear();
+    m_kernelManagerOrphanedSupport.clear();
+    m_kernelManagerAnyIncompat = false;
+    m_kernelManagerTable->clearContents();
+    m_kernelManagerTable->setRowCount(0);
+    if (m_kernelManagerScopeLabel) {
+        m_kernelManagerScopeLabel->setText(m_hostMaintenanceMode
+            ? tr("Scope: running host")
+            : tr("Target: %1").arg(m_previewTargetPath.isEmpty() ? tr("none selected") : m_previewTargetPath));
+    }
+    if (!gateReason.isEmpty()) {
+        if (m_kernelManagerStatusLabel) {
+            m_kernelManagerStatusLabel->setText(gateReason);
+        }
+        updateKernelManagerActions();
+        return;
+    }
+    if (m_kernelManagerStatusLabel) {
+        m_kernelManagerStatusLabel->clear();
+    }
+    m_kernelManagerScopeKey = scopeKey;
+
+    // ---- parse the cached kernel section -------------------------------
+    QString running;
+    QString latest;
+    QString repoLatest;
+    QStringList removable;
+    QStringList stale;
+    QStringList broken;
+    QStringList incomplete;
+    QStringList orphanedKernels;
+    QStringList orphanedHeaders;
+    QStringList orphanedSupport;
+    QStringList missingHeaders;
+    QStringList incompatKernels;
+    QStringList installedOrder;               // the `Kernel installed:` line order
+    QHash<QString, QStringList> installedPackages; // version -> packages
+    QHash<QString, QString> installedSizes;        // version -> "size="
+    const auto starts = [](const QString &line, const char *prefix) {
+        return line.startsWith(QLatin1String(prefix));
+    };
+    for (const QString &rawLine : section.split(QLatin1Char('\n'))) {
+        const QString line = rawLine.trimmed();
+        if (starts(line, "Kernel running:")) {
+            running = line.mid(15).trimmed();
+        } else if (starts(line, "Kernel latest:")) {
+            latest = line.mid(14).trimmed();
+        } else if (starts(line, "Kernel repository latest:")) {
+            const QString value = line.mid(25).trimmed();
+            if (!value.isEmpty() && value != QStringLiteral("unavailable")) {
+                repoLatest = value;
+            }
+        } else if (starts(line, "Kernel hold backend:")) {
+            m_kernelManagerHoldBackend = line.mid(20).trimmed();
+        } else if (starts(line, "Kernel hold: unsupported (")) {
+            m_kernelManagerHoldUnsupported = line.mid(26).chopped(1).trimmed();
+        } else if (starts(line, "Kernel held:")) {
+            const QString value = line.mid(12).trimmed();
+            if (!value.isEmpty() && value != QStringLiteral("none")) {
+                m_kernelManagerHeldPackages = value.split(QRegularExpression(QStringLiteral("\\s+")),
+                                                          Qt::SkipEmptyParts);
+            }
+        } else if (starts(line, "Kernel protected:")) {
+            const QString rest = line.mid(17).trimmed();
+            if (rest.endsWith(QStringLiteral("role=metapackage"))) {
+                const QString meta = rest.section(QLatin1Char(' '), 0, 0);
+                if (!meta.isEmpty() && !m_kernelManagerMetas.contains(meta)) {
+                    m_kernelManagerMetas.append(meta);
+                }
+            }
+        } else if (starts(line, "Kernel orphaned headers:")) {
+            m_kernelManagerOrphanedHeaders.append(line.mid(24).trimmed());
+        } else if (starts(line, "Kernel orphaned kernel:")) {
+            m_kernelManagerOrphanedKernels.append(line.mid(23).trimmed());
+        } else if (starts(line, "Kernel orphaned build support:")) {
+            m_kernelManagerOrphanedSupport.append(line.mid(30).trimmed());
+        } else if (starts(line, "Kernel module build matrix:")) {
+            const QString payload = line.mid(27).trimmed();
+            const int bar = payload.indexOf(QLatin1Char('|'));
+            const int colon = payload.indexOf(QLatin1Char(':'));
+            if (bar > 0 && colon > bar) {
+                const QString cellVersion = payload.left(bar);
+                const QString module = payload.mid(bar + 1, colon - bar - 1);
+                const QString state = payload.mid(colon + 1);
+                if (!m_kernelManagerModules.contains(module)) {
+                    m_kernelManagerModules.append(module);
+                }
+                m_kernelManagerMatrixCells.insert(cellVersion + QChar(0x1f) + module, state);
+            }
+        } else if (starts(line, "Kernel installed:")) {
+            const QString rest = line.mid(17).trimmed();
+            const QString version = rest.section(QLatin1Char(' '), 0, 0);
+            if (!installedPackages.contains(version)) {
+                installedOrder.append(version);
+            }
+            const int pkgsPos = rest.indexOf(QStringLiteral("pkgs="));
+            if (pkgsPos >= 0) {
+                installedPackages.insert(version,
+                    rest.mid(pkgsPos + 5).section(QLatin1Char(' '), 0, 0).split(QLatin1Char(',')));
+            }
+            const int sizePos = rest.indexOf(QStringLiteral("size="));
+            if (sizePos >= 0) {
+                installedSizes.insert(version, rest.mid(sizePos + 5).section(QLatin1Char(' '), 0, 0));
+            }
+        } else if (starts(line, "Kernel removable:")) {
+            const QString value = line.mid(17).trimmed();
+            if (!value.isEmpty() && value != QStringLiteral("none")) {
+                removable.append(value.section(QLatin1Char(' '), 0, 0));
+            }
+        } else if (starts(line, "Kernel stale:")) {
+            stale.append(line.mid(13).trimmed());
+        } else if (starts(line, "Kernel broken:")) {
+            broken.append(line.mid(14).trimmed().section(QLatin1Char(' '), 0, 0));
+        } else if (starts(line, "Kernel incomplete:")) {
+            incomplete.append(line.mid(18).trimmed());
+        } else if (starts(line, "Kernel orphaned kernel:")) {
+            orphanedKernels.append(line.mid(23).trimmed());
+        } else if (starts(line, "Kernel orphaned headers:")) {
+            orphanedHeaders.append(line.mid(24).trimmed());
+        } else if (starts(line, "Kernel orphaned build support:")) {
+            orphanedSupport.append(line.mid(31).trimmed());
+        } else if (starts(line, "Kernel missing headers:")) {
+            missingHeaders.append(line.mid(22).trimmed());
+        } else if (starts(line, "Kernel module build incompatibility:")) {
+            const QString rest = line.mid(36).trimmed();
+            const int kernelPos = rest.indexOf(QStringLiteral("kernel="));
+            if (kernelPos >= 0) {
+                const QString kver = rest.mid(kernelPos + 7).section(QLatin1Char(' '), 0, 0);
+                if (!incompatKernels.contains(kver)) {
+                    incompatKernels.append(kver);
+                }
+                m_kernelManagerAnyIncompat = true;
+            }
+        }
+    }
+
+    // ---- build the row model ------------------------------------------
+    QList<KernelManagerRow> rows;
+    for (const QString &version : installedOrder) {
+        KernelManagerRow row;
+        row.version = version;
+        row.role = QStringLiteral("older");
+        if (!running.isEmpty() && running != QStringLiteral("none") && version == running) {
+            row.role = QStringLiteral("running");
+        }
+        if (!latest.isEmpty() && version == latest) {
+            row.role = row.role == QStringLiteral("running")
+                ? QStringLiteral("running, newest") : QStringLiteral("newest");
+        }
+        QStringList stateBits;
+        if (version == running) {
+            stateBits << tr("running");
+        }
+        if (version == latest) {
+            stateBits << tr("newest");
+        }
+        const QString size = installedSizes.value(version);
+        if (!size.isEmpty() && size != QStringLiteral("0")) {
+            bool ok = false;
+            const qint64 bytes = size.toLongLong(&ok);
+            if (ok && bytes > 0) {
+                stateBits << (bytes >= 1048576
+                    ? tr("%1 MiB").arg(bytes / 1048576)
+                    : tr("%1 KiB").arg(bytes / 1024));
+            }
+        }
+        if (removable.contains(version)) {
+            stateBits << tr("removable");
+        }
+        if (stale.contains(version)) {
+            stateBits << tr("stale");
+        }
+        if (broken.contains(version)) {
+            stateBits << tr("broken");
+        }
+        if (incomplete.contains(version)) {
+            stateBits << tr("incomplete");
+        }
+        if (orphanedKernels.contains(version)) {
+            stateBits << tr("orphaned residue");
+        }
+        if (missingHeaders.contains(version)) {
+            stateBits << tr("missing headers");
+        }
+        row.state = stateBits.join(QStringLiteral(", "));
+        row.removable = removable.contains(version) || stale.contains(version)
+            || broken.contains(version) || incomplete.contains(version)
+            || orphanedKernels.contains(version);
+        row.hasIncompat = incompatKernels.contains(version);
+        // The hold state: any of the kernel's grouped packages held.
+        for (const QString &pkg : installedPackages.value(version)) {
+            if (m_kernelManagerHeldPackages.contains(pkg)) {
+                row.held = true;
+                break;
+            }
+        }
+        if (!m_kernelManagerHoldUnsupported.isEmpty()) {
+            row.holdState = tr("unsupported (%1)").arg(m_kernelManagerHoldUnsupported);
+        } else if (m_kernelManagerHoldBackend.isEmpty() || m_kernelManagerHoldBackend == QStringLiteral("none")) {
+            row.holdState = tr("not held");
+        } else if (row.held) {
+            QStringList heldHere;
+            for (const QString &pkg : installedPackages.value(version)) {
+                if (m_kernelManagerHeldPackages.contains(pkg)) {
+                    heldHere.append(pkg);
+                }
+            }
+            row.holdState = tr("held (%1)").arg(heldHere.join(QStringLiteral(", ")));
+        } else {
+            row.holdState = tr("not held");
+        }
+        for (const QString &module : m_kernelManagerModules) {
+            row.cells.insert(module,
+                m_kernelManagerMatrixCells.value(version + QChar(0x1f) + module,
+                                                 QStringLiteral("unknown")));
+        }
+        rows.append(row);
+    }
+    // The repository-latest pseudo-row (present only when it differs).
+    if (!repoLatest.isEmpty() && repoLatest != latest) {
+        KernelManagerRow row;
+        row.version = repoLatest;
+        row.repoLatest = true;
+        row.role = QStringLiteral("repository-latest");
+        row.state = tr("not installed");
+        row.holdState = tr("not held (not installed)");
+        for (const QString &module : m_kernelManagerModules) {
+            row.cells.insert(module,
+                m_kernelManagerMatrixCells.value(QStringLiteral("repo-latest") + QChar(0x1f) + module,
+                                                 QStringLiteral("unknown")));
+        }
+        rows.append(row);
+    }
+    m_kernelManagerRows = rows;
+
+    // ---- render --------------------------------------------------------
+    const int columnCount = 3 + m_kernelManagerModules.size();
+    m_kernelManagerTable->setColumnCount(columnCount);
+    QStringList headers = {tr("Kernel"), tr("State"), tr("Hold")};
+    for (const QString &module : m_kernelManagerModules) {
+        headers << QStringLiteral("%1 — %2")
+                      .arg(detectedModuleBuildSystemLabel(), module);
+    }
+    m_kernelManagerTable->setHorizontalHeaderLabels(headers);
+    m_kernelManagerTable->setRowCount(rows.size());
+    for (int r = 0; r < rows.size(); ++r) {
+        const KernelManagerRow &row = rows.at(r);
+        const QString identity = row.repoLatest
+            ? tr("repository-latest %1").arg(row.version)
+            : QStringLiteral("%1 · %2").arg(row.version, row.role);
+        QTableWidgetItem *identityItem = readOnlyItem(identity);
+        QString summary = row.repoLatest
+            ? tr("repository-latest %1 · not installed").arg(row.version)
+            : tr("%1 · %2 · %3").arg(row.version, row.state, row.holdState);
+        for (const QString &module : m_kernelManagerModules) {
+            summary += QStringLiteral(" · ") + kernelManagerMatrixCellText(row.cells.value(module));
+        }
+        identityItem->setToolTip(summary);
+        m_kernelManagerTable->setItem(r, 0, identityItem);
+        m_kernelManagerTable->setItem(r, 1, readOnlyItem(row.state));
+        m_kernelManagerTable->setItem(r, 2, readOnlyItem(row.holdState));
+        for (int m = 0; m < m_kernelManagerModules.size(); ++m) {
+            const QString module = m_kernelManagerModules.at(m);
+            const QString cellText = kernelManagerMatrixCellText(row.cells.value(module));
+            m_kernelManagerTable->setItem(r, 3 + m, readOnlyItem(cellText));
+        }
+    }
+    updateKernelManagerActions();
+}
+
+// The per-action enable/disable pass (the disabled tooltip carries the
+// honest gating reason — the tooltip contract).
+void MainWindow::updateKernelManagerActions()
+{
+    if (!m_kernelManagerTable) {
+        return;
+    }
+    const bool gateOk = kernelManagerGateReason().isEmpty();
+    const auto arm = [](QPushButton *button, bool enabled, const QString &reason) {
+        if (!button) {
+            return;
+        }
+        button->setEnabled(enabled);
+        if (!enabled && !reason.isEmpty()) {
+            button->setToolTip(reason);
+        }
+    };
+    const bool holdCapable = gateOk && m_kernelManagerHoldUnsupported.isEmpty()
+        && !m_kernelManagerHoldBackend.isEmpty()
+        && m_kernelManagerHoldBackend != QStringLiteral("none");
+    const bool anyHeld = !m_kernelManagerHeldPackages.isEmpty();
+    // The meta-chain hold: metas exist and not all of them are held.
+    bool metaChainHoldable = false;
+    if (holdCapable && !m_kernelManagerMetas.isEmpty()) {
+        bool allHeld = true;
+        for (const QString &meta : m_kernelManagerMetas) {
+            if (!m_kernelManagerHeldPackages.contains(meta)) {
+                allHeld = false;
+                break;
+            }
+        }
+        metaChainHoldable = !allHeld;
+    }
+    const int row = m_kernelManagerTable->currentRow();
+    const bool haveSelection = row >= 0 && row < m_kernelManagerRows.size();
+    const KernelManagerRow *selected = haveSelection ? &m_kernelManagerRows.at(row) : nullptr;
+
+    arm(m_kernelHoldChainButton, metaChainHoldable,
+        !gateOk ? kernelManagerGateReason()
+        : !holdCapable ? (m_kernelManagerHoldUnsupported.isEmpty()
+            ? tr("This scope's package backend has no kernel hold mechanism.")
+            : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
+        : tr("The kernel metapackage chain is already fully held."));
+    arm(m_kernelReleaseHoldsButton, holdCapable && anyHeld,
+        !gateOk ? kernelManagerGateReason() : tr("No kernel holds exist."));
+    arm(m_kernelCleanupHeadersButton, gateOk && !m_kernelManagerOrphanedHeaders.isEmpty(),
+        !gateOk ? kernelManagerGateReason() : tr("No orphaned headers are installed."));
+    arm(m_kernelCleanupKernelsButton, gateOk && !m_kernelManagerOrphanedKernels.isEmpty(),
+        !gateOk ? kernelManagerGateReason() : tr("No orphaned kernel components are installed."));
+    arm(m_kernelCleanupSupportButton, gateOk && !m_kernelManagerOrphanedSupport.isEmpty(),
+        !gateOk ? kernelManagerGateReason() : tr("No orphaned kernel build support is installed."));
+
+    if (selected == nullptr || selected->repoLatest) {
+        arm(m_kernelInstallOlderButton, false, tr("Select an installed kernel with a proven module-build incompatibility."));
+        arm(m_kernelBootIntoButton, false, tr("Select an installed older kernel."));
+        arm(m_kernelHoldButton, false, tr("Select an installed kernel."));
+        arm(m_kernelReleaseButton, false, tr("Select an installed kernel."));
+        arm(m_kernelRemoveButton, false, tr("Select an installed kernel."));
+        return;
+    }
+    // Install older: the positive incompatibility evidence on the selected
+    // kernel (the round-42 fail-closed pattern; the helper re-verifies).
+    arm(m_kernelInstallOlderButton, selected->hasIncompat,
+        tr("This kernel has no proven module-build incompatibility evidence; the prior-kernel remedy does not apply."));
+    // Boot into it: an older installed kernel while some kernel is
+    // incompatibility-blocked (the helper resolves the switch target).
+    arm(m_kernelBootIntoButton,
+        m_kernelManagerAnyIncompat && !selected->version.isEmpty() && !selected->hasIncompat,
+        tr("Boot into applies to an installed older kernel while an incompatible module build blocks a newer one."));
+    // Hold kernel: the backend carries a hold mechanism and this kernel's
+    // packages are not all held.
+    arm(m_kernelHoldButton, holdCapable && !selected->held,
+        !holdCapable
+            ? (m_kernelManagerHoldUnsupported.isEmpty()
+                ? tr("This scope's package backend has no kernel hold mechanism.")
+                : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
+            : tr("This kernel's packages are already held."));
+    arm(m_kernelReleaseButton, holdCapable && selected->held,
+        tr("This kernel has no held packages."));
+    // Remove kernel: the removable/stale/broken/incomplete candidates; the D4
+    // held refusal disables with the honest reason.
+    if (selected->held) {
+        arm(m_kernelRemoveButton, false,
+            tr("This kernel's packages are held; release the hold first (a hold is never lifted automatically)."));
+    } else {
+        arm(m_kernelRemoveButton, selected->removable,
+            tr("This kernel is not a removal candidate (it is protected as running/newest, or healthy)."));
+    }
+}
+
+// Dispatch one kernel-manager verb through the shared privileged session
+// (the same channel the kernel repair uses).  The cached kernel section is
+// serialized as the baseline; the helper re-verifies the fresh state.
+void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion)
+{
+    const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    const QStringList missing = missingRequiredDiagnosticTitles(
+        verb == QStringLiteral("kernel-hold") ? QStringLiteral("kernels:hold")
+        : verb == QStringLiteral("kernel-unhold") ? QStringLiteral("kernels:unhold")
+        : QStringLiteral("kernels"));
+    if (!missing.isEmpty()) {
+        appendLog(tr("Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).").arg(missing.join(tr(", "))),
+                  QStringLiteral("ERROR"), LogEntryKind::Repair);
+        runOkDialog(this, tr("Kernel manager unavailable"),
+                    tr("Run the %1 diagnostic before using the Kernel manager.").arg(missing.join(tr(", "))));
+        return;
+    }
+    const QString section = cache.value(QStringLiteral("kernel"));
+    QStringList arguments = {QStringLiteral("repair"), m_previewTargetPath,
+                             m_previewTargetComponentPath, verb};
+    if (verb == QStringLiteral("kernel-hold") || verb == QStringLiteral("kernel-unhold")) {
+        if (!kernelVersion.isEmpty()) {
+            arguments << QStringLiteral("--kernel") << kernelVersion;
+        }
+    } else if (!kernelVersion.isEmpty()) {
+        arguments << QStringLiteral("--kernel") << kernelVersion;
+    }
+    arguments << QStringLiteral("--baseline")
+              << QString::fromLatin1(section.toUtf8().toBase64());
+    m_walkthroughCommittedSections.clear();
+    runRepairHelper(tr("Kernel manager"), arguments, LogEntryKind::Repair,
+                    QStringLiteral("kernels"));
+}
+
 void MainWindow::updateRepairToolDetails()
 {
     if (!m_repairToolTree || !m_repairToolTitle || !m_repairToolDescription
@@ -40631,11 +41434,15 @@ void MainWindow::runRepairHelper(const QString &title, const QStringList &argume
             // --baseline, --gpu-baseline, --input-baseline and
             // --network-baseline carry the serialized diagnostic section as
             // their next argument; --evidence carries a section key and a
-            // base64 payload.  None of those payloads is a repair stage.
+            // base64 payload; --kernel, --hold-ring and --unhold-ring carry
+            // their value.  None of those payloads is a repair stage.
             if (argument == QStringLiteral("--baseline")
                 || argument == QStringLiteral("--gpu-baseline")
                 || argument == QStringLiteral("--input-baseline")
-                || argument == QStringLiteral("--network-baseline")) {
+                || argument == QStringLiteral("--network-baseline")
+                || argument == QStringLiteral("--kernel")
+                || argument == QStringLiteral("--hold-ring")
+                || argument == QStringLiteral("--unhold-ring")) {
                 skipNextCount = 1;
                 continue;
             }

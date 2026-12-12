@@ -244,6 +244,12 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # list + the BootOrder order-ids list — one extra array [@] expansion
 # (1288 -> 1289).  No other audited count changed (the two ${id^^} sites and
 # the four sed -nE sites of the single-entry function are unchanged).
+# the 0.2.35 kernel manager (2026-12-12): the hold probes + the matrix
+# collectors + the guarded config edits add six legacy_sed_ext sites, two sed -E sites (42 -> 44 — the versionlock fallback matchers)
+# (172 -> 180), four sed -nE sites (130 -> 134 — the dnf.conf excludepkgs
+# reads and the NEVRA name strips) and sixty-seven array [@] expansions (1292 -> 1359 — the per-kernel loops, the held-set intersections, the versionlock-list parse and the matrix cells)
+# (1292 -> 1357 — the per-kernel loops, the held-set intersections and the
+# matrix cells); no other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -273,14 +279,14 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1292' \
+    'array \[@\] expansions \(all forms\) +1359' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
     'sed -i -E +1' \
-    'sed -nE +130' \
-    'sed -E +42' \
+    'sed -nE +134' \
+    'sed -E +44' \
     'sort -V +23' \
     'date --iso-8601 +5' \
     '=~ regex literal hoists +15' \
@@ -303,7 +309,7 @@ for rule in \
     'shim calls: legacy_readarray +110' \
     'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
-    'shim calls: legacy_sed_ext +174' \
+    'shim calls: legacy_sed_ext +180' \
     'shim calls: legacy_sort_versions +23' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +86' \
