@@ -327,13 +327,21 @@ grep -q 'installable-trixie' "$HELPER" \
     || { echo 'FAIL: the trixie suite-named candidate state is missing' >&2; exit 1; }
 grep -q 'installable-sid' "$HELPER" \
     || { echo 'FAIL: the sid suite-named candidate state is missing' >&2; exit 1; }
+# Round 20 (the honesty): the suite candidate label derives from ONE build
+# fact (isolated_apt_suite_install_shipped) — the install promise appears
+# only for a build that ships the install arm; the honest label names the
+# build fact otherwise.
+grep -q '^isolated_apt_suite_install_shipped()' "$HELPER" \
+    || { echo 'FAIL: the isolated-install arm build fact is missing' >&2; exit 1; }
 grep -Fq ' — isolated install)' "$HELPER" \
     || { echo 'FAIL: the suite-named candidate label is missing' >&2; exit 1; }
+grep -Fq '(isolated install not available in this build)' "$HELPER" \
+    || { echo 'FAIL: the honest unshipped-arm candidate label is missing' >&2; exit 1; }
 grep -Fq '(install from repositories)' "$HELPER" \
     || { echo 'FAIL: the install-from-repositories candidate label is missing' >&2; exit 1; }
 grep -Fq 'repository availability is re-verified before any change' "$HELPER" \
     || { echo 'FAIL: the CONFIRM no longer names the apply-time availability re-verification' >&2; exit 1; }
-grep -Fq 'the suite is scanned in a scratch directory and is never added to this system' "$HELPER" \
+grep -Fq 'the suite is scanned in a scratch directory, never added to this system' "$HELPER" \
     || { echo 'FAIL: the suite CONFIRM no longer names the isolated-install nature' >&2; exit 1; }
 grep -q 'reason dm-install-candidate-unavailable' "$HELPER" \
     || { echo 'FAIL: the install-candidate refusal reason is missing' >&2; exit 1; }
@@ -341,6 +349,16 @@ grep -q 'reason dm-isolated-dep-conflict' "$HELPER" \
     || { echo 'FAIL: the isolated dependency-conflict refusal reason is missing' >&2; exit 1; }
 grep -q 'reason dm-isolated-install-unavailable' "$HELPER" \
     || { echo 'FAIL: the isolated-install follow-up refusal reason is missing' >&2; exit 1; }
+# Round 20 (the real-network scan fix): the chroot-relative path guard (the
+# TARGET_ROOT="/" leading-slash class) + the concrete-reason contract (the
+# scan failure names what it hit — the fetch error, the missing index —
+# never a bare exit code).
+grep -q '^isolated_apt_chroot_path()' "$HELPER" \
+    || { echo 'FAIL: the isolated-scan chroot-path guard is missing' >&2; exit 1; }
+grep -Fq 'scan wrote no package index' "$HELPER" \
+    || { echo 'FAIL: the isolated-scan honest-index guard is missing' >&2; exit 1; }
+grep -Fq 'Failed to fetch ' "$HELPER" \
+    || { echo 'FAIL: the isolated-scan concrete-reason extraction is missing' >&2; exit 1; }
 # The MANUAL-ONLY contract: the install arm's mode=install is reachable ONLY
 # from the interactive walk-through path — the flow itself guards the
 # session flag and the single legal call site is the switch's
@@ -2141,8 +2159,17 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     RUNNING_HOST_MODE=0
     TEMP_TARGET_PATHS=()
     ISOLATED_APT_SUITE_METADATA_CACHE=()
+    # Round 20 (the honest-index guard): the metadata scan only succeeds when
+    # a suite index actually lands in the scratch lists — the stub writes one
+    # (the real apt-get update writes the fetched Packages indexes).
+    iso_stub_index() {
+        local iso_dir
+        for iso_dir in "$TARGET_ROOT"/tmp/boot-bitch-isoapt-*/lists; do
+            : > "$iso_dir/dummy_Packages" 2>/dev/null || true
+        done
+    }
     run_selected_chroot_bounded() {
-        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        if [[ "$*" == *"apt-get update"* ]]; then iso_stub_index; return 0; fi
         if [[ "$*" == *"apt-get install --simulate"* ]]; then
             printf 'The following NEW packages will be installed:\n'
             printf '  lightdm slick-greeter\n'
@@ -2168,7 +2195,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     fi
     # The upgrade-pressure refusal (the dependency would force an upgrade).
     run_selected_chroot_bounded() {
-        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        if [[ "$*" == *"apt-get update"* ]]; then iso_stub_index; return 0; fi
         printf 'The following NEW packages will be installed:\n  lightdm\n'
         printf 'The following packages will be upgraded:\n  libxcb-util1\n'
         printf 'Inst lightdm (1.32.0-2 Debian:13.0/stable [amd64])\n'
@@ -2178,19 +2205,19 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     out="$(isolated_apt_suite_flow plan sid lightdm)"
     grep -Fq 'plan-conflict|installing would upgrade libxcb-util1' <<<"$out" \
         || { echo 'FAIL: the upgrade-pressure refusal is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
-    # The absent shape (the suite does not carry the package).
+    # The absent shape (the suite index carries no package record).
     run_selected_chroot_bounded() {
-        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        if [[ "$*" == *"apt-get update"* ]]; then iso_stub_index; return 0; fi
         printf 'E: Unable to locate package lightdm\n'
         return 100
     }
     ISOLATED_APT_SUITE_METADATA_CACHE=()
     out="$(isolated_apt_suite_flow plan trixie lightdm)"
-    grep -Fq 'plan-absent|lightdm' <<<"$out" \
+    grep -Fq 'plan-absent|lightdm (the Debian trixie index carries no lightdm package)' <<<"$out" \
         || { echo 'FAIL: the absent-package verdict is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
     # The unknown-dependency refusal (a dep the suite does not carry).
     run_selected_chroot_bounded() {
-        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        if [[ "$*" == *"apt-get update"* ]]; then iso_stub_index; return 0; fi
         printf "E: Package 'libxcb-util1' has no installation candidate\n"
         return 100
     }
@@ -2198,6 +2225,37 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     out="$(isolated_apt_suite_flow plan trixie lightdm)"
     grep -Fq 'plan-conflict|the dependency libxcb-util1 is not available in Debian trixie' <<<"$out" \
         || { echo 'FAIL: the unknown-dependency refusal is wrong' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # Round 20 (the concrete-reason contract): a failed metadata scan names
+    # what it hit — the fetch error line, never a bare exit code.  The
+    # registry + scratch are wiped first so the scan genuinely re-runs (the
+    # registry reuse would otherwise skip the update).
+    rm -f "$iso_root/state/isolated-apt-scratch."*.list
+    rm -rf "$TARGET_ROOT"/tmp/boot-bitch-isoapt-*
+    run_selected_chroot_bounded() {
+        if [[ "$*" == *"apt-get update"* ]]; then
+            printf "W: Failed to fetch http://deb.debian.org/debian/dists/trixie/InRelease  Temporary failure resolving 'deb.debian.org'\n"
+            return 100
+        fi
+        return 1
+    }
+    ISOLATED_APT_SUITE_METADATA_CACHE=()
+    out="$(isolated_apt_suite_flow plan trixie lightdm 2>/dev/null || true)"
+    grep -Fq 'plan-probe-failed|' <<<"$out" \
+        || { echo 'FAIL: the failed scan did not report a probe failure' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fq 'Temporary failure resolving' <<<"$out" \
+        || { echo 'FAIL: the failed scan did not carry the concrete fetch reason' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    # Round 20 (the honest-index guard): a scan that exits clean but wrote
+    # NO suite index fails named (never a silent plan-absent).
+    rm -f "$iso_root/state/isolated-apt-scratch."*.list
+    rm -rf "$TARGET_ROOT"/tmp/boot-bitch-isoapt-*
+    run_selected_chroot_bounded() {
+        if [[ "$*" == *"apt-get update"* ]]; then return 0; fi
+        return 1
+    }
+    ISOLATED_APT_SUITE_METADATA_CACHE=()
+    out="$(isolated_apt_suite_flow plan trixie lightdm 2>/dev/null || true)"
+    grep -Fq 'plan-probe-failed|the isolated Debian trixie scan wrote no package index' <<<"$out" \
+        || { echo 'FAIL: the empty-index scan was not refused with the named reason' >&2; printf '%s\n' "$out" >&2; exit 1; }
     # The install arm is MANUAL-ONLY: the interactive walk-through is the
     # only legal caller; an automated path gets the refusal.
     DISPLAY_WALKTHROUGH_SESSION=0
@@ -2290,6 +2348,21 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     display_manager_install_candidate_preflight lightdm.service || rc=$?
     [[ "$rc" == "$DM_LANDING_REFUSAL_RC" && "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == dm-install-candidate-unavailable ]] \
         || { echo 'FAIL: the unavailable install candidate did not refuse honestly' >&2; exit 1; }
+    # Round 20 (the honesty): a suite candidate whose install arm this build
+    # does NOT ship refuses deterministically with the SAME reason the
+    # candidate label carries — the availability probe result is irrelevant,
+    # no dependency re-scan runs, and the flow is never reached.
+    display_manager_repo_availability() { printf 'available in Debian trixie (isolated)\n'; }
+    isolated_apt_suite_flow() { printf 'flow-must-not-run\n'; return 0; }
+    rc=0
+    display_manager_install_candidate_preflight lightdm.service || rc=$?
+    [[ "$rc" == "$DM_LANDING_REFUSAL_RC" && "${DISPLAY_MANAGER_LANDING_REFUSAL_REASON:-}" == dm-isolated-install-unavailable ]] \
+        || { echo 'FAIL: the unshipped-arm suite candidate did not refuse deterministically' >&2; exit 1; }
+    emit_out="$(display_manager_landing_emit_refusal_status)"
+    grep -Fqx 'Repair change status display: unchanged|reason:dm-isolated-install-unavailable|param:trixie' <<<"$emit_out" \
+        || { echo 'FAIL: the unshipped-arm refusal status line is wrong' >&2; printf '%s\n' "$emit_out" >&2; exit 1; }
+    # The future shipped-arm shapes run with the arm fact stubbed shipped.
+    isolated_apt_suite_install_shipped() { return 0; }
     # Shape 2: the suite plan re-verify finds a conflict -> dm-isolated-dep-conflict.
     display_manager_repo_availability() { printf 'available in Debian trixie (isolated)\n'; }
     isolated_apt_suite_flow() {

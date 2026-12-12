@@ -22235,10 +22235,42 @@ display_manager_vendor_default_line()
 # ===========================================================================
 
 ISOLATED_APT_SUITE_TIMEOUT_SECONDS=90
+# The single build fact for the isolated-install APPLY arm (the download +
+# the local .deb apply): 0 in this build (the named follow-up refuses
+# honestly), 1 once the arm ships.  The candidate label, the menu pick, the
+# apply preflight and the human availability section all derive their shape
+# from this ONE constant through isolated_apt_suite_install_shipped(), so a
+# suite candidate never promises an install this build cannot perform.
+ISOLATED_APT_SUITE_INSTALL_ARM=0
 # "<suite>=<inner scratch path>" — the per-process metadata cache (the scan
 # runs once per suite per process; the bounded scratch persists for the
 # simulations and dies with the EXIT-trap sweep).
 ISOLATED_APT_SUITE_METADATA_CACHE=()
+
+# True (0) only when this build ships the isolated-install apply arm.
+isolated_apt_suite_install_shipped()
+{
+    [[ "${ISOLATED_APT_SUITE_INSTALL_ARM:-0}" == 1 ]]
+}
+
+# The in-chroot absolute form of a scratch path under TARGET_ROOT (the apt
+# override values).  The running-host scope (TARGET_ROOT="/") and a no-root
+# invocation (TARGET_ROOT="") run apt natively against the real filesystem,
+# so the path stays byte-identical; a mounted target strips the TARGET_ROOT
+# prefix.  Round 20 (the relative-path class): the pre-round-20
+# "${scratch#"$TARGET_ROOT"}" with TARGET_ROOT="/" stripped the LEADING
+# SLASH, and apt resolved the resulting relative Dir::Etc/Dir::State values
+# against /etc/apt and /var/lib/apt — the host-scope scans never read the
+# suite index and reported the package absent.
+isolated_apt_chroot_path()
+{
+    local path="$1"
+    if [[ -n "$TARGET_ROOT" && "$TARGET_ROOT" != "/" ]]; then
+        printf '%s\n' "${path#"$TARGET_ROOT"}"
+    else
+        printf '%s\n' "$path"
+    fi
+}
 
 # The hash fingerprint over the scope's apt configuration sources (the
 # discriminating check: the isolated flow must leave them byte-identical).
@@ -22310,7 +22342,7 @@ display_manager_plan_cache_file()
 # registry the command-substitution subshells share); cancel-aware.
 isolated_apt_suite_metadata()
 {
-    local suite="$1" cached="" scratch="" inner="" before="" after="" rc=0 out="" registry="" entry=""
+    local suite="$1" cached="" scratch="" inner="" before="" after="" rc=0 out="" registry="" entry="" scan_error=""
     for cached in "${ISOLATED_APT_SUITE_METADATA_CACHE[@]:-}"; do
         [[ "$cached" == "$suite="* ]] || continue
         cached="${cached#*=}"
@@ -22334,16 +22366,16 @@ isolated_apt_suite_metadata()
     journal_cancel_requested && return 1
     [[ -n "$suite" ]] || return 1
     before="$(apt_config_fingerprint)"
-    [[ -n "$before" && "$before" != unavailable ]] || return 1
+    [[ -n "$before" && "$before" != unavailable ]] || { printf 'fail:the apt configuration fingerprint is unavailable\n'; return 1; }
     scratch="$(mktemp -d "$TARGET_ROOT/tmp/boot-bitch-isoapt-XXXXXX" 2>/dev/null || true)"
-    [[ -n "$scratch" ]] || return 1
+    [[ -n "$scratch" ]] || { printf 'fail:the isolated scratch directory could not be created\n'; return 1; }
     # The EXIT-trap sweep removes the scratch on EVERY path (the success,
     # the refusal, the failure) — the unconditional-teardown contract.  The
     # in-memory registration covers the parent-process flows; the file
     # registry covers the subshell probes (the sweep reads both).
     TEMP_TARGET_PATHS+=("$scratch")
     printf '%s=%s\n' "$suite" "$scratch" >> "$registry" 2>/dev/null || true
-    inner="${scratch#"$TARGET_ROOT"}"
+    inner="$(isolated_apt_chroot_path "$scratch")"
     mkdir -p "$scratch/lists/partial" "$scratch/cache/archives/partial" 2>/dev/null || true
     # trusted=yes: the scan reads metadata only — the suite's Release
     # signature is not trusted in this scope (the package-signature question
@@ -22364,10 +22396,36 @@ isolated_apt_suite_metadata()
     after="$(apt_config_fingerprint)"
     if [[ "$before" != "$after" ]]; then
         ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=fail:the apt configuration fingerprint changed during the isolated scan")
+        printf 'fail:the apt configuration fingerprint changed during the isolated scan\n'
         return 1
     fi
     if (( rc != 0 )); then
-        ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=fail:the isolated metadata scan failed (exit $rc)")
+        # Round 20 (the concrete-reason contract): the failure carries WHAT
+        # the scan actually hit — the fetch error + the HTTP status, the
+        # failed resolution, the missing/invalid index or the apt error line
+        # — never a bare exit code (the user's TUXEDO finding: the generic
+        # probe-unavailable refused without naming the cause).
+        scan_error="$(printf '%s\n' "$out" \
+            | grep -E 'Failed to fetch |Could not resolve ' \
+            | head -n1 | cut -c1-160 || true)"
+        if [[ -z "$scan_error" ]]; then
+            scan_error="$(printf '%s\n' "$out" \
+                | grep -E '^E: |^Err:[0-9]+ ' \
+                | head -n1 | cut -c1-160 || true)"
+        fi
+        if (( rc == 124 )); then
+            scan_error="the isolated Debian $suite index scan timed out after ${ISOLATED_APT_SUITE_TIMEOUT_SECONDS} seconds"
+        fi
+        ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=fail:${scan_error:-the isolated metadata scan failed (exit $rc)}")
+        printf 'fail:%s\n' "${scan_error:-the isolated metadata scan failed (exit $rc)}"
+        return 1
+    fi
+    # The honest-index guard: a scan that exits clean but wrote NO suite
+    # index (an empty fetch, a misrouted state dir) must fail named, never
+    # let the simulation misread an empty index as "the package is absent".
+    if ! compgen -G "$scratch/lists/"*_Packages* >/dev/null 2>&1; then
+        ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=fail:the isolated Debian $suite scan wrote no package index")
+        printf 'fail:the isolated Debian %s scan wrote no package index\n' "$suite"
         return 1
     fi
     ISOLATED_APT_SUITE_METADATA_CACHE+=("$suite=$inner")
@@ -22386,8 +22444,8 @@ isolated_apt_suite_metadata()
 isolated_apt_suite_simulate()
 {
     local suite="$1" scratch="$2"; shift 2
-    local inner="${scratch#"$TARGET_ROOT"}"
-    local out="" rc=0 before="" after="" e_line="" upgradables="" removals="" pairs="" dep_line="" wanted="" pkg=""
+    local inner="$(isolated_apt_chroot_path "$scratch")"
+    local out="" rc=0 before="" after="" e_line="" upgradables="" removals="" pairs="" dep_line="" wanted="" pkg="" probe_tail=""
     before="$(apt_config_fingerprint)"
     [[ -n "$before" && "$before" != unavailable ]] || { printf 'plan-probe-failed|the apt configuration fingerprint is unavailable\n'; return 1; }
     set +e
@@ -22415,7 +22473,8 @@ isolated_apt_suite_simulate()
         if printf '%s\n' "$out" | grep -Eq '^E: Unable to locate package '; then
             pkg_name="$(printf '%s\n' "$out" | grep -E '^E: Unable to locate package ' | head -n1 | sed 's/^E: Unable to locate package //')"
             for wanted in "$@"; do
-                [[ "$wanted" == "$pkg_name" ]] && { printf 'plan-absent|%s\n' "$pkg_name"; return 0; }
+                [[ "$wanted" == "$pkg_name" ]] \
+                    && { printf 'plan-absent|%s (%s)\n' "$pkg_name" "the Debian $suite index carries no $pkg_name package"; return 0; }
             done
             printf 'plan-conflict|the dependency %s is not available in Debian %s\n' "$pkg_name" "$suite"
             return 0
@@ -22423,7 +22482,8 @@ isolated_apt_suite_simulate()
         if printf '%s\n' "$out" | grep -Eq "^E: Package '[^']*' has no installation candidate"; then
             pkg_name="$(printf '%s\n' "$out" | grep -E "^E: Package '[^']*' has no installation candidate" | head -n1 | sed "s/^E: Package '\([^']*\)'.*/\1/")"
             for wanted in "$@"; do
-                [[ "$wanted" == "$pkg_name" ]] && { printf 'plan-absent|%s\n' "$pkg_name"; return 0; }
+                [[ "$wanted" == "$pkg_name" ]] \
+                    && { printf 'plan-absent|%s (%s)\n' "$pkg_name" "the Debian $suite index carries no $pkg_name package"; return 0; }
             done
             printf 'plan-conflict|the dependency %s is not available in Debian %s\n' "$pkg_name" "$suite"
             return 0
@@ -22447,7 +22507,11 @@ isolated_apt_suite_simulate()
     if [[ -n "$pairs" ]]; then
         printf 'plan-clean|%s\n' "$pairs"
     else
-        printf 'plan-probe-failed|the isolated simulation produced no resolvable plan\n'
+        # Round 20 (the concrete-reason contract): the unresolvable-plan
+        # failure names the simulation's own evidence (its last error/warning
+        # line), never a bare refusal.
+        probe_tail="$(printf '%s\n' "$out" | grep -E '^E: |^W: |Failed to fetch ' | tail -n1 | cut -c1-160 || true)"
+        printf 'plan-probe-failed|the isolated simulation produced no resolvable plan%s\n' "${probe_tail:+: $probe_tail}"
         return 1
     fi
     return 0
@@ -22458,7 +22522,7 @@ isolated_apt_suite_simulate()
 isolated_apt_suite_flow()
 {
     local mode="$1" suite="$2"; shift 2
-    local inner=""
+    local inner="" meta_reason=""
     if [[ "$mode" == install ]]; then
         # MANUAL-ONLY: the explicit interactive walk-through is the only
         # legal caller of the install arm; an automated dispatch path must
@@ -22475,7 +22539,12 @@ isolated_apt_suite_flow()
     fi
     [[ "$mode" == plan ]] || { printf 'plan-probe-failed|unknown mode\n'; return 1; }
     if ! inner="$(isolated_apt_suite_metadata "$suite")"; then
-        printf 'plan-probe-failed|the isolated Debian %s metadata scan failed\n' "$suite"
+        # The metadata scan prints fail:<concrete reason> on its failure
+        # paths — carried through verbatim (the round-20 concrete-reason
+        # contract: the probe-unavailable refusal names what the scan hit).
+        meta_reason="${inner#fail:}"
+        [[ -n "$meta_reason" ]] || meta_reason="the isolated Debian $suite metadata scan failed"
+        printf 'plan-probe-failed|%s\n' "$meta_reason"
         return 1
     fi
     isolated_apt_suite_simulate "$suite" "$inner" "$@"
@@ -23393,23 +23462,19 @@ confirm_display_manager_switch()
 {
     local from_label="$1" to_label="$2" to_state="${3:-installed}" from_template="${4:-0}" to_service="${5:-}" prompt_text=""
     prompt_text="Switch the graphical login manager from ${from_label} to ${to_label}?"$'\n'
+    # Round 20 (the user's CONFIRM ruling): every branch is ONE tight
+    # sentence naming the what + the honest refusal + the staged/reboot
+    # landing — the dependency proof, the greeter mechanics, the
+    # single-primary rule and the autologin clearing stay in the
+    # diagnostics/transcript where they already live.
     if [[ "$to_state" == *template* ]]; then
-        # Round 198: the TUI/template-unit flow — the CONFIRM names the
-        # template nature; the install is conditional (only when the package
-        # is missing); the getty on the display TTY (the conventional tty2
-        # default, named in the terminal) is disabled and the documented
-        # template instance is enabled.
-        prompt_text+="This switches the graphical login manager to ${to_label}, a TUI display manager that ships only a template unit: ${to_label} is installed first when it is missing (the guarded install), then the getty on the display TTY is disabled and the template instance is enabled, ${from_label} is disabled, and the display-manager.service alias is removed (a template unit can never be a valid alias target — the enabled instance is the configuration; offline; the manager is never started here)."
+        prompt_text+="This switches to ${to_label}, a TUI display manager that ships only a template unit: ${to_label} is installed first when it is missing, then the template instance is enabled and the getty it displaces is disabled; the switch takes effect at the next graphical login/reboot (offline; the manager is never started here)."
     elif [[ "$to_state" == installed ]]; then
-        prompt_text+="This enables ${to_label}, disables ${from_label} and repoints display-manager.service (offline; the manager is never started here)."
+        prompt_text+="This enables ${to_label}, disables ${from_label} and repoints display-manager.service; the switch takes effect at the next graphical login/reboot (offline; the manager is never started here)."
     elif [[ "$to_state" == installable-trixie || "$to_state" == installable-sid ]]; then
-        # The suite-named isolated install: the package is NOT in the
-        # configured repositories — the CONFIRM names the install nature,
-        # the re-verified dependency proof, and the honest refusals (the
-        # foreign repository is never added to this system's sources).
-        prompt_text+="This installs ${to_label} (not installed) from the Debian ${to_state#installable-} suite — the isolated install: the suite is scanned in a scratch directory and is never added to this system's sources. After you confirm, the complete dependency plan is re-verified against the installed packages before any change: the switch refuses honestly, without changing anything, when any dependency is unknown or would force an upgrade of the installed packages (or when the isolated install flow itself is unavailable). When the plan proves clean, ${from_label} is disabled, ${to_label} is enabled and display-manager.service is repointed (offline; the manager is never started here)."
+        prompt_text+="This installs ${to_label} from Debian ${to_state#installable-} (the isolated install — the suite is scanned in a scratch directory, never added to this system's sources) and switches to it; an unknown or conflicting dependency refuses without changing anything, and the switch takes effect at the next graphical login/reboot (offline; the manager is never started here)."
     else
-        prompt_text+="This installs ${to_label} (not installed) and switches the graphical login manager to it: the guarded package install runs first, then ${from_label} is disabled, ${to_label} is enabled and display-manager.service is repointed (offline; the manager is never started here). Its repository availability is re-verified before any change; if it is unavailable the switch refuses without changing the display manager."
+        prompt_text+="This installs ${to_label} and switches the graphical login manager to it; its repository availability is re-verified before any change, an unavailable package refuses without changing anything, and the switch takes effect at the next graphical login/reboot (offline; the manager is never started here)."
     fi
     if [[ "$from_template" == 1 ]]; then
         # Round 199: the reverse direction — the template instance the current
@@ -23417,28 +23482,11 @@ confirm_display_manager_switch()
         # re-enabled as part of the same switch.
         prompt_text+=" ${from_label} currently runs as a template instance: the switch also disables that instance and re-enables the getty it displaced."
     fi
-    # Round 207 (the greeter gap): the greetd target names the greeter
-    # requirement as part of the one CONFIRM — greetd starts no login screen
-    # by itself; the package alone falls back to the console login, so the
-    # user knows BEFORE the switch what must follow it (the Sparky finding:
-    # the switch left the boot at a TTY login because no greeter was ever
-    # configured).  Round 208 (the Fedora reality): when the target's
-    # existing config already carries the stock agreety-running-a-shell
-    # shape, the CONFIRM names that concrete consequence too — that greeter
-    # is a login lookalike that can never accept credentials (probe-derived
-    # from the target's own config.toml, never a per-distribution claim).
-    # The decision stays WARN-AND-PROCEED (never refuse): the input path
-    # itself works, agreety is a legitimate deliberate terminal-first
-    # greeter, and the consequence is the same recoverable class as the
-    # missing-greeter warning.
     if [[ "$to_service" == greetd.service ]]; then
         # Round 58 (ITEM 1 — the §15.8 requirement): the greeter install +
-        # the config write are PART of the switch, and the CONFIRM names both
-        # (the honest refusal naming the reason when the greeter cannot be
-        # installed — never a silent TTY landing).  Round 83b (ITEM 1/2):
-        # the CONFIRM also names the post-login session-command write (the
-        # login lands in the detected desktop shell — never a bare
-        # compositor) and the no-session-shell refusal possibility.
+        # the config write are PART of the switch, and the CONFIRM names the
+        # what + the honest refusal in ONE sentence (the greeter mechanics
+        # stay in the diagnostics/transcript).
         greeter_cmd="$(greetd_configured_greeter || true)"
         # Round 83c (FINDING 3): a BARE greeter client (the pre-fix residue)
         # is not "already configured" — the CONFIRM names the install/config
@@ -23447,67 +23495,41 @@ confirm_display_manager_switch()
             && ! greetd_greeter_is_bare_wlgreet "$greeter_cmd"; then
             prompt_text+=" greetd keeps its already-configured graphical greeter ($(basename -- "$greeter_cmd" 2>/dev/null || printf '%s' "$greeter_cmd"))."
         else
-            # Batch 3a: do not pay for a fresh repository probe while the user
-            # is still deciding.  The accepted action runs the read-only
-            # greetd landing preflight before any pre-apply change evidence and
-            # refuses honestly when wlgreet is unavailable.
-            prompt_text+=" This switch requires the wlgreet graphical greeter. After you confirm, its repository availability is verified before any change; if it is unavailable the switch refuses without changing the display manager. When available, the guarded install runs first, then /etc/greetd/config.toml's greeter command is set to the wlgreet compositor (the documented sway --config /etc/greetd/sway-config setup) and the greeter user joins the device-access groups it needs (offline — the greeter runs at the next login/reboot, never here). greetd alone would otherwise fall back to the console text login."
+            prompt_text+=" This switch requires the wlgreet graphical greeter: it is installed and configured as part of the switch when the repositories carry it, and the switch refuses without changing anything when it is not installable."
         fi
         local greetd_session_shell="" greetd_x11_shell=""
         greetd_session_shell="$(display_manager_greetd_session_shell || true)"
-        # Round 83c (FINDING 4): the GNOME-Wayland class is named in the
-        # CONFIRM BEFORE the switch — the landing refuses that session (the
-        # round-207 warn-before pattern: the user learns the refusal reason
-        # before accepting).  F4 (the round-83c design note): where a PROVEN
-        # X11 GNOME-session entry exists, the CONFIRM names the fallback
-        # instead — the landing proceeds and the login lands in the X11
-        # session of the same detected GNOME family.
         if [[ -n "$greetd_session_shell" ]] \
             && ! display_manager_greetd_shell_is_gnome_wayland "$greetd_session_shell"; then
-            prompt_text+=" The post-login session command is set to the detected desktop session ($(basename -- "$(printf '%s\n' "$greetd_session_shell" | awk '{print $1}')" 2>/dev/null || printf '%s' "$greetd_session_shell")) so the login lands in the desktop shell (offline — applies at the next login; a greetd landing alone would otherwise start a bare compositor)."
+            prompt_text+=" The post-login session command is set to the detected desktop session ($(basename -- "$(printf '%s\n' "$greetd_session_shell" | awk '{print $1}')" 2>/dev/null || printf '%s' "$greetd_session_shell")) so the login lands in the desktop shell (applies at the next login)."
         elif [[ -n "$greetd_session_shell" ]]; then
             greetd_x11_shell="$(display_manager_greetd_x11_shell || true)"
             if [[ -n "$greetd_x11_shell" ]]; then
-                prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); the landing falls back to the detected X11 session of the same desktop ($(basename -- "$(printf '%s\n' "$greetd_x11_shell" | awk '{print $1}')" 2>/dev/null || printf '%s' "$greetd_x11_shell")) instead, so the login lands in that session (offline — applies at the next login)."
+                prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd; the landing falls back to the detected X11 session of the same desktop ($(basename -- "$(printf '%s\n' "$greetd_x11_shell" | awk '{print $1}')" 2>/dev/null || printf '%s' "$greetd_x11_shell")) instead."
             else
-                prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires — the login would fail to start the desktop); accepting this switch refuses with that reason (no unusable session is left behind)."
+                prompt_text+=" The detected desktop session is the GNOME Wayland session, which cannot run under greetd; accepting this switch refuses with that reason."
             fi
         else
-            prompt_text+=" No installed desktop session was found in this scope — accepting this switch refuses with that reason (a greetd login would have no desktop shell to start)."
+            prompt_text+=" No installed desktop session was found in this scope — accepting this switch refuses with that reason."
         fi
     elif [[ "$to_service" == lightdm.service ]]; then
         # The LightDM target names the greeter requirement the same way (the
-        # greetd warning's shape): LightDM serves no login screen without a
-        # greeter, so the CONFIRM names the configured/needed greeter and the
-        # honest refusal when none is installable.
+        # greetd warning's shape): the what + the honest refusal in ONE
+        # sentence — LightDM serves no login screen without a greeter.
         local lightdm_greeter=""
         lightdm_greeter="$(lightdm_configured_greeter || true)"
         if [[ -n "$lightdm_greeter" ]] && lightdm_greeter_present "$lightdm_greeter"; then
             prompt_text+=" LightDM keeps its already-configured graphical greeter ($lightdm_greeter)."
         elif [[ -n "$lightdm_greeter" ]]; then
-            prompt_text+=" The configured LightDM greeter ($lightdm_greeter) is not installed in this scope; the landing installs/configures a working graphical greeter (slick-greeter or lightdm-gtk-greeter — the guarded install where the repositories carry it, never the broken configuration)."
+            prompt_text+=" The configured LightDM greeter ($lightdm_greeter) is not installed in this scope; the landing installs/configures a working graphical greeter (slick-greeter or lightdm-gtk-greeter)."
         else
-            prompt_text+=" This switch requires a LightDM greeter (slick-greeter or lightdm-gtk-greeter). After you confirm, its repository availability is verified before any change; if no greeter is installable the switch refuses without changing the display manager. When available, the guarded install runs first and the greeter-session is configured (offline — the greeter runs at the next login/reboot, never here). LightDM alone would otherwise fail to show a login screen."
+            prompt_text+=" This switch requires a LightDM greeter (slick-greeter or lightdm-gtk-greeter): it is installed and configured as part of the switch when the repositories carry it, and the switch refuses without changing anything when none is installable."
         fi
     elif [[ "$to_service" == ly.service ]]; then
         prompt_text+=" ly is the TUI login itself — no separate greeter exists."
     elif [[ "$to_service" == sddm.service || "$to_service" == gdm.service || "$to_service" == gdm3.service ]]; then
         prompt_text+=" ${to_label} ships its greeter with the package — no separate greeter is needed."
     fi
-    # Round 48 (the single-primary rule): the CONFIRM names the purge set —
-    # the OTHER installed DMs with live evidence, disabled + stopped as part
-    # of this switch (services, never packages).
-    local purge_set=""
-    purge_set="$(display_manager_purge_summary "$to_service" 2>/dev/null || true)"
-    if [[ -n "$purge_set" ]]; then
-        prompt_text+=" The single-primary rule: the other installed display manager(s) ($purge_set) are disabled as part of this switch (services only — no packages are removed); their running processes end at the next reboot, leaving ${to_label} the only primary."
-    fi
-    # Round 239 (the user's Fedora finding — the autologin-residue class):
-    # the CONFIRM names the plain-login landing — the next boot shows the
-    # login screen, never an automatic login; any automatic-login
-    # configuration found on this scope (the landing manager's own and
-    # every other display manager's) is cleared as part of the switch.
-    prompt_text+=" The next boot lands on the ${to_label} login screen: any automatic-login configuration found on this scope is cleared as part of the switch, so the login screen prompts for the password — no automatic login."
     prompt_text+=$'\n'
     prompt_text+="Answer: type y or yes to proceed with the switch; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and leave the current manager unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
@@ -25402,6 +25424,20 @@ display_manager_install_candidate_preflight()
             ;;
         suite:trixie|suite:sid)
             suite="${state_cls#suite:}"
+            # Round 20 (the honesty): the unshipped install arm refuses
+            # deterministically BEFORE the dependency re-scan — the re-scan
+            # cannot change the build fact, and its failure must never
+            # diverge from the cached plan evidence (the user's TUXEDO
+            # finding: the apply's re-scan refused with probe-unavailable
+            # while the cached candidate had proven the suite).  The menu
+            # pick already refuses without reaching here; this guard makes
+            # the preflight itself deterministic for any caller.
+            if ! isolated_apt_suite_install_shipped; then
+                DISPLAY_MANAGER_LANDING_REFUSAL_REASON="dm-isolated-install-unavailable"
+                DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="$suite"
+                DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to $service would use the isolated Debian $suite install (the package is not in the configured repositories), which this build does not ship yet; refusing the switch (nothing was changed)."
+                return "$DM_LANDING_REFUSAL_RC"
+            fi
             # The apply re-proves the dependency plan (the same simulation-
             # first closure the diagnostic cached) BEFORE anything happens.
             plan_out="$(isolated_apt_suite_flow plan "$suite" "$pkg" 2>/dev/null || true)"
@@ -25537,13 +25573,10 @@ display_manager_resolve_conflict()
 
     prompt_text="Resolve the display manager conflict from ${from_names} to ${target_label}?"$'\n'
     prompt_text+="Found: $DISPLAY_MANAGER_CONFLICT_LINE."$'\n'
-    prompt_text+="Plan: disable the conflicting unit(s), enable ${target_label} (${target_source}) and repoint display-manager.service — offline; no display manager is started here, and no running display-manager process is stopped (the switch takes effect at the next reboot)."$'\n'
-    prompt_text+="The single-primary rule: every other installed display manager is then disabled (services only — no packages are removed); their running processes end at the next reboot, leaving ${target_label} the only primary."$'\n'
-    # Round 239 (the user's Fedora finding — the autologin-residue class):
-    # the resolution CONFIRM names the plain-login landing — any
-    # automatic-login configuration found on this scope is cleared as part
-    # of the resolution.
-    prompt_text+="The next boot lands on the ${target_label} login screen (no automatic login — any automatic-login configuration found on this scope is cleared as part of the resolution)."$'\n'
+    # Round 20 (the user's CONFIRM ruling): ONE tight plan sentence — the
+    # single-primary rule and the autologin clearing stay in the
+    # diagnostics/transcript where they already live.
+    prompt_text+="Plan: disable the conflicting unit(s), enable ${target_label} (${target_source}) and repoint display-manager.service (offline; no display manager is started here and none is stopped — the switch takes effect at the next reboot)."$'\n'
     prompt_text+="Answer: type y or yes to proceed; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline and leave the current state unchanged."
     if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
         repair_change_status display "unchanged|$(reason user-declined)"
@@ -27201,12 +27234,19 @@ display_manager_abort_drop_collected_display()
                         # when it is missing).
                         cmenu+="$((cidx + 1))) $cand_label (TUI display manager, template unit)"$'\n'
                     elif [[ "$cand_state" == installable-trixie || "$cand_state" == installable-sid ]]; then
-                        # The suite-named install option: the package is NOT
-                        # in the configured repositories — the cached
-                        # isolated-scan evidence proved the clean dependency
-                        # plan for the named Debian suite (the honest label
-                        # names the install nature + the source).
-                        cmenu+="$((cidx + 1))) $cand_label (available in Debian ${cand_state#installable-} — isolated install)"$'\n'
+                        # Round 20 (the honesty): the suite candidate label
+                        # derives from the SAME build fact the pick and the
+                        # apply consume (isolated_apt_suite_install_shipped)
+                        # — the install promise appears ONLY when this build
+                        # ships the install arm AND the cached scan proved
+                        # the clean plan.  Otherwise the label names the
+                        # build fact (never an install this build cannot
+                        # perform).
+                        if isolated_apt_suite_install_shipped; then
+                            cmenu+="$((cidx + 1))) $cand_label (available in Debian ${cand_state#installable-} — isolated install)"$'\n'
+                        else
+                            cmenu+="$((cidx + 1))) $cand_label (isolated install not available in this build)"$'\n'
+                        fi
                     else
                         cmenu+="$((cidx + 1))) $cand_label (install from repositories)"$'\n'
                     fi
@@ -27222,6 +27262,22 @@ display_manager_abort_drop_collected_display()
                 if [[ "$canswer" =~ ^[0-9]+$ ]] \
                     && (( canswer >= 1 && canswer <= ${#candidates[@]} )); then
                     IFS='|' read -r cand_service cand_label cand_state <<<"${candidates[$((canswer - 1))]}"
+                    # Round 20 (the honesty): a suite-named candidate whose
+                    # install arm this build does NOT ship refuses ONCE,
+                    # here, with the SAME reason the candidate label already
+                    # names — no CONFIRM, no network re-scan, no divergence
+                    # from the cached evidence (the user's TUXEDO finding:
+                    # the apply re-scan produced a DIFFERENT refusal than the
+                    # cached candidate had proven).
+                    if [[ "$cand_state" == installable-trixie || "$cand_state" == installable-sid ]] \
+                        && ! isolated_apt_suite_install_shipped; then
+                        DISPLAY_MANAGER_LANDING_REFUSAL_REASON="dm-isolated-install-unavailable"
+                        DISPLAY_MANAGER_LANDING_REFUSAL_DETAIL="${cand_state#installable-}"
+                        DISPLAY_MANAGER_LANDING_REFUSAL_TEXT="The switch to $cand_label would use the isolated Debian ${cand_state#installable-} install (the package is not in the configured repositories), which this build does not ship yet; refusing the switch (nothing was changed)."
+                        repair_change_status display "unchanged|$(reason dm-isolated-install-unavailable "${cand_state#installable-}")"
+                        msg_log dm-landing-refused "$DISPLAY_MANAGER_LANDING_REFUSAL_TEXT"
+                        continue
+                    fi
                     # Round 199 (gap 1): the CONFIRM names the reverse dance
                     # when the CURRENT manager is a template-unit DM (its
                     # enabled instance is disabled and the displaced getty
@@ -38418,6 +38474,14 @@ diagnostic_display()
                         avail_suffix=" — TUI display manager (template unit ${avail_bearing#template:}; switches via the template flow)"
                         ;;
                 esac
+                # Round 20 (the honesty): the suite-carried evidence names the
+                # build fact too — the clean plan is proven, but the isolated-
+                # install switch exists only in a build that ships the install
+                # arm (the candidate label carries the same derivation).
+                if [[ "$avail_state_cls" == suite:trixie || "$avail_state_cls" == suite:sid ]] \
+                    && ! isolated_apt_suite_install_shipped; then
+                    avail_suffix+=" — the isolated-install switch is not available in this build"
+                fi
             fi
         fi
         printf '%s: package=%s repository=%s%s\n' \
