@@ -108,6 +108,13 @@ apt_simulation_is_safe() { return 0; }
 safe_apt_install_packages() { :; }
 adaptive_dkms_repair() { :; }
 adaptive_initramfs_repair() { :; }
+# The AMD package-resolution repo proof is a read-only probe: the harness
+# stubs it (its own rule — "stubs only the read-only target probes") so the
+# set-derivation assertions exercise the DERIVATION, never the fake root's
+# (absent) repositories.  The proof's own behaviour has its drill in the
+# throwaway set.
+gpu_package_repo_available() { return 0; }
+apk_cached_index_package_available() { return 0; }
 adaptive_grub_stage() { :; }
 adaptive_extlinux_repair() { :; }
 run_package_stage() { :; }

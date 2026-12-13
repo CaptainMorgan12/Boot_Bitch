@@ -551,6 +551,18 @@ private:
     QWidget *buildKernelsPage();
     void refreshKernelManagerTable();
     void updateKernelManagerActions();
+    // The kernel-manager row-height pass (the capabilities-table discipline):
+    // each row's height derives from the wrapped cell content at the CURRENT
+    // column widths, so no cell text is cut at any column width.
+    void resizeKernelManagerRows();
+    // The kernel-manager column pass (the user's review): the columns
+    // distribute MORE EVENLY BY CONTENT — each column is sized from its
+    // content's natural widths (the sizeHint-driven proportional distribution
+    // across the available width), so cells avoid wrapping unless the space
+    // genuinely requires it (wrapping only as the last resort at the narrow
+    // end).  The right action pane and the minimum-size scroll discipline
+    // stay.
+    void distributeKernelManagerColumns();
     void dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion,
                                    const QString &family = QString());
     // The additional-kernel install surface (the user's finding): the
@@ -2271,6 +2283,9 @@ private:
     // Guards the viewport-resize -> column policy -> relayout chain so a
     // programmatic width change cannot re-enter the layout handler.
     bool m_deviceColumnLayoutInProgress = false;
+    // The Kernels table's twin of m_deviceColumnLayoutInProgress: guards the
+    // viewport-resize -> column distribution -> relayout chain.
+    bool m_kernelColumnLayoutInProgress = false;
     QSplitter *m_systemSplitter = nullptr;
     QPushButton *m_refreshDevicesButton = nullptr;
     QPushButton *m_setTargetButton = nullptr;
@@ -2580,6 +2595,13 @@ private:
         bool held = false;
         bool removable = false; // removable/stale/broken/incomplete candidates
         bool hasIncompat = false;
+        // Round N (the install-older gating — the user's TUXEDO finding):
+        // the prior-compatible candidate the helper resolved for this kernel
+        // from the same evidence as the additional-candidate probe (the
+        // "Kernel prior compatible candidate:" evidence line — SOFT, absent
+        // in an older baseline).
+        QString priorCandidateVersion; // empty when none resolves
+        QString priorCandidatePkgs;
         QHash<QString, QString> cells; // module -> matrix state token
     };
     QList<KernelManagerRow> m_kernelManagerRows;

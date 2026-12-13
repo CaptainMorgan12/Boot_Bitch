@@ -35552,6 +35552,19 @@ diagnostic_kernel_inventory()
             echo "Kernel module build incompatibility: ${KERNEL_MODULE_INCOMPAT[$i]} kernel=${KERNEL_MODULE_INCOMPAT_KVER[$i]} packages=${KERNEL_MODULE_INCOMPAT_PKGS[$i]}"
         done
     fi
+    # Round N (the install-older gating — the user's TUXEDO finding): the
+    # prior-compatible candidate per installed kernel, derived from the SAME
+    # evidence as the additional-candidate lines above (the round-72
+    # series-aware bound — 7.2.12 is within the 7.2 series of a 7.2.13
+    # kernel; a DKMS incompatibility keeps the round-72 module-ceiling
+    # derivation authoritative).  SOFT evidence — an older baseline simply
+    # lacks these lines and the manager button stays gated on the
+    # incompatibility evidence alone.
+    for v in "${KERNEL_INVENTORY_VERSIONS[@]}"; do
+        resolved="$(kernel_install_prior_resolved "$v" 2>/dev/null || true)"
+        [[ -n "$resolved" ]] || continue
+        echo "Kernel prior compatible candidate: $v prior=${resolved%%$'\t'*} pkgs=${resolved#*$'\t'}"
+    done
     # Round 76 finding (plan-0.2.33 H3): the empty dkms-tree dir residue note
     # (report-only; the dirs are left in place).
     kernel_dkms_empty_dir_note
@@ -37081,6 +37094,13 @@ GPU_MISMATCH=""
 GPU_MISMATCH_REASON=""
 GPU_JOURNAL_ERRORS="0"
 GPU_DKMS_BUILD_STATUS=""
+# The derived driver-package candidates the scope's repositories/cache
+# evidence could not prove (the honest unavailable shape, space-joined; empty
+# when the set is complete or unprobed).  Populated by
+# gpu_proven_driver_packages (the AMD resolution); the GPU menu's Found
+# block and the package-set reason consume it.
+GPU_PACKAGE_SET_UNAVAILABLE=""
+GPU_PACKAGE_SET_PROVEN=()
 GPU_EVIDENCE_COLLECTED=0
 
 # Read-only PCI vendor -> driver-family mapping (a data table, never a gate).
@@ -37669,8 +37689,33 @@ gpu_expected_driver()
     hw="${GPU_PRIMARY:-$GPU_HARDWARE}"
     if [[ -n "$hw" ]]; then
         vendor="${hw%%:*}"
-        driver="$(gpu_pciid_to_driver "$vendor")"
+        driver="$(gpu_pciid_to_driver "${vendor,,}")"
         if [[ -n "$driver" ]]; then
+            # The AMD family (1002) covers BOTH in-kernel drivers — amdgpu
+            # (GCN 1.2+/RDNA) and radeon (the pre-GCN generations).  A
+            # device-ID range table cannot separate them honestly (the
+            # 0x66xx-0x68xx band holds radeon-era AND Polaris/Vega-era
+            # devices), so the pair resolves from the hardware evidence the
+            # kernel itself recorded for this device: the bound driver
+            # (driver-in-use) — sysfs on the host, the target's own boot
+            # log on a repair target.  An unbound/unknown driver falls back
+            # to the vendor map's default (amdgpu).  Never a device-ID
+            # guess, never a hardcoded name (the round-42/75 rule).
+            if [[ "${vendor,,}" == 1002 ]]; then
+                local in_use=""
+                if [[ -n "$GPU_PRIMARY" ]]; then
+                    in_use="${GPU_PRIMARY_DRIVER_IN_USE:-}"
+                else
+                    in_use="${GPU_HARDWARE_DRIVER_IN_USE:-}"
+                fi
+                case "${in_use,,}" in
+                    amdgpu|radeon)
+                        GPU_EXPECTED="${in_use,,}"
+                        GPU_EXPECTED_SOURCE="hardware-driver-in-use"
+                        return 0
+                        ;;
+                esac
+            fi
             GPU_EXPECTED="$driver"
             GPU_EXPECTED_SOURCE="hardware-pciid"
             return 0
@@ -37762,6 +37807,27 @@ gpu_dkms_module_present()
     return 1
 }
 
+# True when a built DKMS module artifact for one generic module name is
+# present for <kver> (read-only).  The vendor AMD DKMS modules register under
+# names like `amdgpu-dkms` while their artifact is `amdgpu.ko`: the trailing
+# `-dkms` suffix is stripped before the glob so the artifact matches.
+gpu_dkms_module_present_generic()
+{
+    local kver="$1" mod="$2" base d artifact
+    [[ -n "$mod" ]] || return 1
+    artifact="${mod%-dkms}"
+    for base in /lib/modules /usr/lib/modules; do
+        d="$TARGET_ROOT$base/$kver/updates/dkms"
+        [[ -d "$d" ]] || continue
+        if find "$d" -maxdepth 1 -type f \
+            \( -name "${artifact}*.ko*" -o -name "${mod}*.ko*" \) -print -quit 2>/dev/null \
+            | grep -q .; then
+            return 0
+        fi
+    done
+    return 1
+}
+
 # Per-kernel DKMS build status: built (module present), failed (dkms status
 # reports a build failure) or absent (module directory exists, no module).
 # Round 17: the `dkms status` transcript is fetched once per run by
@@ -37781,13 +37847,28 @@ gpu_dkms_build_status()
         return 0
     fi
     # DKMS is only meaningful for the proprietary `nvidia` driver: amdgpu/
-    # radeon/i915/nouveau are in-kernel and have no DKMS module, so probing
-    # their .ko files would wrongly yield `absent` and offer a spurious DKMS
-    # rebuild / broken-kernel case-(c) flag.  Report `none`, same as a
-    # module-less driver.
+    # radeon/i915/nouveau are in-kernel and have no DKMS module of their own,
+    # so probing their .ko files would wrongly yield `absent` and offer a
+    # spurious DKMS rebuild / broken-kernel case-(c) flag.  Report `none` —
+    # UNLESS the build system's own status transcript actually names an
+    # AMD-family DKMS module (the vendor amdgpu/radeon DKMS builds): then THAT
+    # module's per-kernel state is the honest DKMS evidence (DKMS only for the
+    # AMD DKMS modules where actually present — never a spurious absent/failed).
     if [[ "$mod" != nvidia ]]; then
-        GPU_DKMS_BUILD_STATUS="none"
-        return 0
+        local amd_dkms_mod=""
+        if target_has_executable /usr/bin/dkms /usr/sbin/dkms; then
+            dkms_status="$(cat -- "$(evidence_dkms_status)" 2>/dev/null || true)"
+            amd_dkms_mod="$(awk -F/ 'NF && tolower($1) ~ /amdgpu|radeon/ { print $1; exit }' <<<"$dkms_status" 2>/dev/null || true)"
+        fi
+        if [[ -z "$amd_dkms_mod" ]]; then
+            GPU_DKMS_BUILD_STATUS="none"
+            return 0
+        fi
+        # Fall through: the shared per-kernel loop below reports built/failed/
+        # absent for the detected AMD DKMS module (the generic artifact glob
+        # covers its vendor-named .ko).  The in-kernel driver itself is NOT
+        # probed (it has no DKMS build — never a spurious absent/failed).
+        mod="$amd_dkms_mod"
     fi
     if [[ -n "$mod" ]] && target_has_executable /usr/bin/dkms /usr/sbin/dkms; then
         dkms_status="$(cat -- "$(evidence_dkms_status)" 2>/dev/null || true)"
@@ -37800,8 +37881,10 @@ gpu_dkms_build_status()
             status="built"
         elif [[ "$mod" == nvidia ]] && gpu_dkms_module_present "$kver"; then
             status="built"
+        elif [[ "$mod" != nvidia ]] && gpu_dkms_module_present_generic "$kver" "$mod"; then
+            status="built"
         elif [[ -n "$dkms_status" ]] \
-            && grep -Eiq "${kver}.*(bad exit status|failed|FAILED|error)" <<<"$dkms_status"; then
+            && grep -Eiq "${mod}.*${kver}.*(bad exit status|failed|FAILED|error)" <<<"$dkms_status"; then
             status="failed"
         fi
         parts+=("$kver=$status")
@@ -38257,6 +38340,7 @@ parse_cached_gpu_inventory()
     GPU_MISMATCH=""
     GPU_MISMATCH_REASON=""
     GPU_DKMS_BUILD_STATUS=""
+    GPU_PACKAGE_SET_UNAVAILABLE=""
     GPU_JOURNAL_ERRORS="0"
     GPU_EVIDENCE_COLLECTED=0
 
@@ -38435,7 +38519,10 @@ gpu_unavailable_reason()
     fi
     # A derivable expected driver with no concrete package set (e.g. the
     # generic mesa fallback) has no actionable re-install/swap: fail closed.
-    if [[ -z "$(gpu_correct_driver_packages)" ]]; then
+    # The proof runs in the caller's shell (never a substitution) so the
+    # side-channels survive for the menu/CONFIRM wording.
+    gpu_proven_driver_packages
+    if ((${#GPU_PACKAGE_SET_PROVEN[@]} == 0)); then
         reason gpu-driver-unknown
         return 1
     fi
@@ -38554,11 +38641,66 @@ gpu_apt_nvidia_driver_set()
     printf '%s nvidia-kernel-dkms nvidia-utils\n' "$meta"
 }
 
+# True when the named package has a provable candidate in the scope's OWN
+# repositories/cache evidence — the cache-only probes the kernel rounds
+# established, never a metadata refresh and never a guess: apt-cache (the
+# read-only wrapper), `dnf5 -C repoquery`, `pacman -Si` (the already-present
+# sync DB, never -Sy) and the cached APKINDEX scan.  Fails closed (nonzero)
+# when the probe is unavailable or the package is not carried, so a package
+# that cannot be proven is never offered.
+gpu_package_repo_available()
+{
+    local pkg="$1" backend="$2" verdict
+    [[ -n "$pkg" && -n "$backend" ]] || return 1
+    case "$backend" in
+        apt/dpkg)
+            verdict="$(apt_availability_verdict "$pkg" 2>/dev/null || true)"
+            [[ "$verdict" == available* ]] && return 0
+            return 1
+            ;;
+        rpm)    rpm_package_available "$pkg" 2>/dev/null && return 0; return 1 ;;
+        pacman) pacman_package_availability "$pkg" >/dev/null 2>&1 && return 0; return 1 ;;
+        apk)    apk_cached_index_package_available "$pkg" 2>/dev/null && return 0; return 1 ;;
+        *)      return 1 ;;
+    esac
+}
+
+# Read-only apk availability probe against the target's CACHED repository
+# indexes (the APKINDEX archives apk itself resolves packages from) — the same
+# read-only discipline as the apt lists / pacman sync-db probes: never an index
+# fetch, never a cache write.  True when any cached APKINDEX names the package.
+apk_cached_index_package_available()
+{
+    local pkg="$1" file
+    [[ -n "$pkg" ]] || return 1
+    [[ -d "$TARGET_ROOT/var/cache/apk" ]] || return 1
+    while IFS= read -r file; do
+        [[ -n "$file" ]] || continue
+        if tar -xzOf "$file" APKINDEX 2>/dev/null \
+            | awk -v pkg="$pkg" '
+                BEGIN { RS = ""; FS = "\n" }
+                {
+                    for (i = 1; i <= NF; i++) {
+                        if ($i == "P:" pkg) { print "found"; exit }
+                    }
+                }
+            ' | grep -q found; then
+            return 0
+        fi
+    done < <(find "$TARGET_ROOT/var/cache/apk" -maxdepth 1 -type f \
+        \( -name 'APKINDEX*.tar.gz' -o -name 'APKINDEX*.tar' \) 2>/dev/null | LC_ALL=C sort)
+    return 1
+}
+
 # The correct driver package set to install for the expected driver, selected
 # from the detected package backend (TARGET_PACKAGE_MANAGERS) and the OEM
-# flavour — never from the distribution ID alone.  Fails closed: prints nothing
-# when no concrete package set can be derived from evidence (the reason is
-# reported by gpu_package_set_unavailable_reason()).
+# flavour — never from the distribution ID alone.  The raw CANDIDATE
+# derivation (pure stdout, no side effects — callers may substitute it);
+# the repo proof lives in gpu_proven_driver_packages (which MUST run in the
+# caller's shell, never a command substitution, so the side-channels
+# survive).  Fails closed: prints nothing when no concrete package set can
+# be derived from evidence (the reason is reported by
+# gpu_package_set_unavailable_reason()).
 gpu_correct_driver_packages()
 {
     local expected="${GPU_EXPECTED:-}" backend=""
@@ -38583,11 +38725,15 @@ gpu_correct_driver_packages()
             esac
             ;;
         amdgpu)
+            # The in-kernel amdgpu driver + the firmware + the mesa stack,
+            # derived per backend (the kernel driver itself needs no package
+            # here: it ships with the kernel — the DDX, the Vulkan/mesa
+            # userspace and the AMD firmware are what a re-install restores).
             case "$backend" in
-                apt/dpkg) printf 'xserver-xorg-video-amdgpu mesa-vulkan-drivers\n' ;;
+                apt/dpkg) printf 'xserver-xorg-video-amdgpu mesa-vulkan-drivers firmware-amd-graphics\n' ;;
                 rpm)      printf 'xorg-x11-drv-amdgpu mesa-dri-drivers\n' ;;
-                pacman)   printf 'xf86-video-amdgpu mesa\n' ;;
-                apk)      printf 'xf86-video-amdgpu mesa-dri-gallium\n' ;;
+                pacman)   printf 'xf86-video-amdgpu mesa linux-firmware\n' ;;
+                apk)      printf 'xf86-video-amdgpu mesa-dri-gallium linux-firmware-amdgpu\n' ;;
                 *)        return 0 ;;
             esac
             ;;
@@ -38600,10 +38746,16 @@ gpu_correct_driver_packages()
             esac
             ;;
         radeon)
+            # The radeon in-kernel driver (the pre-GCN generations): the DDX
+            # plus the firmware where the backend carries a radeon-class
+            # firmware package (linux-firmware on Arch, linux-firmware-radeon
+            # on Alpine).  Debian-family radeon firmware rides the non-free
+            # firmware-linux meta — deliberately NOT added (never a guess).
             case "$backend" in
                 apt/dpkg) printf 'xserver-xorg-video-radeon\n' ;;
-                rpm)      printf 'xorg-x11-drv-ati\n' ;;
-                pacman|apk) printf 'xf86-video-ati\n' ;;
+                rpm)      printf 'xorg-x11-drv-ati mesa-dri-drivers\n' ;;
+                pacman)   printf 'xf86-video-ati mesa linux-firmware\n' ;;
+                apk)      printf 'xf86-video-ati mesa-dri-gallium linux-firmware-radeon\n' ;;
                 *)        return 0 ;;
             esac
             ;;
@@ -38611,6 +38763,35 @@ gpu_correct_driver_packages()
             return 0
             ;;
     esac
+}
+
+# The derivation + the repo proof, run IN THE CALLER'S SHELL (never via a
+# command substitution — the round-201 class: the side-channels below must
+# survive to the caller).  Fills GPU_PACKAGE_SET_PROVEN (the proven package
+# array) and GPU_PACKAGE_SET_UNAVAILABLE (the dropped names, space-joined).
+# The proof is the AMD resolution only — the NVIDIA path stays untouched:
+# every candidate is proven present in the scope's own repositories/cache
+# evidence (the cache-only probes the kernel rounds established), never
+# invented; an unproven package is dropped with the honest unavailable shape.
+gpu_proven_driver_packages()
+{
+    local expected="${GPU_EXPECTED:-}" backend=""
+    local -a candidates=()
+    GPU_PACKAGE_SET_PROVEN=()
+    GPU_PACKAGE_SET_UNAVAILABLE=""
+    backend="$(gpu_install_backend)" || return 0
+    read -r -a candidates <<<"$(gpu_correct_driver_packages)"
+    local pkg dropped=""
+    for pkg in "${candidates[@]}"; do
+        if [[ "$expected" != amdgpu && "$expected" != radeon ]] \
+            || gpu_package_repo_available "$pkg" "$backend"; then
+            GPU_PACKAGE_SET_PROVEN+=("$pkg")
+        else
+            dropped="${dropped:+$dropped }$pkg"
+        fi
+    done
+    GPU_PACKAGE_SET_UNAVAILABLE="$dropped"
+    return 0
 }
 
 # The stable reason key for the case where gpu_correct_driver_packages()
@@ -38631,6 +38812,13 @@ gpu_package_set_unavailable_reason()
             return 0
             ;;
     esac
+    # The repo proof dropped every candidate: the honest unavailable shape
+    # (the scope's repositories/cache evidence carries none of the derived
+    # packages), never a guessed set.
+    if [[ -n "${GPU_PACKAGE_SET_UNAVAILABLE:-}" ]]; then
+        printf 'gpu-package-set-unavailable\n'
+        return 0
+    fi
     printf 'gpu-package-set-unknown\n'
 }
 
@@ -38751,9 +38939,19 @@ repair_gpu_install_correct_driver()
     gpu_repair_prepare_evidence
     local -a correct=()
     local backend noop=false
-    read -r -a correct <<<"$(gpu_correct_driver_packages)"
+    # The proof runs in the caller's shell (never a substitution — the
+    # round-201 class): GPU_PACKAGE_SET_PROVEN / GPU_PACKAGE_SET_UNAVAILABLE
+    # must survive to the change-status and the menu wording below.
+    gpu_proven_driver_packages
+    correct=("${GPU_PACKAGE_SET_PROVEN[@]}")
     if ((${#correct[@]} == 0)); then
-        repair_change_status "gpu:install-correct-driver" "unchanged|$(reason "$(gpu_package_set_unavailable_reason)")"
+        local unavailable_key
+        unavailable_key="$(gpu_package_set_unavailable_reason)"
+        if [[ "$unavailable_key" == gpu-package-set-unavailable ]]; then
+            repair_change_status "gpu:install-correct-driver" "unchanged|$(reason "$unavailable_key" "${GPU_PACKAGE_SET_UNAVAILABLE}")"
+        else
+            repair_change_status "gpu:install-correct-driver" "unchanged|$(reason "$unavailable_key")"
+        fi
         return 0
     fi
     msg_log gpu-install-plan "${correct[*]}"
@@ -38932,8 +39130,17 @@ preflight_gpu()
         fail "$(gpu_unavailable_reason)."
     fi
     local -a correct=()
-    read -r -a correct <<<"$(gpu_correct_driver_packages)"
-    ((${#correct[@]} > 0)) || fail "$(reason "$(gpu_package_set_unavailable_reason)")."
+    gpu_proven_driver_packages
+    correct=("${GPU_PACKAGE_SET_PROVEN[@]}")
+    if ((${#correct[@]} == 0)); then
+        local unavailable_key
+        unavailable_key="$(gpu_package_set_unavailable_reason)"
+        if [[ "$unavailable_key" == gpu-package-set-unavailable ]]; then
+            fail "$(reason "$unavailable_key" "${GPU_PACKAGE_SET_UNAVAILABLE}")."
+        else
+            fail "$(reason "$unavailable_key")."
+        fi
+    fi
     [[ "$TARGET_INITRAMFS_BACKEND" == initramfs-tools ]] \
         || fail "The GPU driver swap is only guarded for the initramfs-tools backend (detected: ${TARGET_INITRAMFS_BACKEND:-unknown})."
 }
@@ -39132,8 +39339,17 @@ gpu_interactive_menu()
             # session after the first completed maintenance action.
             labels+=("Re-install the correct driver")
             stages+=("reinstall-driver")
-            labels+=("Re-build the driver module with DKMS")
-            stages+=("rebuild-dkms")
+            # The DKMS rebuild is meaningful only when the driver has a
+            # build-system module to rebuild: the proprietary nvidia driver
+            # or a vendor AMD DKMS module actually registered in the build
+            # system (GPU_DKMS_BUILD_STATUS != none).  An in-kernel driver
+            # (the amdgpu/radeon/nouveau/i915 class) has no DKMS module —
+            # its rebuild is the initramfs rebuild below, never a misleading
+            # DKMS rebuild or a spurious absent/failed.
+            if [[ "$dkms_status" != none && -n "$dkms_status" ]]; then
+                labels+=("Re-build the driver module with DKMS")
+                stages+=("rebuild-dkms")
+            fi
             labels+=("Re-build the initramfs and bootloader")
             stages+=("rebuild-boot")
         fi
@@ -39166,6 +39382,9 @@ gpu_interactive_menu()
             if [[ -n "$installed_summary" ]]; then
                 found+="installed driver: $installed_summary"$'\n'
             fi
+        fi
+        if [[ -n "${GPU_PACKAGE_SET_UNAVAILABLE:-}" ]]; then
+            found+="unavailable in this scope's repositories: ${GPU_PACKAGE_SET_UNAVAILABLE}"$'\n'
         fi
         if [[ -n "$GPU_HARDWARE" ]]; then
             found+="hardware: $GPU_HARDWARE [driver-in-use=${GPU_HARDWARE_DRIVER_IN_USE:-none}]"$'\n'
@@ -39247,11 +39466,19 @@ gpu_interactive_menu()
             nomodeset) repair_nomodeset ;;
             reinstall-driver)
                 # A real driver re-install must regenerate the kernel module
-                # and initramfs, so chain the DKMS rebuild (which also rebuilds
-                # initramfs) after the package install.  The bootloader config
-                # does not need regeneration for a same-driver re-install.
+                # and initramfs.  For a build-system driver (nvidia, or a
+                # vendor AMD DKMS module) chain the DKMS rebuild (which also
+                # rebuilds initramfs); for an in-kernel driver (amdgpu/
+                # radeon/nouveau/i915) the re-embed is the initramfs rebuild
+                # itself — never a misleading DKMS rebuild.  The bootloader
+                # config does not need regeneration for a same-driver
+                # re-install.
                 repair_gpu_install_correct_driver
-                repair_gpu_rebuild_dkms
+                if [[ "$(gpu_menu_dkms_status)" != none ]]; then
+                    repair_gpu_rebuild_dkms
+                else
+                    adaptive_initramfs_repair
+                fi
                 ;;
             rebuild-boot) repair_gpu_rebuild_boot ;;
         esac
@@ -66216,6 +66443,113 @@ kernel_prior_available_versions()
     esac
 }
 
+# Round N (the install-older gating — the user's TUXEDO finding: the
+# "Install older kernel" button was disabled on a healthy host although the
+# kernel diagnostic's OWN additional-candidate evidence proved an installable
+# older kernel — 7.2.12+deb14-amd64 against the running 7.2.13+tux.1.1 — so
+# the prior-kernel derivation must reach the same evidence): the GENERAL
+# prior-compatible candidate for a kernel WITHOUT a DKMS module-build
+# incompatibility.  The round-72 incompatibility derivation (the module's
+# declared ceiling) stays authoritative when the incompatibility evidence
+# exists — this resolver fills the no-incompat gap ONLY, and it consumes the
+# SAME cache evidence the additional-candidate probe uses: on apt/dpkg the
+# same package-index candidate cache (apt_kernel_candidate_cache) scanned at
+# the VERSIONED-stanza level (the round-72 scan — the additional probe reads
+# only each family's newest version, which on a host whose meta points
+# FORWARD names no older candidate even though the cache carries the real
+# older stanzas — the Debian-rig shape), and the round-69 plain `kernel`
+# NEVRAs from the same cache-only repoquery source on rpm.  For an installed
+# kernel <kver> the candidate is the newest installable candidate strictly
+# older than <kver> AND within <kver>'s own series (the round-72 series-aware
+# bound — 7.2.12 is within the 7.2 series of a 7.2.13 kernel); the pick
+# orders by the STRIPPED version token, so among equal versions the flavor
+# suffix never outranks — the deterministic sort-first wins (the plain
+# family, amd64 before cloud-amd64/rt-amd64).  The picked candidate must
+# then pass the round-71 installability proof (image+headers simulation) —
+# an undecidable or not-installable pick resolves nothing (fail closed).
+# pacman/apk stay the honest empty (their repositories carry exactly one
+# current version per flavor).  Prints "<version>\t<package-set>" or nothing
+# (fail closed).  Read-only; bounded.
+kernel_general_prior_candidate()
+{
+    local kver="$1" series="" best="" best_tok="" v="" v_tok="" state=""
+    [[ -n "$kver" ]] || return 1
+    # The series-aware bound: the installed kernel's own series (the leading
+    # digit-dot token minus the last dot group — 7.2.13+tux.1.1 -> 7.2).  The
+    # round-72 comparator treats "within the bound" as "not newer than the
+    # bound", so the full 7.2.x series stays admissible exactly as the ruling
+    # defines; a degenerate single-group token skips the bound (older-than
+    # alone then decides).
+    series="${kver%%[^0-9.]*}"
+    series="${series%.}"
+    series="${series%.*}"
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            # The round-72 versioned-stanza scan over the SAME cache the
+            # additional-candidate probe reads; ascending full-version order,
+            # so among equal stripped tokens the sort-first (the plain family)
+            # is seen first and wins the tie.
+            while IFS= read -r v; do
+                [[ -n "$v" ]] || continue
+                kernel_version_older "$v" "$kver" || continue
+                [[ -z "$series" ]] || dkms_kernel_within_bound "$v" "$series" 2>/dev/null || continue
+                v_tok="${v%%[^0-9.]*}"
+                if [[ -z "$best" ]] \
+                    || [[ "$(kernel_version_compare "$v_tok" "$best_tok")" == gt ]]; then
+                    best="$v"
+                    best_tok="$v_tok"
+                fi
+            done < <(apt_kernel_available_image_versions 2>/dev/null)
+            [[ -n "$best" ]] || return 1
+            # The round-71 installability proof on the pick (the image +
+            # headers pair the CONFIRM will name); positive evidence only.
+            state="$(kernel_repo_latest_installability "$best" 2>/dev/null || true)"
+            [[ "$state" == installable ]] || return 1
+            printf '%s\t%s\n' "$best" "linux-image-$best,linux-headers-$best"
+            ;;
+        rpm)
+            while IFS= read -r v; do
+                [[ -n "$v" ]] || continue
+                kernel_version_older "$v" "$kver" || continue
+                [[ -z "$series" ]] || dkms_kernel_within_bound "$v" "$series" 2>/dev/null || continue
+                best="$v"
+            done < <(kernel_prior_available_versions 2>/dev/null)
+            [[ -n "$best" ]] || return 1
+            printf '%s\t%s\n' "$best" "kernel-$best,kernel-devel-$best"
+            ;;
+        pacman|apk|*)
+            # One current version per flavor — no versioned older image
+            # resolves (the honest empty, never a fabricated candidate).
+            return 1
+            ;;
+    esac
+}
+
+# Round N (the install-older gating — the user's TUXEDO finding): the
+# unified prior-kernel resolution for ONE installed kernel.  The DKMS
+# incompatibility path stays authoritative (the round-72 module-ceiling
+# derivation — never weakened), and a kernel WITHOUT the incompatibility
+# evidence resolves through the GENERAL derivation above (the same cache
+# evidence the additional-candidate probe uses).  Prints
+# "<version>\t<package-set>" or nothing.  Read-only.
+kernel_install_prior_resolved()
+{
+    local kver="$1" entry bound cand
+    [[ -n "$kver" ]] || return 1
+    entry="$(dkms_incompat_for_kernel "$kver" 2>/dev/null || true)"
+    if [[ -n "$entry" ]]; then
+        bound="$(dkms_incompat_bound_for_kernel "$kver" 2>/dev/null || true)"
+        cand="$(dkms_incompat_prior_kernel_candidate "$kver" "${bound:-unknown}" 2>/dev/null || true)"
+        [[ -n "$cand" ]] || return 1
+        case "${TARGET_PACKAGE_MANAGER:-}" in
+            rpm) printf '%s\t%s\n' "$cand" "kernel-$cand,kernel-devel-$cand" ;;
+            *)   printf '%s\t%s\n' "$cand" "linux-image-$cand" ;;
+        esac
+        return 0
+    fi
+    kernel_general_prior_candidate "$kver" 2>/dev/null || true
+}
+
 # Round 69 (remedy 3): the repository's PRIOR kernel candidate the
 # incompatible module still supports — the newest available versioned kernel
 # image strictly older than <kver> AND within the module's declared
@@ -67192,26 +67526,47 @@ dkms_incompat_remedy_remove_module()
 # Default-class grubenv saved_entry write — the CONFIRM names the boot
 # change); when the switch cannot be proven the install still completes and
 # the verdict names the honest note.  The candidate's OWN compatibility with
-# the module is part of the offer's evidence (candidate <= ceiling).  $1 =
+# the module is part of the offer's evidence (candidate <= ceiling).  Round N
+# (the install-older gating — the user's TUXEDO finding): a kernel WITHOUT
+# the positive incompatibility evidence is no longer refused — the GENERAL
+# prior-compatible derivation (the same cache evidence the
+# additional-candidate probe uses; the round-72 series-aware bound, since no
+# module ceiling exists) resolves the candidate, and the CONFIRM names the
+# exact package set + the boot-selection promise either way.  $1 =
 # kernel version, $2 = the status key the change evidence lands on.  Gated on
-# the positive incompatibility evidence (the round-42 fail-closed pattern);
+# a resolved candidate (the round-42 fail-closed pattern);
 # never automatic, never global.
 dkms_incompat_remedy_install_prior_kernel()
 {
     local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
-    local switch_avail="" switch_note="" switch_out=""
+    local switch_avail="" switch_note="" switch_out="" general=0 resolved=""
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
-    [[ -n "$entry" ]] || fail "No proven module-vs-kernel incompatibility evidence for kernel $kver."
-    mod_ver="${entry%%$'\t'*}"
-    bound="$(dkms_incompat_bound_for_kernel "$kver" 2>/dev/null || true)"
-    cand="$(dkms_incompat_prior_kernel_candidate "$kver" "${bound:-unknown}" 2>/dev/null || true)"
-    if [[ -z "$cand" ]]; then
-        msg_log module-prior-kernel-unavailable-outcome "$mod_ver" "$kver" "${bound:-unknown}"
-        repair_change_status "$status_key" "unchanged|$(reason prior-kernel-unavailable "$mod_ver" "$kver" "${bound:-unknown}")"
-        return 0
+    if [[ -n "$entry" ]]; then
+        mod_ver="${entry%%$'\t'*}"
+        bound="$(dkms_incompat_bound_for_kernel "$kver" 2>/dev/null || true)"
+        cand="$(dkms_incompat_prior_kernel_candidate "$kver" "${bound:-unknown}" 2>/dev/null || true)"
+        if [[ -z "$cand" ]]; then
+            msg_log module-prior-kernel-unavailable-outcome "$mod_ver" "$kver" "${bound:-unknown}"
+            repair_change_status "$status_key" "unchanged|$(reason prior-kernel-unavailable "$mod_ver" "$kver" "${bound:-unknown}")"
+            return 0
+        fi
+    else
+        # Round N (the install-older gating — the user's TUXEDO finding): no
+        # DKMS incompatibility evidence for this kernel — resolve the prior
+        # compatible candidate from the SAME evidence the additional-candidate
+        # probe uses (the general derivation; the round-72 series-aware bound).
+        general=1
+        resolved="$(kernel_install_prior_resolved "$kver" 2>/dev/null || true)"
+        cand="${resolved%%$'\t'*}"
+        if [[ -z "$cand" ]]; then
+            repair_change_status "$status_key" "unchanged|$(reason prior-kernel-general-unavailable "$kver")"
+            return 0
+        fi
     fi
     # F-G: the install target per backend — apt/dpkg installs the versioned
-    # image package; rpm installs the versioned kernel + kernel-devel NEVRAs
+    # image package (plus the versioned headers pair in the general mode, the
+    # exact set the additional-candidate probe's installability proof covered);
+    # rpm installs the versioned kernel + kernel-devel NEVRAs
     # (the kernel metapackage pulls core/modules and kernel-devel provides the
     # akmods build tree, the repair_kernel_install_repo_latest pairing);
     # pacman/apk never reach here with a candidate (their repositories carry
@@ -67221,6 +67576,10 @@ dkms_incompat_remedy_install_prior_kernel()
         rpm) image_pkg="kernel-$cand"; pkg_set="kernel-$cand kernel-devel-$cand" ;;
         *) image_pkg="-"; pkg_set="-" ;;
     esac
+    if (( general == 1 )); then
+        pkg_set="${resolved#*$'\t'}"
+        image_pkg="${pkg_set%%,*}"
+    fi
     # Round 72: probe the boot-default switch availability BEFORE the CONFIRM
     # so the prompt names exactly what will happen (install + the next-boot
     # default switch, or install + the honest note when the target's GRUB
@@ -67229,7 +67588,24 @@ dkms_incompat_remedy_install_prior_kernel()
     if [[ "$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)" == available ]]; then
         switch_avail=1
     fi
-    if (( switch_avail == 1 )); then
+    if (( general == 1 )); then
+        if (( switch_avail == 1 )); then
+            if ! dkms_incompat_remedy_confirm "Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot."; then
+                msg_log prior-kernel-install-declined "$kver"
+                repair_change_status "$status_key" "unchanged|$(reason user-declined)"
+                return 0
+            fi
+        else
+            switch_note="$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)"
+            switch_note="${switch_note#*reason:}"
+            switch_note="${switch_note%%|*}"
+            if ! dkms_incompat_remedy_confirm "Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series. Note: the next-boot default cannot be switched automatically ($(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)) — select the prior kernel from the boot menu on the next reboot."; then
+                msg_log prior-kernel-install-declined "$kver"
+                repair_change_status "$status_key" "unchanged|$(reason user-declined)"
+                return 0
+            fi
+        fi
+    elif (( switch_avail == 1 )); then
         if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module's compatible version lands; the tool re-checks the repositories on the next diagnostic."; then
             msg_log module-prior-kernel-declined "$mod_ver"
             repair_change_status "$status_key" "unchanged|$(reason user-declined)"
@@ -67251,7 +67627,7 @@ dkms_incompat_remedy_install_prior_kernel()
     SAFE_APT_INSTALL_NO_CHANGES=0
     case "${TARGET_PACKAGE_MANAGER:-}" in
         apt/dpkg)
-            safe_apt_install_packages "$(msg install-prior-kernel "$cand")" "Install the prior compatible kernel $cand" no "$image_pkg"
+            safe_apt_install_packages "$(msg install-prior-kernel "$cand")" "Install the prior compatible kernel $cand" no $pkg_set
             if [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]]; then
                 repair_change_status "$status_key" "unchanged|$(reason install-package-no-op)"
                 return 0
@@ -67280,13 +67656,23 @@ dkms_incompat_remedy_install_prior_kernel()
     # The ensure's log lines precede the machine verdict in the captured
     # output — match the verdict anywhere, never a line-prefix match.
     if [[ "$switch_out" == *boot-default-switched* ]]; then
-        msg_log module-prior-kernel-boot-default "$cand" "$mod_ver"
-        repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default "$cand")"
+        if (( general == 1 )); then
+            msg_log prior-kernel-general-boot-default "$cand"
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-default "$cand")"
+        else
+            msg_log module-prior-kernel-boot-default "$cand" "$mod_ver"
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default "$cand")"
+        fi
     else
         switch_note="${switch_out#*reason:}"
         switch_note="${switch_note%%|*}"
-        msg_log module-prior-kernel-boot-default-unavailable "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
-        repair_change_status "$status_key" "changed|$(reason prior-kernel-installed "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+        if (( general == 1 )); then
+            msg_log module-prior-kernel-boot-default-unavailable "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+        else
+            msg_log module-prior-kernel-boot-default-unavailable "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-installed "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+        fi
     fi
     # F1 (P1): the installed prior kernel only takes effect when it is booted
     # — both changed verdicts above carry the reboot-required marker (D4: the
@@ -70616,16 +71002,17 @@ repair_kernel_unhold()
 }
 
 # `kernel-install-prior` — the round-72 prior-compatible-kernel install for
-# the selected kernel (its own CONFIRM rides inside the remedy).
+# the selected kernel (its own CONFIRM rides inside the remedy).  Round N
+# (the install-older gating — the user's TUXEDO finding): the positive DKMS
+# incompatibility evidence is no longer a hard pre-gate — a kernel WITHOUT
+# it still resolves a prior compatible candidate from the same cache
+# evidence the additional-candidate probe uses (the general derivation), so
+# the remedy itself re-derives the authoritative candidate either way.
 repair_kernel_install_prior()
 {
     local kver="${REPAIR_KERNEL_VERSION:-$KERNEL_LATEST}"
     kernel_manager_prepare_inventory
     [[ -n "$kver" ]] || { repair_change_status "kernels:install-prior" "unchanged|$(reason kernel-hold-no-targets "")"; return 0; }
-    if ! dkms_incompat_for_kernel "$kver" >/dev/null 2>&1; then
-        repair_change_status "kernels:install-prior" "unchanged|$(reason prior-kernel-no-evidence "$kver")"
-        return 0
-    fi
     KERNEL_STAGE_STATUS_KEY="kernels:install-prior"
     ensure_target_rw_for_mutation
     dkms_incompat_remedy_install_prior_kernel "$kver" "kernels:install-prior"
@@ -71368,8 +71755,91 @@ kernel_module_build_matrix_collect()
         dkms)   kernel_module_matrix_dkms ;;
         akmods) kernel_module_matrix_akmods ;;
         akms)   kernel_module_matrix_akms ;;
-        none)   return 0 ;;
+        none)   ;;
     esac
+    # The IN-KERNEL drivers the hardware evidence names join the matrix
+    # honestly: an in-kernel driver (the amdgpu class) has NO build-system
+    # module — the `in-kernel` state, never an absent/failed guess.  A
+    # DKMS-built driver (nvidia) rides the build-system rows above instead.
+    # Read-only; a probe failure adds nothing (the three-state honesty).
+    kernel_module_matrix_in_kernel_gpus
+}
+
+# The matrix representation of the scope's IN-KERNEL GPU drivers: one
+# `<kver>|<mod>:in-kernel` line per installed kernel plus the repository-latest
+# pseudo-row (an in-kernel driver ships with the kernel — there is nothing to
+# build against the next one either).  The driver per detected GPU device
+# derives from the hardware evidence (the vendor map refined by the kernel's
+# own bound driver for the AMD amdgpu/radeon pair); only in-kernel families
+# (amdgpu/radeon/nouveau/i915) are represented — nvidia is a build-system
+# module and stays in the dkms/akmods/akms rows.  The D9 line shape is
+# unchanged: the state vocabulary gains `in-kernel`.
+kernel_module_matrix_in_kernel_gpus()
+{
+    local i vendor drv in_use mod
+    # NOTE: the local array names here must NOT collide with the legacy
+    # port's associative-array rewrite list (legacy/port.sh rewrite_assoc) —
+    # the name `seen` is an assoc array elsewhere in the helper, so this
+    # function's dedupe set is named inkernel_seen (the port anchors on
+    # ${name[ exactly; an indexed-array collision would corrupt the ported
+    # body).
+    local -a vers=() inkernel_seen=()
+    ((${#KERNEL_INVENTORY_VERSIONS[@]} > 0)) && vers=("${KERNEL_INVENTORY_VERSIONS[@]}")
+    ((${#vers[@]} > 0)) || return 0
+    # The scope's GPU hardware evidence (read-only: sysfs on the host, the
+    # target's own boot log on a repair target).  Collected here only when the
+    # GPU section has not already gathered it; the collection is shared.
+    if (( GPU_EVIDENCE_COLLECTED != 1 )); then
+        gpu_hardware_evidence 2>/dev/null || true
+    fi
+    for i in "${!GPU_HARDWARE_DEVICES[@]}"; do
+        vendor="${GPU_HARDWARE_DEVICES[$i]%%:*}"
+        drv="$(gpu_pciid_to_driver "${vendor,,}")"
+        case "$drv" in
+            amdgpu|radeon|nouveau|i915) ;;
+            *) continue ;;
+        esac
+        # The AMD pair resolves from the kernel's bound driver evidence when
+        # recorded (the 1002 family), else the vendor map's default.
+        mod="$drv"
+        if [[ "${vendor,,}" == 1002 ]]; then
+            in_use="${GPU_HARDWARE_DRIVERS[$i]:-none}"
+            case "${in_use,,}" in
+                amdgpu|radeon) mod="${in_use,,}" ;;
+            esac
+        fi
+        kernel_in_list "$mod" "${inkernel_seen[@]}" && continue
+        inkernel_seen+=("$mod")
+        for ki in "${!vers[@]}"; do
+            KERNEL_MODULE_MATRIX+=("${vers[$ki]}|$mod:in-kernel")
+        done
+        KERNEL_MODULE_MATRIX+=("repo-latest|$mod:in-kernel")
+    done
+    # The target scope's primary (the boot-log derivation) may carry the only
+    # device when the class-03 enumeration was quiet; represent it the same
+    # way (the host path's primary is always inside GPU_HARDWARE_DEVICES).
+    if (( RUNNING_HOST_MODE != 1 )) && [[ -n "$GPU_PRIMARY" ]]; then
+        vendor="${GPU_PRIMARY%%:*}"
+        drv="$(gpu_pciid_to_driver "${vendor,,}")"
+        case "$drv" in
+            amdgpu|radeon|nouveau|i915) ;;
+            *) return 0 ;;
+        esac
+        mod="$drv"
+        if [[ "${vendor,,}" == 1002 ]]; then
+            in_use="${GPU_PRIMARY_DRIVER_IN_USE:-none}"
+            case "${in_use,,}" in
+                amdgpu|radeon) mod="${in_use,,}" ;;
+            esac
+        fi
+        kernel_in_list "$mod" "${inkernel_seen[@]}" || {
+            for ki in "${!vers[@]}"; do
+                KERNEL_MODULE_MATRIX+=("${vers[$ki]}|$mod:in-kernel")
+            done
+            KERNEL_MODULE_MATRIX+=("repo-latest|$mod:in-kernel")
+        }
+    fi
+    return 0
 }
 
 # The per-kernel cell state of one dkms module: the positive status entry,

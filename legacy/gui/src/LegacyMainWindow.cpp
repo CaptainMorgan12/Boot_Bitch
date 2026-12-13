@@ -14466,6 +14466,7 @@ const LegacyCapabilityReasonSpec legacyCapabilityReasonSpecs[] = {
     { "efi-stub-needs-uefi", QT_TRANSLATE_NOOP("LegacyMainWindow", "EFI-stub boot requires UEFI firmware; the recovery host booted in legacy BIOS mode.") },
     { "gpu-driver-unknown", QT_TRANSLATE_NOOP("LegacyMainWindow", "No expected GPU driver could be derived from hardware, package recommendations or the OEM flavour.") },
     { "gpu-hybrid-ambiguous", QT_TRANSLATE_NOOP("LegacyMainWindow", "Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.") },
+    { "gpu-package-set-unavailable", QT_TRANSLATE_NOOP("LegacyMainWindow", "The scope's repositories do not provably carry the derived GPU driver packages (%1); the install is refused rather than guessing.") },
     { "grub-bios-no-efi", QT_TRANSLATE_NOOP("LegacyMainWindow", "GRUB detected on legacy BIOS; no EFI boot path is available.") },
     { "incomplete-dpkg", QT_TRANSLATE_NOOP("LegacyMainWindow", "The target dpkg database or executable is incomplete.") },
     { "invalid-grubenv", QT_TRANSLATE_NOOP("LegacyMainWindow", "The grubenv file is missing or not a valid GRUB environment block.") },

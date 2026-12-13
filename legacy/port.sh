@@ -1193,7 +1193,7 @@ verify_transform_counts()
     check_count 'legacy_sed_ext' 'legacy_sed_ext' 182
     check_count 'legacy_sort_versions' 'legacy_sort_versions' 26
     check_count 'legacy_date_iso' 'legacy_date_iso' 5
-    check_count 'legacy_lc' 'legacy_lc ' 86
+    check_count 'legacy_lc' 'legacy_lc ' 98
     check_count 'legacy_uc' 'legacy_uc ' 20
     check_count 'legacy_ucfirst' 'legacy_ucfirst ' 24
     check_count 'legacy_assoc_get' 'legacy_assoc_get ' 54

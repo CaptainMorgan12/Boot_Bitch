@@ -3655,6 +3655,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "gpu-no-blacklist-needed", QT_TRANSLATE_NOOP("MainWindow", "No conflicting module needs to be blacklisted for the chosen driver stack.") },
     { "gpu-no-older-kernel", QT_TRANSLATE_NOOP("MainWindow", "No older kernel is pinned to the GPU driver; nothing to remove.") },
     { "gpu-no-wrong-driver", QT_TRANSLATE_NOOP("MainWindow", "No wrong driver package is installed; nothing to purge.") },
+    { "gpu-package-set-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The scope's repositories do not provably carry the derived GPU driver packages (%1); the install is refused rather than guessing.") },
     { "gpu-package-set-unknown", QT_TRANSLATE_NOOP("MainWindow", "No concrete package set for the expected GPU driver could be derived from the detected package backend and installed-package evidence; the driver swap is refused rather than guessing.") },
     { "gpu-purge-no-changes", QT_TRANSLATE_NOOP("MainWindow", "The simulated driver purge proposed no package changes.") },
     { "gpu-verified", QT_TRANSLATE_NOOP("MainWindow", "The graphics driver stack is consistent: no driver mismatch and no failed or absent DKMS build were found, so the running driver was left untouched.") },
@@ -3755,6 +3756,9 @@ const ReasonSpec kReasonSpecs[] = {
     { "prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "prior-kernel-installed-monitoring", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.") },
     { "prior-kernel-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module's declared ceiling is kernel %3); the repositories carry no older compatible candidate.") },
+    { "prior-kernel-general-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior compatible kernel resolves in this scope's repositories for kernel %1 (no installable image older than %1 within its series); nothing was changed.") },
+    { "prior-kernel-general-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed and set as the next-boot default — the system boots it on the next reboot.") },
+    { "prior-kernel-general-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.") },
     { "missing-graphical-target", QT_TRANSLATE_NOOP("MainWindow", "graphical.target is missing from the target.") },
     { "missing-grub2-editenv", QT_TRANSLATE_NOOP("MainWindow", "grub2-editenv is not installed in the target.") },
     { "missing-grub2-install", QT_TRANSLATE_NOOP("MainWindow", "grub2-install is not installed in the target.") },
@@ -4055,6 +4059,8 @@ const MsgSpec kMsgSpecs[] = {
         { "module-prior-kernel-boot-default-unchanged", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default already names the prior kernel %1 (grubenv saved_entry=%2); nothing was written.") },
         { "set-prior-kernel-grub-default", QT_TRANSLATE_NOOP("MainWindow", "Set the target's next-boot default to the prior kernel %1") },
         { "module-prior-kernel-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for module %1 was declined; nothing was changed.") },
+        { "prior-kernel-install-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for kernel %1 was declined; nothing was changed.") },
+        { "prior-kernel-general-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the next-boot default — the system boots it on the next reboot.") },
         { "kernel-install-repo-latest-declined-incompat", QT_TRANSLATE_NOOP("MainWindow", "The repository-latest kernel install was declined: the installed DKMS module %1 declares a lower highest-compatible kernel version.") },
         { "module-prior-kernel-guidance", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed: boot it temporarily until the module %2's compatible version lands (the tool re-checks the repositories on the next diagnostic).") },
         { "module-prior-kernel-monitoring", QT_TRANSLATE_NOOP("MainWindow", "Boot the prior kernel now; the module %1 update stays monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %2) on the next diagnostic.") },
@@ -8759,6 +8765,10 @@ RepairProgressDialog::RepairProgressDialog(const QString &title, QWidget *parent
     m_output = new QPlainTextEdit;
     m_output->setObjectName(QStringLiteral("repairProgressOutputPane"));
     m_output->setReadOnly(true);
+    // Finding 1 (the user's review): the repair transcript (its `====
+    // REPAIR ====` / `=== %1 ===` framing headers included) must be
+    // selectable + copyable; the flags are pinned explicitly.
+    m_output->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_output->setLineWrapMode(QPlainTextEdit::WidgetWidth);
     m_output->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
     m_output->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
@@ -9552,6 +9562,16 @@ MainWindow::MainWindow(QWidget *parent)
         if (page == m_systemsPage) {
             QTimer::singleShot(0, this, &MainWindow::updateDeviceTreeHeight);
         }
+        // The Kernels table's wrapped row heights depend on the REAL column
+        // widths, which are only known once the page is visible in the tab
+        // stack (the capability-rows T3.1 pattern): a table populated while
+        // the Kernels page was hidden (an auto-refresh after a repair on
+        // another tab) measured the construction-time widths, so long
+        // State/Hold cells stayed at the one-line height with the wrapped
+        // text elided.  Re-measure on the next turn.
+        if (page == m_kernelsPage) {
+            QTimer::singleShot(0, this, [this] { resizeKernelManagerRows(); });
+        }
         // The Settings page's upper pane wraps against its final viewport width,
         // which is only known once the page becomes visible in the tab stack;
         // re-apply the splitter default sizing on the next event-loop turn so a
@@ -9792,6 +9812,14 @@ bool MainWindow::eventFilter(QObject *watched, QEvent *event)
         // viewport width change (the T3.10 width-change re-hug rule).  The
         // pass's own re-entrancy guard + convergence chain keep this bounded.
         updateDeviceTreeHeight();
+    }
+    // The Kernels table's content-driven column distribution follows every
+    // viewport width change (the window drag, the splitter movement, the
+    // tab-visibility pass) — the same re-entrancy-guarded pattern as the
+    // Systems tree above.
+    if (m_kernelManagerTable && watched == m_kernelManagerTable->viewport()
+        && event->type() == QEvent::Resize) {
+        QTimer::singleShot(0, this, [this] { distributeKernelManagerColumns(); });
     }
     // The shell command field is single-line, so Up/Down are otherwise unused;
     // consume them to navigate the session command history.
@@ -10281,6 +10309,7 @@ QWidget *MainWindow::buildSystemsPage()
     unlockStatusLayout->setContentsMargins(8, 8, 8, 8);
     m_unlockStatusView = new QPlainTextEdit;
     m_unlockStatusView->setReadOnly(true);
+    m_unlockStatusView->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_unlockStatusView->setUndoRedoEnabled(false);
     m_unlockStatusView->setLineWrapMode(QPlainTextEdit::WidgetWidth);
     m_unlockStatusView->setHorizontalScrollBarPolicy(Qt::ScrollBarAlwaysOff);
@@ -10572,6 +10601,12 @@ QWidget *MainWindow::buildDiagnosticsPage()
 
     m_diagnosticResults = new QPlainTextEdit;
     m_diagnosticResults->setReadOnly(true);
+    // Finding 1 (the user's review): the report headers and every line of the
+    // report pane must be selectable + copyable like any other text.  The
+    // plain-text discipline stays — only the interaction flags are pinned, so
+    // no future edit can regress the selection (Qt's read-only defaults
+    // already allow it; this makes it explicit and provable).
+    m_diagnosticResults->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_diagnosticResults->setPlaceholderText(tr("Diagnostic results appear here."));
     m_diagnosticResults->setLineWrapMode(QPlainTextEdit::WidgetWidth);
     m_diagnosticResults->setWordWrapMode(QTextOption::WrapAtWordBoundaryOrAnywhere);
@@ -11313,6 +11348,9 @@ QWidget *MainWindow::buildSnapshotsPage()
     m_snapshotTable->sortByColumn(1, Qt::DescendingOrder);
     m_snapshotDetails = new QPlainTextEdit;
     m_snapshotDetails->setReadOnly(true);
+    // Finding 1 (the user's review): the snapshot details transcript must be
+    // selectable + copyable; the flags are pinned explicitly.
+    m_snapshotDetails->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_snapshotDetails->setPlaceholderText(tr(
         "Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user."));
     m_snapshotDetails->setMinimumHeight(120);
@@ -12159,6 +12197,9 @@ QWidget *MainWindow::buildBootEntriesPage()
 
     m_bootEntriesDetails = new GrubMenuDetails;
     m_bootEntriesDetails->setReadOnly(true);
+    // Finding 1 (the user's review): the boot-entries detail transcript must
+    // be selectable + copyable; the flags are pinned explicitly.
+    m_bootEntriesDetails->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_bootEntriesDetails->setPlaceholderText(tr(
         "Select Host Maintenance on the protected running-host card, or a repair target in Systems, to manage firmware boot entries. Load Entries lists the current scope's UEFI entries read-only."));
     // The details floor is its true three-line content height (plus a small
@@ -12309,6 +12350,9 @@ QWidget *MainWindow::buildBootEntriesPage()
 
     m_grubMenuDetails = new GrubMenuDetails;
     m_grubMenuDetails->setReadOnly(true);
+    // Finding 1 (the user's review): the boot-menu detail transcript must be
+    // selectable + copyable; the flags are pinned explicitly.
+    m_grubMenuDetails->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_grubMenuDetails->setPlaceholderText(tr(
         "Switch the view selector to Boot menu to list the current scope's boot menu read-only."));
     // The details floor is its true three-line content height (label, kernel,
@@ -14397,6 +14441,9 @@ QWidget *MainWindow::buildChrootShellPage()
 
     m_chrootShellOutput = new QPlainTextEdit;
     m_chrootShellOutput->setReadOnly(true);
+    // Finding 1 (the user's review): the shell transcript must be selectable
+    // + copyable; the flags are pinned explicitly.
+    m_chrootShellOutput->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     // Shell transcripts routinely carry lines wider than the pane (package
     // manager progress, URLs, helper paths) and long unbroken tokens. Wrap at
     // the widget width so nothing is clipped at the default window size: at
@@ -14906,6 +14953,9 @@ QWidget *MainWindow::buildLogsPage()
     m_priorLogBanner = new QLabel;
     m_priorLogBanner->setObjectName(QStringLiteral("priorLogBanner"));
     m_priorLogBanner->setWordWrap(true);
+    // Finding 1 (the user's review): the prior-log banner (heading text in
+    // the transcript view) must be selectable + copyable like any other text.
+    m_priorLogBanner->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     m_priorLogBanner->setFrameShape(QFrame::StyledPanel);
     m_priorLogBanner->setContentsMargins(8, 5, 8, 5);
     m_priorLogBanner->setVisible(false);
@@ -14913,6 +14963,11 @@ QWidget *MainWindow::buildLogsPage()
 
     m_logView = new QPlainTextEdit;
     m_logView->setReadOnly(true);
+    // Finding 1 (the user's review): the log-entry category headers
+    // ("──────── CATEGORY ────────") and every transcript line must be
+    // selectable + copyable; the flags are pinned explicitly (the plain-text
+    // discipline stays).
+    m_logView->setTextInteractionFlags(Qt::TextSelectableByMouse | Qt::TextSelectableByKeyboard);
     // Logs grow continuously. Reserve the vertical scrollbar gutter from the
     // beginning so wrapped lines do not reflow sideways when scrolling starts.
     m_logView->setVerticalScrollBarPolicy(Qt::ScrollBarAlwaysOn);
@@ -39583,6 +39638,9 @@ static QString kernelManagerMatrixCellText(const QString &state)
     if (state == QStringLiteral("absent")) {
         return QCoreApplication::translate("MainWindow", "not built");
     }
+    if (state == QStringLiteral("in-kernel")) {
+        return QCoreApplication::translate("MainWindow", "in kernel");
+    }
     if (state == QStringLiteral("failed-state-blocker")) {
         return QCoreApplication::translate("MainWindow", "failed (state blocker)");
     }
@@ -39610,6 +39668,45 @@ static QString kernelManagerMatrixCellText(const QString &state)
         return QCoreApplication::translate("MainWindow", "unknown");
     }
     return state;
+}
+
+// The shared wrapped-row height pass for the kernel-manager surfaces (the
+// Kernels table and the additional-kernel candidates dialog — the
+// capabilities-table discipline): each row's height derives from the wrapped
+// cell content at the CURRENT column widths.  A cell that fits its column
+// stays at the one-line height; a longer cell grows its row to its real
+// wrapped boundingRect height; a widened column shrinks the row back
+// (setRowHeight sets both directions, deliberately — sizeHint-based
+// row-resizing may keep a previous larger height).
+static void resizeWrappedTableRows(QTableWidget *table)
+{
+    if (!table) {
+        return;
+    }
+    const QFontMetrics metrics(table->font());
+    const int oneLineHeight = metrics.lineSpacing() + 10;
+    table->verticalHeader()->setDefaultSectionSize(oneLineHeight);
+
+    for (int row = 0; row < table->rowCount(); ++row) {
+        int rowHeight = oneLineHeight;
+        bool needsWrapping = false;
+        for (int column = 0; column < table->columnCount(); ++column) {
+            QTableWidgetItem *item = table->item(row, column);
+            if (!item || item->text().isEmpty()) {
+                continue;
+            }
+            const int availableWidth = qMax(24, table->columnWidth(column) - 14);
+            if (metrics.horizontalAdvance(item->text()) <= availableWidth) {
+                continue;
+            }
+            needsWrapping = true;
+            const QRect bounds = metrics.boundingRect(
+                QRect(0, 0, availableWidth, 10000),
+                Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop, item->text());
+            rowHeight = qMax(rowHeight, bounds.height() + 10);
+        }
+        table->setRowHeight(row, needsWrapping ? rowHeight : oneLineHeight);
+    }
 }
 
 QWidget *MainWindow::buildKernelsPage()
@@ -39658,7 +39755,7 @@ QWidget *MainWindow::buildKernelsPage()
         tr("Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n"
            "\n"
            "Actions:\n"
-           "• Install older kernel — install the prior compatible repository kernel for a kernel whose module build is provably incompatible, and boot it next (the round-72 remedy).\n"
+           "• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n"
            "• Boot into it next reboot — switch the next-boot default to an installed older kernel.\n"
            "• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n"
            "• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n"
@@ -39695,6 +39792,9 @@ QWidget *MainWindow::buildKernelsPage()
     m_kernelManagerTable->setTextElideMode(Qt::ElideRight);
     m_kernelManagerTable->setFrameShape(QFrame::StyledPanel);
     m_kernelManagerTable->setFrameShadow(QFrame::Plain);
+    // The content-driven column distribution re-runs on every viewport width
+    // change (the Systems tree pattern — the eventFilter branch above).
+    m_kernelManagerTable->viewport()->installEventFilter(this);
     installCopyAction(m_kernelManagerTable);
     // A sensible floor (a few rows visible at the minimum window height; the
     // page scrolls below it) — the capability table's floor pattern.  The
@@ -39703,6 +39803,20 @@ QWidget *MainWindow::buildKernelsPage()
     const QFontMetrics kernelRowMetrics(m_kernelManagerTable->font());
     m_kernelManagerTable->setMinimumHeight(4 * (kernelRowMetrics.lineSpacing() + 10));
     m_kernelManagerTable->setMinimumWidth(0);
+    // The row-height discipline (the capabilities-table pattern): rows
+    // compute their height from the wrapped cell content at the CURRENT
+    // column widths (resizeKernelManagerRows — the sizeHint/heightForWidth
+    // path), so no cell text is cut at any column width.  The vertical
+    // header stays Fixed with a one-line floor; the horizontal header's
+    // sectionResized hook re-measures after every column-width change (the
+    // stretch-last column re-wraps with the window, and a user column drag
+    // changes the wrap points).
+    m_kernelManagerTable->verticalHeader()->setSectionResizeMode(QHeaderView::Fixed);
+    m_kernelManagerTable->verticalHeader()->setMinimumSectionSize(
+        qMax(24, kernelRowMetrics.lineSpacing() + 10));
+    connect(m_kernelManagerTable->horizontalHeader(), &QHeaderView::sectionResized, this, [this] {
+        QTimer::singleShot(0, this, [this] { resizeKernelManagerRows(); });
+    });
     QHeaderView *kernelHeader = m_kernelManagerTable->horizontalHeader();
     kernelHeader->setSectionResizeMode(0, QHeaderView::Interactive);
     kernelHeader->setSectionResizeMode(1, QHeaderView::Interactive);
@@ -39728,23 +39842,46 @@ QWidget *MainWindow::buildKernelsPage()
     actionPaneLayout->setSpacing(8);
 
     // The global actions (the meta-chain hold, the release, the cleanups).
-    m_kernelHoldChainButton = new WrappedPushButton(tr("Hold the kernel upgrade chain"));
-    m_kernelReleaseHoldsButton = new WrappedPushButton(tr("Release the kernel holds"));
+    // The label-budget rule (the user's review): the button TEXT carries the
+    // tightest honest naming; the tooltip carries the fuller detail; the
+    // accessible name keeps the fuller form.
+    m_kernelHoldChainButton = new WrappedPushButton(tr("Hold kernel upgrades"));
+    m_kernelHoldChainButton->setToolTip(tr(
+        "Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release."));
+    m_kernelReleaseHoldsButton = new WrappedPushButton(tr("Release holds"));
+    m_kernelReleaseHoldsButton->setToolTip(tr(
+        "Release the selective kernel holds (apt-mark unhold, dnf5 versionlock delete or pacman IgnorePkg) so the next upgrade can move the kernel again."));
     m_kernelCleanupHeadersButton = new WrappedPushButton(tr("Remove orphaned headers"));
-    m_kernelCleanupKernelsButton = new WrappedPushButton(tr("Remove orphaned kernel components"));
-    m_kernelCleanupSupportButton = new WrappedPushButton(tr("Remove orphaned build support"));
+    m_kernelCleanupHeadersButton->setToolTip(tr(
+        "Remove the orphaned header packages and residue — headers installed without a matching kernel."));
+    m_kernelCleanupKernelsButton = new WrappedPushButton(tr("Remove kernel residue"));
+    m_kernelCleanupKernelsButton->setToolTip(tr(
+        "Remove the orphaned kernel components — files whose owning packages are already gone."));
+    m_kernelCleanupSupportButton = new WrappedPushButton(tr("Remove build residue"));
+    m_kernelCleanupSupportButton->setToolTip(tr(
+        "Remove the orphaned kernel build-support residue — headers and sources without a matching kernel."));
     for (QPushButton *button : {m_kernelHoldChainButton, m_kernelReleaseHoldsButton,
                                 m_kernelCleanupHeadersButton, m_kernelCleanupKernelsButton,
                                 m_kernelCleanupSupportButton}) {
         actionPaneLayout->addWidget(button);
     }
 
-    // The selection-scoped per-kernel actions.
+    // The selection-scoped per-kernel actions (the label-budget rule as above).
     m_kernelInstallOlderButton = new WrappedPushButton(tr("Install older kernel"));
-    m_kernelBootIntoButton = new WrappedPushButton(tr("Boot into it next reboot"));
+    m_kernelInstallOlderButton->setToolTip(tr(
+        "Install the prior compatible repository kernel for the selected kernel and boot it next."));
+    m_kernelBootIntoButton = new WrappedPushButton(tr("Boot into it"));
+    m_kernelBootIntoButton->setToolTip(tr(
+        "Switch the next-boot default to this installed older kernel."));
     m_kernelHoldButton = new WrappedPushButton(tr("Hold kernel"));
+    m_kernelHoldButton->setToolTip(tr(
+        "Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold."));
     m_kernelReleaseButton = new WrappedPushButton(tr("Release kernel hold"));
+    m_kernelReleaseButton->setToolTip(tr(
+        "Release the selective hold on this kernel's package set; the next upgrade can move it again."));
     m_kernelRemoveButton = new WrappedPushButton(tr("Remove kernel"));
+    m_kernelRemoveButton->setToolTip(tr(
+        "Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected."));
     for (QPushButton *button : {m_kernelInstallOlderButton, m_kernelBootIntoButton,
                                 m_kernelHoldButton, m_kernelReleaseButton,
                                 m_kernelRemoveButton}) {
@@ -39755,6 +39892,8 @@ QWidget *MainWindow::buildKernelsPage()
     // load additional kernels): the Load button opens the candidate list
     // (the vendor flavors + the honest mainline row).
     m_kernelLoadAdditionalButton = new WrappedPushButton(tr("Load additional kernels"));
+    m_kernelLoadAdditionalButton->setToolTip(tr(
+        "Open the additional kernel candidates the scope's repositories prove installable, plus the honest mainline state."));
     actionPaneLayout->addWidget(m_kernelLoadAdditionalButton);
     actionPaneLayout->addStretch(1);
 
@@ -39916,6 +40055,7 @@ void MainWindow::refreshKernelManagerTable()
     QStringList installedOrder;               // the `Kernel installed:` line order
     QHash<QString, QStringList> installedPackages; // version -> packages
     QHash<QString, QString> installedSizes;        // version -> "size="
+    QHash<QString, QPair<QString, QString>> priorCandidates; // version -> (candidate, pkgs)
     const auto starts = [](const QString &line, const char *prefix) {
         return line.startsWith(QLatin1String(prefix));
     };
@@ -40037,6 +40177,28 @@ void MainWindow::refreshKernelManagerTable()
                 }
                 m_kernelManagerAnyIncompat = true;
             }
+        } else if (starts(line, "Kernel prior compatible candidate:")) {
+            // Round N (the install-older gating — the user's TUXEDO finding):
+            // "<kver> prior=<cand> pkgs=<a,b>" — the prior-compatible
+            // candidate the helper resolved from the same evidence as the
+            // additional-candidate lines.  SOFT evidence — an older baseline
+            // simply lacks these lines and the button stays gated on the
+            // incompatibility evidence alone.
+            const QString rest = line.mid(34).trimmed();
+            const QString kver = rest.section(QLatin1Char(' '), 0, 0);
+            QString cand;
+            QString pkgs;
+            const QStringList tokens = rest.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            for (const QString &token : tokens) {
+                if (token.startsWith(QStringLiteral("prior="))) {
+                    cand = token.mid(6);
+                } else if (token.startsWith(QStringLiteral("pkgs="))) {
+                    pkgs = token.mid(5);
+                }
+            }
+            if (!kver.isEmpty() && !cand.isEmpty()) {
+                priorCandidates.insert(kver, qMakePair(cand, pkgs));
+            }
         }
     }
 
@@ -40093,6 +40255,9 @@ void MainWindow::refreshKernelManagerTable()
             || broken.contains(version) || incomplete.contains(version)
             || orphanedKernels.contains(version);
         row.hasIncompat = incompatKernels.contains(version);
+        const QPair<QString, QString> prior = priorCandidates.value(version);
+        row.priorCandidateVersion = prior.first;
+        row.priorCandidatePkgs = prior.second;
         // The hold state: any of the kernel's grouped packages held (the
         // name-aware compare — F-B: the probe yields names, the grouped
         // packages carry NEVRAs).
@@ -40146,8 +40311,21 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerTable->setColumnCount(columnCount);
     QStringList headers = {tr("Kernel"), tr("State"), tr("Hold")};
     for (const QString &module : m_kernelManagerModules) {
-        headers << QStringLiteral("%1 — %2")
-                      .arg(detectedModuleBuildSystemLabel(), module);
+        // An IN-KERNEL driver (every cell reads `in-kernel`) has no
+        // build-system module: its column header is the bare module name
+        // (never a contradictory "DKMS — amdgpu" label).  A build-system
+        // module keeps the "<build system> — <module>" form.
+        bool inKernelColumn = true;
+        for (const KernelManagerRow &row : m_kernelManagerRows) {
+            if (!row.cells.value(module).startsWith(QStringLiteral("in-kernel"))) {
+                inKernelColumn = false;
+                break;
+            }
+        }
+        headers << (inKernelColumn
+                        ? module
+                        : QStringLiteral("%1 — %2")
+                              .arg(detectedModuleBuildSystemLabel(), module));
     }
     m_kernelManagerTable->setHorizontalHeaderLabels(headers);
     // The wrapped header height follows the section labels and their current
@@ -40176,7 +40354,127 @@ void MainWindow::refreshKernelManagerTable()
             m_kernelManagerTable->setItem(r, 3 + m, readOnlyItem(cellText));
         }
     }
+    // The row heights derive from the wrapped cell content at the CURRENT
+    // column widths; re-measure one turn after the populate so the real
+    // widths exist (the deferred-pass discipline).  The column distribution
+    // (the content-driven proportional pass) runs in the same turn, after
+    // the populate so the content sizeHints are real — the rows re-measure
+    // again inside the distribution when a width changed.
+    QTimer::singleShot(0, this, [this] {
+        resizeKernelManagerRows();
+        distributeKernelManagerColumns();
+    });
     updateKernelManagerActions();
+}
+
+// The Kernels table's row-height pass: the shared wrapped-row measurement
+// at the table's current column widths (the sizeHint/heightForWidth path).
+// Runs deferred one turn after every populate and re-measurement, after
+// every column-width change (the horizontal header's sectionResized hook)
+// and on tab entry (the T3.1 visibility hook).
+void MainWindow::resizeKernelManagerRows()
+{
+    resizeWrappedTableRows(m_kernelManagerTable);
+}
+
+// The Kernels table's column pass (the user's review): the columns
+// distribute MORE EVENLY BY CONTENT.  Each column's natural width is its
+// content's sizeHint (the header label + every cell, the widest wins),
+// floored at the minimum section size; the available viewport width is then
+// handed out PROPORTIONALLY to those natural widths, so a column with wide
+// content keeps its share and cells only wrap when the available space
+// genuinely requires it (wrapping is the last resort at the narrow end).
+// The last column takes the remainder (the stretch-last section); the
+// horizontal scrollbar appears only when the floored sum exceeds the
+// viewport (the table scrolls inside its own viewport, never the page).
+// The re-entrancy guard + the two-pass scrollbar-toggle convergence mirror
+// applyDeviceColumnLayout (the Systems pattern).
+void MainWindow::distributeKernelManagerColumns()
+{
+    if (!m_kernelManagerTable || m_kernelColumnLayoutInProgress) {
+        return;
+    }
+    QHeaderView *header = m_kernelManagerTable->horizontalHeader();
+    const int columnCount = m_kernelManagerTable->columnCount();
+    if (!header || columnCount <= 0) {
+        return;
+    }
+    // The stretch-last mechanism never shrinks below the last section's
+    // sizeHint, which would fight the explicit content-proportional widths
+    // (its job is absorbed by the pass's remainder handling below).
+    if (header->stretchLastSection()) {
+        header->setStretchLastSection(false);
+    }
+
+    m_kernelColumnLayoutInProgress = true;
+    // At most two passes: the first distributes for the current viewport; a
+    // second only runs when toggling the horizontal scrollbar changed the
+    // viewport width while the sections were being resized.
+    for (int pass = 0; pass < 2; ++pass) {
+        const int frameChrome = 2 * m_kernelManagerTable->frameWidth();
+        const int available = m_kernelManagerTable->viewport()->width() - frameChrome;
+        if (available <= 0) {
+            break;
+        }
+
+        // The natural (content-driven) width per column: the widest item
+        // sizeHint + padding, never below the minimum section size.
+        QVector<int> natural(columnCount, header->minimumSectionSize());
+        for (int column = 0; column < columnCount; ++column) {
+            int width = qMax(natural.at(column), header->sectionSizeHint(column));
+            for (int row = 0; row < m_kernelManagerTable->rowCount(); ++row) {
+                if (QTableWidgetItem *item = m_kernelManagerTable->item(row, column)) {
+                    width = qMax(width, item->sizeHint().width() + 14);
+                }
+            }
+            natural[column] = width;
+        }
+        // The Kernel identity column keeps its readability floor (the
+        // version strings must not collapse at the narrow end).
+        natural[0] = qMax(natural.at(0), 150);
+
+        int naturalSum = 0;
+        for (int width : natural) {
+            naturalSum += width;
+        }
+        if (naturalSum <= 0) {
+            break;
+        }
+
+        // Proportional distribution of the available width across the
+        // natural widths; every column keeps its floor.  The stretch-last
+        // mechanism is disabled while the pass owns the widths (it never
+        // shrinks below the last section's sizeHint, which would fight the
+        // explicit remainder); the pass itself keeps the last column at the
+        // remainder so the total fills the viewport exactly.  A floored sum
+        // exceeding the viewport scrolls inside the table's own viewport,
+        // never the page.
+        QVector<int> widths(columnCount, 0);
+        int used = 0;
+        for (int column = 0; column < columnCount - 1; ++column) {
+            widths[column] = qMax(header->minimumSectionSize(),
+                                  available * natural.at(column) / naturalSum);
+            used += widths.at(column);
+        }
+        widths[columnCount - 1] = used < available
+            ? available - used : header->minimumSectionSize();
+
+        bool changed = false;
+        for (int column = 0; column < columnCount; ++column) {
+            if (m_kernelManagerTable->columnWidth(column) != widths.at(column)) {
+                m_kernelManagerTable->setColumnWidth(column, widths.at(column));
+                changed = true;
+            }
+        }
+        if (changed) {
+            // The wrapped row heights follow the new column widths.
+            resizeWrappedTableRows(m_kernelManagerTable);
+        }
+        if (m_kernelManagerTable->viewport()->width() - frameChrome == available) {
+            break;
+        }
+    }
+    m_kernelColumnLayoutInProgress = false;
 }
 
 // The per-action enable/disable pass (the disabled tooltip carries the
@@ -40187,13 +40485,26 @@ void MainWindow::updateKernelManagerActions()
         return;
     }
     const bool gateOk = kernelManagerGateReason().isEmpty();
+    // The disabled tooltip carries the honest gating reason (the tooltip
+    // contract); the enabled tooltip restores the button's base detail
+    // tooltip (the label-budget rule) instead of lingering on a stale reason.
     const auto arm = [](QPushButton *button, bool enabled, const QString &reason) {
         if (!button) {
             return;
         }
         button->setEnabled(enabled);
-        if (!enabled && !reason.isEmpty()) {
-            button->setToolTip(reason);
+        if (!enabled) {
+            if (!button->property("baseTip").isValid()) {
+                button->setProperty("baseTip", button->toolTip());
+            }
+            if (!reason.isEmpty()) {
+                button->setToolTip(reason);
+            }
+        } else {
+            const QVariant base = button->property("baseTip");
+            if (base.isValid()) {
+                button->setToolTip(base.toString());
+            }
         }
     };
     const bool holdCapable = gateOk && m_kernelManagerHoldUnsupported.isEmpty()
@@ -40237,7 +40548,7 @@ void MainWindow::updateKernelManagerActions()
         !gateOk ? kernelManagerGateReason() : tr("No additional kernel candidates were found in this scope's repositories."));
 
     if (selected == nullptr || selected->repoLatest) {
-        arm(m_kernelInstallOlderButton, false, tr("Select an installed kernel with a proven module-build incompatibility."));
+        arm(m_kernelInstallOlderButton, false, tr("Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility."));
         arm(m_kernelBootIntoButton, false, tr("Select an installed older kernel."));
         arm(m_kernelHoldButton, false, tr("Select an installed kernel."));
         arm(m_kernelReleaseButton, false, tr("Select an installed kernel."));
@@ -40245,9 +40556,12 @@ void MainWindow::updateKernelManagerActions()
         return;
     }
     // Install older: the positive incompatibility evidence on the selected
-    // kernel (the round-42 fail-closed pattern; the helper re-verifies).
-    arm(m_kernelInstallOlderButton, selected->hasIncompat,
-        tr("This kernel has no proven module-build incompatibility evidence; the prior-kernel remedy does not apply."));
+    // kernel (the round-42 fail-closed pattern; the helper re-verifies), or
+    // the prior-compatible candidate the helper resolved from the same
+    // evidence as the additional-candidate probe (the round-N install-older
+    // gating — the user's TUXEDO finding; the helper re-verifies).
+    arm(m_kernelInstallOlderButton, selected->hasIncompat || !selected->priorCandidateVersion.isEmpty(),
+        tr("No prior compatible kernel resolves in this scope's repositories for this kernel; the install-older action does not apply."));
     // Boot into it: an older installed kernel while some kernel is
     // incompatibility-blocked (the helper resolves the switch target).
     arm(m_kernelBootIntoButton,
@@ -40358,6 +40672,18 @@ void MainWindow::showKernelCandidatesDialog()
     table->horizontalHeader()->setStretchLastSection(true);
     table->horizontalHeader()->setMinimumSectionSize(64);
     installCopyAction(table);
+    // The row-height discipline (the shared wrapped-row pass): each row
+    // sizes to its wrapped content at the CURRENT column widths, so the
+    // family + package-pair + version + status cells wrap fully at any
+    // dialog width.  The Fixed vertical header with the one-line floor
+    // keeps the minimum-size discipline, and the sectionResized hook
+    // re-measures when a width change re-wraps the cells.
+    table->verticalHeader()->setSectionResizeMode(QHeaderView::Fixed);
+    table->verticalHeader()->setMinimumSectionSize(
+        qMax(24, table->fontMetrics().lineSpacing() + 10));
+    connect(table->horizontalHeader(), &QHeaderView::sectionResized, table, [table] {
+        QTimer::singleShot(0, table, [table] { resizeWrappedTableRows(table); });
+    });
 
     // The localized honest state cell text (the machine token -> display).
     const auto stateText = [](const QString &status) {
@@ -40410,6 +40736,24 @@ void MainWindow::showKernelCandidatesDialog()
     table->setMinimumHeight(qMin(table->rowCount(), 5)
                             * (table->fontMetrics().lineSpacing() + 10));
     layout->addWidget(table, 1);
+
+    // The rows' real column widths exist only once the dialog is laid out at
+    // its opening width, so the one-turn deferred pass re-measures the rows
+    // there and re-fits the dialog height to the full wrapped content — no
+    // candidate cell text is cut at the opening.  The
+    // ContentHuggingDialogFilter (the popup-geometry baseline) keeps the
+    // height hugging the re-wrapped rows when the user drags the dialog
+    // width.
+    new ContentHuggingDialogFilter(&dialog, 470);
+    QTimer::singleShot(0, &dialog, [&dialog, layout, table] {
+        resizeWrappedTableRows(table);
+        layout->invalidate();
+        layout->activate();
+        const int contentHeight = layout->sizeHint().height();
+        if (dialog.height() != contentHeight) {
+            dialog.resize(dialog.width(), contentHeight);
+        }
+    });
 
     auto *buttons = new QHBoxLayout;
     QPushButton *installButton = new QPushButton(tr("Install selected family"));

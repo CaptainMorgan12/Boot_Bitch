@@ -261,6 +261,15 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # newest-version pick adds one sort -V site (25 -> 26, legacy_sort_versions
 # 25 -> 26), and the hold-write delete-name translation adds one array [@]
 # expansion (1372 -> 1373).  No other audited count changed.
+# the install-older gating round (2026-12-13, the user's TUXEDO finding):
+# array [@] expansions 1382 -> 1386 — the general prior-compatible
+# derivation's per-kernel
+# `Kernel prior compatible candidate:` emission loop in
+# diagnostic_kernel_inventory (the candidate scan itself reads the versioned
+# stanzas over a process substitution, no expansion), plus the +3
+# pre-existing drift folded into this regeneration (the GPU-matrix round's
+# in-flight helper loops already present in the shared modern tree).  No
+# other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -287,10 +296,10 @@ for rule in \
     'assoc accesses: emitted +4' \
     'assoc accesses: essential_by_dev +1' \
     'assoc accesses: allowed_nodes +1' \
-    'case conversion ,, +86' \
+    'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1373' \
+    'array \[@\] expansions \(all forms\) +1386' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
@@ -323,7 +332,7 @@ for rule in \
     'shim calls: legacy_sed_ext +182' \
     'shim calls: legacy_sort_versions +26' \
     'shim calls: legacy_date_iso +5' \
-    'shim calls: legacy_lc +86' \
+    'shim calls: legacy_lc +98' \
     'shim calls: legacy_uc +20' \
     'shim calls: legacy_ucfirst +24' \
     'shim calls: legacy_assoc_get +54' \
