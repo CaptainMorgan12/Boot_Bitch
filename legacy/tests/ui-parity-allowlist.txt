@@ -3820,6 +3820,10 @@ Select and commit a repair target, then run its diagnostics.
 State
 The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.
 The kernel metapackage chain is already fully held.
+# (2026-12-12, the F-L re-verify residual): the hold-chain button's
+# metapackage-absent disabled reason — the same modern-only Kernels-tab
+# surface (the legacy GUI gains no Kernels tab, the D6 ruling).
+No kernel metapackage chain was found on this scope.
 This kernel has no held packages.
 This kernel has no proven module-build incompatibility evidence; the prior-kernel remedy does not apply.
 This kernel is not a removal candidate (it is protected as running/newest, or healthy).

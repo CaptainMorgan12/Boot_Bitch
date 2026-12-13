@@ -68131,11 +68131,13 @@ dkms_incompat_prior_boot_default_available_for_kernel()
 # reboot"): resolve the prior kernel's GRUB menuentry id from the target's
 # grub.cfg — the saved_entry value that makes GRUB boot that kernel.  Tracks
 # submenu nesting (`submenu>entry`, the shape GRUB's saved_entry uses).
-# F-I: the id is the menuentry's `--id` token (the value GRUB's saved_entry
-# actually matches); the bare TITLE is only the last resort for entries
-# without an --id (a title-form saved_entry matches by title, which is
-# unreliable on targets whose ids differ from the titles).  Prints the id
-# or nothing (fail closed: an unparsable or ambiguous entry never resolves).
+# F-I: the id is the menuentry's `--id` token, de-quoted (the stock
+# 10_linux template always writes `--id 'gnulinux-…'` — quoted — while
+# GRUB's saved_entry match compares the UNQUOTED id); the bare TITLE is
+# only the last resort for entries without an --id (a title-form
+# saved_entry matches by title, which is unreliable on targets whose ids
+# differ from the titles).  Prints the id or nothing (fail closed: an
+# unparsable or ambiguous entry never resolves).
 # Read-only; bounded.
 grub_menuentry_id_for_kernel()
 {
@@ -68159,6 +68161,10 @@ grub_menuentry_id_for_kernel()
             if (match(line, /--id[[:space:]]+[^[:space:]{}]+/)) {
                 id = substr(line, RSTART + 5, RLENGTH - 5)
                 sub(/^[[:space:]]+/, "", id)
+                if (length(id) >= 2 &&
+                    ((substr(id, 1, 1) == sq && substr(id, length(id), 1) == sq) ||
+                     (substr(id, 1, 1) == dq && substr(id, length(id), 1) == dq)))
+                    id = substr(id, 2, length(id) - 2)
             }
             return id
         }
