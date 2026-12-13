@@ -3867,3 +3867,33 @@ The kernel %1 is not supported on this scope: %2
 The kernel %1 write could not be verified by read-back; the original state was restored.
 The kernel %1 write failed; nothing was changed.
 The kernel hold was already %1: the target state was proven present, so nothing was written.
+
+# --- [feature] the additional-kernel install surface (the Kernels tab's
+# Load-additional dialog; the legacy GUI gains no new affordances — the
+# round-68/104 D2 family) ---
+Family
+Install selected family
+Load additional kernels
+No additional kernel candidates were found in this scope's repositories.
+Select an installable additional kernel family (the mainline row rides the Kernel repair's isolated proof).
+The additional kernel families this scope's repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.
+Version
+mainline
+
+# --- [helper] the additional-kernel install surface reason/msg-key registry
+# prose (the legacy GUI shows the helper tokens verbatim) ---
+Installing the additional kernel family %1
+Installing the additional kernel family %1: %2
+Loading mainline kernels rides the Kernel repair's interactive walk-through (the isolated proof runs there); this dispatch path is not the manual gate. Nothing was changed.
+No additional kernel family was requested; nothing was changed.
+No kernel family name resolves for the isolated mainline proof (%1); nothing was changed.
+No mainline kernel source installs automatically: %1. Nothing was changed.
+Proving the mainline source through the isolated Debian-suite scan for %1
+Switched the next-boot default to the newly-installed additional kernel %1 (version %2)
+The additional kernel family %1 (version %2) was installed and set as the next-boot default — the system boots it on the next reboot.
+The additional kernel family %1 (version %2) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable).
+The additional kernel family %1 install was declined; nothing was changed.
+The additional kernel family %1 is not installable in this scope: %2. Nothing was changed.
+The additional kernel family %1 resolved no installable candidate in the scope's repositories; nothing was changed.
+The isolated mainline proof runs only on the apt/dpkg backend; this scope uses %1. Nothing was changed.
+The next-boot default switch to the additional kernel %1 (version %2) is unavailable: %3

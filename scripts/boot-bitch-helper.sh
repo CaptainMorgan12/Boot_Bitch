@@ -11429,6 +11429,14 @@ kernel_inventory_collect()
     KERNEL_HOLD_UNSUPPORTED=""
     KERNEL_MODULE_MATRIX=()
     KERNEL_MATRIX_BUILD_SYSTEM=""
+    # The additional-kernel candidate evidence re-derives with the inventory
+    # (a mutation may have changed the package-selection state the scan reads).
+    KERNEL_CANDIDATE_KIND=()
+    KERNEL_CANDIDATE_FAMILY=()
+    KERNEL_CANDIDATE_PKGS=()
+    KERNEL_CANDIDATE_VERSION=()
+    KERNEL_CANDIDATE_STATUS=()
+    KERNEL_CANDIDATES_COLLECTED=0
 
     profile_target_backends
 
@@ -12169,6 +12177,7 @@ kernel_inventory_collect()
 parse_cached_kernel_inventory()
 {
     local line v rest role size pkgs p baseline i
+    local cand_kind="" cand_family="" cand_pkgs="" cand_version="" cand_status="" cand_token=""
     local -a versions=() pkgsl=() sizes=()
 
     if [[ -z "${KERNEL_BASELINE_B64:-}" ]]; then
@@ -12220,6 +12229,14 @@ parse_cached_kernel_inventory()
     KERNEL_HOLD_UNSUPPORTED=""
     KERNEL_MODULE_MATRIX=()
     KERNEL_MATRIX_BUILD_SYSTEM=""
+    # The additional-kernel candidates are a SOFT addition too (an older
+    # baseline parses none and the manager surface simply shows no rows).
+    KERNEL_CANDIDATE_KIND=()
+    KERNEL_CANDIDATE_FAMILY=()
+    KERNEL_CANDIDATE_PKGS=()
+    KERNEL_CANDIDATE_VERSION=()
+    KERNEL_CANDIDATE_STATUS=()
+    KERNEL_CANDIDATES_COLLECTED=0
 
     while IFS= read -r line; do
         line="${line%$'\r'}"
@@ -12333,6 +12350,34 @@ parse_cached_kernel_inventory()
                 ;;
             "Kernel module build matrix: "*)
                 KERNEL_MODULE_MATRIX+=("${line#Kernel module build matrix: }")
+                ;;
+            "Kernel install candidate: "*)
+                # kind=<flavor|mainline> family=<token> pkgs=<a,b> version=<v>
+                # status=<state> — the status value may carry spaces and is
+                # ALWAYS the last field (the emission contract).  A malformed
+                # line is skipped (the soft requirement — never a hard fail).
+                rest="${line#Kernel install candidate: }"
+                cand_kind=""; cand_family=""; cand_pkgs=""; cand_version=""; cand_status=""
+                while [[ -n "$rest" ]]; do
+                    cand_token="${rest%% *}"
+                    rest="${rest#"$cand_token"}"
+                    rest="${rest# }"
+                    case "$cand_token" in
+                        kind=*)    cand_kind="${cand_token#kind=}" ;;
+                        family=*)  cand_family="${cand_token#family=}" ;;
+                        pkgs=*)    cand_pkgs="${cand_token#pkgs=}" ;;
+                        version=*) cand_version="${cand_token#version=}" ;;
+                        status=*)  cand_status="${cand_token#status=}${rest:+ $rest}"; rest="" ;;
+                    esac
+                done
+                if [[ -n "$cand_kind" && -n "$cand_family" ]]; then
+                    KERNEL_CANDIDATE_KIND+=("$cand_kind")
+                    KERNEL_CANDIDATE_FAMILY+=("$cand_family")
+                    KERNEL_CANDIDATE_PKGS+=("$cand_pkgs")
+                    KERNEL_CANDIDATE_VERSION+=("$cand_version")
+                    KERNEL_CANDIDATE_STATUS+=("$cand_status")
+                    KERNEL_CANDIDATES_COLLECTED=1
+                fi
                 ;;
         esac
     done <<<"$baseline"
@@ -35382,6 +35427,13 @@ diagnostic_kernel_inventory()
     for line in "${KERNEL_MODULE_MATRIX[@]}"; do
         [[ -n "$line" ]] && echo "Kernel module build matrix: $line"
     done
+    # The additional-kernel install surface (the user's finding — the
+    # installable families beyond the repository-latest + the honest mainline
+    # reality).  SOFT evidence: an older baseline simply lacks these lines.
+    kernel_additional_candidates_collect
+    for i in "${!KERNEL_CANDIDATE_KIND[@]}"; do
+        echo "Kernel install candidate: kind=${KERNEL_CANDIDATE_KIND[$i]} family=${KERNEL_CANDIDATE_FAMILY[$i]} pkgs=${KERNEL_CANDIDATE_PKGS[$i]} version=${KERNEL_CANDIDATE_VERSION[$i]} status=${KERNEL_CANDIDATE_STATUS[$i]}"
+    done
     for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
         v="${KERNEL_INVENTORY_VERSIONS[$i]}"
         role=""
@@ -35416,6 +35468,19 @@ diagnostic_kernel_inventory()
     if (( ${#KERNEL_METAPACKAGES[@]} > 0 )); then
         for meta in "${KERNEL_METAPACKAGES[@]}"; do
             echo "Kernel protected: $meta role=metapackage"
+        done
+    fi
+    # F-L: on rpm the unversioned kernel metas (the meta ring the hold-chain
+    # action pins — kernel + kernel-devel-matched) are derived from the
+    # INSTALLED meta packages, never the apt metapackage collector, so they
+    # never rode the inventory and the Kernels tab's hold-chain button was
+    # permanently disabled with the misleading "already fully held" tooltip.
+    # Emit them as protected metapackages so the gating reflects the rpm
+    # reality (the same derivation the hold's meta ring itself uses).
+    if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
+        for meta in kernel kernel-devel-matched; do
+            target_rpm_package_installed "$meta" 2>/dev/null \
+                && echo "Kernel protected: $meta role=metapackage"
         done
     fi
     if (( removable_kernels == 0 )); then
@@ -61042,7 +61107,7 @@ validate_running_host()
 validate_stage()
 {
     case "$1" in
-        dpkg-configure|fix-broken|apt-update|apt-upgrade|dkms|display-manager|initramfs|efi|boot-stack|grub|extlinux|kernels|gpu|input-devices|network|display-walkthrough|accounts|gpu-remove-older-kernel|gpu-replace-kernel|gpu-purge-wrong-driver|gpu-install-correct-driver|gpu-blacklist-module|gpu-rebuild-dkms|gpu-rebuild-boot|nomodeset|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest) return 0 ;;
+        dpkg-configure|fix-broken|apt-update|apt-upgrade|dkms|display-manager|initramfs|efi|boot-stack|grub|extlinux|kernels|gpu|input-devices|network|display-walkthrough|accounts|gpu-remove-older-kernel|gpu-replace-kernel|gpu-purge-wrong-driver|gpu-install-correct-driver|gpu-blacklist-module|gpu-rebuild-dkms|gpu-rebuild-boot|nomodeset|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest|kernel-hold|kernel-unhold|kernel-install-prior|kernel-boot-prior|kernel-remove|kernel-install-additional|kernel-install-mainline) return 0 ;;
         *) fail "Unknown repair stage: $1" ;;
     esac
 }
@@ -61062,6 +61127,13 @@ stage_rank()
         kernel-install-headers) printf '25\n' ;;
         kernel-reinstall) printf '25\n' ;;
         kernel-install-repo-latest) printf '25\n' ;;
+        kernel-hold) printf '25\n' ;;
+        kernel-unhold) printf '25\n' ;;
+        kernel-install-prior) printf '25\n' ;;
+        kernel-boot-prior) printf '25\n' ;;
+        kernel-remove) printf '25\n' ;;
+        kernel-install-additional) printf '25\n' ;;
+        kernel-install-mainline) printf '25\n' ;;
         apt-update) printf '30\n' ;;
         apt-upgrade) printf '40\n' ;;
         dkms) printf '50\n' ;;
@@ -61131,6 +61203,14 @@ REPAIR_CLEAN_ORPHANED_HEADERS=false
 REPAIR_HOLD_RING="meta"
 REPAIR_UNHOLD_RING="all"
 REPAIR_KERNEL_VERSION=""
+# The additional-kernel install selector (kernel-install-additional): the
+# probed candidate family token (tuxedo/oem/hwe/lowlatency/debug/lts/zen/...).
+REPAIR_KERNEL_FAMILY=""
+# The menu-dispatch pre-confirmation marker for the additional-kernel install:
+# the kernel menu's dispatch-level CONFIRM already named the exact packages +
+# versions, so the verb's own CONFIRM must not fire a second time (the
+# KERNEL_REPO_LATEST_PRE_CONFIRMED pattern).  0/1; never exported.
+KERNEL_ADDITIONAL_PRE_CONFIRMED=0
 BOOT_STACK_POST_EFI=false
 # Base64-serialized cached `kernel` diagnostic section handed in by the GUI via
 # --baseline <value>.  It is the single source of truth the interactive kernel
@@ -61261,6 +61341,8 @@ parse_repair_arguments()
     REPAIR_HOLD_RING="meta"
     REPAIR_UNHOLD_RING="all"
     REPAIR_KERNEL_VERSION=""
+    REPAIR_KERNEL_FAMILY=""
+    KERNEL_ADDITIONAL_PRE_CONFIRMED=0
     KERNEL_BASELINE_B64=""
     GPU_BASELINE_B64=""
     INPUT_BASELINE_B64=""
@@ -61315,6 +61397,11 @@ parse_repair_arguments()
             --kernel)
                 (($# > 0)) || fail "The --kernel per-kernel verb selector requires a kernel version."
                 REPAIR_KERNEL_VERSION="$1"
+                shift
+                ;;
+            --family)
+                (($# > 0)) || fail "The --family additional-kernel selector requires a candidate family."
+                REPAIR_KERNEL_FAMILY="$1"
                 shift
                 ;;
             --baseline)
@@ -61411,7 +61498,7 @@ validate_repair_stages_against_backends()
                     fail "$reason."
                 fi
                 ;;
-            kernels|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest|kernel-hold|kernel-unhold|kernel-install-prior|kernel-boot-prior|kernel-remove)
+            kernels|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest|kernel-hold|kernel-unhold|kernel-install-prior|kernel-boot-prior|kernel-remove|kernel-install-additional|kernel-install-mainline)
                 if ! reason="$(kernels_unavailable_reason)"; then
                     fail "$reason."
                 fi
@@ -66023,6 +66110,112 @@ apt_kernel_available_image_versions()
     ' "$cache" | LC_ALL=C sort -V -u
 }
 
+# The portable kernel version compare (F-H — NEVER dpkg: Fedora/Arch/Alpine
+# ship no dpkg, so `dpkg --compare-versions ... 2>/dev/null || continue`
+# silently failed EVERY prior-kernel resolution there).  Prints lt/eq/gt.
+# The compare walks the two version strings segment-wise — leading digit
+# runs numerically (the series/patch groups), the intervening non-digit
+# runs lexically (the -<rel>.<dist>/+<suffix> tails) — the naming reality
+# on every backend (7.3.8-200.fc44.x86_64, 7.2.12+deb14-amd64,
+# 6.18.59-0-lts).  A side that ends first is the older one (7.2 < 7.2.0,
+# 7.3.8 < 7.3.8-200.fc44).  Fail closed (rc 2) on empty operands.
+kernel_version_compare()
+{
+    local a="$1" b="$2" a_rest="$1" b_rest="$2" a_seg b_seg a_num b_num
+    [[ -n "$a" && -n "$b" ]] || return 2
+    [[ "$a" == "$b" ]] && { printf 'eq\n'; return 0; }
+    while [[ -n "$a_rest" || -n "$b_rest" ]]; do
+        a_seg=""; b_seg=""
+        if [[ "$a_rest" =~ ^[0-9] ]]; then
+            a_seg="n:${a_rest%%[^0-9]*}"
+            a_rest="${a_rest#"${a_rest%%[^0-9]*}"}"
+        elif [[ -n "$a_rest" ]]; then
+            a_seg="s:${a_rest%%[0-9]*}"
+            a_rest="${a_rest#"${a_rest%%[0-9]*}"}"
+        fi
+        if [[ "$b_rest" =~ ^[0-9] ]]; then
+            b_seg="n:${b_rest%%[^0-9]*}"
+            b_rest="${b_rest#"${b_rest%%[^0-9]*}"}"
+        elif [[ -n "$b_rest" ]]; then
+            b_seg="s:${b_rest%%[0-9]*}"
+            b_rest="${b_rest#"${b_rest%%[0-9]*}"}"
+        fi
+        # A missing side ended: the shorter version is the older one.
+        [[ -z "$a_seg" && -n "$b_seg" ]] && { printf 'lt\n'; return 0; }
+        [[ -n "$a_seg" && -z "$b_seg" ]] && { printf 'gt\n'; return 0; }
+        if [[ "${a_seg:0:2}" == "n:" ]]; then
+            [[ "${b_seg:0:2}" == "n:" ]] || { printf 'lt\n'; return 0; }
+            # Numeric compare without arithmetic overflow: strip the leading
+            # zeros, then length first, then lexical (same length).
+            a_num="$(sed 's/^0*//' <<<"${a_seg#n:}")"
+            b_num="$(sed 's/^0*//' <<<"${b_seg#n:}")"
+            [[ -n "$a_num" ]] || a_num=0
+            [[ -n "$b_num" ]] || b_num=0
+            [[ ${#a_num} -gt ${#b_num} ]] && { printf 'gt\n'; return 0; }
+            [[ ${#b_num} -gt ${#a_num} ]] && { printf 'lt\n'; return 0; }
+            [[ "$a_num" > "$b_num" ]] && { printf 'gt\n'; return 0; }
+            [[ "$a_num" < "$b_num" ]] && { printf 'lt\n'; return 0; }
+        else
+            [[ "${b_seg:0:2}" == "n:" ]] && { printf 'gt\n'; return 0; }
+            if ( LC_ALL=C; [[ "$a_seg" < "$b_seg" ]] ); then printf 'lt\n'; return 0; fi
+            if ( LC_ALL=C; [[ "$a_seg" > "$b_seg" ]] ); then printf 'gt\n'; return 0; fi
+        fi
+    done
+    printf 'eq\n'
+}
+
+# True when <a> is strictly older than <b> (the portable compare's lt).
+kernel_version_older()
+{
+    [[ "$(kernel_version_compare "$1" "$2" 2>/dev/null || true)" == lt ]]
+}
+
+# True when <a> is strictly newer than <b> (the portable compare's gt).
+kernel_version_newer()
+{
+    [[ "$(kernel_version_compare "$1" "$2" 2>/dev/null || true)" == gt ]]
+}
+
+# F-G (the per-backend prior-kernel candidate source — the round-69 scan was
+# apt/dpkg-only, so the install-older action could never run on Fedora/Arch/
+# Alpine).  apt/dpkg = the package-index stanza scan above; rpm = the
+# enabled repositories' versioned `kernel` NEVRAs (cache-only
+# `dnf5 -C repoquery`, the rpm_kernel_repo_latest discipline — the Fedora
+# repositories keep the previous kernel series alongside the current one,
+# so a real older installable kernel resolves); pacman/apk = the
+# repositories carry exactly ONE current version per flavor, so no
+# versioned older image resolves — the honest empty (the per-backend
+# reality, never an apt-only refusal).  Prints one module-tree version per
+# line, ascending.  Read-only, bounded.
+kernel_prior_available_versions()
+{
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            apt_kernel_available_image_versions 2>/dev/null || true
+            ;;
+        rpm)
+            local output=""
+            set +e
+            output="$(
+                RUN_SELECTED_CHROOT_BOUND=30 run_selected_chroot /usr/bin/env \
+                    HOME=/root LC_ALL=C \
+                    PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                    "${RPM_DNF_TOOL:-dnf5}" -C repoquery --available \
+                    --qf '%{VERSION}-%{RELEASE}.%{ARCH}\n' kernel 2>/dev/null || true
+            )"
+            set -e
+            [[ -n "$output" ]] || return 0
+            printf '%s\n' "$output" | grep -E '^[0-9]+\.' | LC_ALL=C sort -V -u
+            ;;
+        pacman|apk|*)
+            # The sync database / cached APKINDEX carries exactly the current
+            # kernel version: no versioned older image resolves (the honest
+            # empty, never a fabricated candidate).
+            return 0
+            ;;
+    esac
+}
+
 # Round 69 (remedy 3): the repository's PRIOR kernel candidate the
 # incompatible module still supports — the newest available versioned kernel
 # image strictly older than <kver> AND within the module's declared
@@ -66036,11 +66229,11 @@ dkms_incompat_prior_kernel_candidate()
     [[ -n "$bound" && "$bound" != unknown ]] || return 1
     while IFS= read -r v; do
         [[ -n "$v" ]] || continue
-        if dpkg --compare-versions "$v" lt "$kver" 2>/dev/null \
+        if kernel_version_older "$v" "$kver" \
             && dkms_kernel_within_bound "$v" "$bound"; then
             best="$v"
         fi
-    done < <(apt_kernel_available_image_versions 2>/dev/null)
+    done < <(kernel_prior_available_versions 2>/dev/null)
     [[ -n "$best" ]] || return 1
     printf '%s\n' "$best"
 }
@@ -66056,13 +66249,23 @@ dkms_incompat_prior_kernel_candidate()
 # (7.2.12+deb14-amd64 -> 7.2.12, 7.1.8-tuxedo-amd64 -> 7.1.8,
 # 7.2.0+tux.1.1-txos -> 7.2.0) so the real repository naming shapes reach
 # the group-wise compare.  Fail closed on unparseable tokens.
+# F-J (the round-72 machinery was dead on every distro): the extraction
+# MUST be a real leading-prefix strip — the historical ${v//[^0-9.].*/}
+# form is a bash PATTERN substitution whose glob means "one non-digit-dot
+# char + a LITERAL dot + anything", which matches nothing on real version
+# strings (7.2.12+deb14 unchanged; 7.2.0+tux.1.1-txos degenerately stripped
+# to 7.2.0+tu).  The %% strip below takes the LONGEST leading digit-dot
+# prefix (7.2.12+deb14-amd64 -> 7.2.12, 7.2.0+tux.1.1-txos -> 7.2.0,
+# 7.3.8-200.fc44.x86_64 -> 7.3.8) and drops a stray trailing dot.
 dkms_kernel_within_bound()
 {
     local kver="$1" bound="$2" bi btok ktok kclean bclean
     local -a kparts=() bparts=()
     [[ -n "$kver" && -n "$bound" ]] || return 1
-    kclean="${kver//[^0-9.].*/}"
-    bclean="${bound//[^0-9.].*/}"
+    kclean="${kver%%[^0-9.]*}"
+    kclean="${kclean%.}"
+    bclean="${bound%%[^0-9.]*}"
+    bclean="${bclean%.}"
     [[ -n "$kclean" && -n "$bclean" ]] || return 1
     IFS='.' read -ra kparts <<< "$kclean"
     IFS='.' read -ra bparts <<< "$bclean"
@@ -66204,7 +66407,7 @@ dkms_incompat_prior_kernel_installed_version()
     [[ -n "$mod_ver" ]] || return 1
     while IFS= read -r v; do
         [[ -n "$v" ]] || continue
-        dpkg --compare-versions "$v" lt "$kver" 2>/dev/null || continue
+        kernel_version_older "$v" "$kver" || continue
         kernel_in_list "$v" "${KERNEL_INVENTORY_VERSIONS[@]}" || continue
         best="$v"
     done < <(dkms_incompat_module_installed_kernels "$mod_ver" 2>/dev/null || true)
@@ -66216,7 +66419,7 @@ dkms_incompat_prior_kernel_installed_version()
     [[ -n "$bound" && "$bound" != unknown ]] || return 1
     for v in "${KERNEL_INVENTORY_VERSIONS[@]}"; do
         [[ -n "$v" ]] || continue
-        dpkg --compare-versions "$v" lt "$kver" 2>/dev/null || continue
+        kernel_version_older "$v" "$kver" || continue
         dkms_kernel_within_bound "$v" "$bound" 2>/dev/null || continue
         best="$v"
     done
@@ -66276,8 +66479,12 @@ dkms_incompat_prior_boot_default_available_for_kernel()
 # reboot"): resolve the prior kernel's GRUB menuentry id from the target's
 # grub.cfg — the saved_entry value that makes GRUB boot that kernel.  Tracks
 # submenu nesting (`submenu>entry`, the shape GRUB's saved_entry uses).
-# Prints the id or nothing (fail closed: an unparsable or ambiguous entry
-# never resolves).  Read-only; bounded.
+# F-I: the id is the menuentry's `--id` token (the value GRUB's saved_entry
+# actually matches); the bare TITLE is only the last resort for entries
+# without an --id (a title-form saved_entry matches by title, which is
+# unreliable on targets whose ids differ from the titles).  Prints the id
+# or nothing (fail closed: an unparsable or ambiguous entry never resolves).
+# Read-only; bounded.
 grub_menuentry_id_for_kernel()
 {
     local cand="$1" config
@@ -66294,6 +66501,14 @@ grub_menuentry_id_for_kernel()
             e = index(substr(line, s + 1), q)
             if (e == 0) return ""
             return substr(line, s + 1, e - 1)
+        }
+        function id_of(line,   id) {
+            id = ""
+            if (match(line, /--id[[:space:]]+[^[:space:]{}]+/)) {
+                id = substr(line, RSTART + 5, RLENGTH - 5)
+                sub(/^[[:space:]]+/, "", id)
+            }
+            return id
         }
         {
             line = $0
@@ -66316,7 +66531,8 @@ grub_menuentry_id_for_kernel()
             }
             if (in_entry == 0 && line ~ /^[[:space:]]*menuentry /) {
                 in_entry = 1
-                entry = title_of(line)
+                entry = id_of(line)
+                if (entry == "") entry = title_of(line)
                 if (entry == "" || index(entry, ">") > 0) exit 1
                 next
             }
@@ -66331,6 +66547,29 @@ grub_menuentry_id_for_kernel()
         }
         END { if (done != 1) exit 1 }
     ' "$config" 2>/dev/null || true
+}
+
+# F-F (the round-72 switch was dead on Fedora-BIOS-BLS): the unified
+# boot-selection id resolver for the prior-kernel switch.  On a blscfg
+# target the saved_entry must name the kernel's BLS entry id (the
+# machine-id-prefixed /boot/loader/entries name — the GRUB blscfg module
+# matches saved_entry against the BLS ids, and a blscfg-only grub.cfg has
+# NO per-kernel menuentries to resolve, so the GRUB-menuentry assumption
+# can never work there); on a menuentry-based grub.cfg the menuentry --id
+# (or the title as the last resort) resolves instead.  Prints the id or
+# nothing (fail closed).  Read-only; bounded.
+kernel_boot_menu_entry_id_for()
+{
+    local cand="$1" id=""
+    [[ -n "$cand" ]] || return 1
+    if grep -Eq '(^|[[:space:]])blscfg([[:space:]]|$)' "$TARGET_ROOT$(grub_config_path)" 2>/dev/null \
+        && [[ -d "$TARGET_ROOT/boot/loader/entries" ]]; then
+        id="$(fedora_bls_entry_id_for_kernel "$cand" 2>/dev/null || true)"
+    else
+        id="$(grub_menuentry_id_for_kernel "$cand" 2>/dev/null || true)"
+    fi
+    [[ -n "$id" ]] || return 1
+    printf '%s\n' "$id"
 }
 
 # Round 72 (the prior-kernel boot-default switch): the short human note for
@@ -66353,9 +66592,11 @@ prior_kernel_switch_reason_words()
 # the target's OWN GRUB grubenv saved_entry write (the Make Default-class
 # semantics for the TARGET scope), so every prerequisite is positive target
 # evidence: GRUB_DEFAULT must be `saved` (otherwise the saved_entry write
-# cannot change what boots), the prior kernel's menuentry id must resolve
-# from the target's grub.cfg, the grubenv must be a valid GRUB environment
-# block, and the target must carry the grubenv editor.
+# cannot change what boots), the prior kernel's boot-selection id must
+# resolve (the BLS entry id on a blscfg target, the menuentry --id on a
+# menuentry-based grub.cfg — the F-F unified resolver), the grubenv must be
+# a valid GRUB environment block, and the target must carry the grubenv
+# editor.
 dkms_incompat_prior_kernel_boot_default_availability()
 {
     local cand="$1" default_setting menu_id
@@ -66370,7 +66611,7 @@ dkms_incompat_prior_kernel_boot_default_availability()
         "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
     [[ "$default_setting" == saved ]] \
         || { printf 'boot-default-unavailable|reason:grub-default-not-saved|param:%s\n' "${default_setting:-unset}"; return 1; }
-    menu_id="$(grub_menuentry_id_for_kernel "$cand" 2>/dev/null || true)"
+    menu_id="$(kernel_boot_menu_entry_id_for "$cand" 2>/dev/null || true)"
     [[ -n "$menu_id" ]] \
         || { printf 'boot-default-unavailable|reason:no-menu-entry|param:%s\n' "$cand"; return 1; }
     printf 'available\n'
@@ -66396,7 +66637,7 @@ dkms_incompat_prior_kernel_boot_default_ensure()
     fi
     grubenv="$(grub_env_path)"
     editenv="$(grub_editenv_tool)"
-    menu_id="$(grub_menuentry_id_for_kernel "$cand" 2>/dev/null || true)"
+    menu_id="$(kernel_boot_menu_entry_id_for "$cand" 2>/dev/null || true)"
     current="$(fedora_default_grubenv_saved_entry "$TARGET_ROOT$grubenv")"
     if [[ -n "$current" && "$current" == "$menu_id" ]]; then
         msg_log module-prior-kernel-boot-default-unchanged "$cand" "$menu_id"
@@ -66635,7 +66876,7 @@ dkms_incompat_update_availability()
             return 0
         fi
         if [[ -n "$installed_ver" ]] \
-            && ! dpkg --compare-versions "$vendor_ver" gt "$installed_ver" 2>/dev/null; then
+            && ! kernel_version_newer "$vendor_ver" "$installed_ver"; then
             printf "no-op|the vendor repositories' newest version is %s (no newer vendor version exists)\n" "$vendor_ver"
             return 0
         fi
@@ -66666,7 +66907,7 @@ dkms_incompat_update_availability()
     fi
     if apt_transaction_reported_no_changes "$output"; then
         if [[ -n "$vendor_ver" && -n "$installed_ver" ]] \
-            && dpkg --compare-versions "$vendor_ver" gt "$installed_ver" 2>/dev/null; then
+            && kernel_version_newer "$vendor_ver" "$installed_ver"; then
             printf "no-op|the vendor repositories carry a newer version %s, but the target's package lists do not resolve it (run the Update package lists repair)\n" "$vendor_ver"
         else
             printf 'no-op|the repositories offer no newer version\n'
@@ -66934,9 +67175,12 @@ dkms_incompat_remedy_remove_module()
 # kernel version the module still supports — the newest available versioned
 # kernel image strictly older than the installed kernel AND not newer than the
 # module's declared compatibility ceiling (the live make.log bound).  The
-# install runs through the shared guarded simulation-first apt path; the
-# initramfs/bootloader regeneration is sequenced by the caller exactly like
-# the update remedy.  Round 72 (the user's ruling — the REMOVAL goes, the
+# install runs through the per-backend guarded simulation-first path (F-G):
+# safe_apt_install_packages on apt/dpkg, guarded_rpm_install_packages with the
+# exact kernel + kernel-devel NEVRAs on rpm, and the honest prior-kernel-
+# unavailable refusal on pacman/apk (their repositories carry exactly one
+# kernel version — no versioned older image exists).  Round 72 (the user's
+# ruling — the REMOVAL goes, the
 # PRIOR-KERNEL remedy gains the BOOT-DEFAULT SWITCH): after the install the
 # remedy makes the prior kernel the target's next-boot default (the Make
 # Default-class grubenv saved_entry write — the CONFIRM names the boot
@@ -66948,7 +67192,7 @@ dkms_incompat_remedy_remove_module()
 # never automatic, never global.
 dkms_incompat_remedy_install_prior_kernel()
 {
-    local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg
+    local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
     local switch_avail="" switch_note="" switch_out=""
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
     [[ -n "$entry" ]] || fail "No proven module-vs-kernel incompatibility evidence for kernel $kver."
@@ -66960,7 +67204,17 @@ dkms_incompat_remedy_install_prior_kernel()
         repair_change_status "$status_key" "unchanged|$(reason prior-kernel-unavailable "$mod_ver" "$kver" "${bound:-unknown}")"
         return 0
     fi
-    image_pkg="linux-image-$cand"
+    # F-G: the install target per backend — apt/dpkg installs the versioned
+    # image package; rpm installs the versioned kernel + kernel-devel NEVRAs
+    # (the kernel metapackage pulls core/modules and kernel-devel provides the
+    # akmods build tree, the repair_kernel_install_repo_latest pairing);
+    # pacman/apk never reach here with a candidate (their repositories carry
+    # exactly one kernel version — the honest empty above).
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg) image_pkg="linux-image-$cand"; pkg_set="$image_pkg" ;;
+        rpm) image_pkg="kernel-$cand"; pkg_set="kernel-$cand kernel-devel-$cand" ;;
+        *) image_pkg="-"; pkg_set="-" ;;
+    esac
     # Round 72: probe the boot-default switch availability BEFORE the CONFIRM
     # so the prompt names exactly what will happen (install + the next-boot
     # default switch, or install + the honest note when the target's GRUB
@@ -66970,7 +67224,7 @@ dkms_incompat_remedy_install_prior_kernel()
         switch_avail=1
     fi
     if (( switch_avail == 1 )); then
-        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($image_pkg) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module's compatible version lands; the tool re-checks the repositories on the next diagnostic."; then
+        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module's compatible version lands; the tool re-checks the repositories on the next diagnostic."; then
             msg_log module-prior-kernel-declined "$mod_ver"
             repair_change_status "$status_key" "unchanged|$(reason user-declined)"
             return 0
@@ -66979,7 +67233,7 @@ dkms_incompat_remedy_install_prior_kernel()
         switch_note="$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)"
         switch_note="${switch_note#*reason:}"
         switch_note="${switch_note%%|*}"
-        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($image_pkg) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}). Note: the next-boot default cannot be switched automatically ($(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)) — select the prior kernel from the boot menu on the next reboot."; then
+        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}). Note: the next-boot default cannot be switched automatically ($(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)) — select the prior kernel from the boot menu on the next reboot."; then
             msg_log module-prior-kernel-declined "$mod_ver"
             repair_change_status "$status_key" "unchanged|$(reason user-declined)"
             return 0
@@ -66989,11 +67243,31 @@ dkms_incompat_remedy_install_prior_kernel()
     # key so a cancel/failure mid-install still carries it in the transcript.
     PACKAGE_INSTALL_PRE_APPLY_KEY="$status_key"
     SAFE_APT_INSTALL_NO_CHANGES=0
-    safe_apt_install_packages "$(msg install-prior-kernel "$cand")" "Install the prior compatible kernel $cand" no "$image_pkg"
-    if [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]]; then
-        repair_change_status "$status_key" "unchanged|$(reason install-package-no-op)"
-        return 0
-    fi
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            safe_apt_install_packages "$(msg install-prior-kernel "$cand")" "Install the prior compatible kernel $cand" no "$image_pkg"
+            if [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]]; then
+                repair_change_status "$status_key" "unchanged|$(reason install-package-no-op)"
+                return 0
+            fi
+            dpkg_path_owner_map_clear
+            ;;
+        rpm)
+            # The guarded simulation-first rpm install of the exact NEVRAs (the
+            # kernel metapackage + its -devel build tree); a simulation-proven
+            # no-op reports the honest unchanged verdict.
+            if ! guarded_rpm_install_packages "kernel-$cand" "kernel-devel-$cand"; then
+                repair_change_status "$status_key" "unchanged|$(reason install-package-no-op)"
+                return 0
+            fi
+            ;;
+        *)
+            # pacman/apk: no versioned older kernel exists in their
+            # repositories (the honest refusal — never a broken attempt).
+            repair_change_status "$status_key" "unchanged|$(reason prior-kernel-unavailable "$mod_ver" "$kver" "${bound:-unknown}")"
+            return 0
+            ;;
+    esac
     # Round 72: the next-boot default switch (the guarded grubenv saved_entry
     # write); the honest note + the manual-boot guidance when unavailable.
     switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$cand" 2>/dev/null || true)"
@@ -69403,6 +69677,7 @@ kernel_orphaned_support_confirm()
 kernel_menu_action_confirm()
 {
     local choice="$1" kv="${2:-}" warning_lines="${3:-}" action_label="" action_detail="" survivor=""
+    local cand_i cand_pair="" cand_ver=""
     case "$choice" in
         remove-newest)
             action_label="$(kernel_action_label remove-newest "$kv")"
@@ -69463,6 +69738,26 @@ kernel_menu_action_confirm()
             if [[ -n "$warning_lines" ]]; then
                 action_detail+=" $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text confirm "$KERNEL_REPO_LATEST")"
             fi
+            ;;
+        install-additional)
+            # The CONFIRM names the exact packages + versions (the G1
+            # contract): the family selector rides the dispatch-site
+            # KERNEL_ADDITIONAL_FAMILY; the pair/version resolve from the
+            # collected candidates (the same evidence the row displayed).
+            cand_pair=""
+            cand_ver=""
+            for cand_i in "${!KERNEL_CANDIDATE_FAMILY[@]}"; do
+                [[ "${KERNEL_CANDIDATE_FAMILY[$cand_i]}" == "${KERNEL_ADDITIONAL_FAMILY:-}" ]] || continue
+                cand_pair="${KERNEL_CANDIDATE_PKGS[$cand_i]}"
+                cand_ver="${KERNEL_CANDIDATE_VERSION[$cand_i]}"
+                break
+            done
+            action_label="Install additional kernel family ${KERNEL_ADDITIONAL_FAMILY:-}"
+            action_detail="This installs the additional kernel family ${KERNEL_ADDITIONAL_FAMILY:-} — the exact packages ${cand_pair:-unknown} (version ${cand_ver:-unknown}) — through the guarded package backend, rebuilds the initramfs + bootloader configuration, and switches the next-boot default to it where the target's GRUB can take it."
+            ;;
+        install-mainline)
+            action_label="Load mainline kernels (foreign source — the isolated proof)"
+            action_detail="This runs the isolated Debian-suite scan + the dependency proof for a mainline kernel source. Mainline builds are external downloads; the proof reports the honest finding and this build never fetches them automatically."
             ;;
         *) return 0 ;;
     esac
@@ -69588,10 +69883,16 @@ kernel_hold_state_probe()
                     done <<<"$output"
                 elif [[ -f "$TARGET_ROOT/etc/dnf/dnf.conf" ]]; then
                     # The D2 honest fallback: the excludepkgs= list in dnf.conf.
+                    # F-K: the backend is claimed even when NO excludepkgs line
+                    # exists YET — the guarded config-edit write CREATES the
+                    # line (the backend was previously only claimed when a line
+                    # already existed, so the fallback could never INITIATE a
+                    # hold on a versionlock-broken scope).  An absent line is
+                    # simply the empty held set.
+                    backend="dnf-excludepkgs"
                     local excl=""
                     excl="$(sed -nE 's/^[[:space:]]*excludepkgs[[:space:]]*=[[:space:]]*(.*)[[:space:]]*$/\1/p' "$TARGET_ROOT/etc/dnf/dnf.conf" | tail -n1)"
                     if [[ -n "$excl" ]]; then
-                        backend="dnf-excludepkgs"
                         while IFS= read -r line; do
                             [[ -n "$line" ]] || continue
                             kernel_hold_universe_matches "$line" "$universe" \
@@ -69650,6 +69951,43 @@ kernel_hold_universe_matches()
         # The unversioned meta entry in the universe matches by name too.
         u_name="$(sed -E 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$u" 2>/dev/null || true)"
         [[ "$u_name" == "$name" ]] && return 0
+    done
+    return 1
+}
+
+# The bare package NAME of a hold entry (F-B/F-C): the NEVRA minus its
+# version-release.arch tail — kernel-core-7.3.6-200.fc44.x86_64 ->
+# kernel-core — and a bare name passes through unchanged.  This is the form
+# dnf5 5.4.8's versionlock STORES (name + evr, the arch dropped), so it is
+# the form the probe's "Package name:" parse yields AND the only form
+# `versionlock delete` actually removes.  Prints the name; empty on failure.
+kernel_hold_entry_name()
+{
+    local entry="$1" name
+    [[ -n "$entry" ]] || return 1
+    name="$(sed -E 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$entry" 2>/dev/null || true)"
+    [[ -n "$name" ]] || name="$entry"
+    printf '%s' "$name"
+}
+
+# Name-aware membership (F-B): true when <entry> names the same package as
+# some member of the supplied held list — the exact string match OR the same
+# bare NAME.  The dnf5-versionlock probe yields NAMES (its list output has
+# no arch) while the delta/target sets carry NEVRAs, so a plain exact-match
+# compare can never see a versioned hold; the name-part match closes that
+# gap without a version guess (two DIFFERENT names can never equate — only
+# the name-vs-NEVRA of the SAME package matches).
+kernel_hold_entry_in_held()
+{
+    local entry="$1" name held
+    shift
+    [[ -n "$entry" ]] || return 1
+    name="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
+    [[ -n "$name" ]] || return 1
+    for held in "$@"; do
+        [[ -n "$held" ]] || continue
+        [[ "$held" == "$entry" ]] && return 0
+        [[ "$(kernel_hold_entry_name "$held" 2>/dev/null || true)" == "$name" ]] && return 0
     done
     return 1
 }
@@ -69807,36 +70145,44 @@ kernel_hold_pretty()
     printf '%s' "$*" | tr ' ' ','
 }
 
-# True when every target package of the supplied space-joined set is held.
+# True when every target package of the supplied space-joined set is held
+# (name-aware — F-B: the versionlock probe yields names, the targets carry
+# NEVRAs).
 kernel_hold_set_fully_held()
 {
     local targets="$1" t
     [[ -n "$targets" ]] || return 1
     for t in $targets; do
-        kernel_in_list "$t" "${KERNEL_HELD[@]}" || return 1
+        kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]}" || return 1
     done
     return 0
 }
 
 # True when any of the kernel's grouped packages is held (the per-kernel
-# release rows' gate).
+# release rows' gate).  Name-aware (F-B).  The grouped set is COMMA-joined
+# (the inventory's pkgs= field), so it is split before the compare — an
+# un-split iteration hands one comma-blob to the membership test and can
+# never see a held NEVRA.
 kernel_hold_kernel_has_held()
 {
     local ki="$1" p
-    for p in ${KERNEL_INVENTORY_PKGS[$ki]:-}; do
-        kernel_in_list "$p" "${KERNEL_HELD[@]}" && return 0
-    done
+    while IFS= read -r p; do
+        kernel_hold_entry_in_held "$p" "${KERNEL_HELD[@]}" && return 0
+    done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
     return 1
 }
 
 # The kernel's grouped packages (space-joined) — the per-kernel release
-# targets.
+# targets.  The grouped set is COMMA-joined (the inventory's pkgs= field) and
+# is split before the join; the pre-split form returned the comma-blob
+# verbatim, which the direct --kernel hold verb wrote as a single garbage
+# versionlock spec.
 kernel_hold_kernel_pkgs()
 {
     local ki="$1" joined="" p
-    for p in ${KERNEL_INVENTORY_PKGS[$ki]:-}; do
+    while IFS= read -r p; do
         [[ -n "$p" ]] && joined="${joined:+$joined }$p"
-    done
+    done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
     printf '%s' "$joined"
 }
 
@@ -69909,10 +70255,27 @@ kernel_hold_write()
             ;;
         dnf5-versionlock)
             dnf_tool="$(rpm_dnf_tool)"
-            RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
-                "$(msg kernel-hold-versionlock "$direction")" \
-                "$dnf_tool" versionlock "$([[ "$direction" == hold ]] && printf 'add' || printf 'delete')" "${pkgs[@]}"
-            (( CHROOT_TRY_RC == 0 ))
+            if [[ "$direction" == hold ]]; then
+                RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
+                    "$(msg kernel-hold-versionlock "$direction")" \
+                    "$dnf_tool" versionlock add "${pkgs[@]}"
+                (( CHROOT_TRY_RC == 0 ))
+            else
+                # F-C: dnf5 5.4.8's `versionlock delete <NEVRA-with-arch>`
+                # exits 0 and deletes NOTHING (the lock stores name + evr
+                # without the arch) — the delete must carry the STORED form,
+                # the bare package name, or the failed hold leaks the pin.
+                local -a del_names=()
+                local del_pkg del_name
+                for del_pkg in "${pkgs[@]}"; do
+                    del_name="$(kernel_hold_entry_name "$del_pkg" 2>/dev/null || true)"
+                    [[ -n "$del_name" ]] && del_names+=("$del_name")
+                done
+                RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
+                    "$(msg kernel-hold-versionlock "$direction")" \
+                    "$dnf_tool" versionlock delete "${del_names[@]}"
+                (( CHROOT_TRY_RC == 0 ))
+            fi
             ;;
         dnf-excludepkgs)
             kernel_hold_write_excludepkgs "$direction" "${pkgs[@]}"
@@ -69942,7 +70305,7 @@ kernel_hold_write_excludepkgs()
     else
         local kept=""
         for p in ${entries:-}; do
-            kernel_in_list "$p" "${pkgs[@]}" || kept="${kept:+$kept }$p"
+            kernel_hold_entry_in_held "$p" "${pkgs[@]}" || kept="${kept:+$kept }$p"
         done
         entries="$kept"
     fi
@@ -69969,7 +70332,7 @@ kernel_hold_write_ignorepkg()
     else
         local kept=""
         for p in ${entries:-}; do
-            kernel_in_list "$p" "${pkgs[@]}" || kept="${kept:+$kept }$p"
+            kernel_hold_entry_in_held "$p" "${pkgs[@]}" || kept="${kept:+$kept }$p"
         done
         entries="$kept"
     fi
@@ -70017,14 +70380,16 @@ kernel_hold_apply()
         return 0
     fi
     # Derive the delta: the packages the write actually adds/removes.  An
-    # empty delta is the proven no-op — no write, no pre-apply status.
+    # empty delta is the proven no-op — no write, no pre-apply status.  The
+    # membership is NAME-aware (F-B): the dnf5-versionlock probe yields bare
+    # names while the target sets carry NEVRAs.
     if [[ "$direction" == hold ]]; then
         for t in $targets; do
-            kernel_in_list "$t" "${KERNEL_HELD[@]}" || delta_pkgs+=("$t")
+            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]}" || delta_pkgs+=("$t")
         done
     else
         for t in $targets; do
-            kernel_in_list "$t" "${KERNEL_HELD[@]}" && delta_pkgs+=("$t")
+            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]}" && delta_pkgs+=("$t")
         done
     fi
     if ((${#delta_pkgs[@]} == 0)); then
@@ -70047,33 +70412,31 @@ kernel_hold_apply()
     fi
     # Read back and verify the exact target state (an unverifiable write
     # fails closed — the config-edit class restores the byte-identical
-    # backup first).
+    # backup first).  The read-back compares what the probe actually yields
+    # (F-B: name-aware — the versionlock probe yields names, the delta
+    # carries NEVRAs).
     kernel_hold_state_probe
     if [[ "$direction" == hold ]]; then
         for t in "${delta_pkgs[@]}"; do
-            kernel_in_list "$t" "${KERNEL_HELD[@]}" || verify_ok=false
+            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]}" || verify_ok=false
         done
     else
         for t in "${delta_pkgs[@]}"; do
-            kernel_in_list "$t" "${KERNEL_HELD[@]}" && verify_ok=false
+            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]}" && verify_ok=false
         done
     fi
     if [[ "$verify_ok" != true ]]; then
         # The honest failure recovery: the config-edit backends restore the
         # byte-identical backup; the command backends roll the just-written
-        # delta back symmetrically (the unhold of the delta) — a failed
-        # read-back never leaves a silent partial pin.
+        # delta back SYMMETRICALLY — F-D: the rollback direction is the
+        # OPPOSITE of the failed direction (a failed hold re-deletes, a
+        # failed UNHOLD re-adds — the pre-round rollback always re-deleted,
+        # silently leaving a failed unhold in effect).  A failed read-back
+        # never leaves a silent partial pin.
         case "$KERNEL_HOLD_BACKEND" in
-            apt-mark)
-                RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
-                    "$(msg kernel-hold-aptmark rollback)" \
-                    apt-mark unhold "${delta_pkgs[@]}" || true
-                ;;
-            dnf5-versionlock)
-                local dnf_tool="$(rpm_dnf_tool)"
-                RUN_CHROOT_TRY_BOUND="$APT_MUTATE_TIMEOUT_SECONDS" run_chroot_try \
-                    "$(msg kernel-hold-versionlock rollback)" \
-                    "$dnf_tool" versionlock delete "${delta_pkgs[@]}" || true
+            apt-mark|dnf5-versionlock)
+                kernel_hold_write "$([[ "$direction" == hold ]] && printf 'unhold' || printf 'hold')" \
+                    "${delta_pkgs[@]}" || true
                 ;;
             pacman-ignorepkg|dnf-excludepkgs)
                 if [[ -n "$backup" && -f "$backup" ]]; then
@@ -70112,14 +70475,16 @@ kernel_hold_apply()
 # The D4 removal interplay: a HELD package refuses ordinary removal (the
 # removal plan must never silently fight the hold — never an automatic
 # unhold).  Prints the first held package of the supplied candidate list;
-# empty when none is held.  Read-only (the live hold probe).
+# empty when none is held.  Read-only (the live hold probe).  Name-aware
+# (F-B: the removal candidates are NEVRAs, the versionlock probe yields
+# names — the D4 refusal must fire for a versioned hold).
 kernel_held_among_packages()
 {
     local p
     kernel_hold_state_probe || return 1
     for p in "$@"; do
         [[ -n "$p" ]] || continue
-        kernel_in_list "$p" "${KERNEL_HELD[@]}" && { printf '%s\n' "$p"; return 0; }
+        kernel_hold_entry_in_held "$p" "${KERNEL_HELD[@]}" && { printf '%s\n' "$p"; return 0; }
     done
     return 1
 }
@@ -70139,13 +70504,14 @@ kernel_held_removal_refusal_emit()
 }
 
 # The per-kernel hold state annotation for the menu rows: "held (<pkgs>)"
-# when the kernel's grouped packages are held, empty otherwise.
+# when the kernel's grouped packages are held, empty otherwise.  Name-aware
+# (F-B); the comma-joined grouped set is split before the compare.
 kernel_hold_menu_state()
 {
     local ki="$1" held_here="" p
-    for p in ${KERNEL_INVENTORY_PKGS[$ki]:-}; do
-        kernel_in_list "$p" "${KERNEL_HELD[@]}" && held_here="${held_here:+$held_here }$p"
-    done
+    while IFS= read -r p; do
+        kernel_hold_entry_in_held "$p" "${KERNEL_HELD[@]}" && held_here="${held_here:+$held_here }$p"
+    done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
     [[ -n "$held_here" ]] && { printf 'held (%s)' "$(kernel_hold_pretty $held_here)"; return 0; }
     return 0
 }
@@ -70312,7 +70678,673 @@ kernel_hold_kernel_pkgs_for_version()
 }
 
 # ============================================================================
-# The module-build availability matrix (the D9 payload — plan §2.2/§2.4).
+# The additional-kernel install surface (the user's finding — the kernel
+# manager has no way to LOAD additional kernels): the installable kernel
+# FAMILIES beyond the repository-latest — the vendor flavors (the TUXEDO/
+# OEM/HWE class on Debian-family, the stock+flavor set on Fedora/Arch/Alpine)
+# and the MAINLINE candidates per the honest per-distro reality.  Every
+# candidate derives from the scope's OWN repository/cache evidence (the
+# probe-don't-prefilter rule — a candidate is only ever a name the index or
+# database proved; a mainline source is never invented).  The evidence rides
+# the kernel diagnostic section as `Kernel install candidate:` lines (a SOFT
+# addition — an older baseline parses none and the manager surface just
+# shows no candidates); the guarded install verb (`kernel-install-additional`)
+# carries the dependency proof + the CONFIRM naming the exact packages +
+# versions + the post-install re-collection + the round-72 boot-selection
+# offer; the foreign MAINLINE source rides the ISOLATED framework
+# (`kernel-install-mainline`): the manual-only gate, the Debian-suite scan +
+# the dependency proof, the honest refusal.
+# ============================================================================
+
+# The candidate state arrays (pair arrays, bash 3.1-clean — never associative
+# arrays).  Reset with every collection/parse round-trip.
+KERNEL_CANDIDATE_KIND=()
+KERNEL_CANDIDATE_FAMILY=()
+KERNEL_CANDIDATE_PKGS=()
+KERNEL_CANDIDATE_VERSION=()
+KERNEL_CANDIDATE_STATUS=()
+KERNEL_CANDIDATES_COLLECTED=0
+
+kernel_additional_candidates_reset()
+{
+    KERNEL_CANDIDATE_KIND=()
+    KERNEL_CANDIDATE_FAMILY=()
+    KERNEL_CANDIDATE_PKGS=()
+    KERNEL_CANDIDATE_VERSION=()
+    KERNEL_CANDIDATE_STATUS=()
+    KERNEL_CANDIDATES_COLLECTED=0
+}
+
+# Append one candidate to the pair arrays.  $5's status value may carry
+# spaces (the `not-installable: <reason>` / `foreign-source: <note>` shapes) —
+# it is always the LAST field on the evidence line, so the round-trip parse
+# is unambiguous.
+kernel_additional_candidate_add()
+{
+    local kind="$1" family="$2" pkgs="$3" version="$4" status="$5"
+    KERNEL_CANDIDATE_KIND+=("$kind")
+    KERNEL_CANDIDATE_FAMILY+=("$family")
+    KERNEL_CANDIDATE_PKGS+=("$pkgs")
+    KERNEL_CANDIDATE_VERSION+=("$version")
+    KERNEL_CANDIDATE_STATUS+=("$status")
+}
+
+# The honest mainline-source reality note for the current scope (a wording
+# hint only, never an availability gate).  The Ubuntu family carries the real
+# EXTERNAL mainline source (the kernel.ubuntu.com builds); every other family
+# names its honest absence.
+kernel_mainline_reality_note()
+{
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            if [[ "${TARGET_OS_ID:-}" == ubuntu ]]; then
+                printf 'the Ubuntu mainline builds (kernel.ubuntu.com) are external downloads, not a configured repository'
+            else
+                printf 'no mainline kernel source exists for this distribution family'
+            fi
+            ;;
+        rpm)    printf 'no mainline source is configured; the vanilla-kernel COPR is an external source this build never adds' ;;
+        pacman) printf 'no mainline source is configured; the linux-mainline AUR packages need a manual AUR build this tool never drives' ;;
+        apk)    printf 'no mainline kernel source exists for this distribution' ;;
+        *)      printf 'no mainline kernel source is provable for this scope' ;;
+    esac
+}
+
+# The mainline candidate line: the honest per-distro reality.  On the Ubuntu
+# family the external source EXISTS — the row carries the foreign-source
+# state and the install rides the isolated walk-through
+# (`kernel-install-mainline`); every other family reports the honest refusal.
+kernel_additional_candidates_mainline()
+{
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            if [[ "${TARGET_OS_ID:-}" == ubuntu ]]; then
+                kernel_additional_candidate_add mainline mainline - - \
+                    "foreign-source: $(kernel_mainline_reality_note)"
+            else
+                kernel_additional_candidate_add mainline mainline - - \
+                    "not-available: $(kernel_mainline_reality_note)"
+            fi
+            ;;
+        rpm|pacman|apk)
+            kernel_additional_candidate_add mainline mainline - - \
+                "not-available: $(kernel_mainline_reality_note)"
+            ;;
+    esac
+}
+
+# The apt/dpkg additional-flavor scan: every metapackage-style
+# `linux-image-<family>` stanza in the scope's OWN package indexes whose
+# remainder carries NO kernel version token (the cross-distro parse rule:
+# >=3 dot-separated digit groups = a versioned image, never a family) and
+# whose family is not already the installed managed set nor the
+# repository-latest family.  The newest versioned image the stanza depends
+# on names the version; the headers meta (linux-headers-<family>) completes
+# the pair (probed in the same cache — never a guessed name).  Vendor-origin
+# stanzas (the TUXEDO flavors) rank first; at most 4 candidates (the label
+# budget).  The per-candidate installability state reuses the round-71
+# unified probe on the resolved version (the same reasons the
+# repository-latest row carries).  Read-only; bounded by the index cache.
+kernel_additional_candidates_apt()
+{
+    local cache="" family name ver vendor image_dep headers_meta="" skip=""
+    local cand_family="" cand_version="" entry=""
+    local -a stanzas=()
+    local -a families=()
+    cache="$(apt_kernel_candidate_cache || true)"
+    [[ -n "$cache" && -f "$cache" ]] || return 0
+    while IFS=$'\t' read -r name ver vendor image_dep; do
+        [[ -n "$name" ]] || continue
+        [[ "$name" == linux-image-* ]] || continue
+        family="${name#linux-image-}"
+        [[ -n "$family" ]] || continue
+        # The versioned-image class (linux-image-<v>-...): the cross-distro
+        # parse rule — a name whose remainder CONTAINS a kernel version token
+        # (>=3 dot-separated digit groups) is a versioned image, never a
+        # family.  (An Ubuntu hwe-24.04 remainder has only 2 groups — it IS a
+        # family.)
+        [[ "$family" =~ [0-9]+\.[0-9]+\.[0-9]+ ]] && continue
+        # Ubuntu signed/unsigned variant stanzas are not families.
+        [[ "$family" == unsigned-* ]] && continue
+        # The installed managed metas and the repository-latest family are
+        # not ADDITIONAL candidates (the stock rows already cover them).
+        skip=""
+        kernel_in_list "$name" "${KERNEL_METAPACKAGES[@]}" && skip=1
+        [[ -z "$skip" && -n "$image_dep" && -n "$KERNEL_REPO_LATEST" \
+            && "$image_dep" == "$KERNEL_REPO_LATEST" ]] && skip=1
+        [[ -n "$skip" ]] && continue
+        # The headers meta must exist as a stanza (the install pair is real).
+        headers_meta="linux-headers-$family"
+        awk -F '\t' -v p="$headers_meta" '$1 == p { found=1 } END { exit !found }' "$cache" 2>/dev/null || continue
+        # The family must resolve a versioned image (the installable payload).
+        [[ -n "$image_dep" ]] || continue
+        stanzas+=("$vendor"$'\t'"$family"$'\t'"$image_dep")
+    done < "$cache"
+    ((${#stanzas[@]} > 0)) || return 0
+    # Vendor first (the TUXEDO flavors), then the rest by family name, one
+    # family per row; the newest version per family is re-derived from the
+    # cache below (the deterministic single source — never the awk ordering).
+    while IFS= read -r entry; do
+        [[ -n "$entry" ]] || continue
+        families+=("$entry")
+    done < <(printf '%s\n' "${stanzas[@]}" \
+        | awk -F '\t' '{ key = ($1 == 1 ? "0" : "1") "\t" $2; if (!(key in seen)) { seen[key] = 1; print key "\t" $2 } }' \
+        | LC_ALL=C sort -k1,1 -k2,2 | head -n 4 \
+        | awk -F '\t' '{ print $2 }' || true)
+    for cand_family in "${families[@]}"; do
+        cand_version=""
+        while IFS=$'\t' read -r name ver vendor image_dep; do
+            [[ "$name" == "linux-image-$cand_family" ]] || continue
+            [[ -n "$image_dep" ]] || continue
+            cand_version="$(printf '%s\n%s\n' "$cand_version" "$image_dep" | grep -v '^$' | LC_ALL=C sort -V | tail -n 1)"
+        done < "$cache"
+        [[ -n "$cand_version" ]] || continue
+        kernel_additional_candidate_add flavor "$cand_family" \
+            "linux-image-$cand_family,linux-headers-$cand_family" "$cand_version" \
+            "$(kernel_repo_latest_installability "$cand_version")"
+    done
+}
+
+# The pacman additional-flavor scan: the unversioned flavor packages the
+# official repositories carry.  Each flavor resolves READ-ONLY from the
+# already-present sync database (`pacman -Si`, never a -Sy refresh — the
+# diagnostic may run on a read-only mount); a flavor that is already
+# installed or that the database does not name is skipped (the honest
+# absence — never a fabricated row).  The `<pkg>-headers` pair completes
+# the install set; the version maps with the same .arch->-arch rule the
+# repo-latest probe uses; the installability rides a per-flavor
+# `pacman -S --print` resolution (the round-71 probe's per-flavor mirror).
+kernel_additional_candidates_pacman()
+{
+    local pkg="" headers="" output="" version="" mapped="" ki p
+    local inst=""
+    for pkg in linux-lts linux-zen linux-hardened linux-rt linux-rt-lts; do
+        inst=""
+        for ki in "${!KERNEL_INVENTORY_PKGS[@]}"; do
+            while IFS=',' read -r p; do
+                [[ "$p" == "$pkg" ]] && inst=1
+            done <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}"
+        done
+        [[ -n "$inst" ]] && continue
+        set +e
+        output="$(
+            run_selected_chroot_bounded 30 /usr/bin/env \
+                HOME=/root LC_ALL=C \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                pacman -Si "$pkg" 2>/dev/null || true
+        )"
+        set -e
+        [[ -n "$output" ]] || continue
+        version="$(sed -nE 's/^Version[[:space:]]*:[[:space:]]*(.*)$/\1/p' <<<"$output" | head -n1)"
+        [[ -n "$version" ]] || continue
+        headers="${pkg}-headers"
+        mapped="${version//.arch/-arch}"
+        mapped="${mapped//.lts/-lts}"
+        mapped="${mapped//.zen/-zen}"
+        mapped="${mapped//.hardened/-hardened}"
+        kernel_additional_candidate_add flavor "${pkg#linux-}" "$pkg,$headers" "$mapped" \
+            "$(pacman_flavor_installability "$pkg" "$headers")"
+    done
+}
+
+# The rpm additional-flavor scan: the additional flavor metapackages the
+# enabled repositories carry beyond the stock kernel.  Read-only
+# `dnf5 -C repoquery` (cache-only, never a metadata refresh — the round-58
+# discipline); a flavor the repositories do not name is skipped (the honest
+# absence).  The `<name>-devel-<NEVRA>` pair completes the install set (the
+# akmods build tree); the installability rides a per-flavor
+# `dnf5 install --assumeno` transaction probe (the round-71 probe's
+# per-flavor mirror).
+kernel_additional_candidates_rpm()
+{
+    local output="" line name nevra family=""
+    set +e
+    output="$(
+        run_selected_chroot_bounded 30 /usr/bin/env \
+            HOME=/root LC_ALL=C \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            "${RPM_DNF_TOOL:-dnf5}" -C repoquery --available --qf '%{NAME} %{VERSION}-%{RELEASE}.%{ARCH}\n' \
+            kernel-debug kernel-rt 2>/dev/null || true
+    )"
+    set -e
+    [[ -n "$output" ]] || return 0
+    while IFS= read -r line; do
+        [[ -n "$line" ]] || continue
+        name="${line%% *}"
+        nevra="${line#* }"
+        [[ -n "$nevra" && "$nevra" != "$line" ]] || continue
+        case "$name" in
+            kernel-debug) family=debug ;;
+            kernel-rt)    family=rt ;;
+            *)            continue ;;
+        esac
+        kernel_additional_candidate_add flavor "$family" \
+            "$name-$nevra,$name-devel-$nevra" "$nevra" \
+            "$(rpm_flavor_installability "$name-$nevra" "$name-devel-$nevra")"
+    done <<<"$output"
+}
+
+# The apk additional-flavor scan: the flavor image packages the cached
+# APKINDEX archives carry beyond the installed set.  Mirrors
+# apk_kernel_repo_latest's read-only index parse (never a cache write); the
+# `<pkg>-dev` pair completes the install set; the version maps with the same
+# -r<rel> rule and fails closed to "-" on an unexpected shape; the
+# installability rides a per-flavor dormant `apk add --simulate` (the
+# round-71 probe's per-flavor mirror).
+kernel_additional_candidates_apk()
+{
+    local flavor="" pkg="" file="" best_version="" v="" rel="" kver="" ki p
+    local inst=""
+    for flavor in lts virt edge rt; do
+        pkg="linux-$flavor"
+        inst=""
+        for ki in "${!KERNEL_INVENTORY_PKGS[@]}"; do
+            while IFS=',' read -r p; do
+                [[ "$p" == "$pkg" ]] && inst=1
+            done <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}"
+        done
+        [[ -n "$inst" ]] && continue
+        best_version=""
+        while IFS= read -r file; do
+            [[ -n "$file" ]] || continue
+            while IFS= read -r v; do
+                [[ -n "$v" ]] || continue
+                best_version="$(printf '%s\n%s\n' "${best_version:-}" "$v" \
+                    | LC_ALL=C sort -V | tail -n 1)"
+            done < <(tar -xzOf "$file" APKINDEX 2>/dev/null \
+                | awk -v pkg="$pkg" '
+                    BEGIN { RS = ""; FS = "\n" }
+                    {
+                        name = ""; ver = ""
+                        for (i = 1; i <= NF; i++) {
+                            if ($i ~ /^P:/) name = substr($i, 3)
+                            else if ($i ~ /^V:/) ver = substr($i, 3)
+                        }
+                        if (name == pkg && ver != "") print ver
+                    }
+                ' || true)
+        done < <(find "$TARGET_ROOT/var/cache/apk" -maxdepth 1 -type f \
+            \( -name 'APKINDEX*.tar.gz' -o -name 'APKINDEX*.tar' \) 2>/dev/null | LC_ALL=C sort)
+        [[ -n "$best_version" ]] || continue
+        # Map apk version -> module-tree release (6.18.59-r0 -> 6.18.59-0-<flavor>);
+        # fail closed to "-" on any unexpected shape (the honest version-less row).
+        v="${best_version%-r*}"
+        rel="${best_version##*-r}"
+        if [[ -n "$v" && "$v" != "$best_version" && "$rel" =~ ^[0-9]+$ ]]; then
+            kver="$v-$rel-$flavor"
+            [[ "$kver" =~ ^[0-9]+\.[0-9]+\.[0-9]+ ]] || kver="-"
+        else
+            kver="-"
+        fi
+        kernel_additional_candidate_add flavor "$flavor" "$pkg,$pkg-dev" "$kver" \
+            "$(apk_flavor_installability "$pkg" "$pkg-dev")"
+    done
+}
+
+# Collect the additional-kernel candidates for the current scope (the
+# evidence collector — called by the kernel diagnostic and re-derived by the
+# manager verbs and the menu's post-mutation re-display).  Read-only and
+# bounded on every backend.
+kernel_additional_candidates_collect()
+{
+    kernel_additional_candidates_reset
+    ((${#TARGET_PACKAGE_MANAGERS[@]} > 0)) || profile_target_backends
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg) kernel_additional_candidates_apt ;;
+        pacman)   kernel_additional_candidates_pacman ;;
+        rpm)      kernel_additional_candidates_rpm ;;
+        apk)      kernel_additional_candidates_apk ;;
+    esac
+    kernel_additional_candidates_mainline
+    KERNEL_CANDIDATES_COLLECTED=1
+}
+
+# The per-flavor installability probes (the round-71 unified probe's
+# per-flavor mirrors — the diagnostic's candidate status and the install
+# verb's dependency proof share these, so the reason never diverges).
+# Each prints "installable" / "not-installable: <reason>" / "undecidable".
+
+# pacman: `pacman -S --print <pkg> <pkg>-headers` resolves the whole chain
+# from the sync database (no refresh, nothing written).
+pacman_flavor_installability()
+{
+    local pkg="$1" headers="$2" output rc reason
+    [[ -n "$pkg" && -n "$headers" ]] || { printf 'undecidable\n'; return 0; }
+    set +e
+    output="$(
+        RUN_SELECTED_CHROOT_BOUND=30 run_selected_chroot /usr/bin/env \
+            HOME=/root LC_ALL=C \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            pacman -S --print "$pkg" "$headers" 2>&1
+    )"
+    rc=$?
+    set -e
+    (( rc == 0 )) && { printf 'installable\n'; return 0; }
+    (( rc == 124 )) && { printf 'undecidable\n'; return 0; }
+    reason="$(pacman_install_failure_reason "$output")" || { printf 'undecidable\n'; return 0; }
+    printf 'not-installable: %s\n' "$reason"
+}
+
+# rpm: `dnf5 install --assumeno <NEVRA> <devel-NEVRA>` — the decline answer
+# on a RESOLVED transaction still proves installability (the round-71 shape).
+rpm_flavor_installability()
+{
+    local image="$1" devel="$2" output rc reason
+    [[ -n "$image" && -n "$devel" ]] || { printf 'undecidable\n'; return 0; }
+    if ! target_has_executable /usr/bin/dnf5 /usr/sbin/dnf5 /bin/dnf5 \
+        && ! rpm_dnf_tool >/dev/null; then
+        printf 'undecidable\n'
+        return 0
+    fi
+    set +e
+    output="$(
+        RUN_SELECTED_CHROOT_BOUND=30 run_selected_chroot /usr/bin/env \
+            HOME=/root LC_ALL=C \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            "${RPM_DNF_TOOL:-dnf5}" install --assumeno "$image" "$devel" 2>&1
+    )"
+    rc=$?
+    set -e
+    (( rc == 0 )) && { printf 'installable\n'; return 0; }
+    (( rc == 124 )) && { printf 'undecidable\n'; return 0; }
+    grep -Eq 'Operation aborted|Transaction aborted' <<<"$output" && { printf 'installable\n'; return 0; }
+    reason="$(dnf5_install_failure_reason "$output")" || { printf 'undecidable\n'; return 0; }
+    printf 'not-installable: %s\n' "$reason"
+}
+
+# apk: the dormant `apk add --simulate <pkg> <pkg>-dev` transaction proof
+# (never mutates the target).
+apk_flavor_installability()
+{
+    local pkg="$1" dev="$2" output rc reason
+    [[ -n "$pkg" && -n "$dev" ]] || { printf 'undecidable\n'; return 0; }
+    set +e
+    output="$(
+        RUN_SELECTED_CHROOT_BOUND=30 run_selected_chroot /usr/bin/env \
+            HOME=/root LC_ALL=C \
+            PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            apk add --simulate "$pkg" "$dev" 2>&1
+    )"
+    rc=$?
+    set -e
+    (( rc == 0 )) && { printf 'installable\n'; return 0; }
+    (( rc == 124 )) && { printf 'undecidable\n'; return 0; }
+    reason="$(apk_install_failure_reason "$output")" || { printf 'undecidable\n'; return 0; }
+    printf 'not-installable: %s\n' "$reason"
+}
+
+# ============================================================================
+# The additional-kernel install verbs (the Kernels table's Load-additional
+# dialog + the kernel menu's walk-through rows).
+# ============================================================================
+
+# The shared post-install tail: re-collect the inventory (the new kernel is
+# in /boot — the C5 rule), rebuild the initramfs + bootloader, then the
+# round-72 boot-selection ensure for the newly-installed version (the guarded
+# grubenv saved_entry write; an unavailable switch reports the honest
+# manual-boot note, never a silent partial).  $1 = family, $2 = the new
+# kernel version ("" skips the switch attempt).
+kernel_additional_install_post()
+{
+    local family="$1" new_version="$2" switch_out="" switch_note=""
+    kernel_inventory_recollect_after_install
+    adaptive_initramfs_repair
+    if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
+        adaptive_extlinux_repair
+    else
+        adaptive_grub_stage
+    fi
+    if [[ -n "$new_version" && "$new_version" != "-" ]]; then
+        switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$new_version" 2>/dev/null || true)"
+        if [[ "$switch_out" == *boot-default-switched* ]]; then
+            msg_log kernel-additional-boot-default "$family" "$new_version"
+            repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed-default "$family" "$new_version")"
+        else
+            switch_note="${switch_out#*reason:}"
+            switch_note="${switch_note%%|*}"
+            msg_log kernel-additional-boot-default-unavailable "$family" "$new_version" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
+            repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed "$family" "$new_version" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+        fi
+    else
+        repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed "$family" "$new_version")"
+    fi
+    # F1 (P1): the installed kernel only takes effect once booted — both
+    # changed verdicts carry the reboot-required marker (the decline/no-op
+    # paths returned before this point).
+    repair_reboot_required_emit kernels "the additional kernel $family"
+}
+
+# The round-72-shaped CONFIRM for one additional-candidate install: names the
+# exact packages + versions and promises the next-boot default switch when
+# the target's GRUB can take it, otherwise the honest manual-boot note.
+# $1 = the pre-built confirmation sentence (the caller probes the switch
+# availability first); returns 0 = proceed / 1 = decline.  Without an
+# interactive channel the verb is itself the explicit intent (the round-134
+# no-channel rule); the menu-dispatch pre-confirmation skips the second ask.
+kernel_additional_install_confirm()
+{
+    local cand_inst="$1"
+    [[ "${KERNEL_ADDITIONAL_PRE_CONFIRMED:-0}" == 1 ]] && return 0
+    dkms_incompat_remedy_confirm "$cand_inst"
+}
+
+# apt/dpkg: the guarded simulation-first install of the family meta pair.
+kernel_additional_install_apt()
+{
+    local family="$1" image_meta="$2" headers_meta="$3" version="$4" cand_inst=""
+    # Round 72: probe the boot-default switch availability BEFORE the CONFIRM
+    # so the prompt names exactly what will happen.
+    if [[ -n "$version" && "$version" != "-" \
+        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
+        cand_inst="Install the additional kernel family $family — the exact packages $image_meta and $headers_meta (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
+    else
+        cand_inst="Install the additional kernel family $family — the exact packages $image_meta and $headers_meta (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
+    fi
+    if ! kernel_additional_install_confirm "$cand_inst"; then
+        msg_log kernel-additional-declined "$family"
+        repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    msg_log kernel-install-additional "$image_meta $headers_meta"
+    # The round-195 pre-apply change evidence (a cancel mid-install still
+    # carries the change in the transcript).
+    PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-additional"
+    safe_apt_install_packages "$(msg install-additional-kernel "$family")" "Install the additional kernel family $family" no "$image_meta" "$headers_meta"
+    if [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]]; then
+        repair_change_status "kernels:install-additional" "unchanged|$(reason install-package-no-op)"
+        return 0
+    fi
+    dpkg_path_owner_map_clear
+    kernel_additional_install_post "$family" "$version"
+}
+
+# pacman: the guarded install of the flavor package + its headers (the whole
+# chain), then the shared post-install tail.
+kernel_additional_install_pacman()
+{
+    local family="$1" pkgs="$2" pkg="${pkgs%%,*}" headers="${pkgs#*,}" version="$3" cand_inst=""
+    if [[ -n "$version" && "$version" != "-" \
+        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
+        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $headers (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
+    else
+        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $headers (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
+    fi
+    if ! kernel_additional_install_confirm "$cand_inst"; then
+        msg_log kernel-additional-declined "$family"
+        repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    msg_log kernel-install-additional "$pkg $headers"
+    PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-additional"
+    if ! guarded_pacman_install_packages "$pkg" "$headers"; then
+        repair_change_status "kernels:install-additional" "unchanged|$(reason install-package-no-op)"
+        return 0
+    fi
+    kernel_additional_install_post "$family" "$version"
+}
+
+# rpm: the guarded install of the flavor NEVRA pair (the akmods build tree
+# comes with the -devel member), then the shared post-install tail.
+kernel_additional_install_rpm()
+{
+    local family="$1" pkgs="$2" image="${pkgs%%,*}" devel="${pkgs#*,}" version="$3" cand_inst=""
+    if [[ -n "$version" && "$version" != "-" \
+        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
+        cand_inst="Install the additional kernel family $family — the exact packages $image and $devel (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
+    else
+        cand_inst="Install the additional kernel family $family — the exact packages $image and $devel (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
+    fi
+    if ! kernel_additional_install_confirm "$cand_inst"; then
+        msg_log kernel-additional-declined "$family"
+        repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    msg_log kernel-install-additional "$image $devel"
+    PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-additional"
+    if ! guarded_rpm_install_packages "$image" "$devel"; then
+        repair_change_status "kernels:install-additional" "unchanged|$(reason install-package-no-op)"
+        return 0
+    fi
+    kernel_additional_install_post "$family" "$version"
+}
+
+# apk: the guarded install of the flavor image + its -dev pair (a plain
+# `apk add` installs an ADDITIONAL flavor — the upgrade shape applies only
+# to an already-installed image), then the shared post-install tail.
+kernel_additional_install_apk()
+{
+    local family="$1" pkgs="$2" pkg="${pkgs%%,*}" dev="${pkgs#*,}" version="$3" cand_inst=""
+    if [[ -n "$version" && "$version" != "-" \
+        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
+        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $dev (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
+    else
+        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $dev (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
+    fi
+    if ! kernel_additional_install_confirm "$cand_inst"; then
+        msg_log kernel-additional-declined "$family"
+        repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    msg_log kernel-install-additional "$pkg $dev"
+    PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-additional"
+    if ! guarded_apk_install_packages "$pkg" "$dev"; then
+        repair_change_status "kernels:install-additional" "unchanged|$(reason install-package-no-op)"
+        return 0
+    fi
+    kernel_additional_install_post "$family" "$version"
+}
+
+# `kernel-install-additional` — the guarded install of ONE additional kernel
+# candidate (the Kernels table's Load-additional dialog + the kernel menu).
+# The candidate re-derives FRESH from the scope's own repositories (the
+# dependency proof at dispatch — never the stale cached baseline); the CONFIRM
+# names the exact packages + versions (+ the round-72 boot-selection shape);
+# the post-install re-collection rebuilds the initramfs + bootloader and the
+# round-72 guarded grubenv ensure attempts the switch.  Never offered for a
+# candidate the simulation did not prove installable.
+repair_kernel_install_additional()
+{
+    local family="${REPAIR_KERNEL_FAMILY:-}" i pkgs="" version="" status="" kind=""
+    kernel_manager_prepare_inventory
+    kernel_additional_candidates_collect
+    [[ -n "$family" ]] || { repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-unknown-family "")"; return 0; }
+    for i in "${!KERNEL_CANDIDATE_FAMILY[@]}"; do
+        [[ "${KERNEL_CANDIDATE_FAMILY[$i]}" == "$family" ]] || continue
+        [[ "${KERNEL_CANDIDATE_KIND[$i]}" == flavor ]] || continue
+        pkgs="${KERNEL_CANDIDATE_PKGS[$i]}"
+        version="${KERNEL_CANDIDATE_VERSION[$i]}"
+        status="${KERNEL_CANDIDATE_STATUS[$i]}"
+        kind="flavor"
+        break
+    done
+    [[ "$kind" == flavor && -n "$pkgs" ]] \
+        || { repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-no-candidate "$family")"; return 0; }
+    if [[ "$status" != installable ]]; then
+        if [[ "$status" == not-installable:* ]]; then
+            repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-not-installable "$family" "${status#not-installable: }")"
+        elif [[ "$status" == probe-unavailable:* ]]; then
+            repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-not-installable "$family" "${status#probe-unavailable: }")"
+        else
+            repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-no-candidate "$family")"
+        fi
+        return 0
+    fi
+    ensure_target_rw_for_mutation
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg) kernel_additional_install_apt "$family" "${pkgs%%,*}" "${pkgs#*,}" "$version" ;;
+        pacman)   kernel_additional_install_pacman "$family" "$pkgs" "$version" ;;
+        rpm)      kernel_additional_install_rpm "$family" "$pkgs" "$version" ;;
+        apk)      kernel_additional_install_apk "$family" "$pkgs" "$version" ;;
+        *)        repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-no-candidate "$family")" ;;
+    esac
+}
+
+# `kernel-install-mainline` — the foreign MAINLINE source rides the isolated
+# framework: the MANUAL-ONLY gate (the kernel walk-through is the only legal
+# caller — an automated dispatch path never reaches the arm), the isolated
+# Debian-suite scan + the simulation-first dependency proof (the shared
+# isolated_apt_suite_flow machinery, never a repository added to the scope's
+# sources), and the honest refusal.  The Ubuntu-family mainline builds are
+# external downloads the tool never fetches automatically and the isolated
+# install apply arm is the named follow-up (plan-refused-not-shipped), so the
+# action always ends in the honest refusal naming the reality — never a
+# fabricated source, never a silent partial.
+repair_kernel_install_mainline()
+{
+    local probe_pkg="" plan_out="" suite="" p scan_note=""
+    if [[ "${KERNEL_WALKTHROUGH_SESSION:-0}" != 1 ]]; then
+        repair_change_status "kernels:install-mainline" "unchanged|$(reason kernel-mainline-manual-only)"
+        return 0
+    fi
+    if [[ "${TARGET_PACKAGE_MANAGER:-}" != apt/dpkg ]]; then
+        repair_change_status "kernels:install-mainline" "unchanged|$(reason kernel-mainline-unsupported-backend "${TARGET_PACKAGE_MANAGER:-none}")"
+        return 0
+    fi
+    kernel_manager_prepare_inventory
+    # The probe target: the scope's own newest kernel FAMILY image meta (the
+    # real proof the framework can run — the Debian suites are asked whether
+    # THEY carry the family; MAINLINE itself has no apt source, so whatever
+    # the suites answer, the verdict below names the proven reality).
+    for p in "${KERNEL_METAPACKAGES[@]}"; do
+        [[ "$p" == linux-image-* ]] || continue
+        probe_pkg="$p"
+        break
+    done
+    if [[ -z "$probe_pkg" ]]; then
+        repair_change_status "kernels:install-mainline" "unchanged|$(reason kernel-mainline-no-probe "$(kernel_mainline_reality_note)")"
+        return 0
+    fi
+    msg_log install-mainline-proof "$probe_pkg"
+    # The suite scan + the dependency proof (the first suite carrying the
+    # package decides; a failed scan is named, never guessed).
+    for suite in trixie sid; do
+        plan_out="$(isolated_apt_suite_flow plan "$suite" "$probe_pkg" 2>/dev/null || true)"
+        [[ -n "$plan_out" ]] || plan_out="plan-probe-failed|the isolated scan produced no verdict"
+        case "$plan_out" in
+            plan-clean\|*)
+                scan_note="the isolated Debian $suite scan proves the Debian kernel family $probe_pkg (a clean dependency plan) — NOT a mainline source"
+                break
+                ;;
+            plan-absent\|*)
+                scan_note="the isolated Debian $suite scan proves no kernel family $probe_pkg there (plan-absent)"
+                continue
+                ;;
+            plan-conflict\|*)
+                scan_note="the isolated Debian $suite scan found $probe_pkg with a dependency plan that is not clean"
+                break
+                ;;
+            plan-probe-failed\|*)
+                scan_note="the isolated Debian $suite scan failed: ${plan_out#plan-probe-failed|}"
+                ;;
+            *)
+                scan_note="the isolated Debian $suite scan produced an unrecognised verdict"
+                ;;
+        esac
+    done
+    [[ -n "$scan_note" ]] || scan_note="the isolated Debian-suite scans found no provable kernel source"
+    repair_change_status "kernels:install-mainline" "unchanged|$(reason kernel-mainline-not-shipped "${scan_note}: $(kernel_mainline_reality_note)")"
+}
+
 # One `Kernel module build matrix:` line per kernel × module cell the build
 # system's OWN status transcript proves, plus the repository-latest
 # pseudo-row (`<kver>=repo-latest`).  The states: `built`, `absent`,
@@ -70640,6 +71672,10 @@ kernel_interactive_menu()
     # for the whole loop, so the map-row sections are re-emitted here and the
     # GUI commits them while the menu stays open).
     INTERACTIVE_MENU_SCOPED_REGEN=1
+    # The mainline ride's MANUAL-ONLY gate: the walk-through session is the
+    # only legal caller of `kernel-install-mainline` (the isolated framework's
+    # install-arm gate discipline — an automated dispatch never reaches it).
+    KERNEL_WALKTHROUGH_SESSION=1
     # The changed-action gate for the regen: the sub-actions run in subshells
     # (the containment pattern), so the change record crosses the boundary
     # through the per-session status history file written by
@@ -70658,7 +71694,8 @@ kernel_interactive_menu()
     local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note="" upgrade_hazard_note=""
     local repo_latest_not_installable_reason="" repo_latest_state="" repo_latest_label=""
     local warning_lines="" incompat_i incompat_bound
-    local -a global_labels=() global_stages=()
+    local cand_i cand_family cand_pkgs cand_version
+    local -a global_labels=() global_stages=() global_params=()
     local -a kern_versions=() kern_states=() kern_action_lists=()
     local -a kern_refusal_notes=()
     local -a kern_held_notes=()
@@ -70682,9 +71719,14 @@ kernel_interactive_menu()
             # the versionlock list / pacman.conf): the re-collected inventory
             # does not carry it, so probe it fresh for the re-displayed menu.
             kernel_hold_state_probe || true
+            # The additional-kernel candidates are live repository evidence
+            # too — re-derive them fresh for the re-displayed menu (the same
+            # probe-don't-prefilter rule; an older baseline carried none).
+            kernel_additional_candidates_collect || true
         fi
         global_labels=()
         global_stages=()
+        global_params=()
         kern_versions=()
         kern_states=()
         kern_action_lists=()
@@ -70809,6 +71851,41 @@ kernel_interactive_menu()
                 fi
             fi
         fi
+
+        # The additional-kernel install surface (the user's finding — the
+        # load-additional walk-through rows).  The candidates ride the SOFT
+        # candidate evidence (the cached baseline's `Kernel install
+        # candidate:` lines or the live re-derivation above — an older
+        # baseline carries none and simply offers nothing).  Only the
+        # INSTALLABLE flavor candidates are numbered selectable entries (the
+        # no-action rule); the mainline row is the honest isolated ride.
+        if [[ "${KERNEL_CANDIDATES_COLLECTED:-0}" != 1 ]]; then
+            kernel_additional_candidates_collect || true
+        fi
+        for cand_i in "${!KERNEL_CANDIDATE_KIND[@]}"; do
+            [[ "${KERNEL_CANDIDATE_KIND[$cand_i]}" == flavor ]] || continue
+            [[ "${KERNEL_CANDIDATE_STATUS[$cand_i]}" == installable ]] || continue
+            cand_family="${KERNEL_CANDIDATE_FAMILY[$cand_i]}"
+            cand_pkgs="${KERNEL_CANDIDATE_PKGS[$cand_i]}"
+            cand_version="${KERNEL_CANDIDATE_VERSION[$cand_i]}"
+            global_labels+=("Install additional kernel family $cand_family ($cand_pkgs, version $cand_version)")
+            global_stages+=("install-additional")
+            global_params+=("$cand_family")
+        done
+        # The mainline ride: offered ONLY where the honest reality names a
+        # foreign source that actually exists (the Ubuntu-family
+        # kernel.ubuntu.com builds) — the row IS the isolated proof entry.
+        # Every other family's refusal stays in the diagnostic evidence and
+        # the Kernels table's dialog (an action that can only refuse is never
+        # a numbered menu entry — the round-75 no-action rule).
+        for cand_i in "${!KERNEL_CANDIDATE_KIND[@]}"; do
+            [[ "${KERNEL_CANDIDATE_KIND[$cand_i]}" == mainline ]] || continue
+            [[ "${KERNEL_CANDIDATE_STATUS[$cand_i]}" == foreign-source:* ]] || continue
+            global_labels+=("Load mainline kernels (foreign source — the isolated proof)")
+            global_stages+=("install-mainline")
+            global_params+=("")
+            break
+        done
 
         # Round 70 (the user's finding: "no option to roll back or install
         # prior kernel" — the consistent-inventory shortcut bypassed the menu
@@ -71267,6 +72344,11 @@ kernel_interactive_menu()
             elif (( answer >= total + num_partials + 1 && answer <= total + num_partials + num_globals )); then
                 # A global action was selected: run it directly and re-prompt.
                 choice="${global_stages[$((answer - total - num_partials - 1))]}"
+                # The additional-kernel install rides its family in the
+                # parallel param array (the per-selection selector).
+                if [[ "$choice" == install-additional ]]; then
+                    KERNEL_ADDITIONAL_FAMILY="${global_params[$((answer - total - num_partials - 1))]}"
+                fi
                 # Round 3 (G1): the dispatch-level terminal CONFIRM for the
                 # M-class global actions — the removals and the
                 # install-repo-latest (unconditional; the F2 hazard text
@@ -71308,6 +72390,14 @@ kernel_interactive_menu()
                     hold-meta) ( kernel_hold_apply hold meta ) || true ;;
                     release-holds) ( kernel_hold_apply unhold all ) || true ;;
                     recheck-hold) ( kernel_hold_apply unhold recheck ) || true ;;
+                    # The additional-kernel install surface: the menu's
+                    # dispatch-level CONFIRM already named the exact packages
+                    # + versions, so the verb's own CONFIRM does not fire a
+                    # second time (KERNEL_ADDITIONAL_PRE_CONFIRMED).  The
+                    # mainline ride reports its honest refusal inside the
+                    # verb (the manual-only gate + the isolated proof).
+                    install-additional) ( KERNEL_ADDITIONAL_PRE_CONFIRMED=1 repair_kernel_install_additional ) || true ;;
+                    install-mainline) ( repair_kernel_install_mainline ) || true ;;
                 esac
                 # The chosen sub-action may have mutated the target: drop the
                 # cached baseline so the next display re-collects fresh.
@@ -71342,6 +72432,7 @@ kernel_interactive_menu()
     # regens mounted — the plain non-lazy peel-until-clean release, so the
     # healthy completion leaves no snapshot-top mount and no MOUNT_LEAK
     # evidence behind.
+    KERNEL_WALKTHROUGH_SESSION=0
     kernel_repair_release_snapshot_top
     return 0
 }
@@ -72516,7 +73607,7 @@ run_host_repair()
         [[ "$stage" == grub ]] && grub_requested=true
         [[ "$stage" == boot-stack ]] && boot_stack_requested=true
         case "$stage" in
-            dpkg-configure|fix-broken|apt-update|apt-upgrade|dkms|display-manager|kernels|gpu|gpu-remove-older-kernel|gpu-replace-kernel|gpu-purge-wrong-driver|gpu-install-correct-driver|gpu-blacklist-module|gpu-rebuild-dkms|gpu-rebuild-boot|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest) package_stage=true ;;
+            dpkg-configure|fix-broken|apt-update|apt-upgrade|dkms|display-manager|kernels|gpu|gpu-remove-older-kernel|gpu-replace-kernel|gpu-purge-wrong-driver|gpu-install-correct-driver|gpu-blacklist-module|gpu-rebuild-dkms|gpu-rebuild-boot|kernel-remove-oldest|kernel-remove-newest|kernel-remove-stale|kernel-remove-orphaned-headers|kernel-remove-orphaned-kernels|kernel-remove-orphaned-support|kernel-install-headers|kernel-reinstall|kernel-install-repo-latest|kernel-install-additional) package_stage=true ;;
         esac
     done
     # The GUI groups the stages for display; the helper must execute in its
@@ -72616,6 +73707,11 @@ run_host_repair()
             kernel-install-prior) repair_kernel_install_prior ;;
             kernel-boot-prior) repair_kernel_boot_prior ;;
             kernel-remove) repair_kernel_remove_verb ;;
+            # The additional-kernel install surface (the user's finding):
+            # the guarded per-candidate install and the mainline isolated
+            # ride (manual-only, never an automated dispatch).
+            kernel-install-additional) repair_kernel_install_additional ;;
+            kernel-install-mainline) repair_kernel_install_mainline ;;
             gpu) gpu_interactive_menu ;;
             input-devices) input_interactive_menu ;;
             network) network_interactive_menu ;;
@@ -75269,6 +76365,28 @@ run_repair()
                 ;;
             kernel-install-repo-latest)
                 repair_kernel_install_repo_latest
+                ;;
+            # The 0.2.35 kernel-manager verbs (the Kernels table's dispatch).
+            kernel-hold)
+                repair_kernel_hold
+                ;;
+            kernel-unhold)
+                repair_kernel_unhold
+                ;;
+            kernel-install-prior)
+                repair_kernel_install_prior
+                ;;
+            kernel-boot-prior)
+                repair_kernel_boot_prior
+                ;;
+            kernel-remove)
+                repair_kernel_remove_verb
+                ;;
+            kernel-install-additional)
+                repair_kernel_install_additional
+                ;;
+            kernel-install-mainline)
+                repair_kernel_install_mainline
                 ;;
             gpu)
                 gpu_interactive_menu

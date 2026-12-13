@@ -250,6 +250,17 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # reads and the NEVRA name strips) and sixty-seven array [@] expansions (1292 -> 1359 — the per-kernel loops, the held-set intersections, the versionlock-list parse and the matrix cells)
 # (1292 -> 1357 — the per-kernel loops, the held-set intersections and the
 # matrix cells); no other audited count changed.
+# the additional-kernel install surface (2026-12-12): the flavor scan's
+# `pacman -Si` version read adds one sed -nE site (134 -> 135), the apt/apk
+# newest-version picks add two sort -V sites (23 -> 25), and the candidate
+# collector/verb/menu loops add thirteen array [@] expansions (1359 -> 1372);
+# legacy_sed_ext follows (180 -> 181).  No other audited count changed.
+# the kernel-manager adversarial-fix round (2026-12-12): the portable
+# kernel-version compare's entry-name helper adds one sed -E site
+# (44 -> 45, legacy_sed_ext 181 -> 182), the rpm prior-candidate scan's
+# newest-version pick adds one sort -V site (25 -> 26, legacy_sort_versions
+# 25 -> 26), and the hold-write delete-name translation adds one array [@]
+# expansion (1372 -> 1373).  No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -279,15 +290,15 @@ for rule in \
     'case conversion ,, +86' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1359' \
+    'array \[@\] expansions \(all forms\) +1373' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
     'mapfile call sites +110' \
     'sed -i -E +1' \
-    'sed -nE +134' \
-    'sed -E +44' \
-    'sort -V +23' \
+    'sed -nE +135' \
+    'sed -E +45' \
+    'sort -V +26' \
     'date --iso-8601 +5' \
     '=~ regex literal hoists +15' \
     'os-release gates +1' \
@@ -309,8 +320,8 @@ for rule in \
     'shim calls: legacy_readarray +110' \
     'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
-    'shim calls: legacy_sed_ext +180' \
-    'shim calls: legacy_sort_versions +23' \
+    'shim calls: legacy_sed_ext +182' \
+    'shim calls: legacy_sort_versions +26' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +86' \
     'shim calls: legacy_uc +20' \

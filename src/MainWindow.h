@@ -551,7 +551,12 @@ private:
     QWidget *buildKernelsPage();
     void refreshKernelManagerTable();
     void updateKernelManagerActions();
-    void dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion);
+    void dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion,
+                                   const QString &family = QString());
+    // The additional-kernel install surface (the user's finding): the
+    // candidate list dialog (the vendor flavors + the honest mainline row)
+    // opened by the Load additional kernels button.
+    void showKernelCandidatesDialog();
     QString kernelManagerGateReason() const;
     // Stable logical-tab model. The AppTab enum stays the fixed logical index;
     // these map between the logical identity and the QTabWidget's actual index
@@ -2552,6 +2557,19 @@ private:
     QPushButton *m_kernelHoldButton = nullptr;
     QPushButton *m_kernelReleaseButton = nullptr;
     QPushButton *m_kernelRemoveButton = nullptr;
+    // The additional-kernel install surface (the user's finding): the Load
+    // button opens the candidate list dialog; the parsed candidates render
+    // there (kind=flavor/mainline, the family token, the exact package pair,
+    // the version and the honest availability state).
+    QPushButton *m_kernelLoadAdditionalButton = nullptr;
+    struct KernelManagerCandidate {
+        QString kind;    // "flavor" | "mainline"
+        QString family;  // the family token (tuxedo/oem/hwe/lowlatency/debug/lts/...)
+        QString pkgs;    // the comma-joined exact package pair
+        QString version; // the resolved version ("-" when unknown)
+        QString status;  // the honest state token (installable / not-installable: ...)
+    };
+    QList<KernelManagerCandidate> m_kernelManagerCandidates;
     // The parsed per-row model (the cached kernel section only — fail closed).
     struct KernelManagerRow {
         QString version;        // empty for the repository-latest pseudo-row

@@ -366,6 +366,10 @@ grep -q '^Note: network-module changes take effect on the next boot — reboot t
 RUNNING_HOST_MODE=0
 
 # ---- kernels: the prior-kernel install emits; the no-op does not ------------
+# The per-backend install dispatch (F-G) keys off the detected package
+# manager; the stubs below model the apt/dpkg branch.
+TARGET_PACKAGE_MANAGER=apt/dpkg
+TARGET_PACKAGE_MANAGERS=(apt/dpkg)
 dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
 dkms_incompat_bound_for_kernel() { printf '7.2\n'; }
 dkms_incompat_prior_kernel_candidate() { printf '7.2.12+deb14-amd64\n'; }

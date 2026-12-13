@@ -74,6 +74,7 @@
 #include <QStorageInfo>
 #include <QStatusBar>
 #include <QStyleOptionButton>
+#include <QStyleOptionHeader>
 #include <QStylePainter>
 #include <QStyleHints>
 #include <QSyntaxHighlighter>
@@ -752,6 +753,193 @@ private:
             available -= extent.width() + 8;
         }
         return qMax(0, available);
+    }
+};
+
+// A push button whose label WRAPS across lines instead of eliding (the
+// Kernels-tab action pane — the stacked side-panel buttons).  QPushButton
+// paints a single line; this subclass draws the multi-line label centered
+// inside the contents rect.  The wrapped height is reported through
+// sizeHint()/minimumSizeHint() at the widget's CURRENT width with
+// hasHeightForWidth() = false — the WrappedDialogLabel discipline:
+// QBoxLayout's heightForWidth arithmetic asks the value at the item's HINT
+// width (not the real cell width), so a wrapping button that reported
+// hasHeightForWidth would stay one line tall while its cell is narrower.
+// Every resize re-reads the hint (updateGeometry), so the two-pass layout
+// converges on the true wrapped height.  text() keeps the complete label
+// for accessibility, tooltips and tests, and the class marks itself
+// shrinkable so the global normalizeButtonSizing() pass leaves its policy
+// alone.
+class WrappedPushButton final : public QPushButton
+{
+public:
+    explicit WrappedPushButton(QWidget *parent = nullptr)
+        : QPushButton(parent)
+    {
+        configure();
+    }
+
+    WrappedPushButton(const QIcon &icon, const QString &text, QWidget *parent = nullptr)
+        : QPushButton(icon, text, parent)
+    {
+        configure();
+    }
+
+    explicit WrappedPushButton(const QString &text, QWidget *parent = nullptr)
+        : QPushButton(text, parent)
+    {
+        configure();
+    }
+
+    QSize sizeHint() const override
+    {
+        QSize hint = QPushButton::sizeHint();
+        const int wrapped = width() > 0 ? wrappedTextHeight(width()) : 0;
+        if (wrapped > 0) {
+            hint.setHeight(qMax(hint.height(), wrapped));
+        }
+        return hint;
+    }
+
+    QSize minimumSizeHint() const override
+    {
+        QSize hint = QPushButton::minimumSizeHint();
+        const int wrapped = width() > 0 ? wrappedTextHeight(width()) : 0;
+        if (wrapped > 0) {
+            hint.setHeight(qMax(hint.height(), wrapped));
+        }
+        return hint;
+    }
+
+    // See the class comment: the wrapped height comes from sizeHint(), never
+    // the hint-width heightForWidth arithmetic.
+    bool hasHeightForWidth() const override
+    {
+        return false;
+    }
+
+protected:
+    void paintEvent(QPaintEvent *) override
+    {
+        QStylePainter painter(this);
+        QStyleOptionButton option;
+        initStyleOption(&option);
+        const QString label = option.text;
+        option.text.clear();
+        painter.drawControl(QStyle::CE_PushButton, option);
+        const QRect textRect = style()->subElementRect(QStyle::SE_PushButtonContents,
+                                                       &option, this);
+        painter.setPen(option.palette.color(QPalette::ButtonText));
+        painter.drawText(textRect, Qt::AlignCenter | Qt::TextWordWrap, label);
+    }
+
+    void resizeEvent(QResizeEvent *event) override
+    {
+        QPushButton::resizeEvent(event);
+        // The width changed, so the wrapped height did too; let the layouts
+        // re-read the corrected hint (the WrappedDialogLabel re-pin
+        // discipline).
+        updateGeometry();
+    }
+
+private:
+    void configure()
+    {
+        // Skip the global normalizeButtonSizing() pass (which pins buttons to
+        // the one-line (Minimum, Fixed) shape); the pane width drives the wrap.
+        setProperty("bootRepairShrinkable", true);
+        setSizePolicy(QSizePolicy::Preferred, QSizePolicy::Preferred);
+    }
+
+    int wrappedTextHeight(int width) const
+    {
+        if (text().isEmpty()) {
+            return QPushButton::sizeHint().height();
+        }
+        QStyleOptionButton option;
+        initStyleOption(&option);
+        option.rect = QRect(0, 0, qMax(0, width), 1000);
+        const QRect textRect = style()->subElementRect(QStyle::SE_PushButtonContents,
+                                                       &option, this);
+        // Floor the trial width at one average character so a zero/negative
+        // width can never explode into one-word-per-line height.
+        const int textWidth = qMax(fontMetrics().averageCharWidth(), textRect.width());
+        const QRect bound = fontMetrics().boundingRect(
+            QRect(textRect.left(), textRect.top(), textWidth, 1000),
+            Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, option.text);
+        return qMax(QPushButton::sizeHint().height(), bound.height());
+    }
+};
+
+// A horizontal QHeaderView whose section labels WRAP across lines instead of
+// being clipped at one line (the Kernels-tab matrix headers — "DKMS — zfs").
+// The header height is the tallest section's wrapped text at its CURRENT
+// width plus the style's header margin, re-derived on section resizes (the
+// stretch-last column changes width with the table) and on label changes.
+class WrappedHeaderView final : public QHeaderView
+{
+public:
+    explicit WrappedHeaderView(QWidget *parent = nullptr)
+        : QHeaderView(Qt::Horizontal, parent)
+    {
+        connect(this, &QHeaderView::sectionResized, this, [this] {
+            updateGeometry();
+        });
+    }
+
+    QSize sizeHint() const override
+    {
+        QSize hint = QHeaderView::sizeHint();
+        hint.setHeight(requiredHeight());
+        return hint;
+    }
+
+protected:
+    void paintSection(QPainter *painter, const QRect &rect, int logicalIndex) const override
+    {
+        if (!rect.isValid()) {
+            return;
+        }
+        QStyleOptionHeader option;
+        initStyleOption(&option);
+        option.section = logicalIndex;
+        option.rect = rect;
+        option.text = model()->headerData(logicalIndex, orientation(),
+                                          Qt::DisplayRole).toString();
+        QStyle *style = this->style();
+        const QString label = option.text;
+        option.text.clear();
+        style->drawControl(QStyle::CE_Header, &option, painter, this);
+        const QRect labelRect = style->subElementRect(QStyle::SE_HeaderLabel,
+                                                      &option, this);
+        painter->save();
+        painter->setPen(option.palette.color(QPalette::ButtonText));
+        painter->drawText(labelRect, Qt::AlignCenter | Qt::TextWordWrap, label);
+        painter->restore();
+    }
+
+private:
+    int requiredHeight() const
+    {
+        QStyleOptionHeader option;
+        initStyleOption(&option);
+        const int margin = style()->pixelMetric(QStyle::PM_HeaderMargin, &option, this);
+        const QFontMetrics metrics(font());
+        int height = QHeaderView::sizeHint().height();
+        for (int i = 0; i < count(); ++i) {
+            const QString label = model()->headerData(i, orientation(),
+                                                      Qt::DisplayRole).toString();
+            if (label.isEmpty()) {
+                continue;
+            }
+            const int textWidth = qMax(metrics.averageCharWidth(),
+                                       sectionSize(i) - 2 * margin);
+            const QRect bound = metrics.boundingRect(
+                QRect(0, 0, textWidth, 1000),
+                Qt::AlignLeft | Qt::AlignTop | Qt::TextWordWrap, label);
+            height = qMax(height, bound.height() + 2 * margin);
+        }
+        return height;
     }
 };
 
@@ -3519,12 +3707,24 @@ const ReasonSpec kReasonSpecs[] = {
     { "install-package-no-op", QT_TRANSLATE_NOOP("MainWindow", "The package is already installed; no changes were made.") },
     { "insufficient-btrfs-space", QT_TRANSLATE_NOOP("MainWindow", "Less than 1 GiB of free Btrfs space is available.") },
     { "invalid-grubenv", QT_TRANSLATE_NOOP("MainWindow", "The grubenv file is missing or not a valid GRUB environment block.") },
+    // The additional-kernel install surface (the user's finding): the
+    // truthful verdicts of the guarded per-candidate install.
+    { "kernel-additional-installed", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 (version %2) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable).") },
+    { "kernel-additional-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 (version %2) was installed and set as the next-boot default — the system boots it on the next reboot.") },
+    { "kernel-additional-no-candidate", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 resolved no installable candidate in the scope's repositories; nothing was changed.") },
+    { "kernel-additional-not-installable", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 is not installable in this scope: %2. Nothing was changed.") },
+    { "kernel-additional-unknown-family", QT_TRANSLATE_NOOP("MainWindow", "No additional kernel family was requested; nothing was changed.") },
     { "kernel-components-remain", QT_TRANSLATE_NOOP("MainWindow", "The running and newest kernels are intact, but incomplete or orphaned kernel components still need to be reinstalled or cleaned up.") },
     { "kernel-held", QT_TRANSLATE_NOOP("MainWindow", "Kernel package %1 is held; its removal is refused. Release the hold in the Kernel manager first (a hold is never lifted automatically).") },
     { "kernel-hold-already", QT_TRANSLATE_NOOP("MainWindow", "The kernel hold was already %1: the target state was proven present, so nothing was written.") },
     { "kernel-hold-no-targets", QT_TRANSLATE_NOOP("MainWindow", "No kernel packages resolve for the requested hold/release target (%1); nothing was changed.") },
     { "kernel-hold-unsupported", QT_TRANSLATE_NOOP("MainWindow", "The hold/release is not supported on this scope: %1. Nothing was changed.") },
     { "kernel-incomplete-no-initramfs", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 is installed but incomplete: the matching initramfs is missing. Run the Initramfs repair to generate it.") },
+    // The foreign mainline source's honest refusals (the isolated ride).
+    { "kernel-mainline-manual-only", QT_TRANSLATE_NOOP("MainWindow", "Loading mainline kernels rides the Kernel repair's interactive walk-through (the isolated proof runs there); this dispatch path is not the manual gate. Nothing was changed.") },
+    { "kernel-mainline-no-probe", QT_TRANSLATE_NOOP("MainWindow", "No kernel family name resolves for the isolated mainline proof (%1); nothing was changed.") },
+    { "kernel-mainline-not-shipped", QT_TRANSLATE_NOOP("MainWindow", "No mainline kernel source installs automatically: %1. Nothing was changed.") },
+    { "kernel-mainline-unsupported-backend", QT_TRANSLATE_NOOP("MainWindow", "The isolated mainline proof runs only on the apt/dpkg backend; this scope uses %1. Nothing was changed.") },
     { "kernel-not-installed", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 is not installed in the selected scope; nothing was changed.") },
     { "kernel-removal-no-changes", QT_TRANSLATE_NOOP("MainWindow", "The simulated kernel-removal transaction proposed no package changes.") },
     { "kernel-verified", QT_TRANSLATE_NOOP("MainWindow", "The current kernel is intact; no removable, incomplete or orphaned kernel components were found.") },
@@ -4081,6 +4281,8 @@ const MsgSpec kMsgSpecs[] = {
     { "dm-lightdm-greeter-install-plan", QT_TRANSLATE_NOOP("MainWindow", "Installing the %1 graphical greeter (the LightDM login screen).") },
     { "dm-lightdm-greeter-configured", QT_TRANSLATE_NOOP("MainWindow", "The %1 graphical greeter is installed and configured; LightDM shows the graphical login screen at the next login/reboot.") },
     { "dm-lightdm-greeter-already-configured", QT_TRANSLATE_NOOP("MainWindow", "The LightDM graphical greeter is already configured (%1); nothing was changed.") },
+    { "install-additional-kernel", QT_TRANSLATE_NOOP("MainWindow", "Installing the additional kernel family %1") },
+    { "install-mainline-proof", QT_TRANSLATE_NOOP("MainWindow", "Proving the mainline source through the isolated Debian-suite scan for %1") },
     { "install-missing-lightdm-greeter", QT_TRANSLATE_NOOP("MainWindow", "Install the missing LightDM graphical greeter (%1).") },
     // The ly landing confirmation: the enabled template instance IS the TUI
     // login (nothing else to configure).
@@ -4351,6 +4553,9 @@ const MsgSpec kMsgSpecs[] = {
     { "initramfs-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: initramfs verified for %1") },
     { "initramfs-zcat-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: initramfs %1 verified by zcat/cpio listing") },
     { "initrd-missing", QT_TRANSLATE_NOOP("MainWindow", "KNOWN ISSUE: initrd.img-%1 is missing; creating it instead of attempting an update.") },
+    { "kernel-additional-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Switched the next-boot default to the newly-installed additional kernel %1 (version %2)") },
+    { "kernel-additional-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default switch to the additional kernel %1 (version %2) is unavailable: %3") },
+    { "kernel-additional-declined", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 install was declined; nothing was changed.") },
     { "kernel-cleanup-plan", QT_TRANSLATE_NOOP("MainWindow", "Kernel cleanup plan: removing %1 versioned kernel package(s): %2") },
     { "kernel-held-removal-refused", QT_TRANSLATE_NOOP("MainWindow", "Kernel removal refused: %1 is held (release the hold first).") },
     { "kernel-hold-aptmark", QT_TRANSLATE_NOOP("MainWindow", "Applying the kernel %1 through apt-mark (the guarded package-selection pin)") },
@@ -4361,6 +4566,7 @@ const MsgSpec kMsgSpecs[] = {
     { "kernel-hold-versionlock", QT_TRANSLATE_NOOP("MainWindow", "Applying the kernel %1 through dnf5 versionlock") },
     { "kernel-hold-write-failed", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 write failed; nothing was changed.") },
     { "kernel-headers-install", QT_TRANSLATE_NOOP("MainWindow", "Installing the missing headers for the newest kernel: %1") },
+    { "kernel-install-additional", QT_TRANSLATE_NOOP("MainWindow", "Installing the additional kernel family %1: %2") },
     { "kernel-install-repo-latest", QT_TRANSLATE_NOOP("MainWindow", "Installing the repository-latest kernel image: %1") },
     { "kernel-orphaned-plan", QT_TRANSLATE_NOOP("MainWindow", "Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.") },
     { "kernel-partial-removal-plan", QT_TRANSLATE_NOOP("MainWindow", "Incomplete kernel removal plan: removing %2 versioned package(s) of kernel %1: %3") },
@@ -18109,6 +18315,10 @@ bool MainWindow::safeHelperArgument(const QStringList &arguments, int index, QSt
                                                  QStringLiteral("--hold-ring"),
                                                  QStringLiteral("--unhold-ring"),
                                                  QStringLiteral("--kernel"),
+                                                 // The additional-kernel
+                                                 // install's family selector
+                                                 // (the Load-additional dialog).
+                                                 QStringLiteral("--family"),
                                                   // Opt-in compound read-only boot inventory.
                                                   QStringLiteral("--include-grub"),
                                                   // F5 (D4): the snapshot verbs' scope routing flag —
@@ -30923,6 +31133,7 @@ QStringList MainWindow::cancelledRepairAffectedSectionsForArguments(const QStrin
                 || argument == QStringLiteral("--input-baseline")
                 || argument == QStringLiteral("--network-baseline")
                 || argument == QStringLiteral("--kernel")
+                || argument == QStringLiteral("--family")
                 || argument == QStringLiteral("--hold-ring")
                 || argument == QStringLiteral("--unhold-ring")) {
                 skipNextCount = 1;
@@ -30992,6 +31203,11 @@ QString MainWindow::repairToolKeyForStage(const QString &stage)
         {QStringLiteral("kernel-install-prior"), QStringLiteral("kernels")},
         {QStringLiteral("kernel-boot-prior"), QStringLiteral("kernels")},
         {QStringLiteral("kernel-remove"), QStringLiteral("kernels")},
+        // The additional-kernel install surface: the per-candidate install
+        // and the mainline isolated ride fold onto the kernels set like the
+        // sibling install verbs.
+        {QStringLiteral("kernel-install-additional"), QStringLiteral("kernels")},
+        {QStringLiteral("kernel-install-mainline"), QStringLiteral("kernels")},
         // Round 213 (the interactive-repair alignment — the named deviation
         // CLOSED): the GPU session's one-boot nomodeset action belongs to
         // the gpu sub-action family (the map's own note), so it folds onto
@@ -39284,6 +39500,14 @@ void MainWindow::runKernelRepairSession()
 // never guesses a manager view).
 // ============================================================================
 
+// The Kernels-tab action pane width bounds: one shared column width (the
+// widest natural button hint), never narrower than the minimum so the labels
+// stay readable, never wider than the maximum so the matrix table keeps its
+// share at the fixed 480-px window minimum.  The labels wrap inside the pane
+// width (WrappedPushButton) instead of eliding.
+constexpr int kKernelActionPaneMinWidth = 170;
+constexpr int kKernelActionPaneMaxWidth = 240;
+
 // Whether the active scope's cached kernel section carries the D9 manager
 // evidence (the `Kernel hold backend:` line) — the fail-closed gate for the
 // Kernels tab.
@@ -39315,6 +39539,39 @@ QString MainWindow::kernelManagerGateReason() const
         return tr("The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.");
     }
     return QString();
+}
+
+// The bare package-name form of a hold entry (the helper's kernel_hold_entry_name
+// mirror — F-B/F-L): kernel-core-7.3.6-200.fc44.x86_64 -> kernel-core; a bare
+// name passes through unchanged.  The dnf5-versionlock probe yields NAMES (its
+// list output carries no arch) while the inventory's grouped packages carry
+// NEVRAs, so the hold-state compares must compare the name forms.
+static QString kernelManagerEntryName(const QString &entry)
+{
+    static const QRegularExpression nevraTail(
+        QStringLiteral("-[^-]*-[^-]*\\.[^.]+$"));
+    QString name = entry;
+    name.remove(nevraTail);
+    return name.isEmpty() ? entry : name;
+}
+
+// True when <pkg> names the same package as some member of <held> — the exact
+// match OR the same bare-name form (never a version guess).
+static bool kernelManagerHeldContains(const QStringList &held, const QString &pkg)
+{
+    if (pkg.isEmpty()) {
+        return false;
+    }
+    const QString name = kernelManagerEntryName(pkg);
+    for (const QString &h : held) {
+        if (h == pkg) {
+            return true;
+        }
+        if (!h.isEmpty() && kernelManagerEntryName(h) == name) {
+            return true;
+        }
+    }
+    return false;
 }
 
 // The localized display text of one module-build matrix state token.
@@ -39388,7 +39645,14 @@ QWidget *MainWindow::buildKernelsPage()
     // right-aligned row on narrow widths (ResponsiveHeaderReflow).
     auto *heading = new QGridLayout;
     heading->setContentsMargins(0, 0, 0, 0);
-    QLabel *kernelsHeading = sectionTitle(tr("Kernel manager"));
+    // The heading text wraps across lines where the width requires it (the
+    // WrappedDialogLabel hint discipline — real wrapped height, natural
+    // width for the reflow fit test), never a one-line elided truncation.
+    auto *kernelsHeading = new WrappedDialogLabel(tr("Kernel manager"));
+    QFont kernelsHeadingFont = kernelsHeading->font();
+    kernelsHeadingFont.setPointSizeF(kernelsHeadingFont.pointSizeF() * 1.2);
+    kernelsHeadingFont.setBold(true);
+    kernelsHeading->setFont(kernelsHeadingFont);
     heading->addWidget(kernelsHeading, 0, 0);
     QToolButton *kernelsHelp = contextHelpButton(page, tr("Kernel manager"),
         tr("Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n"
@@ -39409,15 +39673,17 @@ QWidget *MainWindow::buildKernelsPage()
     new ResponsiveHeaderReflow(content, layout, heading, kernelsHeading,
                                kernelsHelp, m_kernelManagerScopeLabel, {});
 
-    m_kernelManagerStatusLabel = new QLabel;
-    m_kernelManagerStatusLabel->setWordWrap(true);
-    m_kernelManagerStatusLabel->setTextInteractionFlags(Qt::TextSelectableByMouse);
+    m_kernelManagerStatusLabel = new WrappedDialogLabel;
     m_kernelManagerStatusLabel->setAccessibleName(tr("Kernel manager status"));
     layout->addWidget(m_kernelManagerStatusLabel);
 
     m_kernelManagerTable = new QTableWidget(0, 3);
     m_kernelManagerTable->setObjectName(QStringLiteral("kernelManagerTable"));
     m_kernelManagerTable->setAccessibleName(tr("Kernel manager table"));
+    // The header labels wrap across lines where the column width requires it
+    // (the module-build matrix headers like "DKMS — zfs"), never clipped at
+    // one line.
+    m_kernelManagerTable->setHorizontalHeader(new WrappedHeaderView(m_kernelManagerTable));
     m_kernelManagerTable->setHorizontalHeaderLabels({
         tr("Kernel"), tr("State"), tr("Hold")
     });
@@ -39444,41 +39710,69 @@ QWidget *MainWindow::buildKernelsPage()
     kernelHeader->setStretchLastSection(true);
     kernelHeader->setMinimumSectionSize(64);
     kernelHeader->resizeSection(0, qMax(150, kernelRowMetrics.horizontalAdvance(tr("Kernel")) + 24));
-    layout->addWidget(m_kernelManagerTable, 1);
+
+    // The table and the action pane share one row: the table (with its
+    // module-build matrix columns) on the LEFT, the stacked action buttons
+    // in a vertical side panel on the RIGHT.  The pane gets one shared width
+    // (the widest natural hint, bounded by kKernelActionPaneMinWidth/
+    // kKernelActionPaneMaxWidth) so the buttons keep a single column edge at
+    // every window width, and each label WRAPS inside that width instead of
+    // eliding (WrappedPushButton).
+    auto *bodyRow = new QHBoxLayout;
+    bodyRow->setSpacing(8);
+    bodyRow->addWidget(m_kernelManagerTable, 1);
+
+    auto *actionPane = new QWidget;
+    auto *actionPaneLayout = new QVBoxLayout(actionPane);
+    actionPaneLayout->setContentsMargins(0, 0, 0, 0);
+    actionPaneLayout->setSpacing(8);
 
     // The global actions (the meta-chain hold, the release, the cleanups).
-    auto *globalRow = new QHBoxLayout;
-    globalRow->setSpacing(8);
-    m_kernelHoldChainButton = new ElidedPushButton(tr("Hold the kernel upgrade chain"));
-    m_kernelReleaseHoldsButton = new ElidedPushButton(tr("Release the kernel holds"));
-    m_kernelCleanupHeadersButton = new ElidedPushButton(tr("Remove orphaned headers"));
-    m_kernelCleanupKernelsButton = new ElidedPushButton(tr("Remove orphaned kernel components"));
-    m_kernelCleanupSupportButton = new ElidedPushButton(tr("Remove orphaned build support"));
+    m_kernelHoldChainButton = new WrappedPushButton(tr("Hold the kernel upgrade chain"));
+    m_kernelReleaseHoldsButton = new WrappedPushButton(tr("Release the kernel holds"));
+    m_kernelCleanupHeadersButton = new WrappedPushButton(tr("Remove orphaned headers"));
+    m_kernelCleanupKernelsButton = new WrappedPushButton(tr("Remove orphaned kernel components"));
+    m_kernelCleanupSupportButton = new WrappedPushButton(tr("Remove orphaned build support"));
     for (QPushButton *button : {m_kernelHoldChainButton, m_kernelReleaseHoldsButton,
                                 m_kernelCleanupHeadersButton, m_kernelCleanupKernelsButton,
                                 m_kernelCleanupSupportButton}) {
-        makeButtonShrinkable(button);
-        globalRow->addWidget(button);
+        actionPaneLayout->addWidget(button);
     }
-    globalRow->addStretch(1);
-    layout->addLayout(globalRow);
 
     // The selection-scoped per-kernel actions.
-    auto *selectionRow = new QHBoxLayout;
-    selectionRow->setSpacing(8);
-    m_kernelInstallOlderButton = new ElidedPushButton(tr("Install older kernel"));
-    m_kernelBootIntoButton = new ElidedPushButton(tr("Boot into it next reboot"));
-    m_kernelHoldButton = new ElidedPushButton(tr("Hold kernel"));
-    m_kernelReleaseButton = new ElidedPushButton(tr("Release kernel hold"));
-    m_kernelRemoveButton = new ElidedPushButton(tr("Remove kernel"));
+    m_kernelInstallOlderButton = new WrappedPushButton(tr("Install older kernel"));
+    m_kernelBootIntoButton = new WrappedPushButton(tr("Boot into it next reboot"));
+    m_kernelHoldButton = new WrappedPushButton(tr("Hold kernel"));
+    m_kernelReleaseButton = new WrappedPushButton(tr("Release kernel hold"));
+    m_kernelRemoveButton = new WrappedPushButton(tr("Remove kernel"));
     for (QPushButton *button : {m_kernelInstallOlderButton, m_kernelBootIntoButton,
                                 m_kernelHoldButton, m_kernelReleaseButton,
                                 m_kernelRemoveButton}) {
-        makeButtonShrinkable(button);
-        selectionRow->addWidget(button);
+        actionPaneLayout->addWidget(button);
     }
-    selectionRow->addStretch(1);
-    layout->addLayout(selectionRow);
+
+    // The additional-kernel install surface (the user's finding — no way to
+    // load additional kernels): the Load button opens the candidate list
+    // (the vendor flavors + the honest mainline row).
+    m_kernelLoadAdditionalButton = new WrappedPushButton(tr("Load additional kernels"));
+    actionPaneLayout->addWidget(m_kernelLoadAdditionalButton);
+    actionPaneLayout->addStretch(1);
+
+    // One shared pane width so the stacked buttons' edges line up; the
+    // trailing stretch absorbs any row height beyond the buttons.
+    int paneWidth = kKernelActionPaneMinWidth;
+    for (QPushButton *button : {m_kernelHoldChainButton, m_kernelReleaseHoldsButton,
+                                m_kernelCleanupHeadersButton, m_kernelCleanupKernelsButton,
+                                m_kernelCleanupSupportButton, m_kernelInstallOlderButton,
+                                m_kernelBootIntoButton, m_kernelHoldButton,
+                                m_kernelReleaseButton, m_kernelRemoveButton,
+                                m_kernelLoadAdditionalButton}) {
+        paneWidth = qMax(paneWidth, button->sizeHint().width());
+    }
+    actionPane->setFixedWidth(qMin(paneWidth, kKernelActionPaneMaxWidth));
+    bodyRow->addWidget(actionPane);
+
+    layout->addLayout(bodyRow, 1);
 
     m_kernelHoldChainButton->setAccessibleName(tr("Hold the kernel upgrade chain"));
     m_kernelReleaseHoldsButton->setAccessibleName(tr("Release the kernel holds"));
@@ -39490,6 +39784,7 @@ QWidget *MainWindow::buildKernelsPage()
     m_kernelHoldButton->setAccessibleName(tr("Hold kernel"));
     m_kernelReleaseButton->setAccessibleName(tr("Release kernel hold"));
     m_kernelRemoveButton->setAccessibleName(tr("Remove kernel"));
+    m_kernelLoadAdditionalButton->setAccessibleName(tr("Load additional kernels"));
 
     connect(m_kernelHoldChainButton, &QPushButton::clicked, this, [this] {
         dispatchKernelManagerVerb(QStringLiteral("kernel-hold"), QString());
@@ -39551,6 +39846,9 @@ QWidget *MainWindow::buildKernelsPage()
             dispatchKernelManagerVerb(QStringLiteral("kernel-remove"), version);
         }
     });
+    connect(m_kernelLoadAdditionalButton, &QPushButton::clicked, this, [this] {
+        showKernelCandidatesDialog();
+    });
     connect(m_kernelManagerTable, &QTableWidget::itemSelectionChanged,
             this, &MainWindow::updateKernelManagerActions);
 
@@ -39574,6 +39872,7 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerRows.clear();
     m_kernelManagerModules.clear();
     m_kernelManagerMatrixCells.clear();
+    m_kernelManagerCandidates.clear();
     m_kernelManagerHoldBackend.clear();
     m_kernelManagerHoldUnsupported.clear();
     m_kernelManagerHeldPackages.clear();
@@ -39667,6 +39966,32 @@ void MainWindow::refreshKernelManagerTable()
                     m_kernelManagerModules.append(module);
                 }
                 m_kernelManagerMatrixCells.insert(cellVersion + QChar(0x1f) + module, state);
+            }
+        } else if (starts(line, "Kernel install candidate:")) {
+            // kind=<flavor|mainline> family=<token> pkgs=<a,b> version=<v>
+            // status=<state> — the status value (with its space-carrying
+            // reason/note) is the LAST field by contract.  A malformed line
+            // is skipped (the soft evidence — never a hard fail).
+            KernelManagerCandidate candidate;
+            const QString rest = line.mid(25).trimmed();
+            const QStringList tokens = rest.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            for (int t = 0; t < tokens.size(); ++t) {
+                const QString &token = tokens.at(t);
+                if (token.startsWith(QStringLiteral("kind="))) {
+                    candidate.kind = token.mid(5);
+                } else if (token.startsWith(QStringLiteral("family="))) {
+                    candidate.family = token.mid(7);
+                } else if (token.startsWith(QStringLiteral("pkgs="))) {
+                    candidate.pkgs = token.mid(5);
+                } else if (token.startsWith(QStringLiteral("version="))) {
+                    candidate.version = token.mid(8);
+                } else if (token.startsWith(QStringLiteral("status="))) {
+                    candidate.status = rest.mid(rest.indexOf(QStringLiteral("status=")) + 7);
+                    break;
+                }
+            }
+            if (!candidate.kind.isEmpty() && !candidate.family.isEmpty()) {
+                m_kernelManagerCandidates.append(candidate);
             }
         } else if (starts(line, "Kernel installed:")) {
             const QString rest = line.mid(17).trimmed();
@@ -39768,9 +40093,11 @@ void MainWindow::refreshKernelManagerTable()
             || broken.contains(version) || incomplete.contains(version)
             || orphanedKernels.contains(version);
         row.hasIncompat = incompatKernels.contains(version);
-        // The hold state: any of the kernel's grouped packages held.
+        // The hold state: any of the kernel's grouped packages held (the
+        // name-aware compare — F-B: the probe yields names, the grouped
+        // packages carry NEVRAs).
         for (const QString &pkg : installedPackages.value(version)) {
-            if (m_kernelManagerHeldPackages.contains(pkg)) {
+            if (kernelManagerHeldContains(m_kernelManagerHeldPackages, pkg)) {
                 row.held = true;
                 break;
             }
@@ -39782,7 +40109,7 @@ void MainWindow::refreshKernelManagerTable()
         } else if (row.held) {
             QStringList heldHere;
             for (const QString &pkg : installedPackages.value(version)) {
-                if (m_kernelManagerHeldPackages.contains(pkg)) {
+                if (kernelManagerHeldContains(m_kernelManagerHeldPackages, pkg)) {
                     heldHere.append(pkg);
                 }
             }
@@ -39823,6 +40150,9 @@ void MainWindow::refreshKernelManagerTable()
                       .arg(detectedModuleBuildSystemLabel(), module);
     }
     m_kernelManagerTable->setHorizontalHeaderLabels(headers);
+    // The wrapped header height follows the section labels and their current
+    // widths; re-derive it after the label change.
+    m_kernelManagerTable->horizontalHeader()->updateGeometry();
     m_kernelManagerTable->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const KernelManagerRow &row = rows.at(r);
@@ -39870,12 +40200,13 @@ void MainWindow::updateKernelManagerActions()
         && !m_kernelManagerHoldBackend.isEmpty()
         && m_kernelManagerHoldBackend != QStringLiteral("none");
     const bool anyHeld = !m_kernelManagerHeldPackages.isEmpty();
-    // The meta-chain hold: metas exist and not all of them are held.
+    // The meta-chain hold: metas exist and not all of them are held (the
+    // name-aware compare — the held set carries the probe's forms).
     bool metaChainHoldable = false;
     if (holdCapable && !m_kernelManagerMetas.isEmpty()) {
         bool allHeld = true;
         for (const QString &meta : m_kernelManagerMetas) {
-            if (!m_kernelManagerHeldPackages.contains(meta)) {
+            if (!kernelManagerHeldContains(m_kernelManagerHeldPackages, meta)) {
                 allHeld = false;
                 break;
             }
@@ -39891,7 +40222,9 @@ void MainWindow::updateKernelManagerActions()
         : !holdCapable ? (m_kernelManagerHoldUnsupported.isEmpty()
             ? tr("This scope's package backend has no kernel hold mechanism.")
             : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
-        : tr("The kernel metapackage chain is already fully held."));
+        : m_kernelManagerMetas.isEmpty()
+            ? tr("No kernel metapackage chain was found on this scope.")
+            : tr("The kernel metapackage chain is already fully held."));
     arm(m_kernelReleaseHoldsButton, holdCapable && anyHeld,
         !gateOk ? kernelManagerGateReason() : tr("No kernel holds exist."));
     arm(m_kernelCleanupHeadersButton, gateOk && !m_kernelManagerOrphanedHeaders.isEmpty(),
@@ -39900,6 +40233,8 @@ void MainWindow::updateKernelManagerActions()
         !gateOk ? kernelManagerGateReason() : tr("No orphaned kernel components are installed."));
     arm(m_kernelCleanupSupportButton, gateOk && !m_kernelManagerOrphanedSupport.isEmpty(),
         !gateOk ? kernelManagerGateReason() : tr("No orphaned kernel build support is installed."));
+    arm(m_kernelLoadAdditionalButton, gateOk && !m_kernelManagerCandidates.isEmpty(),
+        !gateOk ? kernelManagerGateReason() : tr("No additional kernel candidates were found in this scope's repositories."));
 
     if (selected == nullptr || selected->repoLatest) {
         arm(m_kernelInstallOlderButton, false, tr("Select an installed kernel with a proven module-build incompatibility."));
@@ -39941,8 +40276,10 @@ void MainWindow::updateKernelManagerActions()
 
 // Dispatch one kernel-manager verb through the shared privileged session
 // (the same channel the kernel repair uses).  The cached kernel section is
-// serialized as the baseline; the helper re-verifies the fresh state.
-void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion)
+// serialized as the baseline; the helper re-verifies the fresh state.  For
+// the additional-kernel install the family selector rides `--family`.
+void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion,
+                                           const QString &family)
 {
     const auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
     const QStringList missing = missingRequiredDiagnosticTitles(
@@ -39959,7 +40296,11 @@ void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &k
     const QString section = cache.value(QStringLiteral("kernel"));
     QStringList arguments = {QStringLiteral("repair"), m_previewTargetPath,
                              m_previewTargetComponentPath, verb};
-    if (verb == QStringLiteral("kernel-hold") || verb == QStringLiteral("kernel-unhold")) {
+    if (verb == QStringLiteral("kernel-install-additional")) {
+        if (!family.isEmpty()) {
+            arguments << QStringLiteral("--family") << family;
+        }
+    } else if (verb == QStringLiteral("kernel-hold") || verb == QStringLiteral("kernel-unhold")) {
         if (!kernelVersion.isEmpty()) {
             arguments << QStringLiteral("--kernel") << kernelVersion;
         }
@@ -39971,6 +40312,143 @@ void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &k
     m_walkthroughCommittedSections.clear();
     runRepairHelper(tr("Kernel manager"), arguments, LogEntryKind::Repair,
                     QStringLiteral("kernels"));
+}
+
+// The additional-kernel candidate list (the user's finding — the kernel
+// manager had no way to LOAD additional kernels): one row per probed
+// candidate family (the vendor flavors + the honest mainline row) with the
+// exact package pair, the version and the honest availability state.  The
+// Install button is selection-scoped (the round-32 pattern) and arms only
+// for a candidate the evidence proves installable; the mainline row shows
+// its honest state (the isolated proof runs in the Kernel repair's menu —
+// the manual-only gate).  The dialog closes on Install (the guarded run
+// proceeds in the main window's progress channel).
+void MainWindow::showKernelCandidatesDialog()
+{
+    if (m_kernelManagerCandidates.isEmpty()) {
+        return;
+    }
+    QDialog dialog(this);
+    dialog.setWindowTitle(tr("Load additional kernels"));
+    dialog.setModal(true);
+    dialog.setMinimumWidth(470); // the popup-geometry floor
+
+    auto *layout = new QVBoxLayout(&dialog);
+    layout->setContentsMargins(8, 8, 8, 8);
+    layout->setSpacing(8);
+
+    QLabel *explain = new QLabel(
+        tr("The additional kernel families this scope's repositories prove "
+           "installable, plus the honest mainline state. Installing a family "
+           "loads its exact package pair through the guarded package backend "
+           "and offers the next-boot switch."));
+    explain->setWordWrap(true);
+    layout->addWidget(explain);
+
+    auto *table = new QTableWidget(0, 4);
+    table->setObjectName(QStringLiteral("kernelCandidatesTable"));
+    table->setHorizontalHeaderLabels({tr("Family"), tr("Packages"), tr("Version"), tr("Status")});
+    table->setEditTriggers(QAbstractItemView::NoEditTriggers);
+    table->setAlternatingRowColors(true);
+    table->setSelectionBehavior(QAbstractItemView::SelectRows);
+    table->setSelectionMode(QAbstractItemView::SingleSelection);
+    table->setWordWrap(true);
+    table->setTextElideMode(Qt::ElideRight);
+    table->setMinimumWidth(0);
+    table->horizontalHeader()->setStretchLastSection(true);
+    table->horizontalHeader()->setMinimumSectionSize(64);
+    installCopyAction(table);
+
+    // The localized honest state cell text (the machine token -> display).
+    const auto stateText = [](const QString &status) {
+        if (status == QStringLiteral("installable")) {
+            return QCoreApplication::translate("MainWindow", "installable");
+        }
+        if (status.startsWith(QStringLiteral("not-installable:"))) {
+            return QCoreApplication::translate("MainWindow", "not installable — %1")
+                .arg(status.mid(16).trimmed());
+        }
+        if (status.startsWith(QStringLiteral("probe-unavailable:"))) {
+            return QCoreApplication::translate("MainWindow", "unproven — %1")
+                .arg(status.mid(18).trimmed());
+        }
+        if (status.startsWith(QStringLiteral("foreign-source:"))) {
+            return QCoreApplication::translate("MainWindow", "foreign source — %1")
+                .arg(status.mid(16).trimmed());
+        }
+        if (status == QStringLiteral("undecidable")) {
+            return QCoreApplication::translate("MainWindow", "unproven");
+        }
+        return status;
+    };
+
+    for (const KernelManagerCandidate &candidate : m_kernelManagerCandidates) {
+        const int row = table->rowCount();
+        table->insertRow(row);
+        const QString family = candidate.kind == QStringLiteral("mainline")
+            ? tr("mainline")
+            : candidate.family;
+        QTableWidgetItem *identity = readOnlyItem(family);
+        // The identity-column summary joins the other columns' values (the
+        // tooltip contract).
+        identity->setToolTip(QStringLiteral("%1 · %2 · %3 · %4")
+                                 .arg(family,
+                                      candidate.pkgs == QStringLiteral("-")
+                                          ? QStringLiteral("—") : candidate.pkgs,
+                                      candidate.version == QStringLiteral("-")
+                                          ? QStringLiteral("—") : candidate.version,
+                                      stateText(candidate.status)));
+        table->setItem(row, 0, identity);
+        table->setItem(row, 1, readOnlyItem(candidate.pkgs == QStringLiteral("-")
+                                                ? QStringLiteral("—")
+                                                : candidate.pkgs));
+        table->setItem(row, 2, readOnlyItem(candidate.version == QStringLiteral("-")
+                                                ? QStringLiteral("—")
+                                                : candidate.version));
+        table->setItem(row, 3, readOnlyItem(stateText(candidate.status)));
+    }
+    table->setMinimumHeight(qMin(table->rowCount(), 5)
+                            * (table->fontMetrics().lineSpacing() + 10));
+    layout->addWidget(table, 1);
+
+    auto *buttons = new QHBoxLayout;
+    QPushButton *installButton = new QPushButton(tr("Install selected family"));
+    QPushButton *closeButton = new QPushButton(tr("Close"));
+    buttons->addWidget(installButton);
+    buttons->addStretch(1);
+    buttons->addWidget(closeButton);
+    layout->addLayout(buttons);
+
+    const auto updateInstall = [&] {
+        const int row = table->currentRow();
+        const bool ok = row >= 0 && row < m_kernelManagerCandidates.size()
+            && m_kernelManagerCandidates.at(row).kind == QStringLiteral("flavor")
+            && m_kernelManagerCandidates.at(row).status == QStringLiteral("installable");
+        installButton->setEnabled(ok);
+        if (!ok) {
+            installButton->setToolTip(
+                tr("Select an installable additional kernel family (the mainline row rides the Kernel repair's isolated proof)."));
+        }
+    };
+    updateInstall();
+    connect(table, &QTableWidget::itemSelectionChanged, &dialog, updateInstall);
+    connect(closeButton, &QPushButton::clicked, &dialog, &QDialog::reject);
+    connect(installButton, &QPushButton::clicked, &dialog, [&] {
+        const int row = table->currentRow();
+        if (row < 0 || row >= m_kernelManagerCandidates.size()) {
+            return;
+        }
+        const KernelManagerCandidate &candidate = m_kernelManagerCandidates.at(row);
+        if (candidate.kind != QStringLiteral("flavor")
+            || candidate.status != QStringLiteral("installable")) {
+            return;
+        }
+        const QString family = candidate.family;
+        dialog.accept();
+        dispatchKernelManagerVerb(QStringLiteral("kernel-install-additional"), QString(), family);
+    });
+
+    dialog.exec();
 }
 
 void MainWindow::updateRepairToolDetails()
@@ -41441,6 +41919,7 @@ void MainWindow::runRepairHelper(const QString &title, const QStringList &argume
                 || argument == QStringLiteral("--input-baseline")
                 || argument == QStringLiteral("--network-baseline")
                 || argument == QStringLiteral("--kernel")
+                || argument == QStringLiteral("--family")
                 || argument == QStringLiteral("--hold-ring")
                 || argument == QStringLiteral("--unhold-ring")) {
                 skipNextCount = 1;
