@@ -756,6 +756,18 @@ The post-remedy DKMS status still reports %1.
 Force-reinstall the DKMS module %1 for kernel %2
 Post-remedy DKMS status
 Remove the stale DKMS record %1
+# F1 (the dkms-3.x sourceless refusal — the review's finding): the direct
+# database-removal fallback msg key — the legacy GUI shows the helper's
+# msg: line verbatim (the same [helper] bucket as the round-74/75 residue
+# entries above).
+dkms itself refused to remove the stale DKMS record %1 (its module source directory no longer exists); the guarded direct database removal deleted the record — the post-remedy status read-back verifies it is gone.
+# F3 (the install-prior protected-set refusal — the review's finding): the
+# prior-kernel-protected reason + the refusal msg key — kernel-stage reason/
+# msg localisations the legacy GUI shows verbatim from the helper (the same
+# [helper] bucket as the existing prior-kernel-* entries; the legacyReasonSpecs
+# carries no kernel-stage reason keys).
+The prior compatible kernel %1 cannot be installed: the transaction would remove the protected kernel package %2 (the unsigned image variant of the same kernel version is installed). Removing protected kernel packages is refused by Boot Bitch's safety policy; nothing was changed.
+The prior-kernel install for kernel %1 cannot proceed: installing it would remove the protected kernel package %2; nothing was installed.
 # T12-A (the detach-window staleness): the new rollback-staging-leftover msg
 # key — the legacy GUI shows the helper's msg: line verbatim (the same
 # [helper] bucket as the round-230 entries; Etch has no Btrfs).

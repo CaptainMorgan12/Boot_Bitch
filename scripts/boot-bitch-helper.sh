@@ -8512,6 +8512,24 @@ apt_simulation_requests_full_upgrade()
         <<<"$output"
 }
 
+# True when the proposed apt REMOVAL of $1 belongs to the protected class
+# the safety policy refuses (a removal — the `-unsigned` kernel-image swap
+# among them — never a plain package change).  The ONE shared classifier
+# behind apt_simulation_is_safe and the install-prior protected-set refusal
+# pre-flight, so the refusal set can never drift between the two.
+apt_removal_is_protected()
+{
+    local pkg="${1%%:*}"
+    case "$pkg" in
+        tuxedoos-desktop|tuxedo-base-files|tuxedo-btrfs|linux-image-*|linux-headers-*|linux-modules-*|\
+        sddm|plasma-desktop|plasma-workspace|cryptsetup|cryptsetup-initramfs|initramfs-tools|initramfs-tools-core|\
+        grub*|systemd*|libc6*|apt|apt-transport-*|dpkg|base-files|base-passwd)
+            return 0
+            ;;
+    esac
+    return 1
+}
+
 apt_simulation_is_safe()
 {
     local output="$1" pkg
@@ -8526,15 +8544,10 @@ apt_simulation_is_safe()
     mapfile -t removals < <(awk '$1 == "Remv" || $1 == "Purg" {print $2}' <<<"$output")
 
     for pkg in "${removals[@]}"; do
-        pkg="${pkg%%:*}"
-        case "$pkg" in
-            tuxedoos-desktop|tuxedo-base-files|tuxedo-btrfs|linux-image-*|linux-headers-*|linux-modules-*|\
-            sddm|plasma-desktop|plasma-workspace|cryptsetup|cryptsetup-initramfs|initramfs-tools|initramfs-tools-core|\
-            grub*|systemd*|libc6*|apt|apt-transport-*|dpkg|base-files|base-passwd)
-                msg_log apt-refused-protected "$pkg"
-                return 1
-                ;;
-        esac
+        if apt_removal_is_protected "$pkg"; then
+            msg_log apt-refused-protected "${pkg%%:*}"
+            return 1
+        fi
     done
 
     if ((${#removals[@]} > max_removals)); then
@@ -17848,19 +17861,59 @@ dkms_residue_remedy_confirm()
     esac
 }
 
+# F1 (the dkms-3.x sourceless refusal — the review's finding): the guarded
+# DIRECT fallback for a stale broken record the primary
+# `dkms remove <module>/<version> --all` refused.  dkms >= 3.x bails on a
+# record whose module source directory is already gone (its remove cannot
+# locate the build tree and refuses), so the primary attempt leaves the
+# database record in place.  Guards, in order: the module/version tokens
+# are shape-checked (dkms names carry no path separators — a hostile or
+# malformed record never reaches a delete path), the record is re-proven
+# broken-SOURCELESS at apply time ($TARGET_ROOT/usr/src/<module>-<version>
+# absent — a source directory appearing now fails closed, no removal), and
+# the delete runs through the containment-checked safe_rm_tree path scoped
+# to the selected scope's /var/lib/dkms.  The caller's read-back (a fresh
+# dkms status) stays the decisive proof the record is GONE — a surviving
+# record reports the honest incomplete verdict exactly as before.  Returns
+# 0 when the direct removal ran; nonzero fails closed on any surprise.
+dkms_residue_sourceless_fallback()
+{
+    local modpart="$1" verpart="$2" rel=""
+    [[ -n "$modpart" && -n "$verpart" ]] || return 1
+    [[ "$modpart" != . && "$modpart" != .. ]] || return 1
+    [[ "$verpart" != . && "$verpart" != .. ]] || return 1
+    [[ "$modpart" =~ ^[[:alnum:]_.+-]+$ ]] || return 1
+    [[ "$verpart" =~ ^[[:alnum:]_.+~-]+$ ]] || return 1
+    # The sourceless re-proof: the source directory must still be absent.
+    [[ -e "$TARGET_ROOT/usr/src/$modpart-$verpart" ]] && return 1
+    # The record path itself must be REAL directories (a symlinked module or
+    # version component is a surprise — fail closed, never delete through it).
+    [[ -L "$TARGET_ROOT/var/lib/dkms/$modpart" ]] && return 1
+    [[ -L "$TARGET_ROOT/var/lib/dkms/$modpart/$verpart" ]] && return 1
+    rel="var/lib/dkms/$modpart/$verpart"
+    if [[ "${TARGET_ROOT:-/}" != / ]]; then
+        safe_rm_tree "$TARGET_ROOT" "$rel" || return 1
+    else
+        safe_rm_tree_target "$rel" || return 1
+    fi
+    return 0
+}
+
 # The broken-entry cleanup remedy (round-74/75 — the residue class): remove
 # the stale broken DKMS records whose module source directories no longer
 # exist (the harmless database residue dkms keeps complaining about).  $1 =
 # the comma-joined "<module>/<version>" list.  One terminal CONFIRM names
 # the exact records; the guarded apply runs
-# `dkms remove <module>/<version> --all` per record; the read-back (a fresh
-# dkms status) must prove the records GONE from the status before the
-# changed verdict — a record that survives reports the honest incomplete
-# verdict naming it (the round-74 absence discipline: never a clean changed
-# on residue that is still there).  An empty list reports the honest
-# unchanged verdict (nothing is broken).  Exit 0 = the honest verdict is in
-# the transcript; exit 2 = declined (the caller reports the incomplete
-# verdict).
+# `dkms remove <module>/<version> --all` per record (the primary attempt)
+# with the F1 guarded direct removal of the provably-sourceless database
+# record as the fallback when dkms itself refuses (dkms >= 3.x); the
+# read-back (a fresh dkms status) must prove the records GONE from the
+# status before the changed verdict — a record that survives reports the
+# honest incomplete verdict naming it (the round-74 absence discipline:
+# never a clean changed on residue that is still there).  An empty list
+# reports the honest unchanged verdict (nothing is broken).  Exit 0 = the
+# honest verdict is in the transcript; exit 2 = declined (the caller
+# reports the incomplete verdict).
 dkms_residue_cleanup_broken_records()
 {
     local records="$1" rec modpart verpart removed="" remaining="" line mod
@@ -17883,10 +17936,17 @@ dkms_residue_cleanup_broken_records()
         run_chroot_try_display "$(msg remove-stale-dkms-record "$rec")" \
             dkms remove "$modpart/$verpart" --all
         if (( CHROOT_TRY_RC != 0 )); then
-            # dkms may exit nonzero when the record was already gone (a
-            # concurrent removal); the read-back below is the decisive
-            # evidence — never a blind fail on the exit code alone.
-            msg_log dkms-remove-record-rc "$rec" "$CHROOT_TRY_RC"
+            # dkms >= 3.x refuses a sourceless record outright (the source
+            # directory is already gone); the F1 guarded fallback removes the
+            # provably-sourceless database record directly.  Any other
+            # failure shape fails the fallback's guards closed and the
+            # read-back below stays the decisive evidence — never a blind
+            # fail or a blind success on the exit code alone.
+            if dkms_residue_sourceless_fallback "$modpart" "$verpart"; then
+                msg_log dkms-sourceless-record-directly-removed "$rec"
+            else
+                msg_log dkms-remove-record-rc "$rec" "$CHROOT_TRY_RC"
+            fi
         else
             msg_log dkms-broken-record-removed "$rec"
         fi
@@ -68651,6 +68711,43 @@ dkms_incompat_remedy_remove_module()
     repair_change_status "$status_key" "changed|$(reason module-removed "$mod_ver")"
 }
 
+# F3 (the install-prior protected-set refusal — the review's finding):
+# simulate the EXACT install the prior-kernel remedy would apply and print
+# the first PROPOSED REMOVAL the safety policy refuses (the signed↔unsigned
+# swap shape: the -unsigned image variant of the same version is installed,
+# so installing the signed image removes it).  Prints nothing otherwise.
+# Read-only (a bounded -s simulation).  A simulation that fails for any
+# OTHER reason returns nothing — the apply path's own guards report that
+# failure; this pre-flight intercepts ONLY the protected-refusal shape so
+# the refusal is named honestly BEFORE the CONFIRM instead of surfacing as
+# a bare stage ERROR after the apply.
+apt_install_prior_protected_refusal()
+{
+    local joined="${1:-}" output rc pkg
+    [[ -n "$joined" ]] || return 1
+    [[ -x "$TARGET_ROOT/usr/bin/apt-get" ]] || return 1
+    # shellcheck disable=SC2086 # the space-joined package set is the intended expansion
+    set +e
+    output="$(
+        run_apt_bounded probe /usr/bin/env \
+            HOME=/root PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+            DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true APT_LISTCHANGES_FRONTEND=none \
+            LC_ALL=C \
+            apt-get -s -o Debug::NoLocking=1 install $joined 2>&1
+    )"
+    rc=$?
+    set -e
+    [[ "$rc" == 0 ]] || return 1
+    while IFS= read -r pkg; do
+        [[ -n "$pkg" ]] || continue
+        if apt_removal_is_protected "$pkg"; then
+            printf '%s\n' "${pkg%%:*}"
+            return 0
+        fi
+    done < <(awk '$1 == "Remv" || $1 == "Purg" {print $2}' <<<"$output")
+    return 1
+}
+
 # Round 69 (Finding 3, remedy 3 — the user's "the distribution may still have
 # the older prior kernel in the repository"): install the repository's PRIOR
 # kernel version the module still supports — the newest available versioned
@@ -68681,6 +68778,7 @@ dkms_incompat_remedy_install_prior_kernel()
 {
     local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
     local switch_avail="" switch_note="" switch_out="" general=0 resolved=""
+    local prior_joined="" prior_refused=""
     local -a prior_pkgs=()
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
     if [[ -n "$entry" ]]; then
@@ -68721,6 +68819,24 @@ dkms_incompat_remedy_install_prior_kernel()
     if (( general == 1 )); then
         pkg_set="${resolved#*$'\t'}"
         image_pkg="${pkg_set%%,*}"
+    fi
+    # F3 (the CONFIRM-free protected-set refusal): when apt's resolution of
+    # the install would REMOVE a protected kernel package (the signed↔
+    # unsigned swap — the -unsigned image variant of the same version is
+    # installed), refuse with the honest reason-key verdict BEFORE the
+    # CONFIRM — never the bare stage ERROR the apply-time safety refusal
+    # produced.  The same class as the other install refusals (an unchanged
+    # verdict naming the shape, no prompt).
+    if [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
+        prior_joined="$(kernel_pkg_set_split "$pkg_set")"
+        if [[ -n "$prior_joined" ]]; then
+            prior_refused="$(apt_install_prior_protected_refusal "$prior_joined" 2>/dev/null || true)"
+            if [[ -n "$prior_refused" ]]; then
+                msg_log prior-kernel-protected-refusal "$cand" "$prior_refused"
+                repair_change_status "$status_key" "unchanged|$(reason prior-kernel-protected "$cand" "$prior_refused")"
+                return 0
+            fi
+        fi
     fi
     # Round 72: probe the boot-default switch availability BEFORE the CONFIRM
     # so the prompt names exactly what will happen (install + the next-boot
