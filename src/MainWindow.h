@@ -2595,6 +2595,11 @@ private:
         bool held = false;
         bool removable = false; // removable/stale/broken/incomplete candidates
         bool hasIncompat = false;
+        // Round N (the "Boot into it" gating generalization — the user's
+        // TUXEDO finding): the helper's per-kernel boot-selection evidence —
+        // "available", "unavailable|reason:..." or empty when an older
+        // baseline lacks the lines (the button fails closed either way).
+        QString bootSelection;
         // Round N (the install-older gating — the user's TUXEDO finding):
         // the prior-compatible candidate the helper resolved for this kernel
         // from the same evidence as the additional-candidate probe (the
@@ -2614,7 +2619,6 @@ private:
     QStringList m_kernelManagerOrphanedHeaders;
     QStringList m_kernelManagerOrphanedKernels;
     QStringList m_kernelManagerOrphanedSupport;
-    bool m_kernelManagerAnyIncompat = false;
     // The scope identity the rendered rows belong to; a scope change
     // re-renders from the incoming scope's cache.
     QString m_kernelManagerScopeKey;

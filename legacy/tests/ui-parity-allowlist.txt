@@ -330,6 +330,7 @@ Rebuild initramfs after mapper/crypttab validation
 Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.
 Rebuild initramfs images.
 Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.
+A rebuild that still leaves broken or mismatched records offers guarded remedies: remove the stale broken records whose source directories are gone, or force-reinstall the mismatched modules and regenerate the initramfs.
 Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system
 Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.
 Refresh package metadata (dnf makecache)
@@ -734,12 +735,27 @@ Validate mapper/crypttab against the %1
 Validate repair target
 Validate running host
 # --- [helper] helper reason/msg localisations (shown verbatim) ---
-# Freeze-hunt honesty: the dkms-incomplete reason + the dkms-incomplete-verdict
-# msg key — the legacy GUI shows the helper's reason:/msg: lines verbatim, and
+# The dkms-repair residue class (round-74/75): the dkms-incomplete reason +
+# the dkms-incomplete-verdict msg key + the residue remedies' reason/msg
+# keys — the legacy GUI shows the helper's reason:/msg: lines verbatim, and
 # the legacyReasonSpecs carries no dkms-stage keys (same [helper] bucket as the
 # module-build-no-modules entry above).
-The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.
-WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.
+The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules. Re-run this repair to apply the residue remedies — the stale broken records whose source directories are gone are removed and the mismatched modules are force-reinstalled; a broken module whose source is still present routes to the Kernel repair.
+WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules; the residue remedies (remove the stale broken records, force-reinstall the mismatched modules) resolve them.
+Removed the stale broken DKMS record(s) %1; the DKMS database no longer reports them.
+Force-reinstalled the DKMS module(s) %1 and regenerated the initramfs; the built and installed modules now match.
+No broken DKMS records were found; nothing to remove.
+Removed the stale DKMS record %1.
+Removing the stale broken DKMS records: %1.
+The stale DKMS record cleanup for %1 was declined; nothing was removed.
+Force-reinstalling the DKMS module %1 for kernel %2 (the built and installed modules differ).
+The forced reinstall of %1 was declined; nothing was reinstalled.
+Force-reinstalled the DKMS module(s) %1; the installed modules now match the build.
+The stale DKMS record %1 removal exited with code %2; the read-back decides the outcome.
+The post-remedy DKMS status still reports %1.
+Force-reinstall the DKMS module %1 for kernel %2
+Post-remedy DKMS status
+Remove the stale DKMS record %1
 # T12-A (the detach-window staleness): the new rollback-staging-leftover msg
 # key — the legacy GUI shows the helper's msg: line verbatim (the same
 # [helper] bucket as the round-230 entries; Etch has no Btrfs).
@@ -2610,6 +2626,15 @@ The user-supplied path %1 does not exist or is not a readable regular file; no i
 This package backend has no guarded local-package install verb; the user-supplied driver package is not offered.
 WARNING: %1 is a user-supplied file that was NOT downloaded or verified by Boot Bitch; only the package-manager checks below apply.
 
+# --- Round 240 (the per-kernel modules-package coverage — the user's TUXEDO
+# two-kernel finding): the reinstall ladder's per-kernel verdict msg/reason
+# wordings — the same round-85/91/92/93 evaluation (the legacy GUI passes
+# msg:/reason: tokens through RAW; the input/network tools are display-only
+# rows on Etch and the sessions are never dispatched there) ---
+Kernel %1 has no resolvable modules package — skipped (that kernel's module files have no provable owning package).
+No modules package could be resolved for the installed kernel %1; that kernel's module files have no provable owning package, so the reinstall covered the kernels that could be resolved.
+The modules package %2 for kernel %1 is not available in the scope's repositories — skipped.
+
 # --- Round 94 (P4, the connectivity actions 5-7): the DHCP renew, the
 # default-route repair and the DNS resolver repair msg/reason wordings —
 # the same round-85/91/92/93 evaluation (the legacy GUI passes msg:/reason:
@@ -3265,6 +3290,12 @@ Prior kernel %1 installed: boot it temporarily until the module %2's compatible 
 The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.
 The next-boot default was switched to the prior compatible kernel %1 — the system boots it on the next reboot until the module's compatible version lands.
 The next-boot default could not be switched: %1.
+# (2026-12-17, the "Boot into it" gating generalization): the generalized
+# kernel-manager boot-selection verb's helper prose — the same [helper]
+# bucket (the legacy GUI renders the raw helper stream / its own registry).
+The next-boot default was switched to kernel %1 — the system boots it on the next reboot.
+The next-boot default switch to kernel %1 was declined; nothing was changed.
+The next-boot default could not be switched to kernel %1 (%2); select the kernel from the boot menu on the next reboot.
 Prior kernel %1 installed and set as the next-boot default: the system boots it on the next reboot until the module %2's compatible version lands.
 Prior kernel %1 installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.
 Set the target's next-boot default to the prior kernel %1
@@ -3809,7 +3840,7 @@ Kernel manager table
 Kernel manager unavailable
 Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).
 Manage installed kernels: holds, the module-build state, removals and cleanup.
-Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n• Boot into it next reboot — switch the next-boot default to an installed older kernel.\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation.
+Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n• Boot into it next reboot — switch the next-boot default to an installed kernel.\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation.
 No kernel holds exist.
 No orphaned headers are installed.
 No orphaned kernel build support is installed.
@@ -3823,7 +3854,6 @@ Run the kernel diagnostic for the current scope first.
 Scope: running host
 Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility.
 Select an installed kernel.
-Select an installed older kernel.
 Select and commit a repair target, then run its diagnostics.
 State
 The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.
@@ -3838,7 +3868,6 @@ This kernel is not a removal candidate (it is protected as running/newest, or he
 This kernel's packages are already held.
 This kernel's packages are held; release the hold first (a hold is never lifted automatically).
 This scope's package backend has no kernel hold mechanism.
-Boot into applies to an installed older kernel while an incompatible module build blocks a newer one.
 %1 KiB
 %1 MiB
 %1 · %2 · %3
@@ -3887,7 +3916,7 @@ Family
 Install selected family
 Load additional kernels
 No additional kernel candidates were found in this scope's repositories.
-Select an installable additional kernel family (the mainline row rides the Kernel repair's isolated proof).
+Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically).
 The additional kernel families this scope's repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.
 Version
 mainline
@@ -3896,7 +3925,7 @@ mainline
 # prose (the legacy GUI shows the helper tokens verbatim) ---
 Installing the additional kernel family %1
 Installing the additional kernel family %1: %2
-Loading mainline kernels rides the Kernel repair's interactive walk-through (the isolated proof runs there); this dispatch path is not the manual gate. Nothing was changed.
+Loading mainline kernels is not offered: mainline builds are external downloads this tool never fetches automatically (the install arm stays dormant). Nothing was changed.
 No additional kernel family was requested; nothing was changed.
 No kernel family name resolves for the isolated mainline proof (%1); nothing was changed.
 No mainline kernel source installs automatically: %1. Nothing was changed.
@@ -3924,7 +3953,7 @@ Remove the orphaned header packages and residue — headers installed without a 
 Remove the orphaned kernel components — files whose owning packages are already gone.
 Remove the orphaned kernel build-support residue — headers and sources without a matching kernel.
 Install the prior compatible repository kernel for the selected kernel and boot it next.
-Switch the next-boot default to this installed older kernel.
+Switch the next-boot default to this installed kernel.
 Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold.
 Release the selective hold on this kernel's package set; the next upgrade can move it again.
 Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.

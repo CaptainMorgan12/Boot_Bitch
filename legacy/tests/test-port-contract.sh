@@ -270,6 +270,19 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # pre-existing drift folded into this regeneration (the GPU-matrix round's
 # in-flight helper loops already present in the shared modern tree).  No
 # other audited count changed.
+# the "Boot into it" gating generalization (2026-12-17, the user's TUXEDO
+# finding): array [@] expansions 1386 -> 1402 — the per-kernel
+# `Kernel boot selection:` emission loop in diagnostic_kernel_inventory and
+# the generalized kernel-boot-prior verb's installed-membership check
+# (+2 this round), plus the +14 pre-existing in-flight drift folded into this
+# regeneration (the concurrent comma-split/display-kernel-cache round's
+# helper loops already present in the shared modern tree).  No other audited
+# count changed.
+# the input/network per-kernel modules-package coverage round (2026-12-17,
+# the user's TUXEDO two-kernel finding): array [@] expansions 1390 -> 1407 —
+# the shared kernel_modules_packages_for_version resolver, the two
+# per-kernel collectors and the two per-kernel reinstall loops; no other
+# audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -299,7 +312,7 @@ for rule in \
     'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1386' \
+    'array \[@\] expansions \(all forms\) +1407' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

@@ -22,6 +22,14 @@ HELPER="${HELPER:-$ROOT_DIR/scripts/boot-bitch-helper.sh}"
 [[ -x "$HELPER" ]] || { echo 'FAIL: helper is not executable' >&2; exit 1; }
 bash -n "$HELPER"
 
+# The persistent evidence cache (the cache-once layer) is DISABLED across
+# this contract (TTL 0 = the documented kill switch): the fixtures' stubbed
+# probes must fire deterministically on every call, never a served cached
+# verdict.  The cache dir points at a throwaway path so a root-run contract
+# never touches /var/cache either.
+export BOOT_BITCH_PERSISTENT_CACHE_DIR="${TMPDIR:-/tmp}/boot-bitch-contract-pcache.$$"
+export BOOT_BITCH_EVIDENCE_TTL_SECONDS=0
+
 fail() { printf 'FAIL: %s\n' "$*" >&2; exit 1; }
 
 # ---------------------------------------------------------------------------

@@ -3601,7 +3601,10 @@ const ReasonSpec kReasonSpecs[] = {
     { "display-already-correct", QT_TRANSLATE_NOOP("MainWindow", "default.target and display-manager.service were already correct.") },
     { "display-already-configured", QT_TRANSLATE_NOOP("MainWindow", "Already the configured display manager; nothing to change.") },
     { "display-already-correct-boot-tty", QT_TRANSLATE_NOOP("MainWindow", "The display manager configuration is already correct, but the last boot stopped at a text console (the display manager did not start); the failure is likely elsewhere (driver or service crash).") },
-    { "dkms-incomplete", QT_TRANSLATE_NOOP("MainWindow", "The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules; the rebuild did not fully resolve them.") },
+    { "dkms-broken-records-removed", QT_TRANSLATE_NOOP("MainWindow", "Removed the stale broken DKMS record(s) %1; the DKMS database no longer reports them.") },
+    { "dkms-forced-reinstall-applied", QT_TRANSLATE_NOOP("MainWindow", "Force-reinstalled the DKMS module(s) %1 and regenerated the initramfs; the built and installed modules now match.") },
+    { "dkms-incomplete", QT_TRANSLATE_NOOP("MainWindow", "The rebuild finished, but the post-repair DKMS status still reports the module(s) %1 broken or with differences between the built and installed modules. Re-run this repair to apply the residue remedies — the stale broken records whose source directories are gone are removed and the mismatched modules are force-reinstalled; a broken module whose source is still present routes to the Kernel repair.") },
+    { "dkms-no-broken-records", QT_TRANSLATE_NOOP("MainWindow", "No broken DKMS records were found; nothing to remove.") },
     { "dkms-no-build-tree", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.") },
     { "dnf4-unsupported", QT_TRANSLATE_NOOP("MainWindow", "dnf4 is not supported by the guarded rpm backend.") },
     { "dnf5-fixbroken-clean", QT_TRANSLATE_NOOP("MainWindow", "No missing package files were detected; dnf5 check is reported as evidence.") },
@@ -3721,8 +3724,8 @@ const ReasonSpec kReasonSpecs[] = {
     { "kernel-hold-no-targets", QT_TRANSLATE_NOOP("MainWindow", "No kernel packages resolve for the requested hold/release target (%1); nothing was changed.") },
     { "kernel-hold-unsupported", QT_TRANSLATE_NOOP("MainWindow", "The hold/release is not supported on this scope: %1. Nothing was changed.") },
     { "kernel-incomplete-no-initramfs", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 is installed but incomplete: the matching initramfs is missing. Run the Initramfs repair to generate it.") },
-    // The foreign mainline source's honest refusals (the isolated ride).
-    { "kernel-mainline-manual-only", QT_TRANSLATE_NOOP("MainWindow", "Loading mainline kernels rides the Kernel repair's interactive walk-through (the isolated proof runs there); this dispatch path is not the manual gate. Nothing was changed.") },
+    // The foreign mainline source's honest refusals (the dormant isolated ride).
+    { "kernel-mainline-manual-only", QT_TRANSLATE_NOOP("MainWindow", "Loading mainline kernels is not offered: mainline builds are external downloads this tool never fetches automatically (the install arm stays dormant). Nothing was changed.") },
     { "kernel-mainline-no-probe", QT_TRANSLATE_NOOP("MainWindow", "No kernel family name resolves for the isolated mainline proof (%1); nothing was changed.") },
     { "kernel-mainline-not-shipped", QT_TRANSLATE_NOOP("MainWindow", "No mainline kernel source installs automatically: %1. Nothing was changed.") },
     { "kernel-mainline-unsupported-backend", QT_TRANSLATE_NOOP("MainWindow", "The isolated mainline proof runs only on the apt/dpkg backend; this scope uses %1. Nothing was changed.") },
@@ -3754,6 +3757,8 @@ const ReasonSpec kReasonSpecs[] = {
     { "prior-kernel-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.") },
     { "prior-kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to the prior compatible kernel %1 — the system boots it on the next reboot until the module's compatible version lands.") },
     { "prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
+    { "kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 — the system boots it on the next reboot.") },
+    { "kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "prior-kernel-installed-monitoring", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.") },
     { "prior-kernel-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module's declared ceiling is kernel %3); the repositories carry no older compatible candidate.") },
     { "prior-kernel-general-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior compatible kernel resolves in this scope's repositories for kernel %1 (no installable image older than %1 within its series); nothing was changed.") },
@@ -3954,6 +3959,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "replacement-module-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The in-kernel replacement driver %1 is not available or built into the target's kernels; the driver switch is refused rather than claiming an unavailable driver.") },
     // Round 92 (the driver-fallback ladder, steps 3-4) reasons.
     { "no-driver-reinstall-target", QT_TRANSLATE_NOOP("MainWindow", "No bound-driver package and no module build system were evidenced; there is no driver to reinstall or rebuild.") },
+    { "no-modules-package", QT_TRANSLATE_NOOP("MainWindow", "No modules package could be resolved for the installed kernel %1; that kernel's module files have no provable owning package, so the reinstall covered the kernels that could be resolved.") },
     { "no-older-version", QT_TRANSLATE_NOOP("MainWindow", "No provable older repository version of %1 exists; the older-version pin is not offered.") },
     { "pin-version-no-package", QT_TRANSLATE_NOOP("MainWindow", "No bound-driver package could be derived from the evidence; the version pin has nothing to pin.") },
     { "pin-version-unsupported", QT_TRANSLATE_NOOP("MainWindow", "This package backend cannot prove older repository versions; the older-version pin is not offered.") },
@@ -4057,6 +4063,8 @@ const MsgSpec kMsgSpecs[] = {
         { "module-prior-kernel-boot-default-set", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default was switched to the prior kernel %1 (grubenv saved_entry=%2).") },
         { "module-prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.") },
         { "module-prior-kernel-boot-default-unchanged", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default already names the prior kernel %1 (grubenv saved_entry=%2); nothing was written.") },
+        { "kernel-boot-default-declined", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default switch to kernel %1 was declined; nothing was changed.") },
+        { "kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched to kernel %1 (%2); select the kernel from the boot menu on the next reboot.") },
         { "set-prior-kernel-grub-default", QT_TRANSLATE_NOOP("MainWindow", "Set the target's next-boot default to the prior kernel %1") },
         { "module-prior-kernel-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for module %1 was declined; nothing was changed.") },
         { "prior-kernel-install-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for kernel %1 was declined; nothing was changed.") },
@@ -4182,17 +4190,25 @@ const MsgSpec kMsgSpecs[] = {
     { "dev-filter-summary", QT_TRANSLATE_NOOP("MainWindow", "Private /dev filter: %1 allowed block devices/mappers copied; %2 non-essential device-tree entries refused (plain files, sockets, fifos, and devices outside the selected target disk).") },
     { "diagnostic-cancelled", QT_TRANSLATE_NOOP("MainWindow", "Diagnostic cancelled at the request of the application.") },
     { "dkms-correction", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight correction: build tree now present for %1") },
+    { "dkms-broken-record-removed", QT_TRANSLATE_NOOP("MainWindow", "Removed the stale DKMS record %1.") },
+    { "dkms-broken-records-cleanup", QT_TRANSLATE_NOOP("MainWindow", "Removing the stale broken DKMS records: %1.") },
+    { "dkms-broken-records-declined", QT_TRANSLATE_NOOP("MainWindow", "The stale DKMS record cleanup for %1 was declined; nothing was removed.") },
     { "dkms-dracut-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: dracut DKMS rebuild (headers must already be installed; no package guessing is performed)") },
+    { "dkms-forced-reinstall", QT_TRANSLATE_NOOP("MainWindow", "Force-reinstalling the DKMS module %1 for kernel %2 (the built and installed modules differ).") },
+    { "dkms-forced-reinstall-declined", QT_TRANSLATE_NOOP("MainWindow", "The forced reinstall of %1 was declined; nothing was reinstalled.") },
+    { "dkms-forced-reinstall-outcome", QT_TRANSLATE_NOOP("MainWindow", "Force-reinstalled the DKMS module(s) %1; the installed modules now match the build.") },
     { "dkms-headers-present", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: headers/build tree present for %1") },
     { "dkms-headers-present-kver", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: headers/build tree present for %1") },
     { "dkms-headers-present-rpm", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: headers/build tree present for %1") },
-    { "dkms-incomplete-verdict", QT_TRANSLATE_NOOP("MainWindow", "WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.") },
+    { "dkms-incomplete-verdict", QT_TRANSLATE_NOOP("MainWindow", "WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules; the residue remedies (remove the stale broken records, force-reinstall the mismatched modules) resolve them.") },
     { "dkms-known-missing-headers", QT_TRANSLATE_NOOP("MainWindow", "KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.") },
     { "dkms-missing-headers-available", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: missing headers for %1; repository package %2 is available.") },
     { "dkms-missing-headers-unavailable", QT_TRANSLATE_NOOP("MainWindow", "WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.") },
     { "dkms-mkinitcpio-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: mkinitcpio DKMS rebuild (headers must already be installed; no package guessing is performed)") },
     { "dkms-mkinitfs-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: mkinitfs DKMS rebuild (headers must already be installed; no package guessing is performed)") },
     { "dkms-pass", QT_TRANSLATE_NOOP("MainWindow", "PASS: DKMS autoinstall completed.") },
+    { "dkms-remove-record-rc", QT_TRANSLATE_NOOP("MainWindow", "The stale DKMS record %1 removal exited with code %2; the read-back decides the outcome.") },
+    { "dkms-residue-remaining", QT_TRANSLATE_NOOP("MainWindow", "The post-remedy DKMS status still reports %1.") },
     { "dkms-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: DKMS module rebuild") },
     { "dkms-status-no-modules", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: no modules are registered to rebuild; nothing to do.") },
     { "display-console-backup", QT_TRANSLATE_NOOP("MainWindow", "Backed up the bootloader configuration before the console-routing edit (%1).") },
@@ -4421,6 +4437,7 @@ const MsgSpec kMsgSpecs[] = {
     { "fsinspect-no-filesystems", QT_TRANSLATE_NOOP("MainWindow", "File system inspection found no resolvable scope filesystems (root, /boot, ESP and /home).") },
     { "fsinspect-started", QT_TRANSLATE_NOOP("MainWindow", "File system inspection started (read-only; no repair tool is invoked).") },
     { "fstab-not-on-disk", QT_TRANSLATE_NOOP("MainWindow", "WARNING: fstab %1 device %2 is not on the selected disk %3; excluded from the file system scope.") },
+    { "force-reinstall-dkms-module", QT_TRANSLATE_NOOP("MainWindow", "Force-reinstall the DKMS module %1 for kernel %2") },
     { "grub-efi-nvram", QT_TRANSLATE_NOOP("MainWindow", "Captured complete firmware entry state before conventional GRUB EFI install: %1") },
     { "grub-efi-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: GRUB EFI install target=%1 fs=%2 id=%3 mode=%4") },
     { "grub-foreign-added", QT_TRANSLATE_NOOP("MainWindow", "foreign-entry-added: %1") },
@@ -4917,6 +4934,7 @@ const MsgSpec kMsgSpecs[] = {
     { "post-repair-akmods-status", QT_TRANSLATE_NOOP("MainWindow", "Post-repair akmods status") },
     { "post-repair-akms-status", QT_TRANSLATE_NOOP("MainWindow", "Post-repair akms status") },
     { "post-repair-dkms-status", QT_TRANSLATE_NOOP("MainWindow", "Post-repair DKMS status") },
+    { "post-remedy-dkms-status", QT_TRANSLATE_NOOP("MainWindow", "Post-remedy DKMS status") },
     { "purge-wrong-gpu-driver", QT_TRANSLATE_NOOP("MainWindow", "Purge the wrong GPU driver") },
     { "read-fedora-grubenv", QT_TRANSLATE_NOOP("MainWindow", "Read Fedora grubenv (grub2-editenv list)") },
     { "rebuild-akmods-modules", QT_TRANSLATE_NOOP("MainWindow", "Rebuild akmods modules for kernel %1") },
@@ -4946,6 +4964,7 @@ const MsgSpec kMsgSpecs[] = {
     { "remove-incomplete-kernel", QT_TRANSLATE_NOOP("MainWindow", "Remove the incomplete kernel") },
     { "remove-orphaned-kernel-build-support", QT_TRANSLATE_NOOP("MainWindow", "Remove orphaned kernel build support") },
     { "remove-orphaned-kernel-headers", QT_TRANSLATE_NOOP("MainWindow", "Remove orphaned kernel headers") },
+    { "remove-stale-dkms-record", QT_TRANSLATE_NOOP("MainWindow", "Remove the stale DKMS record %1") },
     { "remove-superseded-kernels", QT_TRANSLATE_NOOP("MainWindow", "Remove superseded kernel packages") },
     { "repair-broken-deps-before-correction", QT_TRANSLATE_NOOP("MainWindow", "Repair broken dependencies before known package correction") },
     { "repair-broken-package-deps", QT_TRANSLATE_NOOP("MainWindow", "Repair broken package dependencies") },
@@ -5033,9 +5052,16 @@ const MsgSpec kMsgSpecs[] = {
     { "input-pin-chosen", QT_TRANSLATE_NOOP("MainWindow", "Downgrading package %1 to the older version %2 (newest available: %3).") },
     { "input-pin-install", QT_TRANSLATE_NOOP("MainWindow", "Install the older input driver package version %1=%2") },
     { "input-reinstall-package", QT_TRANSLATE_NOOP("MainWindow", "Reinstall the input device driver package %1") },
+    // Round 240 (the user's TUXEDO two-kernel finding): the per-kernel
+    // modules-package coverage verdicts — every installed kernel's modules
+    // package is reinstalled, an unresolvable/unavailable one is named.
+    { "input-reinstall-kernel-no-package", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 has no resolvable modules package — skipped (that kernel's module files have no provable owning package).") },
+    { "input-reinstall-kernel-not-in-repo", QT_TRANSLATE_NOOP("MainWindow", "The modules package %2 for kernel %1 is not available in the scope's repositories — skipped.") },
     { "network-pin-chosen", QT_TRANSLATE_NOOP("MainWindow", "Downgrading package %1 to the older version %2 (newest available: %3).") },
     { "network-pin-install", QT_TRANSLATE_NOOP("MainWindow", "Install the older network driver package version %1=%2") },
     { "network-reinstall-package", QT_TRANSLATE_NOOP("MainWindow", "Reinstall the network driver package %1") },
+    { "network-reinstall-kernel-no-package", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 has no resolvable modules package — skipped (that kernel's module files have no provable owning package).") },
+    { "network-reinstall-kernel-not-in-repo", QT_TRANSLATE_NOOP("MainWindow", "The modules package %2 for kernel %1 is not available in the scope's repositories — skipped.") },
     // Round 93 (the driver-fallback ladder, step 9 + STEP 6) messages.
     { "input-conflict-runtime-swap", QT_TRANSLATE_NOOP("MainWindow", "Runtime swap: unloading the conflicting input module %1 and loading %2.") },
     { "input-module-unload-failed", QT_TRANSLATE_NOOP("MainWindow", "Could not unload the input module %1 on the running host.") },
@@ -39629,6 +39655,54 @@ static bool kernelManagerHeldContains(const QStringList &held, const QString &pk
     return false;
 }
 
+// The honest disabled reason for the Boot-into button (the round-N gating
+// generalization — the user's TUXEDO finding): the helper's per-kernel
+// boot-selection evidence is "available" or "unavailable|reason:<r>", and the
+// absent evidence (an older baseline without the lines) is its own honest
+// cause.  The machine reasons map to one short clause each (the tooltip
+// contract); an unknown reason fails closed with the raw token named.
+static QString kernelManagerBootSelectionUnavailableReason(const QString &state)
+{
+    if (state.isEmpty()) {
+        return QCoreApplication::translate(
+            "MainWindow",
+            "The kernel diagnostic did not resolve a boot entry for this kernel; re-run the kernel diagnostic.");
+    }
+    QString reason = state;
+    if (reason.startsWith(QStringLiteral("unavailable|reason:"))) {
+        reason = reason.mid(QString::fromLatin1("unavailable|reason:").size());
+    }
+    const QString key = reason.section(QLatin1Char('|'), 0, 0);
+    if (key == QStringLiteral("no-menu-entry")) {
+        return QCoreApplication::translate(
+            "MainWindow",
+            "This kernel has no resolved boot menu entry, so the next-boot switch cannot target it.");
+    }
+    if (key == QStringLiteral("grub-default-not-saved")) {
+        return QCoreApplication::translate(
+            "MainWindow",
+            "The boot loader's default is not the saved-entry mode, so the next-boot switch cannot take effect.");
+    }
+    if (key == QStringLiteral("no-grubenv")) {
+        return QCoreApplication::translate(
+            "MainWindow",
+            "This scope has no GRUB environment block, so the next-boot switch cannot be written.");
+    }
+    if (key == QStringLiteral("invalid-grubenv")) {
+        return QCoreApplication::translate(
+            "MainWindow",
+            "This scope's GRUB environment block is not a valid block, so the next-boot switch cannot be written.");
+    }
+    if (key == QStringLiteral("no-grub-editenv")) {
+        return QCoreApplication::translate(
+            "MainWindow",
+            "This scope lacks the GRUB environment editor, so the next-boot switch cannot be written.");
+    }
+    return QCoreApplication::translate(
+        "MainWindow",
+        "The next-boot switch is unavailable for this kernel (%1).").arg(key);
+}
+
 // The localized display text of one module-build matrix state token.
 static QString kernelManagerMatrixCellText(const QString &state)
 {
@@ -39709,6 +39783,106 @@ static void resizeWrappedTableRows(QTableWidget *table)
     }
 }
 
+// The shared content-proportional column pass (the Kernels table and the
+// additional-kernel candidates dialog): each column's natural width is its
+// content's sizeHint (the header label + every cell, the widest wins),
+// floored at the minimum section size; the available viewport width is then
+// handed out PROPORTIONALLY to those natural widths, so a column with wide
+// content (the module-build matrix columns; the candidates' long
+// linux-image-…,linux-headers-… package pairs) keeps its share and cells
+// only wrap when the available space genuinely requires it (wrapping is the
+// last resort at the narrow end).  The last column takes the remainder (the
+// stretch-last section); the horizontal scrollbar appears only when the
+// floored sum exceeds the viewport (the table scrolls inside its own
+// viewport, never the page).  identityFloor keeps the first column's
+// readability floor (0 = none — the candidates dialog hands its whole
+// natural share to the content, so the Packages column keeps its wider
+// share at the narrow end too).  The wrapped row heights follow the new
+// widths inside the pass; the two-pass scrollbar-toggle convergence mirrors
+// applyDeviceColumnLayout (the Systems pattern).
+static void distributeTableColumnsProportionally(QTableWidget *table, int identityFloor = 0)
+{
+    QHeaderView *header = table ? table->horizontalHeader() : nullptr;
+    const int columnCount = table ? table->columnCount() : 0;
+    if (!header || columnCount <= 0) {
+        return;
+    }
+    // The stretch-last mechanism never shrinks below the last section's
+    // sizeHint, which would fight the explicit content-proportional widths
+    // (its job is absorbed by the pass's remainder handling below).
+    if (header->stretchLastSection()) {
+        header->setStretchLastSection(false);
+    }
+
+    // At most two passes: the first distributes for the current viewport; a
+    // second only runs when toggling the horizontal scrollbar changed the
+    // viewport width while the sections were being resized.
+    for (int pass = 0; pass < 2; ++pass) {
+        const int frameChrome = 2 * table->frameWidth();
+        const int available = table->viewport()->width() - frameChrome;
+        if (available <= 0) {
+            break;
+        }
+
+        // The natural (content-driven) width per column: the widest item
+        // sizeHint + padding, never below the minimum section size.
+        QVector<int> natural(columnCount, header->minimumSectionSize());
+        for (int column = 0; column < columnCount; ++column) {
+            int width = qMax(natural.at(column), header->sectionSizeHint(column));
+            for (int row = 0; row < table->rowCount(); ++row) {
+                if (QTableWidgetItem *item = table->item(row, column)) {
+                    width = qMax(width, item->sizeHint().width() + 14);
+                }
+            }
+            natural[column] = width;
+        }
+        if (identityFloor > 0) {
+            natural[0] = qMax(natural.at(0), identityFloor);
+        }
+
+        int naturalSum = 0;
+        for (int width : natural) {
+            naturalSum += width;
+        }
+        if (naturalSum <= 0) {
+            break;
+        }
+
+        // Proportional distribution of the available width across the
+        // natural widths; every column keeps its floor.  The stretch-last
+        // mechanism is disabled while the pass owns the widths (it never
+        // shrinks below the last section's sizeHint, which would fight the
+        // explicit remainder); the pass itself keeps the last column at the
+        // remainder so the total fills the viewport exactly.  A floored sum
+        // exceeding the viewport scrolls inside the table's own viewport,
+        // never the page.
+        QVector<int> widths(columnCount, 0);
+        int used = 0;
+        for (int column = 0; column < columnCount - 1; ++column) {
+            widths[column] = qMax(header->minimumSectionSize(),
+                                  available * natural.at(column) / naturalSum);
+            used += widths.at(column);
+        }
+        widths[columnCount - 1] = used < available
+            ? available - used : header->minimumSectionSize();
+
+        bool changed = false;
+        for (int column = 0; column < columnCount; ++column) {
+            if (table->columnWidth(column) != widths.at(column)) {
+                table->setColumnWidth(column, widths.at(column));
+                changed = true;
+            }
+        }
+        if (changed) {
+            // The wrapped row heights follow the new column widths.
+            resizeWrappedTableRows(table);
+        }
+        if (table->viewport()->width() - frameChrome == available) {
+            break;
+        }
+    }
+}
+
 QWidget *MainWindow::buildKernelsPage()
 {
     auto *page = new QWidget;
@@ -39756,7 +39930,7 @@ QWidget *MainWindow::buildKernelsPage()
            "\n"
            "Actions:\n"
            "• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n"
-           "• Boot into it next reboot — switch the next-boot default to an installed older kernel.\n"
+           "• Boot into it next reboot — switch the next-boot default to an installed kernel.\n"
            "• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n"
            "• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n"
            "• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n"
@@ -39872,7 +40046,7 @@ QWidget *MainWindow::buildKernelsPage()
         "Install the prior compatible repository kernel for the selected kernel and boot it next."));
     m_kernelBootIntoButton = new WrappedPushButton(tr("Boot into it"));
     m_kernelBootIntoButton->setToolTip(tr(
-        "Switch the next-boot default to this installed older kernel."));
+        "Switch the next-boot default to this installed kernel."));
     m_kernelHoldButton = new WrappedPushButton(tr("Hold kernel"));
     m_kernelHoldButton->setToolTip(tr(
         "Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold."));
@@ -40019,7 +40193,6 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerOrphanedHeaders.clear();
     m_kernelManagerOrphanedKernels.clear();
     m_kernelManagerOrphanedSupport.clear();
-    m_kernelManagerAnyIncompat = false;
     m_kernelManagerTable->clearContents();
     m_kernelManagerTable->setRowCount(0);
     if (m_kernelManagerScopeLabel) {
@@ -40056,6 +40229,7 @@ void MainWindow::refreshKernelManagerTable()
     QHash<QString, QStringList> installedPackages; // version -> packages
     QHash<QString, QString> installedSizes;        // version -> "size="
     QHash<QString, QPair<QString, QString>> priorCandidates; // version -> (candidate, pkgs)
+    QHash<QString, QString> bootSelections; // version -> "available" | "unavailable|reason:..."
     const auto starts = [](const QString &line, const char *prefix) {
         return line.startsWith(QLatin1String(prefix));
     };
@@ -40175,7 +40349,21 @@ void MainWindow::refreshKernelManagerTable()
                 if (!incompatKernels.contains(kver)) {
                     incompatKernels.append(kver);
                 }
-                m_kernelManagerAnyIncompat = true;
+            }
+        } else if (starts(line, "Kernel boot selection:")) {
+            // Round N (the "Boot into it" gating generalization — the user's
+            // TUXEDO finding): "<kver> available" or
+            // "<kver> unavailable|reason:<r>[|param:<v>]" — the helper's
+            // per-kernel next-boot default switch availability (the round-72
+            // probe: the grubenv saved_entry write to the kernel's own
+            // resolved menuentry/BLS id).  SOFT evidence — an older baseline
+            // simply lacks these lines and the button fails closed on the
+            // honest no-evidence reason.
+            const QString rest = line.mid(22).trimmed();
+            const QString kver = rest.section(QLatin1Char(' '), 0, 0);
+            const QString state = rest.section(QLatin1Char(' '), 1).trimmed();
+            if (!kver.isEmpty() && !state.isEmpty()) {
+                bootSelections.insert(kver, state);
             }
         } else if (starts(line, "Kernel prior compatible candidate:")) {
             // Round N (the install-older gating — the user's TUXEDO finding):
@@ -40255,6 +40443,7 @@ void MainWindow::refreshKernelManagerTable()
             || broken.contains(version) || incomplete.contains(version)
             || orphanedKernels.contains(version);
         row.hasIncompat = incompatKernels.contains(version);
+        row.bootSelection = bootSelections.value(version);
         const QPair<QString, QString> prior = priorCandidates.value(version);
         row.priorCandidateVersion = prior.first;
         row.priorCandidatePkgs = prior.second;
@@ -40387,93 +40576,18 @@ void MainWindow::resizeKernelManagerRows()
 // The last column takes the remainder (the stretch-last section); the
 // horizontal scrollbar appears only when the floored sum exceeds the
 // viewport (the table scrolls inside its own viewport, never the page).
-// The re-entrancy guard + the two-pass scrollbar-toggle convergence mirror
-// applyDeviceColumnLayout (the Systems pattern).
+// The re-entrancy guard mirrors applyDeviceColumnLayout (the Systems
+// pattern); the shared distribution core + the two-pass scrollbar-toggle
+// convergence live in distributeTableColumnsProportionally (also used by
+// the additional-kernel candidates dialog — the identity floor 150 keeps
+// the version strings readable at the narrow end).
 void MainWindow::distributeKernelManagerColumns()
 {
     if (!m_kernelManagerTable || m_kernelColumnLayoutInProgress) {
         return;
     }
-    QHeaderView *header = m_kernelManagerTable->horizontalHeader();
-    const int columnCount = m_kernelManagerTable->columnCount();
-    if (!header || columnCount <= 0) {
-        return;
-    }
-    // The stretch-last mechanism never shrinks below the last section's
-    // sizeHint, which would fight the explicit content-proportional widths
-    // (its job is absorbed by the pass's remainder handling below).
-    if (header->stretchLastSection()) {
-        header->setStretchLastSection(false);
-    }
-
     m_kernelColumnLayoutInProgress = true;
-    // At most two passes: the first distributes for the current viewport; a
-    // second only runs when toggling the horizontal scrollbar changed the
-    // viewport width while the sections were being resized.
-    for (int pass = 0; pass < 2; ++pass) {
-        const int frameChrome = 2 * m_kernelManagerTable->frameWidth();
-        const int available = m_kernelManagerTable->viewport()->width() - frameChrome;
-        if (available <= 0) {
-            break;
-        }
-
-        // The natural (content-driven) width per column: the widest item
-        // sizeHint + padding, never below the minimum section size.
-        QVector<int> natural(columnCount, header->minimumSectionSize());
-        for (int column = 0; column < columnCount; ++column) {
-            int width = qMax(natural.at(column), header->sectionSizeHint(column));
-            for (int row = 0; row < m_kernelManagerTable->rowCount(); ++row) {
-                if (QTableWidgetItem *item = m_kernelManagerTable->item(row, column)) {
-                    width = qMax(width, item->sizeHint().width() + 14);
-                }
-            }
-            natural[column] = width;
-        }
-        // The Kernel identity column keeps its readability floor (the
-        // version strings must not collapse at the narrow end).
-        natural[0] = qMax(natural.at(0), 150);
-
-        int naturalSum = 0;
-        for (int width : natural) {
-            naturalSum += width;
-        }
-        if (naturalSum <= 0) {
-            break;
-        }
-
-        // Proportional distribution of the available width across the
-        // natural widths; every column keeps its floor.  The stretch-last
-        // mechanism is disabled while the pass owns the widths (it never
-        // shrinks below the last section's sizeHint, which would fight the
-        // explicit remainder); the pass itself keeps the last column at the
-        // remainder so the total fills the viewport exactly.  A floored sum
-        // exceeding the viewport scrolls inside the table's own viewport,
-        // never the page.
-        QVector<int> widths(columnCount, 0);
-        int used = 0;
-        for (int column = 0; column < columnCount - 1; ++column) {
-            widths[column] = qMax(header->minimumSectionSize(),
-                                  available * natural.at(column) / naturalSum);
-            used += widths.at(column);
-        }
-        widths[columnCount - 1] = used < available
-            ? available - used : header->minimumSectionSize();
-
-        bool changed = false;
-        for (int column = 0; column < columnCount; ++column) {
-            if (m_kernelManagerTable->columnWidth(column) != widths.at(column)) {
-                m_kernelManagerTable->setColumnWidth(column, widths.at(column));
-                changed = true;
-            }
-        }
-        if (changed) {
-            // The wrapped row heights follow the new column widths.
-            resizeWrappedTableRows(m_kernelManagerTable);
-        }
-        if (m_kernelManagerTable->viewport()->width() - frameChrome == available) {
-            break;
-        }
-    }
+    distributeTableColumnsProportionally(m_kernelManagerTable, 150);
     m_kernelColumnLayoutInProgress = false;
 }
 
@@ -40549,7 +40663,7 @@ void MainWindow::updateKernelManagerActions()
 
     if (selected == nullptr || selected->repoLatest) {
         arm(m_kernelInstallOlderButton, false, tr("Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility."));
-        arm(m_kernelBootIntoButton, false, tr("Select an installed older kernel."));
+        arm(m_kernelBootIntoButton, false, tr("Select an installed kernel."));
         arm(m_kernelHoldButton, false, tr("Select an installed kernel."));
         arm(m_kernelReleaseButton, false, tr("Select an installed kernel."));
         arm(m_kernelRemoveButton, false, tr("Select an installed kernel."));
@@ -40562,11 +40676,21 @@ void MainWindow::updateKernelManagerActions()
     // gating — the user's TUXEDO finding; the helper re-verifies).
     arm(m_kernelInstallOlderButton, selected->hasIncompat || !selected->priorCandidateVersion.isEmpty(),
         tr("No prior compatible kernel resolves in this scope's repositories for this kernel; the install-older action does not apply."));
-    // Boot into it: an older installed kernel while some kernel is
-    // incompatibility-blocked (the helper resolves the switch target).
-    arm(m_kernelBootIntoButton,
-        m_kernelManagerAnyIncompat && !selected->version.isEmpty() && !selected->hasIncompat,
-        tr("Boot into applies to an installed older kernel while an incompatible module build blocks a newer one."));
+    // Boot into it: ANY installed kernel whose next-boot default switch
+    // resolves (the helper's per-kernel boot-selection evidence — the round-N
+    // gating generalization, the user's TUXEDO finding; the round-72
+    // incompatibility-remedy switch stays the same write for the
+    // prior-candidate subset).  The disabled reason names the honest cause:
+    // the gate, the missing evidence, or the named machine reason (no
+    // resolved entry / no grubenv / the default is not the saved-entry mode /
+    // the missing editor).
+    if (!gateOk) {
+        arm(m_kernelBootIntoButton, false, kernelManagerGateReason());
+    } else if (selected->bootSelection == QStringLiteral("available")) {
+        arm(m_kernelBootIntoButton, true, QString());
+    } else {
+        arm(m_kernelBootIntoButton, false, kernelManagerBootSelectionUnavailableReason(selected->bootSelection));
+    }
     // Hold kernel: the backend carries a hold mechanism and this kernel's
     // packages are not all held.
     arm(m_kernelHoldButton, holdCapable && !selected->held,
@@ -40628,15 +40752,53 @@ void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &k
                     QStringLiteral("kernels"));
 }
 
+// The candidates dialog's reflow hook: the content-proportional column
+// distribution follows the table's viewport width (the dialog drag) one
+// turn after the resize, when the real viewport width exists (T3.1 — the
+// deferred-pass discipline).  The wrapped row heights follow the
+// re-distributed widths in the same pass; the single-shot re-arm (no
+// reschedule while a pass is pending) keeps the chain convergent.
+class TableViewportReflowFilter final : public QObject
+{
+public:
+    explicit TableViewportReflowFilter(QTableWidget *table, std::function<void()> reflow)
+        : QObject(table)
+        , m_table(table)
+        , m_reflow(std::move(reflow))
+    {
+        table->viewport()->installEventFilter(this);
+    }
+
+protected:
+    bool eventFilter(QObject *watched, QEvent *event) override
+    {
+        if (watched == m_table->viewport() && event->type() == QEvent::Resize
+            && !m_pending) {
+            m_pending = true;
+            QTimer::singleShot(0, this, [this] {
+                m_pending = false;
+                m_reflow();
+            });
+        }
+        return false;
+    }
+
+private:
+    QTableWidget *m_table;
+    std::function<void()> m_reflow;
+    bool m_pending = false;
+};
+
 // The additional-kernel candidate list (the user's finding — the kernel
 // manager had no way to LOAD additional kernels): one row per probed
 // candidate family (the vendor flavors + the honest mainline row) with the
 // exact package pair, the version and the honest availability state.  The
 // Install button is selection-scoped (the round-32 pattern) and arms only
 // for a candidate the evidence proves installable; the mainline row shows
-// its honest state (the isolated proof runs in the Kernel repair's menu —
-// the manual-only gate).  The dialog closes on Install (the guarded run
-// proceeds in the main window's progress channel).
+// its honest informational state (mainline builds are external downloads
+// the tool never fetches automatically — the load arm stays dormant).
+// The dialog closes on Install (the guarded run proceeds in the main
+// window's progress channel).
 void MainWindow::showKernelCandidatesDialog()
 {
     if (m_kernelManagerCandidates.isEmpty()) {
@@ -40708,6 +40870,15 @@ void MainWindow::showKernelCandidatesDialog()
         return status;
     };
 
+    // The content-proportional column pass reads each cell's sizeHint as its
+    // natural width; QTableWidgetItem carries no implicit size hint, so each
+    // cell publishes its unwrapped text width explicitly — the content the
+    // pass hands the wider share to (the long package pairs drive the
+    // Packages column; wrapping stays the narrow-end fallback).
+    const auto publishCellHint = [&table](QTableWidgetItem *item) {
+        item->setSizeHint(QSize(table->fontMetrics().horizontalAdvance(item->text()),
+                                table->fontMetrics().lineSpacing() + 8));
+    };
     for (const KernelManagerCandidate &candidate : m_kernelManagerCandidates) {
         const int row = table->rowCount();
         table->insertRow(row);
@@ -40724,28 +40895,52 @@ void MainWindow::showKernelCandidatesDialog()
                                       candidate.version == QStringLiteral("-")
                                           ? QStringLiteral("—") : candidate.version,
                                       stateText(candidate.status)));
+        publishCellHint(identity);
         table->setItem(row, 0, identity);
-        table->setItem(row, 1, readOnlyItem(candidate.pkgs == QStringLiteral("-")
-                                                ? QStringLiteral("—")
-                                                : candidate.pkgs));
-        table->setItem(row, 2, readOnlyItem(candidate.version == QStringLiteral("-")
-                                                ? QStringLiteral("—")
-                                                : candidate.version));
-        table->setItem(row, 3, readOnlyItem(stateText(candidate.status)));
+        QTableWidgetItem *pkgsItem = readOnlyItem(candidate.pkgs == QStringLiteral("-")
+                                                  ? QStringLiteral("—")
+                                                  : candidate.pkgs);
+        publishCellHint(pkgsItem);
+        table->setItem(row, 1, pkgsItem);
+        QTableWidgetItem *versionItem = readOnlyItem(candidate.version == QStringLiteral("-")
+                                                     ? QStringLiteral("—")
+                                                     : candidate.version);
+        publishCellHint(versionItem);
+        table->setItem(row, 2, versionItem);
+        QTableWidgetItem *statusItem = readOnlyItem(stateText(candidate.status));
+        publishCellHint(statusItem);
+        table->setItem(row, 3, statusItem);
     }
     table->setMinimumHeight(qMin(table->rowCount(), 5)
                             * (table->fontMetrics().lineSpacing() + 10));
     layout->addWidget(table, 1);
 
+    // The fixed historical opening width (the popup-geometry baseline §4(a):
+    // declared by the dialog's own resize, never derived from the floor) —
+    // wide enough that the content-proportional column pass below hands the
+    // Packages column its full natural share, so the long
+    // linux-image-…,linux-headers-… package pairs wrap far fewer lines by
+    // default than at the narrow end.  The 470 floor, the content hug and
+    // the minimum-size discipline stay.
+    dialog.resize(800, dialog.sizeHint().height());
+    // The content-proportional column pass (the Kernels-table distribution
+    // applied to the Family/Packages/Version/Status columns) follows the
+    // table's viewport width — the dialog drag — one turn after the resize,
+    // with the wrapped row heights re-measured in the same pass.
+    new TableViewportReflowFilter(table, [table] {
+        distributeTableColumnsProportionally(table);
+        resizeWrappedTableRows(table);
+    });
     // The rows' real column widths exist only once the dialog is laid out at
-    // its opening width, so the one-turn deferred pass re-measures the rows
-    // there and re-fits the dialog height to the full wrapped content — no
-    // candidate cell text is cut at the opening.  The
-    // ContentHuggingDialogFilter (the popup-geometry baseline) keeps the
-    // height hugging the re-wrapped rows when the user drags the dialog
-    // width.
+    // its opening width, so the one-turn deferred pass distributes the
+    // columns there, re-measures the rows and re-fits the dialog height to
+    // the full wrapped content — no candidate cell text is cut at the
+    // opening.  The ContentHuggingDialogFilter (the popup-geometry baseline)
+    // keeps the height hugging the re-wrapped rows when the user drags the
+    // dialog width.
     new ContentHuggingDialogFilter(&dialog, 470);
     QTimer::singleShot(0, &dialog, [&dialog, layout, table] {
+        distributeTableColumnsProportionally(table);
         resizeWrappedTableRows(table);
         layout->invalidate();
         layout->activate();
@@ -40771,7 +40966,7 @@ void MainWindow::showKernelCandidatesDialog()
         installButton->setEnabled(ok);
         if (!ok) {
             installButton->setToolTip(
-                tr("Select an installable additional kernel family (the mainline row rides the Kernel repair's isolated proof)."));
+                tr("Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically)."));
         }
     };
     updateInstall();
@@ -40920,6 +41115,10 @@ void MainWindow::updateRepairToolDetails()
         title = detectedModuleBuildSystemLabel();
         description = tr(
             "Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.").arg(detectedModuleBuildSystemLabel());
+        if (detectedModuleBuildSystemLabel() == QStringLiteral("DKMS")) {
+            appendDescriptionSentence(tr(
+                "A rebuild that still leaves broken or mismatched records offers guarded remedies: remove the stale broken records whose source directories are gone, or force-reinstall the mismatched modules and regenerate the initramfs."));
+        }
         buttonText = rebuildModuleActionText();
         iconName = QStringLiteral("applications-development");
         planText = tr("Full Repair plan: %1").arg(plan);

@@ -10,6 +10,14 @@ HELPER="$ROOT_DIR/scripts/boot-bitch-helper.sh"
 [[ -x "$HELPER" ]] || { echo "FAIL: helper is not executable" >&2; exit 1; }
 bash -n "$HELPER"
 
+# The persistent evidence cache (the cache-once layer) is DISABLED across
+# this contract (TTL 0 = the documented kill switch): the fixtures' stubbed
+# probes must fire deterministically on every call, never a served cached
+# verdict.  The cache dir points at a throwaway path so a root-run contract
+# never touches /var/cache either.
+export BOOT_BITCH_PERSISTENT_CACHE_DIR="${TMPDIR:-/tmp}/boot-bitch-contract-pcache.$$"
+export BOOT_BITCH_EVIDENCE_TTL_SECONDS=0
+
 # The graphical-login stage must discover the configured manager and support
 # common Debian-family managers without silently forcing SDDM.
 grep -q '^detect_display_manager()' "$HELPER"
@@ -2284,6 +2292,12 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     TARGET_ROOT="$ladder_root"
     STATE_ROOT="$ladder_root/state"
     RUNNING_HOST_MODE=0
+    # The cache-once layer is DISABLED in this fixture (TTL 0 = the
+    # documented kill switch; the cache dir is the fixture's own): the
+    # stubbed flows below must fire on every call, never a served cached
+    # verdict — the live vs cached split is what the ladder asserts.
+    export BOOT_BITCH_PERSISTENT_CACHE_DIR="$ladder_root/pcache"
+    export BOOT_BITCH_EVIDENCE_TTL_SECONDS=0
     isolated_apt_suite_flow() {
         case "$2" in
             trixie) printf 'plan-clean|lightdm=1.32.0-2 slick-greeter=2.0.3-2\n'; return 0 ;;

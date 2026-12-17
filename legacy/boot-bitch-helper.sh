@@ -3297,6 +3297,10 @@ cleanup_modern()
     for iso_registry in "${STATE_ROOT:-/run/boot-bitch}"/isolated-apt-plans.*.list; do
         [[ -f "$iso_registry" ]] && rm -f -- "$iso_registry" 2>/dev/null || true
     done
+    # The session-scoped served-notes file of the persistent evidence cache
+    # (the cache-once layer) dies with the process too — its age notes are
+    # only read by the diagnostic that wrote them.
+    rm -f -- "${STATE_ROOT:-/run/boot-bitch}"/persistent-evidence-served.$$ 2>/dev/null || true
 
     for (( idx=${#MOUNTS[@]}-1; idx>=0; --idx )); do
         mountpoint="${MOUNTS[$idx]}"
@@ -14636,13 +14640,31 @@ apt_availability_verdict()
 apt_kernel_candidate_cache()
 {
     journal_cancel_requested && return 1
-    local dir cache marker lists_dir file tmp
+    local dir cache marker lists_dir file tmp pf="" stored="" store_path="" old_path=""
     dir="$(evidence_cache_dir)" || return 1
     cache="$dir/apt-kernel-candidates.tsv"
     marker="$dir/.apt-kernel-candidates.fetched"
     lists_dir="$TARGET_ROOT/var/lib/apt/lists"
     [[ -d "$lists_dir" ]] || return 1
     [[ -e "$marker" && -f "$cache" ]] && { printf '%s\n' "$cache"; return 0; }
+    # Round N (the cache-once layer — the user's TUXEDO delay ruling): reuse
+    # the persistently stored index scan when the package-state evidence is
+    # unchanged and the TTL is fresh — the decompression scan (the expensive
+    # leg of the kernel repository evidence) runs once per evidence change,
+    # never per diagnostic.  The TSV is a pure function of the package lists
+    # + dpkg status, exactly the inputs the fingerprint covers; a miss
+    # rebuilds and re-stores.  Fail-open on every step.
+    pf="$(package_state_fingerprint 2>/dev/null || true)"
+    if [[ -n "$pf" && "$pf" != unavailable ]]; then
+        stored="$(persistent_evidence_get_marked kernel-repo "index-scan-tsv" "$pf" 2>/dev/null || true)"
+        if [[ -n "$stored" && -f "$stored" && -s "$stored" ]]; then
+            if cp -f -- "$stored" "$cache" 2>/dev/null; then
+                : > "$marker" 2>/dev/null || true
+                printf '%s\n' "$cache"
+                return 0
+            fi
+        fi
+    fi
     tmp="$cache.tmp.$$"
     {
         while IFS= read -r file; do
@@ -14684,6 +14706,26 @@ apt_kernel_candidate_cache()
     journal_cancel_requested && { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
     mv -f -- "$tmp" "$cache" 2>/dev/null || { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
     : > "$marker"
+    # Store the fresh scan for the next diagnostic (fail-open; the previous
+    # evidence generations are pruned to a bounded set).
+    if [[ -n "$pf" && "$pf" != unavailable ]]; then
+        dir="$(persistent_evidence_dir 2>/dev/null || true)"
+        if [[ -n "$dir" ]]; then
+            store_path="$(persistent_evidence_store_path "$dir" kernel-repo "index-scan-tsv" "$pf" 2>/dev/null || true)"
+            if [[ -n "$store_path" && "$store_path" != "$stored" ]]; then
+                if cp -f -- "$cache" "$store_path.tmp.$$" 2>/dev/null; then
+                    if mv -f -- "$store_path.tmp.$$" "$store_path" 2>/dev/null; then
+                        persistent_evidence_put kernel-repo "index-scan-tsv" "$pf" "$store_path"
+                        persistent_evidence_prune_store "$dir" kernel-repo 3
+                    else
+                        rm -f -- "$store_path.tmp.$$" 2>/dev/null || true
+                    fi
+                else
+                    rm -f -- "$store_path.tmp.$$" 2>/dev/null || true
+                fi
+            fi
+        fi
+    fi
     printf '%s\n' "$cache"
 }
 
@@ -15207,6 +15249,133 @@ kernel_repo_latest_installability()
         return 0
     fi
     printf 'undecidable\n'; return 0
+}
+
+# Round N (the cache-once layer — the user's TUXEDO delay ruling): the
+# DIAGNOSTIC-path wrappers for the kernel repository evidence.  The proven
+# verdicts are cached persistently (keyed by the scope + the package-state
+# fingerprint + the apt-style TTL); a cached verdict serves the subsequent
+# diagnostics, the served age is named honestly (kernel_repo_evidence_cache_notes),
+# and the install verbs keep re-verifying live at apply — they never consume
+# these wrappers.  Only the PROVEN verdicts are cached: `undecidable`/timeout
+# shapes are transient and re-probe.  Read-only.
+kernel_repo_latest_installability_cached()
+{
+    local v="$1" fp="" cached="" state=""
+    [[ -n "$v" ]] || { printf 'undecidable\n'; return 0; }
+    fp="$(package_state_fingerprint 2>/dev/null || true)"
+    if [[ -n "$fp" && "$fp" != unavailable ]]; then
+        cached="$(persistent_evidence_get_marked kernel-repo "installability:${TARGET_PACKAGE_MANAGER:-none}:$v" "$fp" 2>/dev/null || true)"
+        [[ -n "$cached" ]] && { printf '%s\n' "$cached"; return 0; }
+    fi
+    state="$(kernel_repo_latest_installability "$v" 2>/dev/null || true)"
+    case "$state" in
+        installable|not-installable:*)
+            [[ -n "$fp" && "$fp" != unavailable ]] \
+                && persistent_evidence_put kernel-repo "installability:${TARGET_PACKAGE_MANAGER:-none}:$v" "$fp" "$state"
+            ;;
+    esac
+    printf '%s\n' "$state"
+    return 0
+}
+
+# The diagnostic-path repository-latest derivation with the same cache-once
+# layer.  Only a RESOLVED version is cached (a probe failure returns empty
+# and re-probes next time — never cached).
+kernel_repo_latest_cached()
+{
+    local fp="" cached="" out=""
+    fp="$(package_state_fingerprint 2>/dev/null || true)"
+    if [[ -n "$fp" && "$fp" != unavailable ]]; then
+        cached="$(persistent_evidence_get_marked kernel-repo "repo-latest:${TARGET_PACKAGE_MANAGER:-none}" "$fp" 2>/dev/null || true)"
+        [[ -n "$cached" ]] && { printf '%s\n' "$cached"; return 0; }
+    fi
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        rpm)    out="$(rpm_kernel_repo_latest || true)" ;;
+        pacman) out="$(pacman_kernel_repo_latest || true)" ;;
+        apk)    out="$(apk_kernel_repo_latest || true)" ;;
+        *)      out="$(apt_kernel_repo_latest || true)" ;;
+    esac
+    if [[ -n "$out" && -n "$fp" && "$fp" != unavailable ]]; then
+        persistent_evidence_put kernel-repo "repo-latest:${TARGET_PACKAGE_MANAGER:-none}" "$fp" "$out"
+    fi
+    printf '%s\n' "$out"
+    return 0
+}
+
+# The diagnostic-path prior-compatible resolution with the same cache-once
+# layer (the value is the tab-joined "<version>\t<package-set>", stored as
+# "<version>|<package-set>" — the entry line is tab-separated).  The proven
+# ABSENCE ("absent") is cached too: it is the local scan's product, never a
+# transient failure.  The install verb keeps the live resolution.
+kernel_install_prior_resolved_cached()
+{
+    local kver="$1" fp="" cached="" out="" stored=""
+    [[ -n "$kver" ]] || return 1
+    fp="$(package_state_fingerprint 2>/dev/null || true)"
+    if [[ -n "$fp" && "$fp" != unavailable ]]; then
+        cached="$(persistent_evidence_get_marked kernel-repo "prior-candidate:${TARGET_PACKAGE_MANAGER:-none}:$kver" "$fp" 2>/dev/null || true)"
+        if [[ -n "$cached" ]]; then
+            [[ "$cached" == absent ]] && return 1
+            printf '%s\t%s\n' "${cached%%|*}" "${cached#*|}"
+            return 0
+        fi
+    fi
+    out="$(kernel_install_prior_resolved "$kver" 2>/dev/null || true)"
+    if [[ -n "$fp" && "$fp" != unavailable ]]; then
+        if [[ -n "$out" ]]; then
+            stored="$(printf '%s' "$out" | tr '\t' '|')"
+        else
+            stored="absent"
+        fi
+        persistent_evidence_put kernel-repo "prior-candidate:${TARGET_PACKAGE_MANAGER:-none}:$kver" "$fp" "$stored"
+    fi
+    [[ -n "$out" ]] || return 1
+    printf '%s\n' "$out"
+    return 0
+}
+
+# The honest age note for the repository-evidence legs that served from the
+# persistent cache this run: one line per served source, naming its oldest
+# served age.  Optional human evidence — an older GUI baseline simply shows
+# these lines in the section text (no parser consumes them).
+kernel_repo_evidence_cache_notes()
+{
+    local note_file="" line_ns="" line_key="" line_epoch="" _rest=""
+    local inst_oldest="" scan_oldest="" prior_oldest="" repo_oldest=""
+    note_file="$(persistent_evidence_served_notes_file 2>/dev/null || true)"
+    [[ -n "$note_file" && -f "$note_file" ]] || return 0
+    while IFS=$'\t' read -r line_ns line_key line_epoch _rest; do
+        [[ "$line_ns" == kernel-repo ]] || continue
+        [[ "$line_epoch" =~ ^[0-9]+$ ]] || continue
+        case "$line_key" in
+            installability:*)
+                if [[ -z "$inst_oldest" ]] || (( line_epoch < inst_oldest )); then
+                    inst_oldest="$line_epoch"
+                fi
+                ;;
+            index-scan-tsv)
+                scan_oldest="$line_epoch"
+                ;;
+            prior-candidate:*)
+                if [[ -z "$prior_oldest" ]] || (( line_epoch < prior_oldest )); then
+                    prior_oldest="$line_epoch"
+                fi
+                ;;
+            repo-latest:*)
+                repo_oldest="$line_epoch"
+                ;;
+        esac
+    done < "$note_file"
+    [[ -n "$scan_oldest" ]] \
+        && echo "Kernel repository evidence cache: package-index scan cached from $(persistent_evidence_age_words "$scan_oldest") ago (the install re-verifies at apply)."
+    [[ -n "$inst_oldest" ]] \
+        && echo "Kernel repository evidence cache: installability simulations cached from $(persistent_evidence_age_words "$inst_oldest") ago (the install re-verifies at apply)."
+    [[ -n "$repo_oldest" ]] \
+        && echo "Kernel repository evidence cache: repository-latest derivation cached from $(persistent_evidence_age_words "$repo_oldest") ago (the install re-verifies at apply)."
+    [[ -n "$prior_oldest" ]] \
+        && echo "Kernel repository evidence cache: prior-kernel resolution cached from $(persistent_evidence_age_words "$prior_oldest") ago (the install re-verifies at apply)."
+    return 0
 }
 
 # Simulate and safety-check a known package correction, then apply it.  label
@@ -19203,6 +19372,354 @@ dkms_status_incomplete_modules()
     printf '%s\n' "$result"
 }
 
+# The dkms-repair residue class (round-74/75 — the user's TUXEDO evidence, the
+# queued item): the incomplete post-repair status is CLASSIFIED into the two
+# actionable remedy classes.  The cleanup class is the BROKEN record whose
+# module source directory is provably GONE (/usr/src/<module>-<version>
+# absent in the selected scope — the old versions' residue the dkms database
+# keeps complaining about); a broken record with its source still present is
+# a genuinely broken build, NOT cleanup residue (its resolution stays the
+# kernel repair's per-kernel actions, never this cleanup).  The reinstall
+# class is the built-vs-installed differences record.  Prints one
+# "<class>TAB<module>/<version>TAB<kernel>" line per record (deduplicated;
+# the kernel is empty on the dkms 3.x bare line shape).  Read-only: parses
+# the already-captured transcript and stats the source directories.
+dkms_status_residue_classes()
+{
+    local output="$1" line mod modpart verpart kver joined=""
+    while IFS= read -r line; do
+        line="${line%$'\r'}"
+        [[ -n "$line" ]] || continue
+        mod="${line%%,*}"
+        mod="${mod%%:*}"
+        [[ "$mod" == */* ]] || continue
+        modpart="${mod%%/*}"
+        verpart="${mod#*/}"
+        if [[ "$line" == *": broken"* ]]; then
+            if [[ -d "$TARGET_ROOT/usr/src/$modpart-$verpart" ]]; then
+                [[ " $joined " == *" broken-source	$mod	"* ]] && continue
+                joined+=" broken-source	$mod	"
+                printf 'broken-source\t%s\t\n' "$mod"
+            else
+                [[ " $joined " == *" broken-missing	$mod	"* ]] && continue
+                joined+=" broken-missing	$mod	"
+                printf 'broken-missing\t%s\t\n' "$mod"
+            fi
+        elif [[ "$line" == *"Differences between built and installed modules"* ]] \
+            || [[ "$line" == *"Diff between built and installed module"* ]]; then
+            kver=""
+            if [[ "$line" == *,* ]]; then
+                # The dkms 2.x line carries the kernel in the second comma
+                # field: "<mod>/<ver>, <kver>, <arch>: installed (...)".
+                kver="${line#*,}"
+                kver="${kver# }"
+                kver="${kver%%,*}"
+            fi
+            if [[ -n "$kver" ]]; then
+                [[ " $joined " == *" differences	$mod	$kver "* ]] && continue
+                joined+=" differences	$mod	$kver "
+            else
+                [[ " $joined " == *" differences	$mod	"* ]] && continue
+                joined+=" differences	$mod	"
+            fi
+            printf 'differences\t%s\t%s\n' "$mod" "$kver"
+        fi
+    done <<<"$output"
+}
+
+# Resolve the kernel a differences record reinstalls for: the kernel from the
+# record's own status line (the dkms 2.x shape) > the running kernel on the
+# host (the kernel the host autoinstall builds against) > the target's
+# newest installed kernel (the kernel the target rebuild was pinned to).
+# Prints the kernel or nothing (fail closed — the reinstall cannot name a
+# kernel).  Read-only.
+dkms_residue_record_kernel()
+{
+    local from_line="$1"
+    if [[ -n "$from_line" ]]; then
+        printf '%s\n' "$from_line"
+        return 0
+    fi
+    if (( RUNNING_HOST_MODE == 1 )); then
+        uname -r
+        return 0
+    fi
+    dkms_target_kernel_version
+}
+
+# The residue remedies' terminal CONFIRM: the same 120 s y/Y/yes window and
+# the round-134 no-channel rule as the round-64 dkms_incompat_remedy_confirm,
+# with the action's own header (the residue remedies are DKMS database/module
+# changes, not package transactions).  Returns 0 to proceed, 1 to decline.
+dkms_residue_remedy_confirm()
+{
+    local prompt_text="$1"
+    shell_interactive_ready || return 0
+    prompt_text="CONFIRM DKMS MODULE CHANGE"$'\n'"$prompt_text"$'\n'
+    prompt_text+="Answer: type y or yes to proceed with this change; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to decline."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# The broken-entry cleanup remedy (round-74/75 — the residue class): remove
+# the stale broken DKMS records whose module source directories no longer
+# exist (the harmless database residue dkms keeps complaining about).  $1 =
+# the comma-joined "<module>/<version>" list.  One terminal CONFIRM names
+# the exact records; the guarded apply runs
+# `dkms remove <module>/<version> --all` per record; the read-back (a fresh
+# dkms status) must prove the records GONE from the status before the
+# changed verdict — a record that survives reports the honest incomplete
+# verdict naming it (the round-74 absence discipline: never a clean changed
+# on residue that is still there).  An empty list reports the honest
+# unchanged verdict (nothing is broken).  Exit 0 = the honest verdict is in
+# the transcript; exit 2 = declined (the caller reports the incomplete
+# verdict).
+dkms_residue_cleanup_broken_records()
+{
+    local records="$1" rec modpart verpart removed="" remaining="" line mod
+    [[ -n "$records" ]] || {
+        repair_change_status dkms "unchanged|$(reason dkms-no-broken-records)"
+        return 0
+    }
+    if ! dkms_residue_remedy_confirm "Remove the stale broken DKMS records: $records (their module source directories no longer exist — each 'dkms remove <module>/<version> --all' deletes only the DKMS database residue; no installed kernel module files are removed)."; then
+        msg_log dkms-broken-records-declined "$records"
+        return 2
+    fi
+    msg_log dkms-broken-records-cleanup "$records"
+    # The pre-apply change evidence (the round-195 rule): a cancel or failure
+    # mid-apply must still carry the dkms change in the transcript.
+    repair_change_status_force dkms changed
+    for rec in ${records//,/ }; do
+        [[ -n "$rec" && "$rec" == */* ]] || continue
+        modpart="${rec%%/*}"
+        verpart="${rec#*/}"
+        run_chroot_try_display "$(msg remove-stale-dkms-record "$rec")" \
+            dkms remove "$modpart/$verpart" --all
+        if (( CHROOT_TRY_RC != 0 )); then
+            # dkms may exit nonzero when the record was already gone (a
+            # concurrent removal); the read-back below is the decisive
+            # evidence — never a blind fail on the exit code alone.
+            msg_log dkms-remove-record-rc "$rec" "$CHROOT_TRY_RC"
+        else
+            msg_log dkms-broken-record-removed "$rec"
+        fi
+        removed="${removed:+$removed, }$rec"
+    done
+    # The read-back verification: the records GONE from the fresh status.
+    run_chroot_try "$(msg post-remedy-dkms-status)" dkms status
+    for rec in ${records//,/ }; do
+        [[ -n "$rec" && "$rec" == */* ]] || continue
+        while IFS= read -r line; do
+            line="${line%$'\r'}"
+            mod="${line%%,*}"
+            mod="${mod%%:*}"
+            if [[ "$mod" == "$rec" ]]; then
+                case ", $remaining, " in
+                    *", $rec, "*) ;;
+                    *) remaining="${remaining:+$remaining, }$rec" ;;
+                esac
+            fi
+        done <<<"${CHROOT_TRY_OUTPUT:-}"
+    done
+    if [[ -n "$remaining" ]]; then
+        # A record that survived the removal fails closed: the honest
+        # incomplete verdict names it (never a clean changed on residue).
+        msg_log dkms-residue-remaining "$remaining"
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$remaining")"
+        return 0
+    fi
+    repair_change_status dkms "changed|$(reason dkms-broken-records-removed "${removed:-$records}")"
+    return 0
+}
+
+# The forced-reinstall remedy (round-74/75 — the residue class): the
+# built-vs-installed differences records — the build tree exists but the
+# installed modules differ from the build (the stale install).  $1 = the
+# space-separated "<module>/<version>|<kernel>" pair list.  One terminal
+# CONFIRM names the module(s) + the kernel(s) + the initramfs regeneration;
+# the guarded apply runs `dkms install <module>/<version> -k <kernel>
+# --force` per record and then the full guarded initramfs regeneration (the
+# input-include precedent — the modules must land in the boot images); the
+# read-back (a fresh dkms status) must prove the records no longer report
+# differences before the changed verdict — a record that still differs
+# reports the honest incomplete verdict naming it.  Exit 0 = the honest
+# verdict is in the transcript; exit 2 = declined.
+dkms_residue_force_reinstall()
+{
+    local pairs="$1" pair rec kver modpart verpart remaining="" first=""
+    [[ -n "$pairs" ]] || {
+        repair_change_status dkms "unchanged|$(reason dkms-no-broken-records)"
+        return 0
+    }
+    for pair in $pairs; do
+        rec="${pair%%|*}"
+        kver="${pair#*|}"
+        [[ -n "$rec" && "$rec" == */* && -n "$kver" && "$kver" != "$pair" ]] || continue
+        first="${first:+$first, }$rec (kernel $kver)"
+    done
+    if [[ -z "$first" ]]; then
+        # The defensive gate: every pair was malformed (unreachable through
+        # the menu, which builds the pairs) — report the honest unchanged
+        # verdict instead of a blind apply.
+        repair_change_status dkms "unchanged|$(reason dkms-no-broken-records)"
+        return 0
+    fi
+    if ! dkms_residue_remedy_confirm "Force-reinstall the DKMS module(s) whose built and installed files differ: $first — each 'dkms install <module>/<version> -k <kernel> --force' reinstalls the built modules over the installed set, then the initramfs images are regenerated."; then
+        msg_log dkms-forced-reinstall-declined "$first"
+        return 2
+    fi
+    # The pre-apply change evidence (the round-195 rule).
+    repair_change_status_force dkms changed
+    for pair in $pairs; do
+        rec="${pair%%|*}"
+        kver="${pair#*|}"
+        [[ -n "$rec" && "$rec" == */* && -n "$kver" && "$kver" != "$pair" ]] || continue
+        modpart="${rec%%/*}"
+        verpart="${rec#*/}"
+        msg_log dkms-forced-reinstall "$rec" "$kver"
+        run_chroot_try_display "$(msg force-reinstall-dkms-module "$rec" "$kver")" \
+            dkms install "$modpart/$verpart" -k "$kver" --force
+        (( CHROOT_TRY_RC == 0 )) \
+            || fail "dkms install $modpart/$verpart -k $kver --force failed after the confirmation."
+    done
+    # The modules must land in the boot images: the full guarded initramfs
+    # regeneration (its own initramfs-key change status rides the same
+    # transcript — the input-include precedent).
+    adaptive_initramfs_repair
+    # The read-back: the fresh status must no longer report the differences.
+    run_chroot_try "$(msg post-remedy-dkms-status)" dkms status
+    remaining=""
+    for pair in $pairs; do
+        rec="${pair%%|*}"
+        kver="${pair#*|}"
+        [[ -n "$rec" && "$rec" == */* && -n "$kver" && "$kver" != "$pair" ]] || continue
+        case ", $(dkms_status_incomplete_modules "${CHROOT_TRY_OUTPUT:-}" 2>/dev/null || true), " in
+            *", $rec, "*) remaining="${remaining:+$remaining, }$rec" ;;
+        esac
+    done
+    if [[ -n "$remaining" ]]; then
+        # The record still differs: fails closed with the honest incomplete
+        # verdict naming it (never a clean changed on a mismatched module).
+        msg_log dkms-residue-remaining "$remaining"
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$remaining")"
+        return 0
+    fi
+    msg_log dkms-forced-reinstall-outcome "$first"
+    repair_change_status dkms "changed|$(reason dkms-forced-reinstall-applied "$first")"
+    return 0
+}
+
+# The residue resolution (round-74/75 — the residue class): the incomplete
+# post-repair dkms status is CLASSIFIED (dkms_status_residue_classes) and the
+# interactive menu offers exactly the applicable remedies — the cleanup for
+# the broken records whose source directories are provably gone, the forced
+# reinstall for the built-vs-installed differences records.  A broken record
+# with its source still present is NOT cleanup residue: it stays in the
+# honest incomplete verdict with the kernel-repair direction.  Every
+# terminal (0-keep, a decline, a failed apply, an invalid answer) reports
+# the honest dkms-key verdict; the remedies run in the contained subshell
+# (the failure-resolution pattern) and their changed verdicts ride the
+# transcript.  $1 = the post-repair status transcript, $2 = the incomplete
+# module list (the per-record kernels resolve from the status lines / the
+# target's newest installed kernel).
+dkms_repair_residue_resolution()
+{
+    local output="$1" incomplete="$2"
+    local entry class broken_missing="" broken_source="" diff_unresolved=""
+    local diff_display="" reinstall_pairs="" rec kver mod
+    while IFS= read -r entry; do
+        [[ -n "$entry" ]] || continue
+        class="${entry%%$'\t'*}"
+        rec="${entry#*$'\t'}"
+        mod="${rec%%$'\t'*}"
+        kver="${rec#*$'\t'}"
+        case "$class" in
+            broken-missing)
+                broken_missing="${broken_missing:+$broken_missing, }$mod"
+                ;;
+            broken-source)
+                broken_source="${broken_source:+$broken_source, }$mod"
+                ;;
+            differences)
+                kver="$(dkms_residue_record_kernel "$kver" 2>/dev/null || true)"
+                if [[ -n "$kver" ]]; then
+                    diff_display="${diff_display:+$diff_display, }$mod (kernel $kver)"
+                    reinstall_pairs="${reinstall_pairs:+$reinstall_pairs }$mod|$kver"
+                else
+                    diff_unresolved="${diff_unresolved:+$diff_unresolved, }$mod"
+                fi
+                ;;
+        esac
+    done < <(dkms_status_residue_classes "$output" 2>/dev/null || true)
+    if [[ -z "$broken_missing" && -z "$reinstall_pairs" ]]; then
+        # Nothing actionable: the honest incomplete verdict (the broken
+        # records with sources still present stay named; the kernel-repair
+        # direction covers them).
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        return 0
+    fi
+    local menu="" n=1 cleanup_opt="" reinstall_opt=""
+    menu="The DKMS rebuild left module records it could not resolve:"$'\n'
+    menu+="  $incomplete"$'\n'
+    if [[ -n "$broken_source" ]]; then
+        menu+="The broken module(s) $broken_source still carry their module source directories — the build itself failed there; the Kernel repair's per-kernel actions resolve that class."$'\n'
+    fi
+    if [[ -n "$diff_unresolved" ]]; then
+        menu+="The differences record(s) $diff_unresolved name no kernel; the forced reinstall cannot target them."$'\n'
+    fi
+    menu+="Choose the resolution:"$'\n'
+    if [[ -n "$broken_missing" ]]; then
+        cleanup_opt="$n"
+        menu+="$n) Remove the stale broken DKMS records: $broken_missing (their module source directories no longer exist)"$'\n'
+        n=$((n + 1))
+    fi
+    if [[ -n "$reinstall_pairs" ]]; then
+        reinstall_opt="$n"
+        menu+="$n) Force-reinstall the module(s) whose built and installed files differ: $diff_display — the initramfs images are regenerated afterwards"$'\n'
+        n=$((n + 1))
+    fi
+    menu+="0) Keep the incomplete state (report it)"
+    if ! helper_menu_prompt "$menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU \
+        || [[ -z "$HELPER_MENU_ANSWER" ]]; then
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        return 0
+    fi
+    local answer="$HELPER_MENU_ANSWER" remedy_rc=0
+    if [[ "$answer" == "0" ]]; then
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        return 0
+    fi
+    # The remedy runs in a contained subshell (the failure-resolution
+    # pattern): a fail inside it is reported in the transcript, the session
+    # does not die, and the cross-subshell change evidence rides the
+    # per-session status history file.
+    [[ -n "${SESSION_DIR:-}" && -d "${SESSION_DIR:-}" ]] \
+        && : > "$SESSION_DIR/repair-status-history" 2>/dev/null || true
+    if [[ -n "$cleanup_opt" && "$answer" == "$cleanup_opt" ]]; then
+        ( dkms_residue_cleanup_broken_records "$broken_missing" ) || remedy_rc=$?
+    elif [[ -n "$reinstall_opt" && "$answer" == "$reinstall_opt" ]]; then
+        ( dkms_residue_force_reinstall "$reinstall_pairs" ) || remedy_rc=$?
+    else
+        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        return 0
+    fi
+    if (( remedy_rc == 0 )) \
+        && grep -q '^changed' "$SESSION_DIR/repair-status-history" 2>/dev/null; then
+        # The remedy's own honest verdict rides the transcript.
+        return 0
+    fi
+    # A decline (rc 2) or a failed apply (rc 1, the ERROR line is already in
+    # the transcript): the honest incomplete verdict — the rebuild's changes
+    # stand and the residue stays named.
+    repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+    return 0
+}
+
 adaptive_dkms_repair_backend()
 {
     local target_kver=""
@@ -19256,7 +19773,16 @@ adaptive_dkms_repair_backend()
     incomplete="$(dkms_status_incomplete_modules "${CHROOT_TRY_OUTPUT:-}" 2>/dev/null || true)"
     if [[ -n "$incomplete" ]]; then
         msg_log dkms-incomplete-verdict "$incomplete"
-        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        # Round 74/75 (the residue class): with an interactive channel the
+        # incomplete verdict RESOLVES through the remedy menu (the broken-
+        # entry cleanup + the forced reinstall); without the channel the
+        # honest incomplete verdict stays byte-identical (the contract pins
+        # it).
+        if shell_interactive_ready; then
+            dkms_repair_residue_resolution "${CHROOT_TRY_OUTPUT:-}" "$incomplete"
+        else
+            repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+        fi
         return 0
     fi
     msg_log dkms-pass
@@ -22361,8 +22887,282 @@ isolated_apt_chroot_path()
     fi
 }
 
-# The hash fingerprint over the scope's apt configuration sources (the
-# discriminating check: the isolated flow must leave them byte-identical).
+# ---------------------------------------------------------------------------
+# The persistent cross-session evidence cache (the cache-once layer — the
+# user's 2026-12-17 TUXEDO delay ruling).  A read-only diagnostic must never
+# repeat a proven expensive scan on every run: the isolated Debian-suite
+# index fetches, the package-index decompressions and the installability
+# simulations cache their PROVEN verdicts under /var/cache/boot-bitch, keyed
+# by the scope's stable identity + the evidence fingerprint (the apt
+# configuration + the package state the scan derives from) + an apt-style
+# TTL.  A cached verdict serves the subsequent diagnostics WITH the honest
+# age note (the served-notes file below), and every apply path keeps its
+# live re-verification — the cache never gates a mutation.  Only proven
+# verdicts are cached; probe failures/timeouts are transient and re-probe.
+# Everything fails open: an unwritable cache degrades to the live scan,
+# never a failure.
+# ---------------------------------------------------------------------------
+
+BOOT_BITCH_PERSISTENT_CACHE_DIR="${BOOT_BITCH_PERSISTENT_CACHE_DIR:-/var/cache/boot-bitch}"
+BOOT_BITCH_EVIDENCE_TTL_SECONDS="${BOOT_BITCH_EVIDENCE_TTL_SECONDS:-86400}"
+
+persistent_evidence_scope_tag()
+{
+    # The STABLE per-scope identity: the session TARGET_ROOT path changes
+    # every run (the target mount lives under the session dir), so the cache
+    # key uses the scope's own root identity — "host" for the running host,
+    # the target root's filesystem UUID (PARTUUID fallback, device-name
+    # fallback) for a repair target — hashed into a safe filename token.
+    local tag=""
+    if (( RUNNING_HOST_MODE == 1 )); then
+        tag="host"
+    else
+        tag="$(blkid -s UUID -o value "${ROOT_CANONICAL:-}" 2>/dev/null | head -n1 || true)"
+        [[ -n "$tag" ]] || tag="$(blkid -s PARTUUID -o value "${ROOT_CANONICAL:-}" 2>/dev/null | head -n1 || true)"
+        [[ -n "$tag" ]] || tag="dev-${ROOT_CANONICAL:-unknown}"
+        tag="target-$tag"
+    fi
+    if command -v md5sum >/dev/null 2>&1; then
+        printf '%s' "$tag" | md5sum | awk '{print $1}'
+    else
+        printf '%s' "$tag" | cksum | awk '{print $1}'
+    fi
+}
+
+persistent_evidence_dir()
+{
+    local dir="$BOOT_BITCH_PERSISTENT_CACHE_DIR"
+    [[ -d "$dir" ]] || mkdir -p -- "$dir" 2>/dev/null || return 1
+    chmod 700 -- "$dir" 2>/dev/null || true
+    printf '%s\n' "$dir"
+}
+
+persistent_evidence_file()
+{
+    local dir="$1" ns="$2"
+    printf '%s\n' "$dir/$ns.$(persistent_evidence_scope_tag).tsv"
+}
+
+persistent_evidence_served_notes_file()
+{
+    printf '%s\n' "${STATE_ROOT:-/run/boot-bitch}/persistent-evidence-served.$$"
+}
+
+persistent_evidence_age_words()
+{
+    # The honest human age for one epoch second ("3 hour(s)" …).  A
+    # non-numeric/absent epoch prints "an unknown time".
+    local epoch="$1" now="" age=""
+    [[ "$epoch" =~ ^[0-9]+$ ]] || { printf 'an unknown time'; return 0; }
+    now="$(date +%s 2>/dev/null || true)"
+    [[ "$now" =~ ^[0-9]+$ ]] || { printf 'an unknown time'; return 0; }
+    age=$(( now - epoch ))
+    (( age < 0 )) && age=0
+    if (( age < 60 )); then
+        printf '%s second(s)' "$age"
+    elif (( age < 3600 )); then
+        printf '%s minute(s)' "$(( age / 60 ))"
+    elif (( age < 86400 )); then
+        printf '%s hour(s)' "$(( age / 3600 ))"
+    else
+        printf '%s day(s)' "$(( age / 86400 ))"
+    fi
+}
+
+persistent_evidence_get()
+{
+    # Prints the cached VALUE when a fresh entry matches the key AND the
+    # evidence fingerprint (TTL = BOOT_BITCH_EVIDENCE_TTL_SECONDS); prints
+    # nothing and returns 1 otherwise.  Read-only; a broken/unreadable cache
+    # is a miss.
+    local ns="$1" key="$2" fp="$3" ttl="${4:-$BOOT_BITCH_EVIDENCE_TTL_SECONDS}"
+    local dir="" file="" line_key="" line_epoch="" line_fp="" line_val="" now=""
+    [[ -n "$fp" && "$fp" != unavailable ]] || return 1
+    [[ "$ttl" =~ ^[0-9]+$ ]] || return 1
+    # TTL 0 is the documented kill switch (the fixtures disable the cache
+    # reads so their stubbed flows fire deterministically on every call).
+    (( ttl > 0 )) || return 1
+    dir="$(persistent_evidence_dir 2>/dev/null || true)"
+    [[ -n "$dir" ]] || return 1
+    file="$(persistent_evidence_file "$dir" "$ns")"
+    [[ -f "$file" ]] || return 1
+    now="$(date +%s 2>/dev/null || true)"
+    [[ "$now" =~ ^[0-9]+$ ]] || return 1
+    while IFS=$'\t' read -r line_key line_epoch line_fp line_val; do
+        [[ "$line_key" == "$key" && "$line_fp" == "$fp" ]] || continue
+        [[ "$line_epoch" =~ ^[0-9]+$ ]] || continue
+        (( line_epoch <= now )) || continue
+        (( now - line_epoch <= ttl )) || continue
+        printf '%s\n' "$line_val"
+        return 0
+    done < "$file"
+    return 1
+}
+
+persistent_evidence_get_marked()
+{
+    # The served-marker variant: identical to persistent_evidence_get, and a
+    # hit additionally records "<ns>\t<key>\t<epoch>" in the session-scoped
+    # served-notes file so the DIAGNOSTIC can name the cache age honestly
+    # (the probes run in command-substitution subshells — the file bridges
+    # them).  Fail-open on every write.
+    local ns="$1" key="$2" fp="$3" ttl="${4:-$BOOT_BITCH_EVIDENCE_TTL_SECONDS}"
+    local dir="" file="" line_key="" line_epoch="" line_fp="" line_val="" now="" notes=""
+    [[ -n "$fp" && "$fp" != unavailable ]] || return 1
+    [[ "$ttl" =~ ^[0-9]+$ ]] || return 1
+    # TTL 0 is the documented kill switch (the fixtures disable the cache
+    # reads so their stubbed flows fire deterministically on every call).
+    (( ttl > 0 )) || return 1
+    dir="$(persistent_evidence_dir 2>/dev/null || true)"
+    [[ -n "$dir" ]] || return 1
+    file="$(persistent_evidence_file "$dir" "$ns")"
+    [[ -f "$file" ]] || return 1
+    now="$(date +%s 2>/dev/null || true)"
+    [[ "$now" =~ ^[0-9]+$ ]] || return 1
+    while IFS=$'\t' read -r line_key line_epoch line_fp line_val; do
+        [[ "$line_key" == "$key" && "$line_fp" == "$fp" ]] || continue
+        [[ "$line_epoch" =~ ^[0-9]+$ ]] || continue
+        (( line_epoch <= now )) || continue
+        (( now - line_epoch <= ttl )) || continue
+        notes="$(persistent_evidence_served_notes_file)"
+        printf '%s\t%s\t%s\n' "$ns" "$key" "$line_epoch" >> "$notes" 2>/dev/null || true
+        printf '%s\n' "$line_val"
+        return 0
+    done < "$file"
+    return 1
+}
+
+persistent_evidence_put()
+{
+    # Stores (or refreshes) one cached verdict atomically (tmp + mv).  The
+    # entry line is "<key>\t<epoch>\t<fingerprint>\t<value>" — the VALUE must
+    # be single-line (tabs/newlines are coerced to spaces here).  The file is
+    # capped at the 400 newest entries.  Never fails the caller: an
+    # unwritable cache degrades to the live scan.
+    local ns="$1" key="$2" fp="$3" value="$4"
+    local dir="" file="" tmp="" now="" kept=0 line_key="" line_epoch="" line_fp="" line_val=""
+    [[ -n "$fp" && "$fp" != unavailable && -n "$key" ]] || return 1
+    value="$(printf '%s' "$value" | tr '\t\n' '  ')"
+    dir="$(persistent_evidence_dir 2>/dev/null || true)"
+    [[ -n "$dir" ]] || return 1
+    file="$(persistent_evidence_file "$dir" "$ns")"
+    tmp="$file.tmp.$$"
+    now="$(date +%s 2>/dev/null || true)"
+    [[ "$now" =~ ^[0-9]+$ ]] || return 1
+    {
+        if [[ -f "$file" ]]; then
+            while IFS=$'\t' read -r line_key line_epoch line_fp line_val; do
+                [[ "$line_key" == "$key" ]] && continue
+                kept=$(( kept + 1 ))
+                (( kept <= 399 )) || continue
+                printf '%s\t%s\t%s\t%s\n' "$line_key" "$line_epoch" "$line_fp" "$line_val"
+            done < "$file"
+        fi
+        printf '%s\t%s\t%s\t%s\n' "$key" "$now" "$fp" "$value"
+    } > "$tmp" 2>/dev/null || { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
+    mv -f -- "$tmp" "$file" 2>/dev/null || { rm -f -- "$tmp" 2>/dev/null || true; return 1; }
+    chmod 600 -- "$file" 2>/dev/null || true
+    return 0
+}
+
+# The stored multi-line FILE for one namespace + key (the index-scan TSV
+# class of payload, kept next to the meta entries).  The key is hashed so the
+# filename is never attacker-shaped, and the caller passes the CURRENT
+# evidence fingerprint so a fingerprint change writes a NEW file (the old
+# generations are pruned by persistent_evidence_prune_store).
+persistent_evidence_store_path()
+{
+    local dir="$1" ns="$2" key="$3" fp="$4" hash=""
+    [[ -n "$dir" && -n "$fp" && "$fp" != unavailable ]] || return 1
+    if command -v md5sum >/dev/null 2>&1; then
+        hash="$(printf '%s' "$key" | md5sum | awk '{print $1}')"
+    else
+        hash="$(printf '%s' "$key" | cksum | awk '{print $1}')"
+    fi
+    printf '%s\n' "$dir/$ns.$(persistent_evidence_scope_tag).$hash.${fp:0:16}.bin"
+}
+
+# Keep only the newest <keep> stored files of one namespace + scope (the
+# current plus a couple of previous evidence generations); the rest are
+# removed.  Best-effort — never fails the caller.
+persistent_evidence_prune_store()
+{
+    local dir="$1" ns="$2" keep="${3:-3}" count=0 f=""
+    [[ -n "$dir" && -d "$dir" ]] || return 0
+    while IFS= read -r f; do
+        [[ -n "$f" ]] || continue
+        count=$(( count + 1 ))
+        (( count > keep )) && rm -f -- "$f" 2>/dev/null || true
+    done < <(find "$dir" -maxdepth 1 -type f -name "$ns.$(persistent_evidence_scope_tag).*.bin" -printf '%T@ %p\n' 2>/dev/null | LC_ALL=C sort -rn | awk '{ $1=""; sub(/^ /, ""); print }' || true)
+    return 0
+}
+
+# The hash fingerprint over the scope's package STATE — the changed-evidence
+# signal for the repository-evidence cache: the installed-package database
+# plus the package indexes / repository caches the cached scans and
+# simulations derive from, per backend.  A change (a package transaction, an
+# apt metadata refresh, a scope switch) invalidates the cached verdicts; the
+# TTL is the extra freshness backstop.  Prints a hash, or `unavailable` when
+# the state cannot be fingerprinted (the cache then fails open — never a
+# guess).
+package_state_fingerprint()
+{
+    local content="" f=""
+    [[ -n "${TARGET_ROOT:-}" ]] || { printf 'unavailable\n'; return 0; }
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            content="$(find "$TARGET_ROOT/var/lib/apt/lists" -maxdepth 1 -type f \( -name '*_Packages*' -o -name '*_Release*' \) -printf '%f %T@ %s\n' 2>/dev/null | LC_ALL=C sort || true)"
+            if [[ -n "$content" ]]; then
+                content+=$'\n'"dpkg-status $(find "$TARGET_ROOT/var/lib/dpkg/status" -maxdepth 0 -printf '%T@ %s\n' 2>/dev/null || true)"
+            fi
+            ;;
+        rpm)
+            content="$(find "$TARGET_ROOT/var/lib/rpm" -maxdepth 1 -type f -name 'rpmdb.sqlite*' -printf '%f %T@ %s\n' 2>/dev/null | LC_ALL=C sort || true)"
+            content+=$'\n'"$(find "$TARGET_ROOT/var/cache/dnf" "$TARGET_ROOT/var/cache/libdnf5" -maxdepth 3 -printf '%P %T@ %s\n' 2>/dev/null | LC_ALL=C sort | tail -n 60 || true)"
+            ;;
+        pacman)
+            content="$(find "$TARGET_ROOT/var/lib/pacman/sync" -maxdepth 1 -type f -printf '%f %T@ %s\n' 2>/dev/null | LC_ALL=C sort || true)"
+            content+=$'\n'"$(find "$TARGET_ROOT/var/lib/pacman/local" -mindepth 1 -maxdepth 1 -printf '%f %T@\n' 2>/dev/null | LC_ALL=C sort | tail -n 200 || true)"
+            ;;
+        apk)
+            content="$(find "$TARGET_ROOT/etc/apk" -maxdepth 1 -type f \( -name 'repositories' -o -name 'world' \) -printf '%f %T@ %s\n' 2>/dev/null | LC_ALL=C sort || true)"
+            content+=$'\n'"$(find "$TARGET_ROOT/lib/apk/db" -maxdepth 1 -type f -name 'installed' -printf '%f %T@ %s\n' 2>/dev/null || true)"
+            ;;
+        *)
+            printf 'unavailable\n'
+            return 0
+            ;;
+    esac
+    [[ -n "$content" ]] || { printf 'unavailable\n'; return 0; }
+    if command -v sha256sum >/dev/null 2>&1; then
+        printf '%s' "$content" | sha256sum | awk '{print $1}'
+    elif command -v md5sum >/dev/null 2>&1; then
+        printf '%s' "$content" | md5sum | awk '{print $1}'
+    else
+        printf 'unavailable\n'
+    fi
+    return 0
+}
+
+# The combined fingerprint for the isolated Debian-suite verdict cache: the
+# apt CONFIGURATION (the sources/preferences the scan's isolation guards) and
+# the package STATE (the installed versions the dependency simulation
+# resolves against) — either change invalidates the cached plan.
+display_manager_suite_cache_fingerprint()
+{
+    local cfg="" pkg=""
+    cfg="$(apt_config_fingerprint 2>/dev/null || true)"
+    pkg="$(package_state_fingerprint 2>/dev/null || true)"
+    [[ -n "$cfg" && "$cfg" != unavailable && -n "$pkg" && "$pkg" != unavailable ]] \
+        || { printf 'unavailable\n'; return 0; }
+    if command -v sha256sum >/dev/null 2>&1; then
+        printf '%s %s' "$cfg" "$pkg" | sha256sum | awk '{print $1}'
+    else
+        printf '%s %s' "$cfg" "$pkg" | md5sum | awk '{print $1}'
+    fi
+}
+
+
 # sha256sum first (every modern target), md5sum as the legacy-safe fallback;
 # with neither the fingerprint is unavailable and the flow refuses.
 apt_config_fingerprint()
@@ -22650,21 +23450,57 @@ isolated_apt_suite_flow()
 display_manager_isolated_suite_verdict()
 {
     local pkg="$1" configured="$2" suite="" plan_out="" plan="" detail="" scan_failed=""
+    local fp="" cached=""
+    # Round N (the cache-once layer — the user's TUXEDO delay finding): the
+    # proven ladder verdicts are cached persistently (keyed by the apt config
+    # + package state + the TTL), so the suite scans do NOT re-fetch the
+    # Debian indexes on every diagnostic — a cached clean plan re-publishes
+    # its session plan-cache line so the walk-through's CONFIRM data stays
+    # complete, and the served age is named honestly in the human section.
+    # Probe failures are never cached (transient), and the apply paths keep
+    # their live re-verification.
+    fp="$(display_manager_suite_cache_fingerprint 2>/dev/null || true)"
     for suite in trixie sid; do
+        if [[ -n "$fp" && "$fp" != unavailable ]]; then
+            cached="$(persistent_evidence_get_marked isoapt-suite "$suite:$pkg" "$fp" 2>/dev/null || true)"
+            if [[ -n "$cached" ]]; then
+                case "$cached" in
+                    clean\|*)
+                        plan="${cached#clean|}"
+                        printf '%s\n' "$pkg=$suite:$plan" >> "$(display_manager_plan_cache_file)" 2>/dev/null || true
+                        printf 'available in Debian %s (isolated)\n' "$suite"
+                        return 0
+                        ;;
+                    absent)
+                        continue
+                        ;;
+                    conflict\|*)
+                        printf 'available in Debian %s (isolated; dependency plan not clean: %s)\n' "$suite" "${cached#conflict|}"
+                        return 0
+                        ;;
+                esac
+            fi
+        fi
         plan_out="$(isolated_apt_suite_flow plan "$suite" "$pkg" 2>/dev/null || true)"
         [[ -n "$plan_out" ]] || plan_out="plan-probe-failed|the isolated scan produced no verdict"
         case "$plan_out" in
             plan-clean\|*)
                 plan="${plan_out#plan-clean|}"
                 printf '%s\n' "$pkg=$suite:$plan" >> "$(display_manager_plan_cache_file)" 2>/dev/null || true
+                [[ -n "$fp" && "$fp" != unavailable ]] \
+                    && persistent_evidence_put isoapt-suite "$suite:$pkg" "$fp" "clean|$plan"
                 printf 'available in Debian %s (isolated)\n' "$suite"
                 return 0
                 ;;
             plan-absent\|*)
+                [[ -n "$fp" && "$fp" != unavailable ]] \
+                    && persistent_evidence_put isoapt-suite "$suite:$pkg" "$fp" "absent"
                 continue
                 ;;
             plan-conflict\|*)
                 detail="${plan_out#plan-conflict|}"
+                [[ -n "$fp" && "$fp" != unavailable ]] \
+                    && persistent_evidence_put isoapt-suite "$suite:$pkg" "$fp" "conflict|$detail"
                 printf 'available in Debian %s (isolated; dependency plan not clean: %s)\n' "$suite" "$detail"
                 return 0
                 ;;
@@ -22685,6 +23521,35 @@ display_manager_isolated_suite_verdict()
     else
         printf 'probe-unavailable (the configured-repository probe failed and the isolated Debian-suite scans found no proven source)\n'
     fi
+    return 0
+}
+
+# The honest cache-age note for the human availability section: prints
+# " — isolated-suite scan cached from <age> (re-verified at install time)"
+# when this package's suite verdict was served from the persistent cache
+# this run; prints nothing for a live scan.  The served-marker file is
+# written by persistent_evidence_get_marked inside the probe subshell.
+display_manager_suite_served_age_note()
+{
+    local pkg="$1" verdict="$2" suite="" note_file="" line_ns="" line_key="" line_epoch="" _rest="" epoch=""
+    case "$verdict" in
+        'available in Debian trixie (isolated)') suite=trixie ;;
+        'available in Debian sid (isolated)') suite=sid ;;
+        'available in Debian trixie (isolated; dependency plan not clean:'*) suite=trixie ;;
+        'available in Debian sid (isolated; dependency plan not clean:'*) suite=sid ;;
+        *) return 0 ;;
+    esac
+    note_file="$(persistent_evidence_served_notes_file 2>/dev/null || true)"
+    [[ -n "$note_file" && -f "$note_file" ]] || return 0
+    while IFS=$'\t' read -r line_ns line_key line_epoch _rest; do
+        [[ "$line_ns" == isoapt-suite && "$line_key" == "$suite:$pkg" ]] || continue
+        [[ "$line_epoch" =~ ^[0-9]+$ ]] || continue
+        epoch="$line_epoch"
+        break
+    done < "$note_file"
+    [[ -n "$epoch" ]] || return 0
+    printf ' — isolated-suite scan cached from %s ago (re-verified at install time)' \
+        "$(persistent_evidence_age_words "$epoch")"
     return 0
 }
 
@@ -36981,19 +37846,10 @@ diagnostic_kernel_inventory()
     kernel_inventory_collect
     # Informational repository evidence (read-only apt-cache on dpkg targets,
     # read-only dnf5 repoquery on rpm targets, sandboxed pacman -Sy on pacman
-    # targets); never gates the kernels capability.
-    if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
-        KERNEL_REPO_LATEST="$(rpm_kernel_repo_latest || true)"
-    elif [[ "${TARGET_PACKAGE_MANAGER:-}" == pacman ]]; then
-        KERNEL_REPO_LATEST="$(pacman_kernel_repo_latest || true)"
-    elif [[ "${TARGET_PACKAGE_MANAGER:-}" == apk ]]; then
-        # Round 80: the apk repo-latest probe maps the cached-index package
-        # version to the module-tree kernel version (6.18.59-r0 ->
-        # 6.18.59-0-lts); fail closed ("unavailable") when it cannot.
-        KERNEL_REPO_LATEST="$(apk_kernel_repo_latest || true)"
-    else
-        KERNEL_REPO_LATEST="$(apt_kernel_repo_latest || true)"
-    fi
+    # targets); never gates the kernels capability.  Round N (the cache-once
+    # layer): the derivation serves from the persistent cache when the
+    # package-state evidence is unchanged and the TTL is fresh.
+    KERNEL_REPO_LATEST="$(kernel_repo_latest_cached || true)"
 
     # Round 71: when a newer repository kernel exists but its install
     # simulation proves it not installable, capture WHY (the concise per-
@@ -37001,7 +37857,7 @@ diagnostic_kernel_inventory()
     # can decide whether to install the newest kernel manually.
     KERNEL_REPO_LATEST_INSTALLABILITY=""
     if [[ -n "$KERNEL_REPO_LATEST" && "$KERNEL_REPO_LATEST" != "$KERNEL_LATEST" ]]; then
-        KERNEL_REPO_LATEST_INSTALLABILITY="$(kernel_repo_latest_installability "$KERNEL_REPO_LATEST")"
+        KERNEL_REPO_LATEST_INSTALLABILITY="$(kernel_repo_latest_installability_cached "$KERNEL_REPO_LATEST")"
     fi
 
     total_kernels="${#KERNEL_INVENTORY_VERSIONS[@]}"
@@ -37179,10 +38035,30 @@ diagnostic_kernel_inventory()
     # lacks these lines and the manager button stays gated on the
     # incompatibility evidence alone.
     for v in "${KERNEL_INVENTORY_VERSIONS[@]:-}"; do
-        resolved="$(kernel_install_prior_resolved "$v" 2>/dev/null || true)"
+        resolved="$(kernel_install_prior_resolved_cached "$v" 2>/dev/null || true)"
         [[ -n "$resolved" ]] || continue
         echo "Kernel prior compatible candidate: $v prior=${resolved%%$'\t'*} pkgs=${resolved#*$'\t'}"
     done
+    # Round N (the "Boot into it" gating generalization — the user's TUXEDO
+    # finding): per installed kernel, whether the guarded next-boot default
+    # switch can target THIS kernel — the round-72 availability probe is
+    # version-generic (the grubenv saved_entry write to the kernel's own
+    # resolved menuentry/BLS id; the reasons are the same machine set:
+    # no-grubenv / invalid-grubenv / no-grub-editenv /
+    # grub-default-not-saved / no-menu-entry).  SOFT evidence — an older
+    # baseline simply lacks these lines and the manager's Boot-into button
+    # fails closed on the honest no-evidence reason.
+    for v in "${KERNEL_INVENTORY_VERSIONS[@]:-}"; do
+        avail="$(dkms_incompat_prior_kernel_boot_default_availability "$v" 2>/dev/null || true)"
+        if [[ "$avail" == available ]]; then
+            echo "Kernel boot selection: $v available"
+        else
+            echo "Kernel boot selection: $v unavailable|${avail#boot-default-unavailable|}"
+        fi
+    done
+    # Round N (the cache-once layer): the honest age note for the repository-
+    # evidence legs that served from the persistent cache this run.
+    kernel_repo_evidence_cache_notes
     # Round 76 finding (plan-0.2.33 H3): the empty dkms-tree dir residue note
     # (report-only; the dirs are left in place).
     kernel_dkms_empty_dir_note
@@ -38592,6 +39468,10 @@ diagnostic_display()
         target_package_installed "$avail_pkg" && continue
         avail_verdict="$(display_manager_repo_availability "$avail_pkg")"
         avail_suffix=""
+        # Round N (the cache-once layer): the honest age note for a suite
+        # verdict that was served from the persistent scan cache this run
+        # (a live scan prints nothing).
+        avail_suffix+="$(display_manager_suite_served_age_note "$avail_pkg" "$avail_verdict" 2>/dev/null || true)"
         if [[ "$avail_verdict" == available* ]]; then
             local avail_state_cls=""
             avail_state_cls="$(display_manager_availability_install_state "$avail_verdict")"
@@ -41311,6 +42191,13 @@ INPUT_CANDIDATE_MODULES="none"
 INPUT_DRIVER_BUILD_SYSTEM="none"
 INPUT_MODULE_VERSIONS="none"
 INPUT_PACKAGE_VERSIONS="none"
+# Round 240 (the user's TUXEDO two-kernel finding): the per-kernel modules
+# packages — the packages owning EACH installed kernel's module files
+# (`<kver>=<pkg1,pkg2>; …`), so the reinstall/rebuild ladder covers every
+# kernel's modules package, not only the one the bound-driver derivation hit.
+# A kernel whose package cannot be resolved appears as `<kver>=none` (the
+# reinstall verdict names the honest reason).
+INPUT_KERNEL_MODULES_PKGS="none"
 # Round 93 (the driver-fallback ladder, step 9): the conflict evidence —
 # "<conflicting> vs <candidate>" (two modules fighting over one device,
 # derived from the reliable signals: the EBUSY -16 probe-failure shape with a
@@ -42299,6 +43186,71 @@ module_owner_for_backend()
     [[ -n "$owner" ]] && printf '%s\n' "$owner" || printf 'unknown\n'
 }
 
+# Round 240 (the user's TUXEDO two-kernel finding): the modules packages of
+# ONE installed kernel — the packages that own that kernel's own module files.
+# The input/network reinstall ladder applies this per-kernel coverage: the
+# pre-round-240 reinstall derived a SINGLE bound-driver owner from one
+# arbitrary module-tree hit (the find | head -n1 shape), so on a host with
+# several kernels (the user's TUXEDO + rt pair) only ONE kernel's modules
+# package was reinstalled and the rebuilt modules never landed in the others.
+# Ownership is derived from the kernel's module subtree, never by
+# name-parsing the flavour: apt/dpkg = the owners of <kver>/kernel/
+# (linux-modules-<kver> on TUXEDO/Ubuntu — plus modules-extra where installed
+# — or linux-image-<kver> on unsplit Debian); rpm = rpm -qf of the module
+# subtree's authoritative paths (kernel/, modules.builtin — the
+# kernel-core/kernel-modules split, never kernel-devel); pacman/apk = the
+# module-tree owner (single-package kernels).  Prints one package per line,
+# sorted and deduped; returns 1 when no package resolves (the caller names the
+# honest per-kernel reason).
+kernel_modules_packages_for_version()
+{
+    local kver="$1" path owner
+    local -a paths=() owners=()
+    [[ -n "$kver" ]] || return 1
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            while IFS= read -r owner; do
+                [[ -n "$owner" ]] && owners+=("$owner")
+            done < <(dpkg_path_owner "/usr/lib/modules/$kver/kernel" \
+                        ; dpkg_path_owner "/lib/modules/$kver/kernel")
+            ;;
+        rpm)
+            for path in "/usr/lib/modules/$kver/kernel" "/lib/modules/$kver/kernel" \
+                        "/usr/lib/modules/$kver/modules.builtin" "/lib/modules/$kver/modules.builtin"; do
+                [[ -e "$TARGET_ROOT$path" || -L "$TARGET_ROOT$path" ]] && paths+=("$path")
+            done
+            ((${#paths[@]} > 0)) || return 1
+            while IFS= read -r owner; do
+                [[ -n "$owner" ]] && owners+=("$owner")
+            done < <(run_selected_chroot /usr/bin/env \
+                LC_ALL=C \
+                PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin \
+                rpm -qf --qf '%{NAME}-%{VERSION}-%{RELEASE}.%{ARCH}\n' "${paths[@]:-}" 2>/dev/null || true)
+            ;;
+        pacman)
+            for path in "/usr/lib/modules/$kver" "/lib/modules/$kver"; do
+                [[ -d "$TARGET_ROOT$path" ]] && paths+=("$path")
+            done
+            ((${#paths[@]} > 0)) || return 1
+            while IFS= read -r owner; do
+                [[ -n "$owner" ]] && owners+=("$owner")
+            done < <(pacman_path_owner "${paths[@]:-}")
+            ;;
+        apk)
+            for path in "/usr/lib/modules/$kver" "/lib/modules/$kver"; do
+                [[ -d "$TARGET_ROOT$path" ]] && paths+=("$path")
+            done
+            ((${#paths[@]} > 0)) || return 1
+            while IFS= read -r owner; do
+                [[ -n "$owner" ]] && owners+=("$owner")
+            done < <(alpine_apk_path_owner "${paths[@]:-}")
+            ;;
+        *) return 1 ;;
+    esac
+    ((${#owners[@]} > 0)) || return 1
+    printf '%s\n' "${owners[@]:-}" | LC_ALL=C sort -u
+}
+
 # Round 92 (ladder step 3): the reinstall/rebuild evidence collector — the
 # detected module build system (the shared read-only probe) and the bound
 # input modules' modinfo versions, deduped, capped at four pairs.
@@ -42363,6 +43315,31 @@ input_package_versions_collect()
     [[ -n "$pkg" ]] || return 0
     INPUT_PACKAGE_VERSIONS="$(driver_package_available_versions "$pkg" || true)"
     [[ -n "$INPUT_PACKAGE_VERSIONS" ]] || INPUT_PACKAGE_VERSIONS="none"
+}
+
+# Round 240 (the user's TUXEDO two-kernel finding): the per-kernel modules
+# packages evidence — the shared resolver over EVERY installed kernel (the
+# kernel-inventory enumeration), so the reinstall/rebuild ladder's coverage is
+# visible per kernel.  One `<kver>=<pkg1,pkg2>` entry per kernel, `; `-joined;
+# an unresolvable kernel records `<kver>=none` (the reinstall verdict names
+# the honest reason).  Read-only; cancel-aware.
+input_kernel_modules_packages_collect()
+{
+    INPUT_KERNEL_MODULES_PKGS="none"
+    local kver pkgs entry
+    local -a entries=()
+    while IFS= read -r kver; do
+        [[ -n "$kver" ]] || continue
+        journal_cancel_requested && return 0
+        pkgs="$(kernel_modules_packages_for_version "$kver" 2>/dev/null | paste -sd, - || true)"
+        entries+=("${kver}=${pkgs:-none}")
+    done < <(repair_kernel_versions installed)
+    if ((${#entries[@]} > 0)); then
+        INPUT_KERNEL_MODULES_PKGS=""
+        for entry in "${entries[@]:-}"; do
+            INPUT_KERNEL_MODULES_PKGS+="${INPUT_KERNEL_MODULES_PKGS:+; }$entry"
+        done
+    fi
 }
 
 # Round 96 (ITEM 1a): the platform input nodes are not keyboard devices.
@@ -42890,6 +43867,7 @@ input_collect_evidence()
     input_candidate_modules_collect || true
     input_driver_rebuild_evidence_collect || true
     input_package_versions_collect || true
+    input_kernel_modules_packages_collect || true
     input_conflict_collect || true
     input_verdict || true
     INPUT_EVIDENCE_COLLECTED=1
@@ -42988,6 +43966,7 @@ diagnostic_input()
     printf 'Input driver build system: %s\n' "$INPUT_DRIVER_BUILD_SYSTEM"
     printf 'Input module version: %s\n' "$INPUT_MODULE_VERSIONS"
     printf 'Input package available versions: %s\n' "$INPUT_PACKAGE_VERSIONS"
+    printf 'Input kernel modules packages: %s\n' "$INPUT_KERNEL_MODULES_PKGS"
     printf 'Input driver conflict: %s\n' "$INPUT_DRIVER_CONFLICT"
     if [[ -n "$INPUT_DRIVER_CONFLICT_NOTE" ]]; then
         printf 'Input driver conflict note: %s (warning-note: the live keyboard evidence is verified — informational only)\n' "$INPUT_DRIVER_CONFLICT_NOTE"
@@ -43042,6 +44021,7 @@ parse_cached_input_inventory()
     INPUT_DRIVER_BUILD_SYSTEM="none"
     INPUT_MODULE_VERSIONS="none"
     INPUT_PACKAGE_VERSIONS="none"
+    INPUT_KERNEL_MODULES_PKGS="none"
     INPUT_DRIVER_CONFLICT="none"
     INPUT_DRIVER_CONFLICT_NOTE=""
     INPUT_EVIDENCE_COLLECTED=1
@@ -43100,6 +44080,7 @@ parse_cached_input_inventory()
             "Input driver build system: "*) INPUT_DRIVER_BUILD_SYSTEM="${line#Input driver build system: }" ;;
             "Input module version: "*) INPUT_MODULE_VERSIONS="${line#Input module version: }" ;;
             "Input package available versions: "*) INPUT_PACKAGE_VERSIONS="${line#Input package available versions: }" ;;
+            "Input kernel modules packages: "*) INPUT_KERNEL_MODULES_PKGS="${line#Input kernel modules packages: }" ;;
             "Input driver conflict: "*) INPUT_DRIVER_CONFLICT="${line#Input driver conflict: }" ;;
             "Input driver conflict note: "*) INPUT_DRIVER_CONFLICT_NOTE="${line#Input driver conflict note: }" ;;
             "Input quirk state: "*) INPUT_QUIRK_STATE="${line#Input quirk state: }" ;;
@@ -43172,6 +44153,11 @@ NETWORK_CANDIDATE_MODULES_NOTE=""
 NETWORK_DRIVER_BUILD_SYSTEM="none"
 NETWORK_MODULE_VERSIONS="none"
 NETWORK_PACKAGE_VERSIONS="none"
+# Round 240 (the user's TUXEDO two-kernel finding): the per-kernel modules
+# packages — the network twin of the input evidence: the packages owning EACH
+# installed kernel's module files (`<kver>=<pkg1,pkg2>; …`); a kernel whose
+# package cannot be resolved appears as `<kver>=none`.
+NETWORK_KERNEL_MODULES_PKGS="none"
 # Round 93 (the driver-fallback ladder, step 9): the conflict evidence —
 # same shape as the input section's (host-scope primarily; the EBUSY shape
 # also derives from a target's own boot journal + its on-disk alias tables).
@@ -43890,6 +44876,29 @@ network_package_versions_collect()
     [[ -n "$pkg" ]] || return 0
     NETWORK_PACKAGE_VERSIONS="$(driver_package_available_versions "$pkg" || true)"
     [[ -n "$NETWORK_PACKAGE_VERSIONS" ]] || NETWORK_PACKAGE_VERSIONS="none"
+}
+
+# Round 240 (the user's TUXEDO two-kernel finding): the per-kernel modules
+# packages evidence — the network twin of the input collector (same shared
+# resolver + kernel-inventory enumeration; an unresolvable kernel records
+# `<kver>=none`).
+network_kernel_modules_packages_collect()
+{
+    NETWORK_KERNEL_MODULES_PKGS="none"
+    local kver pkgs entry
+    local -a entries=()
+    while IFS= read -r kver; do
+        [[ -n "$kver" ]] || continue
+        journal_cancel_requested && return 0
+        pkgs="$(kernel_modules_packages_for_version "$kver" 2>/dev/null | paste -sd, - || true)"
+        entries+=("${kver}=${pkgs:-none}")
+    done < <(repair_kernel_versions installed)
+    if ((${#entries[@]} > 0)); then
+        NETWORK_KERNEL_MODULES_PKGS=""
+        for entry in "${entries[@]:-}"; do
+            NETWORK_KERNEL_MODULES_PKGS+="${NETWORK_KERNEL_MODULES_PKGS:+; }$entry"
+        done
+    fi
 }
 
 # Round 96 (ITEM 2, decision #5 — the 0.2.31-queued conflict-table
@@ -44640,6 +45649,7 @@ network_collect_evidence()
     network_candidate_modules_collect || true
     network_driver_rebuild_evidence_collect || true
     network_package_versions_collect || true
+    network_kernel_modules_packages_collect || true
     network_conflict_collect || true
     network_failure_classification || true
     NETWORK_EVIDENCE_COLLECTED=1
@@ -44700,6 +45710,7 @@ diagnostic_network()
     printf 'Network driver build system: %s\n' "$NETWORK_DRIVER_BUILD_SYSTEM"
     printf 'Network module version: %s\n' "$NETWORK_MODULE_VERSIONS"
     printf 'Network package available versions: %s\n' "$NETWORK_PACKAGE_VERSIONS"
+    printf 'Network kernel modules packages: %s\n' "$NETWORK_KERNEL_MODULES_PKGS"
     printf 'Network driver conflict: %s\n' "$NETWORK_DRIVER_CONFLICT"
     if [[ -n "$NETWORK_DRIVER_CONFLICT_NOTE" ]]; then
         printf 'Network driver conflict note: %s (warning-note: reachability is verified — informational only)\n' "$NETWORK_DRIVER_CONFLICT_NOTE"
@@ -45723,21 +46734,29 @@ driver_pin_version_label()
 # the simulation; pacman/apk prove theirs through the fingerprint checks),
 # then the detected build system rebuilds the out-of-tree modules (the
 # adaptive_dkms_repair dispatcher, whose own `dkms` status joins the session's
-# change record).  The combined status uses the `input-devices:reinstall` key.
+# change record).  Round 240 (the user's TUXEDO two-kernel finding): EVERY
+# installed kernel's modules package is reinstalled (not only the one the
+# bound-driver derivation hit), and the rebuilt/reinstalled modules land in
+# every kernel's initramfs (the round-41 per-kernel rebuild discipline).  The
+# combined status uses the `input-devices:reinstall` key; a kernel whose
+# modules package cannot be resolved names the honest reason.
 input_repair_reinstall()
 {
-    local pkg="" msys="" applied=0
+    local pkg="" msys="" applied=0 kver kpkgs kpkg
+    local attempted="" no_pkg_kernels=0 first_no_pkg_kver=""
     msys="$(module_build_system)"
     pkg="$(input_reinstall_package || true)"
     if [[ "$msys" == none ]] && [[ -z "$pkg" ]]; then
         repair_change_status "input-devices:reinstall" "unchanged|$(reason no-driver-reinstall-target)"
         return 0
     fi
+    # Round 60 (Finding 1c): the broken-dpkg-state preflight — a target
+    # carrying half-configured packages must refuse UPFRONT with the named
+    # reason (the Fix Broken Packages repair), never the mid-apply exit 100.
+    # It now covers the whole action: the bound-driver package AND the
+    # round-240 per-kernel modules packages.
+    preflight_package_manager_not_interrupted "${TARGET_PACKAGE_MANAGER:-}"
     if [[ -n "$pkg" ]]; then
-        # Round 60 (Finding 1c): the broken-dpkg-state preflight — a target
-        # carrying half-configured packages must refuse UPFRONT with the named
-        # reason (the Fix Broken Packages repair), never the mid-apply exit 100.
-        preflight_package_manager_not_interrupted "${TARGET_PACKAGE_MANAGER:-}"
         case "${TARGET_PACKAGE_MANAGER:-}" in
             apt/dpkg)
                 if ! target_package_available "$pkg"; then
@@ -45758,13 +46777,64 @@ input_repair_reinstall()
                 guarded_apk_install_packages "$pkg" && applied=1 || true
                 ;;
         esac
+        attempted=" $pkg "
     fi
+    # Round 240: the per-kernel modules-package coverage — for EVERY installed
+    # kernel, resolve the packages owning that kernel's module files and
+    # reinstall each where the guarded backend proves it (the shared resolver
+    # + the kernel-inventory enumeration).  A kernel whose package cannot be
+    # resolved is skipped with the honest named reason (never a silent gap);
+    # the already-attempted bound-driver package is never reinstalled twice.
+    while IFS= read -r kver; do
+        [[ -n "$kver" ]] || continue
+        kpkgs="$(kernel_modules_packages_for_version "$kver" || true)"
+        if [[ -z "$kpkgs" ]]; then
+            msg_log input-reinstall-kernel-no-package "$kver"
+            (( no_pkg_kernels += 1 ))
+            [[ -n "$first_no_pkg_kver" ]] || first_no_pkg_kver="$kver"
+            continue
+        fi
+        for kpkg in $kpkgs; do
+            [[ -n "$kpkg" ]] || continue
+            case "$attempted" in
+                *" $kpkg "*) continue ;;
+            esac
+            attempted+=" $kpkg "
+            case "${TARGET_PACKAGE_MANAGER:-}" in
+                apt/dpkg)
+                    if ! target_package_available "$kpkg"; then
+                        msg_log input-reinstall-kernel-not-in-repo "$kver" "$kpkg"
+                        continue
+                    fi
+                    safe_apt_install_packages "$(msg input-reinstall-package "$kpkg")" "Reinstall the input device driver package" yes "$kpkg"
+                    [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]] || applied=1
+                    ;;
+                rpm)
+                    adaptive_rpm_apply "$(msg input-reinstall-package "$kpkg")" "Reinstall the input device driver package" "input-devices:reinstall" reinstall "$kpkg"
+                    [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]] && applied=1
+                    ;;
+                pacman)
+                    guarded_pacman_install_packages "$kpkg" && applied=1 || true
+                    ;;
+                apk)
+                    guarded_apk_install_packages "$kpkg" && applied=1 || true
+                    ;;
+            esac
+        done
+    done < <(repair_kernel_versions installed)
     if [[ "$msys" != none ]]; then
         adaptive_dkms_repair
         [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]] && applied=1
     fi
     if (( applied == 1 )); then
+        # Round 240: the reinstalled/rebuilt modules land in EVERY installed
+        # kernel's initramfs — the adaptive initramfs repair rebuilds each
+        # kernel's own image (the round-41 per-kernel discipline), never just
+        # one kernel's.
+        adaptive_initramfs_repair
         repair_change_status "input-devices:reinstall" changed
+    elif (( no_pkg_kernels > 0 )); then
+        repair_change_status "input-devices:reinstall" "unchanged|$(reason no-modules-package "$first_no_pkg_kver")"
     elif [[ "${REPAIR_CHANGE_STATUS_LAST_KEY:-}" != "input-devices:reinstall" ]]; then
         repair_change_status "input-devices:reinstall" "unchanged|$(reason install-package-no-op)"
     fi
@@ -45773,17 +46843,18 @@ input_repair_reinstall()
 # Network counterpart (same flow; the `network:reinstall` status key).
 network_repair_reinstall()
 {
-    local pkg="" msys="" applied=0
+    local pkg="" msys="" applied=0 kver kpkgs kpkg
+    local attempted="" no_pkg_kernels=0 first_no_pkg_kver=""
     msys="$(module_build_system)"
     pkg="$(network_reinstall_package || true)"
     if [[ "$msys" == none ]] && [[ -z "$pkg" ]]; then
         repair_change_status "network:reinstall" "unchanged|$(reason no-driver-reinstall-target)"
         return 0
     fi
+    # Round 60 (Finding 1c): the broken-dpkg-state preflight (see the
+    # input counterpart; round 240: it covers the per-kernel packages too).
+    preflight_package_manager_not_interrupted "${TARGET_PACKAGE_MANAGER:-}"
     if [[ -n "$pkg" ]]; then
-        # Round 60 (Finding 1c): the broken-dpkg-state preflight (see the
-        # input counterpart).
-        preflight_package_manager_not_interrupted "${TARGET_PACKAGE_MANAGER:-}"
         case "${TARGET_PACKAGE_MANAGER:-}" in
             apt/dpkg)
                 if ! target_package_available "$pkg"; then
@@ -45804,13 +46875,59 @@ network_repair_reinstall()
                 guarded_apk_install_packages "$pkg" && applied=1 || true
                 ;;
         esac
+        attempted=" $pkg "
     fi
+    # Round 240: the per-kernel modules-package coverage (the input twin's
+    # loop — every installed kernel's modules package, the honest per-kernel
+    # reasons, never a silent gap).
+    while IFS= read -r kver; do
+        [[ -n "$kver" ]] || continue
+        kpkgs="$(kernel_modules_packages_for_version "$kver" || true)"
+        if [[ -z "$kpkgs" ]]; then
+            msg_log network-reinstall-kernel-no-package "$kver"
+            (( no_pkg_kernels += 1 ))
+            [[ -n "$first_no_pkg_kver" ]] || first_no_pkg_kver="$kver"
+            continue
+        fi
+        for kpkg in $kpkgs; do
+            [[ -n "$kpkg" ]] || continue
+            case "$attempted" in
+                *" $kpkg "*) continue ;;
+            esac
+            attempted+=" $kpkg "
+            case "${TARGET_PACKAGE_MANAGER:-}" in
+                apt/dpkg)
+                    if ! target_package_available "$kpkg"; then
+                        msg_log network-reinstall-kernel-not-in-repo "$kver" "$kpkg"
+                        continue
+                    fi
+                    safe_apt_install_packages "$(msg network-reinstall-package "$kpkg")" "Reinstall the network driver package" yes "$kpkg"
+                    [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]] || applied=1
+                    ;;
+                rpm)
+                    adaptive_rpm_apply "$(msg network-reinstall-package "$kpkg")" "Reinstall the network driver package" "network:reinstall" reinstall "$kpkg"
+                    [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]] && applied=1
+                    ;;
+                pacman)
+                    guarded_pacman_install_packages "$kpkg" && applied=1 || true
+                    ;;
+                apk)
+                    guarded_apk_install_packages "$kpkg" && applied=1 || true
+                    ;;
+            esac
+        done
+    done < <(repair_kernel_versions installed)
     if [[ "$msys" != none ]]; then
         adaptive_dkms_repair
         [[ "${REPAIR_CHANGE_STATUS_LAST_STATE:-}" == changed ]] && applied=1
     fi
     if (( applied == 1 )); then
+        # Round 240: the per-kernel initramfs rebuild (the input twin's
+        # round-41 discipline).
+        adaptive_initramfs_repair
         repair_change_status "network:reinstall" changed
+    elif (( no_pkg_kernels > 0 )); then
+        repair_change_status "network:reinstall" "unchanged|$(reason no-modules-package "$first_no_pkg_kver")"
     elif [[ "${REPAIR_CHANGE_STATUS_LAST_KEY:-}" != "network:reinstall" ]]; then
         repair_change_status "network:reinstall" "unchanged|$(reason install-package-no-op)"
     fi
@@ -47112,6 +48229,13 @@ input_interactive_menu()
         fi
         if [[ "$INPUT_PACKAGE_VERSIONS" != none && -n "$INPUT_PACKAGE_VERSIONS" ]]; then
             found+="package available versions: $INPUT_PACKAGE_VERSIONS"$'\n'
+        fi
+        # Round 240: the per-kernel modules-package coverage evidence (each
+        # installed kernel's own modules package — the reinstall covers them
+        # all; an unresolvable kernel shows `<kver>=none` and the reinstall
+        # verdict names the honest reason).
+        if [[ "$INPUT_KERNEL_MODULES_PKGS" != none && -n "$INPUT_KERNEL_MODULES_PKGS" ]]; then
+            found+="kernel modules packages: $INPUT_KERNEL_MODULES_PKGS"$'\n'
         fi
         # Round 93 (STEP 5): the conflict evidence line (the ladder step 9
         # signal the resolve action consumes).
@@ -49393,6 +50517,11 @@ network_interactive_menu()
         if [[ "$NETWORK_PACKAGE_VERSIONS" != none && -n "$NETWORK_PACKAGE_VERSIONS" ]]; then
             found+="package available versions: $NETWORK_PACKAGE_VERSIONS"$'\n'
         fi
+        # Round 240: the per-kernel modules-package coverage evidence (the
+        # network twin of the input line).
+        if [[ "$NETWORK_KERNEL_MODULES_PKGS" != none && -n "$NETWORK_KERNEL_MODULES_PKGS" ]]; then
+            found+="kernel modules packages: $NETWORK_KERNEL_MODULES_PKGS"$'\n'
+        fi
         # Round 93 (STEP 5): the conflict evidence line (the ladder step 9
         # signal the resolve action consumes).
         if [[ "$NETWORK_DRIVER_CONFLICT" != none && -n "$NETWORK_DRIVER_CONFLICT" ]]; then
@@ -49673,6 +50802,7 @@ parse_cached_network_inventory()
     NETWORK_DRIVER_BUILD_SYSTEM="none"
     NETWORK_MODULE_VERSIONS="none"
     NETWORK_PACKAGE_VERSIONS="none"
+    NETWORK_KERNEL_MODULES_PKGS="none"
     NETWORK_DRIVER_CONFLICT="none"
     NETWORK_DRIVER_CONFLICT_NOTE=""
     NETWORK_EVIDENCE_COLLECTED=1
@@ -49710,6 +50840,7 @@ parse_cached_network_inventory()
             "Network driver build system: "*) NETWORK_DRIVER_BUILD_SYSTEM="${line#Network driver build system: }" ;;
             "Network module version: "*) NETWORK_MODULE_VERSIONS="${line#Network module version: }" ;;
             "Network package available versions: "*) NETWORK_PACKAGE_VERSIONS="${line#Network package available versions: }" ;;
+            "Network kernel modules packages: "*) NETWORK_KERNEL_MODULES_PKGS="${line#Network kernel modules packages: }" ;;
             "Network driver conflict: "*) NETWORK_DRIVER_CONFLICT="${line#Network driver conflict: }" ;;
             "Network driver conflict note: "*) NETWORK_DRIVER_CONFLICT_NOTE="${line#Network driver conflict note: }" ;;
             "Network default route: "*) NETWORK_DEFAULT_ROUTE="${line#Network default route: }" ;;
@@ -63086,9 +64217,10 @@ REPAIR_KERNEL_VERSION=""
 # probed candidate family token (tuxedo/oem/hwe/lowlatency/debug/lts/zen/...).
 REPAIR_KERNEL_FAMILY=""
 # The menu-dispatch pre-confirmation marker for the additional-kernel install:
-# the kernel menu's dispatch-level CONFIRM already named the exact packages +
-# versions, so the verb's own CONFIRM must not fire a second time (the
-# KERNEL_REPO_LATEST_PRE_CONFIRMED pattern).  0/1; never exported.
+# a pre-confirmed dispatch (the KERNEL_REPO_LATEST_PRE_CONFIRMED pattern) may
+# set it so the verb's own CONFIRM does not fire a second time.  The dialog
+# path leaves it 0, so the verb's terminal CONFIRM (the M-class contract)
+# always fires there.  0/1; never exported.
 KERNEL_ADDITIONAL_PRE_CONFIRMED=0
 BOOT_STACK_POST_EFI=false
 # Base64-serialized cached `kernel` diagnostic section handed in by the GUI via
@@ -63312,6 +64444,15 @@ parse_repair_arguments()
             *) REPAIR_STAGES+=("$argument") ;;
         esac
     done
+    # The additional-kernel install requires the family selector (the Kernels
+    # table's Load-additional dialog always passes --family; the menu no
+    # longer dispatches the verb — the user's family-browsing ruling).  A
+    # missing selector is a caller error that fails at parse time, never a
+    # silent empty-param `kernel-additional-unknown-family` refusal.
+    if kernel_in_list kernel-install-additional "${REPAIR_STAGES[@]:-}" \
+        && [[ -z "$REPAIR_KERNEL_FAMILY" ]]; then
+        fail "The kernel-install-additional verb requires --family <candidate family>."
+    fi
 }
 
 # Fail closed before any write when a requested stage has no detected guarded
@@ -69192,6 +70333,7 @@ dkms_incompat_remedy_install_prior_kernel()
 {
     local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
     local switch_avail="" switch_note="" switch_out="" general=0 resolved=""
+    local -a prior_pkgs=()
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
     if [[ -n "$entry" ]]; then
         mod_ver="${entry%%$'\t'*}"
@@ -69279,7 +70421,24 @@ dkms_incompat_remedy_install_prior_kernel()
     SAFE_APT_INSTALL_NO_CHANGES=0
     case "${TARGET_PACKAGE_MANAGER:-}" in
         apt/dpkg)
-            safe_apt_install_packages "$(msg install-prior-kernel "$cand")" "Install the prior compatible kernel $cand" no $pkg_set
+            # Round N (the comma-join class — the user's TUXEDO finding): the
+            # general resolution names the package pair COMMA-joined
+            # (linux-image-X,linux-headers-X); apt must receive the SEPARATE
+            # package names — the shared split helper the hold path uses — so
+            # the simulation AND the apply inside safe_apt_install_packages
+            # resolve the two real packages (the pre-split form passed the
+            # comma-blob as one package name and apt refused it).
+            prior_pkgs=()
+            read -r -a prior_pkgs <<<"$(kernel_pkg_set_split "$pkg_set")" || true
+            if ((${#prior_pkgs[@]} == 0)); then
+                if (( general == 1 )); then
+                    repair_change_status "$status_key" "unchanged|$(reason prior-kernel-general-unavailable "$kver")"
+                else
+                    repair_change_status "$status_key" "unchanged|$(reason prior-kernel-unavailable "$mod_ver" "$kver" "${bound:-unknown}")"
+                fi
+                return 0
+            fi
+            safe_apt_install_packages "$(msg install-prior-kernel "$cand")" "Install the prior compatible kernel $cand" no "${prior_pkgs[@]:-}"
             if [[ "${SAFE_APT_INSTALL_NO_CHANGES:-0}" == 1 ]]; then
                 repair_change_status "$status_key" "unchanged|$(reason install-package-no-op)"
                 return 0
@@ -71721,7 +72880,6 @@ kernel_orphaned_support_confirm()
 kernel_menu_action_confirm()
 {
     local choice="$1" kv="${2:-}" warning_lines="${3:-}" action_label="" action_detail="" survivor=""
-    local cand_i cand_pair="" cand_ver=""
     case "$choice" in
         remove-newest)
             action_label="$(kernel_action_label remove-newest "$kv")"
@@ -71782,26 +72940,6 @@ kernel_menu_action_confirm()
             if [[ -n "$warning_lines" ]]; then
                 action_detail+=" $(printf '%s\n' "$warning_lines" | dkms_incompat_repo_latest_warning_text confirm "$KERNEL_REPO_LATEST")"
             fi
-            ;;
-        install-additional)
-            # The CONFIRM names the exact packages + versions (the G1
-            # contract): the family selector rides the dispatch-site
-            # KERNEL_ADDITIONAL_FAMILY; the pair/version resolve from the
-            # collected candidates (the same evidence the row displayed).
-            cand_pair=""
-            cand_ver=""
-            for cand_i in "${!KERNEL_CANDIDATE_FAMILY[@]}"; do
-                [[ "${KERNEL_CANDIDATE_FAMILY[$cand_i]}" == "${KERNEL_ADDITIONAL_FAMILY:-}" ]] || continue
-                cand_pair="${KERNEL_CANDIDATE_PKGS[$cand_i]}"
-                cand_ver="${KERNEL_CANDIDATE_VERSION[$cand_i]}"
-                break
-            done
-            action_label="Install additional kernel family ${KERNEL_ADDITIONAL_FAMILY:-}"
-            action_detail="This installs the additional kernel family ${KERNEL_ADDITIONAL_FAMILY:-} — the exact packages ${cand_pair:-unknown} (version ${cand_ver:-unknown}) — through the guarded package backend, rebuilds the initramfs + bootloader configuration, and switches the next-boot default to it where the target's GRUB can take it."
-            ;;
-        install-mainline)
-            action_label="Load mainline kernels (foreign source — the isolated proof)"
-            action_detail="This runs the isolated Debian-suite scan + the dependency proof for a mainline kernel source. Mainline builds are external downloads; the proof reports the honest finding and this build never fetches them automatically."
             ;;
         *) return 0 ;;
     esac
@@ -72216,6 +73354,22 @@ kernel_hold_kernel_has_held()
     return 1
 }
 
+# The shared COMMA-joined package-set split: prints the set as space-joined
+# tokens, empty tokens dropped.  Every path that consumes a grouped package
+# set (the hold targets below, the prior-kernel install) splits through this
+# ONE helper — the round-232 class: the install-prior path passed the
+# comma-joined pair to apt as a single package name
+# ("Unable to locate package linux-image-X,linux-headers-X") because its call
+# site never split while the hold path did.
+kernel_pkg_set_split()
+{
+    local joined="${1:-}" out="" p
+    while IFS= read -r p; do
+        [[ -n "$p" ]] && out="${out:+$out }$p"
+    done < <(tr ',' '\n' <<<"$joined")
+    printf '%s' "$out"
+}
+
 # The kernel's grouped packages (space-joined) — the per-kernel release
 # targets.  The grouped set is COMMA-joined (the inventory's pkgs= field) and
 # is split before the join; the pre-split form returned the comma-blob
@@ -72223,11 +73377,7 @@ kernel_hold_kernel_has_held()
 # versionlock spec.
 kernel_hold_kernel_pkgs()
 {
-    local ki="$1" joined="" p
-    while IFS= read -r p; do
-        [[ -n "$p" ]] && joined="${joined:+$joined }$p"
-    done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
-    printf '%s' "$joined"
+    kernel_pkg_set_split "${KERNEL_INVENTORY_PKGS[${1:-}]:-}"
 }
 
 # The D3 self-clearing re-check offer gate: the cached evidence proves a hold
@@ -72671,21 +73821,56 @@ repair_kernel_install_prior()
     return 0
 }
 
-# `kernel-boot-prior` — the round-72 next-boot default switch to the prior
-# compatible kernel (its own CONFIRM rides inside the remedy).
+# `kernel-boot-prior` — the generalized next-boot default switch (the "Boot
+# into it" action): write the target's grubenv saved_entry to the NAMED
+# installed kernel's resolved menuentry/BLS id.  The round-72 guarded write
+# contract stays byte-for-byte (only saved_entry written, every other grubenv
+# key preserved, the byte-identical restore on failure, the honest manual-boot
+# note when the entry cannot be resolved).  The round-72 incompatibility-
+# remedy switch (the kernel repair menu's per-kernel row) stays the subset: it
+# resolves the prior candidate of the incompatibility-flagged kernel and
+# reuses the same guarded write.
 repair_kernel_boot_prior()
 {
     local kver="${REPAIR_KERNEL_VERSION:-$KERNEL_LATEST}"
     kernel_manager_prepare_inventory
     [[ -n "$kver" ]] || { repair_change_status "kernels:boot-prior" "unchanged|$(reason kernel-hold-no-targets "")"; return 0; }
-    if ! dkms_incompat_for_kernel "$kver" >/dev/null 2>&1; then
-        repair_change_status "kernels:boot-prior" "unchanged|$(reason prior-kernel-no-evidence "$kver")"
-        return 0
-    fi
+    kernel_in_list "$kver" "${KERNEL_INVENTORY_VERSIONS[@]:-}" \
+        || { repair_change_status "kernels:boot-prior" "unchanged|$(reason kernel-not-installed "$kver")"; return 0; }
     KERNEL_STAGE_STATUS_KEY="kernels:boot-prior"
     ensure_target_rw_for_mutation
-    dkms_incompat_remedy_switch_prior_boot_default "$kver" "kernels:boot-prior"
+    kernel_boot_selection_ensure "$kver" "kernels:boot-prior"
     return 0
+}
+
+# Round N (the "Boot into it" gating generalization): the next-boot default
+# switch to the NAMED installed kernel — the round-72 guarded grubenv
+# saved_entry write to the kernel's own resolved menuentry/BLS id (the same
+# write contract: only saved_entry written, every other key preserved, the
+# byte-identical restore on failure).  The CONFIRM names the boot change; an
+# unavailable switch reports the honest reason (never a silent partial).
+# $1 = kernel version, $2 = the status key.
+kernel_boot_selection_ensure()
+{
+    local kver="$1" status_key="${2:-kernels}" switch_out switch_note
+    if ! dkms_incompat_remedy_confirm "Switch the next-boot default to the installed kernel $kver — the system boots it on the next reboot."; then
+        msg_log kernel-boot-default-declined "$kver"
+        repair_change_status "$status_key" "unchanged|$(reason user-declined)"
+        return 0
+    fi
+    switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$kver" 2>/dev/null || true)"
+    if [[ "$switch_out" == *boot-default-switched* ]]; then
+        repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched "$kver")"
+        # F1 (P1): the next-boot default now boots the named kernel — the
+        # change only takes effect at the next reboot (D4: the unavailable/
+        # declined branch below emits nothing).
+        repair_reboot_required_emit kernels "the next-boot default now boots kernel $kver"
+    else
+        switch_note="${switch_out#*reason:}"
+        switch_note="${switch_note%%|*}"
+        msg_log kernel-boot-default-unavailable "$kver" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
+        repair_change_status "$status_key" "unchanged|$(reason kernel-boot-default-unavailable "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+    fi
 }
 
 # `kernel-remove` — the per-kernel remove action of the Kernels table (the
@@ -72797,8 +73982,10 @@ kernel_mainline_reality_note()
 
 # The mainline candidate line: the honest per-distro reality.  On the Ubuntu
 # family the external source EXISTS — the row carries the foreign-source
-# state and the install rides the isolated walk-through
-# (`kernel-install-mainline`); every other family reports the honest refusal.
+# state; the install arm (`kernel-install-mainline`) stays dormant (the
+# manual-only gate — the kernel menu no longer dispatches it after the
+# user's family-browsing ruling); every other family reports the honest
+# refusal.
 kernel_additional_candidates_mainline()
 {
     case "${TARGET_PACKAGE_MANAGER:-}" in
@@ -72818,12 +74005,50 @@ kernel_additional_candidates_mainline()
     esac
 }
 
+# The ACTUAL installed-family evidence for the additional-candidate scan: the
+# installed versioned image/headers packages carry the family as their
+# trailing name segment (linux-image-7.1.2-tuxedo-amd64 -> tuxedo-amd64).
+# The installed set reads from the inventory's owning packages AND the dpkg
+# status enumeration (the union covers the TUXEDO split-kernel shape where
+# the versioned image package owns no path and only the headers name the
+# family).  Per installed package the LONGEST candidate-family suffix wins
+# (the specificity rule — an installed cloud-amd64 kernel excludes
+# cloud-amd64, never amd64).  $@ = the candidate families (the repo metas).
+# Prints one installed family per line; never a guess outside the given set.
+apt_installed_kernel_families()
+{
+    local -a cand_families=("$@")
+    [[ ${#cand_families[@]} -gt 0 ]] || return 0
+    local pkg fam best="" i p
+    local -a pkgs=()
+    for i in "${!KERNEL_INVENTORY_PKGS[@]}"; do
+        while IFS=',' read -r p; do
+            [[ -n "$p" ]] && pkgs+=("$p")
+        done <<<"${KERNEL_INVENTORY_PKGS[$i]:-}"
+    done
+    while IFS= read -r p; do
+        [[ -n "$p" ]] && pkgs+=("$p")
+    done < <(apt_installed_kernel_packages)
+    for pkg in "${pkgs[@]:-}"; do
+        [[ "$pkg" == linux-image-* || "$pkg" == linux-headers-* ]] || continue
+        [[ "$pkg" == linux-headers-*-common || "$pkg" == linux-headers-*-common-* ]] && continue
+        best=""
+        for fam in "${cand_families[@]:-}"; do
+            [[ "$pkg" == *"-$fam" ]] || continue
+            [[ -z "$best" || ${#fam} -gt ${#best} ]] && best="$fam"
+        done
+        [[ -n "$best" ]] && printf '%s\n' "$best"
+    done | LC_ALL=C sort -u
+}
+
 # The apt/dpkg additional-flavor scan: every metapackage-style
 # `linux-image-<family>` stanza in the scope's OWN package indexes whose
 # remainder carries NO kernel version token (the cross-distro parse rule:
 # >=3 dot-separated digit groups = a versioned image, never a family) and
-# whose family is not already the installed managed set nor the
-# repository-latest family.  The newest versioned image the stanza depends
+# whose family is not already the installed managed set, not the
+# repository-latest family, and not the ACTUAL installed family (the
+# installed-family evidence, never the meta state alone — the user's
+# finding).  The newest versioned image the stanza depends
 # on names the version; the headers meta (linux-headers-<family>) completes
 # the pair (probed in the same cache — never a guessed name).  Vendor-origin
 # stanzas (the TUXEDO flavors) rank first; at most 4 candidates (the label
@@ -72876,7 +74101,19 @@ kernel_additional_candidates_apt()
         | awk -F '\t' '{ key = ($1 == 1 ? "0" : "1") "\t" $2; if (!(key in seen)) { seen[key] = 1; print key "\t" $2 } }' \
         | LC_ALL=C sort -k1,1 -k2,2 | head -n 4 \
         | awk -F '\t' '{ print $2 }' || true)
+    # The installed-family exclusion (the user's TUXEDO finding): a family
+    # the scope ALREADY has installed is never an additional candidate —
+    # the evidence is the ACTUAL installed versioned image/headers packages,
+    # never the managed-meta state alone (which misses the rc/absent-meta
+    # shape where the versioned kernels are installed but the family metas
+    # are not).
+    local -a installed_families=()
+    while IFS= read -r entry; do
+        [[ -n "$entry" ]] || continue
+        installed_families+=("$entry")
+    done < <(apt_installed_kernel_families "${families[@]:-}")
     for cand_family in "${families[@]:-}"; do
+        kernel_in_list "$cand_family" "${installed_families[@]:-}" && continue
         cand_version=""
         while IFS=$'\t' read -r name ver vendor image_dep; do
             [[ "$name" == "linux-image-$cand_family" ]] || continue
@@ -72886,7 +74123,7 @@ kernel_additional_candidates_apt()
         [[ -n "$cand_version" ]] || continue
         kernel_additional_candidate_add flavor "$cand_family" \
             "linux-image-$cand_family,linux-headers-$cand_family" "$cand_version" \
-            "$(kernel_repo_latest_installability "$cand_version")"
+            "$(kernel_repo_latest_installability_cached "$cand_version")"
     done
 }
 
@@ -72942,7 +74179,7 @@ kernel_additional_candidates_pacman()
 # per-flavor mirror).
 kernel_additional_candidates_rpm()
 {
-    local output="" line name nevra family=""
+    local output="" line name nevra family="" ki p inst=""
     set +e
     output="$(
         run_selected_chroot_bounded 30 /usr/bin/env \
@@ -72963,6 +74200,18 @@ kernel_additional_candidates_rpm()
             kernel-rt)    family=rt ;;
             *)            continue ;;
         esac
+        # The installed-family exclusion (the user's ruling generalized): a
+        # flavor the scope already has installed (the inventory's owning
+        # NEVRAs — kernel-debug-<NEVRA> / kernel-debug-core-<NEVRA> included)
+        # is never an ADDITIONAL candidate, so an installed rt/debug family
+        # cannot be re-offered as "additional".
+        inst=""
+        for ki in "${!KERNEL_INVENTORY_PKGS[@]}"; do
+            while IFS=',' read -r p; do
+                [[ "$p" == "$name" || "$p" == "$name"-* ]] && inst=1
+            done <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}"
+        done
+        [[ -n "$inst" ]] && continue
         kernel_additional_candidate_add flavor "$family" \
             "$name-$nevra,$name-devel-$nevra" "$nevra" \
             "$(rpm_flavor_installability "$name-$nevra" "$name-devel-$nevra")"
@@ -73120,7 +74369,8 @@ apk_flavor_installability()
 
 # ============================================================================
 # The additional-kernel install verbs (the Kernels table's Load-additional
-# dialog + the kernel menu's walk-through rows).
+# dialog — the family browsing no longer rides the kernel menu, the user's
+# ruling).
 # ============================================================================
 
 # The shared post-install tail: re-collect the inventory (the new kernel is
@@ -73165,7 +74415,7 @@ kernel_additional_install_post()
 # $1 = the pre-built confirmation sentence (the caller probes the switch
 # availability first); returns 0 = proceed / 1 = decline.  Without an
 # interactive channel the verb is itself the explicit intent (the round-134
-# no-channel rule); the menu-dispatch pre-confirmation skips the second ask.
+# no-channel rule).
 kernel_additional_install_confirm()
 {
     local cand_inst="$1"
@@ -73280,18 +74530,25 @@ kernel_additional_install_apk()
 }
 
 # `kernel-install-additional` — the guarded install of ONE additional kernel
-# candidate (the Kernels table's Load-additional dialog + the kernel menu).
-# The candidate re-derives FRESH from the scope's own repositories (the
-# dependency proof at dispatch — never the stale cached baseline); the CONFIRM
-# names the exact packages + versions (+ the round-72 boot-selection shape);
-# the post-install re-collection rebuilds the initramfs + bootloader and the
-# round-72 guarded grubenv ensure attempts the switch.  Never offered for a
-# candidate the simulation did not prove installable.
+# candidate (the Kernels table's Load-additional dialog — the family browsing
+# no longer rides the kernel menu, the user's ruling).  The family selector
+# arrives via `--family` (required at parse time), so the picked family token
+# reaches the verb by name and every refusal verdict names it.  The candidate
+# re-derives FRESH from the scope's own repositories (the dependency proof at
+# dispatch — never the stale cached baseline); the CONFIRM names the exact
+# packages + versions (+ the round-72 boot-selection shape); the post-install
+# re-collection rebuilds the initramfs + bootloader and the round-72 guarded
+# grubenv ensure attempts the switch.  Never offered for a candidate the
+# simulation did not prove installable.
 repair_kernel_install_additional()
 {
     local family="${REPAIR_KERNEL_FAMILY:-}" i pkgs="" version="" status="" kind=""
     kernel_manager_prepare_inventory
     kernel_additional_candidates_collect
+    # The parse-time --family guard makes this defensive only: an empty family
+    # can no longer reach the verb through any dispatch, so the empty-param
+    # unknown-family refusal the user saw never occurs.  A family the fresh
+    # candidate scan does not carry is refused by name below (no-candidate).
     [[ -n "$family" ]] || { repair_change_status "kernels:install-additional" "unchanged|$(reason kernel-additional-unknown-family "")"; return 0; }
     for i in "${!KERNEL_CANDIDATE_FAMILY[@]}"; do
         [[ "${KERNEL_CANDIDATE_FAMILY[$i]}" == "$family" ]] || continue
@@ -73325,15 +74582,16 @@ repair_kernel_install_additional()
 }
 
 # `kernel-install-mainline` — the foreign MAINLINE source rides the isolated
-# framework: the MANUAL-ONLY gate (the kernel walk-through is the only legal
-# caller — an automated dispatch path never reaches the arm), the isolated
-# Debian-suite scan + the simulation-first dependency proof (the shared
-# isolated_apt_suite_flow machinery, never a repository added to the scope's
-# sources), and the honest refusal.  The Ubuntu-family mainline builds are
-# external downloads the tool never fetches automatically and the isolated
-# install apply arm is the named follow-up (plan-refused-not-shipped), so the
-# action always ends in the honest refusal naming the reality — never a
-# fabricated source, never a silent partial.
+# framework: the MANUAL-ONLY gate (no caller sets KERNEL_WALKTHROUGH_SESSION
+# since the menu dropped the row — the user's family-browsing ruling — so an
+# automated dispatch path can never reach the arm and the verb stays
+# dormant), the isolated Debian-suite scan + the simulation-first dependency
+# proof (the shared isolated_apt_suite_flow machinery, never a repository
+# added to the scope's sources), and the honest refusal.  The Ubuntu-family
+# mainline builds are external downloads the tool never fetches automatically
+# and the isolated install apply arm is the named follow-up
+# (plan-refused-not-shipped), so the action always ends in the honest refusal
+# naming the reality — never a fabricated source, never a silent partial.
 repair_kernel_install_mainline()
 {
     local probe_pkg="" plan_out="" suite="" p scan_note=""
@@ -73800,10 +75058,10 @@ kernel_interactive_menu()
     # for the whole loop, so the map-row sections are re-emitted here and the
     # GUI commits them while the menu stays open).
     INTERACTIVE_MENU_SCOPED_REGEN=1
-    # The mainline ride's MANUAL-ONLY gate: the walk-through session is the
-    # only legal caller of `kernel-install-mainline` (the isolated framework's
-    # install-arm gate discipline — an automated dispatch never reaches it).
-    KERNEL_WALKTHROUGH_SESSION=1
+    # The mainline ride's MANUAL-ONLY gate stays armed in the verb itself:
+    # with the menu no longer offering the install-mainline row (the user's
+    # family-browsing ruling), no caller sets KERNEL_WALKTHROUGH_SESSION, so
+    # `kernel-install-mainline` remains dormant and fails closed.
     # The changed-action gate for the regen: the sub-actions run in subshells
     # (the containment pattern), so the change record crosses the boundary
     # through the per-session status history file written by
@@ -73822,8 +75080,7 @@ kernel_interactive_menu()
     local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note="" upgrade_hazard_note=""
     local repo_latest_not_installable_reason="" repo_latest_state="" repo_latest_label=""
     local warning_lines="" incompat_i incompat_bound
-    local cand_i cand_family cand_pkgs cand_version
-    local -a global_labels=() global_stages=() global_params=()
+    local -a global_labels=() global_stages=()
     local -a kern_versions=() kern_states=() kern_action_lists=()
     local -a kern_refusal_notes=()
     local -a kern_held_notes=()
@@ -73847,14 +75104,9 @@ kernel_interactive_menu()
             # the versionlock list / pacman.conf): the re-collected inventory
             # does not carry it, so probe it fresh for the re-displayed menu.
             kernel_hold_state_probe || true
-            # The additional-kernel candidates are live repository evidence
-            # too — re-derive them fresh for the re-displayed menu (the same
-            # probe-don't-prefilter rule; an older baseline carried none).
-            kernel_additional_candidates_collect || true
         fi
         global_labels=()
         global_stages=()
-        global_params=()
         kern_versions=()
         kern_states=()
         kern_action_lists=()
@@ -73980,40 +75232,16 @@ kernel_interactive_menu()
             fi
         fi
 
-        # The additional-kernel install surface (the user's finding — the
-        # load-additional walk-through rows).  The candidates ride the SOFT
-        # candidate evidence (the cached baseline's `Kernel install
-        # candidate:` lines or the live re-derivation above — an older
-        # baseline carries none and simply offers nothing).  Only the
-        # INSTALLABLE flavor candidates are numbered selectable entries (the
-        # no-action rule); the mainline row is the honest isolated ride.
-        if [[ "${KERNEL_CANDIDATES_COLLECTED:-0}" != 1 ]]; then
-            kernel_additional_candidates_collect || true
-        fi
-        for cand_i in "${!KERNEL_CANDIDATE_KIND[@]}"; do
-            [[ "${KERNEL_CANDIDATE_KIND[$cand_i]}" == flavor ]] || continue
-            [[ "${KERNEL_CANDIDATE_STATUS[$cand_i]}" == installable ]] || continue
-            cand_family="${KERNEL_CANDIDATE_FAMILY[$cand_i]}"
-            cand_pkgs="${KERNEL_CANDIDATE_PKGS[$cand_i]}"
-            cand_version="${KERNEL_CANDIDATE_VERSION[$cand_i]}"
-            global_labels+=("Install additional kernel family $cand_family ($cand_pkgs, version $cand_version)")
-            global_stages+=("install-additional")
-            global_params+=("$cand_family")
-        done
-        # The mainline ride: offered ONLY where the honest reality names a
-        # foreign source that actually exists (the Ubuntu-family
-        # kernel.ubuntu.com builds) — the row IS the isolated proof entry.
-        # Every other family's refusal stays in the diagnostic evidence and
-        # the Kernels table's dialog (an action that can only refuse is never
-        # a numbered menu entry — the round-75 no-action rule).
-        for cand_i in "${!KERNEL_CANDIDATE_KIND[@]}"; do
-            [[ "${KERNEL_CANDIDATE_KIND[$cand_i]}" == mainline ]] || continue
-            [[ "${KERNEL_CANDIDATE_STATUS[$cand_i]}" == foreign-source:* ]] || continue
-            global_labels+=("Load mainline kernels (foreign source — the isolated proof)")
-            global_stages+=("install-mainline")
-            global_params+=("")
-            break
-        done
+        # The additional-kernel family browsing lives ONLY in the Kernels
+        # table's Load-additional dialog (the user's ruling — the menu is for
+        # the immediate repair of kernels already/partially installed: the
+        # removals, the hold/release rings, the prior-kernel install, the
+        # vendor-newer repo-latest and the verify).  No install-additional /
+        # install-mainline rows are numbered entries here — the family rows'
+        # dispatch plumbing (the parallel param array + the
+        # KERNEL_ADDITIONAL_FAMILY selector) left with them, so the
+        # picked-family token can no longer be lost or shifted by an
+        # off-by-one between the display and the verb.
 
         # Round 70 (the user's finding: "no option to roll back or install
         # prior kernel" — the consistent-inventory shortcut bypassed the menu
@@ -74472,11 +75700,6 @@ kernel_interactive_menu()
             elif (( answer >= total + num_partials + 1 && answer <= total + num_partials + num_globals )); then
                 # A global action was selected: run it directly and re-prompt.
                 choice="${global_stages[$((answer - total - num_partials - 1))]}"
-                # The additional-kernel install rides its family in the
-                # parallel param array (the per-selection selector).
-                if [[ "$choice" == install-additional ]]; then
-                    KERNEL_ADDITIONAL_FAMILY="${global_params[$((answer - total - num_partials - 1))]}"
-                fi
                 # Round 3 (G1): the dispatch-level terminal CONFIRM for the
                 # M-class global actions — the removals and the
                 # install-repo-latest (unconditional; the F2 hazard text
@@ -74518,14 +75741,6 @@ kernel_interactive_menu()
                     hold-meta) ( kernel_hold_apply hold meta ) || true ;;
                     release-holds) ( kernel_hold_apply unhold all ) || true ;;
                     recheck-hold) ( kernel_hold_apply unhold recheck ) || true ;;
-                    # The additional-kernel install surface: the menu's
-                    # dispatch-level CONFIRM already named the exact packages
-                    # + versions, so the verb's own CONFIRM does not fire a
-                    # second time (KERNEL_ADDITIONAL_PRE_CONFIRMED).  The
-                    # mainline ride reports its honest refusal inside the
-                    # verb (the manual-only gate + the isolated proof).
-                    install-additional) ( KERNEL_ADDITIONAL_PRE_CONFIRMED=1 repair_kernel_install_additional ) || true ;;
-                    install-mainline) ( repair_kernel_install_mainline ) || true ;;
                 esac
                 # The chosen sub-action may have mutated the target: drop the
                 # cached baseline so the next display re-collects fresh.
@@ -74560,7 +75775,6 @@ kernel_interactive_menu()
     # regens mounted — the plain non-lazy peel-until-clean release, so the
     # healthy completion leaves no snapshot-top mount and no MOUNT_LEAK
     # evidence behind.
-    KERNEL_WALKTHROUGH_SESSION=0
     kernel_repair_release_snapshot_top
     return 0
 }
