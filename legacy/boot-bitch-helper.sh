@@ -5456,6 +5456,11 @@ target_has_path()
 # Read-only Debian package-state evidence from the target dpkg database.  The
 # target is not chrooted while the backend profile is built, so this reads the
 # database file directly instead of invoking dpkg-query inside the target.
+# A HELD package (`Status: hold ok installed` — apt-mark hold flips the
+# desired-action flag, the package stays fully installed) is installed too:
+# the state probe must never read a held kernel's packages as gone (the
+# additional-family finding — a fully-held kernel classified as residue and
+# its held common headers dropped from the grouped set).
 target_dpkg_package_installed()
 {
     local pkg="$1" status_file="$TARGET_ROOT/var/lib/dpkg/status"
@@ -5468,7 +5473,7 @@ target_dpkg_package_installed()
                 if ($i ~ /^Package: /) name = substr($i, 10)
                 else if ($i ~ /^Status: /) state = substr($i, 9)
             }
-            if (name == pkg && state == "install ok installed") { found = 1; exit }
+            if (name == pkg && (state == "install ok installed" || state == "hold ok installed")) { found = 1; exit }
         }
         END { exit(found ? 0 : 1) }
     ' "$status_file"
@@ -12994,15 +12999,23 @@ kernel_headers_compiler_metagap_names()
     printf '%s\n' "$metagap_list"
 }
 
-# Collect the read-only kernel inventory, the running/latest/managed
-# protection set and the removable complement.  Kernel identity comes from the
+# Collect the read-only kernel inventory, the running/latest protection set
+# and the removable complement.  Kernel identity comes from the
 # authoritative module-tree directories (/usr/lib/modules/* and
 # /lib/modules/*), and each kernel's packages are mapped through dpkg -S
 # ownership (never by parsing a package-name flavour suffix), so the
 # arch-independent common headers are grouped with the kernel whose arch
 # headers depend on them.  The protection set is running ∪ latest ∪
-# managed-default ∪ metapackage(s); every metapackage is a role=metapackage
-# token (never removed) and never a versioned kernel.
+# metapackage(s): the running kernel and the newest (legacy_sort_versions) kernel are
+# never removable, and every metapackage is a protected role=metapackage
+# token (never removed) and never a versioned kernel.  A version an
+# installed metapackage pins (the managed-default class) is still ANNOTATED
+# in the protected evidence but no longer excluded from the removable set
+# (round N — the additional-family finding: an older kernel whose own
+# family's metas pin it must classify REMOVABLE like any other superseded
+# kernel; the removal transaction's own guards keep the safety — the
+# plan-time validators, the round-80 cascade/downgrade machinery and the D4
+# held refusal).
 kernel_inventory_collect()
 {
     # Round 118 (performance): re-collect only when the state is not already
@@ -13246,15 +13259,22 @@ kernel_inventory_collect()
         # re-runs a no-op apt transaction forever (the "Package '…' is not
         # installed, so not removed" class); the orphaned-kernel cleanup is
         # the resolution.  apt/dpkg-scoped (the residue evidence class); the
-        # other backends keep the pre-round-74 classification.
+        # other backends keep the pre-round-74 classification.  A HELD
+        # package IS installed (`hold ok installed`), so a fully-held kernel
+        # is a live kernel here, never residue.
         if [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
             kernel_version_has_installed_packages "${KERNEL_INVENTORY_PKGS[$i]}" || continue
         fi
-        local managed=false
-        for m in "${KERNEL_MANAGED[@]:-}"; do
-            [[ "$m" == "$v" ]] && managed=true
-        done
-        [[ "$managed" == false ]] && KERNEL_REMOVABLE+=("$v")
+        # Round N (the additional-family finding — the user's TUXEDO host): a
+        # version an installed metapackage pins (the managed-default class) is
+        # no longer excluded from the removable set.  The newest stays
+        # protected by the KERNEL_LATEST skip above and the running kernel by
+        # KERNEL_RUNNING; the removal transaction's own guards keep the
+        # safety — the plan-time validators, the round-80 managed-metapackage
+        # cascade/downgrade machinery (a meta whose pins reference only the
+        # removed kernel goes WITH the transaction; mixed pins without a
+        # re-point fail closed) and the D4 held refusal.
+        KERNEL_REMOVABLE+=("$v")
     done
 
     # Flat removal plan (packages, one per element).
@@ -37992,7 +38012,12 @@ diagnostic_kernel_inventory()
         for m in "${KERNEL_MANAGED[@]:-}"; do
             [[ "$m" == "$v" ]] && managed=true
         done
-        if [[ "$managed" == true ]]; then
+        # Round N (the additional-family finding): a REMOVABLE version is
+        # never emitted under "Kernel protected:" — its managed-default pin
+        # is the removal transaction's business (the round-80 cascade), not a
+        # protection claim.  Only a protected pinned version (the newest, or
+        # a running kernel) keeps the annotation.
+        if [[ "$managed" == true ]] && ! kernel_is_removable "$v"; then
             role="${role:+$role,}managed-default"
         fi
         if [[ -n "$role" ]]; then
@@ -38116,6 +38141,13 @@ diagnostic_kernel_inventory()
             echo "Kernel boot selection: $v unavailable|${avail#boot-default-unavailable|}"
         fi
     done
+    # The Default-column evidence (the user's "Boot default" design): which
+    # installed kernel the boot chain boots from next — the explicit saved
+    # selection, or the honest unselected state with the last-successful-boot
+    # fallback (kernel_default_boot_evidence — the shared saved_entry/BLS/
+    # boot-history readers).  SOFT evidence — an older baseline simply lacks
+    # this line and the GUI falls back to the running-kernel marker.
+    kernel_default_boot_evidence
     # Round N (the cache-once layer): the honest age note for the repository-
     # evidence legs that served from the persistent cache this run.
     kernel_repo_evidence_cache_notes
@@ -38495,6 +38527,89 @@ grubenv_saved_entry_evidence()
                 ;;
         esac
     fi
+}
+
+# ---------------------------------------------------------------------------
+# The kernel manager's Default-column evidence (the user's "Boot default"
+# design): which installed kernel the boot chain will boot from next.
+# ---------------------------------------------------------------------------
+# Prints ONE of
+#   explicit <kver> source=saved-entry     the grubenv saved_entry under
+#                                          GRUB_DEFAULT=saved resolves to <kver>
+#                                          (non-BLS GRUB — the shared
+#                                          classification)
+#   explicit <kver> source=bls-default     the Fedora/RHEL BLS saved_entry
+#                                          names <kver>'s BLS entry id
+#   unselected fallback=<kver> basis=running      no explicit selection; the
+#                                                 running kernel is the last
+#                                                 successful boot (host scope)
+#   unselected fallback=<kver> basis=boot-history  no explicit selection; the
+#                                                 boot-history pass names the
+#                                                 scope's last successful boot
+#                                                 kernel (target scope)
+#   unselected fallback=none               no explicit selection and no
+#                                          fallback kernel provable (the GUI
+#                                          shows the honest empty)
+# Read-only.  The shared readers are the single sources — the grubenv
+# saved_entry classification, the BLS entry-id map and the boot-history walk —
+# never a second divergent parser.  A saved_entry only constitutes an explicit
+# selection when the chain honours it (the selected backend is GRUB and
+# GRUB_DEFAULT=saved); any other shape is the honest unselected state.
+kernel_default_boot_evidence()
+{
+    local grubenv="$TARGET_ROOT$(grub_env_path)" saved_entry="" default_setting=""
+    local kind="" value="" kver="" version="" id="" fallback="" basis=""
+    if [[ "${TARGET_BOOTLOADER_BACKEND:-}" == grub && -f "$grubenv" ]]; then
+        if grub2_layout_detected && [[ -d "$TARGET_ROOT/boot/loader/entries" ]]; then
+            # Fedora/RHEL BLS shape: saved_entry is the BLS entry filename id;
+            # fedora_bls_entry_ids maps "<version>\t<id>" (the same map the
+            # Make Default capability consumes).
+            default_setting="$(legacy_sed_ext -n 's/^[[:space:]]*GRUB_DEFAULT[[:space:]]*=[[:space:]]*"?([^"#[:space:]]+)"?.*/\1/p' \
+                "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
+            saved_entry="$(strings "$grubenv" 2>/dev/null | legacy_sed_ext -n 's/^saved_entry=(.*)$/\1/p' | head -n1 || true)"
+            if [[ "$default_setting" == saved && -n "$saved_entry" ]]; then
+                while IFS=$'\t' read -r version id; do
+                    if [[ "$id" == "$saved_entry" && -n "$version" ]]; then
+                        printf 'explicit %s source=bls-default\n' "$version"
+                        return 0
+                    fi
+                done < <(fedora_bls_entry_ids)
+            fi
+        else
+            # Non-BLS GRUB shape: the shared classification
+            # (resolved\t<value>\t<kver>).
+            default_setting="$(legacy_sed_ext -n 's/^[[:space:]]*GRUB_DEFAULT[[:space:]]*=[[:space:]]*"?([^"#[:space:]]+)"?.*/\1/p' \
+                "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
+            if [[ "$default_setting" == saved ]] \
+                && IFS=$'\t' read -r kind value kver < <(grubenv_saved_entry_classification || true) \
+                && [[ "$kind" == resolved && -n "$kver" ]]; then
+                printf 'explicit %s source=saved-entry\n' "$kver"
+                return 0
+            fi
+        fi
+    fi
+    # The unselected state: the fallback is the running kernel on the running
+    # host (the last successful boot by definition), else the scope's own most
+    # recent proven successful boot from the boot-history pass (idempotent —
+    # the errors section shares the collected state on combined runs).
+    if (( RUNNING_HOST_MODE == 1 )); then
+        if [[ -n "${KERNEL_RUNNING:-}" && "$KERNEL_RUNNING" != none ]]; then
+            fallback="$KERNEL_RUNNING"
+            basis=running
+        fi
+    else
+        boot_history_collect
+        if [[ -n "${BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL:-}" ]]; then
+            fallback="$BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL"
+            basis=boot-history
+        fi
+    fi
+    if [[ -n "$fallback" ]]; then
+        printf 'unselected fallback=%s basis=%s\n' "$fallback" "$basis"
+    else
+        printf 'unselected fallback=none\n'
+    fi
+    return 0
 }
 
 # ---------------------------------------------------------------------------
@@ -40625,6 +40740,11 @@ BOOT_HISTORY_COLLECTED=0
 BOOT_HISTORY_FAILED_KERNELS=()
 BOOT_HISTORY_FAILURE_LINES=()
 BOOT_HISTORY_FREEZE_LINES=()
+# The kernel of the scope's most recent PROVEN successful boot (reached the
+# display manager or graphical session) — the Default-column fallback for the
+# kernel manager when no explicit next-boot selection exists.  Empty when the
+# journal evidence cannot prove one (fail closed).
+BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL=""
 BOOT_HISTORY_MAX_PRIOR_BOOTS="${BOOT_HISTORY_MAX_PRIOR_BOOTS:-4}"
 # Bounded tail captured per prior boot for the freeze-signature check (the
 # shutdown sequence of a cleanly-ended boot and the driver-runtime-state
@@ -40678,6 +40798,7 @@ boot_history_collect()
     BOOT_HISTORY_FAILED_KERNELS=()
     BOOT_HISTORY_FAILURE_LINES=()
     BOOT_HISTORY_FREEZE_LINES=()
+    BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL=""
     command -v journalctl >/dev/null 2>&1 || return 0
     [[ "$(target_logging_backend)" == journald ]] || return 0
     target_journal_evidence_present || return 0
@@ -40729,6 +40850,15 @@ boot_history_collect()
         kernel="$(boot_kernel_version_for_journal "$boot_text" || true)"
         [[ -n "$kernel" ]] || continue
         level="$(boot_reached_level_for_journal "$boot_text")"
+        # The last-successful-boot kernel (the kernel manager's Default-column
+        # fallback): the walk is newest-first, so the first boot that provably
+        # reached the display manager or graphical session is the newest
+        # successful boot.  Read-only; only ever recorded, never a gate.
+        if [[ -z "$BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL" ]]; then
+            case "$level" in
+                desktop|login-manager) BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL="$kernel" ;;
+            esac
+        fi
         # desktop and login-manager both prove the graphics stack came up; grub
         # means no evidence (skipped fail-closed).  Only tty/kernel count as a
         # prior boot that failed to reach graphical.
@@ -40770,6 +40900,13 @@ boot_history_collect()
             boot_text="$(printf '%s\n' "$boot_raw" | journal_boot_relevant_filter 2>/dev/null || true)"
             kernel="$(boot_kernel_version_for_journal "$boot_text" || true)"
             if [[ -n "$kernel" ]]; then
+                # The target's own most recent boot IS the newest boot: a
+                # proven success there overwrites any prior-boot value (the
+                # Default-column fallback names the LAST successful boot).
+                level="$(boot_reached_level_for_journal "$boot_text")"
+                case "$level" in
+                    desktop|login-manager) BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL="$kernel" ;;
+                esac
                 freeze_evidence="$(boot_freeze_signature "$boot_raw" "$boot_tail" 2>/dev/null || true)"
                 if [[ -n "$freeze_evidence" ]]; then
                     BOOT_HISTORY_FREEZE_LINES+=("Boot history freeze signature: $kernel (boot 0): $freeze_evidence")
@@ -71451,7 +71588,7 @@ apt_kernel_cleanup_stage()
             return 0
         fi
 
-        local pinned pinned_any pinned_removed_only
+        local pinned pinned_any pinned_removed_only pinned_any_removed
         local -a cascade_metas=()
         while IFS= read -r meta_pkg; do
             [[ -n "$meta_pkg" ]] || continue
@@ -71464,16 +71601,25 @@ apt_kernel_cleanup_stage()
             fi
             pinned_any=false
             pinned_removed_only=true
+            pinned_any_removed=false
             while IFS= read -r pinned; do
                 [[ -n "$pinned" ]] || continue
                 pinned_any=true
-                kernel_is_removal_candidate "$pinned" || pinned_removed_only=false
+                if kernel_is_removal_candidate "$pinned"; then
+                    pinned_any_removed=true
+                else
+                    pinned_removed_only=false
+                fi
             done < <(apt_managed_kernel_versions "$meta_pkg" 2>/dev/null || true)
             if [[ "$pinned_any" == true && "$pinned_removed_only" == true ]]; then
                 cascade_metas+=("$meta_pkg")
-            elif [[ "$pinned_any" == true ]]; then
-                # Mixed pins (removed + surviving) without a re-point: fail
-                # closed, never a half-clean removal.
+            elif [[ "$pinned_any_removed" == true ]]; then
+                # Genuine mixed pins (removed + surviving) without a re-point:
+                # fail closed, never a half-clean removal.  A meta whose pins
+                # reference ONLY surviving kernels falls through untouched —
+                # the additional-family shape (the removed kernel's family's
+                # metas pin the removed kernel while another family's metas
+                # pin the surviving newest; apt never disturbs the latter).
                 repair_change_status "$KERNEL_STAGE_STATUS_KEY" \
                     "unchanged|$(reason managed-default-metapackage-cascade "$meta_pkg" "$surviving_kernel")"
                 return 0
@@ -73526,11 +73672,11 @@ kernel_hold_confirm()
             ;;
         hold:versioned|hold:this)
             action_label="Hold the kernel ${kernel_label} ($(kernel_hold_pretty $targets))"
-            action_detail="This pins the installed working kernel ${kernel_label}'s own package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold so an upgrade or autoremove cannot remove the one kernel that still works."
+            action_detail="This applies a deliberate, reversible pin to the kernel ${kernel_label}'s own package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold, so an upgrade or autoremove cannot remove this kernel's package set."
             ;;
         hold:all)
-            action_label="Hold the kernel upgrade chain and the working kernel ($(kernel_hold_pretty $targets))"
-            action_detail="This pins both the kernel metapackage chain and the installed working kernel ${KERNEL_LATEST}'s package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold."
+            action_label="Hold the kernel upgrade chain and the installed kernel ($(kernel_hold_pretty $targets))"
+            action_detail="This pins both the kernel metapackage chain and the installed kernel ${KERNEL_LATEST}'s package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold."
             ;;
         unhold:*)
             action_label="Release the kernel holds ($(kernel_hold_pretty $targets))"
@@ -73540,9 +73686,11 @@ kernel_hold_confirm()
             return 0
             ;;
     esac
-    # The temporary nature + the re-check promise ride every hold CONFIRM.
+    # The temporary nature + the re-check promise ride every hold CONFIRM
+    # (the neutral wording — the round-72 module-support framing stays only
+    # in the incompatibility-remedy CONFIRMs).
     if [[ "$direction" == hold ]]; then
-        action_detail+=" This is a temporary, reversible pin; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel."
+        action_detail+=" This is a temporary, reversible pin; Boot Bitch re-checks it on every kernel diagnostic and offers the release."
     fi
     interactive_menu_action_confirm "$action_label" "$action_detail"
 }

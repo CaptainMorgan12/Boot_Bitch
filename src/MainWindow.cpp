@@ -4592,7 +4592,7 @@ const MsgSpec kMsgSpecs[] = {
     { "kernel-hold-versionlock", QT_TRANSLATE_NOOP("MainWindow", "Applying the kernel %1 through dnf5 versionlock") },
     { "kernel-hold-write-failed", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 write failed; nothing was changed.") },
     { "kernel-headers-install", QT_TRANSLATE_NOOP("MainWindow", "Installing the missing headers for the newest kernel: %1") },
-    { "kernel-install-additional", QT_TRANSLATE_NOOP("MainWindow", "Installing the additional kernel family %1: %2") },
+    { "kernel-install-additional", QT_TRANSLATE_NOOP("MainWindow", "Installing the additional kernel family %1") },
     { "kernel-install-repo-latest", QT_TRANSLATE_NOOP("MainWindow", "Installing the repository-latest kernel image: %1") },
     { "kernel-orphaned-plan", QT_TRANSLATE_NOOP("MainWindow", "Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.") },
     { "kernel-partial-removal-plan", QT_TRANSLATE_NOOP("MainWindow", "Incomplete kernel removal plan: removing %2 versioned package(s) of kernel %1: %3") },
@@ -7362,6 +7362,14 @@ QTableWidgetItem *readOnlyItem(const QString &text)
     return item;
 }
 
+// The role the wrapped-row pass stores each cell's FULL (unelided) text in
+// while an over-cap cell is displayed elided — the restore source when the
+// column widens back (the only store of the original text; the item's own
+// tooltip, set by readOnlyItem, already carries the full verbatim text).
+// The copy action reads it too, so copying an elided cell yields the full
+// text (the pre-elision copy semantics).
+static constexpr int kFullCellTextRole = Qt::UserRole + 1;
+
 // Natural-order text comparison: embedded digit runs compare by value so
 // /dev/sda2 sorts before /dev/sda10 and "snapshot 9" before "snapshot 10".
 // Non-digit characters use the locale collation. The comparison is
@@ -7596,7 +7604,10 @@ void installCopyAction(QAbstractItemView *view)
                     output += QLatin1Char('\t');
                 }
             }
-            output += index.data(Qt::DisplayRole).toString();
+            const QVariant fullCell = index.data(kFullCellTextRole);
+            output += fullCell.isValid() && !fullCell.toString().isEmpty()
+                ? fullCell.toString()
+                : index.data(Qt::DisplayRole).toString();
             previous = index;
             first = false;
         }
@@ -39592,6 +39603,16 @@ void MainWindow::runKernelRepairSession()
 constexpr int kKernelActionPaneMinWidth = 170;
 constexpr int kKernelActionPaneMaxWidth = 240;
 
+// The Kernels-table Default-column layout constants (the user's refinements):
+// the Hold column (index 2, right of State) gets the WIDER share of the
+// content-proportional hand-out — its hold-state text is the wrapping
+// offender — and the wrapped cells cap at four lines (beyond the cap a cell
+// elides and its tooltip carries the full text).  The minimum-size
+// discipline stays.
+constexpr int kKernelManagerHoldColumn = 2;
+constexpr double kKernelManagerHoldColumnBoost = 1.75;
+constexpr int kKernelManagerMaxCellLines = 4;
+
 // Whether the active scope's cached kernel section carries the D9 manager
 // evidence (the `Kernel hold backend:` line) — the fail-closed gate for the
 // Kernels tab.
@@ -39747,6 +39768,39 @@ static QString kernelManagerMatrixCellText(const QString &state)
     return state;
 }
 
+// The line-cap elision of one wrapped cell: trims trailing words until the
+// wrapped text fits the line cap and appends the ellipsis glyph — the full
+// content stays available via the cell tooltip.  A text that already fits
+// comes back unchanged.
+static QString elideWrappedTextToLineCap(const QFontMetrics &metrics, const QString &text,
+                                         int width, int maxLines)
+{
+    const int capHeight = maxLines * metrics.lineSpacing();
+    const auto wrappedHeight = [&metrics, width](const QString &candidate) {
+        return metrics.boundingRect(
+            QRect(0, 0, width, 10000),
+            Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop, candidate).height();
+    };
+    if (wrappedHeight(text) <= capHeight) {
+        return text;
+    }
+    QStringList words = text.split(QRegularExpression(QStringLiteral("\\s+")),
+                                   Qt::SkipEmptyParts);
+    while (!words.isEmpty()) {
+        words.removeLast();
+        if (words.isEmpty()) {
+            // One unbreakable word wider than the column: single-line
+            // elision (the tooltip carries the full text).
+            return metrics.elidedText(text, Qt::ElideRight, width);
+        }
+        const QString candidate = words.join(QStringLiteral(" ")) + QStringLiteral("…");
+        if (wrappedHeight(candidate) <= capHeight) {
+            return candidate;
+        }
+    }
+    return QString();
+}
+
 // The shared wrapped-row height pass for the kernel-manager surfaces (the
 // Kernels table and the additional-kernel candidates dialog — the
 // capabilities-table discipline): each row's height derives from the wrapped
@@ -39755,11 +39809,18 @@ static QString kernelManagerMatrixCellText(const QString &state)
 // wrapped boundingRect height; a widened column shrinks the row back
 // (setRowHeight sets both directions, deliberately — sizeHint-based
 // row-resizing may keep a previous larger height).
+// A table with the "wrappedCellMaxLines" property (the Kernels table — the
+// user's refinement) CAPS the wrapped cells at that many lines: beyond the
+// cap a cell is displayed elided (the full text kept in kFullCellTextRole;
+// the cell tooltip carries the full verbatim content) and restored when the
+// column widens back.  A table without the property (the candidates dialog)
+// keeps the historical unlimited behavior.
 static void resizeWrappedTableRows(QTableWidget *table)
 {
     if (!table) {
         return;
     }
+    const int maxLines = qMax(0, table->property("wrappedCellMaxLines").toInt());
     const QFontMetrics metrics(table->font());
     const int oneLineHeight = metrics.lineSpacing() + 10;
     table->verticalHeader()->setDefaultSectionSize(oneLineHeight);
@@ -39769,18 +39830,50 @@ static void resizeWrappedTableRows(QTableWidget *table)
         bool needsWrapping = false;
         for (int column = 0; column < table->columnCount(); ++column) {
             QTableWidgetItem *item = table->item(row, column);
-            if (!item || item->text().isEmpty()) {
+            if (!item) {
+                continue;
+            }
+            // The full text: the item's own when never elided, else the
+            // stored original (the restore source).
+            QString full = item->data(kFullCellTextRole).toString();
+            if (full.isEmpty()) {
+                full = item->text();
+            }
+            if (full.isEmpty()) {
                 continue;
             }
             const int availableWidth = qMax(24, table->columnWidth(column) - 14);
-            if (metrics.horizontalAdvance(item->text()) <= availableWidth) {
+            if (metrics.horizontalAdvance(full) <= availableWidth) {
+                // Fits on one line (possibly re-widened): restore the full
+                // text and clear the elision marker.
+                if (item->text() != full) {
+                    item->setText(full);
+                }
+                item->setData(kFullCellTextRole, QString());
                 continue;
             }
             needsWrapping = true;
             const QRect bounds = metrics.boundingRect(
                 QRect(0, 0, availableWidth, 10000),
-                Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop, item->text());
-            rowHeight = qMax(rowHeight, bounds.height() + 10);
+                Qt::TextWordWrap | Qt::AlignLeft | Qt::AlignTop, full);
+            if (maxLines > 0 && bounds.height() > maxLines * metrics.lineSpacing()) {
+                // Over the line cap: elide to the cap and keep the full text
+                // for the restore; the cell tooltip already carries the full
+                // verbatim content (readOnlyItem).
+                const QString elided = elideWrappedTextToLineCap(metrics, full,
+                                                                  availableWidth, maxLines);
+                if (item->text() != elided) {
+                    item->setData(kFullCellTextRole, full);
+                    item->setText(elided);
+                }
+                rowHeight = qMax(rowHeight, maxLines * metrics.lineSpacing() + 10);
+            } else {
+                if (item->text() != full) {
+                    item->setText(full);
+                }
+                item->setData(kFullCellTextRole, QString());
+                rowHeight = qMax(rowHeight, bounds.height() + 10);
+            }
         }
         table->setRowHeight(row, needsWrapping ? rowHeight : oneLineHeight);
     }
@@ -39788,13 +39881,17 @@ static void resizeWrappedTableRows(QTableWidget *table)
 
 // The shared content-proportional column pass (the Kernels table and the
 // additional-kernel candidates dialog): each column's natural width is its
-// content's sizeHint (the header label + every cell, the widest wins),
-// floored at the minimum section size; the available viewport width is then
-// handed out PROPORTIONALLY to those natural widths, so a column with wide
-// content (the module-build matrix columns; the candidates' long
-// linux-image-…,linux-headers-… package pairs) keeps its share and cells
-// only wrap when the available space genuinely requires it (wrapping is the
-// last resort at the narrow end).  The last column takes the remainder (the
+// content's width (the header label + every cell, the widest wins — the
+// FULL text even when a cell is currently elided by the line cap, so the
+// elision never shrinks a column's share), floored at the minimum section
+// size; the available viewport width is then handed out PROPORTIONALLY to
+// those natural widths, so a column with wide content (the module-build
+// matrix columns; the candidates' long linux-image-…,linux-headers-…
+// package pairs) keeps its share and cells only wrap when the available
+// space genuinely requires it (wrapping is the last resort at the narrow
+// end).  boostColumn/boostFactor give one column a wider share of the
+// hand-out (the Kernels table's Hold column — the hold-state text is the
+// wrapping offender).  The last column takes the remainder (the
 // stretch-last section); the horizontal scrollbar appears only when the
 // floored sum exceeds the viewport (the table scrolls inside its own
 // viewport, never the page).  identityFloor keeps the first column's
@@ -39803,7 +39900,8 @@ static void resizeWrappedTableRows(QTableWidget *table)
 // share at the narrow end too).  The wrapped row heights follow the new
 // widths inside the pass; the two-pass scrollbar-toggle convergence mirrors
 // applyDeviceColumnLayout (the Systems pattern).
-static void distributeTableColumnsProportionally(QTableWidget *table, int identityFloor = 0)
+static void distributeTableColumnsProportionally(QTableWidget *table, int identityFloor = 0,
+                                                 int boostColumn = -1, double boostFactor = 1.0)
 {
     QHeaderView *header = table ? table->horizontalHeader() : nullptr;
     const int columnCount = table ? table->columnCount() : 0;
@@ -39828,19 +39926,43 @@ static void distributeTableColumnsProportionally(QTableWidget *table, int identi
         }
 
         // The natural (content-driven) width per column: the widest item
-        // sizeHint + padding, never below the minimum section size.
+        // + padding, never below the minimum section size.  The width
+        // derives from the FULL text (the elision-marker role when the line
+        // cap currently elides a cell) or a published size hint (the
+        // candidates dialog's publishCellHint), so a column's share never
+        // shrinks because its cell is displayed elided.
         QVector<int> natural(columnCount, header->minimumSectionSize());
+        const QFontMetrics naturalMetrics(table->font());
         for (int column = 0; column < columnCount; ++column) {
             int width = qMax(natural.at(column), header->sectionSizeHint(column));
             for (int row = 0; row < table->rowCount(); ++row) {
-                if (QTableWidgetItem *item = table->item(row, column)) {
-                    width = qMax(width, item->sizeHint().width() + 14);
+                QTableWidgetItem *item = table->item(row, column);
+                if (!item) {
+                    continue;
                 }
+                const QString fullText = item->data(kFullCellTextRole).toString();
+                if (fullText.isEmpty()) {
+                    const QSize hint = item->sizeHint();
+                    if (hint.isValid() && hint.width() > 0) {
+                        width = qMax(width, hint.width() + 14);
+                        continue;
+                    }
+                }
+                width = qMax(width, naturalMetrics.horizontalAdvance(
+                    fullText.isEmpty() ? item->text() : fullText) + 14);
             }
             natural[column] = width;
         }
         if (identityFloor > 0) {
             natural[0] = qMax(natural.at(0), identityFloor);
+        }
+        // The wider-share boost (the Kernels table's Hold column): a boosted
+        // natural width claims a proportionally wider share of the hand-out,
+        // the other columns shrink to give it room.  Never below the
+        // content's own natural width or the minimum section size.
+        if (boostColumn >= 0 && boostColumn < columnCount && boostFactor > 1.0) {
+            natural[boostColumn] = qMax(natural.at(boostColumn),
+                                        int(natural.at(boostColumn) * boostFactor));
         }
 
         int naturalSum = 0;
@@ -39951,7 +40073,7 @@ QWidget *MainWindow::buildKernelsPage()
     m_kernelManagerStatusLabel->setAccessibleName(tr("Kernel manager status"));
     layout->addWidget(m_kernelManagerStatusLabel);
 
-    m_kernelManagerTable = new QTableWidget(0, 3);
+    m_kernelManagerTable = new QTableWidget(0, 4);
     m_kernelManagerTable->setObjectName(QStringLiteral("kernelManagerTable"));
     m_kernelManagerTable->setAccessibleName(tr("Kernel manager table"));
     // The header labels wrap across lines where the column width requires it
@@ -39959,13 +40081,18 @@ QWidget *MainWindow::buildKernelsPage()
     // one line.
     m_kernelManagerTable->setHorizontalHeader(new WrappedHeaderView(m_kernelManagerTable));
     m_kernelManagerTable->setHorizontalHeaderLabels({
-        tr("Kernel"), tr("State"), tr("Hold")
+        tr("Kernel"), tr("State"), tr("Hold"), tr("Default")
     });
     m_kernelManagerTable->setEditTriggers(QAbstractItemView::NoEditTriggers);
     m_kernelManagerTable->setAlternatingRowColors(true);
     m_kernelManagerTable->setSelectionBehavior(QAbstractItemView::SelectRows);
     m_kernelManagerTable->setSelectionMode(QAbstractItemView::SingleSelection);
     m_kernelManagerTable->setWordWrap(true);
+    // The wrapped cells cap at four lines (the user's refinement): beyond
+    // the cap a cell elides and its tooltip carries the full text — the
+    // shared wrapped-row pass reads this property (the candidates dialog
+    // stays unlimited).
+    m_kernelManagerTable->setProperty("wrappedCellMaxLines", kKernelManagerMaxCellLines);
     m_kernelManagerTable->setTextElideMode(Qt::ElideRight);
     m_kernelManagerTable->setFrameShape(QFrame::StyledPanel);
     m_kernelManagerTable->setFrameShadow(QFrame::Plain);
@@ -40233,6 +40360,14 @@ void MainWindow::refreshKernelManagerTable()
     QHash<QString, QString> installedSizes;        // version -> "size="
     QHash<QString, QPair<QString, QString>> priorCandidates; // version -> (candidate, pkgs)
     QHash<QString, QString> bootSelections; // version -> "available" | "unavailable|reason:..."
+    // The Default-column evidence (the "Kernel default boot:" line): the
+    // explicit saved selection ("explicit <kver> source=...") or the honest
+    // unselected state ("unselected fallback=<kver> basis=...").
+    QString kernelDefaultExplicitKver;
+    QString kernelDefaultExplicitSource;
+    QString kernelDefaultFallback;
+    QString kernelDefaultBasis;
+    bool kernelDefaultBootSawLine = false;
     const auto starts = [](const QString &line, const char *prefix) {
         return line.startsWith(QLatin1String(prefix));
     };
@@ -40368,6 +40503,37 @@ void MainWindow::refreshKernelManagerTable()
             if (!kver.isEmpty() && !state.isEmpty()) {
                 bootSelections.insert(kver, state);
             }
+        } else if (starts(line, "Kernel default boot:")) {
+            // The Default column (the user's "Boot default" design): which
+            // installed kernel the boot chain boots from next —
+            // "explicit <kver> source=<saved-entry|bls-default>" (the
+            // saved_entry/BLS default names that kernel) or
+            // "unselected fallback=<kver> basis=<running|boot-history>"
+            // (no explicit selection; the last successful boot used that
+            // kernel) / "unselected fallback=none".  SOFT evidence — an
+            // older baseline simply lacks this line (the fallback below).
+            const QString rest = line.mid(20).trimmed();
+            const QStringList tokens = rest.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+            if (!tokens.isEmpty() && tokens.first() == QStringLiteral("explicit")) {
+                kernelDefaultBootSawLine = true;
+                if (tokens.size() >= 2) {
+                    kernelDefaultExplicitKver = tokens.at(1);
+                }
+                for (const QString &token : tokens) {
+                    if (token.startsWith(QStringLiteral("source="))) {
+                        kernelDefaultExplicitSource = token.mid(7);
+                    }
+                }
+            } else if (!tokens.isEmpty() && tokens.first() == QStringLiteral("unselected")) {
+                kernelDefaultBootSawLine = true;
+                for (const QString &token : tokens) {
+                    if (token.startsWith(QStringLiteral("fallback="))) {
+                        kernelDefaultFallback = token.mid(9);
+                    } else if (token.startsWith(QStringLiteral("basis="))) {
+                        kernelDefaultBasis = token.mid(6);
+                    }
+                }
+            }
         } else if (starts(line, "Kernel prior compatible candidate:")) {
             // Round N (the install-older gating — the user's TUXEDO finding):
             // "<kver> prior=<cand> pkgs=<a,b>" — the prior-compatible
@@ -40391,6 +40557,16 @@ void MainWindow::refreshKernelManagerTable()
                 priorCandidates.insert(kver, qMakePair(cand, pkgs));
             }
         }
+    }
+
+    // The Default column derives from the "Kernel default boot:" evidence
+    // line.  An older baseline without the line (the table gate already
+    // excludes it) falls back honestly to the running kernel — the design's
+    // no-explicit-selection shape (host scope only; a target has no running
+    // kernel).
+    if (!kernelDefaultBootSawLine && !running.isEmpty() && running != QStringLiteral("none")) {
+        kernelDefaultFallback = running;
+        kernelDefaultBasis = QStringLiteral("running");
     }
 
     // ---- build the row model ------------------------------------------
@@ -40447,6 +40623,19 @@ void MainWindow::refreshKernelManagerTable()
             || orphanedKernels.contains(version);
         row.hasIncompat = incompatKernels.contains(version);
         row.bootSelection = bootSelections.value(version);
+        // The Default-column state: the explicit saved selection names
+        // exactly one row; without one, the last-successful-boot fallback
+        // kernel carries the honest "current" marker.
+        if (!kernelDefaultExplicitKver.isEmpty() && version == kernelDefaultExplicitKver) {
+            row.defaultBootKind = QStringLiteral("explicit");
+            row.defaultBootSource = kernelDefaultExplicitSource;
+        } else if (kernelDefaultExplicitKver.isEmpty()
+                   && !kernelDefaultFallback.isEmpty()
+                   && kernelDefaultFallback != QStringLiteral("none")
+                   && version == kernelDefaultFallback) {
+            row.defaultBootKind = QStringLiteral("current");
+            row.defaultBootSource = kernelDefaultBasis;
+        }
         const QPair<QString, QString> prior = priorCandidates.value(version);
         row.priorCandidateVersion = prior.first;
         row.priorCandidatePkgs = prior.second;
@@ -40470,7 +40659,11 @@ void MainWindow::refreshKernelManagerTable()
                     heldHere.append(pkg);
                 }
             }
-            row.holdState = tr("held (%1)").arg(heldHere.join(QStringLiteral(", ")));
+            // The label-budget rule (the user's refinement): the cell shows
+            // the CONCISE short form with the package count ("held (5)");
+            // the cell tooltip carries the full package set.
+            row.holdState = tr("held (%1)").arg(heldHere.size());
+            row.holdStateFull = tr("held (%1)").arg(heldHere.join(QStringLiteral(", ")));
         } else {
             row.holdState = tr("not held");
         }
@@ -40499,9 +40692,9 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerRows = rows;
 
     // ---- render --------------------------------------------------------
-    const int columnCount = 3 + m_kernelManagerModules.size();
+    const int columnCount = 4 + m_kernelManagerModules.size();
     m_kernelManagerTable->setColumnCount(columnCount);
-    QStringList headers = {tr("Kernel"), tr("State"), tr("Hold")};
+    QStringList headers = {tr("Kernel"), tr("State"), tr("Hold"), tr("Default")};
     for (const QString &module : m_kernelManagerModules) {
         // An IN-KERNEL driver (every cell reads `in-kernel`) has no
         // build-system module: its column header is the bare module name
@@ -40520,12 +40713,34 @@ void MainWindow::refreshKernelManagerTable()
                               .arg(detectedModuleBuildSystemLabel(), module));
     }
     m_kernelManagerTable->setHorizontalHeaderLabels(headers);
+    // The Default-column header tooltip names the honest two-state basis
+    // (the column-header tooltip contract; set after the label change so the
+    // ToolTipRole survives the header-item replacement).
+    m_kernelManagerTable->model()->setHeaderData(3, Qt::Horizontal,
+        tr("The kernel the boot loader boots from next: the explicit saved selection, or the last successfully booted kernel when no selection is set."),
+        Qt::ToolTipRole);
     // The wrapped header height follows the section labels and their current
     // widths; re-derive it after the label change.
     m_kernelManagerTable->horizontalHeader()->updateGeometry();
     m_kernelManagerTable->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const KernelManagerRow &row = rows.at(r);
+        // The Default column: the honest next-boot marker (the explicit
+        // saved selection) or the honest fallback marker (no explicit
+        // selection — the last successful boot), the other rows blank.
+        QString defaultText;
+        QString defaultTip;
+        if (row.defaultBootKind == QStringLiteral("explicit")) {
+            defaultText = tr("Yes");
+            defaultTip = row.defaultBootSource == QStringLiteral("bls-default")
+                ? tr("The next boot will use this kernel: the BLS default entry names it.")
+                : tr("The next boot will use this kernel: the grubenv saved_entry names it.");
+        } else if (row.defaultBootKind == QStringLiteral("current")) {
+            defaultText = tr("Yes (current)");
+            defaultTip = row.defaultBootSource == QStringLiteral("boot-history")
+                ? tr("No explicit next-boot selection is set; the boot history names this kernel as the last successful boot.")
+                : tr("No explicit next-boot selection is set; the last successful boot used this kernel (the running kernel).");
+        }
         const QString identity = row.repoLatest
             ? tr("repository-latest %1").arg(row.version)
             : QStringLiteral("%1 · %2").arg(row.version, row.role);
@@ -40536,14 +40751,29 @@ void MainWindow::refreshKernelManagerTable()
         for (const QString &module : m_kernelManagerModules) {
             summary += QStringLiteral(" · ") + kernelManagerMatrixCellText(row.cells.value(module));
         }
+        if (!defaultText.isEmpty()) {
+            summary += QStringLiteral(" · ") + defaultText;
+        }
         identityItem->setToolTip(summary);
         m_kernelManagerTable->setItem(r, 0, identityItem);
         m_kernelManagerTable->setItem(r, 1, readOnlyItem(row.state));
-        m_kernelManagerTable->setItem(r, 2, readOnlyItem(row.holdState));
+        QTableWidgetItem *holdItem = readOnlyItem(row.holdState);
+        if (!row.holdStateFull.isEmpty()) {
+            // The label-budget rule (the user's refinement): the cell shows
+            // the concise "held (count)" form; the tooltip carries the full
+            // package set.
+            holdItem->setToolTip(row.holdStateFull);
+        }
+        m_kernelManagerTable->setItem(r, 2, holdItem);
+        QTableWidgetItem *defaultItem = readOnlyItem(defaultText);
+        if (!defaultTip.isEmpty()) {
+            defaultItem->setToolTip(defaultTip);
+        }
+        m_kernelManagerTable->setItem(r, 3, defaultItem);
         for (int m = 0; m < m_kernelManagerModules.size(); ++m) {
             const QString module = m_kernelManagerModules.at(m);
             const QString cellText = kernelManagerMatrixCellText(row.cells.value(module));
-            m_kernelManagerTable->setItem(r, 3 + m, readOnlyItem(cellText));
+            m_kernelManagerTable->setItem(r, 4 + m, readOnlyItem(cellText));
         }
     }
     // The row heights derive from the wrapped cell content at the CURRENT
@@ -40569,13 +40799,15 @@ void MainWindow::resizeKernelManagerRows()
     resizeWrappedTableRows(m_kernelManagerTable);
 }
 
-// The Kernels table's column pass (the user's review): the columns
-// distribute MORE EVENLY BY CONTENT.  Each column's natural width is its
-// content's sizeHint (the header label + every cell, the widest wins),
+// The Kernels table's column pass (the user's review + refinements): the
+// columns distribute MORE EVENLY BY CONTENT.  Each column's natural width is
+// its content's width (the header label + every cell, the widest wins),
 // floored at the minimum section size; the available viewport width is then
 // handed out PROPORTIONALLY to those natural widths, so a column with wide
 // content keeps its share and cells only wrap when the available space
 // genuinely requires it (wrapping is the last resort at the narrow end).
+// The Hold column gets the WIDER share (the hold-state text is the wrapping
+// offender; the boost leaves the minimum-size discipline untouched).
 // The last column takes the remainder (the stretch-last section); the
 // horizontal scrollbar appears only when the floored sum exceeds the
 // viewport (the table scrolls inside its own viewport, never the page).
@@ -40590,7 +40822,9 @@ void MainWindow::distributeKernelManagerColumns()
         return;
     }
     m_kernelColumnLayoutInProgress = true;
-    distributeTableColumnsProportionally(m_kernelManagerTable, 150);
+    distributeTableColumnsProportionally(m_kernelManagerTable, 150,
+                                         kKernelManagerHoldColumn,
+                                         kKernelManagerHoldColumnBoost);
     m_kernelColumnLayoutInProgress = false;
 }
 

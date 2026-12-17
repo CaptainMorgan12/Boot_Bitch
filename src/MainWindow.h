@@ -2591,7 +2591,11 @@ private:
         bool repoLatest = false;
         QString role;           // running|latest|older (display)
         QString state;          // the installed-state summary
-        QString holdState;      // the localized hold cell
+        QString holdState;      // the localized hold cell (the concise form)
+        // Round N (the user's refinement): the FULL hold package set — the
+        // Hold-cell tooltip carries it while the cell shows the concise
+        // "held (count)" form (the label-budget rule).
+        QString holdStateFull;
         bool held = false;
         bool removable = false; // removable/stale/broken/incomplete candidates
         bool hasIncompat = false;
@@ -2600,6 +2604,14 @@ private:
         // "available", "unavailable|reason:..." or empty when an older
         // baseline lacks the lines (the button fails closed either way).
         QString bootSelection;
+        // The Default column (the user's "Boot default" design): the honest
+        // next-boot state per row — "explicit" (the saved selection names
+        // this kernel), "current" (no explicit selection; the last
+        // successful boot used this kernel) or empty (the honest blank).
+        // defaultBootSource names the evidence basis for the tooltip:
+        // saved-entry | bls-default | running | boot-history.
+        QString defaultBootKind;
+        QString defaultBootSource;
         // Round N (the install-older gating — the user's TUXEDO finding):
         // the prior-compatible candidate the helper resolved for this kernel
         // from the same evidence as the additional-candidate probe (the
