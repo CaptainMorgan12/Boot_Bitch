@@ -4620,6 +4620,7 @@ const MsgSpec kMsgSpecs[] = {
     { "luks-unlocking", QT_TRANSLATE_NOOP("MainWindow", "Unlocking LUKS target %1") },
     { "managed-metapackage-downgrade", QT_TRANSLATE_NOOP("MainWindow", "Downgrade the managed kernel metapackage(s) %1 to pin the surviving kernel") },
     { "managed-metapackage-downgrade-refused", QT_TRANSLATE_NOOP("MainWindow", "REFUSED: the managed metapackage %1 was not downgraded to pin the surviving kernel %2.") },
+    { "managed-metapackage-already-pins", QT_TRANSLATE_NOOP("MainWindow", "The managed metapackage %1 is already installed at the version pinning the surviving kernel %2; nothing to re-point.") },
     { "managed-metapackage-cascade-removal", QT_TRANSLATE_NOOP("MainWindow", "Remove the managed kernel metapackage(s) %1 with the removed kernel (they pin only the removed kernel and have no survivor-pinning version).") },
     { "mount-holder-sweep", QT_TRANSLATE_NOOP("MainWindow", "Reaped the stray process(es) %1 that a failed stage left using the session mounts; the mounts release cleanly.") },
     { "mandatory-safety-preflight-pass", QT_TRANSLATE_NOOP("MainWindow", "Mandatory safety preflight: PASS") },

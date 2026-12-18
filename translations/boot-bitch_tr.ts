@@ -107,8 +107,8 @@
         <translation>Tamir hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23869"/>
-        <location filename="../src/MainWindow.cpp" line="28371"/>
+        <location filename="../src/MainWindow.cpp" line="23870"/>
+        <location filename="../src/MainWindow.cpp" line="28372"/>
         <source>Host</source>
         <translation>Ana makine</translation>
     </message>
@@ -275,7 +275,7 @@
     <name>MainWindow</name>
     <message>
         <location filename="../src/MainWindow.cpp" line="2853"/>
-        <location filename="../src/MainWindow.cpp" line="5256"/>
+        <location filename="../src/MainWindow.cpp" line="5257"/>
         <source>Environment validation</source>
         <translation>Çevre Geçerliliği</translation>
     </message>
@@ -296,7 +296,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2854"/>
-        <location filename="../src/MainWindow.cpp" line="5257"/>
+        <location filename="../src/MainWindow.cpp" line="5258"/>
         <source>Distribution and boot backend profile</source>
         <translation>Mounttım ve önyükleme profili</translation>
     </message>
@@ -317,7 +317,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2855"/>
-        <location filename="../src/MainWindow.cpp" line="5258"/>
+        <location filename="../src/MainWindow.cpp" line="5259"/>
         <source>Package state</source>
         <translation>Paket durumu</translation>
     </message>
@@ -338,7 +338,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2856"/>
-        <location filename="../src/MainWindow.cpp" line="5258"/>
+        <location filename="../src/MainWindow.cpp" line="5259"/>
         <source>Boot diagnostics</source>
         <translation>Önyükleme teşhisleri</translation>
     </message>
@@ -359,7 +359,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2857"/>
-        <location filename="../src/MainWindow.cpp" line="5259"/>
+        <location filename="../src/MainWindow.cpp" line="5260"/>
         <source>Boot evidence and selection history</source>
         <translation>Boot kanıtları ve seçimi tarihi</translation>
     </message>
@@ -380,7 +380,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2858"/>
-        <location filename="../src/MainWindow.cpp" line="5260"/>
+        <location filename="../src/MainWindow.cpp" line="5261"/>
         <source>Kernel / initramfs</source>
         <translation>Anahtar / initramfs</translation>
     </message>
@@ -401,9 +401,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2859"/>
-        <location filename="../src/MainWindow.cpp" line="5261"/>
-        <location filename="../src/MainWindow.cpp" line="11019"/>
-        <location filename="../src/MainWindow.cpp" line="41508"/>
+        <location filename="../src/MainWindow.cpp" line="5262"/>
+        <location filename="../src/MainWindow.cpp" line="11020"/>
+        <location filename="../src/MainWindow.cpp" line="41509"/>
         <source>GRUB configuration</source>
         <translation>GRUB yapılandırma</translation>
     </message>
@@ -424,7 +424,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2860"/>
-        <location filename="../src/MainWindow.cpp" line="5262"/>
+        <location filename="../src/MainWindow.cpp" line="5263"/>
         <source>EFI / UKI boot state</source>
         <translation>EFI / UKI boot state</translation>
     </message>
@@ -445,9 +445,9 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2861"/>
-        <location filename="../src/MainWindow.cpp" line="5263"/>
-        <location filename="../src/MainWindow.cpp" line="11013"/>
-        <location filename="../src/MainWindow.cpp" line="41398"/>
+        <location filename="../src/MainWindow.cpp" line="5264"/>
+        <location filename="../src/MainWindow.cpp" line="11014"/>
+        <location filename="../src/MainWindow.cpp" line="41399"/>
         <source>Graphical login / display manager</source>
         <translation>Grafiksel giriş / ekran yöneticisi</translation>
     </message>
@@ -468,7 +468,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2862"/>
-        <location filename="../src/MainWindow.cpp" line="5264"/>
+        <location filename="../src/MainWindow.cpp" line="5265"/>
         <source>Graphics / GPU driver stack</source>
         <translation>Grafik / GPU sürücüsü</translation>
     </message>
@@ -489,7 +489,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2871"/>
-        <location filename="../src/MainWindow.cpp" line="5265"/>
+        <location filename="../src/MainWindow.cpp" line="5266"/>
         <source>Boot errors</source>
         <translation>Önyükleme hataları</translation>
     </message>
@@ -510,7 +510,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2872"/>
-        <location filename="../src/MainWindow.cpp" line="5266"/>
+        <location filename="../src/MainWindow.cpp" line="5267"/>
         <source>Disk usage</source>
         <translation>Disk kullanımı</translation>
     </message>
@@ -531,7 +531,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2873"/>
-        <location filename="../src/MainWindow.cpp" line="5267"/>
+        <location filename="../src/MainWindow.cpp" line="5268"/>
         <source>File systems</source>
         <translation>Dosya sistemleri</translation>
     </message>
@@ -552,7 +552,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2874"/>
-        <location filename="../src/MainWindow.cpp" line="5268"/>
+        <location filename="../src/MainWindow.cpp" line="5269"/>
         <source>fstab</source>
         <translation>fstab</translation>
     </message>
@@ -573,7 +573,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2875"/>
-        <location filename="../src/MainWindow.cpp" line="5269"/>
+        <location filename="../src/MainWindow.cpp" line="5270"/>
         <source>Btrfs status</source>
         <translation>Btrfs durumu</translation>
     </message>
@@ -594,7 +594,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2876"/>
-        <location filename="../src/MainWindow.cpp" line="5270"/>
+        <location filename="../src/MainWindow.cpp" line="5271"/>
         <source>Mapper status</source>
         <translation>Mapper statüsü</translation>
     </message>
@@ -615,7 +615,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2877"/>
-        <location filename="../src/MainWindow.cpp" line="5271"/>
+        <location filename="../src/MainWindow.cpp" line="5272"/>
         <source>LUKS / crypttab</source>
         <translation>LUKS / şifre</translation>
     </message>
@@ -636,8 +636,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2878"/>
-        <location filename="../src/MainWindow.cpp" line="5272"/>
-        <location filename="../src/MainWindow.cpp" line="34081"/>
+        <location filename="../src/MainWindow.cpp" line="5273"/>
+        <location filename="../src/MainWindow.cpp" line="34082"/>
         <source>Full diagnostic report</source>
         <translation>Tam tanı raporu</translation>
     </message>
@@ -840,8 +840,8 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
-        <location filename="../src/MainWindow.cpp" line="11016"/>
-        <location filename="../src/MainWindow.cpp" line="41549"/>
+        <location filename="../src/MainWindow.cpp" line="11017"/>
+        <location filename="../src/MainWindow.cpp" line="41550"/>
         <source>Num Lock at early boot stages</source>
         <translation>Erken boot aşamalarında Num Lock</translation>
     </message>
@@ -1965,12 +1965,12 @@
         <translation>HOST GERİ ALIMI İPTALİ TAMAMLANDI: hazırlanan %1 kökü geri alındı; orijinal kök hemen geri yüklenir — yeniden başlatma gerekmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4851"/>
+        <location filename="../src/MainWindow.cpp" line="4852"/>
         <source>The post-reboot evidence proves the Num Lock initrd set did not survive the boot handoff; the console-stage systemd getty fallback applies.</source>
         <translation>Post-reboot kanıtı, Num Lock initrd setinin boot handoff&apos;u hayatta olmadığını kanıtlıyor; konsol- stage systemd getty fallback geçerlidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4852"/>
+        <location filename="../src/MainWindow.cpp" line="4853"/>
         <source>The systemd getty Num Lock drop-in was written (the console-stage fallback).</source>
         <translation>systemd getty Num Lock drop-in yazılmıştır ( konsol- aşama geri çekilme).</translation>
     </message>
@@ -4601,7 +4601,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4500"/>
-        <location filename="../src/MainWindow.cpp" line="4688"/>
+        <location filename="../src/MainWindow.cpp" line="4689"/>
         <source>CRITICAL: could not determine the preserved root subvolume ID.</source>
         <translation>CRITICAL: korunmuş kök subvolume kimliğini tespit edemedi.</translation>
     </message>
@@ -4622,7 +4622,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4504"/>
-        <location filename="../src/MainWindow.cpp" line="4693"/>
+        <location filename="../src/MainWindow.cpp" line="4694"/>
         <source>CRITICAL: could not restore the previous Btrfs default subvolume.</source>
         <translation>CRITICAL: önceki Btrfs varsayılan altvolume&apos;yi geri getiremedi.</translation>
     </message>
@@ -4638,7 +4638,7 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4507"/>
-        <location filename="../src/MainWindow.cpp" line="4694"/>
+        <location filename="../src/MainWindow.cpp" line="4695"/>
         <source>Creating writable rollback candidate %1</source>
         <translation>ritable rollback adayı %1</translation>
     </message>
@@ -4654,13 +4654,13 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4510"/>
-        <location filename="../src/MainWindow.cpp" line="4682"/>
+        <location filename="../src/MainWindow.cpp" line="4683"/>
         <source>Restoring the separate /boot capture failed; automatically restoring the preserved root.</source>
         <translation>Ayrı /boot yakalamayı geri almak başarısız oldu; otomatik olarak korunmuş kök restore.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4511"/>
-        <location filename="../src/MainWindow.cpp" line="4683"/>
+        <location filename="../src/MainWindow.cpp" line="4684"/>
         <source>CRITICAL: the recovery could not restore the separate /boot capture.</source>
         <translation>CRITICAL: Kurtarma ayrı /boot yakalamasını geri getiremedi.</translation>
     </message>
@@ -4814,13 +4814,13 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4551"/>
-        <location filename="../src/MainWindow.cpp" line="4719"/>
+        <location filename="../src/MainWindow.cpp" line="4720"/>
         <source>CRITICAL: preserved root %1 is missing; refusing to move the active rollback candidate.</source>
         <translation>CRITICAL: korunmuş kök %1 eksik; Aktif geri dönüş adayına geçmeyi reddediyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4552"/>
-        <location filename="../src/MainWindow.cpp" line="4810"/>
+        <location filename="../src/MainWindow.cpp" line="4811"/>
         <source>Previous root retained as: %1</source>
         <translation>Önceki kök: %1</translation>
     </message>
@@ -5145,2471 +5145,2476 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4623"/>
+        <source>The managed metapackage %1 is already installed at the version pinning the surviving kernel %2; nothing to re-point.</source>
+        <translation>Yönetilen metapackage %1, hayatta kalan kernel %2&apos;yi sabitleyen sürümde zaten kurulu; yeniden yönlendirilecek bir şey yok.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="4624"/>
         <source>Remove the managed kernel metapackage(s) %1 with the removed kernel (they pin only the removed kernel and have no survivor-pinning version).</source>
         <translation>Yönetilen çekirdek metapackage (s) %1&apos;i kaldırılmış çekirdekle kaldırın (yalnızca kaldırılmış çekirdeği saplayın ve kurtulan sürüme sahip değiller).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4624"/>
+        <location filename="../src/MainWindow.cpp" line="4625"/>
         <source>Reaped the stray process(es) %1 that a failed stage left using the session mounts; the mounts release cleanly.</source>
         <translation>Stray işlemi (es) %1&apos;i oturumun tepelerini kullanarak başarısız bir aşama bıraktı; Mountun temiz bir şekilde serbest bırakılması.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4625"/>
+        <location filename="../src/MainWindow.cpp" line="4626"/>
         <source>Mandatory safety preflight: PASS</source>
         <translation>Mandatory güvenlik preflight: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4626"/>
+        <location filename="../src/MainWindow.cpp" line="4627"/>
         <source>Mapper compatibility: %1 already resolves to %2</source>
         <translation>Mapper uyumluluğu: %1 zaten %2&apos;e karşı çözer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4627"/>
+        <location filename="../src/MainWindow.cpp" line="4628"/>
         <source>Mapper compatibility: temporary %1 -&gt; %2</source>
         <translation>Mapper uyumluluğu: geçici %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4628"/>
+        <location filename="../src/MainWindow.cpp" line="4629"/>
         <source>SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)</source>
         <translation>SIMULATE/PREFLIGHT: mkinitcpio denemesi %1 yüklü çekirdek için inşa eder (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4629"/>
+        <location filename="../src/MainWindow.cpp" line="4630"/>
         <source>PASS: trial mkinitcpio build for %1</source>
         <translation>PASS: deneme mkinitcpio %1 için inşa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4630"/>
+        <location filename="../src/MainWindow.cpp" line="4631"/>
         <source>SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)</source>
         <translation>SIMULATE/PREFLIGHT: mkinitfs denemesi %1 yüklü çekirdek için inşa eder (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4631"/>
+        <location filename="../src/MainWindow.cpp" line="4632"/>
         <source>PASS: trial mkinitfs build for %1</source>
         <translation>PASS: deneme mkinitfs %1 için inşa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4632"/>
+        <location filename="../src/MainWindow.cpp" line="4633"/>
         <source>Mounted target ESP discovered by GPT type: %1 at /boot/efi (%2)</source>
         <translation>EN25X GPT tipi tarafından keşfedildi: %1 /boot/efi (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4633"/>
+        <location filename="../src/MainWindow.cpp" line="4634"/>
         <source>Mounted target %1 from %2 (%3)</source>
         <translation>%2&apos;ten artırılmış hedef %1 (%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4634"/>
+        <location filename="../src/MainWindow.cpp" line="4635"/>
         <source>Mounting target %1 from %2 (%3)</source>
         <translation>%2&apos;den (%3) hedef %1&apos;i bağlama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4635"/>
+        <location filename="../src/MainWindow.cpp" line="4636"/>
         <source>Mounting target Btrfs fstab subvolumes (%1)</source>
         <translation>Hedef Btrfs fstab alt hacimlerini bağlama (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4636"/>
+        <location filename="../src/MainWindow.cpp" line="4637"/>
         <source>Mounting target %1 from %2</source>
         <translation>%2&apos;den hedef %1&apos;i bağlama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4637"/>
+        <location filename="../src/MainWindow.cpp" line="4638"/>
         <source>No TUXEDO UKI builder detected; retaining the distribution&apos;s existing EFI layout.</source>
         <translation>No TUXEDO UKI inşaatçı tespit edildi; dağıtımın mevcut EFI düzenini koruyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4638"/>
+        <location filename="../src/MainWindow.cpp" line="4639"/>
         <source>FAIL: ntfsfix could not fully repair %1 (exit code %2); run Windows chkdsk /f for a real NTFS repair.</source>
         <translation>FAIL: ntfsfix %1&apos;i tamamen tamir edemedi (exit code %2); gerçek bir NTFS onarımı için Windows chkdsk /f çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4639"/>
+        <location filename="../src/MainWindow.cpp" line="4640"/>
         <source>NOTE: ntfsfix only clears the NTFS dirty state; Windows chkdsk /f is required for a real NTFS repair.</source>
         <translation>NOT: sadece NTFS kirli durumu netleştirir; Windows chkdsk /f gerçek bir NTFS onarımı için gereklidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4640"/>
+        <location filename="../src/MainWindow.cpp" line="4641"/>
         <source>Orphaned kernel build/support cleanup plan: removing %1 package(s): %2</source>
         <translation>Gerçekleştirilmiş çekirdek inşa / destek temizleme planı: %1 paketinin kaldırılması (): %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4641"/>
+        <location filename="../src/MainWindow.cpp" line="4642"/>
         <source>FAIL: orphaned kernel build/support removal exited %1</source>
         <translation>FAIL: yetimli çekirdek inşa / destek kaldırma %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4642"/>
+        <location filename="../src/MainWindow.cpp" line="4643"/>
         <source>Orphaned kernel headers cleanup plan: removing %1 header package(s): %2</source>
         <translation>Gerçekleştirilmiş çekirdek başlıkları temizleme planı: %1 başlık paketinin kaldırılması (): %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4643"/>
+        <location filename="../src/MainWindow.cpp" line="4644"/>
         <source>FAIL: orphaned kernel headers removal exited %1; cleaning leftover header directories</source>
         <translation>FAIL: yetimli çekirdek başlıkları %1&apos;i ortadan kaldırır; sol üst düzey yöneticilerin temizlenmesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4644"/>
+        <location filename="../src/MainWindow.cpp" line="4645"/>
         <source>Ownership validation: %1:%2 maps to %3:%4 on both sides; preserving numeric ownership</source>
         <translation>Sahibilik geçerliliği: %1:%2 haritaları %3:%4 her iki tarafta; numeric mülkiyetin korunması</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4645"/>
+        <location filename="../src/MainWindow.cpp" line="4646"/>
         <source>Ownership validation: source %1:%2 (%3:%4) does not map identically on the destination side; using destination owner %5:%6</source>
         <translation>Mülkiyet geçerliliği: kaynak %1:%2 (%3:%4) varış tarafında aynı şekilde haritalamıyor; hedef sahibi %5:%6:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4646"/>
+        <location filename="../src/MainWindow.cpp" line="4647"/>
         <source>Ownership policy: %1</source>
         <translation>Mülkiyet politikası: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4647"/>
+        <location filename="../src/MainWindow.cpp" line="4648"/>
         <source>Package backend %1 did not report a change status; treating the stage as changed.</source>
         <translation>Paket backend %1 bir değişiklik durumu rapor etmedi; aşamayı değişmiş olarak tedavi etti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4648"/>
+        <location filename="../src/MainWindow.cpp" line="4649"/>
         <source>SKIP: package backend %1 is not runnable for stage &apos;%2&apos;: %3</source>
         <translation>SKIP: Paket arka uç %1, &quot;%2&quot; aşaması için yönetilemez: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4649"/>
+        <location filename="../src/MainWindow.cpp" line="4650"/>
         <source>Package backend %1 change status: %2</source>
         <translation>Paket arka uç %1 değişim durumu: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4650"/>
+        <location filename="../src/MainWindow.cpp" line="4651"/>
         <source>Package stage &apos;%1&apos;: running %2 runnable backend(s): %3</source>
         <translation>Paket aşaması &quot;%1&quot;: %2 runnable backend(s): %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4651"/>
+        <location filename="../src/MainWindow.cpp" line="4652"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
         <translation>PaketKit daemon çalışır; paket sorumlu kilitler veya spawns apt /dpkg tutarken sadece bir çatışmadır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4652"/>
+        <location filename="../src/MainWindow.cpp" line="4653"/>
         <source>Arch pacman transaction completed successfully despite mirror fallback.</source>
         <translation>Arch pacman işlemi ayna geri çekilmesine rağmen başarıyla tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4653"/>
+        <location filename="../src/MainWindow.cpp" line="4654"/>
         <source>WARN: pacman encountered %1 recoverable mirror retrieval failure(s).</source>
         <translation>WARN: pacman %1 geri kazanılabilir ayna retrieval başarısızlığı (s).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4654"/>
+        <location filename="../src/MainWindow.cpp" line="4655"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
         <translation>PASS: Arch pacman işlem ön ışık kaldırmadan çözüldü.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4655"/>
+        <location filename="../src/MainWindow.cpp" line="4656"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
         <translation>REFUSED: pacman Preflight %1 paketlerini (güvenlik sınırı: 1000).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4656"/>
+        <location filename="../src/MainWindow.cpp" line="4657"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
         <translation>REFUSED: pacman Preflight bildirilen repository, download veya işlem bütünlüğü hataları.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4657"/>
+        <location filename="../src/MainWindow.cpp" line="4658"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
         <translation>REFUSED: pacman Preflight kaldırmaları veya çözülmemiş bağımlılıkları önerir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4658"/>
+        <location filename="../src/MainWindow.cpp" line="4659"/>
         <source>Arch pacman transaction sandbox prepared under %1; the target package database will not be used for preflight.</source>
         <translation>Arch pacman işlemi %1 altında hazırlanan sandbox; hedef paketi veritabanı ön ışık için kullanılmayacaktır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4659"/>
+        <location filename="../src/MainWindow.cpp" line="4660"/>
         <source>SIMULATE/PREFLIGHT: full Arch pacman transaction (sandboxed database/cache; no target packages will be changed)</source>
         <translation>SIMULATE/PREFLIGHT: tam Arch pacman işlemi (sandboxed database/cache; hedef paketler değiştirilemez)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4660"/>
+        <location filename="../src/MainWindow.cpp" line="4661"/>
         <source>PASS: dnf5 metadata cache refreshed.</source>
         <translation>PASS: dnf5 metadata önbellek yenilendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4661"/>
+        <location filename="../src/MainWindow.cpp" line="4662"/>
         <source>PASS: %1</source>
         <translation>PASS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4662"/>
+        <location filename="../src/MainWindow.cpp" line="4663"/>
         <source>PASS: %1 completed through one full pacman transaction.</source>
         <translation>PASS: %1 tam bir pacman işlemi ile tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4663"/>
+        <location filename="../src/MainWindow.cpp" line="4664"/>
         <source>PASS: Refresh package metadata</source>
         <translation>PASS: Yeni paket metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4664"/>
+        <location filename="../src/MainWindow.cpp" line="4665"/>
         <source>PASS: Refresh package metadata (package lists byte-identical; no repository index was fetched)</source>
         <translation>PASS: Yeni paket metadata (package listeleri byte-identical; no repository indeksi getirildi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4665"/>
+        <location filename="../src/MainWindow.cpp" line="4666"/>
         <source>Host package-manager concurrency gate: PASS</source>
         <translation>Host paketi-manager concurrency kapısı: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4666"/>
+        <location filename="../src/MainWindow.cpp" line="4667"/>
         <source>Post-upgrade dpkg audit:</source>
         <translation>Post-upgrad dpkg denetim:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4667"/>
+        <location filename="../src/MainWindow.cpp" line="4668"/>
         <source>PREVIEW COMPLETE — no files were changed.</source>
         <translation>PREVIEW COMPLETE - dosyaları değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4668"/>
+        <location filename="../src/MainWindow.cpp" line="4669"/>
         <source>PREVIEW: target destination directory would be created: %1</source>
         <translation>PREVIEW: hedef destinasyon rehberi oluşturulacaktır: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4669"/>
+        <location filename="../src/MainWindow.cpp" line="4670"/>
         <source>Protected host check: PASS</source>
         <translation>Host check: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4670"/>
+        <location filename="../src/MainWindow.cpp" line="4671"/>
         <source>Scheduling running-host reboot through the system reboot command.</source>
         <translation>Sistem yeniden başlatma komutunu kullanarak koşmayı planlayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4671"/>
+        <location filename="../src/MainWindow.cpp" line="4672"/>
         <source>Scheduling running-host reboot through OpenRC.</source>
         <translation>OpenRC aracılığıyla koşu-host yeniden başlatılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4672"/>
+        <location filename="../src/MainWindow.cpp" line="4673"/>
         <source>Scheduling running-host reboot through systemd.</source>
         <translation>Run-host yeniden sistem aracılığıyla yeniden başlatılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4673"/>
+        <location filename="../src/MainWindow.cpp" line="4674"/>
         <source>WARNING: refusing an unsafe target Btrfs mountpoint (not absolute): %1</source>
         <translation>WARNING: Güvenli olmayan bir hedefi reddetme Btrfs Mount noktası ( mutlak değil): %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4674"/>
+        <location filename="../src/MainWindow.cpp" line="4675"/>
         <source>WARNING: refusing an unsafe target Btrfs subvolume mount path: %1</source>
         <translation>WARNING: Güvenli olmayan bir hedef Btrfs altvolume aktı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4675"/>
+        <location filename="../src/MainWindow.cpp" line="4676"/>
         <source>WARNING: refusing an unsafe target %1 mount path: %2</source>
         <translation>UYARI: güvenli olmayan bir hedef %1 bağlama yolunu reddediyor: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4676"/>
+        <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
         <translation>Onaylanmış hedef dosya sistemi dosya kopyalama için okuma-yazma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4677"/>
+        <location filename="../src/MainWindow.cpp" line="4678"/>
         <source>Remounting confirmed target root read-write</source>
         <translation>Onaylanmış hedef kök okuma-yazma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4678"/>
+        <location filename="../src/MainWindow.cpp" line="4679"/>
         <source>Remounting target data filesystem %1 read-write</source>
         <translation>Hedef veri dosyasystem %1 okuma-yazma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4679"/>
+        <location filename="../src/MainWindow.cpp" line="4680"/>
         <source>Remounting target %1 read-write</source>
         <translation>Hedef %1 okuma-yazma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4680"/>
+        <location filename="../src/MainWindow.cpp" line="4681"/>
         <source>All requested repair stages completed successfully.</source>
         <translation>Tüm talep edilen onarım aşamalarını başarıyla tamamladı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4681"/>
+        <location filename="../src/MainWindow.cpp" line="4682"/>
         <source>Rollback boot-stack reconciliation: using simulation-first adaptive component workflows.</source>
         <translation>Rollback boot-stack uzlaşması: Simülasyon-ilk adaptif bileşen akışlarını kullanarak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4684"/>
+        <location filename="../src/MainWindow.cpp" line="4685"/>
         <source>Rollback candidate default-subvolume update failed; automatically restoring the preserved root.</source>
         <translation>Rollback adayı varsayılan-subvolume update başarısız oldu; otomatik olarak korunmuş kökü restore etti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4685"/>
+        <location filename="../src/MainWindow.cpp" line="4686"/>
         <source>Rollback candidate mount/preflight failed; automatically restoring the preserved root.</source>
         <translation>Rollback adayı Mount/preflight başarısız oldu; korunmuş kök otomatik olarak geri yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4686"/>
+        <location filename="../src/MainWindow.cpp" line="4687"/>
         <source>Rollback candidate failed post-switch validation/boot reconciliation; automatically restoring the preserved root.</source>
         <translation>Rollback adayı başarısız post-switch geçerliation/boot uzlaşması başarısız oldu; otomatik olarak korunmuş kök restore etti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4687"/>
+        <location filename="../src/MainWindow.cpp" line="4688"/>
         <source>CRITICAL: cannot detach promoted rollback mounts; refusing to rename Btrfs roots during recovery.</source>
         <translation>CRITICAL: etkinleştirilen rollback bağlama noktaları ayrılamıyor; kurtarma sırasında Btrfs köklerini yeniden adlandırmayı reddediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4689"/>
+        <location filename="../src/MainWindow.cpp" line="4690"/>
         <source>CRITICAL: could not move failed rollback candidate out of @; refusing to promote the preserved root.</source>
         <translation>CRITICAL: @&apos;tan başarısız geri aday hareket edemedi; korunmuş kökü etkinleştirmeyi reddediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4690"/>
+        <location filename="../src/MainWindow.cpp" line="4691"/>
         <source>CRITICAL: could not move the nested .snapshots child back into the preserved root.</source>
         <translation>CRITICAL: Nested .snapshots çocuğu korunmuş köke geri döndüremezdi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4691"/>
+        <location filename="../src/MainWindow.cpp" line="4692"/>
         <source>CRITICAL: could not restore the /home opt-in swap during the preserved-root restore; the preserved /home undo point %1 remains on disk and /home stays swapped.</source>
         <translation>CRITICAL: korunmuş-root geri yükleme sırasında /home opt-in takasını geri getiremedi; korunmuş /home geri kalan nokta %1 disk üzerinde kalır ve /home değişmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4692"/>
+        <location filename="../src/MainWindow.cpp" line="4693"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
         <translation>CRITICAL: Btrfs üst düzey dosya sistemi geri dönüş kurtarma sırasında yazmayı başaramadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4695"/>
+        <location filename="../src/MainWindow.cpp" line="4696"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ after default-subvolume failure. Do not reboot.</source>
         <translation>CRITICAL ROLLBACK FAILURE: varsayılan teslim sonrası orijinal @ geri yüklenemez. Yeniden başlatmayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4696"/>
+        <location filename="../src/MainWindow.cpp" line="4697"/>
         <source>CRITICAL ROLLBACK FAILURE: automatic restoration was incomplete. Do not reboot until Btrfs/boot state is inspected manually.</source>
         <translation>CRITICAL ROLLBACK FAILURE: otomatik restorasyon eksikti. Btrfs/boot eyaleti manuel olarak incelenene kadar yeniden başlama.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4697"/>
+        <location filename="../src/MainWindow.cpp" line="4698"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ after candidate mount failure. Do not reboot.</source>
         <translation>CRITICAL ROLLBACK FAILURE: Adayların başarısızlığından sonra orijinal @ geri yükleyemeyebilir. Yeniden başlatmayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4698"/>
+        <location filename="../src/MainWindow.cpp" line="4699"/>
         <source>Detaching target mounts before atomic @ name switch.</source>
         <translation>Atom @ adı değişiminden önce hedef bağlama noktaları ayrılıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4699"/>
+        <location filename="../src/MainWindow.cpp" line="4700"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored; failed candidate retained as %1.</source>
         <translation>ROLLBACK FAILED SAFELY: orijinal @ restore; başarısız adayı %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4700"/>
+        <location filename="../src/MainWindow.cpp" line="4701"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after default-subvolume failure; failed candidate retained as %1.</source>
         <translation>ROLLBACK FAILED SAFELY: Orijinal @ varsayılan-subvolume başarısızlığından sonra restore edildi; başarısız aday %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4701"/>
+        <location filename="../src/MainWindow.cpp" line="4702"/>
         <source>ROLLBACK FAILED SAFELY: original @ and the captured /boot were restored; failed candidate retained as %1.</source>
         <translation>ROLLBACK FAILED SAFELY: Orijinal @ ve yakalanan /boot restore edildi; başarısız aday %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4702"/>
+        <location filename="../src/MainWindow.cpp" line="4703"/>
         <source>CRITICAL ROLLBACK FAILURE: could not restore original @ or the /boot capture after a restore failure. Do not reboot.</source>
         <translation>CRITICAL ROLLBACK FAILURE: Bir geri yükleme başarısızlığından sonra orijinal @ veya /boot yakalamayabilir. Yeniden başlatmayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4703"/>
+        <location filename="../src/MainWindow.cpp" line="4704"/>
         <source>WARNING: the staged rollback candidate %1 could not be removed; it remains under its recognized -new- staging name, which snapshot discovery never adopts as a root.</source>
         <translation>WARNING: Hazırlanan rollback adayı %1 kaldırılamaz; kabul edilen altında kalır - yeni gezi adı, hangi anlık keşif asla kök olarak kabul edilmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4704"/>
+        <location filename="../src/MainWindow.cpp" line="4705"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.</source>
         <translation>ROLLBACK FAILED SAFELY: Aday yerleştirme başarısızlığından sonra orijinal @ restore edildi; başarısız aday %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4705"/>
+        <location filename="../src/MainWindow.cpp" line="4706"/>
         <source>Rollback kernel %1 is missing initramfs before rebuild; update-initramfs will be asked to regenerate it.</source>
         <translation>Rollback çekirdeği %1 yeniden inşa etmeden önce initramfs eksik; update-initramfs onu yeniden üretmek istenecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4706"/>
+        <location filename="../src/MainWindow.cpp" line="4707"/>
         <source>Rollback kernel %1 has no matching modules directory.</source>
         <translation>Rollback çekirdeği %1, eşleşen modüller dizisine sahiptir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4707"/>
+        <location filename="../src/MainWindow.cpp" line="4708"/>
         <source>Rollback kernel pair before rebuild: %1</source>
         <translation>Yeniden inşa etmeden geri dönüşümlü çekirdek çifti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4708"/>
+        <location filename="../src/MainWindow.cpp" line="4709"/>
         <source>Rollback kernel pair before rebuild: %1 (mkinitcpio flavor naming)</source>
         <translation>Rollback çekirdeği yeniden inşa etmeden önce çift: %1 (mkinitcpio aroma adı)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4709"/>
+        <location filename="../src/MainWindow.cpp" line="4710"/>
         <source>Migrating nested %1/.snapshots child subvolume into the promoted root.</source>
         <translation>Migrating nested %1 /.snapshots çocuk subvolume&apos;ü etkinleştirilen köke taşıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4710"/>
+        <location filename="../src/MainWindow.cpp" line="4711"/>
         <source>PASS: original @ and its boot stack were restored automatically. Failed rollback candidate retained as %1.</source>
         <translation>PASS: Orijinal @ ve onun boot yığını otomatik olarak restore edildi. Başarısız rollback adayı %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4711"/>
+        <location filename="../src/MainWindow.cpp" line="4712"/>
         <source>CRITICAL: original @ was restored, but its boot-stack reconciliation also failed. Manual boot repair is required before reboot.</source>
         <translation>CRITICAL: Orijinal @ restore edildi, ancak onun boot-stack uzlaşması da başarısız oldu. Manual boot onarımı yeniden başlatmadan önce gereklidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4712"/>
+        <location filename="../src/MainWindow.cpp" line="4713"/>
         <source>Rollback preflight: snapshot root fstab is compatible with promoted @.</source>
         <translation>Rollback preflight: snapshot kök fstab, etkinleştirilen @ ile uyumludur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4713"/>
+        <location filename="../src/MainWindow.cpp" line="4714"/>
         <source>Rollback preflight: snapshot fstab has no root (/) entry.</source>
         <translation>Rollback preflight: snapshot fstabın kök (/) girişi yoktur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4714"/>
+        <location filename="../src/MainWindow.cpp" line="4715"/>
         <source>Rollback preflight: snapshot root fstab type is &apos;%1&apos;, not btrfs.</source>
         <translation>Rollback preflight: snapshot kök fstab tipi ‘%1’, btrfs değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4715"/>
+        <location filename="../src/MainWindow.cpp" line="4716"/>
         <source>Rollback preflight: snapshot fstab expects root subvolume &apos;%1&apos;, but transactional rollback promotes the selected snapshot to @.</source>
         <translation>Rollback preflight: snapshot fstab kök subvolume &apos;%1&apos;i bekliyor, ancak işlemsel rollback, seçilen fotoğrafı @ olarak etkinleştiriyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4716"/>
+        <location filename="../src/MainWindow.cpp" line="4717"/>
         <source>Rollback preflight: snapshot / fstab source cannot be resolved: %1</source>
         <translation>Rollback preflight: snapshot / fstab kaynağı çözülebilir: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4717"/>
+        <location filename="../src/MainWindow.cpp" line="4718"/>
         <source>Rollback preflight: snapshot / fstab root source has an unsupported format: %1</source>
         <translation>Rollback preflight: snapshot / fstab kök kaynağı desteklenmemiş bir formata sahiptir: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4718"/>
+        <location filename="../src/MainWindow.cpp" line="4719"/>
         <source>Rollback preflight: snapshot / fstab source resolves to %1 rather than selected root %2.</source>
         <translation>Rollback preflight: snapshot / fstab kaynağı, seçilmiş kök %2 yerine %1 ile ilgilidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4720"/>
+        <location filename="../src/MainWindow.cpp" line="4721"/>
         <source>Preserved root name: %1</source>
         <translation>Korumalı kök adı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4721"/>
+        <location filename="../src/MainWindow.cpp" line="4722"/>
         <source>WARNING: the restored @ preserved root is damaged (missing /etc/os-release); the @ name and default subvolume were restored, but boot-stack reconciliation was skipped. Failed rollback candidate retained as %1.</source>
         <translation>WARNING: restore edilen @ korunmuş kök hasar gördü (köneme / vb / sürüm); @ name and default subvolume restore edildi, ancak boot-stack uzlaşması atlandı. Başarısız rollback adayı %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4722"/>
+        <location filename="../src/MainWindow.cpp" line="4723"/>
         <source>PASS: promoted rollback root and boot stack validated.</source>
         <translation>PASS: rollback kökünü ve önyükleme yığınını doğruladı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4723"/>
+        <location filename="../src/MainWindow.cpp" line="4724"/>
         <source>ROLLBACK RECOVERY: restoring preserved pre-rollback @.</source>
         <translation>ROLLBACK RECOVERY: Koruma öncesi @ restore.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4724"/>
+        <location filename="../src/MainWindow.cpp" line="4725"/>
         <source>Transactional rollback selected: snapshot %1 (%2).</source>
         <translation>İşlemsel rollback seçilmiş: snapshot %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4725"/>
+        <location filename="../src/MainWindow.cpp" line="4726"/>
         <source>Rollback source snapshot will remain unchanged.</source>
         <translation>Rollback kaynağı snapshot değişmeden kalacaktır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4727"/>
+        <location filename="../src/MainWindow.cpp" line="4728"/>
         <source>/home inclusion OPTED IN: the separate /home subvolume %1 will roll back with the root (full-restore semantics; the current subvolume is preserved as an undo point).</source>
         <translation>/home dahil etme ETKİNLEŞTİRİLDİ: ayrı /home alt hacmi %1, root ile birlikte geri alınacak (tam geri yükleme semantiği; mevcut alt hacim bir geri alma noktası olarak korunur).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4728"/>
+        <location filename="../src/MainWindow.cpp" line="4729"/>
         <source>/home retained BY DESIGN: the separate /home subvolume %1 is not part of this rollback.</source>
         <translation>/home TASARIM GEREĞİ KORUNDU: ayrı /home alt hacmi %1 bu geri almanın bir parçası değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4732"/>
+        <location filename="../src/MainWindow.cpp" line="4733"/>
         <source>Selected home snapshot: %1</source>
         <translation>Seçilmiş ev snapshot: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4733"/>
+        <location filename="../src/MainWindow.cpp" line="4734"/>
         <source>The rollback source home snapshot will remain unchanged.</source>
         <translation>Geri dönüş kaynağı ev snapshot değişmeden kalacaktır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4734"/>
+        <location filename="../src/MainWindow.cpp" line="4735"/>
         <source>HOME SNAPSHOT ROLLBACK COMPLETE</source>
         <translation>ANASAYFA SNAPSHOT ROLLBACK COMPLETE</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4735"/>
+        <location filename="../src/MainWindow.cpp" line="4736"/>
         <source>HOME SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>ANASAYFA SNAPSHOT ROLLBACK SKIPPED: Onay geri alındı veya sona erdi; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4736"/>
+        <location filename="../src/MainWindow.cpp" line="4737"/>
         <source>Promoted home subvolume: %1 (subvolume ID %2); the running system keeps the previous /home until reboot.</source>
         <translation>Etkinleştirilen ev subvolume: %1 (subvolume ID %2); koşu sistemi yeniden başlayana kadar önceki /home&apos;i tutar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4737"/>
+        <location filename="../src/MainWindow.cpp" line="4738"/>
         <source>Migrating nested %1/.snapshots child subvolume (the home snapshot store) into the promoted home subvolume.</source>
         <translation>Migrating nested %1 /.snapshots çocuk subvolume (ev snapshot mağazası) etkinleştirilen ev subvolume&apos;üne taşıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4744"/>
+        <location filename="../src/MainWindow.cpp" line="4745"/>
         <source>HOME ROLLBACK RECOVERY: restoring the preserved pre-rollback /home subvolume.</source>
         <translation>ANASAYFA ROLLBACK RECOVERY: korunmuş ön kayıt geri yükleme /home subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4745"/>
+        <location filename="../src/MainWindow.cpp" line="4746"/>
         <source>PASS: the original /home subvolume was restored. Failed rollback candidate retained as %1.</source>
         <translation>PASS: Orijinal /home subvolume restore edildi. Başarısız rollback adayı %1 olarak kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4746"/>
+        <location filename="../src/MainWindow.cpp" line="4747"/>
         <source>CRITICAL: the home subvolume name was never detected; refusing to restore the preserved home subvolume.</source>
         <translation>CRITICAL: ev subvolume adı asla tespit edilmedi; korunmuş evi geri yüklemeyi reddediyor subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4747"/>
+        <location filename="../src/MainWindow.cpp" line="4748"/>
         <source>CRITICAL: could not move the failed home rollback candidate aside; refusing to promote the preserved home subvolume.</source>
         <translation>CRITICAL: başarısız ev rollback adayı bir kenara atlayamaz; korunmuş ev subvolume&apos;ini etkinleştirmeyi reddediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4748"/>
+        <location filename="../src/MainWindow.cpp" line="4749"/>
         <source>CRITICAL: could not move the nested .snapshots child back into the preserved home subvolume.</source>
         <translation>CRITICAL: Nested .snapshots çocuğu korunmuş eve geri döndüremez subvolume.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4749"/>
+        <location filename="../src/MainWindow.cpp" line="4750"/>
         <source>CRITICAL: the fstab /home entry no longer resolves by the preserved home subvolume name after the home rollback restore.</source>
         <translation>CRITICAL: fstab /home girişi artık evi geri yüklemeden sonra korunmuş ev subvolume adı ile çözmüyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4752"/>
+        <location filename="../src/MainWindow.cpp" line="4753"/>
         <source>The Snapper home snapshot configuration and its store already exist with snapshots; no changes were made.</source>
         <translation>snapper ev anlık konfigürasyonu ve mağazası zaten anlıklerle var; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4753"/>
+        <location filename="../src/MainWindow.cpp" line="4754"/>
         <source>HOME SNAPSHOT ENABLEMENT SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>ANASAYFA SNAPSHOT ENABLEMENT SKIPPED: Onay geri alındı veya sona erdi; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4754"/>
+        <location filename="../src/MainWindow.cpp" line="4755"/>
         <source>Creating the Snapper home snapshot configuration (/etc/snapper/configs/home).</source>
         <translation>snapper ev anlık konfigürasyonu (/ etc/snapper / konfigürasyonlar / ev).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4755"/>
+        <location filename="../src/MainWindow.cpp" line="4756"/>
         <source>Creating the home snapshot store subvolume %1 (outside /home, so the home snapshots survive a /home deletion).</source>
         <translation>Ev snapshot mağazası oluşturmak subvolume %1 (outside /home, bu yüzden ev görüntüleri bir /home deletion hayatta kalır).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4756"/>
+        <location filename="../src/MainWindow.cpp" line="4757"/>
         <source>Updating the fstab entry that mounts the home snapshot store.</source>
         <translation>fstab girişi, ev snapshot mağazasını birleştiren.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4757"/>
+        <location filename="../src/MainWindow.cpp" line="4758"/>
         <source>Creating the first home snapshot.</source>
         <translation>İlk ev snapshot&apos;ını oluşturmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4758"/>
+        <location filename="../src/MainWindow.cpp" line="4759"/>
         <source>HOME SNAPSHOT ENABLEMENT COMPLETE: the home snapshot configuration, the store and the first snapshot are in place on %1.</source>
         <translation>ANASAYFA SNAPSHOT ENABLEMENT COMPLETE: ev snapshot yapılandırması, mağaza ve ilk anlık %1&apos;te yer almaktadır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4759"/>
+        <location filename="../src/MainWindow.cpp" line="4760"/>
         <source>Home rollback cancel plan: the preserved home %1 returns as the home subvolume %2; the staged home is retained under a timestamped -failed- staging name.</source>
         <translation>Home rollback iptal planı: korunmuş ev %1 ev subvolume %2 olarak geri döner; hazırlanmış ev bir zamanlar silinmiş durumda kalır -failed- staging adı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4760"/>
+        <location filename="../src/MainWindow.cpp" line="4761"/>
         <source>HOME ROLLBACK CANCEL SKIPPED: the confirmation was declined or expired; the staged home rollback stays in effect.</source>
         <translation>ANASAYFA ROLLBACK CANCEL SKIPPED: Onay azaldı ya da sona erdi; hazırlanmış ev rollback etkide kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4761"/>
+        <location filename="../src/MainWindow.cpp" line="4762"/>
         <source>HOME ROLLBACK CANCELLED: the preserved home subvolume %1 is restored; the staged home rollback will NOT take effect.</source>
         <translation>ANASAYFA ROLLBACK CANCELLED: korunmuş ev subvolume %1 restore edilir; hazırlanmış ev rollback etkisi almaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4762"/>
+        <location filename="../src/MainWindow.cpp" line="4763"/>
         <source>The home rollback is already un-staged: the preserved home %1 is the home subvolume again; nothing was changed.</source>
         <translation>Ev rollback zaten iptal edilmiş: korunmuş ev %1 yine ev subvolume; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4763"/>
+        <location filename="../src/MainWindow.cpp" line="4764"/>
         <source>No staged home rollback was detected; nothing was changed.</source>
         <translation>Hiçbir hazırlanmış ev rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4764"/>
+        <location filename="../src/MainWindow.cpp" line="4765"/>
         <source>The home rollback un-stage restore failed validation; re-promoting the staged home state.</source>
         <translation>Ev geri dönüşü olmayan geri yükleme başarısız bir şekilde geçerli değildi; hazırlanmış ev durumunu yeniden etkinleştiriyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4765"/>
+        <location filename="../src/MainWindow.cpp" line="4766"/>
         <source>HOME ROLLBACK CANCEL RESTAGE: re-promoting the staged home subvolume so the staged rollback stands.</source>
         <translation>ANASAYFA ROLLBACK CANCEL RESTAGE: Hazırlanan ev subvolume&apos;ünü yeniden etkinleştirme bu yüzden hazırlanan rollback duruyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4766"/>
+        <location filename="../src/MainWindow.cpp" line="4767"/>
         <source>PASS: the staged home subvolume %1 is re-promoted; the staged home rollback stands.</source>
         <translation>PASS: Hazırlanmış ev subvolume %1 yeniden etkinleştirilir; hazırlanmış ev rollback duruyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4767"/>
+        <location filename="../src/MainWindow.cpp" line="4768"/>
         <source>Preserving the separate /home subvolume %1 as the undo point %2.</source>
         <translation>Tamamlanan nokta %2 olarak ayrı /home subvolume %1&apos;i korumak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4768"/>
+        <location filename="../src/MainWindow.cpp" line="4769"/>
         <source>The /home subvolume %1 now rolls back with the promoted root (full-restore opt-in).</source>
         <translation>/home subvolume %1 şimdi etkinleştirilen kök ile geri dönüyor (tam katlı opt-in).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4769"/>
+        <location filename="../src/MainWindow.cpp" line="4770"/>
         <source>Root component: %1 (%2)</source>
         <translation>Kök bileşeni: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4770"/>
+        <location filename="../src/MainWindow.cpp" line="4771"/>
         <source>Root component fallback: selected component %1 (%2) lacks /etc/os-release; resolved %3 (%4) from %5.</source>
         <translation>Kök bileşen geri çekilme: seçilmiş bileşen %1 (%2), %3 (%4) %5&apos;ten çözdü.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4771"/>
+        <location filename="../src/MainWindow.cpp" line="4772"/>
         <source>Target root %1 is already mounted at %2; the existing mount was adopted read-only into the session (no second mount was attempted).</source>
         <translation>Hedef kök %1 zaten %2 konumunda bağlı; mevcut bağlama seansa salt okunur olarak devralındı (ikinci bir bağlama denenmedi).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4774"/>
+        <location filename="../src/MainWindow.cpp" line="4775"/>
         <source>The selected repair target root (%1) is damaged or missing /etc/os-release. A snapshot rollback is required — open the Snapshots tab and roll back to a recent snapshot.</source>
         <translation>Seçilmiş onarım hedefi kök (%1) hasarlı veya eksik / / / / sürüm. Bir anlık geri dönüş gereklidir - Snapshots sekmesini açın ve son bir görüntüye geri döner.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4775"/>
+        <location filename="../src/MainWindow.cpp" line="4776"/>
         <source>RPM missing-file repair: reinstalling %1 package(s) with missing files: %2</source>
         <translation>RPM eksik dosya onarımı: %1 paketi (s) eksik dosyalarla yeniden yükleme: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4776"/>
+        <location filename="../src/MainWindow.cpp" line="4777"/>
         <source>RPM missing-file detection: no missing package files; recording read-only dnf5 dependency-check evidence.</source>
         <translation>RPM eksik dosya algılaması: eksik paket dosyaları yok; sadece dnf5 bağımlılık kontrol kanıtı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4777"/>
+        <location filename="../src/MainWindow.cpp" line="4778"/>
         <source>rpm preflight version: %1</source>
         <translation>rpm Preflight versiyonu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4778"/>
+        <location filename="../src/MainWindow.cpp" line="4779"/>
         <source>Running-host identity and boot-mount check: PASS</source>
         <translation>Run-host Identity and boot-mount check: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4779"/>
+        <location filename="../src/MainWindow.cpp" line="4780"/>
         <source>Security: host-to-repair copies keep -aHAX (modes, ownership and xattrs are copied from the trusted host source).</source>
         <translation>Güvenlik: ev yapımı kopyalar devam ediyor -aHAX (modes, mülkiyet ve xattrs güvenilir host kaynaktan kopyalanır).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4780"/>
+        <location filename="../src/MainWindow.cpp" line="4781"/>
         <source>Security: setuid/setgid bits and file capabilities are removed on repair-to-host copies.</source>
         <translation>Güvenlik: setuid/setgid bits ve dosya yetenekleri onarım-to-host kopyalarında kaldırıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4781"/>
+        <location filename="../src/MainWindow.cpp" line="4782"/>
         <source>Selected EFI System Partition: %1 (%2) mounted at %3</source>
         <translation>EFI Sistemi Katılımcı: %1 (%2) %3&apos;te monte edildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4782"/>
+        <location filename="../src/MainWindow.cpp" line="4783"/>
         <source>SELinux enforcement: %1</source>
         <translation>SELinux Uygulaması: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4783"/>
+        <location filename="../src/MainWindow.cpp" line="4784"/>
         <source>SELinux status: %1</source>
         <translation>SELinux durumu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4784"/>
+        <location filename="../src/MainWindow.cpp" line="4785"/>
         <source>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</source>
         <translation>SELinux durumu: sutatus/getenforce hedefte kurulmıyor; Yok olarak kaydedildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4785"/>
+        <location filename="../src/MainWindow.cpp" line="4786"/>
         <source>========================================</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4786"/>
+        <location filename="../src/MainWindow.cpp" line="4787"/>
         <source>Session log was NOT appended into the target: unsafe target log path.</source>
         <translation>Oturum logu hedefe uygun değildi: güvenli olmayan hedef giriş yolu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4787"/>
+        <location filename="../src/MainWindow.cpp" line="4788"/>
         <source>Shell command changed diagnostic-relevant files.</source>
         <translation>Shell komut teşhisle ilgili dosyaları değiştirdi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4788"/>
+        <location filename="../src/MainWindow.cpp" line="4789"/>
         <source>Shell command made no diagnostic-relevant filesystem change; cached diagnostics remain valid.</source>
         <translation>Shell komutu tanıya bağlı dosya sistemi değişikliği yapmadı; önbellekli tanı geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4789"/>
+        <location filename="../src/MainWindow.cpp" line="4790"/>
         <source>%1 reported nothing to do; no package or metadata change was applied, so cached diagnostics remain valid.</source>
         <translation>%1 hiçbir şey yapmamadı; paket veya metadata değişikliği uygulanmadı, bu nedenle önbellekli tanı geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4790"/>
+        <location filename="../src/MainWindow.cpp" line="4791"/>
         <source>SIMULATE: apk %1 --simulate (no packages will be changed)</source>
         <translation>SIMULATE: apk %1 -simulate ( paketler değiştirilecektir)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4791"/>
+        <location filename="../src/MainWindow.cpp" line="4792"/>
         <source>SIMULATE: apt-get %1 (no packages will be changed)</source>
         <translation>SIMULATE: apt-get %1 ( paketler değiştirilecektir)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4792"/>
+        <location filename="../src/MainWindow.cpp" line="4793"/>
         <source>SIMULATE CORRECTION: %1</source>
         <translation>SIMULATE KORRECTION: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4793"/>
+        <location filename="../src/MainWindow.cpp" line="4794"/>
         <source>SIMULATE: dnf5 %1 --assumeno (no packages will be changed)</source>
         <translation>SIMULATE: dnf5 %1 -assumeno ( paketler değiştirilecektir)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4794"/>
+        <location filename="../src/MainWindow.cpp" line="4795"/>
         <source>SIMULATE: apt-get --fix-broken install (no packages will be changed)</source>
         <translation>SIMULATE: apt-get –fix-broken install (no paketleri değiştirilecektir)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4795"/>
+        <location filename="../src/MainWindow.cpp" line="4796"/>
         <source>Simulation exit code for &apos;%1&apos;: %2</source>
         <translation>Simülasyon çıkışı kodu &apos;%1&apos;: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4796"/>
+        <location filename="../src/MainWindow.cpp" line="4797"/>
         <source>WARNING: skipping unresolved Btrfs fstab entry %1 -&gt; %2</source>
         <translation>WARNING: çözülmemiş EN17X fstab girişi %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4797"/>
+        <location filename="../src/MainWindow.cpp" line="4798"/>
         <source>WARNING: skipping unresolved data fstab entry %1 -&gt; %2</source>
         <translation>WARNING: Çözülmemiş veri fstab girişi %1 -&gt; %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4798"/>
+        <location filename="../src/MainWindow.cpp" line="4799"/>
         <source>Target has snapper apt hooks; guarding the chroot shell against snapshots (temporary, read-only)</source>
         <translation>Hedef, apt kancalarını çırptı; anlıklara karşı chroot kabuğunu koruyor (geçici, okunuyor)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4799"/>
+        <location filename="../src/MainWindow.cpp" line="4800"/>
         <source>WARNING: could not bind the read-only snapper guard over %1; the chroot shell continues without the snapshot kill-switch.</source>
         <translation>WARNING: Sadece %1 üzerinde okunan korumayı bağlayamaz; chroot kabuk anlık öldürme-switch olmadan devam eder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4800"/>
+        <location filename="../src/MainWindow.cpp" line="4801"/>
         <source>Active writable root: @ (subvolume ID %1)</source>
         <translation>Aktif değerli kök: @ (subvolume ID %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4801"/>
+        <location filename="../src/MainWindow.cpp" line="4802"/>
         <source>Initramfs/UKI/GRUB reconciliation: PASS</source>
         <translation>Initramfs/UKI/GRUB uzlaşması: PASS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4802"/>
+        <location filename="../src/MainWindow.cpp" line="4803"/>
         <source>Btrfs default subvolume now points to the promoted @.</source>
         <translation>Btrfs varsayılan altvolume şimdi etkinleştirilen @&apos;a işaret ediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4803"/>
+        <location filename="../src/MainWindow.cpp" line="4804"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
         <translation>Snapshot envanteri tamamlandı: %1 Snapshot bulundu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4804"/>
+        <location filename="../src/MainWindow.cpp" line="4805"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
         <translation>Snapshot envanteri tamamlandı: %1 Snapshot(s) + %2 rollback yedeği bulundu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4807"/>
+        <location filename="../src/MainWindow.cpp" line="4808"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) found.</source>
         <translation>Snapshot envanteri tamamlandı: %1 kök Snapshot(s) + %2 ev Snapshot(s) bulundu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4808"/>
+        <location filename="../src/MainWindow.cpp" line="4809"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
         <translation>Snapshot envanteri tamamlandı: %1 kök Snapshot(s) + %2 ev Snapshot(s) + %3 rollback yedeği bulundu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4809"/>
+        <location filename="../src/MainWindow.cpp" line="4810"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
         <translation>Snapshot envanteri atlandı: %1 Btrfs değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4811"/>
+        <location filename="../src/MainWindow.cpp" line="4812"/>
         <source>SNAPSHOT ROLLBACK COMPLETE</source>
         <translation>SNAPSHOT ROLLBACK COMPLETE</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4812"/>
+        <location filename="../src/MainWindow.cpp" line="4813"/>
         <source>SNAPSHOT ROLLBACK SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>SNAPSHOT ROLLBACK SKIPPED: Onay geri alındı veya sona erdi; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4813"/>
+        <location filename="../src/MainWindow.cpp" line="4814"/>
         <source>MANUAL SNAPSHOT SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>MANUAL SNAPSHOT SKIPPED: Onay geri alındı veya sona erdi; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4814"/>
+        <location filename="../src/MainWindow.cpp" line="4815"/>
         <source>Manual snapshot created on %1: one single-type &apos;Boot Bitch manual snapshot&apos; was added to the snapshot store.</source>
         <translation>%1&apos;te yaratılan manuel anlık: tek tip &apos;Boot Bitch manuel snapshot&apos; anlık mağazaya eklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4817"/>
+        <location filename="../src/MainWindow.cpp" line="4818"/>
         <source>SNAPSHOT DELETE SKIPPED: the confirmation prompt was declined or expired; no changes were made.</source>
         <translation>SNAPSHOT DELETE SKIPPED: Onay geri alındı veya sona erdi; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4818"/>
+        <location filename="../src/MainWindow.cpp" line="4819"/>
         <source>Snapshot %1 deleted.</source>
         <translation>Snapshot %1 silindi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4819"/>
+        <location filename="../src/MainWindow.cpp" line="4820"/>
         <source>Snapshot %1 was already gone; nothing was deleted.</source>
         <translation>Snapshot %1 çoktan gitti; hiçbir şey silinmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4820"/>
+        <location filename="../src/MainWindow.cpp" line="4821"/>
         <source>Snapshot %1 could not be deleted: snapper refused it (exit code %2).</source>
         <translation>Snapshot %1 silinemez: snapper reddetti (exit code %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4821"/>
+        <location filename="../src/MainWindow.cpp" line="4822"/>
         <source>Snapshot %1: snapper reported success but the snapshot is still in the store; the outcome is recorded as a failure.</source>
         <translation>Snapshot %1: snapper bildirilen başarı ancak anlık hala mağazada; sonuç bir başarısızlık olarak kaydedilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4822"/>
+        <location filename="../src/MainWindow.cpp" line="4823"/>
         <source>Snapshot deletion complete: %1 deleted, %2 already gone, %3 failed.</source>
         <translation>Snapshot deletion Tamam: %1 silindi, %2 çoktan gitti, %3 başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4823"/>
+        <location filename="../src/MainWindow.cpp" line="4824"/>
         <source>Snapshot deletion partially completed: %1 deleted, %2 already gone, %3 failed.</source>
         <translation>Snapshot deletion kısmen tamamlandı: %1 silindi, %2 çoktan gitti, %3 başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4827"/>
+        <location filename="../src/MainWindow.cpp" line="4828"/>
         <source>Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — cancel the staged rollback first.</source>
         <translation>Snapshot %1 silinemez: aktif olarak hazırlanan geri dönüş fotoğrafı - ilk önce hazırlanan rollback iptal.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4828"/>
+        <location filename="../src/MainWindow.cpp" line="4829"/>
         <source>A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.</source>
         <translation>Bir hazırlıkli rollback durumu var, ancak kaynağı snapshot id çözülemedi; hazırlanan snapshot bu deletion&apos;dan korunmuyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4829"/>
+        <location filename="../src/MainWindow.cpp" line="4830"/>
         <source>The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.</source>
         <translation>Hazırlanan rollback tamamlandı ancak kaynak anlık kaydı devam edilemezdi; hazırlanan anlık kayıt yazılı olana kadar deletion&apos;dan korunmuyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4834"/>
+        <location filename="../src/MainWindow.cpp" line="4835"/>
         <source>Selected snapshot: %1</source>
         <translation>Seçilmiş anlık: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4835"/>
+        <location filename="../src/MainWindow.cpp" line="4836"/>
         <source>Source snapshot retained unchanged.</source>
         <translation>Kaynak snapshot değişmeden kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4836"/>
+        <location filename="../src/MainWindow.cpp" line="4837"/>
         <source>The Snapper root configuration already exists in this scope; no changes were made.</source>
         <translation>Snapper kök konfigürasyonu zaten bu bağlamda var; hiçbir değişiklik yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4837"/>
+        <location filename="../src/MainWindow.cpp" line="4838"/>
         <source>Creating the initial Snapper root configuration.</source>
         <translation>İlk Snapper kök konfigürasyonunu oluşturmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4839"/>
+        <location filename="../src/MainWindow.cpp" line="4840"/>
         <source>The stale Snapper configuration registry entry (a config name without its configuration file) was removed so create-config can proceed.</source>
         <translation>Sabit snapper yapılandırma kayıt girişi ( konfigürasyon dosyası olmadan yapılandırılan bir isim) kaldırıldı, böylece formasyon devam edebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4840"/>
+        <location filename="../src/MainWindow.cpp" line="4841"/>
         <source>The initial Snapper root configuration and the .snapshots store were created on %1.</source>
         <translation>İlk Snapper kök konfigürasyonu ve .snapshots mağazası %1 üzerinde yaratıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4841"/>
+        <location filename="../src/MainWindow.cpp" line="4842"/>
         <source>Snapshot configuration declined; nothing was changed.</source>
         <translation>Snapshot yapılandırması azaldı; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4842"/>
+        <location filename="../src/MainWindow.cpp" line="4843"/>
         <source>Creating the missing .snapshots snapshot store (the Snapper root configuration already exists).</source>
         <translation>Kayıp .snapshots snapshot mağazası oluşturmak ( Snapper kök konfigürasyonu zaten var).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4844"/>
+        <location filename="../src/MainWindow.cpp" line="4845"/>
         <source>The empty plain-directory .snapshots placeholder was moved aside as %1 (preserved); the real Btrfs snapshot store subvolume is created at the path.</source>
         <translation>Boş düz-yönetmen .snapshots yer sahibi %1 (preserved); gerçek btrfs snapshot mağazası subvolume yolda yaratıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4845"/>
+        <location filename="../src/MainWindow.cpp" line="4846"/>
         <source>The .snapshots snapshot store was created on %1 (the Snapper root configuration already existed).</source>
         <translation>.snapshots snapshot mağazası %1 üzerinde yaratıldı ( Snapper kök konfigürasyonu zaten var).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4846"/>
+        <location filename="../src/MainWindow.cpp" line="4847"/>
         <source>Installing the missing snapshot prerequisite package(s): %1</source>
         <translation>Eksik snapshot önkoşul paketi (s): %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4847"/>
+        <location filename="../src/MainWindow.cpp" line="4848"/>
         <source>Creating the first snapshot in the new store.</source>
         <translation>Yeni mağazadaki ilk anlık oluşturmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4848"/>
+        <location filename="../src/MainWindow.cpp" line="4849"/>
         <source>Snapshot enablement complete on %1: the packages, the initial Snapper root configuration, the .snapshots store and the first snapshot are in place.</source>
         <translation>Snapshot, %1&apos;te tam olarak sağlar: paketler, ilk Snapper kök konfigürasyonu, .snapshots mağazası ve ilk anlık yerdedir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4849"/>
+        <location filename="../src/MainWindow.cpp" line="4850"/>
         <source>Num Lock early boot declined; nothing was changed.</source>
         <translation>Num Lock erken boot azaldı; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4850"/>
+        <location filename="../src/MainWindow.cpp" line="4851"/>
         <source>Num Lock early boot is already enabled; nothing was changed.</source>
         <translation>Num Lock early boot zaten etkinleştirilir; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4853"/>
+        <location filename="../src/MainWindow.cpp" line="4854"/>
         <source>The Num Lock module was written into the %1 initramfs integration.</source>
         <translation>Num Lock modülü %1 initramfs entegrasyonuna yazılmıştır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4854"/>
+        <location filename="../src/MainWindow.cpp" line="4855"/>
         <source>The Alpine mkinitfs initramfs carries no boot-time hook mechanism; the Num Lock payload is included but the initrd-side execution has no supported hook point — the console stage rides the OpenRC fallback instead.</source>
         <translation>Alp mkinitfs initramfs, boot-time kanca mekanizması taşımaz; Num Lock maaş yükü dahil ancak initrd-side execution desteklenmemiştir kanca noktası – konsol aşaması yerine openrc düşüşünü sürüyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4855"/>
+        <location filename="../src/MainWindow.cpp" line="4856"/>
         <source>Num Lock early boot enabled: the module is integrated into the %1 initramfs and the initrd image(s) rebuilt.</source>
         <translation>Num Lock erken boot etkinleştirildi: modül %1 initramfs ve initrd görüntüsüne entegre edilmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4856"/>
+        <location filename="../src/MainWindow.cpp" line="4857"/>
         <source>The change takes effect at the next boot — reboot and re-run the diagnostic to confirm.</source>
         <translation>Değişim bir sonraki önyüklemede etkisi alır - doğrulama ve düzeltmeyi yeniden başlatır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4857"/>
+        <location filename="../src/MainWindow.cpp" line="4858"/>
         <source>The OpenRC numlock service is enabled and started — the console login shows Num Lock on from the next login.</source>
         <translation>openrc numlock servisi etkinleştirilir ve başlatılır - konsol giriş bir sonraki girişte Num Lock gösterir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4858"/>
+        <location filename="../src/MainWindow.cpp" line="4859"/>
         <source>The mkinitcpio Num Lock drop-in was written with the derived hook order.</source>
         <translation>mkinitcpio Num Lock drop-in, elde edilen kanca düzeni ile yazılmıştır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4859"/>
+        <location filename="../src/MainWindow.cpp" line="4860"/>
         <source>The Num Lock payload was placed by the repair (the installed package predates it).</source>
         <translation>Num Lock maaş yükü onarım tarafından yerleştirildi (aşağıdaki paket önceden belirlenmiş).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4860"/>
+        <location filename="../src/MainWindow.cpp" line="4861"/>
         <source>CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root instead of guessing a name.</source>
         <translation>CRITICAL: tespit edilen kök altvolume adı eksik; bir isim tahmin etmek yerine korunmuş geri yüklemeyi reddediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4861"/>
+        <location filename="../src/MainWindow.cpp" line="4862"/>
         <source>Sources: %1</source>
         <translation>Kaynaklar: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4862"/>
+        <location filename="../src/MainWindow.cpp" line="4863"/>
         <source>Removed leaked Boot Bitch session mount at %1 (source=%2)</source>
         <translation>Boot Bitch seansı %1&apos;te sızdırıldı (kaynak=%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4863"/>
+        <location filename="../src/MainWindow.cpp" line="4864"/>
         <source>Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid=%3)</source>
         <translation>Boot Bitch seansı %1&apos;te kopyalandı (kaynak=%2, namespace pid=%3)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4864"/>
+        <location filename="../src/MainWindow.cpp" line="4865"/>
         <source>Removed a leftover Boot Bitch session artifact at %1 (%2)</source>
         <translation>Kalan Boot Bitch seansı yapıtı %1&apos;de (%2) kaldırıldı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4865"/>
+        <location filename="../src/MainWindow.cpp" line="4866"/>
         <source>Kept the Boot Bitch session artifact at %1 (%2)</source>
         <translation>Boot Bitch seansı %1&apos;te (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4866"/>
+        <location filename="../src/MainWindow.cpp" line="4867"/>
         <source>Target /dev: private writable tmpfs populated from the recovery host with a private devpts at /dev/pts; the running host /dev and its ptys are not modified or leaked.</source>
         <translation>Hedef /dev: /dev/pts&apos;te özel devpts ile kurtarma ana bilgisayarından doldurulan özel yazılabilir tmpfs; çalışan ana bilgisayar /dev&apos;i ve pty&apos;leri değiştirilmez veya sızdırılmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4867"/>
+        <location filename="../src/MainWindow.cpp" line="4868"/>
         <source>Target disk: %1</source>
         <translation>Hedef disk: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4868"/>
+        <location filename="../src/MainWindow.cpp" line="4869"/>
         <source>Target root mount: %1 (subvolume=%2)</source>
         <translation>Hedef kök bağlama: %1 (subvolume=%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4869"/>
+        <location filename="../src/MainWindow.cpp" line="4870"/>
         <source>TRY exit code: %1 (%2)</source>
         <translation>TL çıkış kodu: %1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4870"/>
+        <location filename="../src/MainWindow.cpp" line="4871"/>
         <source>TRY: %1</source>
         <translation>TL: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4871"/>
+        <location filename="../src/MainWindow.cpp" line="4872"/>
         <source>PASS: TUXEDO UKI root/LUKS/subvolume binding verified.</source>
         <translation>PASS: TUXEDO UKI kök/LUKS / bağlayıcı doğrulanmış.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4872"/>
+        <location filename="../src/MainWindow.cpp" line="4873"/>
         <source>Captured complete firmware entry state before UKI rebuild: %1</source>
         <translation>UKI yeniden inşa etmeden önce tam bilgisayar giriş durumu yakalama: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4873"/>
+        <location filename="../src/MainWindow.cpp" line="4874"/>
         <source>TUXEDO UKI cmdline: %1</source>
         <translation>TUXEDO UKI cmdline: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4874"/>
+        <location filename="../src/MainWindow.cpp" line="4875"/>
         <source>TUXEDO UKI embedded kernel: %1</source>
         <translation>TUXEDO UKI gömülü çekirdek: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4875"/>
+        <location filename="../src/MainWindow.cpp" line="4876"/>
         <source>PASS: existing TUXEDO UKI validated for %1 on selected ESP %2; no replacement image was needed.</source>
         <translation>PASS: mevcut TUXEDO UKI, seçilmiş ESP %2 için %1 için doğrulandı; hiçbir yedek görüntü gerekli değildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4876"/>
+        <location filename="../src/MainWindow.cpp" line="4877"/>
         <source>KNOWN ISSUE: UKI kernel is stale; vendor UKI rebuild will correct it.</source>
         <translation>KNOWN ISSUE: UKI çekirdeği durmaktadır; satıcı UKI yeniden inşasını düzeltecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4877"/>
+        <location filename="../src/MainWindow.cpp" line="4878"/>
         <source>TUXEDO UKI layout detected; simulating/prereflighting the vendor boot path before rebuild.</source>
         <translation>TUXEDO UKI düzeni tespit edildi; yeniden inşa etmeden önce satıcı boot yolunu aydınlatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4878"/>
+        <location filename="../src/MainWindow.cpp" line="4879"/>
         <source>TUXEDO UKI LUKS guard preflight: luks_uuid=%1 findmnt=%2</source>
         <translation>TUXEDO UKI LUKS koruyucu ön ışık: luks uuid=%1 findmnt=%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4879"/>
+        <location filename="../src/MainWindow.cpp" line="4880"/>
         <source>TUXEDO UKI LUKS findmnt guard installed; redirects the vendor LUKS-detection probe to the selected target&apos;s unlocked mapper.</source>
         <translation>TUXEDO UKI LUKS, seçilen hedefin kilidini açan satıcı LUKS-detection probe&apos;yi yönlendirdi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4880"/>
+        <location filename="../src/MainWindow.cpp" line="4881"/>
         <source>TUXEDO UKI LUKS findmnt guard skipped: %1</source>
         <translation>TUXEDO UKI LUKS findmnt guard atladı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4881"/>
+        <location filename="../src/MainWindow.cpp" line="4882"/>
         <source>Resolved target LUKS UUID %2 from backing device %1.</source>
         <translation>Çözülmüş hedef LUKS UUID %2 geri yükleme cihazı %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4882"/>
+        <location filename="../src/MainWindow.cpp" line="4883"/>
         <source>Target LUKS UUID unresolved: %1</source>
         <translation>Hedef LUKS UUID çözülmedi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4883"/>
+        <location filename="../src/MainWindow.cpp" line="4884"/>
         <source>KNOWN ISSUE: newest TUXEDO kernel %1 has no matching initramfs; rebuilding initramfs before UKI.</source>
         <translation>KNOWN ISSUE: En yeni TUXEDO çekirdeği %1, initramfs&apos;i bir araya getirmedi; UKI&apos;den önce initramfs yeniden inşa etti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4884"/>
+        <location filename="../src/MainWindow.cpp" line="4885"/>
         <source>Writable UEFI variables/efibootmgr are unavailable; UKI file rebuild will proceed without BootOrder restoration.</source>
         <translation>Writable UEFI değişken/efibootmgr mevcut değildir; UKI dosya yeniden inşaı BootOrder restorasyonu olmadan devam edecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4885"/>
+        <location filename="../src/MainWindow.cpp" line="4886"/>
         <source>WARNING: objcopy could not inspect the rebuilt UKI .uname section.</source>
         <translation>WARNING: objcopy yeniden inşa edilmiş UKI .uname bölümünü incelemedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4886"/>
+        <location filename="../src/MainWindow.cpp" line="4887"/>
         <source>UKI preflight: current embedded kernel=%1; target newest kernel=%2</source>
         <translation>UKI Preflight: mevcut gömülü çekirdek =%1; en yeni çekirdek=%2 hedef</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4887"/>
+        <location filename="../src/MainWindow.cpp" line="4888"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
         <translation>PASS: TUXEDO UKI önkoşulları memnun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4888"/>
+        <location filename="../src/MainWindow.cpp" line="4889"/>
         <source>PASS: TUXEDO UKI rebuilt for %1 on selected ESP %2</source>
         <translation>BAŞARILI: %1 için TUXEDO UKI seçilen ESP %2 üzerinde yeniden oluşturuldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4889"/>
+        <location filename="../src/MainWindow.cpp" line="4890"/>
         <source>TUXEDO UKI repair read-only preflight: PASS (%1, %2)</source>
         <translation>TUXEDO UKI onarımı sadece ön ışık: PASS (%1, %2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4890"/>
+        <location filename="../src/MainWindow.cpp" line="4891"/>
         <source>PASS: vendor UKI command produced a changed TUX.EFI image.</source>
         <translation>PASS: satıcı UKI komutu değişmiş bir TUX.EFI görüntü üretti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4891"/>
+        <location filename="../src/MainWindow.cpp" line="4892"/>
         <source>TUXEDO UKI vendor builder raw output (exit code %1), last 15 lines:</source>
         <translation>TUXEDO UKI satıcı üreticisi ham çıktı (exit code %1), son 15 satır:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4892"/>
+        <location filename="../src/MainWindow.cpp" line="4893"/>
         <source>TUXEDO UKI vendor script LUKS-detection block (lines 54-73):</source>
         <translation>TUXEDO UKI satıcı senaryosu LUKS-detection blok (45-73):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4893"/>
+        <location filename="../src/MainWindow.cpp" line="4894"/>
         <source>TUXEDO UKI vendor script not found: %1</source>
         <translation>TUXEDO UKI satıcı senaryo bulunamadı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4894"/>
+        <location filename="../src/MainWindow.cpp" line="4895"/>
         <source>TUXEDO UKI vendor script identity: %1</source>
         <translation>TUXEDO UKI satıcı senaryo kimliği: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4895"/>
+        <location filename="../src/MainWindow.cpp" line="4896"/>
         <source>KNOWN ISSUE: vendor UKI command left TUX.EFI stale (embedded %1, newest %2); rebuilding directly with ukify.</source>
         <translation>KNOWN ISSUE: satıcı UKI komutunu bıraktı TUX.EFI stale (embedded %1, en yeni %2); doğrudan ukify ile yeniden inşa etmek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4896"/>
+        <location filename="../src/MainWindow.cpp" line="4897"/>
         <source>WARNING: vendor UKI command completed without changing TUX.EFI; the existing image will be validated against the selected target before this repair is reported successful.</source>
         <translation>WARNING: satıcı UKI komutunu TUX.EFI&apos;i değiştirmeden tamamladı; mevcut görüntü, bu onarımdan önce seçilmiş hedefe karşı doğrulanacaktır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4897"/>
+        <location filename="../src/MainWindow.cpp" line="4898"/>
         <source>/boot: %1</source>
         <translation>/boot: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4898"/>
+        <location filename="../src/MainWindow.cpp" line="4899"/>
         <source>/boot/efi: %1</source>
         <translation>/boot /efi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4899"/>
+        <location filename="../src/MainWindow.cpp" line="4900"/>
         <source>Validation complete; no target files were changed.</source>
         <translation>Geçerlilik tamamlandı; hedef dosyaları değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4900"/>
+        <location filename="../src/MainWindow.cpp" line="4901"/>
         <source>/etc/crypttab: %1</source>
         <translation>/ v /crypttab: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4901"/>
+        <location filename="../src/MainWindow.cpp" line="4902"/>
         <source>ESP mount candidate: %1</source>
         <translation>ESP ağ adayı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4902"/>
+        <location filename="../src/MainWindow.cpp" line="4903"/>
         <source>/etc/fstab: %1</source>
         <translation>/ etc/fstab: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4903"/>
+        <location filename="../src/MainWindow.cpp" line="4904"/>
         <source>GRUB config: %1</source>
         <translation>GRUB yapılandırıldı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4904"/>
+        <location filename="../src/MainWindow.cpp" line="4905"/>
         <source>Supported modifying backend: %1</source>
         <translation>Geri dönüşümlü değişiklikler: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4905"/>
+        <location filename="../src/MainWindow.cpp" line="4906"/>
         <source>OS: %1</source>
         <translation>OS: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4906"/>
+        <location filename="../src/MainWindow.cpp" line="4907"/>
         <source>Root: %1</source>
         <translation>Kök: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4907"/>
+        <location filename="../src/MainWindow.cpp" line="4908"/>
         <source>Root filesystem: %1</source>
         <translation>Root filesystem: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4908"/>
+        <location filename="../src/MainWindow.cpp" line="4909"/>
         <source>Root fs: %1</source>
         <translation>Kök fs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4909"/>
+        <location filename="../src/MainWindow.cpp" line="4910"/>
         <source>Repair root mount source: %1</source>
         <translation>Kök bağlama kaynağını onar: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4910"/>
+        <location filename="../src/MainWindow.cpp" line="4911"/>
         <source>Root subvolume: %1</source>
         <translation>Kök subvolume: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4911"/>
+        <location filename="../src/MainWindow.cpp" line="4912"/>
         <source>Validation summary</source>
         <translation>Geçerlilik Özeti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4912"/>
+        <location filename="../src/MainWindow.cpp" line="4913"/>
         <source>Vendor command completed successfully: %1</source>
         <translation>Satışcı komut başarıyla tamamlandı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4913"/>
+        <location filename="../src/MainWindow.cpp" line="4914"/>
         <source>Repair-to-host capability scan: xattr inspection tooling is unavailable; the rsync security.capability filter was applied and trusted.</source>
         <translation>Tamir-to-host yeteneği tarama: xattr denetim aracı kullanılamaz; rsync güvenliği. Kapasite filtresi uygulandı ve güvenilirdi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4914"/>
+        <location filename="../src/MainWindow.cpp" line="4915"/>
         <source>PASS: zpool scrub clean; clearing pool error counters with zpool clear.</source>
         <translation>PASS: zpool yer temiz; zpool ile açık havuz hatası sayacı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4921"/>
+        <location filename="../src/MainWindow.cpp" line="4922"/>
         <source>Alpine apk audit --system (missing-file detection)</source>
         <translation>Alp apk denetim – sistem (hazırda algılama)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4922"/>
+        <location filename="../src/MainWindow.cpp" line="4923"/>
         <source>Alpine apk info --who-owns (%1 missing files)</source>
         <translation>Alp apk bilgi - kim-owns (%1 eksik dosyaları)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4923"/>
+        <location filename="../src/MainWindow.cpp" line="4924"/>
         <source>Arch pacman full transaction preflight</source>
         <translation>Arch pacman tam işlem preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4924"/>
+        <location filename="../src/MainWindow.cpp" line="4925"/>
         <source>Build and verify Fedora initramfs for %1 (temporary output only)</source>
         <translation>Fedora initramfs&apos;i %1 için inşa edin ve doğrulayın (geçici çıkış sadece)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4925"/>
+        <location filename="../src/MainWindow.cpp" line="4926"/>
         <source>Check Alpine grub-install availability/version</source>
         <translation>Alp grub-install kullanılabilirliği/versiyon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4926"/>
+        <location filename="../src/MainWindow.cpp" line="4927"/>
         <source>Check grub-install availability/version</source>
         <translation>grub-install kullanılabilirliği /vers</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4928"/>
+        <location filename="../src/MainWindow.cpp" line="4929"/>
         <source>Complete interrupted package configuration before correction</source>
         <translation>düzeltmeden önce komple kesinti paketi yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4929"/>
+        <location filename="../src/MainWindow.cpp" line="4930"/>
         <source>Create missing initramfs for %1</source>
         <translation>%1 için eksik initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4930"/>
+        <location filename="../src/MainWindow.cpp" line="4931"/>
         <source>dnf5 dependency check (read-only evidence)</source>
         <translation>dnf5 bağımlılık kontrolü (yalnızca kanıtlar)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4931"/>
+        <location filename="../src/MainWindow.cpp" line="4932"/>
         <source>Inspect akmods state</source>
         <translation>Inspect akmods state</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4932"/>
+        <location filename="../src/MainWindow.cpp" line="4933"/>
         <source>Inspect akms state</source>
         <translation>Inspect akms state</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4933"/>
+        <location filename="../src/MainWindow.cpp" line="4934"/>
         <source>Inspect DKMS state</source>
         <translation>Inspect DKMS state</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4934"/>
+        <location filename="../src/MainWindow.cpp" line="4935"/>
         <source>Inspect DKMS state for GPU driver</source>
         <translation>GPU sürücüsü için Inspect DKMS durumu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4935"/>
+        <location filename="../src/MainWindow.cpp" line="4936"/>
         <source>Install package %1 into the repair target</source>
         <translation>Uygulama paketi %1 onarım hedefine</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4936"/>
+        <location filename="../src/MainWindow.cpp" line="4937"/>
         <source>Install package %1 on the running host</source>
         <translation>İşletim cihazı %1 çalıştırın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4937"/>
+        <location filename="../src/MainWindow.cpp" line="4938"/>
         <source>Post-repair akmods status</source>
         <translation>Post-remate akmods durumu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4938"/>
+        <location filename="../src/MainWindow.cpp" line="4939"/>
         <source>Post-repair akms status</source>
         <translation>Post-remate akms durumu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4939"/>
+        <location filename="../src/MainWindow.cpp" line="4940"/>
         <source>Post-repair DKMS status</source>
         <translation>DKMS statüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4940"/>
+        <location filename="../src/MainWindow.cpp" line="4941"/>
         <source>Post-remedy DKMS status</source>
         <translation>Çözüm sonrası DKMS durumu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4941"/>
+        <location filename="../src/MainWindow.cpp" line="4942"/>
         <source>Purge the wrong GPU driver</source>
         <translation>Yanlış GPU sürücüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4942"/>
+        <location filename="../src/MainWindow.cpp" line="4943"/>
         <source>Read Fedora grubenv (grub2-editenv list)</source>
         <translation>Fedorakiv (grub2-editenv listesini) okuyun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4943"/>
+        <location filename="../src/MainWindow.cpp" line="4944"/>
         <source>Rebuild akmods modules for kernel %1</source>
         <translation>Rebuild akmods modülleri çekirdek %1 için</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4944"/>
-        <location filename="../src/MainWindow.cpp" line="35094"/>
+        <location filename="../src/MainWindow.cpp" line="4945"/>
+        <location filename="../src/MainWindow.cpp" line="35095"/>
         <source>Rebuild AKMS modules</source>
         <translation>Rebuild AKMS modülleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4945"/>
+        <location filename="../src/MainWindow.cpp" line="4946"/>
         <source>Rebuild Alpine initramfs for %1 with mkinitfs</source>
         <translation>mkinitfs ile %1 için yeniden inşa etmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4946"/>
+        <location filename="../src/MainWindow.cpp" line="4947"/>
         <source>Rebuild Arch initramfs images with mkinitcpio -P</source>
         <translation>Yeniden inşa Arch initramfs görüntüleri ile mkinitcpio -P</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4948"/>
+        <location filename="../src/MainWindow.cpp" line="4949"/>
         <source>Record Alpine apk version</source>
         <translation>Rekor Alp apk versiyonu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4949"/>
+        <location filename="../src/MainWindow.cpp" line="4950"/>
         <source>Record dnf5 version</source>
         <translation>Record dnf5 version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4950"/>
+        <location filename="../src/MainWindow.cpp" line="4951"/>
         <source>Record dracut version</source>
         <translation>Record dracut version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4951"/>
+        <location filename="../src/MainWindow.cpp" line="4952"/>
         <source>Record grub2-install version</source>
         <translation>Record group2-install version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4952"/>
+        <location filename="../src/MainWindow.cpp" line="4953"/>
         <source>Record rpm version</source>
         <translation>Record rpm version</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4953"/>
+        <location filename="../src/MainWindow.cpp" line="4954"/>
         <source>Record SELinux enforcement mode</source>
         <translation>Rekor SELinux uygulama modu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4954"/>
+        <location filename="../src/MainWindow.cpp" line="4955"/>
         <source>Record SELinux status</source>
         <translation>Rekor SELinux statüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4955"/>
+        <location filename="../src/MainWindow.cpp" line="4956"/>
         <source>Refresh dnf5 package metadata (dnf5 makecache)</source>
         <translation>yenileme dnf5 paketi metadata (dnf5 makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4956"/>
+        <location filename="../src/MainWindow.cpp" line="4957"/>
         <source>Regenerate extlinux configuration (overwrite=0 trial; no boot sector write)</source>
         <translation>Regenerate extlinux konfigürasyonu (overwrite=0 deneme; Hiçbir boot sektörü yazma)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4957"/>
+        <location filename="../src/MainWindow.cpp" line="4958"/>
         <source>Regenerate extlinux configuration (default=%1, overwrite=0 trial; no boot sector write)</source>
         <translation>Regenerate extlinux konfigürasyonu (default=%1, yazma=0 deneme; Hiçbir boot sektörü yazma)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4958"/>
+        <location filename="../src/MainWindow.cpp" line="4959"/>
         <source>Regenerate Fedora GRUB2 configuration (grub2-mkconfig --no-grubenv-update)</source>
         <translation>Regenerate Fedora GRUB2 yapılandırma (grub2-mk yapılandırma -no-grubenv-update)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4960"/>
+        <location filename="../src/MainWindow.cpp" line="4961"/>
         <source>Regenerate GRUB configuration with grub-mkconfig</source>
         <translation>GRUB yapılandırması ile grub-mkconfig</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4961"/>
+        <location filename="../src/MainWindow.cpp" line="4962"/>
         <source>Reinstall Alpine GRUB EFI bootloader (--no-nvram)</source>
         <translation>Alp GRUB EFI bootloader (-no-nvram)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4962"/>
+        <location filename="../src/MainWindow.cpp" line="4963"/>
         <source>Reinstall GRUB EFI bootloader</source>
         <translation>GRUB EFI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4963"/>
+        <location filename="../src/MainWindow.cpp" line="4964"/>
         <source>Reinstall GRUB EFI fallback loader (--removable)</source>
         <translation>Yeniden yükleme GRUB EFI geri yükleyici (-gerçekten)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4964"/>
+        <location filename="../src/MainWindow.cpp" line="4965"/>
         <source>Reinstall GRUB EFI bootloader files</source>
         <translation>GRUB EFI bootloader dosyaları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4965"/>
+        <location filename="../src/MainWindow.cpp" line="4966"/>
         <source>Reinstall GRUB2 BIOS boot code</source>
         <translation>Yeniden yükleme GRUB2 BIOS boot kodu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4966"/>
+        <location filename="../src/MainWindow.cpp" line="4967"/>
         <source>Reinstall protected kernel packages (rollback)</source>
         <translation>Yeniden yükleme korumalı çekirdek paketleri (rollback)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4967"/>
+        <location filename="../src/MainWindow.cpp" line="4968"/>
         <source>Remove the incomplete kernel</source>
         <translation>Tamamlanan kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4968"/>
-        <location filename="../src/MainWindow.cpp" line="39532"/>
+        <location filename="../src/MainWindow.cpp" line="4969"/>
+        <location filename="../src/MainWindow.cpp" line="39533"/>
         <source>Remove orphaned kernel build support</source>
         <translation>Evlatlı çekirdekler destek inşa et</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4969"/>
+        <location filename="../src/MainWindow.cpp" line="4970"/>
         <source>Remove orphaned kernel headers</source>
         <translation>Evlatlı çekirdek Başlıklarını Çıkarın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4970"/>
+        <location filename="../src/MainWindow.cpp" line="4971"/>
         <source>Remove the stale DKMS record %1</source>
         <translation>Eski DKMS kaydı %1&apos;i kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4971"/>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
         <source>Remove superseded kernel packages</source>
         <translation>Süpersedilmiş çekirdek paketleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Repair broken dependencies before known package correction</source>
         <translation>Bilinen paketi düzeltmeden önce kırık bağımlılıklar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4974"/>
+        <location filename="../src/MainWindow.cpp" line="4975"/>
         <source>Restore package selections after failed GPU repair</source>
         <translation>Başarısız GPU onarımdan sonra paket seçimi geri yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4975"/>
+        <location filename="../src/MainWindow.cpp" line="4976"/>
         <source>Retry DKMS autoinstall after header correction</source>
         <translation>Retry DKMS, başlık düzeltmeden sonra otomatikleştir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4976"/>
+        <location filename="../src/MainWindow.cpp" line="4977"/>
         <source>Retry DKMS autoinstall after the module remedy</source>
         <translation>Modül çözümünden sonra DKMS autoinstall yeniden dene</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4977"/>
+        <location filename="../src/MainWindow.cpp" line="4978"/>
         <source>Retry GRUB configuration after mapper alias correction</source>
         <translation>Retry GRUB yapılandırması haritadan sonra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4978"/>
+        <location filename="../src/MainWindow.cpp" line="4979"/>
         <source>Retry GRUB EFI bootloader files without NVRAM update</source>
         <translation>Retry GRUB EFI bootloader dosyaları NVRAM güncelleştirme olmadan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4979"/>
+        <location filename="../src/MainWindow.cpp" line="4980"/>
         <source>Retry initramfs for %1 after mapper alias correction</source>
         <translation>Mapper alias düzeltmeden sonra %1 için Retry initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4980"/>
+        <location filename="../src/MainWindow.cpp" line="4981"/>
         <source>Retry trial initramfs build for %1 after mapper alias correction</source>
         <translation>Retry deneme initramfs, Mapper alias düzeltmeden sonra %1 için inşa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4981"/>
+        <location filename="../src/MainWindow.cpp" line="4982"/>
         <source>RPM file ownership mapping (rpm -qf, %1 missing files)</source>
         <translation>RPM dosya sahipliği haritalama (rpm -qf, %1 eksik dosyaları)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4982"/>
+        <location filename="../src/MainWindow.cpp" line="4983"/>
         <source>RPM package file verification (rpm -Va --nofiledigest, read-only)</source>
         <translation>RPM paketi dosya doğrulama (rpm -Va – nofiledigest, salt okunur)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4983"/>
+        <location filename="../src/MainWindow.cpp" line="4984"/>
         <source>Set Fedora GRUB2 default BLS entry (%1)</source>
         <translation>Fedora GRUB2 varsayılan BLS girişi (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4984"/>
+        <location filename="../src/MainWindow.cpp" line="4985"/>
         <source>Re-point the running host&apos;s GRUB saved entry to %1</source>
         <translation>Çalışan hostnin GRUB kayıtlı girdisini %1&apos;e yeniden yönlendirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4985"/>
+        <location filename="../src/MainWindow.cpp" line="4986"/>
         <source>Set one-boot nomodeset next_entry</source>
         <translation>Bir-boot nomodeset next entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4986"/>
+        <location filename="../src/MainWindow.cpp" line="4987"/>
         <source>Package-mutating stage %1 (%2): confirmation declined or timed out; the stage was skipped and the plan continues</source>
         <translation>Paket değiştirme aşaması %1 (%2): Onay reddedildi veya zaman aşımına uğradı; aşama atlandı ve plan devam ediyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4987"/>
+        <location filename="../src/MainWindow.cpp" line="4988"/>
         <source>Syntax-check %1 OpenRC init script</source>
         <translation>Syntax-check %1 OpenRC init script</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4988"/>
+        <location filename="../src/MainWindow.cpp" line="4989"/>
         <source>Syntax-check trial Fedora GRUB2 configuration</source>
         <translation>Syntax-check deneme Fedora GRUB2 yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4989"/>
+        <location filename="../src/MainWindow.cpp" line="4990"/>
         <source>Syntax-check trial GRUB configuration</source>
         <translation>Syntax-check deneme GRUB yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4990"/>
+        <location filename="../src/MainWindow.cpp" line="4991"/>
         <source>Trial initramfs build for %1 (temporary output only)</source>
         <translation>Deneme initramfs %1 için inşa (geçmiş sadece)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4991"/>
+        <location filename="../src/MainWindow.cpp" line="4992"/>
         <source>Trial mkinitcpio build for %1 (temporary output only)</source>
         <translation>Deneme mkinitcpio %1 için inşa (geçici çıkış sadece)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4992"/>
+        <location filename="../src/MainWindow.cpp" line="4993"/>
         <source>Trial mkinitfs build for %1 (temporary output only)</source>
         <translation>Deneme mkinitfs %1 için inşa (geçici çıkış sadece)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4993"/>
+        <location filename="../src/MainWindow.cpp" line="4994"/>
         <source>Update initramfs for %1</source>
         <translation>%1 için Güncelleme initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4994"/>
+        <location filename="../src/MainWindow.cpp" line="4995"/>
         <source>Upgrade installed packages (%1)</source>
         <translation>Yükseltilmiş paketler (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4995"/>
+        <location filename="../src/MainWindow.cpp" line="4996"/>
         <source>Verify Fedora GRUB2 configuration syntax after boot-code reinstall</source>
         <translation>Fedora GRUB2 yapılandırma sözlüğü sonrası yeniden yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4996"/>
+        <location filename="../src/MainWindow.cpp" line="4997"/>
         <source>Verify installed Fedora GRUB2 configuration syntax</source>
         <translation>Verify installed Fedora GRUB2 configuration syntax</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4997"/>
+        <location filename="../src/MainWindow.cpp" line="4998"/>
         <source>Verify installed GRUB configuration syntax</source>
         <translation>Verify installed GRUB configuration syntax</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4998"/>
+        <location filename="../src/MainWindow.cpp" line="4999"/>
         <source>Verify mkinitfs build inputs for %1 (mkinitfs -l)</source>
         <translation>mkinitfs %1 için girişler inşa et (mkinitfs -l)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4999"/>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Verify %1 service exists (rc-service -e)</source>
         <translation>%1 hizmeti var (rc-service -e)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5006"/>
+        <location filename="../src/MainWindow.cpp" line="5007"/>
         <source>Alpine apk %1 simulation</source>
         <translation>Alp apk %1 simülasyon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5007"/>
+        <location filename="../src/MainWindow.cpp" line="5008"/>
         <source>Repair Alpine package dependencies and missing files (apk fix --depends %1)</source>
         <translation>Alp paketi bağımlılıklara ve eksik dosyaların (apk düzeltmesi – %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5008"/>
+        <location filename="../src/MainWindow.cpp" line="5009"/>
         <source>Repair Alpine package dependencies (apk fix --depends)</source>
         <translation>Alp paketinin onarımı (apk düzeltmesi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5009"/>
+        <location filename="../src/MainWindow.cpp" line="5010"/>
         <source>Upgrade installed Alpine packages (apk upgrade)</source>
         <translation>Yükseltilmiş Alp paketleri (apk yükseltme)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5010"/>
+        <location filename="../src/MainWindow.cpp" line="5011"/>
         <source>Install the correct GPU driver</source>
         <translation>Doğru GPU sürücüsünü yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5011"/>
+        <location filename="../src/MainWindow.cpp" line="5012"/>
         <source>Install the missing %1 display manager</source>
         <translation>Kayıp %1 ekran yöneticisini yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5013"/>
+        <location filename="../src/MainWindow.cpp" line="5014"/>
         <source>Install the wlgreet graphical greeter</source>
         <translation>wlgreet grafik karşılayıcıyı yükle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5014"/>
+        <location filename="../src/MainWindow.cpp" line="5015"/>
         <source>Install missing kernel headers required by DKMS</source>
         <translation>kernel başlıklarını dkms</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5015"/>
+        <location filename="../src/MainWindow.cpp" line="5016"/>
         <source>Install missing kernel headers for the newest kernel</source>
         <translation>En yeni kernel başlıkları için eksik kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5016"/>
+        <location filename="../src/MainWindow.cpp" line="5017"/>
         <source>Install the repository-latest kernel</source>
         <translation>repository-latest kernel</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5017"/>
+        <location filename="../src/MainWindow.cpp" line="5018"/>
         <source>Repair Arch package dependencies (pacman -Syu)</source>
         <translation>Tamir Arch paketi bağımlılıklara bağlıdır (pacman -Syu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5018"/>
+        <location filename="../src/MainWindow.cpp" line="5019"/>
         <source>Upgrade installed Arch packages (pacman -Syu)</source>
         <translation>Yükseltilmiş Arch paketleri (pacman -Syu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5019"/>
+        <location filename="../src/MainWindow.cpp" line="5020"/>
         <source>Reinstall the incomplete kernel package(s)</source>
         <translation>Eksik kernel paketini yeniden yükleyin (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5020"/>
+        <location filename="../src/MainWindow.cpp" line="5021"/>
         <source>Reinstall the managed OEM/HWE kernel for GPU driver rebuild</source>
         <translation>yönetilen OEM/HWE kernel&apos;i GPU sürücüsü için yeniden yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5021"/>
+        <location filename="../src/MainWindow.cpp" line="5022"/>
         <source>Restore the TUXEDO desktop meta-package required for graphical login</source>
         <translation>Grafiksel giriş için gerekli TUXEDO masaüstü meta-package geri yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5022"/>
+        <location filename="../src/MainWindow.cpp" line="5023"/>
         <source>Repair RPM package files (dnf5 reinstall %1)</source>
         <translation>RPM paket dosyaları (dnf5 yeniden yükleme %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5023"/>
+        <location filename="../src/MainWindow.cpp" line="5024"/>
         <source>Upgrade installed RPM packages (dnf5 upgrade)</source>
         <translation>RPM paketleri (dnf5 yükseltme)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5025"/>
+        <location filename="../src/MainWindow.cpp" line="5026"/>
         <source>Removed the input module blacklist entries for %1.</source>
         <translation>%1 için giriş modülü kara liste girişlerini iptal edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5026"/>
+        <location filename="../src/MainWindow.cpp" line="5027"/>
         <source>Wrote the blacklist for the conflicting input module %1.</source>
         <translation>çatışma giriş modülü %1 için kara liste.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5027"/>
+        <location filename="../src/MainWindow.cpp" line="5028"/>
         <source>Added the input modules %1 to the initramfs inclusion configuration.</source>
         <translation>Giriş modülleri %1&apos;i initramfs dahil konfigürasyonuna ekledi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5030"/>
+        <location filename="../src/MainWindow.cpp" line="5031"/>
         <source>The input module %1 is not shipped by any kernel of this system and cannot be included in an initramfs image; every includable module was verified in the rebuilt image.</source>
         <translation>Giriş modülü %1 bu sistemin herhangi bir çekirdeği tarafından sevk edilmez ve bir initramfs görüntüsüne dahil edilemez; her includable modülü yeniden görüntüde doğrulandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5031"/>
+        <location filename="../src/MainWindow.cpp" line="5032"/>
         <source>Install the input device driver package</source>
         <translation>Giriş cihazı sürücüsü paketi yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5032"/>
+        <location filename="../src/MainWindow.cpp" line="5033"/>
         <source>Could not load the input module %1 on the running host.</source>
         <translation>Koşu hostunda giriş modülü %1 yükleyemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5033"/>
+        <location filename="../src/MainWindow.cpp" line="5034"/>
         <source>Loaded the input module %1 on the running host.</source>
         <translation>Çalışan host üzerinde giriş modülü %1&apos;i yükledi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5034"/>
+        <location filename="../src/MainWindow.cpp" line="5035"/>
         <source>Wrote the Apple hid_apple fnmode quirk (config + initramfs rebuild; never applied live).</source>
         <translation>Apple hid apple fnmode quirk ( yapılandırılmış + initramfs yeniden inşa; asla yaşamadı).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5035"/>
+        <location filename="../src/MainWindow.cpp" line="5036"/>
         <source>Re-verifying the input evidence in this window…</source>
         <translation>Bu penceredeki giriş kanıtlarını tekrarlamak…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5036"/>
+        <location filename="../src/MainWindow.cpp" line="5037"/>
         <source>Input re-verify: FIXED — the evidence now reports a healthy input stack (verdict ok).</source>
         <translation>Access re-verify: FIXED - kanıt şimdi sağlıklı bir giriş yığını (verdict Tamam).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5037"/>
+        <location filename="../src/MainWindow.cpp" line="5038"/>
         <source>Input re-verify: NOT FIXED — the evidence still reports verdict %1; choose the next option.</source>
         <translation>Giriş tekrarlama: FIXED değil - kanıtlar hala karar %1 rapor eder; bir sonraki seçeneği seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5038"/>
+        <location filename="../src/MainWindow.cpp" line="5039"/>
         <source>Input re-verify: verdict %1 → %2.</source>
         <translation>Giriş yeniden yapılır: %1 → %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5039"/>
+        <location filename="../src/MainWindow.cpp" line="5040"/>
         <source>Input device repair complete: %1.</source>
         <translation>Giriş cihazı onarımı tamamlandı: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5040"/>
+        <location filename="../src/MainWindow.cpp" line="5041"/>
         <source>Removed the network module blacklist entries for %1.</source>
         <translation>%1 için ağ modülü kara liste girişlerini kaldırıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5041"/>
+        <location filename="../src/MainWindow.cpp" line="5042"/>
         <source>Wrote the blacklist for the wrong network module %1.</source>
         <translation>Yanlış ağ modülü %1 için kara liste.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5042"/>
+        <location filename="../src/MainWindow.cpp" line="5043"/>
         <source>Added the network modules %1 to the initramfs inclusion configuration.</source>
         <translation>Ağ modülleri %1&apos;i initramfs dahil konfigürasyonuna ekledi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5043"/>
+        <location filename="../src/MainWindow.cpp" line="5044"/>
         <source>Install the network firmware package</source>
         <translation>Network Hardware paketi yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5044"/>
+        <location filename="../src/MainWindow.cpp" line="5045"/>
         <source>Could not load the candidate network module %1 on the running host.</source>
         <translation>Koşu hostunda aday ağ modülü %1 yükleyemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5045"/>
+        <location filename="../src/MainWindow.cpp" line="5046"/>
         <source>Loaded the candidate network module %1 on the running host.</source>
         <translation>Koşu hostunda aday ağ modülü %1&apos;i yüklerdi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5046"/>
+        <location filename="../src/MainWindow.cpp" line="5047"/>
         <source>Wrote the persistent modules-load.d entry for %1.</source>
         <translation>Tamamlanan modüller yük.d entry for %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5047"/>
+        <location filename="../src/MainWindow.cpp" line="5048"/>
         <source>Re-verifying the network evidence in this window…</source>
         <translation>Bu penceredeki ağ kanıtlarını tekrarlamak…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5048"/>
+        <location filename="../src/MainWindow.cpp" line="5049"/>
         <source>Network re-verify: FIXED — the evidence now classifies the network as verified.</source>
         <translation>Ağ yeniden doğrulanıyor: FIXED - kanıtlar şimdi doğrulanmış olarak ağı sınıflandırır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5049"/>
+        <location filename="../src/MainWindow.cpp" line="5050"/>
         <source>Network re-verify: NOT FIXED — the evidence still classifies %1; choose the next option.</source>
         <translation>Ağ yeniden doğrulanıyor: FIXED değil - kanıtlar hala %1 sınıflandırır; bir sonraki seçeneği seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5050"/>
+        <location filename="../src/MainWindow.cpp" line="5051"/>
         <source>Network re-verify: classification %1 → %2.</source>
         <translation>Ağ yeniden düzenleme: %1 → %2 sınıflandırması.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5051"/>
+        <location filename="../src/MainWindow.cpp" line="5052"/>
         <source>Network repair complete: %1.</source>
         <translation>Ağ onarımı tamamlandı: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5054"/>
+        <location filename="../src/MainWindow.cpp" line="5055"/>
         <source>Wrote the apt Pin-Priority: -1 preference for package %1, version %2.</source>
         <translation>apt Pin-Priority: - paket %1, sürüm %2 için tercih.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5055"/>
-        <location filename="../src/MainWindow.cpp" line="5063"/>
+        <location filename="../src/MainWindow.cpp" line="5056"/>
+        <location filename="../src/MainWindow.cpp" line="5064"/>
         <source>Downgrading package %1 to the older version %2 (newest available: %3).</source>
         <translation>%1 paketi eski sürüm %2&apos;ye düşürülüyor (mevcut en yeni: %3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5056"/>
+        <location filename="../src/MainWindow.cpp" line="5057"/>
         <source>Install the older input driver package version %1=%2</source>
         <translation>Daha eski girdi sürücü paketi sürüm %1 =%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5057"/>
+        <location filename="../src/MainWindow.cpp" line="5058"/>
         <source>Reinstall the input device driver package %1</source>
         <translation>Giriş cihazı sürücü paketi %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5061"/>
-        <location filename="../src/MainWindow.cpp" line="5066"/>
+        <location filename="../src/MainWindow.cpp" line="5062"/>
+        <location filename="../src/MainWindow.cpp" line="5067"/>
         <source>Kernel %1 has no resolvable modules package — skipped (that kernel&apos;s module files have no provable owning package).</source>
         <translation>%1 çekirdeğinin çözümlenebilir modül paketi yok — atlandı (bu çekirdeğin modül dosyalarının kanıtlanabilir sahip paketi yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5062"/>
-        <location filename="../src/MainWindow.cpp" line="5067"/>
+        <location filename="../src/MainWindow.cpp" line="5063"/>
+        <location filename="../src/MainWindow.cpp" line="5068"/>
         <source>The modules package %2 for kernel %1 is not available in the scope&apos;s repositories — skipped.</source>
         <translation>%1 çekirdeği için %2 modül paketi kapsamın depolarında mevcut değil — atlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5064"/>
+        <location filename="../src/MainWindow.cpp" line="5065"/>
         <source>Install the older network driver package version %1=%2</source>
         <translation>Eski ağ sürücü paketi sürüm %1 =%2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5065"/>
+        <location filename="../src/MainWindow.cpp" line="5066"/>
         <source>Reinstall the network driver package %1</source>
         <translation>Ağ sürücü paketi %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5069"/>
+        <location filename="../src/MainWindow.cpp" line="5070"/>
         <source>Runtime swap: unloading the conflicting input module %1 and loading %2.</source>
         <translation>Runtime swap: çatışma giriş modülü %1 ve %2 yükleme.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5070"/>
+        <location filename="../src/MainWindow.cpp" line="5071"/>
         <source>Could not unload the input module %1 on the running host.</source>
         <translation>Çalışan host üzerinde giriş modülü %1 yükleyemeyebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5071"/>
+        <location filename="../src/MainWindow.cpp" line="5072"/>
         <source>Runtime swap: unloading the conflicting network module %1 and loading %2.</source>
         <translation>Runtime swap: çatışma ağı modülü %1&apos;i boşaltın ve %2&apos;i yüklemeyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5072"/>
+        <location filename="../src/MainWindow.cpp" line="5073"/>
         <source>Could not unload the network module %1 on the running host.</source>
         <translation>Ağ modülü %1&apos;i koşu hostunda yükleyemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5073"/>
+        <location filename="../src/MainWindow.cpp" line="5074"/>
         <source>Install the user-supplied driver package %1 through %2</source>
         <translation>Kullanıcı destekli sürücü paketi %1 %2 aracılığıyla yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5074"/>
+        <location filename="../src/MainWindow.cpp" line="5075"/>
         <source>Preflight for the user-supplied driver package: %1.</source>
         <translation>Kullanıcı destekli sürücü paketi için Preflight: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5075"/>
+        <location filename="../src/MainWindow.cpp" line="5076"/>
         <source>PASS: the user-supplied package %1 is now reported installed by the package manager (%2).</source>
         <translation>PASS: kullanıcı destekli paket %1 şimdi paket yöneticisi (%2) tarafından kuruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5076"/>
+        <location filename="../src/MainWindow.cpp" line="5077"/>
         <source>WARNING: %1 is a user-supplied file that was NOT downloaded or verified by Boot Bitch; only the package-manager checks below apply.</source>
         <translation>WARNING: %1, Boot Bitch tarafından indirilmeyen veya doğrulanmamış bir dosyadır; sadece paket sorumlu kontroller aşağıda geçerlidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5078"/>
+        <location filename="../src/MainWindow.cpp" line="5079"/>
         <source>Wrote the persistent DHCP configuration (%1) for: %2.</source>
         <translation>Sürekli DHCP konfigürasyonu (%1) için: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5079"/>
+        <location filename="../src/MainWindow.cpp" line="5080"/>
         <source>Renewing the DHCP lease on %1 (%2).</source>
         <translation>DHCP&apos;nin %1&apos;te kiralanması (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5080"/>
+        <location filename="../src/MainWindow.cpp" line="5081"/>
         <source>The DHCP lease renew on %1 did not complete.</source>
         <translation>DHCP, %1&apos;te yenilenen kira tamamen tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5081"/>
+        <location filename="../src/MainWindow.cpp" line="5082"/>
         <source>Replaced the broken resolv.conf chain with a plain file.</source>
         <translation>Kırık resolv.conf zincirini sade bir dosya ile değiştirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5082"/>
+        <location filename="../src/MainWindow.cpp" line="5083"/>
         <source>Restarting the systemd-resolved resolver.</source>
         <translation>Sistemin çözümleyicisini yeniden başlatmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5083"/>
+        <location filename="../src/MainWindow.cpp" line="5084"/>
         <source>Wrote a plain resolv.conf from the lease DNS servers.</source>
         <translation>Wrote, kiralama DNS sunucularından düz bir resolv.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5084"/>
+        <location filename="../src/MainWindow.cpp" line="5085"/>
         <source>Applying the default route via %1 on %2.</source>
         <translation>%2&apos;te %1 üzerinden varsayılan rotayı uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5085"/>
+        <location filename="../src/MainWindow.cpp" line="5086"/>
         <source>Wrote the persistent gateway %1 (%2).</source>
         <translation>Sürekli ağ geçidi %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5086"/>
+        <location filename="../src/MainWindow.cpp" line="5087"/>
         <source>Rolled back the failed default-route change on %1.</source>
         <translation>%1&apos;te başarısız varsayılan değişim geri döndü.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5254"/>
+        <location filename="../src/MainWindow.cpp" line="5255"/>
         <source>Running-host identity and boot-mount check</source>
         <translation>Run-host Identity and boot-mount check-mount</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5255"/>
+        <location filename="../src/MainWindow.cpp" line="5256"/>
         <source>Repair capability probes</source>
         <translation>Tamir yeteneği probları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5273"/>
+        <location filename="../src/MainWindow.cpp" line="5274"/>
         <source>Damaged target snapshot recovery</source>
         <translation>Hasarlı hedef Snapshot kurtarma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5282"/>
+        <location filename="../src/MainWindow.cpp" line="5283"/>
         <source>Block dependency tree for selected component:</source>
         <translation>Seçilmiş bileşen için blok bağımlılık ağacı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5283"/>
+        <location filename="../src/MainWindow.cpp" line="5284"/>
         <source>Boot evidence (read-only):</source>
         <translation>Önyükleme kanıtları (yalnızca):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5284"/>
+        <location filename="../src/MainWindow.cpp" line="5285"/>
         <source>Btrfs filesystem:</source>
         <translation>btrfs dosya sistemi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5285"/>
+        <location filename="../src/MainWindow.cpp" line="5286"/>
         <source>Btrfs filesystem usage:</source>
         <translation>btrfs dosya sistemi kullanımı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5286"/>
+        <location filename="../src/MainWindow.cpp" line="5287"/>
         <source>Btrfs subvolumes:</source>
         <translation>btrfs subvolumes:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5287"/>
+        <location filename="../src/MainWindow.cpp" line="5288"/>
         <source>Configured display manager:</source>
         <translation>Yapılandırılmış görüntü yöneticisi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5288"/>
+        <location filename="../src/MainWindow.cpp" line="5289"/>
         <source>Current recovery host kernel (context only):</source>
         <translation>Mevcut kurtarma host kernel (sadece metin):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5289"/>
+        <location filename="../src/MainWindow.cpp" line="5290"/>
         <source>Default runlevel:</source>
         <translation>Varsayılan seviye:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5290"/>
+        <location filename="../src/MainWindow.cpp" line="5291"/>
         <source>Detected boot chain (read-only):</source>
         <translation>Kaldırılmış önyükleme zinciri (yalnızca): tespit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5291"/>
+        <location filename="../src/MainWindow.cpp" line="5292"/>
         <source>Device-mapper tree:</source>
         <translation>Device-mapper ağacı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5292"/>
+        <location filename="../src/MainWindow.cpp" line="5293"/>
         <source>EFI fallback binary:</source>
         <translation>EFI iki katına çıkıyor:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5293"/>
+        <location filename="../src/MainWindow.cpp" line="5294"/>
         <source>EFI fallback binary (present, not the active boot path for this legacy BIOS boot):</source>
         <translation>EFI geri dönüş ikilisi (günümüz, bu mirası BIOS boot için aktif önyükleme yolu değil):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5294"/>
+        <location filename="../src/MainWindow.cpp" line="5295"/>
         <source>EFI files:</source>
         <translation>EFI dosyaları:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5295"/>
+        <location filename="../src/MainWindow.cpp" line="5296"/>
         <source>Embedded command line:</source>
         <translation>Gömülü komut satırı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5296"/>
+        <location filename="../src/MainWindow.cpp" line="5297"/>
         <source>Encrypted/mapped ancestry:</source>
         <translation>Şifrelenmiş / sağlanmış soy:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5297"/>
+        <location filename="../src/MainWindow.cpp" line="5298"/>
         <source>Extlinux entry keys (normalized):</source>
         <translation>extlinux giriş anahtarları (normalleştirilmiş):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5298"/>
+        <location filename="../src/MainWindow.cpp" line="5299"/>
         <source>Filesystem usage:</source>
         <translation>Filesystem kullanımı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5299"/>
+        <location filename="../src/MainWindow.cpp" line="5300"/>
         <source>Firmware boot selection and ownership (host NVRAM context):</source>
         <translation>Firmaware boot seçimi ve mülkiyeti (host NVRAM context):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5300"/>
+        <location filename="../src/MainWindow.cpp" line="5301"/>
         <source>GRUB2 BLS loader entries (/boot/loader/entries):</source>
         <translation>GRUB2 BLS yükleyici girişleri (/boot/loader/entries):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5301"/>
+        <location filename="../src/MainWindow.cpp" line="5302"/>
         <source>GRUB environment (saved/next selection):</source>
         <translation>GRUB ortamı (savvurulmuş / sonraki seçim):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5302"/>
+        <location filename="../src/MainWindow.cpp" line="5303"/>
         <source>Grub menu entry keys (normalized):</source>
         <translation>GRUB menüsü giriş anahtarları (normalleştirilmiş):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5303"/>
+        <location filename="../src/MainWindow.cpp" line="5304"/>
         <source>Installed display managers and OpenRC services:</source>
         <translation>Gösteri yöneticileri ve OpenRC hizmetleri yükleyin:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5304"/>
+        <location filename="../src/MainWindow.cpp" line="5305"/>
         <source>Installed display managers and units:</source>
         <translation>Ekran yöneticileri ve birimleri yükleyin:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5305"/>
+        <location filename="../src/MainWindow.cpp" line="5306"/>
         <source>Initramfs backend switchover evidence (read-only):</source>
         <translation>initramfs geri dönüş kanıtı (yalnızca):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5306"/>
+        <location filename="../src/MainWindow.cpp" line="5307"/>
         <source>Kernel/initramfs pairing:</source>
         <translation>kernel /initramfs çiftleşme:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5307"/>
+        <location filename="../src/MainWindow.cpp" line="5308"/>
         <source>LUKS metadata/keyslot state (volume key and passphrase are never read):</source>
         <translation>LUKS metadata/keyslot devleti (hazırda anahtarı ve passphrase asla okumaz):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5308"/>
+        <location filename="../src/MainWindow.cpp" line="5309"/>
         <source>OpenRC service manager:</source>
         <translation>OpenRC hizmet yöneticisi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5309"/>
+        <location filename="../src/MainWindow.cpp" line="5310"/>
         <source>Repair capability evidence (read-only):</source>
         <translation>Malzeme kanıtları (yalnızca):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5310"/>
+        <location filename="../src/MainWindow.cpp" line="5311"/>
         <source>Repair capability probes (read-only, selected target):</source>
         <translation>Tamir yeteneği probları (yalnızca seçilmiş hedef):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5311"/>
+        <location filename="../src/MainWindow.cpp" line="5312"/>
         <source>Snapshot selection evidence:</source>
         <translation>Snapshot seçimi kanıtı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5312"/>
+        <location filename="../src/MainWindow.cpp" line="5313"/>
         <source>SysVinit display-manager scripts:</source>
         <translation>SysVinit görüntü yöneticisi betikleri:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5313"/>
+        <location filename="../src/MainWindow.cpp" line="5314"/>
         <source>Systemd default target:</source>
         <translation>Sistem varsayılan hedef:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5314"/>
+        <location filename="../src/MainWindow.cpp" line="5315"/>
         <source>TUXEDO EFI-side GRUB handoff (/boot/efi/EFI/TUXEDO/grub.cfg):</source>
         <translation>TUXEDO EFI-side GRUB handoff (/boot/EFI/EFI/TUXEDO/GRUB.cfg):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5315"/>
+        <location filename="../src/MainWindow.cpp" line="5316"/>
         <source>Unlock / master-password attempt evidence (passphrases redacted):</source>
         <translation>Unlock / master-password deneme kanıtı (passphrases redacted):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5316"/>
+        <location filename="../src/MainWindow.cpp" line="5317"/>
         <source>Unlock prompt visibility / console routing (read-only):</source>
         <translation>Unlock hızlı görünürlük / konsol routing (yalnızca):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5317"/>
+        <location filename="../src/MainWindow.cpp" line="5318"/>
         <source>ZFS datasets:</source>
         <translation>ZFS veri setleri:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5318"/>
+        <location filename="../src/MainWindow.cpp" line="5319"/>
         <source>ZFS pool layout:</source>
         <translation>ZFS havuz düzeni:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5319"/>
+        <location filename="../src/MainWindow.cpp" line="5320"/>
         <source>ZFS pool properties:</source>
         <translation>ZFS havuz özellikleri:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5320"/>
+        <location filename="../src/MainWindow.cpp" line="5321"/>
         <source>ZFS pool status:</source>
         <translation>ZFS havuz durumu:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5321"/>
+        <location filename="../src/MainWindow.cpp" line="5322"/>
         <source>systemd-boot loader layout:</source>
         <translation>systemd-boot yükleyici düzeni:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5322"/>
+        <location filename="../src/MainWindow.cpp" line="5323"/>
         <source>systemd-boot loader selection:</source>
         <translation>systemd-boot yükleyici seçimi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5398"/>
+        <location filename="../src/MainWindow.cpp" line="5399"/>
         <source>Diagnostic:</source>
         <translation>Tanı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5406"/>
+        <location filename="../src/MainWindow.cpp" line="5407"/>
         <source>Title:</source>
         <translation>Başlık:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5414"/>
+        <location filename="../src/MainWindow.cpp" line="5415"/>
         <source>Repair Target</source>
         <translation>Tamir Hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5416"/>
+        <location filename="../src/MainWindow.cpp" line="5417"/>
         <source>Running Host</source>
         <translation>Koşu Host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5418"/>
-        <location filename="../src/MainWindow.cpp" line="11500"/>
+        <location filename="../src/MainWindow.cpp" line="5419"/>
+        <location filename="../src/MainWindow.cpp" line="11501"/>
         <source>Scope:</source>
         <translation>Kapsam:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5426"/>
+        <location filename="../src/MainWindow.cpp" line="5427"/>
         <source>What was actually run:</source>
         <translation>Aslında ne koşuyordu:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5445"/>
+        <location filename="../src/MainWindow.cpp" line="5446"/>
         <source>Time:</source>
         <translation>Zaman:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5525"/>
-        <location filename="../src/MainWindow.cpp" line="30653"/>
+        <location filename="../src/MainWindow.cpp" line="5526"/>
+        <location filename="../src/MainWindow.cpp" line="30654"/>
         <source>Repair tool %1 is unavailable.</source>
         <translation>%1 onarım aracı mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5531"/>
-        <location filename="../src/MainWindow.cpp" line="30658"/>
+        <location filename="../src/MainWindow.cpp" line="5532"/>
+        <location filename="../src/MainWindow.cpp" line="30659"/>
         <source>Repair tool %1 has unknown or unavailable diagnostic evidence.</source>
         <translation>%1 onarım aracı bilinmeyen veya mevcut tanı kanıtları vardır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5538"/>
-        <location filename="../src/MainWindow.cpp" line="30661"/>
+        <location filename="../src/MainWindow.cpp" line="5539"/>
+        <location filename="../src/MainWindow.cpp" line="30662"/>
         <source>No capability evidence for repair tool %1 in the selected scope. Run diagnostics first.</source>
         <translation>Seçilmiş alanda %1 onarım aracı için yetenek kanıtı yoktur. İlk önce teşhisleri çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5668"/>
-        <location filename="../src/MainWindow.cpp" line="5673"/>
-        <location filename="../src/MainWindow.cpp" line="5744"/>
+        <location filename="../src/MainWindow.cpp" line="5669"/>
+        <location filename="../src/MainWindow.cpp" line="5674"/>
+        <location filename="../src/MainWindow.cpp" line="5745"/>
         <source>Running-host default boot entry selection is unavailable.</source>
         <translation>Run-host default boot entry seçimi mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5683"/>
-        <location filename="../src/MainWindow.cpp" line="5702"/>
+        <location filename="../src/MainWindow.cpp" line="5684"/>
+        <location filename="../src/MainWindow.cpp" line="5703"/>
         <source>The helper did not identify a bootable running-host default entry.</source>
         <translation>helper bir bootable running-host default girişi tanımlamadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7135"/>
-        <location filename="../src/MainWindow.cpp" line="27173"/>
+        <location filename="../src/MainWindow.cpp" line="7136"/>
+        <location filename="../src/MainWindow.cpp" line="27174"/>
         <source>OK</source>
         <translation>Tamam</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7339"/>
+        <location filename="../src/MainWindow.cpp" line="7340"/>
         <source>About %1</source>
         <translation>%1 Hakkında</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7924"/>
-        <location filename="../src/MainWindow.cpp" line="16582"/>
-        <location filename="../src/MainWindow.cpp" line="20593"/>
+        <location filename="../src/MainWindow.cpp" line="7925"/>
+        <location filename="../src/MainWindow.cpp" line="16583"/>
+        <location filename="../src/MainWindow.cpp" line="20594"/>
         <source>Linux detected — %1</source>
         <translation>Linux tespit edildi - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7933"/>
+        <location filename="../src/MainWindow.cpp" line="7934"/>
         <source>Unlocked Linux filesystem — inspect to confirm</source>
         <translation>Unlocked Linux filesystem – doğrulamak için</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7936"/>
+        <location filename="../src/MainWindow.cpp" line="7937"/>
         <source>Likely Linux — inspect to confirm</source>
         <translation>Linux gibi – doğrulamak için</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7939"/>
+        <location filename="../src/MainWindow.cpp" line="7940"/>
         <source>Likely Linux — encrypted</source>
         <translation>Linux gibi – şifreli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7942"/>
+        <location filename="../src/MainWindow.cpp" line="7943"/>
         <source>Encrypted — unlock to inspect</source>
         <translation>Şifrelenmiş - denetim altına almak için kilidini açın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7945"/>
+        <location filename="../src/MainWindow.cpp" line="7946"/>
         <source>Linux-capable — inspect to confirm</source>
         <translation>Linux-ible - doğrulamak için denetim</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7947"/>
+        <location filename="../src/MainWindow.cpp" line="7948"/>
         <source>Available for inspection</source>
         <translation>İnceleme için kullanılabilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7967"/>
+        <location filename="../src/MainWindow.cpp" line="7968"/>
         <source>Encrypted volume</source>
         <translation>Şifrelenmiş hacim</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7969"/>
+        <location filename="../src/MainWindow.cpp" line="7970"/>
         <source>%1 volume</source>
         <translation>%1 hacmi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7971"/>
+        <location filename="../src/MainWindow.cpp" line="7972"/>
         <source>Partition</source>
         <translation>Katılımcı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7976"/>
+        <location filename="../src/MainWindow.cpp" line="7977"/>
         <source>Unnamed device</source>
         <translation>Unnamed device</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8797"/>
+        <location filename="../src/MainWindow.cpp" line="8798"/>
         <source>Preparing the Boot Bitch administrator session; authorization may be requested before the action starts.</source>
         <translation>Boot Bitch yönetici seansını hazırlamak; eylem başlamadan önce yetki talep edilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8832"/>
-        <location filename="../src/MainWindow.cpp" line="14517"/>
+        <location filename="../src/MainWindow.cpp" line="8833"/>
+        <location filename="../src/MainWindow.cpp" line="14518"/>
         <source>Send</source>
         <translation>Gönder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9549"/>
-        <location filename="../src/MainWindow.cpp" line="23986"/>
+        <location filename="../src/MainWindow.cpp" line="9550"/>
+        <location filename="../src/MainWindow.cpp" line="23987"/>
         <source>Kernels</source>
         <translation>Çekirdekler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9562"/>
-        <location filename="../src/MainWindow.cpp" line="23987"/>
+        <location filename="../src/MainWindow.cpp" line="9563"/>
+        <location filename="../src/MainWindow.cpp" line="23988"/>
         <source>Manage installed kernels: holds, the module-build state, removals and cleanup.</source>
         <translation>Kurulu çekirdekleri yönetin: tutmalar, modül derleme durumu, kaldırmalar ve temizlik.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10834"/>
-        <location filename="../src/MainWindow.cpp" line="10841"/>
+        <location filename="../src/MainWindow.cpp" line="10835"/>
+        <location filename="../src/MainWindow.cpp" line="10842"/>
         <source>Reboot reminder hidden; the pending repairs stay in effect until the host is rebooted.</source>
         <translation>Reboot hatırlatma gizli; host yeniden başlatılıncaya kadar bekleyen onarımlar etkide kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11249"/>
-        <location filename="../src/MainWindow.cpp" line="20825"/>
-        <location filename="../src/MainWindow.cpp" line="25790"/>
+        <location filename="../src/MainWindow.cpp" line="11250"/>
+        <location filename="../src/MainWindow.cpp" line="20826"/>
+        <location filename="../src/MainWindow.cpp" line="25791"/>
         <source>Un-stage the pending rollback: the preserved pre-rollback root is restored as the default root, so the next reboot starts the original system.</source>
         <translation>Beklenmeyen geri dönüş: korunmuş ön kayıt kökü kök varsayılan olarak restore edilir, bu nedenle bir sonraki yeniden başlatma orijinal sistemi başlatır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11314"/>
-        <location filename="../src/MainWindow.cpp" line="20829"/>
-        <location filename="../src/MainWindow.cpp" line="26003"/>
+        <location filename="../src/MainWindow.cpp" line="11315"/>
+        <location filename="../src/MainWindow.cpp" line="20830"/>
+        <location filename="../src/MainWindow.cpp" line="26004"/>
         <source>Un-stage the pending target rollback: the preserved pre-rollback root is restored as the default root, so the repair target starts the original system the next time it boots.</source>
         <translation>Beklenmeyen hedef geri dönüşü: Koruma öncesi kök varsayılan kök olarak restore edilir, bu nedenle onarım hedefi, orijinal sistemi bir sonraki sefer çizmeleri başlatır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11338"/>
+        <location filename="../src/MainWindow.cpp" line="11339"/>
         <source>Snapshot ID</source>
         <translation>Anlık görüntü kimliği</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11427"/>
+        <location filename="../src/MainWindow.cpp" line="11428"/>
         <source>Create Snapshot</source>
         <translation>Snapshot Oluştur</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11447"/>
+        <location filename="../src/MainWindow.cpp" line="11448"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos;.</source>
         <translation>Tek tip ‘Boot Bitch manuel snapshot’ oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11450"/>
+        <location filename="../src/MainWindow.cpp" line="11451"/>
         <source>Delete the selected Snapper snapshots after the confirmation prompt.</source>
         <translation>Onaydan sonra seçilmiş snapper anlık görüntüler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11473"/>
+        <location filename="../src/MainWindow.cpp" line="11474"/>
         <source>Show:</source>
         <translation>Göster:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11479"/>
+        <location filename="../src/MainWindow.cpp" line="11480"/>
         <source>All snapshots</source>
         <translation>Tüm Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11480"/>
+        <location filename="../src/MainWindow.cpp" line="11481"/>
         <source>Single snapshots</source>
         <translation>Tekil Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11481"/>
+        <location filename="../src/MainWindow.cpp" line="11482"/>
         <source>Pre snapshots</source>
         <translation>Pre Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11482"/>
+        <location filename="../src/MainWindow.cpp" line="11483"/>
         <source>Post snapshots</source>
         <translation>Post Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11485"/>
+        <location filename="../src/MainWindow.cpp" line="11486"/>
         <source>Backups</source>
         <translation>Yedekler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11487"/>
+        <location filename="../src/MainWindow.cpp" line="11488"/>
         <source>Filter the snapshot list by Snapper type.</source>
         <translation>Snapper tipi tarafından anlık listeyi filtreleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11503"/>
-        <location filename="../src/MainWindow.cpp" line="24017"/>
+        <location filename="../src/MainWindow.cpp" line="11504"/>
+        <location filename="../src/MainWindow.cpp" line="24018"/>
         <source>Root</source>
         <translation>Root</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11504"/>
-        <location filename="../src/MainWindow.cpp" line="23152"/>
+        <location filename="../src/MainWindow.cpp" line="11505"/>
+        <location filename="../src/MainWindow.cpp" line="23153"/>
         <source>Home</source>
         <translation>Home</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11506"/>
+        <location filename="../src/MainWindow.cpp" line="11507"/>
         <source>Filter the snapshot list by store scope: the Btrfs root store (including its rollback backups) or the separate /home store.</source>
         <translation>Fotoğraf listesini mağaza kapsamıyla filtreleyin: btrfs kök mağazası (kısa yedekleri dahil) veya ayrı /home mağazası.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12140"/>
+        <location filename="../src/MainWindow.cpp" line="12141"/>
         <source>Manage UEFI firmware boot entries. Entries are listed read-only; Move Up/Move Down reorder them in the table only, Delete Selected marks an entry for deletion and double-clicking the Label column stages a rename. Save commits all staged changes (reorder, delete and rename) through the verified helper. The active (BootCurrent) entry can never be deleted or renamed. Changes are verified and rolled back on any mismatch.
 
 Firmware boot entries live in the running host&apos;s UEFI NVRAM (there is only one firmware). In Host Maintenance you manage the running host&apos;s own entries; with a repair target selected you manage that drive&apos;s entries, which are the NVRAM entries whose PARTUUID points to that drive&apos;s EFI system partition. A repair target has no firmware of its own.
@@ -7656,97 +7661,97 @@ Mounttım yükleyicileri: Arch EFI/arch/grubx64.efi, Alpine (EFI) EFI/alpine/gru
 UEFI/UKI donanım yazılımı girdileri ile önyükleme menüsü arasında geçiş yapmak için yukarıdaki görünüm seçiciyi kullanın. Önyükleme menüsü, sistemin önyükleyicisinin çekirdek/işletim sistemi girdilerini yapılandırmasında göründükleri gibi dosya sırasıyla listeler ve geçerli varsayılan girdi ✓ ile işaretlenir. GRUB sistemlerinde bu GRUB menüsüdür (grub.cfg); BIOS/extlinux sistemlerinde extlinux/syslinux menüsüdür (/boot/extlinux.conf veya bir syslinux.cfg); Debian Etch&apos;te (GRUB legacy 0.97) menu.lst menüsüdür (/boot/grub/menu.lst). Bir GRUB menüsünde Move Up / Move Down üst düzey girdileri yeniden sıralar ve Kaydet, sıralamayı doğrulanmış yardımcı aracılığıyla onaylar (ilk girdi önyükleme varsayılanı olur); extlinux ve GRUB legacy menüleri salt okunur kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12388"/>
+        <location filename="../src/MainWindow.cpp" line="12389"/>
         <source>Generated boot menu in file order; Move Up/Down reorder the top-level entries and Save applies the order.</source>
         <translation>Dosya siparişinde Genrated boot menu; Up/Down üst düzey girişleri sipariş eder ve Kaydet siparişi uygular.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13543"/>
+        <location filename="../src/MainWindow.cpp" line="13544"/>
         <source>Move the selected boot menu entry up; not applied until Save.</source>
         <translation>Seçilmiş boot menüsü girişi yapın; Kaydetinceye kadar uygulanmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13547"/>
-        <location filename="../src/MainWindow.cpp" line="13561"/>
-        <location filename="../src/MainWindow.cpp" line="13575"/>
-        <location filename="../src/MainWindow.cpp" line="14093"/>
+        <location filename="../src/MainWindow.cpp" line="13548"/>
+        <location filename="../src/MainWindow.cpp" line="13562"/>
+        <location filename="../src/MainWindow.cpp" line="13576"/>
+        <location filename="../src/MainWindow.cpp" line="14094"/>
         <source>Reorder is available for the GRUB boot menu only.</source>
         <translation>Yeniden sipariş sadece GRUB boot menüsü için mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13551"/>
-        <location filename="../src/MainWindow.cpp" line="13565"/>
+        <location filename="../src/MainWindow.cpp" line="13552"/>
+        <location filename="../src/MainWindow.cpp" line="13566"/>
         <source>Nested entries move with their parent; select a top-level entry to reorder.</source>
         <translation>Nested girişleri ebeveynleriyle hareket eder; yeniden sipariş vermek için üst düzey bir giriş seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13552"/>
+        <location filename="../src/MainWindow.cpp" line="13553"/>
         <source>The first boot menu entry is already at the top.</source>
         <translation>İlk boot menüsü girişi zaten üstte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13557"/>
+        <location filename="../src/MainWindow.cpp" line="13558"/>
         <source>Move the selected boot menu entry down; not applied until Save.</source>
         <translation>Seçilmiş önyükleme menüsüne giriş yapın; Kaydetinceye kadar uygulanmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13566"/>
+        <location filename="../src/MainWindow.cpp" line="13567"/>
         <source>The last boot menu entry is already at the bottom.</source>
         <translation>Son boot menüsü girişi zaten altta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13571"/>
+        <location filename="../src/MainWindow.cpp" line="13572"/>
         <source>Apply the boot menu reorder; the first entry becomes the default.</source>
         <translation>boot menu reorder uygulayın; ilk giriş varsayılan hale gelir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13576"/>
+        <location filename="../src/MainWindow.cpp" line="13577"/>
         <source>No pending boot menu reorder. Move rows first.</source>
         <translation>Beklenmeyen boot menu reorder. İlk önce satırları hareket edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13832"/>
+        <location filename="../src/MainWindow.cpp" line="13833"/>
         <source>Delete firmware boot entries</source>
         <translation>Firmware önyükleme girişlerini sil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13874"/>
+        <location filename="../src/MainWindow.cpp" line="13875"/>
         <source>delete: %1</source>
         <translation>silme: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13963"/>
+        <location filename="../src/MainWindow.cpp" line="13964"/>
         <source>firmware boot entry changes were incomplete after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>Yazılım boot girişi değişiklikleri bir değişiklik eylemden sonra eksikti. Bir sonraki onarımdan önce teşhis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14085"/>
+        <location filename="../src/MainWindow.cpp" line="14086"/>
         <source>Save boot menu order refused: %1</source>
         <translation>Kaldırıcı menü siparişi reddetti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14089"/>
+        <location filename="../src/MainWindow.cpp" line="14090"/>
         <source>Save boot menu order unavailable</source>
         <translation>Kaydet boot menu siparişi kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14098"/>
+        <location filename="../src/MainWindow.cpp" line="14099"/>
         <source>No pending boot menu reorder to save.</source>
         <translation>Beklemek menüsünü kurtarmak için yeniden sipariş beklemeyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14111"/>
+        <location filename="../src/MainWindow.cpp" line="14112"/>
         <source>Apply the boot menu reorder?</source>
         <translation>boot menu reorder uygulayın?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14112"/>
-        <location filename="../src/MainWindow.cpp" line="14132"/>
+        <location filename="../src/MainWindow.cpp" line="14113"/>
+        <location filename="../src/MainWindow.cpp" line="14133"/>
         <source>Save boot menu order</source>
         <translation>Kaydet boot menu order</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14113"/>
+        <location filename="../src/MainWindow.cpp" line="14114"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -7763,37 +7768,37 @@ Kaldırıcı menüyü sipariş edin:
 İlk giriş, önyükleme varsayılan hale gelir (GRUB DEFAULT=kudded sistemleri kurtarılmış varsayılan varsayılan olarak güncellenir; ilk olarak, Yazılım/UKI botları ilk olarak, reorder yalnızca GRUB menülerini yönetir). Doğrulanmış yardımcı menüyü tekrar kontrol eder, yazıyor ve herhangi bir yanlışlıkta önceki konfigürasyonu geri yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14115"/>
+        <location filename="../src/MainWindow.cpp" line="14116"/>
         <source>%1 (first)</source>
         <translation>%1 (ilk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14122"/>
+        <location filename="../src/MainWindow.cpp" line="14123"/>
         <source>Starting privileged boot menu reorder on %1 (%2).</source>
         <translation>%1&apos;te ayrıcalıklı boot menüsü yeniden sipariş etmeye başlayın (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14157"/>
+        <location filename="../src/MainWindow.cpp" line="14158"/>
         <source>Boot menu order saved.</source>
         <translation>Boot menu order kurtarıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14161"/>
+        <location filename="../src/MainWindow.cpp" line="14162"/>
         <source>Boot menu reorder failed: %1</source>
         <translation>Boot menu reorder başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14165"/>
+        <location filename="../src/MainWindow.cpp" line="14166"/>
         <source>Boot menu order save failed.</source>
         <translation>Parmak menüsü siparişi başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14166"/>
+        <location filename="../src/MainWindow.cpp" line="14167"/>
         <source>Boot menu order save failed</source>
         <translation>Boot menu order kurtarma başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14166"/>
+        <location filename="../src/MainWindow.cpp" line="14167"/>
         <source>The boot menu reorder failed:
 %1
 
@@ -7804,133 +7809,133 @@ Your reordered view was kept so you can retry. Full helper output is available i
 Yeniden sipariş edilen görüşiniz devam etti, böylece yeniden deneme yapabilirsiniz. Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15280"/>
-        <location filename="../src/MainWindow.cpp" line="15357"/>
-        <location filename="../src/MainWindow.cpp" line="41098"/>
+        <location filename="../src/MainWindow.cpp" line="15281"/>
+        <location filename="../src/MainWindow.cpp" line="15358"/>
+        <location filename="../src/MainWindow.cpp" line="41099"/>
         <source>Packages</source>
         <translation>Paketler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17252"/>
-        <location filename="../src/MainWindow.cpp" line="17559"/>
+        <location filename="../src/MainWindow.cpp" line="17253"/>
+        <location filename="../src/MainWindow.cpp" line="17560"/>
         <source>Authorization attempt: exit %1, class %2, first-popup %3</source>
         <translation>Authorization attempt: çıkış %1, sınıf %2, ilk popup %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17291"/>
-        <location filename="../src/MainWindow.cpp" line="17607"/>
+        <location filename="../src/MainWindow.cpp" line="17292"/>
+        <location filename="../src/MainWindow.cpp" line="17608"/>
         <source>The administrator password was not accepted. Try again — the password prompt will reopen.</source>
         <translation>Yönetici şifresi kabul edilmedi. Tekrar deneyin - parola hızlı yeniden açılacak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17294"/>
-        <location filename="../src/MainWindow.cpp" line="17610"/>
+        <location filename="../src/MainWindow.cpp" line="17295"/>
+        <location filename="../src/MainWindow.cpp" line="17611"/>
         <source>The administrator authorization failed. Try again — press Authorize to reopen the password prompt.</source>
         <translation>Yönetici izni başarısız oldu. Tekrar deneyin - basın, parolayı yeniden açmaya yardımcı olur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17467"/>
+        <location filename="../src/MainWindow.cpp" line="17468"/>
         <source>In-app authorization agent registration failed: %1 (external-agent fallback)</source>
         <translation>In-app permission agent Kaydı başarısız oldu: %1 (external-agent fallback)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17473"/>
+        <location filename="../src/MainWindow.cpp" line="17474"/>
         <source>In-app authorization agent registered for process %1</source>
         <translation>Süreç için kayıtlı olan %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17908"/>
+        <location filename="../src/MainWindow.cpp" line="17909"/>
         <source>Administrator authorization</source>
         <translation>Yöneticilerin yetkilendirilmesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17927"/>
+        <location filename="../src/MainWindow.cpp" line="17928"/>
         <source>User: %1</source>
         <translation>Kullanıcı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17971"/>
+        <location filename="../src/MainWindow.cpp" line="17972"/>
         <source>In-app authorization agent: the password dialog was dismissed — quiet outcome.</source>
         <translation>In-app permission agent: şifre bildirimi reddedildi - sessiz sonuç.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17988"/>
+        <location filename="../src/MainWindow.cpp" line="17989"/>
         <source>In-app authorization agent: the password was not accepted — one popup + one re-open.</source>
         <translation>In-app permission agent: şifre kabul edilmedi - bir popup + bir yeniden açıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17994"/>
+        <location filename="../src/MainWindow.cpp" line="17995"/>
         <source>In-app authorization agent: initiateAuthentication for %1 (%2)</source>
         <translation>In-app permission agent: %1 için Authentication (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18004"/>
+        <location filename="../src/MainWindow.cpp" line="18005"/>
         <source>Polkit agent: a foreign action (%1) was refused while the Boot Bitch authorization was pending.</source>
         <translation>Polkit ajanı: yabancı bir eylem (%1) Boot Bitch izninin beklediği zaman reddedildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18518"/>
+        <location filename="../src/MainWindow.cpp" line="18519"/>
         <source>%1 stage(s) reported changes before the stop; those changes are applied and the affected diagnostics were regenerated</source>
         <translation>%1 aşaması (s) duraktan önce değişiklikler rapor etti; bu değişiklikler uygulanır ve etkilenen tanı yeniden oluşturuldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20737"/>
+        <location filename="../src/MainWindow.cpp" line="20738"/>
         <source>A privileged operation (a snapshot load or the diagnostics regeneration) is still running; the button re-enables when it completes.</source>
         <translation>Ayrıcalıklı bir işlem (bir Snapshot yüklemesi veya tanıların yeniden oluşturulması) hâlâ çalışıyor; tamamlandığında düğme yeniden etkinleştirilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21080"/>
+        <location filename="../src/MainWindow.cpp" line="21081"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the running host after the confirmation prompt.</source>
         <translation>Onaydan sonra iş sahibi olan tek tip &apos;Boot Bitch manuel snapshot&apos; oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21081"/>
+        <location filename="../src/MainWindow.cpp" line="21082"/>
         <source>Create one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target after the confirmation prompt.</source>
         <translation>Onaydan sonra onarım hedefinde tek tip ‘Boot Bitch manuel snapshot’ oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21009"/>
-        <location filename="../src/MainWindow.cpp" line="21129"/>
+        <location filename="../src/MainWindow.cpp" line="21010"/>
+        <location filename="../src/MainWindow.cpp" line="21130"/>
         <source>Rollback undo points are recovery artifacts and cannot be deleted.</source>
         <translation>Rollback geri dönüş noktaları kurtarma eserleridir ve silinemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21130"/>
+        <location filename="../src/MainWindow.cpp" line="21131"/>
         <source>Select one or more snapshots first.</source>
         <translation>İlk önce bir veya daha fazla anlık seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21138"/>
+        <location filename="../src/MainWindow.cpp" line="21139"/>
         <source>Delete %1 snapshot(s)…</source>
         <translation>%1 anlık görüntü sil…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21576"/>
+        <location filename="../src/MainWindow.cpp" line="21577"/>
         <source>Snapshot inventory failed: %1</source>
         <translation>Snapshot envanteri başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21584"/>
+        <location filename="../src/MainWindow.cpp" line="21585"/>
         <source>Btrfs snapshot inventory failed: %1</source>
         <translation>btrfs snapshot envanteri başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21825"/>
+        <location filename="../src/MainWindow.cpp" line="21826"/>
         <source>Resolve the staged target rollback state</source>
         <translation>Hazırlanan hedef geri dönüş durumunu yeniden çözün</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21866"/>
+        <location filename="../src/MainWindow.cpp" line="21867"/>
         <source>Re-resolved the staged repair-target rollback for %1: snapshot %2 is staged as the next root and the preserved undo point is %3. The staged banner and Cancel are restored.</source>
         <translation>%1 için hazırlanmış onarım hedef geri dönüşlerini yeniden çözdü: anlık %2 bir sonraki kök olarak hazırlandı ve korunmuş geri kalan nokta %3. Hazırlanan bayrak ve Cancel restore edilmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22520"/>
+        <location filename="../src/MainWindow.cpp" line="22521"/>
         <source>The automatic inspection of snapshot %1 did not complete; choose Inspect Selected to retry.</source>
         <translation>snapshot %1&apos;in otomatik denetimi tamamlanmadı; Yeniden deneme için Inspect&apos;i seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22925"/>
+        <location filename="../src/MainWindow.cpp" line="22926"/>
         <source>The selected snapshot did not pass the transactional rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7939,7 +7944,7 @@ Review the Logs for the outcome.</source>
 Sonuç için Logs&apos;i gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24064"/>
+        <location filename="../src/MainWindow.cpp" line="24065"/>
         <source>The selected snapshot did not pass the running-host rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -7948,230 +7953,230 @@ Review the Logs for the outcome.</source>
 Sonuç için Logs&apos;i gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24483"/>
+        <location filename="../src/MainWindow.cpp" line="24484"/>
         <source>The new snapshot could not be identified in the reloaded inventory; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Yeni anlık yeniden yüklenmiş envanterde tanımlanamadı; onu anlık listede seçip Inspect selected&apos;i seç.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24484"/>
+        <location filename="../src/MainWindow.cpp" line="24485"/>
         <source>The automatic inspection of the new snapshot did not complete; select it in the snapshot list and choose Inspect Selected.</source>
         <translation>Yeni snapshot&apos;ın otomatik denetimi tamamlanmadı; onu anlık listede seçin ve Inspect Seçildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22879"/>
+        <location filename="../src/MainWindow.cpp" line="22880"/>
         <source>Snapshot %1 is already staged for rollback — no action or change is necessary.</source>
         <translation>Snapshot %1 zaten geri dönüş için hazırlandı - hiçbir eylem veya değişiklik gerekli değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22893"/>
+        <location filename="../src/MainWindow.cpp" line="22894"/>
         <source>Snapshot rollback</source>
         <translation>Snapshot geri alma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22897"/>
+        <location filename="../src/MainWindow.cpp" line="22898"/>
         <source>The transactional rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>İşlemsel geri dönüş planı hazırlanır. Plan aşağıda görünür; Onay, her şeyden önce bu pencerede cevaplanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22923"/>
+        <location filename="../src/MainWindow.cpp" line="22924"/>
         <source>The rollback preflight failed; no target data was changed. Review the output, then close this window.</source>
         <translation>Döndürme Preflight başarısız oldu; hedef veriler değişmedi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23025"/>
+        <location filename="../src/MainWindow.cpp" line="23026"/>
         <source>Snapshot %1 rollback was declined at the confirmation prompt; no target data was changed.</source>
         <translation>Snapshot %1 rollback onay anında azaldı; hedef veriler değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23027"/>
+        <location filename="../src/MainWindow.cpp" line="23028"/>
         <source>Snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Snapshot rollback atladı - Onay azaldı veya sona erdi; hiçbir değişiklik yapılmadı. Bu pencereyi devam etmek için kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23065"/>
+        <location filename="../src/MainWindow.cpp" line="23066"/>
         <source>Snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Snapshot %1 rollback, mutasyon niyetinin kurulmasından sonra isteğinizde durduruldu; etkilenen önbellek teşhisleri geçersizydi ve anlık envanter temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23068"/>
+        <location filename="../src/MainWindow.cpp" line="23069"/>
         <source>Snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot %1 rollback herhangi bir değişiklikten önce iptal edildi; hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23072"/>
+        <location filename="../src/MainWindow.cpp" line="23073"/>
         <source>Snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Snapshot rollback iptal etti. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23074"/>
+        <location filename="../src/MainWindow.cpp" line="23075"/>
         <source>Snapshot rollback stopped at your request.</source>
         <translation>Snapshot rollback isteğinizde durdu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23075"/>
+        <location filename="../src/MainWindow.cpp" line="23076"/>
         <source>Snapshot rollback cancelled</source>
         <translation>Snapshot rollback iptal edildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23077"/>
+        <location filename="../src/MainWindow.cpp" line="23078"/>
         <source>The snapshot rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Gürültü başladıktan sonra anlık geri dönüş durduruldu; etkilenen önbellek tanıları geçersizydi ve otomatik olarak yeniden oluşturulacaktır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23078"/>
+        <location filename="../src/MainWindow.cpp" line="23079"/>
         <source>The snapshot rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>snapshot rollback, herhangi bir değişiklik yapılmadan önce isteğinizde durduruldu. Hiçbir şey değiştirilmedi; anlık envanter ve önbellek tanı geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23108"/>
+        <location filename="../src/MainWindow.cpp" line="23109"/>
         <source>The snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>snapshot rollback başarıyla tamamlanmadı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23534"/>
-        <location filename="../src/MainWindow.cpp" line="23577"/>
+        <location filename="../src/MainWindow.cpp" line="23535"/>
+        <location filename="../src/MainWindow.cpp" line="23578"/>
         <source>A manual snapshot can be created on the running host after the confirmation.</source>
         <translation>Bir manuel snapshot, onaydan sonra iş sahibi üzerinde oluşturulabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23535"/>
-        <location filename="../src/MainWindow.cpp" line="23578"/>
+        <location filename="../src/MainWindow.cpp" line="23536"/>
+        <location filename="../src/MainWindow.cpp" line="23579"/>
         <source>A manual snapshot can be created on the repair target after the confirmation.</source>
         <translation>Bir manuel anlık onaydan sonra onarım hedefi üzerinde oluşturulabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23594"/>
+        <location filename="../src/MainWindow.cpp" line="23595"/>
         <source>Running-host snapshot creation is unavailable.</source>
         <translation>Run-host snapshot yaratımı mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23595"/>
+        <location filename="../src/MainWindow.cpp" line="23596"/>
         <source>Snapshot creation is unavailable for the selected target.</source>
         <translation>Snapshot oluşturma seçilmiş hedef için kullanılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24032"/>
+        <location filename="../src/MainWindow.cpp" line="24033"/>
         <source>Running-host snapshot rollback</source>
         <translation>Run-host snapshot rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24036"/>
+        <location filename="../src/MainWindow.cpp" line="24037"/>
         <source>The running-host rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>Run-host rollback planı hazırlanmaktadır. Plan aşağıda görünür; Onay, her şeyden önce bu pencerede cevaplanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24062"/>
+        <location filename="../src/MainWindow.cpp" line="24063"/>
         <source>The running-host rollback preflight failed; no host data was changed. Review the output, then close this window.</source>
         <translation>Run-host rollback preflight başarısız oldu; host olmayan veriler değiştirildi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24136"/>
+        <location filename="../src/MainWindow.cpp" line="24137"/>
         <source>Running-host rollback staged. Review the output, then close this window.</source>
         <translation>Run-host rollback hazırlandı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24160"/>
+        <location filename="../src/MainWindow.cpp" line="24161"/>
         <source>Running-host snapshot %1 rollback was declined at the confirmation prompt; no host data was changed.</source>
         <translation>Run-host snapshot %1 rollback onay anında azaldı; host olmayan veriler değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24162"/>
+        <location filename="../src/MainWindow.cpp" line="24163"/>
         <source>Running-host rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Run-host rollback atladı - Onay azaldı veya sona erdi; hiçbir değişiklik yapılmadı. Bu pencereyi devam etmek için kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24200"/>
+        <location filename="../src/MainWindow.cpp" line="24201"/>
         <source>Running-host snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached host diagnostics were invalidated and the snapshot inventory was cleared.</source>
         <translation>Run-host snapshot %1 rollback, mutasyon niyetinin belirlenmesinden sonra isteğinizde durduruldu; etkilenen önbellek host tanıları geçersizydi ve anlık envanter temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24203"/>
+        <location filename="../src/MainWindow.cpp" line="24204"/>
         <source>Running-host snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Run-host snapshot %1 rollback herhangi bir değişiklikten önce iptal edildi; hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24207"/>
+        <location filename="../src/MainWindow.cpp" line="24208"/>
         <source>Running-host rollback cancelled. Review the output, then close this window.</source>
         <translation>Run-host rollback iptal edildi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24209"/>
+        <location filename="../src/MainWindow.cpp" line="24210"/>
         <source>Running-host rollback stopped at your request.</source>
         <translation>Run-host rollback isteğinizde durdu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24210"/>
+        <location filename="../src/MainWindow.cpp" line="24211"/>
         <source>Running-host rollback cancelled</source>
         <translation>Run-host rollback iptal edildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24212"/>
+        <location filename="../src/MainWindow.cpp" line="24213"/>
         <source>The running-host rollback was stopped at your request after the mutation began; the affected cached host diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>Run-host rollback, mutasyon başladığından sonra isteğinizde durduruldu; etkilenen önbellek host tanıları geçersizydi ve otomatik olarak yeniden üretilecektir. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24213"/>
+        <location filename="../src/MainWindow.cpp" line="24214"/>
         <source>The running-host rollback was stopped at your request before any change was made. Nothing was modified; the snapshot inventory and the cached host diagnostics remain valid.</source>
         <translation>Run-host rollback, herhangi bir değişiklik yapılmadan önce isteğinizde durduruldu. Hiçbir şey değiştirilmedi; anlık envanter ve önbellek host tanı geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24244"/>
+        <location filename="../src/MainWindow.cpp" line="24245"/>
         <source>The running-host rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Run-host rollback başarıyla tamamlanmadı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24270"/>
-        <location filename="../src/MainWindow.cpp" line="24275"/>
+        <location filename="../src/MainWindow.cpp" line="24271"/>
+        <location filename="../src/MainWindow.cpp" line="24276"/>
         <source>Snapshot creation unavailable</source>
         <translation>Snapshot oluşturma kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24285"/>
+        <location filename="../src/MainWindow.cpp" line="24286"/>
         <source>Creating a manual snapshot on the running host</source>
         <translation>Çalışan host üzerinde manuel bir anlık oluşturmak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24288"/>
+        <location filename="../src/MainWindow.cpp" line="24289"/>
         <source>Creating a manual snapshot on the repair target</source>
         <translation>onarım hedefinde manuel bir anlık oluşturmak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24295"/>
+        <location filename="../src/MainWindow.cpp" line="24296"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the running host %1 (%2).</source>
         <translation>Tek tip &apos;Boot Bitch manuel snapshot&apos;ı çalışan %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24300"/>
+        <location filename="../src/MainWindow.cpp" line="24301"/>
         <source>Creating one single-type &apos;Boot Bitch manual snapshot&apos; on the repair target %1 (%2).</source>
         <translation>Tek tip ‘Boot Bitch manuel snapshot’ı onarım hedefi %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24312"/>
+        <location filename="../src/MainWindow.cpp" line="24313"/>
         <source>Create a manual snapshot on the running host</source>
         <translation>Çalışan host üzerinde manuel bir anlık oluşturun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24315"/>
+        <location filename="../src/MainWindow.cpp" line="24316"/>
         <source>Create a manual snapshot on the repair target</source>
         <translation>onarım hedefinde manuel bir anlık oluşturun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24502"/>
+        <location filename="../src/MainWindow.cpp" line="24503"/>
         <source>The manual snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Elli snapshot yaratımı onay anında reddedildi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24561"/>
+        <location filename="../src/MainWindow.cpp" line="24562"/>
         <source>The manual snapshot creation failed.</source>
         <translation>Kılavuz oluşturma başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24563"/>
+        <location filename="../src/MainWindow.cpp" line="24564"/>
         <source>Snapshot creation failed</source>
         <translation>Snapshot oluşturma başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25745"/>
+        <location filename="../src/MainWindow.cpp" line="25746"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Hazırlanan /home geri alımı zaten geri alındı — çalışan /home yeniden kurallı /home alt hacmi, bekleyen hiçbir şey yok. İptal bu eski hatırlatmayı temizler.</translation>
     </message>
@@ -8184,7 +8189,7 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation type="vanished">Hazırlanan /home anlık görüntü geri alımı — %1 sonraki yeniden başlatmada etkili olur (önceki /home alt hacmi bir geri alma noktası olarak korunur).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25907"/>
+        <location filename="../src/MainWindow.cpp" line="25908"/>
         <source>The refreshed running-host snapshot evidence proves the staged rollback was already reversed; the stale reboot reminder and its banner were cleared.</source>
         <translation>Yenilenen koşu-host snapshot kanıtları, hazırlanan geri dönüşün zaten tersine çevrildiğini kanıtlıyor; eski yeniden başlatma hatırlatması ve bayrağı temizlendi.</translation>
     </message>
@@ -8193,143 +8198,143 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation type="vanished">Yenilenen koşu-host snapshot kanıtları, hazırlanan home geri dönüşünün zaten tersine çevrildiğini kanıtlıyor; eski home geri alma hatırlatması, bayrağı ve hazırlanmış kaydı temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26790"/>
+        <location filename="../src/MainWindow.cpp" line="26791"/>
         <source>No staged running-host /home rollback was detected; nothing was changed, and the stale home-rollback reminder and its banner were cleared.</source>
         <translation>Hiçbir hazırlanmış koşu-host /home rollback tespit edilmedi; hiçbir şey değişmedi ve eski ev kayıt hatırlatması ve bayrağı temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26875"/>
+        <location filename="../src/MainWindow.cpp" line="26876"/>
         <source>No staged repair-target /home rollback was detected; nothing was changed, and the stale home-rollback banner was cleared.</source>
         <translation>Hiçbir hazırlanmış onarım hedefi /home rollback tespit edilmedi; hiçbir şey değişmedi ve eski ev kayıt bayrağı temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28333"/>
+        <location filename="../src/MainWindow.cpp" line="28334"/>
         <source>Installed</source>
         <translation>Yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28769"/>
-        <location filename="../src/MainWindow.cpp" line="28811"/>
+        <location filename="../src/MainWindow.cpp" line="28770"/>
+        <location filename="../src/MainWindow.cpp" line="28812"/>
         <source>Enable snapshot configuration</source>
         <translation>Enable snapshot yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28773"/>
+        <location filename="../src/MainWindow.cpp" line="28774"/>
         <source>Enable snapshot configuration on the running host</source>
         <translation>Enable snapshot konfigürasyonu koşu host host host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28784"/>
-        <location filename="../src/MainWindow.cpp" line="28795"/>
-        <location filename="../src/MainWindow.cpp" line="28826"/>
-        <location filename="../src/MainWindow.cpp" line="28837"/>
+        <location filename="../src/MainWindow.cpp" line="28785"/>
+        <location filename="../src/MainWindow.cpp" line="28796"/>
+        <location filename="../src/MainWindow.cpp" line="28827"/>
+        <location filename="../src/MainWindow.cpp" line="28838"/>
         <source>Enable snapshot configuration output
 %1</source>
         <translation>Enable snapshot yapılandırma çıktı
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28786"/>
-        <location filename="../src/MainWindow.cpp" line="28828"/>
+        <location filename="../src/MainWindow.cpp" line="28787"/>
+        <location filename="../src/MainWindow.cpp" line="28829"/>
         <source>Enable snapshot configuration failed</source>
         <translation>Enable snapshot yapılandırması başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28787"/>
-        <location filename="../src/MainWindow.cpp" line="28829"/>
+        <location filename="../src/MainWindow.cpp" line="28788"/>
+        <location filename="../src/MainWindow.cpp" line="28830"/>
         <source>The guarded snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Korumalı snapshot yapılandırma oluşturma başarısız oldu. Logs&apos;te yakalanan yardımcı çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28815"/>
+        <location filename="../src/MainWindow.cpp" line="28816"/>
         <source>Enable snapshot configuration for the repair target</source>
         <translation>onarım hedefi için enable anlık yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28873"/>
+        <location filename="../src/MainWindow.cpp" line="28874"/>
         <source>The snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>snapshot yapılandırması azaldı; çalışan host üzerinde hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28874"/>
+        <location filename="../src/MainWindow.cpp" line="28875"/>
         <source>The snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>snapshot yapılandırması azaldı; onarım hedefinde hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28880"/>
+        <location filename="../src/MainWindow.cpp" line="28881"/>
         <source>The Snapper root configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper kök konfigürasyonu zaten koşu hostunda var; hiçbir değişiklik yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28881"/>
+        <location filename="../src/MainWindow.cpp" line="28882"/>
         <source>The Snapper root configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Snapper kök konfigürasyonu zaten onarım hedefinde var; hiçbir değişiklik yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29064"/>
-        <location filename="../src/MainWindow.cpp" line="29073"/>
+        <location filename="../src/MainWindow.cpp" line="29065"/>
+        <location filename="../src/MainWindow.cpp" line="29074"/>
         <source>Enable</source>
         <translation>Etkinleştir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30966"/>
+        <location filename="../src/MainWindow.cpp" line="30967"/>
         <source>GRUB EFI tooling</source>
         <translation>GRUB EFI aracı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30968"/>
+        <location filename="../src/MainWindow.cpp" line="30969"/>
         <source>TUXEDO UKI builder</source>
         <translation>TUXEDO UKI inşaatçı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30970"/>
-        <location filename="../src/MainWindow.cpp" line="30988"/>
+        <location filename="../src/MainWindow.cpp" line="30971"/>
+        <location filename="../src/MainWindow.cpp" line="30989"/>
         <source>GRUB installation tooling</source>
         <translation>GRUB kurulum aracı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30972"/>
-        <location filename="../src/MainWindow.cpp" line="30992"/>
+        <location filename="../src/MainWindow.cpp" line="30973"/>
+        <location filename="../src/MainWindow.cpp" line="30993"/>
         <source>GRUB configuration tooling</source>
         <translation>GRUB yapılandırma aracı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30980"/>
+        <location filename="../src/MainWindow.cpp" line="30981"/>
         <source>mkinitfs</source>
         <translation>mkinitfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30982"/>
+        <location filename="../src/MainWindow.cpp" line="30983"/>
         <source>mkinitcpio</source>
         <translation>mkinitcpio</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30984"/>
+        <location filename="../src/MainWindow.cpp" line="30985"/>
         <source>dracut</source>
         <translation>dracut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30986"/>
+        <location filename="../src/MainWindow.cpp" line="30987"/>
         <source>initramfs-tools</source>
         <translation>Initramfs-tools</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30990"/>
+        <location filename="../src/MainWindow.cpp" line="30991"/>
         <source>boot-stack prerequisite</source>
         <translation>boot-stack önkoşul</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31023"/>
+        <location filename="../src/MainWindow.cpp" line="31024"/>
         <source>Missing %1: install the matching package(s) %2 from the Boot capabilities table.</source>
         <translation>Eksik %1: eşleşen paketi (s) %2&apos;i Boot yetenekleri masasından yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31030"/>
+        <location filename="../src/MainWindow.cpp" line="31031"/>
         <source>Missing %1: install the matching package from the Boot capabilities table.</source>
         <translation>Eksik %1: Parmak yetenekleri masasındaki eşleşen paketi yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31920"/>
+        <location filename="../src/MainWindow.cpp" line="31921"/>
         <source> — the plan was stopped at your request; the stages that reported changes before the stop remain applied.</source>
         <translation>- plan isteğinizde durduruldu; Durun uygulanmadan önce bildirilen değişiklikler.</translation>
     </message>
@@ -8338,12 +8343,12 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation type="vanished">Grafiksel oturum açmayı onarmak için kanıta dayalı bir oturum yürütün: varsayılan oturum açma yöneticisini geri yükleyin (kurulu paketlerin kanıtlarından türetilir, asla sabit kodlanmış bir eşleme değil) veya geçişi adlandıran bir onayın ardından başka bir yöneticiye geçin, her adım burada yeniden doğrulanır. Önyükleme bir disk kilit açma istemi bekliyorsa, istem görünür kalacak şekilde konsol yönlendirmesi de onarılır; yardımcı kendisi asla bir grafik oturumu başlatmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41407"/>
+        <location filename="../src/MainWindow.cpp" line="41408"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Algılanan arka uç GDM (Fedora adlandırması): yapılandırma /etc/gdm/custom.conf içinde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41410"/>
+        <location filename="../src/MainWindow.cpp" line="41411"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Algılanan arka uç GDM3: yapılandırma /etc/gdm3/daemon.conf içinde.</translation>
     </message>
@@ -8352,52 +8357,52 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation type="vanished">OpenRC&apos;de varsayılan çalışma düzeyi sembolik bağı, yönetici başlatılmadan geri yüklenir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41435"/>
+        <location filename="../src/MainWindow.cpp" line="41436"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>GPU sürücüsünü tamir etmek için bir kanıta dayalı etkileşimli oturum açın; menü teşhis kanıtına uyum sağlar, her bir bekçi adım bir sonraki seçenekten önce bu pencerede yeniden belirlenir ve bir tek-boot nomodeback kırılabilir bir konsolu kırar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41445"/>
+        <location filename="../src/MainWindow.cpp" line="41446"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Bir sonraki seçenekten önce bu pencerede yeniden yönlendirilen bir kanıta dayalı interaktif seansı klavye, fare ve touchpad girişi tamir etmek için; menü teşhis kanıtına uyum sağlar, her eylem bir sonraki seçenekten önce bu pencerede tekrarlanır ve korunan adımlar kontrol sürücüleri, modüller, diskolistler, HID düşüş ve initramfs klavyeleri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41456"/>
+        <location filename="../src/MainWindow.cpp" line="41457"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Ağ kümesini tamir etmek için bir kanıta dayalı etkileşimli oturum açın; menü teşhis kanıtına uyum sağlar, her eylem bir sonraki seçenekten önce bu pencerede yeniden belirlenir ve korunan adımlar sürücüleri, modüller, bilgisayar, kara listeler, initramfs NIC modülleri, adresleme, rotalar ve DNS. Canlı bağlantı değişiklikleri varsayılan rotayı tutan arayüze asla dokunmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41478"/>
+        <location filename="../src/MainWindow.cpp" line="41479"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Algılanan arka ucun korumalı yükleyicisi veya satıcı oluşturucusuyla önyükleme yolunu onarın: doğrulanmış bir varsayılan yükleyici girdisi geri yüklenir, diğer ESP&apos;lerin ürün yazılımı girdileri ve BootOrder korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41481"/>
+        <location filename="../src/MainWindow.cpp" line="41482"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>Satıcı UKI (örn. TUXEDO TUX.EFI oluşturucusu): resmi oluşturucusu aracılığıyla yeniden oluşturulur veya yeniden kaydedilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41484"/>
+        <location filename="../src/MainWindow.cpp" line="41485"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: bir BIOS düzeninde önyükleme kodunu onarır; /boot/grub2/grub.cfg ve BLS girdileri olduğu gibi kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41487"/>
+        <location filename="../src/MainWindow.cpp" line="41488"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: yapılandırması ve önyükleme kodu aracılığıyla onarılır, asla EFI aracılığıyla değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41490"/>
+        <location filename="../src/MainWindow.cpp" line="41491"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: doğrulanmış ESP üzerinde korumalı bir grub-install; yükleyici yalnızca dosya yazarsa doğrulanmış bir satıcı yükleyici girdisini geri yükler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41495"/>
+        <location filename="../src/MainWindow.cpp" line="41496"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>Başarısız bir kurulum ESP yedeğini geri yükler; diğer disklerdeki ilgisiz girdiler asla kaldırılmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41527"/>
+        <location filename="../src/MainWindow.cpp" line="41528"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Çalışan host veya seçilmiş onarım sisteminin kökünü kontrol edin, /boot, ESP ve / ev dosya sistemlerini ilk önce okudu, ancak tespit edilen yerli kontrol araçlarıyla ilgili hataları bildirilen cihazlara tamir edin, her sonuç bu pencerede tekrar rapor etti. Offline onarım hala önemli dosya sistemlerini reddediyor, çalışan kök asla çevrimdışı tamir edilmez ve desteklenmemiş dosya sistemleri tahmin etmek yerine rapor edilir.</translation>
     </message>
@@ -8414,30 +8419,30 @@ Sonuç için Logs&apos;i gözden geçirin.</translation>
         <translation type="vanished">Ekrandaki adli kanıtlarla eksik olan ev onarımı: Ev rehberi eksik olan her hesap, doğru mülkiyetle kapsamın iskelet şablonundan yeniden yaratılır veya kanıtlanmış bir yedekleme kaynağından (ev snapshot veya rollback noktası) bir tane olduğunda geri alınır. Tam değişikliği onaylayana kadar hiçbir şey yaratılmaz veya kopyalanmaz ve bir Boot Bitch rollback, kör bir yeniden yaratma yerine eve geri dönme yollarına sebep olarak kanıtlanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41569"/>
+        <location filename="../src/MainWindow.cpp" line="41570"/>
         <source>Repair Missing Homes</source>
         <translation>Eksik Evler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41734"/>
+        <location filename="../src/MainWindow.cpp" line="41735"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Kayıp kullanıcı evlerini yeniden yaratmak veya kurtarmak yoluyla yürüyün.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25447"/>
-        <location filename="../src/MainWindow.cpp" line="43207"/>
+        <location filename="../src/MainWindow.cpp" line="25448"/>
+        <location filename="../src/MainWindow.cpp" line="43208"/>
         <source>Reboot required</source>
         <translation>Reboot gerekli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25448"/>
-        <location filename="../src/MainWindow.cpp" line="43208"/>
+        <location filename="../src/MainWindow.cpp" line="25449"/>
+        <location filename="../src/MainWindow.cpp" line="43209"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Tamamlanan değişim için gerekli olan reboot effect.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25449"/>
-        <location filename="../src/MainWindow.cpp" line="43209"/>
+        <location filename="../src/MainWindow.cpp" line="25450"/>
+        <location filename="../src/MainWindow.cpp" line="43210"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8450,280 +8455,280 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya devam edip manuel olarak yeniden başlatmak için Daha Sonra&apos;yı kullanın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43589"/>
+        <location filename="../src/MainWindow.cpp" line="43590"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Kullanıcı hesapları onarımı reddetti: İlk önce %1 teşhisini çalıştırın (önemli çevre kanıtları yoktur).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43591"/>
+        <location filename="../src/MainWindow.cpp" line="43592"/>
         <source>User accounts repair unavailable</source>
         <translation>Kullanıcı hesabı onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43591"/>
+        <location filename="../src/MainWindow.cpp" line="43592"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Kullanıcı hesap onarımı başlamadan önce %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43784"/>
+        <location filename="../src/MainWindow.cpp" line="43785"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Tam Onarım planı hatalarla tamamlandı. Günlükler&apos;de aşama başına sonuçları (%1) gözden geçirin, ardından bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43786"/>
+        <location filename="../src/MainWindow.cpp" line="43787"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Tam Onarım planı tamamlandı. Günlükler&apos;de aşama başına sonuçları (%1) gözden geçirin, ardından bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="7063"/>
-        <location filename="../src/MainWindow.cpp" line="7171"/>
-        <location filename="../src/MainWindow.cpp" line="8851"/>
-        <location filename="../src/MainWindow.cpp" line="9212"/>
-        <location filename="../src/MainWindow.cpp" line="10526"/>
-        <location filename="../src/MainWindow.cpp" line="11248"/>
-        <location filename="../src/MainWindow.cpp" line="11313"/>
-        <location filename="../src/MainWindow.cpp" line="14448"/>
-        <location filename="../src/MainWindow.cpp" line="17945"/>
-        <location filename="../src/MainWindow.cpp" line="19892"/>
+        <location filename="../src/MainWindow.cpp" line="7064"/>
+        <location filename="../src/MainWindow.cpp" line="7172"/>
+        <location filename="../src/MainWindow.cpp" line="8852"/>
+        <location filename="../src/MainWindow.cpp" line="9213"/>
+        <location filename="../src/MainWindow.cpp" line="10527"/>
+        <location filename="../src/MainWindow.cpp" line="11249"/>
+        <location filename="../src/MainWindow.cpp" line="11314"/>
+        <location filename="../src/MainWindow.cpp" line="14449"/>
+        <location filename="../src/MainWindow.cpp" line="17946"/>
+        <location filename="../src/MainWindow.cpp" line="19893"/>
         <source>Cancel</source>
         <translation>İptal</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8858"/>
+        <location filename="../src/MainWindow.cpp" line="8859"/>
         <source>Stop the running operation.</source>
         <translation>Operasyon çalışmasını durdurun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9102"/>
-        <location filename="../src/MainWindow.cpp" line="38698"/>
-        <location filename="../src/MainWindow.cpp" line="44201"/>
+        <location filename="../src/MainWindow.cpp" line="9103"/>
+        <location filename="../src/MainWindow.cpp" line="38699"/>
+        <location filename="../src/MainWindow.cpp" line="44202"/>
         <source>Repair file system errors</source>
         <translation>Dosya sistemi hataları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9112"/>
+        <location filename="../src/MainWindow.cpp" line="9113"/>
         <source>The read-only check found file system errors in the %1. Select the devices to repair and the mode to use. Each repair runs separately after the helper repeats its scope, mount-state and tool preflights.</source>
         <translation>Salt okunur kontrol, %1 içinde dosya sistemi hataları buldu. Onarılacak cihazları ve kullanılacak modu seçin. Her onarım, yardımcı kapsamını, bağlama durumunu ve araç Preflight&apos;larını tekrarladıktan sonra ayrı çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9125"/>
-        <location filename="../src/MainWindow.cpp" line="10797"/>
+        <location filename="../src/MainWindow.cpp" line="9126"/>
         <location filename="../src/MainWindow.cpp" line="10798"/>
+        <location filename="../src/MainWindow.cpp" line="10799"/>
         <source>Repair</source>
         <translation>Onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9125"/>
-        <location filename="../src/MainWindow.cpp" line="10261"/>
+        <location filename="../src/MainWindow.cpp" line="9126"/>
+        <location filename="../src/MainWindow.cpp" line="10262"/>
         <source>Device</source>
         <translation>Cihaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9126"/>
+        <location filename="../src/MainWindow.cpp" line="9127"/>
         <source>File system</source>
         <translation>Dosya sistemi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9126"/>
+        <location filename="../src/MainWindow.cpp" line="9127"/>
         <source>Mode</source>
         <translation>Mod</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9127"/>
+        <location filename="../src/MainWindow.cpp" line="9128"/>
         <source>Issue summary</source>
         <translation>Problem Özeti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9559"/>
+        <location filename="../src/MainWindow.cpp" line="9560"/>
         <source>Select and inspect the protected host and repair targets.</source>
         <translation>Korumalı host ve onarım hedeflerini seçin ve kontrol edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9560"/>
+        <location filename="../src/MainWindow.cpp" line="9561"/>
         <source>Run read-only diagnostics for the current scope.</source>
         <translation>Mevcut kapsamı için sadece tanıları okuyun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9561"/>
-        <location filename="../src/MainWindow.cpp" line="23981"/>
+        <location filename="../src/MainWindow.cpp" line="9562"/>
+        <location filename="../src/MainWindow.cpp" line="23982"/>
         <source>Manage UEFI firmware boot entries and view the boot menu.</source>
         <translation>UEFI Donanım girişlerini yönetin ve boot menüsünü görün.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9563"/>
+        <location filename="../src/MainWindow.cpp" line="9564"/>
         <source>Run guarded repair tools and the Full Repair plan.</source>
         <translation>Korumalı onarım araçları ve Full Tamir planı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9564"/>
-        <location filename="../src/MainWindow.cpp" line="23990"/>
+        <location filename="../src/MainWindow.cpp" line="9565"/>
+        <location filename="../src/MainWindow.cpp" line="23991"/>
         <source>Inspect and roll back Btrfs root snapshots.</source>
         <translation>Inspect and roll back Btrfs kök anlık görüntüler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9566"/>
+        <location filename="../src/MainWindow.cpp" line="9567"/>
         <source>Copy files between the host and the repair system.</source>
         <translation>Host ve onarım sistemi arasındaki dosyaları kopyalayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9567"/>
+        <location filename="../src/MainWindow.cpp" line="9568"/>
         <source>Review the session log and diagnostic history.</source>
         <translation>Oturum logunu ve tanı tarihini gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9568"/>
+        <location filename="../src/MainWindow.cpp" line="9569"/>
         <source>Configure the Full Repair plan and preferences.</source>
         <translation>Tam onarım planını ve tercihlerini yapılandırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9714"/>
+        <location filename="../src/MainWindow.cpp" line="9715"/>
         <source>Boot Bitch %1 started in guarded repair mode.</source>
         <translation>Boot Bitch %1 koruyucu onarım modunda başladı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10065"/>
+        <location filename="../src/MainWindow.cpp" line="10066"/>
         <source>Administrator authorization session was explicitly locked by the user. Boot Bitch-owned temporary mounts were already released after each request and any Boot Bitch-owned LUKS mapper was asked to close.</source>
         <translation>Yönetici izni oturumu kullanıcı tarafından açıkça kilitlendi. Boot Bitch&apos;in sahip olduğu geçici tepeler zaten her istekten sonra serbest bırakıldı ve herhangi bir Boot Bitch&apos;un sahip olduğu LUKS haritası kapanması istendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10328"/>
-        <location filename="../src/MainWindow.cpp" line="18041"/>
+        <location filename="../src/MainWindow.cpp" line="10329"/>
+        <location filename="../src/MainWindow.cpp" line="18042"/>
         <source>Authorization deferred; press Authorize.</source>
         <translation>Yazarizasyon ertelenmiş basını Authorize.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10529"/>
+        <location filename="../src/MainWindow.cpp" line="10530"/>
         <source>Stop the running diagnostic.</source>
         <translation>Koşu teşhisini durdurun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10544"/>
+        <location filename="../src/MainWindow.cpp" line="10545"/>
         <source>Select a target configuration file to inspect or edit.</source>
         <translation>Denetim veya düzenleme için bir hedef yapılandırma dosyasını seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10551"/>
+        <location filename="../src/MainWindow.cpp" line="10552"/>
         <source>Edit Target File</source>
         <translation>Hedef dosyayı düzenle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10881"/>
+        <location filename="../src/MainWindow.cpp" line="10882"/>
         <source>Configure Plan</source>
         <translation>Planı Yapılandır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10894"/>
-        <location filename="../src/MainWindow.cpp" line="11075"/>
+        <location filename="../src/MainWindow.cpp" line="10895"/>
+        <location filename="../src/MainWindow.cpp" line="11076"/>
         <source>Select a repair drive, or enter Host Maintenance.</source>
         <translation>Bir onarım sürücüsü seçin veya Host Bakım&apos;a girin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11014"/>
-        <location filename="../src/MainWindow.cpp" line="41431"/>
-        <location filename="../src/MainWindow.cpp" line="43494"/>
+        <location filename="../src/MainWindow.cpp" line="11015"/>
+        <location filename="../src/MainWindow.cpp" line="41432"/>
+        <location filename="../src/MainWindow.cpp" line="43495"/>
         <source>GPU driver repair</source>
         <translation>GPU sürücüsü onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12638"/>
+        <location filename="../src/MainWindow.cpp" line="12639"/>
         <source>Boot entries refresh refused: %1</source>
         <translation>Önyükleme girişleri yenilendi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12678"/>
+        <location filename="../src/MainWindow.cpp" line="12679"/>
         <source>Loading %1 UEFI firmware boot entries read-only for %2 (%3).</source>
         <translation>%1 UEFI Programlama girişleri sadece %2 için okunur (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12679"/>
-        <location filename="../src/MainWindow.cpp" line="12772"/>
-        <location filename="../src/MainWindow.cpp" line="12811"/>
-        <location filename="../src/MainWindow.cpp" line="12993"/>
-        <location filename="../src/MainWindow.cpp" line="29690"/>
-        <location filename="../src/MainWindow.cpp" line="29702"/>
+        <location filename="../src/MainWindow.cpp" line="12680"/>
+        <location filename="../src/MainWindow.cpp" line="12773"/>
+        <location filename="../src/MainWindow.cpp" line="12812"/>
+        <location filename="../src/MainWindow.cpp" line="12994"/>
+        <location filename="../src/MainWindow.cpp" line="29691"/>
+        <location filename="../src/MainWindow.cpp" line="29703"/>
         <source>running-host</source>
         <translation>running-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12679"/>
-        <location filename="../src/MainWindow.cpp" line="12772"/>
-        <location filename="../src/MainWindow.cpp" line="12811"/>
-        <location filename="../src/MainWindow.cpp" line="12993"/>
+        <location filename="../src/MainWindow.cpp" line="12680"/>
+        <location filename="../src/MainWindow.cpp" line="12773"/>
+        <location filename="../src/MainWindow.cpp" line="12812"/>
+        <location filename="../src/MainWindow.cpp" line="12994"/>
         <source>repair-target</source>
         <translation>onarım-hedef</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12738"/>
+        <location filename="../src/MainWindow.cpp" line="12739"/>
         <source>Firmware boot entry list failed.</source>
         <translation>Firmaware boot entry listesi başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12770"/>
+        <location filename="../src/MainWindow.cpp" line="12771"/>
         <source>Loaded %1 %2 firmware boot entr%3 read-only.</source>
         <translation>Tamamlanmış %1 %2 Donanım boot entr%3 sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12786"/>
+        <location filename="../src/MainWindow.cpp" line="12787"/>
         <source>Boot menu refresh refused: %1</source>
         <translation>Önyükleme menüsü yenileme reddetti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12810"/>
+        <location filename="../src/MainWindow.cpp" line="12811"/>
         <source>Loading %1 boot menu read-only for %2 (%3).</source>
         <translation>%1 boot menüsü sadece %2 için okunur (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12872"/>
+        <location filename="../src/MainWindow.cpp" line="12873"/>
         <source>Boot menu list failed.</source>
         <translation>Önyükleme menüsü listesi başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12918"/>
+        <location filename="../src/MainWindow.cpp" line="12919"/>
         <source>extlinux boot menu list failed.</source>
         <translation>extlinux boot menüsü listesi başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12928"/>
+        <location filename="../src/MainWindow.cpp" line="12929"/>
         <source>Loaded %1 extlinux menu entr%2 read-only.</source>
         <translation>Tamamlanmış %1 extlinux menü entr%2 sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12952"/>
+        <location filename="../src/MainWindow.cpp" line="12953"/>
         <source>GRUB legacy boot menu list failed.</source>
         <translation>GRUB mirası boot menu listesi başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12960"/>
+        <location filename="../src/MainWindow.cpp" line="12961"/>
         <source>Loaded %1 GRUB legacy menu entr%2 read-only.</source>
         <translation>Tamamlanmış %1 GRUB mirası menüsü entr%2 sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12980"/>
+        <location filename="../src/MainWindow.cpp" line="12981"/>
         <source>Loaded 0 boot menu entries read-only (no GRUB, extlinux or GRUB legacy config).</source>
         <translation>Loaded 0 boot menu entries salt okunur (no GRUB, extlinux veya GRUB mirası yapılandırıldı).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12991"/>
+        <location filename="../src/MainWindow.cpp" line="12992"/>
         <source>Loaded %1 %2 GRUB menu entr%3 read-only.</source>
         <translation>Tamamlanmış %1 %2 GRUB menü entr%3 sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13680"/>
+        <location filename="../src/MainWindow.cpp" line="13681"/>
         <source>Save firmware boot entry changes refused: %1</source>
         <translation>Windows boot giriş değişiklikleri reddetti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13774"/>
+        <location filename="../src/MainWindow.cpp" line="13775"/>
         <source>Starting privileged firmware boot entry changes on %1 (%2).</source>
         <translation>%1&apos;te ayrıcalıklı anahtarlama giriş değişikliklerine başlayın (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32471"/>
+        <location filename="../src/MainWindow.cpp" line="32472"/>
         <source>firmware boot entries were changed by the Save action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Yazılım boot girişleri Save action tarafından değiştirildi. Stale önbellek tanı bölümleri: %1. Bir sonraki onarımdan önce otomatik olarak üretilirler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13947"/>
+        <location filename="../src/MainWindow.cpp" line="13948"/>
         <source>Firmware boot entry changes incomplete: %1</source>
         <translation>Firmaware boot girişi eksik değişiklikler: %1</translation>
     </message>
@@ -8814,507 +8819,507 @@ Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya deva
         <translation>%1 şablon örneği etkinleştirildi; TUI oturumu yapılandırıldı (başka bir şeye gerek yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11022"/>
-        <location filename="../src/MainWindow.cpp" line="41565"/>
-        <location filename="../src/MainWindow.cpp" line="43602"/>
+        <location filename="../src/MainWindow.cpp" line="11023"/>
+        <location filename="../src/MainWindow.cpp" line="41566"/>
+        <location filename="../src/MainWindow.cpp" line="43603"/>
         <source>Missing home repair</source>
         <translation>Eksik ev onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11254"/>
-        <location filename="../src/MainWindow.cpp" line="11322"/>
+        <location filename="../src/MainWindow.cpp" line="11255"/>
+        <location filename="../src/MainWindow.cpp" line="11323"/>
         <source>Cancel home rollback</source>
         <translation>Home rollback&apos;i iptal et</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11255"/>
-        <location filename="../src/MainWindow.cpp" line="20827"/>
-        <location filename="../src/MainWindow.cpp" line="25789"/>
+        <location filename="../src/MainWindow.cpp" line="11256"/>
+        <location filename="../src/MainWindow.cpp" line="20828"/>
+        <location filename="../src/MainWindow.cpp" line="25790"/>
         <source>Un-stage the pending /home rollback: the preserved pre-rollback home subvolume returns as /home, so the next reboot starts the original home.</source>
         <translation>Beklenmeyen /home rollback: korunmuş ön kayıt evi subvolume, /home olarak geri döner, bu yüzden bir sonraki yeniden başlatma orijinal eve başlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11323"/>
-        <location filename="../src/MainWindow.cpp" line="20831"/>
-        <location filename="../src/MainWindow.cpp" line="26002"/>
+        <location filename="../src/MainWindow.cpp" line="11324"/>
+        <location filename="../src/MainWindow.cpp" line="20832"/>
+        <location filename="../src/MainWindow.cpp" line="26003"/>
         <source>Un-stage the pending target /home rollback: the preserved pre-rollback home subvolume returns as /home, so the repair target starts the original home the next time it boots.</source>
         <translation>Beklenmeyen hedef /home rollback: korunmuş ön kayıt evi subvolume, /home olarak geri döner, bu nedenle onarım hedefi, orijinal evi bir dahaki sefere çizmeleri başlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14178"/>
+        <location filename="../src/MainWindow.cpp" line="14179"/>
         <source>Boot entry delete refused: %1</source>
         <translation>Önyükleme girişi reddedildi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14229"/>
+        <location filename="../src/MainWindow.cpp" line="14230"/>
         <source>Deletion of Boot%1 cancelled (still pending until Save).</source>
         <translation>Boot%1&apos;in iptal edilmesi ( Kaydetene kadar bekleyecek).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14236"/>
+        <location filename="../src/MainWindow.cpp" line="14237"/>
         <source>Boot%1 marked for deletion (pending until Save).</source>
         <translation>Boot%1 deletion için işaret etti ( Kaydetene kadar).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14261"/>
+        <location filename="../src/MainWindow.cpp" line="14262"/>
         <source>Boot entry rename refused: %1</source>
         <translation>Önyükleme girişi yeniden reddedildi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14296"/>
+        <location filename="../src/MainWindow.cpp" line="14297"/>
         <source>Boot%1 rename staged to &quot;%2&quot; (pending until Save).</source>
         <translation>Boot%1 adı &quot;%2&quot; ( Kaydetene kadar).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14347"/>
-        <location filename="../src/MainWindow.cpp" line="14358"/>
+        <location filename="../src/MainWindow.cpp" line="14348"/>
+        <location filename="../src/MainWindow.cpp" line="14359"/>
         <source>Boot entries restore refused: %1</source>
         <translation>Önyükleme girişleri geri reddedildi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14409"/>
-        <location filename="../src/MainWindow.cpp" line="27808"/>
-        <location filename="../src/MainWindow.cpp" line="27835"/>
+        <location filename="../src/MainWindow.cpp" line="14410"/>
+        <location filename="../src/MainWindow.cpp" line="27809"/>
+        <location filename="../src/MainWindow.cpp" line="27836"/>
         <source>Run a command inside the selected repair system as root (sudo is not needed). Commands are executed one at a time in a fresh chroot. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as dnf update -y or apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Seçilen onarım sisteminde kök olarak bir komut çalıştırın (sudo gerekli değildir). Komutlar taze bir chroot&apos;da bir kez idam edilir. Bir komut bir soru sorduğunda, çıkış penceresinde görünür ve çıktının altındaki cevap satırında cevap verirsiniz; iptal (veya boş cevabı bırakır) komutu durdurur. dnf güncellemesi gibi aktif olmayan bayraklar - ya da apt-get -y yükseltme istenmeyen işlemler için tavsiye edilir. Çıktı bu pencerede ve uygulama logunda tutulur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14451"/>
+        <location filename="../src/MainWindow.cpp" line="14452"/>
         <source>Stop the running shell command.</source>
         <translation>Shell komutunu durdurun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14629"/>
-        <location filename="../src/MainWindow.cpp" line="26967"/>
-        <location filename="../src/MainWindow.cpp" line="27045"/>
+        <location filename="../src/MainWindow.cpp" line="14630"/>
+        <location filename="../src/MainWindow.cpp" line="26968"/>
+        <location filename="../src/MainWindow.cpp" line="27046"/>
         <source>Browse the repaired system&apos;s folders read-only and stage the chosen folder.</source>
         <translation>Onarılan sistemin klasörlerine salt okunur olarak göz atın ve klasörü seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14713"/>
+        <location filename="../src/MainWindow.cpp" line="14714"/>
         <source>File Copy direction changed to %1; staged paths were cleared to avoid mixing source/destination namespaces.</source>
         <translation>Dosya Kopya yönü %1&apos;e değiştirildi; hazırlanan yollar kaynak/destinasyon adı alanlarından kaçınmak için temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15226"/>
+        <location filename="../src/MainWindow.cpp" line="15227"/>
         <source>Capabilities and dependencies</source>
         <translation>Yetenekler ve bağımlılıklar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15255"/>
-        <location filename="../src/MainWindow.cpp" line="15347"/>
+        <location filename="../src/MainWindow.cpp" line="15256"/>
+        <location filename="../src/MainWindow.cpp" line="15348"/>
         <source>Repair target</source>
         <translation>Tamir hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15257"/>
+        <location filename="../src/MainWindow.cpp" line="15258"/>
         <source>Choose which cached scope&apos;s capabilities the table shows.</source>
         <translation>Hangi önbellek kapsamın özelliklerini tablo şovlarını seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15267"/>
+        <location filename="../src/MainWindow.cpp" line="15268"/>
         <source>Show capabilities for:</source>
         <translation>Gösteri yetenekleri için:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15280"/>
+        <location filename="../src/MainWindow.cpp" line="15281"/>
         <source>Action</source>
         <translation>Eylem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15754"/>
+        <location filename="../src/MainWindow.cpp" line="15755"/>
         <source>lsblk scan completed successfully.</source>
         <translation>lsblk tarama başarıyla tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15761"/>
+        <location filename="../src/MainWindow.cpp" line="15762"/>
         <source>Discovered %1 top-level physical disk(s).</source>
         <translation>%1 üst düzey fiziksel disk (s) keşfedin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15773"/>
+        <location filename="../src/MainWindow.cpp" line="15774"/>
         <source>Launch detection: %1 device(s) scanned; protected running host %2; repair target %3; privileged helper %4 (%5); pkexec %6.</source>
         <translation>Test: %1 cihazı (s) tarama; host %2; onarım hedefi %3; ayrıcalıklı yardımcı %4 (%5); pkexec %6.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15776"/>
+        <location filename="../src/MainWindow.cpp" line="15777"/>
         <source>not selected</source>
         <translation>Seçilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16176"/>
-        <location filename="../src/MainWindow.cpp" line="16804"/>
+        <location filename="../src/MainWindow.cpp" line="16177"/>
+        <location filename="../src/MainWindow.cpp" line="16805"/>
         <source>Preparing Target diagnostics…</source>
         <translation>Hedef tanılarını hazırlamak…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16201"/>
+        <location filename="../src/MainWindow.cpp" line="16202"/>
         <source>Running-host maintenance deselected; ordinary repair-target mode restored. Diagnostics scope returned to Repair Target.</source>
         <translation>Run-host maintenance des seçildi; sıradan onarım-hedef modu restore etti. Tanı kapsamı Hedefi Onarıma geri döndü.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16321"/>
+        <location filename="../src/MainWindow.cpp" line="16322"/>
         <source>Preparing Host diagnostics…</source>
         <translation>Host tanılarını hazırlamak…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16335"/>
+        <location filename="../src/MainWindow.cpp" line="16336"/>
         <source>Running host selected for explicit maintenance: %1 (%2). All supported repair stages are available in this deliberate host scope; running-host Snapper @ snapshots are available in the Snapshots tab, while the chroot shell and file-copy workflows remain separate target tools.</source>
         <translation>Açık bakım için host seçilir: %1 (%2). Tüm desteklenen onarım aşamaları bu kasıtlı host kapsamında mevcuttur; koşu-host Snapper @ snapshots, Snapshots sekmesinde kullanılabilir, ancak chroot Shell ve dosya-copy iş akışları ayrı hedef araçları kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16382"/>
+        <location filename="../src/MainWindow.cpp" line="16383"/>
         <source>Make Default refused: %1</source>
         <translation>Regresyon reddetti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16412"/>
+        <location filename="../src/MainWindow.cpp" line="16413"/>
         <source>Starting privileged default boot entry operation on %1 (%2).</source>
         <translation>%1 üzerinde ayrıcalıklı varsayılan önyükleme işlemine başlayın (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16446"/>
-        <location filename="../src/MainWindow.cpp" line="42871"/>
+        <location filename="../src/MainWindow.cpp" line="16447"/>
+        <location filename="../src/MainWindow.cpp" line="42872"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>imtiyazlı yardımcı herhangi bir teşhis çıktısına geri döndü.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16451"/>
+        <location filename="../src/MainWindow.cpp" line="16452"/>
         <source>Host default output</source>
         <translation>Host varsayılan çıktı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16492"/>
-        <location filename="../src/MainWindow.cpp" line="32182"/>
-        <location filename="../src/MainWindow.cpp" line="32193"/>
-        <location filename="../src/MainWindow.cpp" line="32373"/>
-        <location filename="../src/MainWindow.cpp" line="43833"/>
-        <location filename="../src/MainWindow.cpp" line="44151"/>
-        <location filename="../src/MainWindow.cpp" line="44347"/>
+        <location filename="../src/MainWindow.cpp" line="16493"/>
+        <location filename="../src/MainWindow.cpp" line="32183"/>
+        <location filename="../src/MainWindow.cpp" line="32194"/>
+        <location filename="../src/MainWindow.cpp" line="32374"/>
+        <location filename="../src/MainWindow.cpp" line="43834"/>
+        <location filename="../src/MainWindow.cpp" line="44152"/>
+        <location filename="../src/MainWindow.cpp" line="44348"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Hiçbir sistem değişikliği tespit edilmedi; önbellekli tanılar geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16518"/>
+        <location filename="../src/MainWindow.cpp" line="16519"/>
         <source>Host default not verified: %1</source>
         <translation>Host varsayılan doğrulanmadı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16634"/>
+        <location filename="../src/MainWindow.cpp" line="16635"/>
         <source>Committed repair target. Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another.</source>
         <translation>Seçilmiş onarım hedefi. Onarım, Tanılar, Snapshots ve File Copy bu sürücüyü Hedefi seçmeye kadar hedef alır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17199"/>
-        <location filename="../src/MainWindow.cpp" line="17415"/>
+        <location filename="../src/MainWindow.cpp" line="17200"/>
+        <location filename="../src/MainWindow.cpp" line="17416"/>
         <source>Administrator authorization session established. The GUI remains unprivileged.</source>
         <translation>Yönetici yetki oturumu kuruldu. GUI açıklanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17261"/>
-        <location filename="../src/MainWindow.cpp" line="17430"/>
-        <location filename="../src/MainWindow.cpp" line="17525"/>
+        <location filename="../src/MainWindow.cpp" line="17262"/>
+        <location filename="../src/MainWindow.cpp" line="17431"/>
+        <location filename="../src/MainWindow.cpp" line="17526"/>
         <source>Authorization session: %1</source>
         <translation>Yetkilendirme oturumu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17317"/>
-        <location filename="../src/MainWindow.cpp" line="17337"/>
+        <location filename="../src/MainWindow.cpp" line="17318"/>
+        <location filename="../src/MainWindow.cpp" line="17338"/>
         <source>The privileged Boot Bitch helper could not be prepared for pkexec: %1</source>
         <translation>ayrıcalıklı Boot Bitch yardımcısı pkexec için hazır olamazdı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17326"/>
+        <location filename="../src/MainWindow.cpp" line="17327"/>
         <source>Privileged helper: %1 (%2).</source>
         <translation>Ayrıcalıklı yardımcı: %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17329"/>
+        <location filename="../src/MainWindow.cpp" line="17330"/>
         <source>resolution detail unavailable</source>
         <translation>Çözünürlük detayı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17366"/>
+        <location filename="../src/MainWindow.cpp" line="17367"/>
         <source>Administrator authorization session ended (helper exit code %1). The next privileged action will request authorization again.</source>
         <translation>Yönetim yetki oturumu sona erdi (yardımcı çıkış kodu %1). Bir sonraki ayrıcalıklı eylem tekrar yetki talep edecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17810"/>
-        <location filename="../src/MainWindow.cpp" line="17862"/>
+        <location filename="../src/MainWindow.cpp" line="17811"/>
+        <location filename="../src/MainWindow.cpp" line="17863"/>
         <source>Administrator authorization was deferred; the next privileged action will request it again.</source>
         <translation>Yönetici izni ertelenmişti; bir sonraki ayrıcalıklı eylem tekrar isteyecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17816"/>
+        <location filename="../src/MainWindow.cpp" line="17817"/>
         <source>Authorization retry failed: %1</source>
         <translation>Authorization retry başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18071"/>
-        <location filename="../src/MainWindow.cpp" line="18109"/>
+        <location filename="../src/MainWindow.cpp" line="18072"/>
+        <location filename="../src/MainWindow.cpp" line="18110"/>
         <source>Cancelling diagnostic run…</source>
         <translation>Teşhisi ortadan kaldırmak…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18216"/>
+        <location filename="../src/MainWindow.cpp" line="18217"/>
         <source>Cancel Operation</source>
         <translation>İşlemi İptal Et</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18216"/>
+        <location filename="../src/MainWindow.cpp" line="18217"/>
         <source>Keep Running</source>
         <translation>Devam Et</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19718"/>
-        <location filename="../src/MainWindow.cpp" line="20021"/>
+        <location filename="../src/MainWindow.cpp" line="19719"/>
+        <location filename="../src/MainWindow.cpp" line="20022"/>
         <source>The privileged operation was stopped at your request. Review the output before closing; the affected cached diagnostic sections were invalidated.</source>
         <translation>ayrıcalıklı operasyon isteğinizde durduruldu. Kapanıştan önce çıktıyı gözden geçirin; etkilenen önbellek tanı bölümleri geçersizydi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19976"/>
+        <location filename="../src/MainWindow.cpp" line="19977"/>
         <source>The read-only diagnostic &apos;%1&apos; was stopped because the application is closing.</source>
         <translation>Okuma sadece tanı ‘%1’ durduruldu çünkü uygulama kapanıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19985"/>
+        <location filename="../src/MainWindow.cpp" line="19986"/>
         <source>%1: aborted because the application is closing.</source>
         <translation>%1: aborted çünkü uygulama kapanıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20003"/>
+        <location filename="../src/MainWindow.cpp" line="20004"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted mid-run: some of its changes may already have been applied. The affected cached diagnostic sections were invalidated; run the diagnostics again before retrying any repair.</source>
         <translation>“%1” ayrıcalıklı operasyon isteğinizde durduruldu. Bu, orta ölçekliydı: Bazı değişiklikler zaten uygulanabilir olabilir. Etkilenen önbellek tanı bölümleri geçersizydi; herhangi bir onarımı yeniden denemeden önce tekrar teşhisleri çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20017"/>
+        <location filename="../src/MainWindow.cpp" line="20018"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); a stage had reported a change, so the affected diagnostic sections were invalidated.</source>
         <translation>%1: Kullanıcı ortası tarafından durduruldu (yardımcı çıkış kodu %2); bir aşama bir değişiklik rapor etmişti, bu nedenle etkilenen tanı bölümleri geçersiz oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20078"/>
-        <location filename="../src/MainWindow.cpp" line="32419"/>
+        <location filename="../src/MainWindow.cpp" line="20079"/>
+        <location filename="../src/MainWindow.cpp" line="32420"/>
         <source>a cancelled repair reported a change before the abort. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>iptal edilen bir onarım, birborttan önce bir değişiklik bildirdi. Stale önbellek tanı bölümleri: %1. Bir sonraki onarımdan önce otomatik olarak üretilirler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20086"/>
+        <location filename="../src/MainWindow.cpp" line="20087"/>
         <source>%1: stopped by the user mid-run (helper exit code %2); no stage reported a change before the stop, so cached diagnostics were kept.</source>
         <translation>%1: Kullanıcı ortası tarafından durduruldu (yardımcı çıkış kodu %2); durdurmadan önce bir değişiklik rapor etmedi, bu nedenle önbellekli tanılar tutuldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20107"/>
+        <location filename="../src/MainWindow.cpp" line="20108"/>
         <source>%1: the privileged helper did not return a protocol DONE record; treating the request as failed.</source>
         <translation>%1: ayrıcalıklı yardımcı bir protokol DONE kaydı geri dönmedi; isteği başarısız olarak tedavi etti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20115"/>
+        <location filename="../src/MainWindow.cpp" line="20116"/>
         <source>%1 finished with exit code %2 (success).</source>
         <translation>%1 çıkış kodu %2 (success).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20116"/>
+        <location filename="../src/MainWindow.cpp" line="20117"/>
         <source>%1 finished with exit code %2 (error).</source>
         <translation>%1 çıkış kodu %2 ( Terör).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20160"/>
+        <location filename="../src/MainWindow.cpp" line="20161"/>
         <source>Retained protocol status lines (the earlier output was truncated for the log):</source>
         <translation>Retained protokol durumu hatları (daha önceki çıktı giriş için kodlandı):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20203"/>
+        <location filename="../src/MainWindow.cpp" line="20204"/>
         <source>Unlocking the LUKS target — queued behind the running operation</source>
         <translation>LUKS hedefini açma - koşu operasyonunun arkasında kuyruk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20401"/>
+        <location filename="../src/MainWindow.cpp" line="20402"/>
         <source>Starting privileged LUKS unlock for %1 on %2. Passphrase is not logged.</source>
         <translation>ayrıcalıklı LUKS %1 için %2 için kilidini açın. Passphrase giriş değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20432"/>
+        <location filename="../src/MainWindow.cpp" line="20433"/>
         <source>LUKS passphrase was not accepted for %1; offering retry without re-authorizing the administrator session.</source>
         <translation>LUKS passphrase %1 için kabul edilmedi; yönetici seansı yeniden yazar olmadan yeniden deneme teklif etti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20437"/>
+        <location filename="../src/MainWindow.cpp" line="20438"/>
         <source>Try Again</source>
         <translation>Tekrar dene</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20444"/>
+        <location filename="../src/MainWindow.cpp" line="20445"/>
         <source>LUKS unlock did not complete for %1.</source>
         <translation>LUKS kilidini %1 için tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20450"/>
+        <location filename="../src/MainWindow.cpp" line="20451"/>
         <source>LUKS volume unlocked for %1; refreshing device topology.</source>
         <translation>LUKS hacmi %1 için ortaya çıktı; ferahlatıcı aygıt topolojisi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20900"/>
-        <location filename="../src/MainWindow.cpp" line="20943"/>
+        <location filename="../src/MainWindow.cpp" line="20901"/>
+        <location filename="../src/MainWindow.cpp" line="20944"/>
         <source>Select a home snapshot row first.</source>
         <translation>Önce bir ev snapshot sırasını seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20909"/>
+        <location filename="../src/MainWindow.cpp" line="20910"/>
         <source>Validate a /home rollback plan, swap the /home subvolume to the selected home snapshot, and stage it for the next reboot. The boot stack and the root are never touched.</source>
         <translation>/home rollback planına uygun olarak, /home subvolume&apos;i seçilmiş ev snapshot&apos;ına yükleyin ve bir sonraki yeniden başlatma için hazırlayın. Bot ve kök asla dokunmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20910"/>
+        <location filename="../src/MainWindow.cpp" line="20911"/>
         <source>Validate a /home rollback plan and swap the repair target&apos;s /home subvolume to the selected home snapshot. The boot stack and the root are never touched.</source>
         <translation>Bir /home rollback planı uygulayın ve onarım hedefinin /home subvolume&apos;i seçilen ev snapshot&apos;ına yükleyin. Bot ve kök asla dokunmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20939"/>
+        <location filename="../src/MainWindow.cpp" line="20940"/>
         <source>Inspect the selected home snapshot read-only.</source>
         <translation>Seçilmiş ev snapshot&apos;ı okumak sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20942"/>
+        <location filename="../src/MainWindow.cpp" line="20943"/>
         <source>Home rollback backups are recovery artifacts; use Roll Back to restore one, never Inspect.</source>
         <translation>Home rollback yedeklemeleri kurtarma eserlerdir; Roll Back&apos;ı bir tane geri yüklemek için kullanın, asla Inspect.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20961"/>
+        <location filename="../src/MainWindow.cpp" line="20962"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host /home after the confirmation prompt.</source>
         <translation>Onay isteminden sonra çalışan ana bilgisayarın /home dizininde tek bir &apos;Boot Bitch manuel ana dizin anlık görüntüsü&apos; (single türü) oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20962"/>
+        <location filename="../src/MainWindow.cpp" line="20963"/>
         <source>Create one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target /home after the confirmation prompt.</source>
         <translation>Onay isteminden sonra onarım hedefinin /home dizininde tek bir &apos;Boot Bitch manuel ana dizin anlık görüntüsü&apos; (single türü) oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21011"/>
+        <location filename="../src/MainWindow.cpp" line="21012"/>
         <source>Select one or more home snapshots first.</source>
         <translation>İlk önce bir veya daha fazla ev anlık seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21020"/>
+        <location filename="../src/MainWindow.cpp" line="21021"/>
         <source>Delete %1 home snapshot(s)…</source>
         <translation>%1 ev Snapshot sil…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21196"/>
+        <location filename="../src/MainWindow.cpp" line="21197"/>
         <source>The queued Btrfs snapshot load was resolved without a new request: %1</source>
         <translation>Kuyruktaki btrfs anlık görüntü yüklemesi yeni bir istek olmadan çözüldü: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21243"/>
+        <location filename="../src/MainWindow.cpp" line="21244"/>
         <source>no repair scope is committed, so there is no snapshot inventory to load.</source>
         <translation>Hiçbir onarım kapsamı işlemez, bu yüzden yük için anlık envanter yoktur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21258"/>
+        <location filename="../src/MainWindow.cpp" line="21259"/>
         <source>the snapshot inventory for this scope is already loaded.</source>
         <translation>Bu bağlamdaki anlık envanter zaten yüklenir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21266"/>
+        <location filename="../src/MainWindow.cpp" line="21267"/>
         <source>a snapshot inventory request for this scope is already in flight.</source>
         <translation>bu kapsam için bir anlık görüntü envanter isteği zaten devam ediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21349"/>
+        <location filename="../src/MainWindow.cpp" line="21350"/>
         <source>The deferred Btrfs snapshot load was not dispatched because the scope is not ready: %1.</source>
         <translation>btrfs anlık yükü yayınlanmadı çünkü kapsamı hazır değil: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21379"/>
+        <location filename="../src/MainWindow.cpp" line="21380"/>
         <source>Btrfs snapshot inventory is not applicable for the running host: the root filesystem is %1, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs snapshot envanteri çalışan host için geçerli değildir: kök dosya sistemi %1 değil btrfs. Hiçbir anlık yüklendi ve hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21380"/>
+        <location filename="../src/MainWindow.cpp" line="21381"/>
         <source>Btrfs snapshot inventory is not applicable for %1: the selected target filesystem is %2, not Btrfs. No snapshots were loaded and nothing was changed.</source>
         <translation>btrfs anlık envanter %1 için geçerli değildir: seçilen hedef dosya sistemi %2 değil btrfs. Hiçbir anlık yüklendi ve hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21447"/>
+        <location filename="../src/MainWindow.cpp" line="21448"/>
         <source>Loading Btrfs snapshots — queued behind the running operation</source>
         <translation>Yükleniyor btrfs snapshots – koşu operasyonunun arkasında kuyruk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21490"/>
+        <location filename="../src/MainWindow.cpp" line="21491"/>
         <source>Loading running-host Btrfs snapshots read-only for %1 (%2).</source>
         <translation>Yükleniyor-host btrfs anlıkları sadece %1 için okunur (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21492"/>
+        <location filename="../src/MainWindow.cpp" line="21493"/>
         <source>Loading Btrfs snapshots read-only for %1 (%2).</source>
         <translation>btrfs anlıkları sadece %1 için okunur (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21529"/>
+        <location filename="../src/MainWindow.cpp" line="21530"/>
         <source>Discarded the Btrfs snapshot inventory for %1 (%2) because the active scope changed while the request was running.</source>
         <translation>%1 (%2 için btrfs snapshot envanterini sildi çünkü aktif kapsamı değişti, istek tükendiğinde.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21551"/>
+        <location filename="../src/MainWindow.cpp" line="21552"/>
         <source>the completed snapshot inventory request for this scope already covers it.</source>
         <translation>Bu bağlamda tamamlanmış anlık envanter isteği zaten onu kapsar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21583"/>
+        <location filename="../src/MainWindow.cpp" line="21584"/>
         <source>Btrfs snapshot inventory failed.</source>
         <translation>btrfs anlık envanter başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21748"/>
+        <location filename="../src/MainWindow.cpp" line="21749"/>
         <source>Loaded %1 running-host Btrfs snapshot(s) read-only.</source>
         <translation>Loaded %1 running-host btrfs snapshot(s) salt okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21749"/>
+        <location filename="../src/MainWindow.cpp" line="21750"/>
         <source>Loaded %1 Btrfs snapshot(s) read-only for the selected repair target.</source>
         <translation>Tamamlanmış %1 btrfs snapshot(s) sadece seçilmiş onarım hedefi için okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22078"/>
+        <location filename="../src/MainWindow.cpp" line="22079"/>
         <source>Snapshot ID %1 · %2</source>
         <translation>Anlık görüntü kimliği %1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22389"/>
+        <location filename="../src/MainWindow.cpp" line="22390"/>
         <source>Inspecting running-host Btrfs snapshot %1 read-only.</source>
         <translation>Inspecting running-host btrfs snapshot %1 sadece okudu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22392"/>
+        <location filename="../src/MainWindow.cpp" line="22393"/>
         <source>Inspecting Btrfs snapshot %1 read-only.</source>
         <translation>btrfs snapshot %1 okuma-sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22417"/>
+        <location filename="../src/MainWindow.cpp" line="22418"/>
         <source>Snapshot %1 read-only inspection completed.</source>
         <translation>Snapshot %1 sadece denetim tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22418"/>
+        <location filename="../src/MainWindow.cpp" line="22419"/>
         <source>Snapshot %1 read-only inspection failed.</source>
         <translation>Snapshot %1 okuma-sadece denetim başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22907"/>
+        <location filename="../src/MainWindow.cpp" line="22908"/>
         <source>Preparing read-only transactional rollback plan for Btrfs snapshot %1.</source>
         <translation>btrfs snapshot %1 için sadece işlemsel gerileme planı hazırlamak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22921"/>
+        <location filename="../src/MainWindow.cpp" line="22922"/>
         <source>Snapshot %1 rollback preflight failed; no target data was changed.</source>
         <translation>Snapshot %1 rollback preflight başarısız oldu; hedef veriler değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22930"/>
+        <location filename="../src/MainWindow.cpp" line="22931"/>
         <source>Starting transactional Btrfs rollback to snapshot %1 on committed target %2.</source>
         <translation>İşlemsel btrfs, %1&apos;i taahhüt edilen hedef %2&apos;e geri döndürür.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23106"/>
+        <location filename="../src/MainWindow.cpp" line="23107"/>
         <source>snapshot %1 rollback did not complete; cached diagnostics and snapshots were invalidated. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>%1 rollback tamamlanmadı; önbellekli tanı ve anlıklar geçersizydi. Yeniden teşhisler ve bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
@@ -9343,291 +9348,291 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Home geri almayı istediğiniz zaman Snapshots sekmesinden iptal edin (İptal).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23433"/>
-        <location filename="../src/MainWindow.cpp" line="23442"/>
+        <location filename="../src/MainWindow.cpp" line="23434"/>
+        <location filename="../src/MainWindow.cpp" line="23443"/>
         <source>Snapshot rollback is unavailable for the selected target.</source>
         <translation>Snapshot rollback, seçilmiş hedef için kullanılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23436"/>
-        <location filename="../src/MainWindow.cpp" line="23589"/>
+        <location filename="../src/MainWindow.cpp" line="23437"/>
+        <location filename="../src/MainWindow.cpp" line="23590"/>
         <source>Snapshot rollback has unknown capability evidence.</source>
         <translation>Snapshot rollback bilinmeyen kapasite kanıtına sahiptir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23443"/>
-        <location filename="../src/MainWindow.cpp" line="23598"/>
-        <location filename="../src/MainWindow.cpp" line="23687"/>
-        <location filename="../src/MainWindow.cpp" line="23804"/>
+        <location filename="../src/MainWindow.cpp" line="23444"/>
+        <location filename="../src/MainWindow.cpp" line="23599"/>
+        <location filename="../src/MainWindow.cpp" line="23688"/>
+        <location filename="../src/MainWindow.cpp" line="23805"/>
         <source>Run read-only diagnostics for the selected target first.</source>
         <translation>Seçilmiş hedef için sadece tanıları ilk olarak çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23446"/>
+        <location filename="../src/MainWindow.cpp" line="23447"/>
         <source>Snapshot rollback is available for the selected target.</source>
         <translation>Snapshot rollback, seçilmiş hedef için mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23154"/>
-        <location filename="../src/MainWindow.cpp" line="24019"/>
+        <location filename="../src/MainWindow.cpp" line="23155"/>
+        <location filename="../src/MainWindow.cpp" line="24020"/>
         <source>Running-host rollback cancelled at the replacement warning; the previously staged rollback remains in effect.</source>
         <translation>Run-host rollback yedek uyarıda iptal edildi; daha önce hazırlanan rollback etkide kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24046"/>
+        <location filename="../src/MainWindow.cpp" line="24047"/>
         <source>Preparing read-only running-host rollback plan for snapshot %1.</source>
         <translation>Fotoğraf %1 için okuma-sadece koşu-host rollback planı hazırlamak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24060"/>
+        <location filename="../src/MainWindow.cpp" line="24061"/>
         <source>Running-host snapshot %1 rollback preflight failed; no host data was changed.</source>
         <translation>Run-host snapshot %1 rollback preflight başarısız oldu; host olmayan veriler değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24069"/>
+        <location filename="../src/MainWindow.cpp" line="24070"/>
         <source>Starting running-host Btrfs rollback to snapshot %1 on %2.</source>
         <translation>%2&apos;te snapshot %1&apos;i indirmek için run-host btrfs rollback başlatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24242"/>
+        <location filename="../src/MainWindow.cpp" line="24243"/>
         <source>running-host snapshot %1 rollback did not complete; cached host diagnostics and snapshots were invalidated. Review the operation output before the next repair or reboot.</source>
         <translation>run-host snapshot %1 rollback tamamlanmadı; önbellek host tanı ve anlıklar geçersizydi. Bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25552"/>
-        <location filename="../src/MainWindow.cpp" line="25579"/>
+        <location filename="../src/MainWindow.cpp" line="25553"/>
+        <location filename="../src/MainWindow.cpp" line="25580"/>
         <source>Previous running-host rollback took effect at boot %1; the reboot reminder was cleared.</source>
         <translation>Önceki koşu-host rollback, %1&apos;i önyükleme etkisi aldı; yeniden yapılan hatırlatma temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25983"/>
+        <location filename="../src/MainWindow.cpp" line="25984"/>
         <source>Snapshot rollback staged — the repair target will start snapshot %1 at its next boot (the previous root is kept as an undo point).</source>
         <translation>Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında Snapshot %1&apos;ı başlatacak (önceki root bir geri alma noktası olarak korunur).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26132"/>
+        <location filename="../src/MainWindow.cpp" line="26133"/>
         <source>Running-host reboot cancelled at the second confirmation; the staged rollback remains in effect.</source>
         <translation>Run-host yeniden yapılanması ikinci onayda iptal edildi; hazırlanan rollback etkisi altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26164"/>
+        <location filename="../src/MainWindow.cpp" line="26165"/>
         <source>Running-host reboot scheduled by the privileged helper.</source>
         <translation>ayrıcalıklı yardımcı tarafından planlanan Run-host yeniden.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26169"/>
+        <location filename="../src/MainWindow.cpp" line="26170"/>
         <source>Running-host reboot was not scheduled; the staged rollback and its reminder remain in effect.</source>
         <translation>Run-host yeniden başlatma planlanmadı; hazırlıkli rollback ve onun hatırlatıcısı etki içinde kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26966"/>
-        <location filename="../src/MainWindow.cpp" line="27044"/>
-        <location filename="../src/MainWindow.cpp" line="27492"/>
+        <location filename="../src/MainWindow.cpp" line="26967"/>
+        <location filename="../src/MainWindow.cpp" line="27045"/>
+        <location filename="../src/MainWindow.cpp" line="27493"/>
         <source>Select the repair drive in Systems before choosing a source folder inside it.</source>
         <translation>İçinde bir kaynak klasörü seçmeden önce sistemlerdeki onarım sürüşünü seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27008"/>
-        <location filename="../src/MainWindow.cpp" line="27636"/>
+        <location filename="../src/MainWindow.cpp" line="27009"/>
+        <location filename="../src/MainWindow.cpp" line="27637"/>
         <source>A diagnostic run is still in progress for this scope; file copy unlocks automatically when the run completes.</source>
         <translation>Tanık bir koşu hala bu kapsamın ilerlemesindedir; dosya kopyası, çalıştırın tamamlandığında otomatik olarak açılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27098"/>
+        <location filename="../src/MainWindow.cpp" line="27099"/>
         <source>Staged Repair → Host destination: %1. No copy occurred.</source>
         <translation>Hazırlanan Onarım → Host hedefi: %1. Kopya gerçekleşmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27198"/>
+        <location filename="../src/MainWindow.cpp" line="27199"/>
         <source>Staged Host → Repair destination: %1. No copy occurred.</source>
         <translation>Hazırlanan Host → Onarım hedefi: %1. Kopya gerçekleşmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27537"/>
+        <location filename="../src/MainWindow.cpp" line="27538"/>
         <source>Added repaired-system file path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Onarım → Host yönlendirme listesine eklenmiş onarım sistemi dosya yolu: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27553"/>
+        <location filename="../src/MainWindow.cpp" line="27554"/>
         <source>Added %1 host file(s) to the Host → Repair staging list. No copy occurred.</source>
         <translation>%1 host dosyası (s) Host → Tamir yönlendirme listesine eklendi. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27504"/>
-        <location filename="../src/MainWindow.cpp" line="27587"/>
+        <location filename="../src/MainWindow.cpp" line="27505"/>
+        <location filename="../src/MainWindow.cpp" line="27588"/>
         <source>Added repaired-system folder path to the Repair → Host staging list: %1. No copy occurred.</source>
         <translation>Tamir Glo3X Host yönlendirme listesine onarım yöntemi eklendi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27600"/>
+        <location filename="../src/MainWindow.cpp" line="27601"/>
         <source>Added host folder to the Host → Repair staging list: %1. No copy occurred.</source>
         <translation>Host Glo3X&apos;e host yapan klasörü ekledi: %1. Hiçbir kopya gerçekleşmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28021"/>
+        <location filename="../src/MainWindow.cpp" line="28022"/>
         <source>[running…]</source>
         <translation>[eski…]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28037"/>
+        <location filename="../src/MainWindow.cpp" line="28038"/>
         <source>[exit 0]</source>
         <translation>[exit 0]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28059"/>
+        <location filename="../src/MainWindow.cpp" line="28060"/>
         <source>[command failed]</source>
         <translation>[command başarısız oldu]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28063"/>
+        <location filename="../src/MainWindow.cpp" line="28064"/>
         <source>(no command output)</source>
         <translation>(Hayır komut çıkışı)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28068"/>
+        <location filename="../src/MainWindow.cpp" line="28069"/>
         <source>%1 output</source>
         <translation>%1 çıktı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28078"/>
+        <location filename="../src/MainWindow.cpp" line="28079"/>
         <source>%1 command completed: %2</source>
         <translation>%1 komut tamamlandı: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28082"/>
+        <location filename="../src/MainWindow.cpp" line="28083"/>
         <source>%1 command failed: %2</source>
         <translation>%1 komut başarısız oldu: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28120"/>
+        <location filename="../src/MainWindow.cpp" line="28121"/>
         <source>%1 repository metadata change accepted for %2; retrying once with Acquire::AllowReleaseInfoChange=true: %3</source>
         <translation>%1 repository metadata değişikliği %2 için kabul edildi; Acquire ile bir kez yeniden deneme:AllowReleaseInfo= true: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28125"/>
+        <location filename="../src/MainWindow.cpp" line="28126"/>
         <source>%1 repository metadata change for %2 was not accepted; the original failure stands.</source>
         <translation>%1 repository %2 için metadata değişikliği kabul edilmedi; orijinal başarısızlık duruyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28156"/>
+        <location filename="../src/MainWindow.cpp" line="28157"/>
         <source>Host shell command made no diagnostic-relevant filesystem change; cached host diagnostics remain usable.</source>
         <translation>Host Shell komutu tanıyanamaz dosya sistemi değişikliği yapmadı; önbellek host tanıları kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28157"/>
+        <location filename="../src/MainWindow.cpp" line="28158"/>
         <source>Chroot shell command made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Chroot Shell komutu tanınamayan dosya sistemi değişikliği yapmadı; önbellekli tanılar kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28173"/>
+        <location filename="../src/MainWindow.cpp" line="28174"/>
         <source>Host shell command was cancelled after it reported a filesystem change; the affected cached host diagnostic sections were invalidated by the cancel path.</source>
         <translation>Host Shell komutu bir dosya sistemi değişikliği rapor edildikten sonra iptal edildi; etkilenen önbellek host tanı bölümleri iptal yolu tarafından geçersiz kılındı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28174"/>
+        <location filename="../src/MainWindow.cpp" line="28175"/>
         <source>Chroot shell command was cancelled after it reported a filesystem change; the affected cached diagnostic sections were invalidated by the cancel path.</source>
         <translation>Chroot Shell komut bir dosya sistemi değişikliği rapor edildikten sonra iptal edildi; etkilenen önbellek tanı bölümleri iptal yolu tarafından geçersiz kılındı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28176"/>
+        <location filename="../src/MainWindow.cpp" line="28177"/>
         <source>Host shell command was cancelled before it reported a filesystem change; cached host diagnostics remain valid.</source>
         <translation>Host Shell komutu bir dosya sistemi değişikliği rapor etmeden önce iptal edildi; önbellek host tanılar geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28177"/>
+        <location filename="../src/MainWindow.cpp" line="28178"/>
         <source>Chroot shell command was cancelled before it reported a filesystem change; cached diagnostics remain valid.</source>
         <translation>Chroot Shell komutu bir dosya sistemi değişikliği rapor etmeden önce iptal edildi; önbellekli tanı geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28230"/>
+        <location filename="../src/MainWindow.cpp" line="28231"/>
         <source>Starting File Copy preview (%1).</source>
         <translation>File Copy (%1) başlat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28304"/>
+        <location filename="../src/MainWindow.cpp" line="28305"/>
         <source>Starting verified File Copy (%1) to %2.</source>
         <translation>Doğrulanmış File Copy (%1) %2&apos;e başlayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28375"/>
+        <location filename="../src/MainWindow.cpp" line="28376"/>
         <source>Run running-host diagnostics in Host Maintenance to populate this table.</source>
         <translation>Bu masayı populate etmek için Host Bakım&apos;da koşu-host tanıları çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28379"/>
+        <location filename="../src/MainWindow.cpp" line="28380"/>
         <source>No cached diagnostics belong to the selected target. Run target diagnostics first.</source>
         <translation>Önbellekli tanılar seçilen hedefe ait değildir. İlk önce hedef teşhisleri çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28386"/>
+        <location filename="../src/MainWindow.cpp" line="28387"/>
         <source>Run read-only target diagnostics to populate this table.</source>
         <translation>Bu tabloyu populate etmek için sadece hedef tanıları çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28407"/>
+        <location filename="../src/MainWindow.cpp" line="28408"/>
         <source>No capability evidence cached</source>
         <translation>Hiçbir yetenek kanıtı önbelleksiz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28581"/>
+        <location filename="../src/MainWindow.cpp" line="28582"/>
         <source>Host capability evidence refreshed from the cached running-host diagnostics.</source>
         <translation>Host yeteneği önbellek koşu-host tanılarından yenilendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32689"/>
+        <location filename="../src/MainWindow.cpp" line="32690"/>
         <source>Package &apos;%1&apos; was already installed on the running host; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Paket ‘%1 zaten koşu hostunda kuruldu; paket değişiklikleri yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32690"/>
+        <location filename="../src/MainWindow.cpp" line="32691"/>
         <source>Package &apos;%1&apos; was already installed in the repair target; no package changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>Paket ‘%1 zaten onarım hedefinde kuruldu; paket değişiklikleri yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28614"/>
-        <location filename="../src/MainWindow.cpp" line="28689"/>
-        <location filename="../src/MainWindow.cpp" line="29064"/>
+        <location filename="../src/MainWindow.cpp" line="28615"/>
+        <location filename="../src/MainWindow.cpp" line="28690"/>
+        <location filename="../src/MainWindow.cpp" line="29065"/>
         <source>Install</source>
         <translation>Yükle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29101"/>
+        <location filename="../src/MainWindow.cpp" line="29102"/>
         <source>Install %1 into the selected repair target.</source>
         <translation>%1&apos;i seçilen onarım hedefine yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28608"/>
-        <location filename="../src/MainWindow.cpp" line="28808"/>
-        <location filename="../src/MainWindow.cpp" line="28959"/>
+        <location filename="../src/MainWindow.cpp" line="28609"/>
+        <location filename="../src/MainWindow.cpp" line="28809"/>
+        <location filename="../src/MainWindow.cpp" line="28960"/>
         <source>Repair target required</source>
         <translation>Gerekli onarım hedefi gerekli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28612"/>
+        <location filename="../src/MainWindow.cpp" line="28613"/>
         <source>Install into repair target</source>
         <translation>onarım hedefine yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28613"/>
+        <location filename="../src/MainWindow.cpp" line="28614"/>
         <source>Install the package &apos;%1&apos; into the selected repair target through the guarded package backend? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>Paket &quot;%1&quot;i koruyucu paket arka uç yoluyla seçilmiş onarım hedefine yükleyin mi? Bu, onarım hedefini değiştirir ve önbellek tanıları geçersiz kılar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28618"/>
-        <location filename="../src/MainWindow.cpp" line="28693"/>
+        <location filename="../src/MainWindow.cpp" line="28619"/>
+        <location filename="../src/MainWindow.cpp" line="28694"/>
         <source>Install %1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28629"/>
+        <location filename="../src/MainWindow.cpp" line="28630"/>
         <source>Install %1 into the repair target</source>
         <translation>%1&apos;i onarım hedefine yükleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28646"/>
-        <location filename="../src/MainWindow.cpp" line="28659"/>
-        <location filename="../src/MainWindow.cpp" line="28721"/>
-        <location filename="../src/MainWindow.cpp" line="28734"/>
+        <location filename="../src/MainWindow.cpp" line="28647"/>
+        <location filename="../src/MainWindow.cpp" line="28660"/>
+        <location filename="../src/MainWindow.cpp" line="28722"/>
+        <location filename="../src/MainWindow.cpp" line="28735"/>
         <source>Install output
 Package: %1
 %2</source>
@@ -9636,218 +9641,218 @@ Paket: %1
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28648"/>
-        <location filename="../src/MainWindow.cpp" line="28723"/>
+        <location filename="../src/MainWindow.cpp" line="28649"/>
+        <location filename="../src/MainWindow.cpp" line="28724"/>
         <source>Install failed</source>
         <translation>Yükleme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28648"/>
-        <location filename="../src/MainWindow.cpp" line="28723"/>
+        <location filename="../src/MainWindow.cpp" line="28649"/>
+        <location filename="../src/MainWindow.cpp" line="28724"/>
         <source>The guarded package install failed. Review the captured helper output in Logs.</source>
         <translation>Korumalı paket yükleme başarısız oldu. Logs&apos;te yakalanan yardımcı çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29632"/>
+        <location filename="../src/MainWindow.cpp" line="29633"/>
         <source>Running Host diagnostics</source>
         <translation>Koşu Host tanıları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29633"/>
+        <location filename="../src/MainWindow.cpp" line="29634"/>
         <source>Running Host diagnostic</source>
         <translation>Koşu Host tanı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29636"/>
+        <location filename="../src/MainWindow.cpp" line="29637"/>
         <source>Running Target diagnostics</source>
         <translation>Koşu Hedef tanıları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29637"/>
+        <location filename="../src/MainWindow.cpp" line="29638"/>
         <source>Running Target diagnostic</source>
         <translation>Koşu Hedef tanı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30791"/>
-        <location filename="../src/MainWindow.cpp" line="30814"/>
+        <location filename="../src/MainWindow.cpp" line="30792"/>
         <location filename="../src/MainWindow.cpp" line="30815"/>
-        <location filename="../src/MainWindow.cpp" line="39567"/>
-        <location filename="../src/MainWindow.cpp" line="39569"/>
-        <location filename="../src/MainWindow.cpp" line="41000"/>
-        <location filename="../src/MainWindow.cpp" line="41003"/>
-        <location filename="../src/MainWindow.cpp" line="41664"/>
-        <location filename="../src/MainWindow.cpp" line="41677"/>
-        <location filename="../src/MainWindow.cpp" line="43476"/>
-        <location filename="../src/MainWindow.cpp" line="43478"/>
-        <location filename="../src/MainWindow.cpp" line="43507"/>
-        <location filename="../src/MainWindow.cpp" line="43509"/>
-        <location filename="../src/MainWindow.cpp" line="43530"/>
-        <location filename="../src/MainWindow.cpp" line="43532"/>
-        <location filename="../src/MainWindow.cpp" line="43557"/>
-        <location filename="../src/MainWindow.cpp" line="43559"/>
-        <location filename="../src/MainWindow.cpp" line="43589"/>
-        <location filename="../src/MainWindow.cpp" line="43591"/>
+        <location filename="../src/MainWindow.cpp" line="30816"/>
+        <location filename="../src/MainWindow.cpp" line="39568"/>
+        <location filename="../src/MainWindow.cpp" line="39570"/>
+        <location filename="../src/MainWindow.cpp" line="41001"/>
+        <location filename="../src/MainWindow.cpp" line="41004"/>
+        <location filename="../src/MainWindow.cpp" line="41665"/>
+        <location filename="../src/MainWindow.cpp" line="41678"/>
+        <location filename="../src/MainWindow.cpp" line="43477"/>
+        <location filename="../src/MainWindow.cpp" line="43479"/>
+        <location filename="../src/MainWindow.cpp" line="43508"/>
+        <location filename="../src/MainWindow.cpp" line="43510"/>
+        <location filename="../src/MainWindow.cpp" line="43531"/>
+        <location filename="../src/MainWindow.cpp" line="43533"/>
+        <location filename="../src/MainWindow.cpp" line="43558"/>
+        <location filename="../src/MainWindow.cpp" line="43560"/>
+        <location filename="../src/MainWindow.cpp" line="43590"/>
+        <location filename="../src/MainWindow.cpp" line="43592"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30896"/>
+        <location filename="../src/MainWindow.cpp" line="30897"/>
         <source>Missing module-build system (%1): install the %2 package from the Boot capabilities table.</source>
         <translation>Eksik modül-build sistemi (%1): Ultra yetenekleri masasında %2 paketi yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30927"/>
+        <location filename="../src/MainWindow.cpp" line="30928"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
         <translation>Eksik çekirdek ağacı inşa eder: Bu çekirdek için eşleşen %1 paketi yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30937"/>
+        <location filename="../src/MainWindow.cpp" line="30938"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
         <translation>Eksik %1: %2 paketi Boot yetenekleri masasından yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34704"/>
+        <location filename="../src/MainWindow.cpp" line="34705"/>
         <source>Clear the action register and cached diagnostics?</source>
         <translation>Eylem kaydı ve önbellek tanıları temizleyin mi?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34705"/>
+        <location filename="../src/MainWindow.cpp" line="34706"/>
         <source>Cached diagnostics will also be cleared, and repair tools will be disabled until diagnostics are regenerated.</source>
         <translation>Rehberli tanılar da temizlenecek ve tamir araçları tanınıncaya kadar devre dışı bırakılacaktır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34730"/>
+        <location filename="../src/MainWindow.cpp" line="34731"/>
         <source>Cached diagnostics cleared; repair tools are disabled until diagnostics are regenerated.</source>
         <translation>Rehberli tanılar temizlenir; teşhisler yeniden oluşturulıncaya kadar onarım araçları devre dışı bırakılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35091"/>
+        <location filename="../src/MainWindow.cpp" line="35092"/>
         <source>Rebuild akmods modules</source>
         <translation>Rebuild akmods modülleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35103"/>
+        <location filename="../src/MainWindow.cpp" line="35104"/>
         <source>Rebuild akmods</source>
         <translation>Rebuild akmods</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35106"/>
+        <location filename="../src/MainWindow.cpp" line="35107"/>
         <source>Rebuild AKMS</source>
         <translation>Yeniden inşa AKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38933"/>
-        <location filename="../src/MainWindow.cpp" line="38935"/>
-        <location filename="../src/MainWindow.cpp" line="38940"/>
-        <location filename="../src/MainWindow.cpp" line="38942"/>
-        <location filename="../src/MainWindow.cpp" line="41439"/>
-        <location filename="../src/MainWindow.cpp" line="41449"/>
-        <location filename="../src/MainWindow.cpp" line="41461"/>
-        <location filename="../src/MainWindow.cpp" line="41571"/>
-        <location filename="../src/MainWindow.cpp" line="41580"/>
+        <location filename="../src/MainWindow.cpp" line="38934"/>
+        <location filename="../src/MainWindow.cpp" line="38936"/>
+        <location filename="../src/MainWindow.cpp" line="38941"/>
+        <location filename="../src/MainWindow.cpp" line="38943"/>
+        <location filename="../src/MainWindow.cpp" line="41440"/>
+        <location filename="../src/MainWindow.cpp" line="41450"/>
+        <location filename="../src/MainWindow.cpp" line="41462"/>
+        <location filename="../src/MainWindow.cpp" line="41572"/>
+        <location filename="../src/MainWindow.cpp" line="41581"/>
         <source>Interactive tool — run individually</source>
         <translation>Etkileşimli araç - bireysel olarak çalıştırın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39120"/>
+        <location filename="../src/MainWindow.cpp" line="39121"/>
         <source>Running kernel: %1.</source>
         <translation>Çevrim çekirdeği: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39123"/>
+        <location filename="../src/MainWindow.cpp" line="39124"/>
         <source>Newest installed kernel: %1.</source>
         <translation>Yeni en yüklü çekirdek: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39139"/>
+        <location filename="../src/MainWindow.cpp" line="39140"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
         <translation>Repository son çekirdek: %1 (en yeni oluşturulan en yeniden daha yeni).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39143"/>
+        <location filename="../src/MainWindow.cpp" line="39144"/>
         <source>No superseded (older) kernels are installed.</source>
         <translation>Süper (eski) çekirdekler yüklü değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39145"/>
+        <location filename="../src/MainWindow.cpp" line="39146"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
         <translation>Süpersed çekirdek (s) kaldırılması için mevcut: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39158"/>
+        <location filename="../src/MainWindow.cpp" line="39159"/>
         <source>Approximately %1 MB would be restored.</source>
         <translation>%1 MB restore edilecekti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39178"/>
+        <location filename="../src/MainWindow.cpp" line="39179"/>
         <source>Missing headers (latest kernel has no matching headers): %1.</source>
         <translation>Eksik Başlıklar (latest çekirdeği eşleşen başlıklara sahiptir): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39186"/>
+        <location filename="../src/MainWindow.cpp" line="39187"/>
         <source>Orphaned kernel components (no owning package): %1.</source>
         <translation>Yetmiş çekirdek bileşenleri (kendi paketi yok): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39190"/>
+        <location filename="../src/MainWindow.cpp" line="39191"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
         <translation>Yetmiş çekirdek desteği (kernel gitti): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39194"/>
+        <location filename="../src/MainWindow.cpp" line="39195"/>
         <source>Incomplete kernels (installed package without its on-disk files): %1.</source>
         <translation>Tamamlanmış çekirdekler (On-disk dosyaları olmadan paket kurdu): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39516"/>
+        <location filename="../src/MainWindow.cpp" line="39517"/>
         <source>Remove oldest/superseded kernel(s)</source>
         <translation>En eski / süpersedilmiş çekirdeği (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39520"/>
+        <location filename="../src/MainWindow.cpp" line="39521"/>
         <source>Remove newest kernel</source>
         <translation>En yeni çekirdeği kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39524"/>
-        <location filename="../src/MainWindow.cpp" line="40186"/>
-        <location filename="../src/MainWindow.cpp" line="40250"/>
+        <location filename="../src/MainWindow.cpp" line="39525"/>
+        <location filename="../src/MainWindow.cpp" line="40187"/>
+        <location filename="../src/MainWindow.cpp" line="40251"/>
         <source>Remove orphaned headers</source>
         <translation>Ölmüş başlıklar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39528"/>
-        <location filename="../src/MainWindow.cpp" line="40251"/>
+        <location filename="../src/MainWindow.cpp" line="39529"/>
+        <location filename="../src/MainWindow.cpp" line="40252"/>
         <source>Remove orphaned kernel components</source>
         <translation>Evlatlı çekirdek bileşenlerini Kaldırın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39536"/>
+        <location filename="../src/MainWindow.cpp" line="39537"/>
         <source>Install missing headers</source>
         <translation>Kayıp başlıkları yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39540"/>
+        <location filename="../src/MainWindow.cpp" line="39541"/>
         <source>Reinstall/complete a kernel</source>
         <translation>Yeniden yükleme / tamamen bir çekirdek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39544"/>
+        <location filename="../src/MainWindow.cpp" line="39545"/>
         <source>Install repository-latest kernel</source>
         <translation>Download repository-latest çekirdeği</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39567"/>
+        <location filename="../src/MainWindow.cpp" line="39568"/>
         <source>Kernel repair refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Elektrif onarımı reddetti: İlk önce %1 tanısını çalıştırın (gözlü çekirdek kanıtı yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39569"/>
+        <location filename="../src/MainWindow.cpp" line="39570"/>
         <source>Kernel repair unavailable</source>
         <translation>Zor onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39569"/>
+        <location filename="../src/MainWindow.cpp" line="39570"/>
         <source>Run the %1 diagnostic before starting kernel repair.</source>
         <translation>Tıbbi onarım başlamadan önce %1 tanısını çalıştırın.</translation>
     </message>
@@ -9874,57 +9879,57 @@ Eylemler:
 Çekirdek yükseltme zincirini tutmak, meta paket zincirini sabitler; böylece bir sonraki dağıtım yükseltmesi bozan bir çekirdeği içeri çekemez. Her eylem, korumalı yardımcı üzerinden onayla çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40180"/>
+        <location filename="../src/MainWindow.cpp" line="40181"/>
         <source>Hold kernel upgrades</source>
         <translation>Çekirdek yükseltmelerini tut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40181"/>
+        <location filename="../src/MainWindow.cpp" line="40182"/>
         <source>Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release.</source>
         <translation>Çekirdek meta paket yükseltme zincirini tutun; böylece bir sonraki dağıtım yükseltmesi sistemi bozan bir çekirdeği çekemez. Geri alınabilir; Boot Bitch her çekirdek tanılamasında yeniden kontrol eder ve serbest bırakmayı sunar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40183"/>
+        <location filename="../src/MainWindow.cpp" line="40184"/>
         <source>Release holds</source>
         <translation>Tutmaları serbest bırak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40184"/>
+        <location filename="../src/MainWindow.cpp" line="40185"/>
         <source>Release the selective kernel holds (apt-mark unhold, dnf5 versionlock delete or pacman IgnorePkg) so the next upgrade can move the kernel again.</source>
         <translation>Seçici çekirdek tutmalarını serbest bırakın (apt-mark unhold, dnf5 versionlock delete veya pacman IgnorePkg); böylece bir sonraki yükseltme çekirdeği yeniden güncelleyebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40187"/>
+        <location filename="../src/MainWindow.cpp" line="40188"/>
         <source>Remove the orphaned header packages and residue — headers installed without a matching kernel.</source>
         <translation>Yetim başlık paketlerini ve kalıntılarını kaldırın — eşleşen çekirdeği olmadan kurulmuş başlıklar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40189"/>
+        <location filename="../src/MainWindow.cpp" line="40190"/>
         <source>Remove kernel residue</source>
         <translation>Çekirdek kalıntılarını kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40190"/>
+        <location filename="../src/MainWindow.cpp" line="40191"/>
         <source>Remove the orphaned kernel components — files whose owning packages are already gone.</source>
         <translation>Yetim çekirdek bileşenlerini kaldırın — sahip paketleri zaten yok olmuş dosyalar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40192"/>
+        <location filename="../src/MainWindow.cpp" line="40193"/>
         <source>Remove build residue</source>
         <translation>Derleme kalıntılarını kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40193"/>
+        <location filename="../src/MainWindow.cpp" line="40194"/>
         <source>Remove the orphaned kernel build-support residue — headers and sources without a matching kernel.</source>
         <translation>Yetim çekirdek derleme desteği kalıntılarını kaldırın — eşleşen çekirdeği olmayan başlıklar ve kaynaklar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40203"/>
+        <location filename="../src/MainWindow.cpp" line="40204"/>
         <source>Install the prior compatible repository kernel for the selected kernel and boot it next.</source>
         <translation>Seçili çekirdek için depodaki uyumlu önceki çekirdeği kurun ve bir sonraki başlatmada ondan önyükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40205"/>
+        <location filename="../src/MainWindow.cpp" line="40206"/>
         <source>Boot into it</source>
         <translation>Ondan önyükle</translation>
     </message>
@@ -9933,42 +9938,42 @@ Eylemler:
         <translation type="vanished">Sonraki önyükleme varsayılanını bu kurulu daha eski çekirdeğe geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40209"/>
+        <location filename="../src/MainWindow.cpp" line="40210"/>
         <source>Selectively hold this kernel&apos;s package set so the next upgrade keeps it pinned; reversible via Release kernel hold.</source>
         <translation>Sonraki yükseltmenin onu sabitli tutması için bu çekirdeğin paket kümesini seçici olarak tutun; &quot;Çekirdek tutmasını serbest bırak&quot; ile geri alınabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40212"/>
+        <location filename="../src/MainWindow.cpp" line="40213"/>
         <source>Release the selective hold on this kernel&apos;s package set; the next upgrade can move it again.</source>
         <translation>Bu çekirdeğin paket kümesindeki seçici tutmayı serbest bırakın; bir sonraki yükseltme onu yeniden güncelleyebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40215"/>
+        <location filename="../src/MainWindow.cpp" line="40216"/>
         <source>Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.</source>
         <translation>Bu çekirdeği korumalı çekirdek kaldırma yoluyla kaldırın — çalışan ve en yeni çekirdek her zaman korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40227"/>
+        <location filename="../src/MainWindow.cpp" line="40228"/>
         <source>Open the additional kernel candidates the scope&apos;s repositories prove installable, plus the honest mainline state.</source>
         <translation>Bu kapsamın depolarının kurulabilir olduğunu kanıtladığı ek çekirdek adaylarını ve dürüst mainline durumunu açın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40936"/>
+        <location filename="../src/MainWindow.cpp" line="40937"/>
         <source>Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility.</source>
         <translation>Uyumlu önceki bir adayı veya kanıtlanmış modül derleme uyumsuzluğu olan kurulu bir çekirdek seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40949"/>
+        <location filename="../src/MainWindow.cpp" line="40950"/>
         <source>No prior compatible kernel resolves in this scope&apos;s repositories for this kernel; the install-older action does not apply.</source>
         <translation>Bu kapsamın depolarında bu çekirdek için uyumlu önceki bir çekirdek çözülmüyor; &apos;Daha eski çekirdeği kur&apos; eylemi geçerli değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41382"/>
+        <location filename="../src/MainWindow.cpp" line="41383"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Bu haritalar doğrudan Glo3X Yükselt yükleme paketlerini ayarlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41388"/>
+        <location filename="../src/MainWindow.cpp" line="41389"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Tespit edilen %1 inşa sistemini kullanarak çalışan host veya seçilmiş onarım sisteminde oluşturulan çekirdek modüllerini yeniden inşa edin. Yardımcı, tespit edilen yapı sistemi seçilen sistemde kurulduğunda bu eylemi reddediyor.</translation>
     </message>
@@ -9977,193 +9982,193 @@ Eylemler:
         <translation type="vanished">Kısmi bir güncelleme veya anlık görüntü geri yüklemesinden sonra kökü önyükleme yapıtlarıyla uzlaştırın: mapper/crypttab&apos;ı doğrulayın, kurulu çekirdeklerin initramfs görüntülerini yeniden oluşturun, önyükleyici yolunu onarın ve yapılandırmasını yeniden üretin, her adım burada yeniden doğrulanır; bu oturumda zaten çalışmış bir EFI / UKI onarımı, mapper/crypttab doğrulaması ve initramfs uzlaştırması sürerken yeniden kullanılır. Çekirdekler ve ilgisiz önyükleme girdileri asla silinmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41542"/>
+        <location filename="../src/MainWindow.cpp" line="41543"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Fedora BIOS hedefleri yalnızca dracut görüntülerini ve GRUB2 yapılandırmasını yeniden üretir; korumalı önyükleme kodu yeniden kurulumu GRUB aşamasında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41647"/>
-        <location filename="../src/MainWindow.cpp" line="41656"/>
-        <location filename="../src/MainWindow.cpp" line="41685"/>
+        <location filename="../src/MainWindow.cpp" line="41648"/>
+        <location filename="../src/MainWindow.cpp" line="41657"/>
+        <location filename="../src/MainWindow.cpp" line="41686"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Durum: Yok - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41679"/>
+        <location filename="../src/MainWindow.cpp" line="41680"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Durum: Yok - teşhis eksik: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41712"/>
+        <location filename="../src/MainWindow.cpp" line="41713"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>%1 çekirdek modüllerini yeniden inşa edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41732"/>
+        <location filename="../src/MainWindow.cpp" line="41733"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Kanıtlardan bir çekirdek onarım eylemi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11031"/>
+        <location filename="../src/MainWindow.cpp" line="11032"/>
         <source>Mirrors the Settings → Full Repair plan checkbox.</source>
         <translation>Mirrors the Settings Glo3X Full Repair plan çekbox.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11446"/>
+        <location filename="../src/MainWindow.cpp" line="11447"/>
         <source>Load Btrfs root snapshots read-only.</source>
         <translation>Yük Btrfs kök anlık görüntüler sadece okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13056"/>
+        <location filename="../src/MainWindow.cpp" line="13057"/>
         <source>Marked for deletion; Save applies it.</source>
         <translation>Deletion için Marked; Kaydet bunu uygular.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13581"/>
+        <location filename="../src/MainWindow.cpp" line="13582"/>
         <source>Move the selected boot entry up; not applied until Save.</source>
         <translation>Seçilmiş boot girişini hareket ettirin; Kaydetinceye kadar uygulanmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13587"/>
+        <location filename="../src/MainWindow.cpp" line="13588"/>
         <source>Move the selected boot entry down; not applied until Save.</source>
         <translation>Seçilmiş önyükleme girişine izin verin; Kaydetinceye kadar uygulanmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13619"/>
+        <location filename="../src/MainWindow.cpp" line="13620"/>
         <source>Read-only; switch to the EFI/UKI view to restore.</source>
         <translation>Sadece okuyun; geri yüklemek için EFI /UKI görüşüne geçiş.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18027"/>
+        <location filename="../src/MainWindow.cpp" line="18028"/>
         <source>Authorization request already running.</source>
         <translation>Authorization request already running.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20547"/>
+        <location filename="../src/MainWindow.cpp" line="20548"/>
         <source>Host maintenance is active; file copy and chroot stay target-only.</source>
         <translation>Host bakım aktiftir; dosya kopyası ve chroot sadece hedef kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27071"/>
+        <location filename="../src/MainWindow.cpp" line="27072"/>
         <source>Run a guarded rsync dry-run.</source>
         <translation>Bir bekçi kuru-run çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35655"/>
+        <location filename="../src/MainWindow.cpp" line="35656"/>
         <source>Entries from this window.</source>
         <translation>Bu pencereden alıntılar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38875"/>
+        <location filename="../src/MainWindow.cpp" line="38876"/>
         <source>Run the selected stages using the cached diagnostics.</source>
         <translation>Önbellekli tanıları kullanarak seçilmiş aşamaları çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40980"/>
+        <location filename="../src/MainWindow.cpp" line="40981"/>
         <source>held kernel %1 — removal is refused; use the release action to lift the hold</source>
         <translation>tutulan çekirdek %1 — kaldırma reddedildi; tutmayı kaldırmak için serbest bırakma eylemini kullanın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41241"/>
+        <location filename="../src/MainWindow.cpp" line="41242"/>
         <source>Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically).</source>
         <translation>Kurulabilir bir ek çekirdek ailesi seçin (mainline satırı bilgilendirme amaçlıdır — mainline derlemeleri, bu aracın asla otomatik olarak indirmediği harici indirmelerdir).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41391"/>
+        <location filename="../src/MainWindow.cpp" line="41392"/>
         <source>A rebuild that still leaves broken or mismatched records offers guarded remedies: remove the stale broken records whose source directories are gone, or force-reinstall the mismatched modules and regenerate the initramfs.</source>
         <translation>Hâlâ bozuk veya eşleşmeyen kayıtlar bırakan bir yeniden inşa, korumalı çözümler sunar: kaynak dizinleri kaybolmuş eski bozuk kayıtları kaldırın veya eşleşmeyen modülleri zorla yeniden kurun ve initramfs&apos;ı yeniden oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41424"/>
+        <location filename="../src/MainWindow.cpp" line="41425"/>
         <source>The runlevel link is restored.</source>
         <translation>Seviye bağlantı restore edilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41437"/>
+        <location filename="../src/MainWindow.cpp" line="41438"/>
         <source>Repair GPU driver</source>
         <translation>Onarım GPU sürücüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41700"/>
+        <location filename="../src/MainWindow.cpp" line="41701"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Okumanın sadece güvenlik ön ışığı çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41702"/>
+        <location filename="../src/MainWindow.cpp" line="41703"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Tespit edilen dosya sistemlerini kontrol edin ve onarın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41704"/>
+        <location filename="../src/MainWindow.cpp" line="41705"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Tamamlanmış paket konfigürasyonu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41706"/>
+        <location filename="../src/MainWindow.cpp" line="41707"/>
         <source>Repair broken package dependencies.</source>
         <translation>Tamir kırık paketi bağımlılıklara bağlıdır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41708"/>
+        <location filename="../src/MainWindow.cpp" line="41709"/>
         <source>Refresh package metadata.</source>
         <translation>Yeni paket metadata.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41710"/>
+        <location filename="../src/MainWindow.cpp" line="41711"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Simulate ve güvenli bir paket yükseltmesi uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41714"/>
+        <location filename="../src/MainWindow.cpp" line="41715"/>
         <source>Restore the graphical login manager.</source>
         <translation>Grafiksel giriş yöneticisini geri yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41722"/>
+        <location filename="../src/MainWindow.cpp" line="41723"/>
         <source>Rebuild initramfs images.</source>
         <translation>Yeniden inşa initramfs görüntüleri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41724"/>
+        <location filename="../src/MainWindow.cpp" line="41725"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>EFI / UKI boot yolunu tamir edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41726"/>
+        <location filename="../src/MainWindow.cpp" line="41727"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>GRUB2 konfigürasyonunu yeniden tanımlamak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41726"/>
+        <location filename="../src/MainWindow.cpp" line="41727"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>GRUB konfigürasyonunu yeniden tanımlamak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41728"/>
+        <location filename="../src/MainWindow.cpp" line="41729"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>extlinux konfigürasyonunu yeniden tanımlamak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41730"/>
+        <location filename="../src/MainWindow.cpp" line="41731"/>
         <source>Reconcile the boot stack.</source>
         <translation>Reconcile the boot stack.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41736"/>
+        <location filename="../src/MainWindow.cpp" line="41737"/>
         <source>No repair workflow is registered.</source>
         <translation>Hiçbir onarım akışı kayıtlı değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41744"/>
+        <location filename="../src/MainWindow.cpp" line="41745"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Bu seansın bootloader onarımını yeniden kullanır; haritaper/crypttab ve initramfs hala çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9180"/>
+        <location filename="../src/MainWindow.cpp" line="9181"/>
         <source>The read-only check reported issues.</source>
         <translation>Okunma yalnızca bildirilen sorunlar.</translation>
     </message>
@@ -10213,344 +10218,344 @@ Durum: Yok - teşhis eksik: %1</translation>
         <translation>Seçilen kök dosya sistemi %1 değil btrfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9195"/>
+        <location filename="../src/MainWindow.cpp" line="9196"/>
         <source>Offline repair modes refuse mounted filesystems; btrfs scrub and zpool scrub are online modes and require a mounted filesystem. btrfs check --repair asks for an extra backup warning before it runs.</source>
         <translation>Offline onarım modları monte edilmiş dosya sistemlerini reddediyor; btrfs yer ve zpool zemini online modlardır ve monte edilmiş bir dosya sistemi gerektirir. btrfs check -tamam işe başlamadan önce ekstra bir yedekleme uyarısını ister.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9209"/>
+        <location filename="../src/MainWindow.cpp" line="9210"/>
         <source>Run Selected Repairs</source>
         <translation>Seçilmiş Onarımlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9424"/>
+        <location filename="../src/MainWindow.cpp" line="9425"/>
         <source>Linux recovery and boot-repair utility</source>
         <translation>Linux kurtarma ve boot-remate faydalı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9427"/>
+        <location filename="../src/MainWindow.cpp" line="9428"/>
         <source>GUARDED REPAIR  •  %1</source>
         <translation>GUARDED REPAIR • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9459"/>
-        <location filename="../src/MainWindow.cpp" line="9463"/>
+        <location filename="../src/MainWindow.cpp" line="9460"/>
+        <location filename="../src/MainWindow.cpp" line="9464"/>
         <source>A Boot Bitch operation is running in the background.</source>
         <translation>Bir Boot Bitch operasyonu arka planda çalışıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9512"/>
+        <location filename="../src/MainWindow.cpp" line="9513"/>
         <source>Show previous tab</source>
         <translation>Daha önceki sekme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9517"/>
+        <location filename="../src/MainWindow.cpp" line="9518"/>
         <source>Show next tab</source>
         <translation>Bir sonraki sekme göster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9546"/>
-        <location filename="../src/MainWindow.cpp" line="10076"/>
-        <location filename="../src/MainWindow.cpp" line="10126"/>
+        <location filename="../src/MainWindow.cpp" line="9547"/>
+        <location filename="../src/MainWindow.cpp" line="10077"/>
         <location filename="../src/MainWindow.cpp" line="10127"/>
+        <location filename="../src/MainWindow.cpp" line="10128"/>
         <source>Systems</source>
         <translation>Sistemler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9547"/>
-        <location filename="../src/MainWindow.cpp" line="10078"/>
-        <location filename="../src/MainWindow.cpp" line="10502"/>
-        <location filename="../src/MainWindow.cpp" line="10504"/>
-        <location filename="../src/MainWindow.cpp" line="14966"/>
-        <location filename="../src/MainWindow.cpp" line="15152"/>
+        <location filename="../src/MainWindow.cpp" line="9548"/>
+        <location filename="../src/MainWindow.cpp" line="10079"/>
+        <location filename="../src/MainWindow.cpp" line="10503"/>
+        <location filename="../src/MainWindow.cpp" line="10505"/>
+        <location filename="../src/MainWindow.cpp" line="14967"/>
+        <location filename="../src/MainWindow.cpp" line="15153"/>
         <source>Diagnostics</source>
         <translation>Tanılama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9548"/>
-        <location filename="../src/MainWindow.cpp" line="12137"/>
-        <location filename="../src/MainWindow.cpp" line="12139"/>
-        <location filename="../src/MainWindow.cpp" line="12538"/>
-        <location filename="../src/MainWindow.cpp" line="23980"/>
+        <location filename="../src/MainWindow.cpp" line="9549"/>
+        <location filename="../src/MainWindow.cpp" line="12138"/>
+        <location filename="../src/MainWindow.cpp" line="12140"/>
+        <location filename="../src/MainWindow.cpp" line="12539"/>
+        <location filename="../src/MainWindow.cpp" line="23981"/>
         <source>EFI boot entries</source>
         <translation>EFI boot giriş girişleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9550"/>
+        <location filename="../src/MainWindow.cpp" line="9551"/>
         <source>Repair</source>
         <comment>tab noun</comment>
         <translation>Onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9551"/>
-        <location filename="../src/MainWindow.cpp" line="11177"/>
-        <location filename="../src/MainWindow.cpp" line="23989"/>
+        <location filename="../src/MainWindow.cpp" line="9552"/>
+        <location filename="../src/MainWindow.cpp" line="11178"/>
+        <location filename="../src/MainWindow.cpp" line="23990"/>
         <source>Snapshots</source>
         <translation>Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9552"/>
-        <location filename="../src/MainWindow.cpp" line="14408"/>
-        <location filename="../src/MainWindow.cpp" line="27810"/>
-        <location filename="../src/MainWindow.cpp" line="27854"/>
+        <location filename="../src/MainWindow.cpp" line="9553"/>
+        <location filename="../src/MainWindow.cpp" line="14409"/>
+        <location filename="../src/MainWindow.cpp" line="27811"/>
+        <location filename="../src/MainWindow.cpp" line="27855"/>
         <source>Chroot Shell</source>
         <translation>Chroot kabuğu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9553"/>
-        <location filename="../src/MainWindow.cpp" line="14561"/>
+        <location filename="../src/MainWindow.cpp" line="9554"/>
+        <location filename="../src/MainWindow.cpp" line="14562"/>
         <source>File Copy</source>
         <translation>Dosya kopyalama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9554"/>
-        <location filename="../src/MainWindow.cpp" line="10080"/>
-        <location filename="../src/MainWindow.cpp" line="14877"/>
+        <location filename="../src/MainWindow.cpp" line="9555"/>
+        <location filename="../src/MainWindow.cpp" line="10081"/>
+        <location filename="../src/MainWindow.cpp" line="14878"/>
         <source>Logs</source>
         <translation>Günlükler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9555"/>
-        <location filename="../src/MainWindow.cpp" line="10082"/>
+        <location filename="../src/MainWindow.cpp" line="9556"/>
+        <location filename="../src/MainWindow.cpp" line="10083"/>
         <source>Settings</source>
         <translation>Ayarlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9687"/>
+        <location filename="../src/MainWindow.cpp" line="9688"/>
         <source>Ready — guarded repair mode</source>
         <translation>Hazır - onarım modu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10049"/>
+        <location filename="../src/MainWindow.cpp" line="10050"/>
         <source>&amp;File</source>
         <translation>&amp;Dosya</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10050"/>
-        <location filename="../src/MainWindow.cpp" line="10130"/>
+        <location filename="../src/MainWindow.cpp" line="10051"/>
+        <location filename="../src/MainWindow.cpp" line="10131"/>
         <source>Refresh Devices</source>
         <translation>Yenileme Cihazları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10056"/>
+        <location filename="../src/MainWindow.cpp" line="10057"/>
         <source>Lock Administrator Session</source>
         <translation>Lock Administrator Session</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10067"/>
+        <location filename="../src/MainWindow.cpp" line="10068"/>
         <source>Administrator session locked — owned target resources released; the next privileged action will request authorization.</source>
         <translation>Yönetici oturumu kilitlendi - hedef kaynakları serbest bıraktı; bir sonraki ayrıcalıklı eylem yetki talep edecek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10071"/>
+        <location filename="../src/MainWindow.cpp" line="10072"/>
         <source>Quit</source>
         <translation>Çık</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10075"/>
+        <location filename="../src/MainWindow.cpp" line="10076"/>
         <source>&amp;View</source>
         <translation>&amp;View</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10086"/>
+        <location filename="../src/MainWindow.cpp" line="10087"/>
         <source>Auto-size Device Columns</source>
         <translation>Auto-size Device Columns</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10089"/>
+        <location filename="../src/MainWindow.cpp" line="10090"/>
         <source>Wrap Log Lines</source>
         <translation>Hızlı Giriş Hatları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10094"/>
+        <location filename="../src/MainWindow.cpp" line="10095"/>
         <source>&amp;Help</source>
         <translation>&amp;Yardım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10095"/>
-        <location filename="../src/MainWindow.cpp" line="37247"/>
+        <location filename="../src/MainWindow.cpp" line="10096"/>
+        <location filename="../src/MainWindow.cpp" line="37248"/>
         <source>Using Boot Bitch</source>
         <translation>Boot Bitch</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10098"/>
-        <location filename="../src/MainWindow.cpp" line="37270"/>
+        <location filename="../src/MainWindow.cpp" line="10099"/>
+        <location filename="../src/MainWindow.cpp" line="37271"/>
         <source>About Boot Bitch</source>
         <translation>Boot Bitch Hakkında</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10128"/>
+        <location filename="../src/MainWindow.cpp" line="10129"/>
         <source>Select a physical drive; Boot Bitch resolves the most likely Linux system volume automatically. The running host stays protected from ordinary target repairs, with a separate explicit host-maintenance path for its own system.</source>
         <translation>Fiziksel bir sürücü seçin; Boot Bitch en olası Linux sistemi hacmini otomatik olarak çözüyor. Çalışan host sıradan hedef onarımlarından korunuyor, kendi sistemi için ayrı açık bir host yolla.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10131"/>
+        <location filename="../src/MainWindow.cpp" line="10132"/>
         <source>Re-scan connected storage and repair targets.</source>
         <translation>Re-scan bağlantılı depolama ve onarım hedefleri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10168"/>
+        <location filename="../src/MainWindow.cpp" line="10169"/>
         <source>Detecting running system…</source>
         <translation>İşletim sistemi…XX</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10179"/>
+        <location filename="../src/MainWindow.cpp" line="10180"/>
         <source>Detecting protected storage…</source>
         <translation>Korumalı depolama…XXX</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10199"/>
+        <location filename="../src/MainWindow.cpp" line="10200"/>
         <source>PROTECTED</source>
         <translation>PROTECTED</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10205"/>
+        <location filename="../src/MainWindow.cpp" line="10206"/>
         <source>The running host remains protected from ordinary repair-target operations.</source>
         <translation>Çalışan host sıradan onarım hedef operasyonlarından korunuyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10208"/>
+        <location filename="../src/MainWindow.cpp" line="10209"/>
         <source>Details</source>
         <translation>Detaylar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10210"/>
+        <location filename="../src/MainWindow.cpp" line="10211"/>
         <source>Show read-only details for the protected running host.</source>
         <translation>Korumalı koşu host için sadece ayrıntıları okuyun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10214"/>
-        <location filename="../src/MainWindow.cpp" line="16179"/>
+        <location filename="../src/MainWindow.cpp" line="10215"/>
+        <location filename="../src/MainWindow.cpp" line="16180"/>
         <source>Host Maintenance</source>
         <translation>Host Bakım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10221"/>
-        <location filename="../src/MainWindow.cpp" line="16406"/>
+        <location filename="../src/MainWindow.cpp" line="10222"/>
+        <location filename="../src/MainWindow.cpp" line="16407"/>
         <source>Make Default</source>
         <translation>Varsayılan yap</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10238"/>
+        <location filename="../src/MainWindow.cpp" line="10239"/>
         <source>Available repair targets</source>
         <translation>Mevcut onarım hedefleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10239"/>
+        <location filename="../src/MainWindow.cpp" line="10240"/>
         <source>Repair targets</source>
         <translation>Tamir hedefleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10240"/>
+        <location filename="../src/MainWindow.cpp" line="10241"/>
         <source>Drives are ranked by visible Linux, EFI, filesystem and encryption evidence. Select the top-level drive; partitions and mapped volumes are informational.</source>
         <translation>Sürücüler görünür Linux, EFI, dosya sistemi ve şifreleme kanıtları ile sıralanır. Üst düzey sürücü seçin; bölümler ve haritalanmış hacimler bilgiseldir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10242"/>
+        <location filename="../src/MainWindow.cpp" line="10243"/>
         <source>Most likely first</source>
         <translation>En büyük olasılıkla ilk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10260"/>
+        <location filename="../src/MainWindow.cpp" line="10261"/>
         <source>Model / Label</source>
         <translation>Model / Etiket</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10260"/>
-        <location filename="../src/MainWindow.cpp" line="11338"/>
-        <location filename="../src/MainWindow.cpp" line="15280"/>
-        <location filename="../src/MainWindow.cpp" line="15348"/>
-        <location filename="../src/MainWindow.cpp" line="41098"/>
+        <location filename="../src/MainWindow.cpp" line="10261"/>
+        <location filename="../src/MainWindow.cpp" line="11339"/>
+        <location filename="../src/MainWindow.cpp" line="15281"/>
+        <location filename="../src/MainWindow.cpp" line="15349"/>
+        <location filename="../src/MainWindow.cpp" line="41099"/>
         <source>Status</source>
         <translation>Durum</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10260"/>
+        <location filename="../src/MainWindow.cpp" line="10261"/>
         <source>Connection</source>
         <translation>Bağlantı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10261"/>
+        <location filename="../src/MainWindow.cpp" line="10262"/>
         <source>Size</source>
         <translation>Boyut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10261"/>
+        <location filename="../src/MainWindow.cpp" line="10262"/>
         <source>Filesystem</source>
         <translation>Filesystem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10305"/>
+        <location filename="../src/MainWindow.cpp" line="10306"/>
         <source>Select Target</source>
         <translation>Hedef seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10309"/>
-        <location filename="../src/MainWindow.cpp" line="16078"/>
-        <location filename="../src/MainWindow.cpp" line="16669"/>
-        <location filename="../src/MainWindow.cpp" line="17941"/>
-        <location filename="../src/MainWindow.cpp" line="20372"/>
+        <location filename="../src/MainWindow.cpp" line="10310"/>
+        <location filename="../src/MainWindow.cpp" line="16079"/>
+        <location filename="../src/MainWindow.cpp" line="16670"/>
+        <location filename="../src/MainWindow.cpp" line="17942"/>
+        <location filename="../src/MainWindow.cpp" line="20373"/>
         <source>Unlock</source>
         <translation>Kilidi aç</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10311"/>
-        <location filename="../src/MainWindow.cpp" line="16080"/>
+        <location filename="../src/MainWindow.cpp" line="10312"/>
+        <location filename="../src/MainWindow.cpp" line="16081"/>
         <source>Select a drive whose detected target is a locked LUKS volume.</source>
         <translation>Kanıtlanan bir sürücü seçin kilit bir LUKS hacmi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10332"/>
+        <location filename="../src/MainWindow.cpp" line="10333"/>
         <source>Authorize</source>
         <translation>Authorize</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10340"/>
-        <location filename="../src/MainWindow.cpp" line="20544"/>
+        <location filename="../src/MainWindow.cpp" line="10341"/>
+        <location filename="../src/MainWindow.cpp" line="20545"/>
         <source>Committed target: none</source>
         <translation>Seçilmiş hedef: yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10346"/>
+        <location filename="../src/MainWindow.cpp" line="10347"/>
         <source>Unlock status</source>
         <translation>Unlock statüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10361"/>
-        <location filename="../src/MainWindow.cpp" line="16083"/>
+        <location filename="../src/MainWindow.cpp" line="10362"/>
+        <location filename="../src/MainWindow.cpp" line="16084"/>
         <source>Select a drive to see unlock status.</source>
         <translation>Açık durumu görmek için bir sürücü seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10362"/>
-        <location filename="../src/MainWindow.cpp" line="16664"/>
-        <location filename="../src/MainWindow.cpp" line="18260"/>
+        <location filename="../src/MainWindow.cpp" line="10363"/>
+        <location filename="../src/MainWindow.cpp" line="16665"/>
+        <location filename="../src/MainWindow.cpp" line="18261"/>
         <source>No unlock operation recorded for this drive in the current session.</source>
         <translation>Şu anki oturumda bu sürücü için kaydedilen bir operasyon bulunamadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10366"/>
+        <location filename="../src/MainWindow.cpp" line="10367"/>
         <source>Selected drive details</source>
         <translation>Seçilmiş sürücü detayları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10406"/>
+        <location filename="../src/MainWindow.cpp" line="10407"/>
         <source>Drive:</source>
         <translation>Drive:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10407"/>
+        <location filename="../src/MainWindow.cpp" line="10408"/>
         <source>Detected target:</source>
         <translation>Hedef:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10408"/>
+        <location filename="../src/MainWindow.cpp" line="10409"/>
         <source>Model / label:</source>
         <translation>Model / etiket:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5438"/>
-        <location filename="../src/MainWindow.cpp" line="10409"/>
+        <location filename="../src/MainWindow.cpp" line="5439"/>
+        <location filename="../src/MainWindow.cpp" line="10410"/>
         <source>Status:</source>
         <translation>Durum:</translation>
     </message>
@@ -10570,315 +10575,315 @@ Durum: Yok - teşhis eksik: %1</translation>
         <translation>REFUSED: &apos;%1 geçerli bir kernel versiyonu veya lezzet adı değil; on-disk bileşenleri temizlenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4772"/>
+        <location filename="../src/MainWindow.cpp" line="4773"/>
         <source>Selected component %1 (%2) is already mounted at %3. Read-only image filesystems are not Linux install disks, so the existing mount is never adopted into the repair session.</source>
         <translation>Seçilen bileşen %1 (%2) zaten %3 konumunda bağlı. Salt okunur görüntü dosya sistemleri Linux kurulum diski değildir, bu nedenle mevcut bağlama asla onarım oturumuna alınmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4773"/>
+        <location filename="../src/MainWindow.cpp" line="4774"/>
         <source>Selected component %1 (%2) is already mounted at %3 and carries no /etc/os-release: it is not a Linux install disk. The existing mount is never re-mounted, and the not-a-Linux-install check runs against it.</source>
         <translation>Seçilen bileşen %1 (%2) zaten %3 konumunda bağlı ve /etc/os-release taşımıyor: bir Linux kurulum diski değildir. Mevcut bağlama asla yeniden bağlanmaz ve Linux-kurulumu-değil kontrolü buna karşı çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10410"/>
+        <location filename="../src/MainWindow.cpp" line="10411"/>
         <source>Size:</source>
         <translation>Boyut:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10411"/>
+        <location filename="../src/MainWindow.cpp" line="10412"/>
         <source>Connection:</source>
         <translation>Bağlantı:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10412"/>
+        <location filename="../src/MainWindow.cpp" line="10413"/>
         <source>Filesystem:</source>
         <translation>Filesystem:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10413"/>
+        <location filename="../src/MainWindow.cpp" line="10414"/>
         <source>UUID:</source>
         <translation>UUID:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10414"/>
+        <location filename="../src/MainWindow.cpp" line="10415"/>
         <source>Mounts:</source>
         <translation>Bağlamalar:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10415"/>
+        <location filename="../src/MainWindow.cpp" line="10416"/>
         <source>Protection:</source>
         <translation>Koruma:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10505"/>
+        <location filename="../src/MainWindow.cpp" line="10506"/>
         <source>Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while Host Maintenance is active. Running Host diagnostics are available only inside the explicit Host Maintenance scope: enter Host Maintenance on the protected running-host card in Systems first. Both scopes provide read-only diagnostics; host EFI/UKI checks inspect the active ESP and firmware entries, while repair-drive checks mount only that system read-only.</source>
         <translation>Tanılar Sistem sayfasını takip eder: Host Bakım kapalıyken seçilmiş onarım sürüşü veya Host Bakım aktifken korunan koşu host. Host tanıları sadece açık Host Bakım kapsamı içinde mevcuttur: önce sistemlerde korunan koşu-host kartına Host Bakım girin. Her iki kapsamı da okuma-sadece tanı sağlar; EFI /UKI kontrolleri aktif ESP ve Yazılım girişlerini incelerken, onarım sürüş kontrolleri yalnızca bu sistem okuma-sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10514"/>
-        <location filename="../src/MainWindow.cpp" line="10801"/>
-        <location filename="../src/MainWindow.cpp" line="11180"/>
-        <location filename="../src/MainWindow.cpp" line="12163"/>
-        <location filename="../src/MainWindow.cpp" line="14414"/>
-        <location filename="../src/MainWindow.cpp" line="14565"/>
-        <location filename="../src/MainWindow.cpp" line="20486"/>
-        <location filename="../src/MainWindow.cpp" line="40093"/>
+        <location filename="../src/MainWindow.cpp" line="10515"/>
+        <location filename="../src/MainWindow.cpp" line="10802"/>
+        <location filename="../src/MainWindow.cpp" line="11181"/>
+        <location filename="../src/MainWindow.cpp" line="12164"/>
+        <location filename="../src/MainWindow.cpp" line="14415"/>
+        <location filename="../src/MainWindow.cpp" line="14566"/>
+        <location filename="../src/MainWindow.cpp" line="20487"/>
+        <location filename="../src/MainWindow.cpp" line="40094"/>
         <source>Target: none selected</source>
         <translation>Hedef: Hiçbiri seçmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10519"/>
-        <location filename="../src/MainWindow.cpp" line="32964"/>
-        <location filename="../src/MainWindow.cpp" line="33090"/>
-        <location filename="../src/MainWindow.cpp" line="33171"/>
-        <location filename="../src/MainWindow.cpp" line="34042"/>
-        <location filename="../src/MainWindow.cpp" line="34104"/>
+        <location filename="../src/MainWindow.cpp" line="10520"/>
+        <location filename="../src/MainWindow.cpp" line="32965"/>
+        <location filename="../src/MainWindow.cpp" line="33091"/>
+        <location filename="../src/MainWindow.cpp" line="33172"/>
+        <location filename="../src/MainWindow.cpp" line="34043"/>
+        <location filename="../src/MainWindow.cpp" line="34105"/>
         <source>Run All</source>
         <translation>Tümünü Çalıştır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10520"/>
+        <location filename="../src/MainWindow.cpp" line="10521"/>
         <source>Run All — run every available read-only diagnostic for the current scope.</source>
         <translation>Run All - mevcut kapsamı için her mevcut okuma-sadece tanı çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10559"/>
+        <location filename="../src/MainWindow.cpp" line="10560"/>
         <source>Target configuration:</source>
         <translation>Hedef konfigürasyonu:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10570"/>
+        <location filename="../src/MainWindow.cpp" line="10571"/>
         <source>Diagnostic checks</source>
         <translation>Tanı kontrolleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10599"/>
+        <location filename="../src/MainWindow.cpp" line="10600"/>
         <source>Selected diagnostic</source>
         <translation>Seçilmiş tanı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10604"/>
-        <location filename="../src/MainWindow.cpp" line="29243"/>
+        <location filename="../src/MainWindow.cpp" line="10605"/>
+        <location filename="../src/MainWindow.cpp" line="29244"/>
         <source>Select a diagnostic</source>
         <translation>Bir teşhis seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10616"/>
-        <location filename="../src/MainWindow.cpp" line="29244"/>
+        <location filename="../src/MainWindow.cpp" line="10617"/>
+        <location filename="../src/MainWindow.cpp" line="29245"/>
         <source>Choose a diagnostic from the list.</source>
         <translation>Listeden bir teşhis seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10620"/>
-        <location filename="../src/MainWindow.cpp" line="27673"/>
-        <location filename="../src/MainWindow.cpp" line="42614"/>
+        <location filename="../src/MainWindow.cpp" line="10621"/>
+        <location filename="../src/MainWindow.cpp" line="27674"/>
+        <location filename="../src/MainWindow.cpp" line="42615"/>
         <source>Ready</source>
         <translation>Hazır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10633"/>
+        <location filename="../src/MainWindow.cpp" line="10634"/>
         <source>Results</source>
         <translation>Sonuçlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10636"/>
-        <location filename="../src/MainWindow.cpp" line="29246"/>
-        <location filename="../src/MainWindow.cpp" line="29320"/>
-        <location filename="../src/MainWindow.cpp" line="29329"/>
-        <location filename="../src/MainWindow.cpp" line="29368"/>
+        <location filename="../src/MainWindow.cpp" line="10637"/>
+        <location filename="../src/MainWindow.cpp" line="29247"/>
+        <location filename="../src/MainWindow.cpp" line="29321"/>
+        <location filename="../src/MainWindow.cpp" line="29330"/>
+        <location filename="../src/MainWindow.cpp" line="29369"/>
         <source>Run Diagnostic</source>
         <translation>Tanılama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10650"/>
+        <location filename="../src/MainWindow.cpp" line="10651"/>
         <source>Diagnostic results appear here.</source>
         <translation>Tanı sonuçları burada görünür.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10687"/>
+        <location filename="../src/MainWindow.cpp" line="10688"/>
         <source>Copy Results</source>
         <translation>Kopya Sonuçlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10688"/>
+        <location filename="../src/MainWindow.cpp" line="10689"/>
         <source>Save Results…</source>
         <translation>Results…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10799"/>
+        <location filename="../src/MainWindow.cpp" line="10800"/>
         <source>Run one repair tool or use the Full Repair plan against the selected repair drive. Choose Host Maintenance on Systems to run the same supported, guarded stages against the protected Running Host. Choose Full Repair stages in Settings. Enabled stages run in the order shown. Each configurable stage also appears below as an individual tool; the Full Repair column mirrors its current Settings state. The boot tools (EFI / UKI bootloader, GRUB or extlinux configuration, boot-stack reconciliation and Make Default) are independent: run them in any order, and a later action re-verifies what an earlier one changed and reports its own result. The active scope is shown beside Repair: selected repair drive or Running Host maintenance.</source>
         <translation>Bir onarım aracı çalıştırın veya seçilen onarım sürüşe karşı Full Tamir planını kullanın. Aynı desteklenen sistemlerde host bakım seçin, korunan Run Host&apos;a karşı korunan aşamalar. Ayarlarda Full Tamir aşamalarını seçin. Enabled aşamalar gösterilen sırayla çalışır. Her yapılandırılabilir aşama aynı zamanda bireysel bir araç olarak da görünür; Full Tamir sütunu aynaları mevcut ayarlar durumu. Önyükleme araçları (EFI / UKI bootloader, GRUB veya extlinux konfigürasyonu, boot-stack uzlaşması ve Temsil Edicisi) bağımsızdır: herhangi bir sırayla onları çalıştırın ve daha sonra bir eylem daha öncekinin ne değiştirdiğini ve kendi sonuçlarını rapor eder. Aktif kapsamı Onarımın yanında gösterilir: Seçilmiş onarım sürüşü veya Host bakım.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10848"/>
-        <location filename="../src/MainWindow.cpp" line="15174"/>
+        <location filename="../src/MainWindow.cpp" line="10849"/>
+        <location filename="../src/MainWindow.cpp" line="15175"/>
         <source>Full Repair plan</source>
         <translation>Full Tamir planı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10860"/>
-        <location filename="../src/MainWindow.cpp" line="38795"/>
+        <location filename="../src/MainWindow.cpp" line="10861"/>
+        <location filename="../src/MainWindow.cpp" line="38796"/>
         <source>No stages selected</source>
         <translation>Seçilen aşamalar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10866"/>
+        <location filename="../src/MainWindow.cpp" line="10867"/>
         <source>Run All diagnostics for the selected target or running host before starting Full Repair. The report is read-only evidence used to choose and confirm repair stages.</source>
         <translation>Seçilen hedef için tüm tanıları çalıştırın veya Full Repair başlamadan önce host koşma. Rapor, onarım aşamalarını seçmek ve doğrulamak için kullanılan yalnızca kanıtlardır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10882"/>
+        <location filename="../src/MainWindow.cpp" line="10883"/>
         <source>Open Settings to choose which Full Repair stages are part of the plan.</source>
         <translation>Tam onarım aşamalarının planın bir parçası olduğunu seçmek için açık ayarlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10891"/>
-        <location filename="../src/MainWindow.cpp" line="43655"/>
+        <location filename="../src/MainWindow.cpp" line="10892"/>
+        <location filename="../src/MainWindow.cpp" line="43656"/>
         <source>Run Full Repair</source>
         <translation>Tam Onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10953"/>
+        <location filename="../src/MainWindow.cpp" line="10954"/>
         <source>Individual repair tools</source>
         <translation>Bireysel onarım araçları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10959"/>
+        <location filename="../src/MainWindow.cpp" line="10960"/>
         <source>Tool</source>
         <translation>Araç</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10959"/>
-        <location filename="../src/MainWindow.cpp" line="43617"/>
-        <location filename="../src/MainWindow.cpp" line="43730"/>
-        <location filename="../src/MainWindow.cpp" line="43751"/>
+        <location filename="../src/MainWindow.cpp" line="10960"/>
+        <location filename="../src/MainWindow.cpp" line="43618"/>
+        <location filename="../src/MainWindow.cpp" line="43731"/>
+        <location filename="../src/MainWindow.cpp" line="43752"/>
         <source>Full Repair</source>
         <translation>Full Onarım Full</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11004"/>
-        <location filename="../src/MainWindow.cpp" line="41322"/>
+        <location filename="../src/MainWindow.cpp" line="11005"/>
+        <location filename="../src/MainWindow.cpp" line="41323"/>
         <source>Validate environment</source>
         <translation>Geçerli ortam</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11005"/>
-        <location filename="../src/MainWindow.cpp" line="41523"/>
-        <location filename="../src/MainWindow.cpp" line="44142"/>
-        <location filename="../src/MainWindow.cpp" line="44173"/>
+        <location filename="../src/MainWindow.cpp" line="11006"/>
+        <location filename="../src/MainWindow.cpp" line="41524"/>
+        <location filename="../src/MainWindow.cpp" line="44143"/>
+        <location filename="../src/MainWindow.cpp" line="44174"/>
         <source>File system repair</source>
         <translation>Dosya sistemi onarım sistemi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11006"/>
-        <location filename="../src/MainWindow.cpp" line="41330"/>
-        <location filename="../src/MainWindow.cpp" line="43289"/>
+        <location filename="../src/MainWindow.cpp" line="11007"/>
+        <location filename="../src/MainWindow.cpp" line="41331"/>
+        <location filename="../src/MainWindow.cpp" line="43290"/>
         <source>Complete package configuration</source>
         <translation>Tamam paketi yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11007"/>
-        <location filename="../src/MainWindow.cpp" line="41337"/>
-        <location filename="../src/MainWindow.cpp" line="43293"/>
+        <location filename="../src/MainWindow.cpp" line="11008"/>
+        <location filename="../src/MainWindow.cpp" line="41338"/>
+        <location filename="../src/MainWindow.cpp" line="43294"/>
         <source>Repair broken dependencies</source>
         <translation>Tamir kırık bağımlılıkları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11008"/>
-        <location filename="../src/MainWindow.cpp" line="15185"/>
-        <location filename="../src/MainWindow.cpp" line="38701"/>
-        <location filename="../src/MainWindow.cpp" line="41348"/>
-        <location filename="../src/MainWindow.cpp" line="42457"/>
-        <location filename="../src/MainWindow.cpp" line="43297"/>
+        <location filename="../src/MainWindow.cpp" line="11009"/>
+        <location filename="../src/MainWindow.cpp" line="15186"/>
+        <location filename="../src/MainWindow.cpp" line="38702"/>
+        <location filename="../src/MainWindow.cpp" line="41349"/>
+        <location filename="../src/MainWindow.cpp" line="42458"/>
+        <location filename="../src/MainWindow.cpp" line="43298"/>
         <source>Refresh package metadata</source>
         <translation>Yeni paket metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11009"/>
-        <location filename="../src/MainWindow.cpp" line="38702"/>
-        <location filename="../src/MainWindow.cpp" line="41359"/>
-        <location filename="../src/MainWindow.cpp" line="43301"/>
+        <location filename="../src/MainWindow.cpp" line="11010"/>
+        <location filename="../src/MainWindow.cpp" line="38703"/>
+        <location filename="../src/MainWindow.cpp" line="41360"/>
+        <location filename="../src/MainWindow.cpp" line="43302"/>
         <source>Upgrade installed packages</source>
         <translation>Yükseltilmiş paket paketleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11012"/>
-        <location filename="../src/MainWindow.cpp" line="41463"/>
+        <location filename="../src/MainWindow.cpp" line="11013"/>
+        <location filename="../src/MainWindow.cpp" line="41464"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11018"/>
-        <location filename="../src/MainWindow.cpp" line="41475"/>
+        <location filename="../src/MainWindow.cpp" line="11019"/>
+        <location filename="../src/MainWindow.cpp" line="41476"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11020"/>
-        <location filename="../src/MainWindow.cpp" line="41516"/>
+        <location filename="../src/MainWindow.cpp" line="11021"/>
+        <location filename="../src/MainWindow.cpp" line="41517"/>
         <source>extlinux configuration</source>
         <translation>extlinux yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11021"/>
-        <location filename="../src/MainWindow.cpp" line="41534"/>
+        <location filename="../src/MainWindow.cpp" line="11022"/>
+        <location filename="../src/MainWindow.cpp" line="41535"/>
         <source>Boot stack reconciliation</source>
         <translation>Bot uzlaşması</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11049"/>
+        <location filename="../src/MainWindow.cpp" line="11050"/>
         <source>Selected tool</source>
         <translation>Seçilmiş alet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11070"/>
-        <location filename="../src/MainWindow.cpp" line="41274"/>
+        <location filename="../src/MainWindow.cpp" line="11071"/>
+        <location filename="../src/MainWindow.cpp" line="41275"/>
         <source>Select a repair tool</source>
         <translation>Bir onarım aracı seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11073"/>
-        <location filename="../src/MainWindow.cpp" line="41277"/>
+        <location filename="../src/MainWindow.cpp" line="11074"/>
+        <location filename="../src/MainWindow.cpp" line="41278"/>
         <source>Run Tool</source>
         <translation>Çalıştır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11085"/>
+        <location filename="../src/MainWindow.cpp" line="11086"/>
         <source>Select a tool to review its repair action.</source>
         <translation>onarım eylemlerini gözden geçirmek için bir araç seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11176"/>
+        <location filename="../src/MainWindow.cpp" line="11177"/>
         <source>Btrfs snapshots</source>
         <translation>Btrfs Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11178"/>
+        <location filename="../src/MainWindow.cpp" line="11179"/>
         <source>Inspect Btrfs root snapshots and perform a transactional rollback. Rollback keeps the source snapshot unchanged, preserves the current @ root, promotes a writable copy to @, rebuilds the boot stack and automatically restores the old root if post-switch validation fails. In Host Maintenance the same workflow targets the running host through Snapper @ snapshots and Boot Bitch @rollback-before-* undo points; the running host starts the promoted root only after a reboot.</source>
         <translation>Inspect Btrfs kök anlık görüntüler ve bir işlemsel rollback gerçekleştirin. Rollback kaynak snapshot&apos;ını tutar, mevcut @ kökünü korur, @ olarak yazılabilir bir kopyayı etkinleştirir, boot yığını yeniden inşa eder ve otomatik olarak yayınlandığında eski kökü geri döndürür. Host Bakım Aynı iş akışı Snapper @ snapshots ve Boot Bitch @rollback-before-* geri kalan noktalar aracılığıyla host olan hedefler; koşu host yalnızca bir yeniden başlatmadan sonra etkinleştirilen kökü başlatır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10831"/>
-        <location filename="../src/MainWindow.cpp" line="11241"/>
-        <location filename="../src/MainWindow.cpp" line="22829"/>
-        <location filename="../src/MainWindow.cpp" line="25453"/>
-        <location filename="../src/MainWindow.cpp" line="26119"/>
-        <location filename="../src/MainWindow.cpp" line="26131"/>
-        <location filename="../src/MainWindow.cpp" line="43213"/>
+        <location filename="../src/MainWindow.cpp" line="10832"/>
+        <location filename="../src/MainWindow.cpp" line="11242"/>
+        <location filename="../src/MainWindow.cpp" line="22830"/>
+        <location filename="../src/MainWindow.cpp" line="25454"/>
+        <location filename="../src/MainWindow.cpp" line="26120"/>
+        <location filename="../src/MainWindow.cpp" line="26132"/>
+        <location filename="../src/MainWindow.cpp" line="43214"/>
         <source>Reboot Now</source>
         <translation>Yeniden başlat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10833"/>
-        <location filename="../src/MainWindow.cpp" line="11243"/>
-        <location filename="../src/MainWindow.cpp" line="22830"/>
-        <location filename="../src/MainWindow.cpp" line="25454"/>
-        <location filename="../src/MainWindow.cpp" line="43214"/>
+        <location filename="../src/MainWindow.cpp" line="10834"/>
+        <location filename="../src/MainWindow.cpp" line="11244"/>
+        <location filename="../src/MainWindow.cpp" line="22831"/>
+        <location filename="../src/MainWindow.cpp" line="25455"/>
+        <location filename="../src/MainWindow.cpp" line="43215"/>
         <source>Later</source>
         <translation>Daha sonra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11264"/>
+        <location filename="../src/MainWindow.cpp" line="11265"/>
         <source>Reboot reminder hidden; the running-host rollback stays staged until the host is rebooted.</source>
         <translation>Reboot hatırlatma gizli; koşu-host rollback host yeniden başlatılıncaya kadar hazırlanır.</translation>
     </message>
@@ -10887,913 +10892,913 @@ Durum: Yok - teşhis eksik: %1</translation>
         <translation type="vanished">Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11338"/>
+        <location filename="../src/MainWindow.cpp" line="11339"/>
         <source>Created</source>
         <translation>Oluşturuldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11338"/>
+        <location filename="../src/MainWindow.cpp" line="11339"/>
         <source>Type</source>
         <translation>Tür</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11338"/>
+        <location filename="../src/MainWindow.cpp" line="11339"/>
         <source>Description</source>
         <translation>Açıklama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11394"/>
+        <location filename="../src/MainWindow.cpp" line="11395"/>
         <source>Load snapshots to inspect recovery points. Snapshot discovery runs through the guarded read-only helper, so root-owned Snapper metadata does not need to be readable by the desktop user.</source>
         <translation>Kurtarma puanlarını incelemek için yükleme anlıkları. Snapshot keşif, yalnızca yardımcı olan bekçi aracılığıyla çalışır, bu yüzden kök sahibi Snapper metadata masaüstü kullanıcı tarafından okunabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11406"/>
+        <location filename="../src/MainWindow.cpp" line="11407"/>
         <source>Snapshot inventory</source>
         <translation>Snapshot envanteri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11426"/>
+        <location filename="../src/MainWindow.cpp" line="11427"/>
         <source>Load Snapshots</source>
         <translation>Yük Snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11428"/>
+        <location filename="../src/MainWindow.cpp" line="11429"/>
         <source>Inspect Selected</source>
         <translation>Seçileni İncele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11429"/>
+        <location filename="../src/MainWindow.cpp" line="11430"/>
         <source>Roll Back to Selected</source>
         <translation>Seçilene geri al</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11578"/>
+        <location filename="../src/MainWindow.cpp" line="11579"/>
         <source>Boot %1</source>
         <translation>Önyükleme %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11579"/>
-        <location filename="../src/MainWindow.cpp" line="11687"/>
+        <location filename="../src/MainWindow.cpp" line="11580"/>
+        <location filename="../src/MainWindow.cpp" line="11688"/>
         <source>Label: %1</source>
         <translation>Etiket: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11580"/>
+        <location filename="../src/MainWindow.cpp" line="11581"/>
         <source>Loader: %1</source>
         <translation>Panel: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11581"/>
-        <location filename="../src/MainWindow.cpp" line="11633"/>
+        <location filename="../src/MainWindow.cpp" line="11582"/>
+        <location filename="../src/MainWindow.cpp" line="11634"/>
         <source>Class: %1</source>
         <translation>Sınıf: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11582"/>
+        <location filename="../src/MainWindow.cpp" line="11583"/>
         <source>Role: %1</source>
         <translation>Rol: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11583"/>
+        <location filename="../src/MainWindow.cpp" line="11584"/>
         <source>PARTUUID: %1</source>
         <translation>PARTUUID: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11585"/>
+        <location filename="../src/MainWindow.cpp" line="11586"/>
         <source>Drive: %1</source>
         <translation>Drive: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11588"/>
+        <location filename="../src/MainWindow.cpp" line="11589"/>
         <source>Listed in BootOrder: yes</source>
         <translation>BootOrder&apos;te listelendi: evet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11589"/>
+        <location filename="../src/MainWindow.cpp" line="11590"/>
         <source>Listed in BootOrder: no (omitted by firmware)</source>
         <translation>BootOrder&apos;te listelendi: hiçbir (kullanıcı tarafından karşılanmamış)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11591"/>
+        <location filename="../src/MainWindow.cpp" line="11592"/>
         <source>This entry is currently active (BootCurrent).</source>
         <translation>Bu giriş şu anda aktif (BootCurrent).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11603"/>
+        <location filename="../src/MainWindow.cpp" line="11604"/>
         <source>GRUB menu</source>
         <translation>GRUB menüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11606"/>
+        <location filename="../src/MainWindow.cpp" line="11607"/>
         <source>Direct (UKI)</source>
         <translation>Doğrudan (UKI)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11609"/>
+        <location filename="../src/MainWindow.cpp" line="11610"/>
         <source>Network</source>
         <translation>Ağ Ağı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11612"/>
+        <location filename="../src/MainWindow.cpp" line="11613"/>
         <source>Fallback</source>
         <translation>Sonbahar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11615"/>
+        <location filename="../src/MainWindow.cpp" line="11616"/>
         <source>Firmware</source>
         <translation>Şirketware</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11617"/>
+        <location filename="../src/MainWindow.cpp" line="11618"/>
         <source>Other</source>
         <translation>Diğer</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11632"/>
-        <location filename="../src/MainWindow.cpp" line="11707"/>
+        <location filename="../src/MainWindow.cpp" line="11633"/>
+        <location filename="../src/MainWindow.cpp" line="11708"/>
         <source>Menu entry: %1</source>
         <translation>Menü Giriş: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11633"/>
+        <location filename="../src/MainWindow.cpp" line="11634"/>
         <source>(none)</source>
         <translation>(none)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11635"/>
+        <location filename="../src/MainWindow.cpp" line="11636"/>
         <source>Menuentry id: %1</source>
         <translation>Menuentry id: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11638"/>
+        <location filename="../src/MainWindow.cpp" line="11639"/>
         <source>Source: foreign (detected by os-prober)</source>
         <translation>Kaynak: yabancı (N14X tarafından tespit edildi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11639"/>
+        <location filename="../src/MainWindow.cpp" line="11640"/>
         <source>Source: native</source>
         <translation>Kaynak: yerli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11641"/>
+        <location filename="../src/MainWindow.cpp" line="11642"/>
         <source>This entry is the current GRUB default.</source>
         <translation>Bu giriş şu anki GRUB varsayılan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11647"/>
+        <location filename="../src/MainWindow.cpp" line="11648"/>
         <source>Loads: %1</source>
         <translation>Yükler: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11664"/>
+        <location filename="../src/MainWindow.cpp" line="11665"/>
         <source>Firmware boot entries on this disk</source>
         <translation>Firmaware boot entries on this disk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11666"/>
+        <location filename="../src/MainWindow.cpp" line="11667"/>
         <source>Switch to the EFI/UKI entries view and load it to list this disk&apos;s firmware entries.</source>
         <translation>EFI/UKI girişlerine geçiş ve bu diskin bilgisayar girişlerini listelemek için yükler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11674"/>
+        <location filename="../src/MainWindow.cpp" line="11675"/>
         <source>Boot%1 — %2 — %3 (%4)</source>
         <translation>Boot%1 - %2 - %3 (%4)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12167"/>
+        <location filename="../src/MainWindow.cpp" line="12168"/>
         <source>EFI/UKI entries</source>
         <translation>EFI /UKI girişleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
         <source>Boot</source>
         <translation>Önyükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
         <source>Label</source>
         <translation>Label</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
         <source>Loader</source>
         <translation>Yazıcı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
         <source>Boots</source>
         <translation>Bot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
-        <location filename="../src/MainWindow.cpp" line="12342"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
+        <location filename="../src/MainWindow.cpp" line="12343"/>
         <source>Class</source>
         <translation>Sınıf</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12188"/>
+        <location filename="../src/MainWindow.cpp" line="12189"/>
         <source>Drive</source>
         <translation>Sürücü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12216"/>
+        <location filename="../src/MainWindow.cpp" line="12217"/>
         <source>What booting this firmware entry does.</source>
         <translation>Bu Donanım girişinin ne olduğunu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12243"/>
+        <location filename="../src/MainWindow.cpp" line="12244"/>
         <source>Select Host Maintenance on the protected running-host card, or a repair target in Systems, to manage firmware boot entries. Load Entries lists the current scope&apos;s UEFI entries read-only.</source>
         <translation>Korumalı koşu kartında Host Bakım veya Sistemdeki bir onarım hedefi, Yazılım boot girişlerini yönetmek için. Load Entries, mevcut kapsamın UEFI girişlerini sadece listeler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12254"/>
+        <location filename="../src/MainWindow.cpp" line="12255"/>
         <source>Firmware boot entries</source>
         <translation>Firmaware boot giriş girişleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12264"/>
+        <location filename="../src/MainWindow.cpp" line="12265"/>
         <source>Load Entries</source>
         <translation>Girdileri yükle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12265"/>
-        <location filename="../src/MainWindow.cpp" line="12420"/>
+        <location filename="../src/MainWindow.cpp" line="12266"/>
+        <location filename="../src/MainWindow.cpp" line="12421"/>
         <source>Move Up</source>
         <translation>Move Up</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12266"/>
-        <location filename="../src/MainWindow.cpp" line="12421"/>
+        <location filename="../src/MainWindow.cpp" line="12267"/>
+        <location filename="../src/MainWindow.cpp" line="12422"/>
         <source>Move Down</source>
         <translation>Move Down</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11434"/>
-        <location filename="../src/MainWindow.cpp" line="12268"/>
+        <location filename="../src/MainWindow.cpp" line="11435"/>
+        <location filename="../src/MainWindow.cpp" line="12269"/>
         <source>Delete Selected</source>
         <translation>Seçileni Sil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12269"/>
-        <location filename="../src/MainWindow.cpp" line="14370"/>
+        <location filename="../src/MainWindow.cpp" line="12270"/>
+        <location filename="../src/MainWindow.cpp" line="14371"/>
         <source>EFI-/UKI Restore</source>
         <translation>EFI-/UKI Restore</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12342"/>
+        <location filename="../src/MainWindow.cpp" line="12343"/>
         <source>Menu entry</source>
         <translation>Menü girişi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12342"/>
-        <location filename="../src/MainWindow.cpp" line="40112"/>
-        <location filename="../src/MainWindow.cpp" line="40731"/>
+        <location filename="../src/MainWindow.cpp" line="12343"/>
+        <location filename="../src/MainWindow.cpp" line="40113"/>
+        <location filename="../src/MainWindow.cpp" line="40732"/>
         <source>Default</source>
         <translation>Varsayılan</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12414"/>
+        <location filename="../src/MainWindow.cpp" line="12415"/>
         <source>Load Menu</source>
         <translation>Load Menu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12601"/>
+        <location filename="../src/MainWindow.cpp" line="12602"/>
         <source>Select Host Maintenance on the running host, or a repair target in Systems, to manage firmware boot entries.</source>
         <translation>Çalışan host veya sistemlerde bir onarım hedefi seçin, Yazılım boot girişlerini yönetmek için.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12676"/>
+        <location filename="../src/MainWindow.cpp" line="12677"/>
         <source>Loading firmware boot entries</source>
         <translation>Yüklemek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12687"/>
-        <location filename="../src/MainWindow.cpp" line="12705"/>
+        <location filename="../src/MainWindow.cpp" line="12688"/>
+        <location filename="../src/MainWindow.cpp" line="12706"/>
         <source>List firmware boot entries</source>
         <translation>Liste Listesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12735"/>
+        <location filename="../src/MainWindow.cpp" line="12736"/>
         <source>Firmware boot entries could not be loaded. See Logs for details.</source>
         <translation>Firmaware boot girişleri yüklenmedi. Logs&apos;i ayrıntılar için görün.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12775"/>
+        <location filename="../src/MainWindow.cpp" line="12776"/>
         <source>Loaded %1 firmware boot entries.</source>
         <translation>Loaded %1 Hardware boot entries.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13071"/>
+        <location filename="../src/MainWindow.cpp" line="13072"/>
         <source>Double-click to rename this boot entry. Blank labels are refused.</source>
         <translation>Bu boot girişi yeniden adlandırmak için çift tıkla. Blank etiketleri reddedilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13460"/>
-        <location filename="../src/MainWindow.cpp" line="13471"/>
+        <location filename="../src/MainWindow.cpp" line="13461"/>
+        <location filename="../src/MainWindow.cpp" line="13472"/>
         <source>Running-host</source>
         <translation>Run-host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13460"/>
-        <location filename="../src/MainWindow.cpp" line="13471"/>
+        <location filename="../src/MainWindow.cpp" line="13461"/>
+        <location filename="../src/MainWindow.cpp" line="13472"/>
         <source>Repair-target</source>
         <translation>Onarım- Hedef</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13470"/>
+        <location filename="../src/MainWindow.cpp" line="13471"/>
         <source>%1 firmware entry management is available. Load Entries to list the UEFI entries read-only.</source>
         <translation>%1 Donanım girişi yönetimi mevcuttur. UEFI girişlerini listelemek için kargolar sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13494"/>
+        <location filename="../src/MainWindow.cpp" line="13495"/>
         <source>Load the %1 UEFI firmware boot entries read-only.</source>
         <translation>%1 UEFI Donanım önyükleme girişleri sadece okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13495"/>
-        <location filename="../src/MainWindow.cpp" line="13502"/>
+        <location filename="../src/MainWindow.cpp" line="13496"/>
+        <location filename="../src/MainWindow.cpp" line="13503"/>
         <source>running host&apos;s</source>
         <translation>running host&apos;s</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13495"/>
-        <location filename="../src/MainWindow.cpp" line="13502"/>
+        <location filename="../src/MainWindow.cpp" line="13496"/>
+        <location filename="../src/MainWindow.cpp" line="13503"/>
         <source>repair target&apos;s</source>
         <translation>onarım hedefinin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13582"/>
-        <location filename="../src/MainWindow.cpp" line="13588"/>
-        <location filename="../src/MainWindow.cpp" line="13602"/>
+        <location filename="../src/MainWindow.cpp" line="13583"/>
+        <location filename="../src/MainWindow.cpp" line="13589"/>
+        <location filename="../src/MainWindow.cpp" line="13603"/>
         <source>Select a boot entry row first.</source>
         <translation>İlk önce bir boot girişi satırını seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14182"/>
+        <location filename="../src/MainWindow.cpp" line="14183"/>
         <source>Boot entry delete unavailable</source>
         <translation>Önyükleme girişi silinemez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14187"/>
+        <location filename="../src/MainWindow.cpp" line="14188"/>
         <source>Select a boot entry to delete first.</source>
         <translation>İlk önce silmek için bir boot girişi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14200"/>
+        <location filename="../src/MainWindow.cpp" line="14201"/>
         <source>Boot%1 is the currently active firmware entry (BootCurrent) and cannot be deleted.</source>
         <translation>Boot%1 şu anda aktif bilgisayar girişi (BootCurrent) ve silinemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14204"/>
-        <location filename="../src/MainWindow.cpp" line="14220"/>
+        <location filename="../src/MainWindow.cpp" line="14205"/>
+        <location filename="../src/MainWindow.cpp" line="14221"/>
         <source>Cannot delete boot entry</source>
         <translation>Kaldırıcı girişi silemez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14214"/>
+        <location filename="../src/MainWindow.cpp" line="14215"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be deleted while a repair target is selected.</source>
         <translation>Boot%1, çalışanın kendi bilgisayarlarına ait ve bir onarım hedefi seçilirken silinemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14217"/>
-        <location filename="../src/MainWindow.cpp" line="14279"/>
+        <location filename="../src/MainWindow.cpp" line="14218"/>
+        <location filename="../src/MainWindow.cpp" line="14280"/>
         <source>To manage the running host&apos;s own entries, switch to Host Maintenance first.</source>
         <translation>Çalışan hostnin kendi girişlerini yönetmek için, önce Host Bakım&apos;a geçiş.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14402"/>
-        <location filename="../src/MainWindow.cpp" line="27799"/>
-        <location filename="../src/MainWindow.cpp" line="28013"/>
+        <location filename="../src/MainWindow.cpp" line="14403"/>
+        <location filename="../src/MainWindow.cpp" line="27800"/>
+        <location filename="../src/MainWindow.cpp" line="28014"/>
         <source>Chroot shell</source>
         <translation>Chroot kabuk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14441"/>
-        <location filename="../src/MainWindow.cpp" line="27828"/>
+        <location filename="../src/MainWindow.cpp" line="14442"/>
+        <location filename="../src/MainWindow.cpp" line="27829"/>
         <source>Run Command</source>
         <translation>Komut Çalıştır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14443"/>
-        <location filename="../src/MainWindow.cpp" line="27752"/>
+        <location filename="../src/MainWindow.cpp" line="14444"/>
+        <location filename="../src/MainWindow.cpp" line="27753"/>
         <source>Execute the command inside the selected repair system as root.</source>
         <translation>Seçilen onarım sistemi içindeki komutu kök olarak yerine getirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14497"/>
+        <location filename="../src/MainWindow.cpp" line="14498"/>
         <source>Command output will appear here.</source>
         <translation>Komut çıkışı burada görünecek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14411"/>
-        <location filename="../src/MainWindow.cpp" line="27839"/>
+        <location filename="../src/MainWindow.cpp" line="14412"/>
+        <location filename="../src/MainWindow.cpp" line="27840"/>
         <source>Commands can modify the target system. Review each command before running it.</source>
         <translation>Komutlar hedef sistemini değiştirebilir. Onu çalıştırmadan önce her komutu gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14462"/>
+        <location filename="../src/MainWindow.cpp" line="14463"/>
         <source>Clear Output</source>
         <translation>Clear Çıkış</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14559"/>
+        <location filename="../src/MainWindow.cpp" line="14560"/>
         <source>File copy</source>
         <translation>Dosya kopyası</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14562"/>
+        <location filename="../src/MainWindow.cpp" line="14563"/>
         <source>Copy and verify files in either direction. Host to Repair remounts only the selected target filesystem read-write after safety checks; Repair to Host keeps the repair target read-only. Browse Target Folders reads the selected repair tree through temporary read-only mounts, while transfers use rsync without --delete, path containment, ownership validation and post-copy verification.</source>
         <translation>Her iki yönde dosyaları kopyalayın ve doğrulayın. Sadece seçilen hedef dosya sistemi güvenlik kontrollerinden sonra okunuyor; Host&apos;a onarım hedefi sadece okunur. Hedef Folders, seçilen onarım ağacı geçici okuma-sadece tepeler aracılığıyla okur, transferler olmadan rüt kullanırken -delete, yol tutar, mülkiyet doğrulama ve kopya doğrulama.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14574"/>
+        <location filename="../src/MainWindow.cpp" line="14575"/>
         <source>Preview Changes</source>
         <translation>Değişiklikleri Önizle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14575"/>
-        <location filename="../src/MainWindow.cpp" line="28287"/>
+        <location filename="../src/MainWindow.cpp" line="14576"/>
+        <location filename="../src/MainWindow.cpp" line="28288"/>
         <source>Copy and Verify</source>
         <translation>Kopyala</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14578"/>
+        <location filename="../src/MainWindow.cpp" line="14579"/>
         <source>Run an rsync dry-run through the guarded helper. No files are changed.</source>
         <translation>Korumalı yardımcı aracılığıyla bir rsync kuru çalıştırın. Hiçbir dosya değiştirilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14593"/>
+        <location filename="../src/MainWindow.cpp" line="14594"/>
         <source>Direction:</source>
         <translation>Yön:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14595"/>
-        <location filename="../src/MainWindow.cpp" line="28231"/>
-        <location filename="../src/MainWindow.cpp" line="28246"/>
+        <location filename="../src/MainWindow.cpp" line="14596"/>
+        <location filename="../src/MainWindow.cpp" line="28232"/>
+        <location filename="../src/MainWindow.cpp" line="28247"/>
         <source>Host → Repair</source>
         <translation>Host → Tamir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14596"/>
-        <location filename="../src/MainWindow.cpp" line="28231"/>
-        <location filename="../src/MainWindow.cpp" line="28246"/>
+        <location filename="../src/MainWindow.cpp" line="14597"/>
+        <location filename="../src/MainWindow.cpp" line="28232"/>
+        <location filename="../src/MainWindow.cpp" line="28247"/>
         <source>Repair → Host</source>
         <translation>Glo3X Host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14597"/>
+        <location filename="../src/MainWindow.cpp" line="14598"/>
         <source>Choose which system supplies the source files and which system receives them.</source>
         <translation>Hangi sistem kaynak dosyalarını tedarik eder ve hangi sistem onları alır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14622"/>
-        <location filename="../src/MainWindow.cpp" line="26975"/>
+        <location filename="../src/MainWindow.cpp" line="14623"/>
+        <location filename="../src/MainWindow.cpp" line="26976"/>
         <source>Add Files…</source>
         <translation>Dosyalar ekle…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14623"/>
-        <location filename="../src/MainWindow.cpp" line="26976"/>
+        <location filename="../src/MainWindow.cpp" line="14624"/>
+        <location filename="../src/MainWindow.cpp" line="26977"/>
         <source>Add Folder…</source>
         <translation>Klasör ekle…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14636"/>
+        <location filename="../src/MainWindow.cpp" line="14637"/>
         <source>Remove</source>
         <translation>Kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14637"/>
+        <location filename="../src/MainWindow.cpp" line="14638"/>
         <source>Remove the selected staged source entries from this list.</source>
         <translation>Bu listeden seçilmiş hazırlanan kaynak girişlerini çıkarın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14638"/>
-        <location filename="../src/MainWindow.cpp" line="34708"/>
+        <location filename="../src/MainWindow.cpp" line="14639"/>
+        <location filename="../src/MainWindow.cpp" line="34709"/>
         <source>Clear</source>
         <translation>Temizle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14639"/>
+        <location filename="../src/MainWindow.cpp" line="14640"/>
         <source>Clear every staged source entry from this list.</source>
         <translation>Bu listeden her hazırlanan kaynak girişi açın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14674"/>
+        <location filename="../src/MainWindow.cpp" line="14675"/>
         <source>Choose Path…</source>
         <translation>Path… seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14680"/>
+        <location filename="../src/MainWindow.cpp" line="14681"/>
         <source>3. Ownership and copy policy</source>
         <translation>3. Mülkiyet ve kopyalama politikası</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14683"/>
+        <location filename="../src/MainWindow.cpp" line="14684"/>
         <source>Ownership:</source>
         <translation>Sahiplik:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14685"/>
+        <location filename="../src/MainWindow.cpp" line="14686"/>
         <source>Smart destination ownership (recommended)</source>
         <translation>Akıllı destinasyon sahipliği (recommended)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14686"/>
+        <location filename="../src/MainWindow.cpp" line="14687"/>
         <source>Preserve source numeric UID/GID</source>
         <translation>Kaynak numeric UID/GID</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14876"/>
+        <location filename="../src/MainWindow.cpp" line="14877"/>
         <source>Application log</source>
         <translation>Başvuru logu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14878"/>
+        <location filename="../src/MainWindow.cpp" line="14879"/>
         <source>Shows this application&apos;s session activity. Session files are listed on the left; Save a copy when you need to share troubleshooting details.</source>
         <translation>Bu uygulamanın seans aktivitesini gösterin. Oturum dosyaları solda listelenir; Sorunları sorun giderme ayrıntılarını paylaşmanız gerektiğinde bir kopya kaydedin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14880"/>
+        <location filename="../src/MainWindow.cpp" line="14881"/>
         <source>Save As…</source>
         <translation>Kaydet…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14881"/>
-        <location filename="../src/MainWindow.cpp" line="34703"/>
+        <location filename="../src/MainWindow.cpp" line="14882"/>
+        <location filename="../src/MainWindow.cpp" line="34704"/>
         <source>Clear Register</source>
         <translation>Clear Register</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14900"/>
+        <location filename="../src/MainWindow.cpp" line="14901"/>
         <source>Session logs</source>
         <translation>Oturum logları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14914"/>
+        <location filename="../src/MainWindow.cpp" line="14915"/>
         <source>New Session Log</source>
         <translation>Yeni Oturum Girişi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14915"/>
-        <location filename="../src/MainWindow.cpp" line="35913"/>
+        <location filename="../src/MainWindow.cpp" line="14916"/>
+        <location filename="../src/MainWindow.cpp" line="35914"/>
         <source>Delete</source>
         <translation>Sil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13831"/>
+        <location filename="../src/MainWindow.cpp" line="13832"/>
         <source>Delete firmware boot entry</source>
         <translation>Delete Software boot entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14265"/>
+        <location filename="../src/MainWindow.cpp" line="14266"/>
         <source>Boot entry rename unavailable</source>
         <translation>Önyükleme girişi adı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14276"/>
+        <location filename="../src/MainWindow.cpp" line="14277"/>
         <source>Boot%1 belongs to the running host&apos;s own firmware and cannot be renamed while a repair target is selected.</source>
         <translation>Boot%1, çalışanın kendi bilgisayarlarına ait ve bir onarım hedefi seçilirken yeniden adlandırılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14288"/>
+        <location filename="../src/MainWindow.cpp" line="14289"/>
         <source>Cannot rename boot entry</source>
         <translation>Yeniden önyükleme girişi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13888"/>
+        <location filename="../src/MainWindow.cpp" line="13889"/>
         <source>Rename firmware boot entry</source>
         <translation>Rename Hardware boot entry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14323"/>
+        <location filename="../src/MainWindow.cpp" line="14324"/>
         <source>Boot entry labels cannot be blank; the previous label was kept.</source>
         <translation>Önyükleme girişi etiketi boş olamaz; önceki etiket muhafaza edildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14324"/>
+        <location filename="../src/MainWindow.cpp" line="14325"/>
         <source>Boot entry label</source>
         <translation>Önyükleme girişi etiketi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14324"/>
+        <location filename="../src/MainWindow.cpp" line="14325"/>
         <source>A blank boot entry label is not allowed. The previous label was kept.</source>
         <translation>Boş bir boot girişi etiketi izin verilmez. Önceki etiket tutuldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14332"/>
+        <location filename="../src/MainWindow.cpp" line="14333"/>
         <source>Boot%1 rename cancelled.</source>
         <translation>Boot%1 adı iptal edildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14351"/>
+        <location filename="../src/MainWindow.cpp" line="14352"/>
         <source>Restore boot entries unavailable</source>
         <translation>Geri yükleme girişleri kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14371"/>
+        <location filename="../src/MainWindow.cpp" line="14372"/>
         <source>Reinstall the EFI/UKI bootloader and re-create or re-label missing firmware entries</source>
         <translation>EFI/UKI bootloader&apos;i yeniden yükleyin ve yeniden yaratın veya yeniden-label eksik bilgisayar girişleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14380"/>
+        <location filename="../src/MainWindow.cpp" line="14381"/>
         <source>Restore / regenerate boot entries</source>
         <translation>Geri yükleme / regenerate boot entries</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14917"/>
-        <location filename="../src/MainWindow.cpp" line="27279"/>
+        <location filename="../src/MainWindow.cpp" line="14918"/>
+        <location filename="../src/MainWindow.cpp" line="27280"/>
         <source>Refresh</source>
         <translation>Yenile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14921"/>
-        <location filename="../src/MainWindow.cpp" line="35796"/>
-        <location filename="../src/MainWindow.cpp" line="35807"/>
-        <location filename="../src/MainWindow.cpp" line="35837"/>
-        <location filename="../src/MainWindow.cpp" line="35871"/>
+        <location filename="../src/MainWindow.cpp" line="14922"/>
+        <location filename="../src/MainWindow.cpp" line="35797"/>
+        <location filename="../src/MainWindow.cpp" line="35808"/>
+        <location filename="../src/MainWindow.cpp" line="35838"/>
+        <location filename="../src/MainWindow.cpp" line="35872"/>
         <source>Add Note</source>
         <translation>Not ekle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14922"/>
+        <location filename="../src/MainWindow.cpp" line="14923"/>
         <source>Append a timestamped NOTE entry to the current session log.</source>
         <translation>Mevcut oturum açma girişine zamansız bir NOT girişi uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14939"/>
+        <location filename="../src/MainWindow.cpp" line="14940"/>
         <source>Search log:</source>
         <translation>Arama Girişi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14948"/>
+        <location filename="../src/MainWindow.cpp" line="14949"/>
         <source>Filter application log (fuzzy match; use @section, e.g. @errors, for whole diagnostic sections)…</source>
         <translation>Filtre uygulama logu (fuzzy maç; @bölüm, e.g. @errors, for all diagnosis section)…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14965"/>
+        <location filename="../src/MainWindow.cpp" line="14966"/>
         <source>All entries</source>
         <translation>Bütün girişler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14967"/>
+        <location filename="../src/MainWindow.cpp" line="14968"/>
         <source>Repairs</source>
         <translation>Onarımlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15129"/>
+        <location filename="../src/MainWindow.cpp" line="15130"/>
         <source>Device discovery</source>
         <translation>Cihaz keşfi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15131"/>
+        <location filename="../src/MainWindow.cpp" line="15132"/>
         <source>Show devices without an identified Linux installation</source>
         <translation>Tanımlanmış bir Linux yükleme olmadan ekran cihazları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15132"/>
+        <location filename="../src/MainWindow.cpp" line="15133"/>
         <source>Show removable and USB storage</source>
         <translation>Açık ve USB depolama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15133"/>
+        <location filename="../src/MainWindow.cpp" line="15134"/>
         <source>Show encrypted devices before unlocking</source>
         <translation>Kilitlenmeden önce şifreli cihazlar göster</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15180"/>
+        <location filename="../src/MainWindow.cpp" line="15181"/>
         <source>Repair file system errors (read-only check first)</source>
         <translation>Tamir dosya sistemi hataları (yalnızca ilk önce kontrol edin)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4927"/>
-        <location filename="../src/MainWindow.cpp" line="15183"/>
-        <location filename="../src/MainWindow.cpp" line="38699"/>
-        <location filename="../src/MainWindow.cpp" line="43635"/>
+        <location filename="../src/MainWindow.cpp" line="4928"/>
+        <location filename="../src/MainWindow.cpp" line="15184"/>
+        <location filename="../src/MainWindow.cpp" line="38700"/>
+        <location filename="../src/MainWindow.cpp" line="43636"/>
         <source>Complete interrupted package configuration</source>
         <translation>Tamamlanmış paketi yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4973"/>
-        <location filename="../src/MainWindow.cpp" line="15184"/>
-        <location filename="../src/MainWindow.cpp" line="38700"/>
-        <location filename="../src/MainWindow.cpp" line="42454"/>
+        <location filename="../src/MainWindow.cpp" line="4974"/>
+        <location filename="../src/MainWindow.cpp" line="15185"/>
+        <location filename="../src/MainWindow.cpp" line="38701"/>
+        <location filename="../src/MainWindow.cpp" line="42455"/>
         <source>Repair broken package dependencies</source>
         <translation>Tamir kırık paketi bağımlılıklara bağlı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15186"/>
-        <location filename="../src/MainWindow.cpp" line="42460"/>
+        <location filename="../src/MainWindow.cpp" line="15187"/>
+        <location filename="../src/MainWindow.cpp" line="42461"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Yükseltilmiş paketler (a Adapt APT Simülasyonu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4947"/>
-        <location filename="../src/MainWindow.cpp" line="35096"/>
+        <location filename="../src/MainWindow.cpp" line="4948"/>
+        <location filename="../src/MainWindow.cpp" line="35097"/>
         <source>Rebuild DKMS modules</source>
         <translation>Rebuild DKMS modülleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15189"/>
-        <location filename="../src/MainWindow.cpp" line="42468"/>
+        <location filename="../src/MainWindow.cpp" line="15190"/>
+        <location filename="../src/MainWindow.cpp" line="42469"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Elde edilen grafik giriş yöneticisi ve grafiksel geri yükleme. Hedef hedef hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15188"/>
-        <location filename="../src/MainWindow.cpp" line="38708"/>
-        <location filename="../src/MainWindow.cpp" line="42471"/>
+        <location filename="../src/MainWindow.cpp" line="15189"/>
+        <location filename="../src/MainWindow.cpp" line="38709"/>
+        <location filename="../src/MainWindow.cpp" line="42472"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Rebuild initramfs haritaper /crypttab doğrulamadan sonra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15190"/>
-        <location filename="../src/MainWindow.cpp" line="42448"/>
+        <location filename="../src/MainWindow.cpp" line="15191"/>
+        <location filename="../src/MainWindow.cpp" line="42449"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>EFI / UKI boot yolu (explicit hedefi ESP onarımı)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15191"/>
-        <location filename="../src/MainWindow.cpp" line="38711"/>
-        <location filename="../src/MainWindow.cpp" line="42451"/>
+        <location filename="../src/MainWindow.cpp" line="15192"/>
+        <location filename="../src/MainWindow.cpp" line="38712"/>
+        <location filename="../src/MainWindow.cpp" line="42452"/>
         <source>Update GRUB configuration</source>
         <translation>Güncelleme GRUB yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15192"/>
-        <location filename="../src/MainWindow.cpp" line="38712"/>
-        <location filename="../src/MainWindow.cpp" line="42474"/>
+        <location filename="../src/MainWindow.cpp" line="15193"/>
+        <location filename="../src/MainWindow.cpp" line="38713"/>
+        <location filename="../src/MainWindow.cpp" line="42475"/>
         <source>Update extlinux configuration</source>
         <translation>Güncelleme extlinux yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15154"/>
+        <location filename="../src/MainWindow.cpp" line="15155"/>
         <source>Automatically regenerate read-only diagnostics after repairs or target changes</source>
         <translation>Onarım veya hedef değişikliklerden sonra otomatik olarak tekrarlanabilir okuma-sadece tanı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15427"/>
+        <location filename="../src/MainWindow.cpp" line="15428"/>
         <source>Mandatory safety controls</source>
         <translation>Mandatory güvenlik kontrolleri</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15431"/>
+        <location filename="../src/MainWindow.cpp" line="15432"/>
         <source>Protect every physical device backing /, /boot and /boot/efi</source>
         <translation>Her fiziksel cihazı geri koruma /, /boot ve /boot /</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15432"/>
+        <location filename="../src/MainWindow.cpp" line="15433"/>
         <source>Require explicit confirmation before package installation or repair actions</source>
         <translation>Paket yüklemeden veya onarım eylemlerinden önce açık bir onay gerektirir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15433"/>
+        <location filename="../src/MainWindow.cpp" line="15434"/>
         <source>Require mapper/crypttab consistency before initramfs rebuild</source>
         <translation>initramfs yeniden inşa etmeden önce Mapper/crypttab tutarlılığı gerektirir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15434"/>
+        <location filename="../src/MainWindow.cpp" line="15435"/>
         <source>Preserve pre-rollback Btrfs root and auto-restore it on validation failure</source>
         <translation>Kayıt öncesi Btrfs kökü ve oto-restore it on validation failure</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15435"/>
+        <location filename="../src/MainWindow.cpp" line="15436"/>
         <source>Never log LUKS passphrases or authentication secrets</source>
         <translation>Asla LUKS geçişleri veya kimlik doğrulama sırları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15270"/>
+        <location filename="../src/MainWindow.cpp" line="15271"/>
         <source>Distribution:</source>
         <translation>Mounttım:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15271"/>
+        <location filename="../src/MainWindow.cpp" line="15272"/>
         <source>Package manager family:</source>
         <translation>Paket yönetici ailesi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15272"/>
+        <location filename="../src/MainWindow.cpp" line="15273"/>
         <source>KAuth build support:</source>
         <translation>KAuth inşa desteği:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15279"/>
-        <location filename="../src/MainWindow.cpp" line="15330"/>
+        <location filename="../src/MainWindow.cpp" line="15280"/>
+        <location filename="../src/MainWindow.cpp" line="15331"/>
         <source>Feature</source>
         <translation>Özellik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15279"/>
-        <location filename="../src/MainWindow.cpp" line="15336"/>
+        <location filename="../src/MainWindow.cpp" line="15280"/>
+        <location filename="../src/MainWindow.cpp" line="15337"/>
         <source>Command</source>
         <translation>Komut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15279"/>
-        <location filename="../src/MainWindow.cpp" line="15345"/>
+        <location filename="../src/MainWindow.cpp" line="15280"/>
+        <location filename="../src/MainWindow.cpp" line="15346"/>
         <source>Scope</source>
         <translation>Kapsam</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15280"/>
+        <location filename="../src/MainWindow.cpp" line="15281"/>
         <source>Notes</source>
         <translation>Notlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15413"/>
+        <location filename="../src/MainWindow.cpp" line="15414"/>
         <source>Refresh Capabilities</source>
         <translation>Yenileme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15727"/>
+        <location filename="../src/MainWindow.cpp" line="15728"/>
         <source>Scanning block devices…</source>
         <translation>Taramalı blok cihazları…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15738"/>
         <location filename="../src/MainWindow.cpp" line="15739"/>
+        <location filename="../src/MainWindow.cpp" line="15740"/>
         <source>Device scan failed</source>
         <translation>Cihaz tarama başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15780"/>
+        <location filename="../src/MainWindow.cpp" line="15781"/>
         <source>Device scan complete — discovery did not modify storage</source>
         <translation>Cihaz tarama tamamlandı - keşif depolamayı değiştirmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15839"/>
+        <location filename="../src/MainWindow.cpp" line="15840"/>
         <source>Showing %1 of %2 repair candidate disk(s); %3 running-system disk(s) protected</source>
         <translation>%2 onarım adayı disk(ler)in %1&apos;i gösteriliyor; %3 çalışan sistem diski korunuyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15909"/>
+        <location filename="../src/MainWindow.cpp" line="15910"/>
         <source>Running system protection unresolved</source>
         <translation>Koşu sistemi koruması çözülmemiş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15910"/>
+        <location filename="../src/MainWindow.cpp" line="15911"/>
         <source>No protected physical backing disk was identified</source>
         <translation>Korumalı fiziksel gerileme diski tespit edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15920"/>
+        <location filename="../src/MainWindow.cpp" line="15921"/>
         <source>Current running Linux system</source>
         <translation>Mevcut işletim Linux sistemi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15924"/>
+        <location filename="../src/MainWindow.cpp" line="15925"/>
         <source>Protected running-system storage</source>
         <translation>Korumalı koşu sistemi depolama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15925"/>
+        <location filename="../src/MainWindow.cpp" line="15926"/>
         <source>Critical mounts: %1</source>
         <translation>Kritik bağlama noktaları: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16144"/>
+        <location filename="../src/MainWindow.cpp" line="16145"/>
         <source>Showing protected running-host details</source>
         <translation>Korumalı koşu-host ayrıntıları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16267"/>
+        <location filename="../src/MainWindow.cpp" line="16268"/>
         <source>Host maintenance unavailable</source>
         <translation>Host bakımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16324"/>
+        <location filename="../src/MainWindow.cpp" line="16325"/>
         <source>Exit Host Maintenance</source>
         <translation>Çıkış Host Bakım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16386"/>
+        <location filename="../src/MainWindow.cpp" line="16387"/>
         <source>Host default unavailable</source>
         <translation>Host varsayılan olarak kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16404"/>
+        <location filename="../src/MainWindow.cpp" line="16405"/>
         <source>Make host the default boot entry</source>
         <translation>Varsayılan önyükleme girişine host yapın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16405"/>
+        <location filename="../src/MainWindow.cpp" line="16406"/>
         <source>Restore/ensure and select the running host&apos;s default boot entry?</source>
         <translation>Geri yükleme/ensure and select the running host&apos;s default boot entry?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16392"/>
-        <location filename="../src/MainWindow.cpp" line="30731"/>
+        <location filename="../src/MainWindow.cpp" line="16393"/>
+        <location filename="../src/MainWindow.cpp" line="30732"/>
         <source>default boot entry</source>
         <translation>varsayılan önyükleme girdisi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16393"/>
-        <location filename="../src/MainWindow.cpp" line="30732"/>
+        <location filename="../src/MainWindow.cpp" line="16394"/>
+        <location filename="../src/MainWindow.cpp" line="30733"/>
         <source>%1 default boot entry</source>
         <translation>%1 varsayılan boot girişi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16396"/>
+        <location filename="../src/MainWindow.cpp" line="16397"/>
         <source>Host disk: %1
 Root: %2
 
@@ -11804,7 +11809,7 @@ Kök: %2
 Boot Bitch host ESP, doğrulanmış %3&apos;i yeniden tanımlayacak ve ilk önce BootOrder&apos;de gerçekleşecek. Geri dönüş / keşif rotası ve diğer her bilgisayar girişi önlenebilir ve asla silinmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16400"/>
+        <location filename="../src/MainWindow.cpp" line="16401"/>
         <source>Host disk: %1
 Root: %2
 
@@ -11815,22 +11820,22 @@ Kök: %2
 Boot Bitch, doğrulanmış %3&apos;i geri yüklemek ve varsayılan olarak seçer. Her diğer boot girişi önlenebilir kalır ve asla silinmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16417"/>
+        <location filename="../src/MainWindow.cpp" line="16418"/>
         <source>Make host default boot entry</source>
         <translation>host default boot girişi yapın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16512"/>
+        <location filename="../src/MainWindow.cpp" line="16513"/>
         <source>Host default set to %1</source>
         <translation>Host varsayılan %1&apos;e ayarlandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16513"/>
+        <location filename="../src/MainWindow.cpp" line="16514"/>
         <source>Host default verified</source>
         <translation>Host varsayılan doğrulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16513"/>
+        <location filename="../src/MainWindow.cpp" line="16514"/>
         <source>%1
 
 Full helper output is available in Logs.</source>
@@ -11839,27 +11844,27 @@ Full helper output is available in Logs.</source>
 Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16520"/>
+        <location filename="../src/MainWindow.cpp" line="16521"/>
         <source>Host default not verified: the helper did not name a verified boot entry.</source>
         <translation>Host varsayılan doğrulanmadı: yardımcı doğrulanmış bir boot girişi adı vermedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16521"/>
+        <location filename="../src/MainWindow.cpp" line="16522"/>
         <source>Host default not verified</source>
         <translation>Host varsayılan doğrulanmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16528"/>
+        <location filename="../src/MainWindow.cpp" line="16529"/>
         <source>Host default operation failed: %1</source>
         <translation>Host varsayılan operasyon başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16529"/>
+        <location filename="../src/MainWindow.cpp" line="16530"/>
         <source>Host default operation failed</source>
         <translation>Host varsayılan operasyon başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16529"/>
+        <location filename="../src/MainWindow.cpp" line="16530"/>
         <source>The host default operation failed: %1
 
 Full helper output is available in Logs.</source>
@@ -11868,380 +11873,380 @@ Full helper output is available in Logs.</source>
 Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16579"/>
+        <location filename="../src/MainWindow.cpp" line="16580"/>
         <source>Pending inspection</source>
         <translation>Pending denetimi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16602"/>
+        <location filename="../src/MainWindow.cpp" line="16603"/>
         <source>PROTECTED — running system; read-only details only</source>
         <translation>PROTECTED – koşu sistemi; sadece ayrıntılar sadece</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16604"/>
+        <location filename="../src/MainWindow.cpp" line="16605"/>
         <source>Live / installer media — not selectable</source>
         <translation>Live / installer media – seçilemez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16606"/>
+        <location filename="../src/MainWindow.cpp" line="16607"/>
         <source>Unlock required before selection</source>
         <translation>Seçilmeden önce gerekli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16607"/>
+        <location filename="../src/MainWindow.cpp" line="16608"/>
         <source>Eligible repair candidate</source>
         <translation>Uygun onarım adayı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16636"/>
+        <location filename="../src/MainWindow.cpp" line="16637"/>
         <source>Commit this physical drive as the repair target.</source>
         <translation>Bu fiziksel sürücüyü onarım hedefi olarak kabul edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16639"/>
+        <location filename="../src/MainWindow.cpp" line="16640"/>
         <source>Live / installer media is read-only boot media and cannot be selected as a repair target.</source>
         <translation>Live / installer medyası sadece boot medyası okunur ve onarım hedefi olarak seçilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16641"/>
+        <location filename="../src/MainWindow.cpp" line="16642"/>
         <source>Unlock the encrypted volume first; Select Target becomes available after a Linux filesystem is detected.</source>
         <translation>İlk önce şifreli hacmi açın; Hedefi bir Linux dosya sistemi tespit edildikten sonra kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16644"/>
+        <location filename="../src/MainWindow.cpp" line="16645"/>
         <source>No selectable repair target was detected on this drive.</source>
         <translation>Bu sürücüde seçici onarım hedefi tespit edilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16645"/>
+        <location filename="../src/MainWindow.cpp" line="16646"/>
         <source>The protected running host cannot be selected as a repair target.</source>
         <translation>Korumalı koşu host onarım hedefi olarak seçilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16661"/>
+        <location filename="../src/MainWindow.cpp" line="16662"/>
         <source>Already unlocked before this Boot Bitch session. No unlock operation was performed here; the visible mapper will be reused and will not be closed by Boot Bitch.</source>
         <translation>Zaten bu Boot Bitch oturumundan önce ortaya çıktı. Burada açıklanmadı; görünür harita yeniden kullanılabilir ve Boot Bitch tarafından kapalı olmayacak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16669"/>
+        <location filename="../src/MainWindow.cpp" line="16670"/>
         <source>Already Unlocked</source>
         <translation>Zaten Unlocked</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16679"/>
+        <location filename="../src/MainWindow.cpp" line="16680"/>
         <source>No locked LUKS component is currently visible on this selected drive.</source>
         <translation>Kilitli LUKS bileşeni şu anda bu seçilmiş sürücüde görünür.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16681"/>
+        <location filename="../src/MainWindow.cpp" line="16682"/>
         <source>The protected running host cannot be unlocked or modified by Boot Bitch.</source>
         <translation>Korumalı koşu host Boot Bitch tarafından açılamaz veya değiştirilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16704"/>
-        <location filename="../src/MainWindow.cpp" line="16744"/>
+        <location filename="../src/MainWindow.cpp" line="16705"/>
+        <location filename="../src/MainWindow.cpp" line="16745"/>
         <source>Target unavailable</source>
         <translation>Hedef mevcut değildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16704"/>
+        <location filename="../src/MainWindow.cpp" line="16705"/>
         <source>The selected drive is no longer available. Refresh devices and select it again.</source>
         <translation>Seçilmiş sürücü artık mevcut değildir. Yeni cihazlar ve tekrar seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16717"/>
+        <location filename="../src/MainWindow.cpp" line="16718"/>
         <source>Protected system</source>
         <translation>Korumalı sistem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16717"/>
+        <location filename="../src/MainWindow.cpp" line="16718"/>
         <source>The running system cannot be selected as a repair target.</source>
         <translation>Koşu sistemi bir onarım hedefi olarak seçilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16726"/>
+        <location filename="../src/MainWindow.cpp" line="16727"/>
         <source>Live / installer media cannot be selected</source>
         <translation>Live / installer medyası seçilebilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16726"/>
+        <location filename="../src/MainWindow.cpp" line="16727"/>
         <source>This drive carries read-only live/installer media. Insert or select a data drive instead; the boot media itself is never a repair target.</source>
         <translation>Bu sürücü sadece canlı / yükleyici medya taşır. Bunun yerine bir veri sürücüsü seçin veya seçin; boot medyasının kendisi asla bir onarım hedefi değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16740"/>
+        <location filename="../src/MainWindow.cpp" line="16741"/>
         <source>Unlock or select a Linux system first</source>
         <translation>Unlock veya Linux sistemini ilk önce seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16740"/>
+        <location filename="../src/MainWindow.cpp" line="16741"/>
         <source>This encrypted drive has no visible Linux filesystem yet. Use Unlock, refresh devices, and select the target after its Linux root is detected.</source>
         <translation>Bu şifreli sürücü henüz görünür Linux dosya sistemi yoktur. Unlock, yenileme cihazları kullanın ve Linux kökünün tespit edilmesinden sonra hedefi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16744"/>
+        <location filename="../src/MainWindow.cpp" line="16745"/>
         <source>This drive has no resolvable target component. Refresh devices and select it again.</source>
         <translation>Bu sürücü resolvable hedef bileşeni yoktur. Yeni cihazlar ve tekrar seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16823"/>
+        <location filename="../src/MainWindow.cpp" line="16824"/>
         <source>Repair drive selected: %1</source>
         <translation>Seçilmiş onarım: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17155"/>
+        <location filename="../src/MainWindow.cpp" line="17156"/>
         <source>Requesting administrator authorization</source>
         <translation>Yönetici izni talep etmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17200"/>
-        <location filename="../src/MainWindow.cpp" line="17416"/>
+        <location filename="../src/MainWindow.cpp" line="17201"/>
+        <location filename="../src/MainWindow.cpp" line="17417"/>
         <source>Administrator authorization active for this Boot Bitch window</source>
         <translation>Bu Boot Bitch pencere için aktif olan yönetici izni</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18026"/>
+        <location filename="../src/MainWindow.cpp" line="18027"/>
         <source>Requesting administrator authorization…</source>
         <translation>Yönetici İzin Vermek …</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18039"/>
+        <location filename="../src/MainWindow.cpp" line="18040"/>
         <source>Administrator authorization deferred — diagnostics will regenerate after you authorize.</source>
         <translation>Yöneticilerin yetkilendirilmesi – tanılar yazarlık yaptıktan sonra yeniden üretecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18046"/>
+        <location filename="../src/MainWindow.cpp" line="18047"/>
         <source>Administrator authorization failed — press Authorize to retry.</source>
         <translation>Yönetici izni başarısız oldu - basın Yazar yeniden deneme.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18645"/>
-        <location filename="../src/MainWindow.cpp" line="20192"/>
+        <location filename="../src/MainWindow.cpp" line="18646"/>
+        <location filename="../src/MainWindow.cpp" line="20193"/>
         <source>another privileged operation</source>
         <translation>Başka bir ayrıcalıklı operasyon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18649"/>
+        <location filename="../src/MainWindow.cpp" line="18650"/>
         <source>superseded by the scope change to %1 and was not queued</source>
         <translation>%1&apos;e kapsamı değişikliği tarafından süpersedildi ve kuyruklanmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18650"/>
+        <location filename="../src/MainWindow.cpp" line="18651"/>
         <source>refused because &apos;%1&apos; is still running and was not queued. Wait for it to finish and retry, or cancel it</source>
         <translation>&quot;%1&quot; hala çalışıyor ve kuyruklanmadı. bitirmek ve yeniden denemesi ya da iptal etmek için bekleyin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18651"/>
+        <location filename="../src/MainWindow.cpp" line="18652"/>
         <source>Privileged request &apos;%1&apos; was %2.</source>
         <translation>Privileged isteği &quot;%1&quot; %2 idi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18654"/>
+        <location filename="../src/MainWindow.cpp" line="18655"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.
 </source>
         <translation>ERROR: Privileged isteği ‘%1’ %2 idi.
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18838"/>
+        <location filename="../src/MainWindow.cpp" line="18839"/>
         <source>The administrator authorization session could not be established.</source>
         <translation>Yönetici izni oturumu kurulamadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17287"/>
-        <location filename="../src/MainWindow.cpp" line="17290"/>
-        <location filename="../src/MainWindow.cpp" line="17293"/>
-        <location filename="../src/MainWindow.cpp" line="17603"/>
-        <location filename="../src/MainWindow.cpp" line="17606"/>
-        <location filename="../src/MainWindow.cpp" line="17609"/>
-        <location filename="../src/MainWindow.cpp" line="18861"/>
+        <location filename="../src/MainWindow.cpp" line="17288"/>
+        <location filename="../src/MainWindow.cpp" line="17291"/>
+        <location filename="../src/MainWindow.cpp" line="17294"/>
+        <location filename="../src/MainWindow.cpp" line="17604"/>
+        <location filename="../src/MainWindow.cpp" line="17607"/>
+        <location filename="../src/MainWindow.cpp" line="17610"/>
+        <location filename="../src/MainWindow.cpp" line="18862"/>
         <source>Authorization unavailable</source>
         <translation>Yazarizasyon kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18872"/>
+        <location filename="../src/MainWindow.cpp" line="18873"/>
         <source>The privileged helper session is not running; the plan stopped before its request started.</source>
         <translation>ayrıcalıklı yardım seansı çalışmıyor; plan, isteği başlamadan önce durduruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18885"/>
+        <location filename="../src/MainWindow.cpp" line="18886"/>
         <source>Using the authorized Boot Bitch administrator session. The GUI itself is still running as your normal user.</source>
         <translation>yetkili Boot Bitch yönetici oturumunu kullanarak. GUI&apos;nin kendisi hala normal kullanıcınız olarak çalışıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19058"/>
+        <location filename="../src/MainWindow.cpp" line="19059"/>
         <source>Privileged request &apos;%1&apos; exceeded the %2 safety limit; aborting the request and closing the unresponsive helper session so the UI cannot stay busy indefinitely.</source>
         <translation>Privileged isteği ‘%1’ %2 güvenlik limitini aştı; istekten vazgeçin ve sorumlu yardım oturumu kapatın, böylece UI süresiz olarak meşgul olamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19061"/>
+        <location filename="../src/MainWindow.cpp" line="19062"/>
         <source>The privileged operation exceeded the %1 safety limit and was aborted. Review the output before retrying.</source>
         <translation>ayrıcalıklı operasyon %1 güvenlik limitini aştı ve aborted oldu. Yeniden denemeden önce çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19413"/>
+        <location filename="../src/MainWindow.cpp" line="19414"/>
         <source>ERROR: The privileged request exceeded the interactive prompt budget; treating the request as a protocol failure.</source>
         <translation>ERROR: ayrıcalıklı istek etkileşimli hızlı bütçeyi aştı; isteki bir protokol başarısızlığı olarak tedavi edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14515"/>
+        <location filename="../src/MainWindow.cpp" line="14516"/>
         <source>Answer (for example: y, n, Y, I, N, Z, or a word)</source>
         <translation>Cevap (örneğin: y, n, Y, I, N, Z veya bir kelime)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19722"/>
+        <location filename="../src/MainWindow.cpp" line="19723"/>
         <source>Privileged operation completed successfully. Administrator authorization remains active for this Boot Bitch window.</source>
         <translation>Privileged işlemi başarıyla tamamlandı. Yönetici izni bu Boot Bitch penceresi için aktif kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19723"/>
+        <location filename="../src/MainWindow.cpp" line="19724"/>
         <source>Privileged operation stopped with an error. Administrator authorization remains active; review the output before closing.</source>
         <translation>Privileged operasyonu bir hatayla durdu. Yönetici izni aktif kalır; kapatmadan önce çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19792"/>
+        <location filename="../src/MainWindow.cpp" line="19793"/>
         <source>The privileged helper session ended unexpectedly. The next root action will require authorization again.</source>
         <translation>ayrıcalıklı yardımcı seans beklenmedik bir şekilde sona erdi. Bir sonraki kök eylemi tekrar yetki gerektirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19963"/>
+        <location filename="../src/MainWindow.cpp" line="19964"/>
         <source>ERROR: Privileged request &apos;%1&apos; exceeded the %2 safety limit; the request was aborted and the unresponsive helper session was closed. The operation may not have completed.</source>
         <translation>ERROR: Privileged isteği &quot;%1&quot; %2 güvenlik limitini aştı; istek bir planlandı ve sorumlu yardım oturumu kapatıldı. Operasyon tamamlanmamış olabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20254"/>
+        <location filename="../src/MainWindow.cpp" line="20255"/>
         <source>Unlock not required</source>
         <translation>Unlock gerekli değil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20255"/>
+        <location filename="../src/MainWindow.cpp" line="20256"/>
         <source>This drive already has an unlocked Linux filesystem. Boot Bitch will reuse the existing mapper.</source>
         <translation>Bu sürücü zaten açıklanmış bir Linux dosya sistemi var. Boot Bitch mevcut haritayı yeniden kullanacak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20256"/>
+        <location filename="../src/MainWindow.cpp" line="20257"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
         <translation>Seçilen sürücü şu anda açılacak olan kilit bir LUKS bileşeni içermiyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20263"/>
-        <location filename="../src/MainWindow.cpp" line="20286"/>
+        <location filename="../src/MainWindow.cpp" line="20264"/>
+        <location filename="../src/MainWindow.cpp" line="20287"/>
         <source>Unlock unavailable</source>
         <translation>Unlock kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="17320"/>
-        <location filename="../src/MainWindow.cpp" line="20263"/>
-        <location filename="../src/MainWindow.cpp" line="42603"/>
-        <location filename="../src/MainWindow.cpp" line="42640"/>
+        <location filename="../src/MainWindow.cpp" line="17321"/>
+        <location filename="../src/MainWindow.cpp" line="20264"/>
+        <location filename="../src/MainWindow.cpp" line="42604"/>
+        <location filename="../src/MainWindow.cpp" line="42641"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>ayrıcalıklı Boot Bitch yardımcı bulunamadı. Yeniden inşa etmek veya bu kaynak ağacı kurmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20270"/>
+        <location filename="../src/MainWindow.cpp" line="20271"/>
         <source>Unlocking %1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20296"/>
+        <location filename="../src/MainWindow.cpp" line="20297"/>
         <source>Unlock LUKS repair target</source>
         <translation>Unlock LUKS onarım hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20327"/>
+        <location filename="../src/MainWindow.cpp" line="20328"/>
         <source>LUKS volume:</source>
         <translation>LUKS hacmi:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20347"/>
+        <location filename="../src/MainWindow.cpp" line="20348"/>
         <source>Enter the passphrase to unlock this volume.</source>
         <translation>Bu hacmi kilidini açmak için geçişe girin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20354"/>
+        <location filename="../src/MainWindow.cpp" line="20355"/>
         <source>LUKS passphrase</source>
         <translation>LUKS passphrase</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20359"/>
+        <location filename="../src/MainWindow.cpp" line="20360"/>
         <source>Administrator authorization is already active. The passphrase is sent only to cryptsetup over the privileged helper pipe and is never logged or placed on a command line.</source>
         <translation>Yönetici izni zaten aktif. Geçiş sadece ayrıcalıklı yardımcı boru üzerinden şifrelenmek için gönderilir ve asla bir komut hattına girilmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20393"/>
+        <location filename="../src/MainWindow.cpp" line="20394"/>
         <source>Passphrase required</source>
         <translation>Passphrase gerekli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20393"/>
+        <location filename="../src/MainWindow.cpp" line="20394"/>
         <source>An empty passphrase was not submitted. Enter the LUKS passphrase or choose Cancel.</source>
         <translation>Boş bir geçiş yapılmadı. LUKS passphrase girin veya Cancel&apos;u seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20405"/>
+        <location filename="../src/MainWindow.cpp" line="20406"/>
         <source>Unlock LUKS target</source>
         <translation>Unlock LUKS hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20434"/>
+        <location filename="../src/MainWindow.cpp" line="20435"/>
         <source>Passphrase not accepted</source>
         <translation>Passphrase kabul edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20435"/>
+        <location filename="../src/MainWindow.cpp" line="20436"/>
         <source>The LUKS passphrase was not accepted.</source>
         <translation>LUKS passphrase kabul edilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20436"/>
+        <location filename="../src/MainWindow.cpp" line="20437"/>
         <source>Try again? Administrator authorization remains active, so only the disk passphrase will be requested again.</source>
         <translation>Tekrar deneyin? Yönetici izni aktif kalır, bu yüzden sadece disk geçişi tekrar talep edilecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20475"/>
+        <location filename="../src/MainWindow.cpp" line="20476"/>
         <source>Encrypted target unlocked — select or reselect the repair target</source>
         <translation>Şifrelenen hedef kilidini açtı - onarım hedefini seçin veya yeniden seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20490"/>
-        <location filename="../src/MainWindow.cpp" line="20542"/>
+        <location filename="../src/MainWindow.cpp" line="20491"/>
+        <location filename="../src/MainWindow.cpp" line="20543"/>
         <source>Host maintenance: %1</source>
         <translation>Host bakım: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20495"/>
-        <location filename="../src/MainWindow.cpp" line="40359"/>
+        <location filename="../src/MainWindow.cpp" line="20496"/>
+        <location filename="../src/MainWindow.cpp" line="40360"/>
         <source>Target: %1</source>
         <translation>Hedef: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20496"/>
+        <location filename="../src/MainWindow.cpp" line="20497"/>
         <source>Selected physical repair drive: %1</source>
         <translation>Seçilmiş fiziksel onarım sürüş: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20545"/>
+        <location filename="../src/MainWindow.cpp" line="20546"/>
         <source>Committed target: %1</source>
         <translation>Seçilmiş hedef: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20634"/>
+        <location filename="../src/MainWindow.cpp" line="20635"/>
         <source>✓ SELECTED TARGET  •  %1</source>
         <translation>✓ Seçilmiş hedef • %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20842"/>
+        <location filename="../src/MainWindow.cpp" line="20843"/>
         <source>The running host root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Çalışan kök Btrfs değil, bu yüzden Btrfs anlıkleri mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20843"/>
+        <location filename="../src/MainWindow.cpp" line="20844"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
         <translation>Seçilen Linux kökü Btrfs değil, bu yüzden Btrfs anlıkleri mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11448"/>
-        <location filename="../src/MainWindow.cpp" line="21029"/>
+        <location filename="../src/MainWindow.cpp" line="11449"/>
+        <location filename="../src/MainWindow.cpp" line="21030"/>
         <source>Inspect the selected snapshot read-only.</source>
         <translation>Seçilen snapshot&apos;ı sadece okuyun.</translation>
     </message>
@@ -12256,112 +12261,112 @@ Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
         <translation>FAIL: kernel kaldırıldı %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12224"/>
+        <location filename="../src/MainWindow.cpp" line="12225"/>
         <source>Select an entry to enable actions; double-click Label to rename.</source>
         <translation>Eylemleri etkinleştirebilmek için bir giriş seçin; iki tıklama etiketi yeniden adlandırmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12277"/>
-        <location filename="../src/MainWindow.cpp" line="13616"/>
+        <location filename="../src/MainWindow.cpp" line="12278"/>
+        <location filename="../src/MainWindow.cpp" line="13617"/>
         <source>Re-create or re-label missing UKI/fallback/WebFAI/iPXE entries.</source>
         <translation>Re-create veya re-label eksik UKI / düşüş /WebFAI /iPXE girişleri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13593"/>
+        <location filename="../src/MainWindow.cpp" line="13594"/>
         <source>Apply pending reorder, delete and rename changes.</source>
         <translation>Yeniden sipariş, silme ve değiştirme işlemleri uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13601"/>
+        <location filename="../src/MainWindow.cpp" line="13602"/>
         <source>Mark the selected entry for deletion; Save applies it.</source>
         <translation>Mark the selected entry for deletion; Save geçerlidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14433"/>
-        <location filename="../src/MainWindow.cpp" line="27821"/>
+        <location filename="../src/MainWindow.cpp" line="14434"/>
+        <location filename="../src/MainWindow.cpp" line="27822"/>
         <source>Command to run, for example: refresh package metadata</source>
         <translation>Çalıştırılacak komut, örneğin: paket meta verilerini yenile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14434"/>
-        <location filename="../src/MainWindow.cpp" line="27822"/>
+        <location filename="../src/MainWindow.cpp" line="14435"/>
+        <location filename="../src/MainWindow.cpp" line="27823"/>
         <source>Command to run, for example: %1</source>
         <translation>Çalıştırılacak komut, örneğin: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18213"/>
+        <location filename="../src/MainWindow.cpp" line="18214"/>
         <source>Cancel operation</source>
         <translation>Cancel operasyon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18214"/>
+        <location filename="../src/MainWindow.cpp" line="18215"/>
         <source>Cancel the running operation? Changes already applied cannot be undone.</source>
         <translation>Çalışan operasyonu iptal et? Zaten uygulanan değişiklikler geri alınamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18220"/>
+        <location filename="../src/MainWindow.cpp" line="18221"/>
         <source>Stopping the running operation…</source>
         <translation>Çalışan operasyonu durdurun…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18653"/>
+        <location filename="../src/MainWindow.cpp" line="18654"/>
         <source>ERROR: Privileged request &apos;%1&apos; was %2.</source>
         <translation>ERROR: Privileged isteği ‘%1’ %2 idi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19353"/>
+        <location filename="../src/MainWindow.cpp" line="19354"/>
         <source>Protocol note: a PROMPT record exceeded the 16384-byte payload bound and was dropped; the helper was answered with an empty ANSWER record.</source>
         <translation>Protokol notu: Bir PROMPT kaydı 16384-bayt ödeme yükünü aştı ve düştü; yardımcı boş bir ANSWER kaydı ile cevaplandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19719"/>
-        <location filename="../src/MainWindow.cpp" line="20090"/>
+        <location filename="../src/MainWindow.cpp" line="19720"/>
+        <location filename="../src/MainWindow.cpp" line="20091"/>
         <source>The privileged operation was stopped at your request before any stage reported a change. Review the output before closing; cached diagnostics remain valid.</source>
         <translation>Herhangi bir aşamadan önce talepinizde ayrıcalıklı operasyon durduruldu. Kapanıştan önce çıktıyı gözden geçirin; önbellekli tanılar geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20005"/>
+        <location filename="../src/MainWindow.cpp" line="20006"/>
         <source>The privileged operation &apos;%1&apos; was stopped at your request. It was aborted before any stage reported a change, so cached diagnostics remain valid.</source>
         <translation>“%1” ayrıcalıklı operasyon isteğinizde durduruldu. Herhangi bir aşamadan önce bir değişiklik rapor edildi, bu nedenle önbellekli tanı geçerli kaldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20204"/>
+        <location filename="../src/MainWindow.cpp" line="20205"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; is waiting for the running &apos;%1&apos; to finish and will start as soon as it does.</source>
         <translation>Privileged isteği ‘Unlock LUKS hedefi’, bitirmek için çalışan ‘%1’i bekliyor ve en kısa zamanda başlayacak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20213"/>
+        <location filename="../src/MainWindow.cpp" line="20214"/>
         <source>Privileged request &apos;Unlock LUKS target&apos; waited for the running &apos;%1&apos; but it did not finish in time; the request was refused.</source>
         <translation>Privileged request &apos;Unlock LUKS hedefi&apos; koşmayı bekledi &apos;%1&apos; ama zamanında bitmedi; istek reddedildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20216"/>
+        <location filename="../src/MainWindow.cpp" line="20217"/>
         <source>Unlock refused: another privileged operation is still running.</source>
         <translation>Unlock reddetti: Başka bir ayrıcalıklı operasyon hala çalışıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21030"/>
+        <location filename="../src/MainWindow.cpp" line="21031"/>
         <source>Select a snapshot row first.</source>
         <translation>İlk önce bir anlık satır seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21039"/>
-        <location filename="../src/MainWindow.cpp" line="21052"/>
+        <location filename="../src/MainWindow.cpp" line="21040"/>
+        <location filename="../src/MainWindow.cpp" line="21053"/>
         <source>Select a valid Linux root snapshot first.</source>
         <translation>İlk önce geçerli bir Linux kök fotoğrafını seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21275"/>
+        <location filename="../src/MainWindow.cpp" line="21276"/>
         <source>Btrfs snapshot preload for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>Btrfs %1 için anlık yük, çalışan ayrıcalıklı operasyon sona erinceye kadar ertelenmiştir; istek sıralanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21298"/>
+        <location filename="../src/MainWindow.cpp" line="21299"/>
         <source>Loading Btrfs snapshots in the background…</source>
         <translation>Btrfs arka planda anlık görüntüler…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21375"/>
+        <location filename="../src/MainWindow.cpp" line="21376"/>
         <source>Btrfs snapshot inventory is not applicable: the running host root filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the running host was not modified.</source>
@@ -12370,7 +12375,7 @@ No snapshot was loaded and the running host was not modified.</source>
 Hiçbir anlık yüklenmedi ve çalışan ev değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21376"/>
+        <location filename="../src/MainWindow.cpp" line="21377"/>
         <source>Btrfs snapshot inventory is not applicable: the selected target filesystem is %1, not Btrfs.
 
 No snapshot was loaded and the target was not modified.</source>
@@ -12379,47 +12384,47 @@ No snapshot was loaded and the target was not modified.</source>
 Hiçbir anlık yüklenmedi ve hedef değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21400"/>
+        <location filename="../src/MainWindow.cpp" line="21401"/>
         <source>Snapshot inventory unavailable</source>
         <translation>Snapshot envanteri kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21429"/>
+        <location filename="../src/MainWindow.cpp" line="21430"/>
         <source>Btrfs snapshot inventory for %1 is deferred until the running privileged operation finishes; the request was not queued.</source>
         <translation>%1 için Btrfs anlık envanteri, çalışan ayrıcalıklı operasyon sona erinceye kadar ertelenmiştir; istek kuyruklanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21439"/>
+        <location filename="../src/MainWindow.cpp" line="21440"/>
         <source>Loading Btrfs snapshots after the running operation finishes…</source>
         <translation>Operasyon bittikten sonra Btrfs anlık görüntüler…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21457"/>
+        <location filename="../src/MainWindow.cpp" line="21458"/>
         <source>Loading running-host Btrfs snapshots</source>
         <translation>Yükleniyor-host Btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21458"/>
+        <location filename="../src/MainWindow.cpp" line="21459"/>
         <source>Loading Btrfs snapshots</source>
         <translation>Yükleniyor Btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21496"/>
+        <location filename="../src/MainWindow.cpp" line="21497"/>
         <source>Load running-host Btrfs snapshots</source>
         <translation>Load running-host Btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21497"/>
+        <location filename="../src/MainWindow.cpp" line="21498"/>
         <source>Load Btrfs snapshots</source>
         <translation>Yük Btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21573"/>
+        <location filename="../src/MainWindow.cpp" line="21574"/>
         <source>Snapshot inventory failed. See Logs for details.</source>
         <translation>Snapshot envanteri başarısız oldu. Logs&apos;i ayrıntılar için görün.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21713"/>
+        <location filename="../src/MainWindow.cpp" line="21714"/>
         <source>Loaded %1 running-host Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -12428,7 +12433,7 @@ No snapshot or host file was modified.</source>
 Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21715"/>
+        <location filename="../src/MainWindow.cpp" line="21716"/>
         <source>Loaded %1 Btrfs root snapshot(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -12437,37 +12442,37 @@ No snapshot or target file was modified.</source>
 Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21720"/>
+        <location filename="../src/MainWindow.cpp" line="21721"/>
         <source>No Snapper-style Btrfs root snapshots or Boot Bitch rollback backups were found on the running host. The scan was read-only.</source>
         <translation>Snapper-style Btrfs kök anlık görüntüler veya Boot Bitch rollback yedeklemeleri koşu hostunda bulundu. Tarama sadece okunmuştu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21721"/>
+        <location filename="../src/MainWindow.cpp" line="21722"/>
         <source>No Snapper-style Btrfs root snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Snapper-style Btrfs kök anlık görüntüler seçilmiş hedef üzerinde bulundu. Tarama sadece okunmuştu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22380"/>
+        <location filename="../src/MainWindow.cpp" line="22381"/>
         <source>Inspecting running-host snapshot %1</source>
         <translation>Inspecting running-host snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22383"/>
+        <location filename="../src/MainWindow.cpp" line="22384"/>
         <source>Inspecting snapshot %1</source>
         <translation>Inspecting snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22404"/>
+        <location filename="../src/MainWindow.cpp" line="22405"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
         <translation>Inspect running-host Btrfs snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22407"/>
+        <location filename="../src/MainWindow.cpp" line="22408"/>
         <source>Inspect Btrfs snapshot %1</source>
         <translation>Inspect Btrfs snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22362"/>
+        <location filename="../src/MainWindow.cpp" line="22363"/>
         <source>Captured: %1
 
 %2</source>
@@ -12476,87 +12481,87 @@ Hiçbir anlık veya hedef dosya değiştirildi.</translation>
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22885"/>
+        <location filename="../src/MainWindow.cpp" line="22886"/>
         <source>Rolling back snapshot %1</source>
         <translation>Rolling back snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22910"/>
+        <location filename="../src/MainWindow.cpp" line="22911"/>
         <source>Preflight snapshot rollback %1</source>
         <translation>Preflight snapshot rollback %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22925"/>
+        <location filename="../src/MainWindow.cpp" line="22926"/>
         <source>Rollback preflight failed</source>
         <translation>Rollback Preflight başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22942"/>
+        <location filename="../src/MainWindow.cpp" line="22943"/>
         <source>Roll back to Btrfs snapshot %1</source>
         <translation>Roll Btrfs snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23110"/>
+        <location filename="../src/MainWindow.cpp" line="23111"/>
         <source>Snapshot rollback failed</source>
         <translation>Snapshot rollback başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23110"/>
+        <location filename="../src/MainWindow.cpp" line="23111"/>
         <source>The rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved @ automatically when post-switch validation fails.</source>
         <translation>rollback başarıyla tamamlanmadı. Snapshots çıktısını ve Logs&apos;i gözden geçirinceye kadar yeniden başlama. Yardımcı, post-switch geçerliliği başarısız olduğunda korunmuş @ otomatik olarak geri yüklemeye çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23363"/>
+        <location filename="../src/MainWindow.cpp" line="23364"/>
         <source>Running-host snapshot rollback is only available in Host Maintenance.</source>
         <translation>Run-host snapshot rollback sadece Host Bakım&apos;da mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23380"/>
-        <location filename="../src/MainWindow.cpp" line="23389"/>
+        <location filename="../src/MainWindow.cpp" line="23381"/>
+        <location filename="../src/MainWindow.cpp" line="23390"/>
         <source>Running-host snapshot rollback is unavailable.</source>
         <translation>Run-host snapshot rollback mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23383"/>
+        <location filename="../src/MainWindow.cpp" line="23384"/>
         <source>Running-host snapshot rollback has unknown capability evidence.</source>
         <translation>Run-host snapshot rollback bilinmeyen kapasite kanıtına sahiptir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23390"/>
-        <location filename="../src/MainWindow.cpp" line="23597"/>
-        <location filename="../src/MainWindow.cpp" line="23686"/>
-        <location filename="../src/MainWindow.cpp" line="23803"/>
+        <location filename="../src/MainWindow.cpp" line="23391"/>
+        <location filename="../src/MainWindow.cpp" line="23598"/>
+        <location filename="../src/MainWindow.cpp" line="23687"/>
+        <location filename="../src/MainWindow.cpp" line="23804"/>
         <source>Run running-host diagnostics in Host Maintenance first.</source>
         <translation>İlk önce Host Bakım&apos;da koşu-host tanıları çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23393"/>
+        <location filename="../src/MainWindow.cpp" line="23394"/>
         <source>Running-host snapshot rollback is available.</source>
         <translation>Run-host snapshot rollback mevcut.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22878"/>
-        <location filename="../src/MainWindow.cpp" line="23144"/>
-        <location filename="../src/MainWindow.cpp" line="24009"/>
+        <location filename="../src/MainWindow.cpp" line="22879"/>
+        <location filename="../src/MainWindow.cpp" line="23145"/>
+        <location filename="../src/MainWindow.cpp" line="24010"/>
         <source>Rollback already staged</source>
         <translation>Rollback zaten hazırlandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23145"/>
-        <location filename="../src/MainWindow.cpp" line="24010"/>
+        <location filename="../src/MainWindow.cpp" line="23146"/>
+        <location filename="../src/MainWindow.cpp" line="24011"/>
         <source>A running-host rollback to %1 is already staged and takes effect on the next reboot.</source>
         <translation>%1&apos;e bir koşu-host rollback zaten hazırlandı ve bir sonraki yeniden yürürlüğe girdi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23147"/>
-        <location filename="../src/MainWindow.cpp" line="24012"/>
+        <location filename="../src/MainWindow.cpp" line="23148"/>
+        <location filename="../src/MainWindow.cpp" line="24013"/>
         <source>an earlier snapshot</source>
         <translation>daha önceki bir Snapshot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23148"/>
-        <location filename="../src/MainWindow.cpp" line="24013"/>
-        <location filename="../src/MainWindow.cpp" line="25704"/>
+        <location filename="../src/MainWindow.cpp" line="23149"/>
+        <location filename="../src/MainWindow.cpp" line="24014"/>
+        <location filename="../src/MainWindow.cpp" line="25705"/>
         <source>snapshot %1</source>
         <translation>Snapshot %1</translation>
     </message>
@@ -12569,38 +12574,38 @@ Continue only if you intend to replace the staged rollback.</source>
 Sadece hazırlanan geri dönüş yerini değiştirmek istiyorsanız devam edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23153"/>
-        <location filename="../src/MainWindow.cpp" line="24018"/>
+        <location filename="../src/MainWindow.cpp" line="23154"/>
+        <location filename="../src/MainWindow.cpp" line="24019"/>
         <source>Replace Staged Rollback</source>
         <translation>Layd Rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24025"/>
+        <location filename="../src/MainWindow.cpp" line="24026"/>
         <source>Rolling back running-host snapshot %1</source>
         <translation>Rolling back running-host snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24049"/>
+        <location filename="../src/MainWindow.cpp" line="24050"/>
         <source>Preflight running-host rollback %1</source>
         <translation>Preflight running-host rollback %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24064"/>
+        <location filename="../src/MainWindow.cpp" line="24065"/>
         <source>Host rollback preflight failed</source>
         <translation>Host rollback Preflight başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24081"/>
+        <location filename="../src/MainWindow.cpp" line="24082"/>
         <source>Roll back the running host to snapshot %1</source>
         <translation>Roll geri koşma sunucuyu snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24145"/>
+        <location filename="../src/MainWindow.cpp" line="24146"/>
         <source>Running-host rollback staged</source>
         <translation>Run-host rollback hazırlandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24146"/>
+        <location filename="../src/MainWindow.cpp" line="24147"/>
         <source>Snapshot %1 is staged as the running host&apos;s next root.</source>
         <translation>Snapshot %1, koşu hostnin bir sonraki kökü olarak hazırlanıyor.</translation>
     </message>
@@ -12613,13 +12618,13 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sürdürmek ve manuel olarak yeniden başlamak için.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24247"/>
-        <location filename="../src/MainWindow.cpp" line="24249"/>
+        <location filename="../src/MainWindow.cpp" line="24248"/>
+        <location filename="../src/MainWindow.cpp" line="24250"/>
         <source>Host rollback failed</source>
         <translation>Host rollback başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24247"/>
+        <location filename="../src/MainWindow.cpp" line="24248"/>
         <source>The running-host rollback did not complete and automatic recovery could not be proven. DO NOT REBOOT. Review the Snapshots output and Logs, and repair the boot stack from another system before rebooting.
 
 The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -12628,20 +12633,20 @@ The helper output carries HOST_ROLLBACK_RECOVERY and any CRITICAL lines verbatim
 Yardımcı çıktı HOST ROLLBACK RECOVERY ve herhangi bir CRITICAL hatları fiilatim taşır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24249"/>
+        <location filename="../src/MainWindow.cpp" line="24250"/>
         <source>The running-host rollback did not complete. The helper reports the preserved @ was restored automatically; do not reboot until you review the Snapshots output and Logs.</source>
         <translation>Run-host rollback tamamlanmadı. Yardımcı @&apos;un otomatik olarak restore edildiğini bildiriyor; Snapshots çıktısını ve Logs&apos;i gözden geçirinceye kadar yeniden başlatmayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26112"/>
         <location filename="../src/MainWindow.cpp" line="26113"/>
-        <location filename="../src/MainWindow.cpp" line="26126"/>
+        <location filename="../src/MainWindow.cpp" line="26114"/>
         <location filename="../src/MainWindow.cpp" line="26127"/>
+        <location filename="../src/MainWindow.cpp" line="26128"/>
         <source>Reboot the running host now?</source>
         <translation>Şimdi çalışan hostni yeniden satın al?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26128"/>
+        <location filename="../src/MainWindow.cpp" line="26129"/>
         <source>The rolled-back snapshot is already staged and takes effect on the next boot. Rebooting now signs out all users and closes unsaved work.
 
 The host reboots only after this separate confirmation.</source>
@@ -12650,387 +12655,387 @@ The host reboots only after this separate confirmation.</source>
 Host yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26150"/>
+        <location filename="../src/MainWindow.cpp" line="26151"/>
         <source>Rebooting running host</source>
         <translation>Rebooting running host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26155"/>
+        <location filename="../src/MainWindow.cpp" line="26156"/>
         <source>Reboot the running host</source>
         <translation>Çalışan ana makineyi yeniden başlat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26163"/>
+        <location filename="../src/MainWindow.cpp" line="26164"/>
         <source>Running-host reboot scheduled; the host is restarting.</source>
         <translation>Run-host yeniden planlandı; host yeniden başlıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26171"/>
-        <location filename="../src/MainWindow.cpp" line="26180"/>
+        <location filename="../src/MainWindow.cpp" line="26172"/>
+        <location filename="../src/MainWindow.cpp" line="26181"/>
         <source>Host reboot not scheduled</source>
         <translation>Host yeniden başlatma planlanmamış</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26172"/>
+        <location filename="../src/MainWindow.cpp" line="26173"/>
         <source>The running host did not schedule a reboot. The staged rollback and its reminder remain in effect.</source>
         <translation>Koşu host bir yeniden başlatmayı planlamadı. Hazırlanan geri dönüş ve onun hatırlatıcı etkisi altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26948"/>
+        <location filename="../src/MainWindow.cpp" line="26949"/>
         <source>Repair → Host file copy</source>
         <translation>Onarım → Ana makine dosya kopyalama</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26949"/>
+        <location filename="../src/MainWindow.cpp" line="26950"/>
         <source>Host → Repair file copy</source>
         <translation>Host Glo3X Tamir Dosya kopya</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26953"/>
+        <location filename="../src/MainWindow.cpp" line="26954"/>
         <source>1. Select source paths from repaired system</source>
         <translation>1. onarılması sistemden kaynak yollarını seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26954"/>
+        <location filename="../src/MainWindow.cpp" line="26955"/>
         <source>2. Choose destination on this host</source>
         <translation>2. Bu ev hostunda hedef seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26955"/>
+        <location filename="../src/MainWindow.cpp" line="26956"/>
         <source>Add File Path…</source>
         <translation>Dosya yolu ekle…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26956"/>
+        <location filename="../src/MainWindow.cpp" line="26957"/>
         <source>Add Folder Path…</source>
         <translation>Klasör yolu ekle…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26958"/>
-        <location filename="../src/MainWindow.cpp" line="27037"/>
+        <location filename="../src/MainWindow.cpp" line="26959"/>
+        <location filename="../src/MainWindow.cpp" line="27038"/>
         <source>Enter an absolute folder path as it appears inside the repaired system.</source>
         <translation>onarım sisteminde göründüğü gibi mutlak bir klasör yolu girin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26969"/>
+        <location filename="../src/MainWindow.cpp" line="26970"/>
         <source>Choose a host destination folder</source>
         <translation>Host bir hedef klasörü seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14628"/>
-        <location filename="../src/MainWindow.cpp" line="26970"/>
+        <location filename="../src/MainWindow.cpp" line="14629"/>
+        <location filename="../src/MainWindow.cpp" line="26971"/>
         <source>Browse…</source>
         <translation>Browse…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26973"/>
+        <location filename="../src/MainWindow.cpp" line="26974"/>
         <source>1. Select source files or folders from this host</source>
         <translation>1. Kaynak dosyaları veya klasörleri bu hostnden seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26974"/>
+        <location filename="../src/MainWindow.cpp" line="26975"/>
         <source>2. Choose destination in repaired system</source>
         <translation>2. onarılma sisteminde hedef seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26977"/>
-        <location filename="../src/MainWindow.cpp" line="27034"/>
+        <location filename="../src/MainWindow.cpp" line="26978"/>
+        <location filename="../src/MainWindow.cpp" line="27035"/>
         <source>Choose one or more source files from the running host.</source>
         <translation>Çalışan hostnden bir veya daha fazla kaynak dosyaları seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26978"/>
-        <location filename="../src/MainWindow.cpp" line="27038"/>
+        <location filename="../src/MainWindow.cpp" line="26979"/>
+        <location filename="../src/MainWindow.cpp" line="27039"/>
         <source>Choose a source folder from the running host.</source>
         <translation>Çalışan hostnden bir kaynak klasörü seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26983"/>
+        <location filename="../src/MainWindow.cpp" line="26984"/>
         <source>Select a repair target first</source>
         <translation>İlk önce bir onarım hedefi seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26984"/>
+        <location filename="../src/MainWindow.cpp" line="26985"/>
         <source>Choose an absolute destination path inside the repaired system</source>
         <translation>onarım sistemi içinde mutlak bir hedef yolu seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26985"/>
+        <location filename="../src/MainWindow.cpp" line="26986"/>
         <source>Browse Target Folders…</source>
         <translation>Hedef Folders…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27092"/>
+        <location filename="../src/MainWindow.cpp" line="27093"/>
         <source>Choose host destination folder</source>
         <translation>Host hedef klasörü seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27106"/>
-        <location filename="../src/MainWindow.cpp" line="27492"/>
+        <location filename="../src/MainWindow.cpp" line="27107"/>
+        <location filename="../src/MainWindow.cpp" line="27493"/>
         <source>Select a repair target</source>
         <translation>Bir onarım hedefi seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27106"/>
+        <location filename="../src/MainWindow.cpp" line="27107"/>
         <source>Select the repair drive in Systems before choosing a destination inside it.</source>
         <translation>İçinde bir hedef seçmeden önce sistemlerdeki onarım sürüşünü seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27116"/>
+        <location filename="../src/MainWindow.cpp" line="27117"/>
         <source>Select repair-system destination</source>
         <translation>onarım sistemi destinasyonunu seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27130"/>
+        <location filename="../src/MainWindow.cpp" line="27131"/>
         <source>Choose a destination folder inside the repaired system</source>
         <translation>onarım sistemi içinde bir hedef klasörü seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27153"/>
+        <location filename="../src/MainWindow.cpp" line="27154"/>
         <source>Absolute path inside repaired system (for example /home/user/Recovered)</source>
         <translation>Yeniden onarım sistemi içindeki mutlak yol (örneğin / ev/user/Recovered)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27155"/>
+        <location filename="../src/MainWindow.cpp" line="27156"/>
         <source>Browse repair folders…</source>
         <translation>Onarım klasörlerine göz at…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27227"/>
-        <location filename="../src/MainWindow.cpp" line="27417"/>
+        <location filename="../src/MainWindow.cpp" line="27228"/>
+        <location filename="../src/MainWindow.cpp" line="27418"/>
         <source>Browse repaired-system folders</source>
         <translation>Onarılmış sistem klasörlerine göz at</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27242"/>
+        <location filename="../src/MainWindow.cpp" line="27243"/>
         <source>Choose a folder from the repaired system</source>
         <translation>onarılan sistemden bir klasör seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27277"/>
+        <location filename="../src/MainWindow.cpp" line="27278"/>
         <source>Up</source>
         <translation>Yukarı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27278"/>
+        <location filename="../src/MainWindow.cpp" line="27279"/>
         <source>Open Selected</source>
         <translation>Açık Seçilmiş Açık</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27280"/>
+        <location filename="../src/MainWindow.cpp" line="27281"/>
         <source>Show the parent folder in the repaired system.</source>
         <translation>Yeniden onarım sisteminde ebeveyn klasörünü göster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27281"/>
+        <location filename="../src/MainWindow.cpp" line="27282"/>
         <source>Open the selected repaired-system folder.</source>
         <translation>Seçilmiş onarım sistemi klasörü açın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27282"/>
+        <location filename="../src/MainWindow.cpp" line="27283"/>
         <source>Reload this repaired-system folder through a fresh read-only mount.</source>
         <translation>Bu onarılan sistem klasörünü yeni bir salt okunur bağlama üzerinden yeniden yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27289"/>
+        <location filename="../src/MainWindow.cpp" line="27290"/>
         <source>Read-only target view; no files are modified.</source>
         <translation>Sadece hedef görüşü okuyun; dosyaları değiştirilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27296"/>
+        <location filename="../src/MainWindow.cpp" line="27297"/>
         <source>Choose This Folder</source>
         <translation>Bu Folder seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27349"/>
-        <location filename="../src/MainWindow.cpp" line="27459"/>
+        <location filename="../src/MainWindow.cpp" line="27350"/>
+        <location filename="../src/MainWindow.cpp" line="27460"/>
         <source>Unable to read this repaired-system folder. Review Logs for the helper error.</source>
         <translation>Bu onarılmış sistem klasörü okunamıyor. Yardımcı hatası için günlükleri inceleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27335"/>
-        <location filename="../src/MainWindow.cpp" line="27358"/>
+        <location filename="../src/MainWindow.cpp" line="27336"/>
+        <location filename="../src/MainWindow.cpp" line="27359"/>
         <source>Current repaired-system folder: %1</source>
         <translation>Mevcut onarım sistemi klasörü: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27350"/>
+        <location filename="../src/MainWindow.cpp" line="27351"/>
         <source>Read-only target view; %1 subfolder(s) found. Nothing was modified.</source>
         <translation>Sadece hedef görüşü okuyun; %1 subfolder(s) bulundu. Hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27190"/>
-        <location filename="../src/MainWindow.cpp" line="27530"/>
-        <location filename="../src/MainWindow.cpp" line="27580"/>
+        <location filename="../src/MainWindow.cpp" line="27191"/>
+        <location filename="../src/MainWindow.cpp" line="27531"/>
+        <location filename="../src/MainWindow.cpp" line="27581"/>
         <source>Invalid repair path</source>
         <translation>Invalid onarım yolu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27190"/>
-        <location filename="../src/MainWindow.cpp" line="27530"/>
-        <location filename="../src/MainWindow.cpp" line="27580"/>
+        <location filename="../src/MainWindow.cpp" line="27191"/>
+        <location filename="../src/MainWindow.cpp" line="27531"/>
+        <location filename="../src/MainWindow.cpp" line="27581"/>
         <source>Use an absolute path inside the repaired system. Parent-directory escape paths are not accepted.</source>
         <translation>onarım sisteminde mutlak bir yol kullanın. Ebeveyn-yönetmen kaçış yolları kabul edilmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27520"/>
+        <location filename="../src/MainWindow.cpp" line="27521"/>
         <source>Repair-system source file</source>
         <translation>Onarım-sistem kaynağı dosya</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27521"/>
+        <location filename="../src/MainWindow.cpp" line="27522"/>
         <source>Enter an absolute file path inside the repaired system:</source>
         <translation>onarım sistemi içinde mutlak bir dosya yolu girin:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27544"/>
+        <location filename="../src/MainWindow.cpp" line="27545"/>
         <source>Select host files</source>
         <translation>Host dosyaları seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27570"/>
+        <location filename="../src/MainWindow.cpp" line="27571"/>
         <source>Repair-system source folder</source>
         <translation>Onarım-sistem kaynağı klasörü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27571"/>
+        <location filename="../src/MainWindow.cpp" line="27572"/>
         <source>Enter an absolute folder path inside the repaired system:</source>
         <translation>onarım sistemi içinde mutlak bir klasör yolu girin:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27594"/>
+        <location filename="../src/MainWindow.cpp" line="27595"/>
         <source>Select host folder</source>
         <translation>host klasörü seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27646"/>
+        <location filename="../src/MainWindow.cpp" line="27647"/>
         <source>Add at least one source file or folder.</source>
         <translation>En az bir kaynak dosyası veya klasörü ekleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27650"/>
+        <location filename="../src/MainWindow.cpp" line="27651"/>
         <source>Choose a destination folder.</source>
         <translation>Bir varış klasörü seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27654"/>
+        <location filename="../src/MainWindow.cpp" line="27655"/>
         <source>rsync is required for verified File Copy.</source>
         <translation>rsync doğrulanmış File Copy için gereklidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27663"/>
+        <location filename="../src/MainWindow.cpp" line="27664"/>
         <source>Repair → Host requires an existing, non-symlink host destination folder.</source>
         <translation>Tamir → Host mevcut, non-symlink host destinasyon klasörü gerektirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27668"/>
+        <location filename="../src/MainWindow.cpp" line="27669"/>
         <source>Host → Repair requires a specific absolute path inside the repaired system.</source>
         <translation>Host → Tamir onarım sistemi içinde belirli bir mutlak yol gerektirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27751"/>
-        <location filename="../src/MainWindow.cpp" line="27857"/>
+        <location filename="../src/MainWindow.cpp" line="27752"/>
+        <location filename="../src/MainWindow.cpp" line="27858"/>
         <source>Execute a command on the running host as root.</source>
         <translation>Bir komutu, çalışanın kök olarak yerine getirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27799"/>
-        <location filename="../src/MainWindow.cpp" line="28013"/>
+        <location filename="../src/MainWindow.cpp" line="27800"/>
+        <location filename="../src/MainWindow.cpp" line="28014"/>
         <source>Host shell</source>
         <translation>Host kabuk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27828"/>
+        <location filename="../src/MainWindow.cpp" line="27829"/>
         <source>Run on Host</source>
         <translation>Host üzerinde Run</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27838"/>
+        <location filename="../src/MainWindow.cpp" line="27839"/>
         <source>Commands can modify the running host. Review each command before running it.</source>
         <translation>Komutlar çalışan hostni değiştirebilir. Onu çalıştırmadan önce her komutu gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27853"/>
+        <location filename="../src/MainWindow.cpp" line="27854"/>
         <source>Shell</source>
         <translation>Shell</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27854"/>
+        <location filename="../src/MainWindow.cpp" line="27855"/>
         <source>Host Shell</source>
         <translation>Ana makine kabuğu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9565"/>
-        <location filename="../src/MainWindow.cpp" line="27858"/>
+        <location filename="../src/MainWindow.cpp" line="9566"/>
+        <location filename="../src/MainWindow.cpp" line="27859"/>
         <source>Execute a command inside the selected repair system as root.</source>
         <translation>Seçilen onarım sisteminde kök olarak bir komut uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11010"/>
-        <location filename="../src/MainWindow.cpp" line="39583"/>
-        <location filename="../src/MainWindow.cpp" line="41573"/>
+        <location filename="../src/MainWindow.cpp" line="11011"/>
+        <location filename="../src/MainWindow.cpp" line="39584"/>
+        <location filename="../src/MainWindow.cpp" line="41574"/>
         <source>Kernel repair</source>
         <translation>Zor onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27898"/>
+        <location filename="../src/MainWindow.cpp" line="27899"/>
         <source>• %1: %2 changed from &apos;%3&apos; to &apos;%4&apos;</source>
         <translation>• %1: %2 ‘%3’ten ‘%4’e kadar değişti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27963"/>
+        <location filename="../src/MainWindow.cpp" line="27964"/>
         <source>A diagnostic or repair is still running; wait a moment and retry the command.</source>
         <translation>Bir tanı veya onarım hala çalışıyor; bir an bekleyin ve komutu yeniden deneyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27969"/>
+        <location filename="../src/MainWindow.cpp" line="27970"/>
         <source>Host shell unavailable</source>
         <translation>Host kabuk kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27970"/>
+        <location filename="../src/MainWindow.cpp" line="27971"/>
         <source>Chroot shell unavailable</source>
         <translation>Chroot kabuğu yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27985"/>
+        <location filename="../src/MainWindow.cpp" line="27986"/>
         <source>The running-host identity is unresolved; no host shell command was sent.</source>
         <translation>Run-host kimliği çözülmez; host bir kabuk komutu gönderilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27986"/>
+        <location filename="../src/MainWindow.cpp" line="27987"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
         <translation>Onarım hedefi kimliği eksik; hiçbir chroot kabuk komutu gönderilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28009"/>
+        <location filename="../src/MainWindow.cpp" line="28010"/>
         <source>Running host shell command</source>
         <translation>Host kabuk komuta</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28010"/>
+        <location filename="../src/MainWindow.cpp" line="28011"/>
         <source>Running chroot shell command</source>
         <translation>Run chrootshell komut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28103"/>
+        <location filename="../src/MainWindow.cpp" line="28104"/>
         <source>the affected repository</source>
         <translation>Etkilenen repository</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28116"/>
+        <location filename="../src/MainWindow.cpp" line="28117"/>
         <source>Repository metadata changed</source>
         <translation>Repository metadata değişti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28117"/>
+        <location filename="../src/MainWindow.cpp" line="28118"/>
         <source>The repository changed its release metadata:
 %1</source>
         <translation>repository serbest bırakılması metadata&apos;yı değiştirdi:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28111"/>
+        <location filename="../src/MainWindow.cpp" line="28112"/>
         <source>The package manager refused the change. Allowing it re-runs the command once with Acquire::AllowReleaseInfoChange=true; the change is accepted for this retry only. Signature, key and package verification remain enforced.
 
 Retry command:
@@ -13041,63 +13046,63 @@ Retry komut:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28119"/>
+        <location filename="../src/MainWindow.cpp" line="28120"/>
         <source>Allow and Retry</source>
         <translation>İzin ve Retry</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28135"/>
+        <location filename="../src/MainWindow.cpp" line="28136"/>
         <source>Host shell response incomplete</source>
         <translation>Host kabuk cevabı eksik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28135"/>
+        <location filename="../src/MainWindow.cpp" line="28136"/>
         <source>Chroot shell response incomplete</source>
         <translation>Chroot kabuk cevabı eksik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28135"/>
+        <location filename="../src/MainWindow.cpp" line="28136"/>
         <source>The privileged helper did not return a complete response for this command. The request was treated as failed; review the output and Logs before retrying.</source>
         <translation>ayrıcalıklı yardımcı bu komut için tam bir yanıt vermedi. İstek başarısız olarak tedavi edildi; yeniden denemeden önce çıktı ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28213"/>
-        <location filename="../src/MainWindow.cpp" line="28240"/>
+        <location filename="../src/MainWindow.cpp" line="28214"/>
+        <location filename="../src/MainWindow.cpp" line="28241"/>
         <source>File Copy unavailable</source>
         <translation>Dosya kopyalama kullanılamıyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28222"/>
+        <location filename="../src/MainWindow.cpp" line="28223"/>
         <source>Previewing file copy</source>
         <translation>Previewing file kopyası</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28233"/>
+        <location filename="../src/MainWindow.cpp" line="28234"/>
         <source>Preview File Copy</source>
         <translation>Preview File Copy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28247"/>
+        <location filename="../src/MainWindow.cpp" line="28248"/>
         <source>Smart destination ownership</source>
         <translation>Akıllı destinasyon sahipliği</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28270"/>
+        <location filename="../src/MainWindow.cpp" line="28271"/>
         <source>… %1 more item(s)</source>
         <translation>Glo1X %1 daha fazla öğe (s)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28284"/>
+        <location filename="../src/MainWindow.cpp" line="28285"/>
         <source>Confirm File Copy</source>
         <translation>Onay Dosya Kopyaı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28285"/>
+        <location filename="../src/MainWindow.cpp" line="28286"/>
         <source>%1 — copy and verify %2 source item(s)?</source>
         <translation>%1 - %2 kaynağı öğesini kopyalayın ve doğrulayın (s)?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28273"/>
+        <location filename="../src/MainWindow.cpp" line="28274"/>
         <source>Destination: %1
 Ownership: %2
 
@@ -13114,7 +13119,7 @@ Kaynaklar:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28276"/>
+        <location filename="../src/MainWindow.cpp" line="28277"/>
         <source>The repair target stays read-only. Existing same-name files in the host destination may be overwritten. The privileged helper refuses system-critical host destinations.
 
 </source>
@@ -13123,7 +13128,7 @@ Kaynaklar:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28278"/>
+        <location filename="../src/MainWindow.cpp" line="28279"/>
         <source>The selected repair filesystem is promoted read-write only after host/target safety checks. Existing same-name target files may be overwritten.
 
 </source>
@@ -13132,7 +13137,7 @@ Kaynaklar:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28280"/>
+        <location filename="../src/MainWindow.cpp" line="28281"/>
         <source>SENSITIVE TARGET PATH: this destination can change boot or operating-system files.
 
 </source>
@@ -13141,247 +13146,247 @@ Kaynaklar:
 </translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28283"/>
+        <location filename="../src/MainWindow.cpp" line="28284"/>
         <source>rsync does not use --delete, so unrelated destination files remain. A second checksum/metadata pass and SHA-256 verification of regular files run after the copy.</source>
         <translation>rsync kullanmıyor -delete, bu yüzden ilgili varış dosyaları kalır. İkinci bir checksum/metadata geçiş ve SHA-256 normal dosyaların doğrulama kopyadan sonra çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28291"/>
+        <location filename="../src/MainWindow.cpp" line="28292"/>
         <source>Copying files</source>
         <translation>Kopyalama dosyaları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28306"/>
+        <location filename="../src/MainWindow.cpp" line="28307"/>
         <source>File Copy — %1</source>
         <translation>Dosya Kopyası - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28352"/>
+        <location filename="../src/MainWindow.cpp" line="28353"/>
         <source>Available — KF6 KAuth linked</source>
         <translation>Mevcut - KF6 KAuth bağlantılı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28354"/>
+        <location filename="../src/MainWindow.cpp" line="28355"/>
         <source>Not compiled — optional integration unavailable</source>
         <translation>Derlemedi - opsiyonel entegrasyon kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28336"/>
+        <location filename="../src/MainWindow.cpp" line="28337"/>
         <source>Available</source>
         <translation>Kullanılabilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28341"/>
+        <location filename="../src/MainWindow.cpp" line="28342"/>
         <source>Missing</source>
         <translation>Eksik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29201"/>
+        <location filename="../src/MainWindow.cpp" line="29202"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Enter Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Host teşhisler Host Bakım gerektirir. İlk önce sistemlerdeki korumalı koşu-host kartında Host Bakım seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29298"/>
+        <location filename="../src/MainWindow.cpp" line="29299"/>
         <source>Individual diagnostics have changed. Please re-run all diagnostics.</source>
         <translation>Bireysel tanılar değişti. Lütfen tüm tanıları yeniden çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29319"/>
+        <location filename="../src/MainWindow.cpp" line="29320"/>
         <source>Select a repair target in Systems.</source>
         <translation>Sistemde bir onarım hedefi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29347"/>
+        <location filename="../src/MainWindow.cpp" line="29348"/>
         <source>Cached: %1 result</source>
         <translation>Cached: %1 sonucu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29351"/>
+        <location filename="../src/MainWindow.cpp" line="29352"/>
         <source>Cached: %1 — protected running-host result.</source>
         <translation>Cached: %1 - koşu-host result.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29367"/>
+        <location filename="../src/MainWindow.cpp" line="29368"/>
         <source>Re-run Diagnostic</source>
         <translation>Re-run Teşhis</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29341"/>
+        <location filename="../src/MainWindow.cpp" line="29342"/>
         <source>Please re-run this diagnostic after the last repair or target configuration change.</source>
         <translation>Lütfen bu teşhisi son onarım veya hedef yapılandırma değişikliğinden sonra yeniden çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29355"/>
+        <location filename="../src/MainWindow.cpp" line="29356"/>
         <source>Available — read-only selected repair-system inspection; administrator authorization is already active for this Boot Bitch window.</source>
         <translation>Mevcut - sadece seçilmiş onarım sistemi denetimi; yönetici izni zaten bu Boot Bitch penceresi için aktif.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29356"/>
+        <location filename="../src/MainWindow.cpp" line="29357"/>
         <source>Available — read-only selected repair-system inspection; the first root action will request administrator authorization.</source>
         <translation>Mevcut - sadece seçilmiş onarım sistemi denetimi; ilk kök eylemi yönetici izni talep edecektir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29342"/>
+        <location filename="../src/MainWindow.cpp" line="29343"/>
         <source>Please re-run this diagnostic after the last repair action.</source>
         <translation>Lütfen bu tanıyı son onarım eyleminden sonra yeniden çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29358"/>
+        <location filename="../src/MainWindow.cpp" line="29359"/>
         <source>Available — protected running host</source>
         <translation>Mevcut - korumalı koşu host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29693"/>
+        <location filename="../src/MainWindow.cpp" line="29694"/>
         <source>Starting read-only %1 diagnostic &apos;%2&apos; on %3 (%4).</source>
         <translation>%1 tanı &quot;%2&quot; %3 (%4).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29704"/>
+        <location filename="../src/MainWindow.cpp" line="29705"/>
         <source>Read-only %1 diagnostic &apos;%2&apos; %3.</source>
         <translation>Sadece %1 tanı &quot;%2&quot; %3.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5434"/>
-        <location filename="../src/MainWindow.cpp" line="29706"/>
+        <location filename="../src/MainWindow.cpp" line="5435"/>
+        <location filename="../src/MainWindow.cpp" line="29707"/>
         <source>completed</source>
         <translation>tamamlandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5436"/>
-        <location filename="../src/MainWindow.cpp" line="29706"/>
+        <location filename="../src/MainWindow.cpp" line="5437"/>
+        <location filename="../src/MainWindow.cpp" line="29707"/>
         <source>failed</source>
         <translation>Başarısız başarısız</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29744"/>
-        <location filename="../src/MainWindow.cpp" line="29830"/>
+        <location filename="../src/MainWindow.cpp" line="29745"/>
+        <location filename="../src/MainWindow.cpp" line="29831"/>
         <source>%1 finished with exit code 0 (success).</source>
         <translation>%1 çıkış kodu 0 (success).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29759"/>
-        <location filename="../src/MainWindow.cpp" line="29882"/>
+        <location filename="../src/MainWindow.cpp" line="29760"/>
+        <location filename="../src/MainWindow.cpp" line="29883"/>
         <source>Target diagnostic unavailable</source>
         <translation>Hedef tanınamadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29784"/>
+        <location filename="../src/MainWindow.cpp" line="29785"/>
         <source>Discarded the read-only target diagnostic &apos;%1&apos; because the active repair target changed while the request was running.</source>
         <translation>Okumanın yalnızca hedef teşhisini &quot;%1&quot; olarak devre dışı bıraktı çünkü aktif onarım hedefi işe alındı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29846"/>
-        <location filename="../src/MainWindow.cpp" line="29881"/>
+        <location filename="../src/MainWindow.cpp" line="29847"/>
+        <location filename="../src/MainWindow.cpp" line="29882"/>
         <source>Host diagnostic unavailable</source>
         <translation>Host tanı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30431"/>
+        <location filename="../src/MainWindow.cpp" line="30432"/>
         <source>No repair target is ready for diagnostics.</source>
         <translation>Hiçbir onarım hedefi teşhis için hazır değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30434"/>
+        <location filename="../src/MainWindow.cpp" line="30435"/>
         <source>The selected repair target is ready for diagnostics.</source>
         <translation>Seçilmiş onarım hedefi tanılar için hazır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30439"/>
+        <location filename="../src/MainWindow.cpp" line="30440"/>
         <source>Running Host diagnostics require Host Maintenance. Choose Host Maintenance on the protected running-host card in Systems first.</source>
         <translation>Host teşhisler Host Bakım gerektirir. İlk önce sistemlerdeki korumalı koşu-host kartında Host Bakım seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30445"/>
+        <location filename="../src/MainWindow.cpp" line="30446"/>
         <source>The running host is not resolved for diagnostics.</source>
         <translation>Çalışan host tanı için çözülmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30448"/>
+        <location filename="../src/MainWindow.cpp" line="30449"/>
         <source>The running host is ready for diagnostics.</source>
         <translation>Koşu host tanı için hazırdır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30463"/>
+        <location filename="../src/MainWindow.cpp" line="30464"/>
         <source>Target diagnostics were invalidated by a repair or target change.</source>
         <translation>Hedef tanıları bir onarım veya hedef değişikliği tarafından geçersiz kılındı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30467"/>
+        <location filename="../src/MainWindow.cpp" line="30468"/>
         <source>Target diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Hedef tanı bölümleri bir onarım eylemi tarafından geçersiz kılındı ve yenilenmeyi bekliyordu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30471"/>
+        <location filename="../src/MainWindow.cpp" line="30472"/>
         <source>No cached diagnostics belong to the selected target.</source>
         <translation>Önbellekli tanılar seçilen hedefe ait değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30475"/>
+        <location filename="../src/MainWindow.cpp" line="30476"/>
         <source>No cached diagnostics exist for the selected target.</source>
         <translation>Seçilen hedef için önbellek tanı yoktur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30482"/>
+        <location filename="../src/MainWindow.cpp" line="30483"/>
         <source>Running-host diagnostic sections were invalidated by a repair action and await regeneration.</source>
         <translation>Run-host tanı bölümleri bir onarım eylemi tarafından geçersiz kılındı ve yenilenmeyi bekliyordu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30486"/>
+        <location filename="../src/MainWindow.cpp" line="30487"/>
         <source>No cached running-host diagnostics exist.</source>
         <translation>Hiçbir önbellek koşu-host tanı var.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30543"/>
+        <location filename="../src/MainWindow.cpp" line="30544"/>
         <source>Automatic diagnostics regeneration is disabled in Settings.</source>
         <translation>Otomatik tanı yenileme, Ayarlarda devre dışı bırakılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30546"/>
+        <location filename="../src/MainWindow.cpp" line="30547"/>
         <source>A diagnostic or repair operation is already in progress.</source>
         <translation>Bir tanı veya onarım operasyonu zaten ilerlemededir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30563"/>
-        <location filename="../src/MainWindow.cpp" line="34214"/>
-        <location filename="../src/MainWindow.cpp" line="34216"/>
-        <location filename="../src/MainWindow.cpp" line="34392"/>
+        <location filename="../src/MainWindow.cpp" line="30564"/>
+        <location filename="../src/MainWindow.cpp" line="34215"/>
+        <location filename="../src/MainWindow.cpp" line="34217"/>
+        <location filename="../src/MainWindow.cpp" line="34393"/>
         <source>Current-scope diagnostic evidence is fresh.</source>
         <translation>Current-skop tanı kanıtları taze.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30589"/>
+        <location filename="../src/MainWindow.cpp" line="30590"/>
         <source>Unknown repair tool: %1.</source>
         <translation>Bilinmeyen onarım aracı: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30593"/>
-        <location filename="../src/MainWindow.cpp" line="30799"/>
-        <location filename="../src/MainWindow.cpp" line="42583"/>
+        <location filename="../src/MainWindow.cpp" line="30594"/>
+        <location filename="../src/MainWindow.cpp" line="30800"/>
+        <location filename="../src/MainWindow.cpp" line="42584"/>
         <source>Select a repair target in Systems first.</source>
         <translation>İlk önce sistemlerde bir onarım hedefi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23416"/>
-        <location filename="../src/MainWindow.cpp" line="23506"/>
-        <location filename="../src/MainWindow.cpp" line="23655"/>
-        <location filename="../src/MainWindow.cpp" line="23721"/>
-        <location filename="../src/MainWindow.cpp" line="30596"/>
-        <location filename="../src/MainWindow.cpp" line="30628"/>
+        <location filename="../src/MainWindow.cpp" line="23417"/>
+        <location filename="../src/MainWindow.cpp" line="23507"/>
+        <location filename="../src/MainWindow.cpp" line="23656"/>
+        <location filename="../src/MainWindow.cpp" line="23722"/>
+        <location filename="../src/MainWindow.cpp" line="30597"/>
+        <location filename="../src/MainWindow.cpp" line="30629"/>
         <source>Diagnostic evidence belongs to a different target. Run diagnostics for the selected target.</source>
         <translation>Tanık kanıtlar farklı bir hedefe aittir. Seçilen hedef için teşhis yapın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27807"/>
+        <location filename="../src/MainWindow.cpp" line="27808"/>
         <source>Run a command on the running host as root (sudo is not needed). Commands are executed directly on the active system. When a command asks a question, it appears inline in the output window and you answer it in the answer line below the output; cancelling (or leaving the answer empty) stops the command. Non-interactive flags such as apt-get -y upgrade remain recommended for unattended runs. Output is kept in this window and in the application log.</source>
         <translation>Operasyonda kök olarak bir komut çalıştırın (sudo gerekli değildir). Komutlar doğrudan aktif sistemde yürütülür. Bir komut bir soru sorduğunda, çıkış penceresinde görünür ve çıktının altındaki cevap satırında cevap verirsiniz; iptal (veya boş cevabı bırakır) komutu durdurur. Apt-get gibi aktif olmayan bayraklar - yükseltme istenmeyen işlemler için tavsiye edilir. Çıktı bu pencerede ve uygulama logunda tutulur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29102"/>
+        <location filename="../src/MainWindow.cpp" line="29103"/>
         <source>Install %1 on the running host.</source>
         <translation>%1&apos;i koşu hostunda yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28687"/>
+        <location filename="../src/MainWindow.cpp" line="28688"/>
         <source>Install on the running host</source>
         <translation>Run on the running host</translation>
     </message>
@@ -13426,67 +13431,67 @@ Kaynaklar:
         <translation>İstenen paket “%1” artık kaydedilen sürümde mevcut değildir; yeniden yükleme şu anda yüklenen “%2” versiyonuna yeniden çözümlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11015"/>
-        <location filename="../src/MainWindow.cpp" line="41441"/>
-        <location filename="../src/MainWindow.cpp" line="43520"/>
+        <location filename="../src/MainWindow.cpp" line="11016"/>
+        <location filename="../src/MainWindow.cpp" line="41442"/>
+        <location filename="../src/MainWindow.cpp" line="43521"/>
         <source>Input device repair</source>
         <translation>Giriş cihazı onarım cihazı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11017"/>
-        <location filename="../src/MainWindow.cpp" line="41451"/>
-        <location filename="../src/MainWindow.cpp" line="43543"/>
+        <location filename="../src/MainWindow.cpp" line="11018"/>
+        <location filename="../src/MainWindow.cpp" line="41452"/>
+        <location filename="../src/MainWindow.cpp" line="43544"/>
         <source>Network / connectivity repair</source>
         <translation>Ağ / bağlantı onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15139"/>
+        <location filename="../src/MainWindow.cpp" line="15140"/>
         <source>Show squashfs loop devices</source>
         <translation>squashfs döngü cihazları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15140"/>
+        <location filename="../src/MainWindow.cpp" line="15141"/>
         <source>When off, hides read-only squashfs container volumes (snap-style) that cannot be Linux install targets.</source>
         <translation>Ne zaman dışarıda, yalnızca squashfs konteyner hacimlerini (snap-style) saklayabilirsiniz, Linux yükleme hedefleri olamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16525"/>
+        <location filename="../src/MainWindow.cpp" line="16526"/>
         <source>Host default operation stopped at your request.</source>
         <translation>Host varsayılan işlem isteğinizde durduruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16526"/>
+        <location filename="../src/MainWindow.cpp" line="16527"/>
         <source>Host default operation stopped</source>
         <translation>Host varsayılan operasyon durduruldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16526"/>
+        <location filename="../src/MainWindow.cpp" line="16527"/>
         <source>The host default operation was stopped at your request. Review Logs for the complete helper output.</source>
         <translation>Host varsayılan işlem isteğinizde durduruldu. Tamam yardımcı çıktı için Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16643"/>
+        <location filename="../src/MainWindow.cpp" line="16644"/>
         <source>Read-only squashfs container volumes (snap-style) are not Linux install targets; enable Show squashfs loop devices in Settings to inspect this volume.</source>
         <translation>Sadece squashfs konteyner hacimleri (snap-style) Linux yükleme hedefleri değildir; Bu hacmi denetlemek için Ayarlardaki squashfs döngü cihazları göster.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16734"/>
+        <location filename="../src/MainWindow.cpp" line="16735"/>
         <source>Squashfs container cannot be selected</source>
         <translation>squashfs konteyneri seçilebilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16734"/>
+        <location filename="../src/MainWindow.cpp" line="16735"/>
         <source>This loop device carries a read-only squashfs container volume (snap-style) and is not a Linux install target. Enable “Show squashfs loop devices” in Settings to inspect it.</source>
         <translation>Bu döngü cihazı sadece squashfs konteyner hacmi (snap-style) taşır ve bir Linux yükleme hedefi değildir. Enable &quot;Show squashfs döngü cihazları&quot; in Ayarlar onu denetlemek için.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23005"/>
+        <location filename="../src/MainWindow.cpp" line="23006"/>
         <source>Snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Snapshot rollback hazırlandı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11312"/>
-        <location filename="../src/MainWindow.cpp" line="23015"/>
+        <location filename="../src/MainWindow.cpp" line="11313"/>
+        <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Snapshot rollback staged</source>
         <translation>Snapshot geri alma hazırlandı</translation>
     </message>
@@ -13551,54 +13556,54 @@ Kaynaklar:
         <translation>Hedefin bir sonraki-boot varsayılansını önceki çekirdek %1&apos;e ayarlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12377"/>
+        <location filename="../src/MainWindow.cpp" line="12378"/>
         <source>✓ marks the current GRUB default: the grubenv saved_entry under GRUB_DEFAULT=saved, the entry GRUB_DEFAULT names, or the first menu entry.</source>
         <translation>✓ şu anki GRUB varsayılanını işaret eder: GRUB_DEFAULT=saved iken grubenv saved_entry, GRUB_DEFAULT&apos;ın adlandırdığı girdi ya da ilk menü girdisi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13549"/>
-        <location filename="../src/MainWindow.cpp" line="13563"/>
+        <location filename="../src/MainWindow.cpp" line="13550"/>
+        <location filename="../src/MainWindow.cpp" line="13564"/>
         <source>This entry is generated inside a conditional block and cannot be reordered.</source>
         <translation>Bu giriş bir koşullu blok içinde oluşturulur ve yeniden sipariş edilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24458"/>
-        <location filename="../src/MainWindow.cpp" line="24480"/>
+        <location filename="../src/MainWindow.cpp" line="24459"/>
+        <location filename="../src/MainWindow.cpp" line="24481"/>
         <source>Manual snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Manual snapshot oluşturuldu: %1 - anlık envanter arka planda yeniden yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24462"/>
+        <location filename="../src/MainWindow.cpp" line="24463"/>
         <source>The manual snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>Kılavuz oluşturuldu; anlık envanter arka planda yeniden yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24498"/>
+        <location filename="../src/MainWindow.cpp" line="24499"/>
         <source>Snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot oluşturma atladı: %1 - Onay azaldı veya sona erdi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24536"/>
+        <location filename="../src/MainWindow.cpp" line="24537"/>
         <source>Snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot oluşturma iptal edildi: %1 - Yaratılış mutasyon başladığından sonra isteğinizde durduruldu; etkilenen önbellek tanıları geçersizydi ve anlık envanter yeniden yüklenmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24545"/>
+        <location filename="../src/MainWindow.cpp" line="24546"/>
         <source>Snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot oluşturma iptal edildi: %1 - yaratım herhangi bir değişiklikten önce iptal edildi; hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24558"/>
+        <location filename="../src/MainWindow.cpp" line="24559"/>
         <source>Manual snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Manual snapshot oluşturma başarısız oldu: %1 - yaratım tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24566"/>
+        <location filename="../src/MainWindow.cpp" line="24567"/>
         <source>The manual snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>Elli snapshot yaratımı tamamlanmadı. Sonuç için Logs&apos;i gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24809"/>
+        <location filename="../src/MainWindow.cpp" line="24810"/>
         <source>Snapshot deletion complete: %1
 
 %2</source>
@@ -13607,30 +13612,30 @@ Kaynaklar:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24829"/>
-        <location filename="../src/MainWindow.cpp" line="24892"/>
+        <location filename="../src/MainWindow.cpp" line="24830"/>
+        <location filename="../src/MainWindow.cpp" line="24893"/>
         <source>The remaining snapshot could not be identified in the reloaded inventory; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Kalan snapshot yeniden yüklenmiş envanterde tanımlanamaz; snapshot listesinde birini seçin ve Inspect Seçilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24830"/>
-        <location filename="../src/MainWindow.cpp" line="24893"/>
+        <location filename="../src/MainWindow.cpp" line="24831"/>
+        <location filename="../src/MainWindow.cpp" line="24894"/>
         <source>The automatic inspection of the remaining snapshot did not complete; select one in the snapshot list and choose Inspect Selected.</source>
         <translation>Kalan snapshot&apos;ın otomatik denetimi tamamlanmadı; snapshot listesinde birini seçin ve Inspect Seçildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24831"/>
-        <location filename="../src/MainWindow.cpp" line="24894"/>
+        <location filename="../src/MainWindow.cpp" line="24832"/>
+        <location filename="../src/MainWindow.cpp" line="24895"/>
         <source>No snapshots remain in the store; there is no snapshot to inspect.</source>
         <translation>Hiçbir anlık mağazada kalır; denetim için bir anlık yoktur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24846"/>
+        <location filename="../src/MainWindow.cpp" line="24847"/>
         <source>Snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Snapshot deletion atladı: %1 - Onay azaldı veya sona erdi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24870"/>
+        <location filename="../src/MainWindow.cpp" line="24871"/>
         <source>Snapshot deletion partially completed: %1
 
 %2</source>
@@ -13639,67 +13644,67 @@ Kaynaklar:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24914"/>
+        <location filename="../src/MainWindow.cpp" line="24915"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was stopped at your request after the first deletion; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Snapshot deletion iptal edildi: %1 - yıkım ilk kesintiden sonra isteğinizde durduruldu; etkilenen önbellekli tanı geçersizydi ve anlık envanter yeniden yüklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24920"/>
+        <location filename="../src/MainWindow.cpp" line="24921"/>
         <source>Snapshot deletion cancelled: %1 — the deletion was cancelled before any change; nothing was modified.</source>
         <translation>Snapshot deletion iptal edildi: %1 - yıkım herhangi bir değişiklikten önce iptal edildi; hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24941"/>
+        <location filename="../src/MainWindow.cpp" line="24942"/>
         <source>Snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Snapshot deletion başarısız oldu: %1 - deletion tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24964"/>
+        <location filename="../src/MainWindow.cpp" line="24965"/>
         <source>The snapshot deletion did not complete. Review the Logs for the outcome.</source>
         <translation>snapshot deletion tamamlanmadı. Sonuç için Logs&apos;i gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24976"/>
+        <location filename="../src/MainWindow.cpp" line="24977"/>
         <source>the Num Lock early-boot repair</source>
         <translation>Num Lock erken-boot onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24979"/>
+        <location filename="../src/MainWindow.cpp" line="24980"/>
         <source>the display manager switch</source>
         <translation>Ekran yöneticisi geçiş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24982"/>
+        <location filename="../src/MainWindow.cpp" line="24983"/>
         <source>the input-device repair</source>
         <translation>Giriş onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24985"/>
+        <location filename="../src/MainWindow.cpp" line="24986"/>
         <source>the network repair</source>
         <translation>Ağ onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24988"/>
+        <location filename="../src/MainWindow.cpp" line="24989"/>
         <source>the kernel repair</source>
         <translation>Tekerlek onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24991"/>
+        <location filename="../src/MainWindow.cpp" line="24992"/>
         <source>the firmware boot-entry change</source>
         <translation>Donanım boot-entry değişimi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24994"/>
+        <location filename="../src/MainWindow.cpp" line="24995"/>
         <source>the running-host rollback</source>
         <translation>Run-host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25608"/>
+        <location filename="../src/MainWindow.cpp" line="25609"/>
         <source>The %1 repair took effect at boot %2; the reboot reminder was cleared.</source>
         <translation>%1 onarımı, %2&apos;i çizmeye etkisi oldu; yeniden yapılan hatırlatma temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25029"/>
+        <location filename="../src/MainWindow.cpp" line="25030"/>
         <source>Reboot required for %1: %2</source>
         <translation>%1 için Reboot gereklidir: %2</translation>
     </message>
@@ -13724,7 +13729,7 @@ Kaynaklar:
         <translation>kapsamın btrfs aracı mevcut ancak idam edilemez; btrfs anlık durumu kanıtlanamaz veya değiştirilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21688"/>
+        <location filename="../src/MainWindow.cpp" line="21689"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13733,7 +13738,7 @@ No snapshot or host file was modified.</source>
 Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21690"/>
+        <location filename="../src/MainWindow.cpp" line="21691"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only at %4. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13742,7 +13747,7 @@ No snapshot or target file was modified.</source>
 Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21694"/>
+        <location filename="../src/MainWindow.cpp" line="21695"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13751,7 +13756,7 @@ No snapshot or host file was modified.</source>
 Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21696"/>
+        <location filename="../src/MainWindow.cpp" line="21697"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13760,7 +13765,7 @@ No snapshot or target file was modified.</source>
 Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21701"/>
+        <location filename="../src/MainWindow.cpp" line="21702"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13769,7 +13774,7 @@ No snapshot or host file was modified.</source>
 Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21703"/>
+        <location filename="../src/MainWindow.cpp" line="21704"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only at %3. Select a row and choose Inspect Selected, or double-click a row, for snapshot-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13778,7 +13783,7 @@ No snapshot or target file was modified.</source>
 Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21707"/>
+        <location filename="../src/MainWindow.cpp" line="21708"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or host file was modified.</source>
@@ -13787,7 +13792,7 @@ No snapshot or host file was modified.</source>
 Hiçbir anlık veya host dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21709"/>
+        <location filename="../src/MainWindow.cpp" line="21710"/>
         <source>Loaded %1 rollback backup(s) read-only at %2. Select a row and choose Inspect Selected, or double-click a row, for backup-specific validation.
 
 No snapshot or target file was modified.</source>
@@ -13796,92 +13801,92 @@ No snapshot or target file was modified.</source>
 Hiçbir anlık veya hedef dosya değiştirildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21727"/>
+        <location filename="../src/MainWindow.cpp" line="21728"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only.</source>
         <translation>Loaded %1 snapshot(s) + %2 ev snapshot(s) + %3 rollback yedekleme (s) sadece okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21728"/>
+        <location filename="../src/MainWindow.cpp" line="21729"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 ev snapshot (s) + %3 rollback yedekleme (s) sadece seçilmiş onarım hedefi için okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21732"/>
+        <location filename="../src/MainWindow.cpp" line="21733"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only.</source>
         <translation>Loaded %1 snapshot(s) + %2 ev snapshot(s) salt okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21733"/>
+        <location filename="../src/MainWindow.cpp" line="21734"/>
         <source>Loaded %1 snapshot(s) + %2 home snapshot(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 ev snapshot (s) sadece seçilmiş onarım hedefi için okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21738"/>
+        <location filename="../src/MainWindow.cpp" line="21739"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only.</source>
         <translation>Tamamlanmış %1 snapshot(s) + %2 rollback yedekleme (s) sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21739"/>
+        <location filename="../src/MainWindow.cpp" line="21740"/>
         <source>Loaded %1 snapshot(s) + %2 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Loaded %1 snapshot(s) + %2 rollback yedekleme (s) sadece seçilmiş onarım hedefi için okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21743"/>
+        <location filename="../src/MainWindow.cpp" line="21744"/>
         <source>Loaded %1 rollback backup(s) read-only.</source>
         <translation>Tamamlanmış %1 rollback yedekleme (s) sadece okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21744"/>
+        <location filename="../src/MainWindow.cpp" line="21745"/>
         <source>Loaded %1 rollback backup(s) read-only for the selected repair target.</source>
         <translation>Tamamlanmış %1 rollback yedekleme (s) sadece seçilmiş onarım hedefi için okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22257"/>
+        <location filename="../src/MainWindow.cpp" line="22258"/>
         <source>No home snapshots are listed: %1 The scan was read-only.</source>
         <translation>Ev Snapshots listelenmedi: %1 Tarama salt okunurdu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22262"/>
+        <location filename="../src/MainWindow.cpp" line="22263"/>
         <source>No home snapshots were found on the running host. The scan was read-only.</source>
         <translation>Çalışan ana bilgisayarda ev Snapshots bulunamadı. Tarama salt okunurdu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22263"/>
+        <location filename="../src/MainWindow.cpp" line="22264"/>
         <source>No home snapshots were found on the selected target. The scan was read-only.</source>
         <translation>Seçilmiş hedefte ev Snapshots bulunamadı. Tarama salt okunurdu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22379"/>
+        <location filename="../src/MainWindow.cpp" line="22380"/>
         <source>Inspecting running-host /home snapshot %1</source>
         <translation>Çalışan ana bilgisayarın /home anlık görüntüsü %1 inceleniyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22382"/>
+        <location filename="../src/MainWindow.cpp" line="22383"/>
         <source>Inspecting /home snapshot %1</source>
         <translation>/home snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22388"/>
+        <location filename="../src/MainWindow.cpp" line="22389"/>
         <source>Inspecting running-host /home Btrfs snapshot %1 read-only.</source>
         <translation>Inspecting running-host /home btrfs snapshot %1 sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22391"/>
+        <location filename="../src/MainWindow.cpp" line="22392"/>
         <source>Inspecting /home Btrfs snapshot %1 read-only.</source>
         <translation>/home btrfs snapshot %1 sadece okudu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22403"/>
+        <location filename="../src/MainWindow.cpp" line="22404"/>
         <source>Inspect running-host /home Btrfs snapshot %1</source>
         <translation>Inspect running-host /home btrfs snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="22406"/>
+        <location filename="../src/MainWindow.cpp" line="22407"/>
         <source>Inspect /home Btrfs snapshot %1</source>
         <translation>Inspect /home btrfs snapshot %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23015"/>
+        <location filename="../src/MainWindow.cpp" line="23016"/>
         <source>Snapshot %1 is staged as the repair target&apos;s next root.
 
 The previous root is kept as the rollback undo point and the boot stack passed reconciliation. The promoted root takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).</source>
@@ -13890,47 +13895,47 @@ The previous root is kept as the rollback undo point and the boot stack passed r
 Önceki kök geri dönüş noktası olarak tutulur ve boot yığını uzlaşmaya geçti. Etkinleştirilen kök, bir sonraki botların onarımı sırasında etki alır - normalde hazır olduğunda hedefi yeniden başlatır ( kurtarma hostunu asla yeniden başlatmaz).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23160"/>
+        <location filename="../src/MainWindow.cpp" line="23161"/>
         <source>Rolling back /home to snapshot %1</source>
         <translation>/home, %1 anlık görüntüsüne geri alınıyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23164"/>
+        <location filename="../src/MainWindow.cpp" line="23165"/>
         <source>Home snapshot rollback</source>
         <translation>/home anlık görüntüsü geri alma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23168"/>
+        <location filename="../src/MainWindow.cpp" line="23169"/>
         <source>The /home rollback plan is being prepared. The plan appears below; the confirmation prompt is answered in this window before anything is changed.</source>
         <translation>/home rollback planı hazırlanmaktadır. Plan aşağıda görünür; Onay, her şeyden önce bu pencerede cevaplanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23182"/>
+        <location filename="../src/MainWindow.cpp" line="23183"/>
         <source>Preparing read-only /home rollback plan for home snapshot %1.</source>
         <translation>Evde snapshot %1 için sadece /home rollback planı hazırlamak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23185"/>
+        <location filename="../src/MainWindow.cpp" line="23186"/>
         <source>Preflight /home rollback %1</source>
         <translation>/home geri alma ön kontrolü %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23196"/>
+        <location filename="../src/MainWindow.cpp" line="23197"/>
         <source>Home snapshot %1 rollback preflight failed; no data was changed.</source>
         <translation>Home snapshot %1 rollback preflight başarısız oldu; hiçbir veri değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23198"/>
+        <location filename="../src/MainWindow.cpp" line="23199"/>
         <source>The /home rollback preflight failed; no data was changed. Review the output, then close this window.</source>
         <translation>/home rollback preflight başarısız oldu; hiçbir veri değişmedi. Çıktıyı gözden geçirin, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23200"/>
+        <location filename="../src/MainWindow.cpp" line="23201"/>
         <source>Home rollback preflight failed</source>
         <translation>Home rollback preflight başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23200"/>
+        <location filename="../src/MainWindow.cpp" line="23201"/>
         <source>The selected home snapshot did not pass the /home rollback preflight. No rollback was performed.
 
 Review the Logs for the outcome.</source>
@@ -13939,23 +13944,23 @@ Review the Logs for the outcome.</source>
 Sonuç için Logs&apos;i gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23205"/>
+        <location filename="../src/MainWindow.cpp" line="23206"/>
         <source>Starting Btrfs /home rollback to home snapshot %1.</source>
         <translation>btrfs /home eve geri dönüş %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23212"/>
+        <location filename="../src/MainWindow.cpp" line="23213"/>
         <source>Roll back /home to snapshot %1</source>
         <translation>/home dizinini %1 anlık görüntüsüne geri al</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23259"/>
+        <location filename="../src/MainWindow.cpp" line="23260"/>
         <source>Home snapshot rollback staged. Review the output, then close this window.</source>
         <translation>Home snapshot rollback hazırlandı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23269"/>
-        <location filename="../src/MainWindow.cpp" line="23278"/>
+        <location filename="../src/MainWindow.cpp" line="23270"/>
+        <location filename="../src/MainWindow.cpp" line="23279"/>
         <source>Home snapshot rollback staged</source>
         <translation>Home snapshot rollback hazırlandı</translation>
     </message>
@@ -13972,7 +13977,7 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Un- stage the home rollback any time from the Snapshots sekmesi (Cancel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23278"/>
+        <location filename="../src/MainWindow.cpp" line="23279"/>
         <source>Home snapshot %1 is staged as the repair target&apos;s /home for its next boot.
 
 The previous /home subvolume is kept as the home rollback undo point. The promoted /home takes effect when the repair target next boots — reboot the target normally when ready (the recovery host never reboots it).
@@ -13985,127 +13990,127 @@ Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
 Ev rollback&apos;ini istediğiniz zaman Snapshots sekmesinden iptal edin (İptal)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23288"/>
+        <location filename="../src/MainWindow.cpp" line="23289"/>
         <source>Home snapshot %1 rollback was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Home snapshot %1 rollback onay anında azaldı; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23290"/>
+        <location filename="../src/MainWindow.cpp" line="23291"/>
         <source>Home snapshot rollback skipped — the confirmation was declined or expired; no changes were made. Close this window to continue.</source>
         <translation>Home snapshot rollback atladı - Onay azaldı veya sona erdi; Hiçbir değişiklik yapılmadı. Bu pencereyi devam etmek için kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23308"/>
+        <location filename="../src/MainWindow.cpp" line="23309"/>
         <source>Home snapshot %1 rollback was stopped at your request after the mutation intent was set; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded.</source>
         <translation>Home snapshot %1 rollback, mutasyon niyetinin kurulmasından sonra isteğinizde durduruldu; etkilenen önbellek tanı geçersizydi ve ev snapshot envanteri yeniden yüklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23311"/>
+        <location filename="../src/MainWindow.cpp" line="23312"/>
         <source>Home snapshot %1 rollback was cancelled before any change; nothing was modified.</source>
         <translation>Home snapshot %1 rollback herhangi bir değişiklikten önce iptal edildi; hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23315"/>
+        <location filename="../src/MainWindow.cpp" line="23316"/>
         <source>Home snapshot rollback cancelled. Review the output, then close this window.</source>
         <translation>Home snapshot rollback iptal edildi. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23317"/>
+        <location filename="../src/MainWindow.cpp" line="23318"/>
         <source>Home snapshot rollback stopped at your request.</source>
         <translation>Home snapshot rollback isteğinizde durdu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23318"/>
+        <location filename="../src/MainWindow.cpp" line="23319"/>
         <source>Home snapshot rollback cancelled</source>
         <translation>Home snapshot rollback iptal edildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23320"/>
+        <location filename="../src/MainWindow.cpp" line="23321"/>
         <source>The /home rollback was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and will be regenerated automatically. Review the Snapshots output and Logs.</source>
         <translation>/home rollback, mutasyon başladığından sonra isteğinizde durduruldu; etkilenen önbellek tanıları geçersizydi ve otomatik olarak yeniden üretilecektir. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23321"/>
+        <location filename="../src/MainWindow.cpp" line="23322"/>
         <source>The /home rollback was stopped at your request before any change was made. Nothing was modified; the home snapshot inventory and the cached diagnostics remain valid.</source>
         <translation>/home rollback, herhangi bir değişiklik yapılmadan önce isteğinizde durduruldu. Hiçbir şey değiştirilmedi; ev snapshot envanteri ve önbellek tanıları geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23343"/>
+        <location filename="../src/MainWindow.cpp" line="23344"/>
         <source>the /home rollback did not complete; the affected cached diagnostics were invalidated and the home snapshot inventory was reloaded. Regenerate diagnostics and review the operation output before the next repair or reboot.</source>
         <translation>/home rollback tamamlanmadı; etkilenen önbellekli tanılar geçersizydi ve ev snapshot envanteri yeniden yüklendi. Yeniden teşhisler ve bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23344"/>
+        <location filename="../src/MainWindow.cpp" line="23345"/>
         <source>Home snapshot %1 rollback did not complete before any change; nothing was modified and the cached evidence stays valid.</source>
         <translation>Home snapshot %1 rollback herhangi bir değişiklikten önce tamamlanmadı; hiçbir şey değiştirildi ve önbellekli kanıtlar geçerli değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23346"/>
+        <location filename="../src/MainWindow.cpp" line="23347"/>
         <source>The home snapshot rollback did not complete successfully. Review the output, then close this window.</source>
         <translation>Ev snapshot rollback başarıyla tamamlanmadı. Çıktıyı tekrarlayın, sonra bu pencereyi kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23348"/>
+        <location filename="../src/MainWindow.cpp" line="23349"/>
         <source>Home snapshot rollback failed</source>
         <translation>Home snapshot rollback başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23348"/>
+        <location filename="../src/MainWindow.cpp" line="23349"/>
         <source>The /home rollback did not complete successfully. Do not reboot until you review the Snapshots output and Logs. The helper attempts to restore the preserved /home subvolume automatically when the post-switch validation fails.</source>
         <translation>/home rollback başarıyla tamamlanmadı. Snapshots çıktısını ve Logs&apos;i gözden geçirinceye kadar yeniden başlama. Yardımcı korunmuş /home subvolume&apos;i otomatik olarak posta doğrulama başarısız olduğunda geri yüklemeye çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23672"/>
-        <location filename="../src/MainWindow.cpp" line="23683"/>
+        <location filename="../src/MainWindow.cpp" line="23673"/>
+        <location filename="../src/MainWindow.cpp" line="23684"/>
         <source>Running-host /home snapshot rollback is unavailable.</source>
         <translation>Run-host /home snapshot rollback mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23673"/>
-        <location filename="../src/MainWindow.cpp" line="23684"/>
+        <location filename="../src/MainWindow.cpp" line="23674"/>
+        <location filename="../src/MainWindow.cpp" line="23685"/>
         <source>/home snapshot rollback is unavailable for the selected target.</source>
         <translation>/home snapshot rollback, seçilmiş hedef için kullanılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23676"/>
-        <location filename="../src/MainWindow.cpp" line="23795"/>
+        <location filename="../src/MainWindow.cpp" line="23677"/>
+        <location filename="../src/MainWindow.cpp" line="23796"/>
         <source>Home snapshot rollback has unknown capability evidence.</source>
         <translation>Home snapshot rollback bilinmeyen kapasite kanıtına sahiptir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23691"/>
+        <location filename="../src/MainWindow.cpp" line="23692"/>
         <source>Running-host /home snapshot rollback is available.</source>
         <translation>Run-host /home snapshot rollback mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23692"/>
+        <location filename="../src/MainWindow.cpp" line="23693"/>
         <source>/home snapshot rollback is available for the selected target.</source>
         <translation>/home snapshot rollback, seçilmiş hedef için mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23748"/>
-        <location filename="../src/MainWindow.cpp" line="23783"/>
+        <location filename="../src/MainWindow.cpp" line="23749"/>
+        <location filename="../src/MainWindow.cpp" line="23784"/>
         <source>A manual /home snapshot can be created on the running host after the confirmation.</source>
         <translation>Bir manuel /home anlık onaydan sonra çalışan ev üzerinde oluşturulabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23749"/>
-        <location filename="../src/MainWindow.cpp" line="23784"/>
+        <location filename="../src/MainWindow.cpp" line="23750"/>
+        <location filename="../src/MainWindow.cpp" line="23785"/>
         <source>A manual /home snapshot can be created on the repair target after the confirmation.</source>
         <translation>Bir manuel /home anlık onaydan sonra onarım hedefi üzerinde oluşturulabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23800"/>
+        <location filename="../src/MainWindow.cpp" line="23801"/>
         <source>Running-host /home snapshot creation is unavailable.</source>
         <translation>Run-host /home anlık yaratımı mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23801"/>
+        <location filename="../src/MainWindow.cpp" line="23802"/>
         <source>/home snapshot creation is unavailable for the selected target.</source>
         <translation>/home anlık yaratım, seçilmiş hedef için mevcut değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24147"/>
+        <location filename="../src/MainWindow.cpp" line="24148"/>
         <source>Reboot required — the running host will start snapshot %1 after the next reboot. The previous root is kept as the rollback undo point and the boot stack passed reconciliation.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually.</source>
@@ -14114,113 +14119,113 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sürdürmek ve manuel olarak yeniden başlamak için.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24284"/>
+        <location filename="../src/MainWindow.cpp" line="24285"/>
         <source>Creating a manual /home snapshot on the running host</source>
         <translation>Çalışan host üzerinde manuel /home snapshot oluşturmak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24287"/>
+        <location filename="../src/MainWindow.cpp" line="24288"/>
         <source>Creating a manual /home snapshot on the repair target</source>
         <translation>onarım hedefinde manuel /home snapshot oluşturmak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24293"/>
+        <location filename="../src/MainWindow.cpp" line="24294"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the running host %1 (%2 /home).</source>
         <translation>Tek tip &apos;Boot Bitch manuel ev snapshot&apos;ı çalışan %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24298"/>
+        <location filename="../src/MainWindow.cpp" line="24299"/>
         <source>Creating one single-type &apos;Boot Bitch manual home snapshot&apos; on the repair target %1 (%2 /home).</source>
         <translation>Tek tip &apos;Boot Bitch manuel ev snapshot&apos;ı onarım hedefi %1 (%2 /home).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24311"/>
+        <location filename="../src/MainWindow.cpp" line="24312"/>
         <source>Create a manual /home snapshot on the running host</source>
         <translation>Çalışan host üzerinde manuel /home snapshot oluşturun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24314"/>
+        <location filename="../src/MainWindow.cpp" line="24315"/>
         <source>Create a manual /home snapshot on the repair target</source>
         <translation>onarım hedefinde manuel /home snapshot oluşturun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24456"/>
-        <location filename="../src/MainWindow.cpp" line="24478"/>
+        <location filename="../src/MainWindow.cpp" line="24457"/>
+        <location filename="../src/MainWindow.cpp" line="24479"/>
         <source>Manual /home snapshot created: %1 — the snapshot inventory is reloaded in the background.</source>
         <translation>Manual /home snapshot oluşturuldu: %1 - anlık envanter arka planda yeniden yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24461"/>
+        <location filename="../src/MainWindow.cpp" line="24462"/>
         <source>The manual /home snapshot was created; the snapshot inventory is reloaded in the background.</source>
         <translation>El Kitabı /home snapshot oluşturuldu; anlık envanter arka planda yeniden yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24496"/>
+        <location filename="../src/MainWindow.cpp" line="24497"/>
         <source>Home snapshot creation skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Ev snapshot yaratımı atladı: %1 - Onay azaldı veya sona erdi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24501"/>
+        <location filename="../src/MainWindow.cpp" line="24502"/>
         <source>The manual home snapshot creation was declined at the confirmation prompt; nothing was changed.</source>
         <translation>Elli ev snapshot yaratımı onay anında azaldı; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24534"/>
+        <location filename="../src/MainWindow.cpp" line="24535"/>
         <source>Home snapshot creation cancelled: %1 — the creation was stopped at your request after the mutation began; the affected cached diagnostics were invalidated and the snapshot inventory is reloaded.</source>
         <translation>Ev snapshot yaratımı iptal edildi: %1 - Yaratılış mutasyon başladığından sonra isteğinizde durduruldu; etkilenen önbellek tanıları geçersizydi ve anlık envanter yeniden yüklenmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24543"/>
+        <location filename="../src/MainWindow.cpp" line="24544"/>
         <source>Home snapshot creation cancelled: %1 — the creation was cancelled before any change; nothing was modified.</source>
         <translation>Ev snapshot yaratımı iptal edildi: %1 - yaratım herhangi bir değişiklikten önce iptal edildi; hiçbir şey değiştirilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24557"/>
+        <location filename="../src/MainWindow.cpp" line="24558"/>
         <source>Manual /home snapshot creation failed: %1 — the creation did not complete.</source>
         <translation>Manual /home anlık yaratım başarısız oldu: %1 - yaratım tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24560"/>
+        <location filename="../src/MainWindow.cpp" line="24561"/>
         <source>The manual /home snapshot creation failed.</source>
         <translation>El Kitabı /home snapshot oluşturma başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24565"/>
+        <location filename="../src/MainWindow.cpp" line="24566"/>
         <source>The manual /home snapshot creation did not complete. Review the Logs for the outcome.</source>
         <translation>Elli /home anlık yaratımı tamamlanmadı. Sonuç için Logs&apos;i gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24671"/>
+        <location filename="../src/MainWindow.cpp" line="24672"/>
         <source>Deleting running-host /home snapshots</source>
         <translation>Çalışanı Bırakmak /home anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24674"/>
+        <location filename="../src/MainWindow.cpp" line="24675"/>
         <source>Deleting /home snapshots</source>
         <translation>Deleting /home anlık</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24687"/>
+        <location filename="../src/MainWindow.cpp" line="24688"/>
         <source>Deleting %1 running-host /home Btrfs snapshot(s): %2.</source>
         <translation>%1 koşu-host /home btrfs snapshot (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24692"/>
+        <location filename="../src/MainWindow.cpp" line="24693"/>
         <source>Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>%1 /home btrfs snapshot (s) onarım hedefi için: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24699"/>
+        <location filename="../src/MainWindow.cpp" line="24700"/>
         <source>Delete running-host /home Btrfs snapshots</source>
         <translation>Delete running-host /home btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24702"/>
+        <location filename="../src/MainWindow.cpp" line="24703"/>
         <source>Delete /home Btrfs snapshots</source>
         <translation>Delete /home btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24808"/>
+        <location filename="../src/MainWindow.cpp" line="24809"/>
         <source>Home snapshot deletion complete: %1
 
 %2</source>
@@ -14229,22 +14234,22 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24819"/>
+        <location filename="../src/MainWindow.cpp" line="24820"/>
         <source>The /home snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>/home snapshot deletion tamamlandı (%1); anlık envanter arka planda yeniden yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24845"/>
+        <location filename="../src/MainWindow.cpp" line="24846"/>
         <source>Home snapshot deletion skipped: %1 — the confirmation was declined or expired; nothing was changed.</source>
         <translation>Home snapshot deletion atladı: %1 - Onay azaldı veya sona erdi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24848"/>
+        <location filename="../src/MainWindow.cpp" line="24849"/>
         <source>The /home snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>/home snapshot deletion onayda geri alındı; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24869"/>
+        <location filename="../src/MainWindow.cpp" line="24870"/>
         <source>Home snapshot deletion partially completed: %1
 
 %2</source>
@@ -14253,17 +14258,17 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24881"/>
+        <location filename="../src/MainWindow.cpp" line="24882"/>
         <source>The /home snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>/home snapshot kısmen tamamlandı: %1. Snapshots detaylarındaki per-id sonuçları pane ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24997"/>
+        <location filename="../src/MainWindow.cpp" line="24998"/>
         <source>the /home snapshot rollback</source>
         <translation>/home anlık geri dönüş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25703"/>
+        <location filename="../src/MainWindow.cpp" line="25704"/>
         <source>the rolled-back snapshot</source>
         <translation>geri alınan anlık görüntü</translation>
     </message>
@@ -14276,17 +14281,17 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
         <translation type="vanished">/home Snapshot geri alma hazırlandı — geri alınan /home Snapshot bir sonraki yeniden başlatmada yürürlüğe girer. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25811"/>
+        <location filename="../src/MainWindow.cpp" line="25812"/>
         <source>Reboots the running host after a separate confirmation; all users are signed out.</source>
         <translation>Ayrı bir onayın ardından çalışan ana makineyi yeniden başlatır; tüm kullanıcıların oturumu kapatılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25812"/>
+        <location filename="../src/MainWindow.cpp" line="25813"/>
         <source>Hides the reboot reminder until Host Maintenance is re-entered; the staged repairs stay in effect.</source>
         <translation>Ana makine bakımına yeniden girilene kadar yeniden başlatma hatırlatıcısını gizler; hazırlanan onarımlar geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25813"/>
+        <location filename="../src/MainWindow.cpp" line="25814"/>
         <source>Un-stages the pending running-host rollback after an in-window confirmation; the preserved pre-rollback root is restored as the default root.</source>
         <translation>Pencere içinde onaylandıktan sonra çalışan ana makinenin bekleyen geri almasının hazırlığını kaldırır; geri alma öncesinde korunan kök, varsayılan kök olarak geri yüklenir.</translation>
     </message>
@@ -14299,7 +14304,7 @@ Hemen yeniden başlamak için Reboot kullanın veya daha sonra çalışmayı sü
         <translation type="vanished">/home Snapshot geri alma hazırlandı — onarım hedefi, bir sonraki açılışında home Snapshot %1&apos;ı /home olarak başlatacak. Önceki /home subvolume zaman damgalı bir geri alma noktası olarak korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26114"/>
+        <location filename="../src/MainWindow.cpp" line="26115"/>
         <source>The completed changes take effect at the next reboot. Rebooting now signs out all users and closes unsaved work.
 
 The following repairs are pending:
@@ -14314,32 +14319,32 @@ Aşağıdaki onarımlar bekliyor:
 Host yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26175"/>
+        <location filename="../src/MainWindow.cpp" line="26176"/>
         <source>Running-host reboot was not scheduled; the pending repairs and their reminder remain in effect.</source>
         <translation>Run-host yeniden başlatma planlanmadı; bekleyen onarımlar ve hatırlatıcıları etki altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26181"/>
+        <location filename="../src/MainWindow.cpp" line="26182"/>
         <source>The running host did not schedule a reboot. The pending repairs and their reminder remain in effect.%1</source>
         <translation>Koşu host bir yeniden başlatmayı planlamadı. Beklemek onarımlar ve onların hatırlatması etki içinde kalır. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26275"/>
+        <location filename="../src/MainWindow.cpp" line="26276"/>
         <source>Cancelling the staged running-host rollback</source>
         <translation>Hazırlanan koşu-host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26277"/>
+        <location filename="../src/MainWindow.cpp" line="26278"/>
         <source>Requesting the staged running-host rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Hazırlanmayan koşu-host rollback&apos;in hazırlıksiz olmasını talep edin: korunmuş ön kayıt kökü varsayılan kök olarak restore edilir ve boot yığını yeniden yapılandırılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26296"/>
+        <location filename="../src/MainWindow.cpp" line="26297"/>
         <source>Cancel the staged running-host rollback</source>
         <translation>Hazırlanan koşu-host rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26350"/>
+        <location filename="../src/MainWindow.cpp" line="26351"/>
         <source>The staged running-host rollback was un-staged: the preserved pre-rollback root is the default root again, the reboot reminder was cleared and the snapshot inventory was reloaded.</source>
         <translation>Hazırlanan koşu-host rollback iptal edildi: korunmuş ön kayıt kök tekrar varsayılan kökdür, yeniden yeniden yeniden başlatılır ve anlık envanter yeniden yüklenmiştir.</translation>
     </message>
@@ -14348,10 +14353,10 @@ Host yalnızca bu ayrı onaydan sonra yeniden başlar.</translation>
         <translation type="vanished">Hazırlanan koşu-host rollback iptal edildi; bir sonraki yeniden başlatma orijinal kökü başlatır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26353"/>
-        <location filename="../src/MainWindow.cpp" line="26558"/>
-        <location filename="../src/MainWindow.cpp" line="26763"/>
-        <location filename="../src/MainWindow.cpp" line="26850"/>
+        <location filename="../src/MainWindow.cpp" line="26354"/>
+        <location filename="../src/MainWindow.cpp" line="26559"/>
+        <location filename="../src/MainWindow.cpp" line="26764"/>
+        <location filename="../src/MainWindow.cpp" line="26851"/>
         <source>Staged rollback cancelled</source>
         <translation>Hazırlanan rollback iptali iptal edildi</translation>
     </message>
@@ -14364,44 +14369,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı uzlaşmaya geçti; bir sonraki yeniden başlatma ORIGINAL köküne başlar. Hazırlanan snapshot kökü, bir zamanlar silinmiş bir isim altında diskte kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26384"/>
+        <location filename="../src/MainWindow.cpp" line="26385"/>
         <source>The running-host rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Run-host rollback iptali onayda geri alındı; hazırlanan geri dönüş etkisi altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26403"/>
-        <location filename="../src/MainWindow.cpp" line="26609"/>
+        <location filename="../src/MainWindow.cpp" line="26404"/>
+        <location filename="../src/MainWindow.cpp" line="26610"/>
         <source>No staged rollback detected</source>
         <translation>No staged rollback tespiti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26422"/>
+        <location filename="../src/MainWindow.cpp" line="26423"/>
         <source>The running-host rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Run-host rollback iptali, mutasyon başladığından sonra isteğinizde durduruldu; anlık envanter yeniden yüklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26425"/>
+        <location filename="../src/MainWindow.cpp" line="26426"/>
         <source>The running-host rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Run-host rollback iptali, herhangi bir değişiklik yapmadan önce isteğinizde durduruldu; hazırlanan rollback etki altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26428"/>
+        <location filename="../src/MainWindow.cpp" line="26429"/>
         <source>Running-host rollback cancel stopped at your request.</source>
         <translation>Run-host rollback isteğinizde durduruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26444"/>
+        <location filename="../src/MainWindow.cpp" line="26445"/>
         <source>The staged running-host rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair or reboot.</source>
         <translation>Hazırlanan koşu-host rollback iptal edilemezdi; anlık envanter yeniden yüklendi. Bir sonraki onarım veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26446"/>
-        <location filename="../src/MainWindow.cpp" line="26652"/>
+        <location filename="../src/MainWindow.cpp" line="26447"/>
+        <location filename="../src/MainWindow.cpp" line="26653"/>
         <source>Rollback cancel failed</source>
         <translation>Rollback iptali başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26448"/>
+        <location filename="../src/MainWindow.cpp" line="26449"/>
         <source>The staged running-host rollback could not be cancelled and automatic recovery could not be proven. DO NOT REBOOT until you review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14410,37 +14415,37 @@ The helper output carries HOST_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Yardımcı çıktı HOST ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları fiilatim taşır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26449"/>
+        <location filename="../src/MainWindow.cpp" line="26450"/>
         <source>The staged running-host rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Hazırlanan koşu-host rollback iptal edilemezdi. Yardımcı kökün otomatik olarak yeniden etkinleştirildiğini bildiriyor; hazırlanan geri dönüş etkisi altında kalır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26490"/>
+        <location filename="../src/MainWindow.cpp" line="26491"/>
         <source>Cancelling the staged target rollback</source>
         <translation>Hazırlanan hedefi iptal etmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26492"/>
+        <location filename="../src/MainWindow.cpp" line="26493"/>
         <source>Requesting the staged repair-target rollback to be un-staged: the preserved pre-rollback root is restored as the default root and the boot stack is re-reconciled.</source>
         <translation>Hazırlanan onarım hedef dışı olmak için talep etmek: korunmuş ön kayıt kökü varsayılan kök olarak restore edilir ve önyükleme bandı yeniden yapılandırılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26511"/>
+        <location filename="../src/MainWindow.cpp" line="26512"/>
         <source>Cancel the staged target rollback</source>
         <translation>Hazırlanan hedefi iptal et</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26555"/>
+        <location filename="../src/MainWindow.cpp" line="26556"/>
         <source>The staged repair-target rollback was un-staged: the preserved pre-rollback root is the default root again and the snapshot inventory was reloaded.</source>
         <translation>Hazırlanan onarım-target rollback hazırlıksizdi: korunmuş ön kayıt kök tekrar varsayılan kökdür ve anlık envanter yeniden yüklenmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26557"/>
+        <location filename="../src/MainWindow.cpp" line="26558"/>
         <source>Staged target rollback cancelled; the target starts the original root the next time it boots.</source>
         <translation>Hazırlanan hedef geri dönüş iptal edildi; hedef, orijinal kökün bir sonraki sefer çizmelerini başlatır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26559"/>
+        <location filename="../src/MainWindow.cpp" line="26560"/>
         <source>The staged repair-target rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the repair target starts the ORIGINAL root the next time it boots. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -14449,17 +14454,17 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Koruma öncesi kök varsayılan kök olarak restore edildi ve önyükleme bandı uzlaşmaya geçti; onarım hedefi, ORIGINAL kökünü bir sonraki sefer başlatır. Hazırlanan snapshot kökü, bir zamanlar silinmiş bir isim altında diskte kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26579"/>
+        <location filename="../src/MainWindow.cpp" line="26580"/>
         <source>The staged repair-target rollback was already un-staged: the restored original root is the Btrfs default root again. Nothing was changed and the stale staged banner was cleared.</source>
         <translation>Hazırlanan onarım geri dönüş zaten hazırlıksizdi: restore edilen orijinal kök yine btrfs varsayılan kökdür. Hiçbir şey değişmedi ve durgun pankart temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26581"/>
+        <location filename="../src/MainWindow.cpp" line="26582"/>
         <source>Staged target rollback was already un-staged; the stale banner was cleared.</source>
         <translation>Hazırlanan hedef rollback zaten hazırlıksizdi; merdiven bayrağı temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26583"/>
+        <location filename="../src/MainWindow.cpp" line="26584"/>
         <source>The staged repair-target rollback was already reversed — the restored original root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale staged banner was cleared.</source>
@@ -14468,17 +14473,17 @@ Nothing was pending and nothing was changed. The stale staged banner was cleared
 Hiçbir şey beklemedi ve hiçbir şey değişmedi. Katlanmış pankart temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26592"/>
+        <location filename="../src/MainWindow.cpp" line="26593"/>
         <source>The repair-target rollback cancel was declined at the confirmation prompt; the staged rollback remains in effect.</source>
         <translation>Onarım-target rollback iptali, onayda geri alındı; hazırlanan geri dönüş etkisi altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26607"/>
+        <location filename="../src/MainWindow.cpp" line="26608"/>
         <source>The helper found no resolvable staged repair-target rollback; the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
         <translation>Yardımcı, yeniden kullanılabilir bir onarım- hedef geri dönüş bulamadı; durgun pankart temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26610"/>
+        <location filename="../src/MainWindow.cpp" line="26611"/>
         <source>The privileged helper found no staged repair-target rollback to cancel.
 
 Nothing was changed, and the stale staged banner was cleared. Review the Snapshots output and Logs.</source>
@@ -14487,27 +14492,27 @@ Nothing was changed, and the stale staged banner was cleared. Review the Snapsho
 Hiçbir şey değişmedi ve durgun panjur temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26628"/>
+        <location filename="../src/MainWindow.cpp" line="26629"/>
         <source>The repair-target rollback cancel was stopped at your request after the mutation began; the snapshot inventory was reloaded.</source>
         <translation>Hasarın geri çekilmesi, mutasyon başladığından sonra isteğinizde durduruldu; anlık envanter yeniden yüklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26631"/>
+        <location filename="../src/MainWindow.cpp" line="26632"/>
         <source>The repair-target rollback cancel was stopped at your request before any change; the staged rollback remains in effect.</source>
         <translation>Onarım-target rollback iptali, herhangi bir değişiklik yapmadan önce isteğinizde durduruldu; hazırlanan rollback etki altında kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26634"/>
+        <location filename="../src/MainWindow.cpp" line="26635"/>
         <source>Target rollback cancel stopped at your request.</source>
         <translation>Hedef rollback isteğinizde durduruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26650"/>
+        <location filename="../src/MainWindow.cpp" line="26651"/>
         <source>The staged repair-target rollback could not be cancelled; the snapshot inventory was reloaded. Review the operation output before the next repair.</source>
         <translation>Hazırlanan onarım-target rollback iptal edilemezdi; anlık envanter yeniden yüklendi. Bir sonraki onarımdan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26654"/>
+        <location filename="../src/MainWindow.cpp" line="26655"/>
         <source>The staged repair-target rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs, and repair the boot stack from another system if needed.
 
 The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14516,32 +14521,32 @@ The helper output carries ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbat
 Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları fiilatim taşır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26655"/>
+        <location filename="../src/MainWindow.cpp" line="26656"/>
         <source>The staged repair-target rollback could not be cancelled. The helper reports the staged root was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Hazırlanan onarım-target rollback iptal edilemezdi. Yardımcı kökün otomatik olarak yeniden etkinleştirildiğini bildiriyor; hazırlanan geri dönüş etkisi altında kalır. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26707"/>
+        <location filename="../src/MainWindow.cpp" line="26708"/>
         <source>Cancelling the staged running-host /home rollback</source>
         <translation>Hazırlanan koşu-host /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26709"/>
+        <location filename="../src/MainWindow.cpp" line="26710"/>
         <source>Requesting the staged running-host /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Hazırlanan devam etmek için /home rollback&apos;i aşamaz: korunmuş ön kayıt evi subvolume, /home olarak geri döner.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26724"/>
+        <location filename="../src/MainWindow.cpp" line="26725"/>
         <source>Cancel the staged running-host /home rollback</source>
         <translation>Hazırlanan koşu-host /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26771"/>
+        <location filename="../src/MainWindow.cpp" line="26772"/>
         <source>The staged running-host /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Hazırlanan çalışan /home rollback zaten hazırlıksizdi; hiçbir şey değişmedi ve hazırlanan hatırlatma temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26776"/>
+        <location filename="../src/MainWindow.cpp" line="26777"/>
         <source>The staged running-host /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Hazırlanan koşu-host /home rollback iptali onay isteminde reddedildi; hazırlık yürürlükte kalır.</translation>
     </message>
@@ -14550,43 +14555,43 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
         <translation type="vanished">Hiçbir hazırlanmış koşu-host /home rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26794"/>
+        <location filename="../src/MainWindow.cpp" line="26795"/>
         <source>The staged running-host /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Hazırlanan çalışan /home rollback iptal edilemezdi; bir sonraki onarımdan veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26800"/>
-        <location filename="../src/MainWindow.cpp" line="26886"/>
+        <location filename="../src/MainWindow.cpp" line="26801"/>
+        <location filename="../src/MainWindow.cpp" line="26887"/>
         <source>Home rollback cancel failed</source>
         <translation>Home rollback iptali başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26801"/>
+        <location filename="../src/MainWindow.cpp" line="26802"/>
         <source>The staged running-host /home rollback could not be cancelled. Review the Snapshots output and Logs; the helper attempts to re-promote the staged /home state automatically.</source>
         <translation>Hazırlanan çalışan /home rollback iptal edilemezdi. Snapshots çıktısını ve Logs&apos;i gözden geçirin; yardımcı, hazırlanan /home durumunu otomatik olarak yeniden etkinleştirmeye çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26811"/>
+        <location filename="../src/MainWindow.cpp" line="26812"/>
         <source>Cancelling the staged target /home rollback</source>
         <translation>Hazırlanan hedef /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26813"/>
+        <location filename="../src/MainWindow.cpp" line="26814"/>
         <source>Requesting the staged repair-target /home rollback to be un-staged: the preserved pre-rollback home subvolume returns as /home.</source>
         <translation>Hazırlanan onarım için /home geri dönüşü olmayan: korunmuş ön kayıt evi subvolume, /home olarak geri döner.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26826"/>
+        <location filename="../src/MainWindow.cpp" line="26827"/>
         <source>Cancel the staged repair-target /home rollback</source>
         <translation>Hazırlanan onarımnı iptal et /home rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26858"/>
+        <location filename="../src/MainWindow.cpp" line="26859"/>
         <source>The staged repair-target /home rollback was already un-staged; nothing was changed and the staged reminder was cleared.</source>
         <translation>Hazırlanan onarım /home rollback zaten hazırlıksizdi; hiçbir şey değişmedi ve hazırlanan hatırlatma temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26863"/>
+        <location filename="../src/MainWindow.cpp" line="26864"/>
         <source>The staged repair-target /home rollback un-stage was declined at the confirmation prompt; the staging stays in effect.</source>
         <translation>Hazırlanan onarım-target /home rollback un- stage is lost at the document.</translation>
     </message>
@@ -14595,12 +14600,12 @@ Yardımcı çıktı ROLLBACK CANCEL RECOVERY ve herhangi bir CRITICAL hatları f
         <translation type="vanished">Hiçbir hazırlık onarımı hedefi /home rollback tespit edilmedi; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26879"/>
+        <location filename="../src/MainWindow.cpp" line="26880"/>
         <source>The staged repair-target /home rollback could not be cancelled; review the operation output before the next repair or reboot.</source>
         <translation>Hazırlanan onarım-target /home rollback iptal edilemez; bir sonraki onarımdan veya yeniden başlatmadan önce operasyon çıktısını gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26888"/>
+        <location filename="../src/MainWindow.cpp" line="26889"/>
         <source>The staged repair-target /home rollback could not be cancelled and automatic recovery could not be proven. Review the Snapshots output and Logs before the repair target next boots.
 
 The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines verbatim.</source>
@@ -14609,1167 +14614,1167 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
 Yardımcı çıktı ANASAYFA CANCEL RECOVERY ve herhangi bir CRITICAL hatları fiilatim taşır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26889"/>
+        <location filename="../src/MainWindow.cpp" line="26890"/>
         <source>The staged repair-target /home rollback could not be cancelled. The helper reports the staged /home state was re-promoted automatically; the staged rollback remains in effect. Review the Snapshots output and Logs.</source>
         <translation>Hazırlanan onarım-target /home rollback iptal edilemezdi. helper hazırlanan /home durumunun otomatik olarak yeniden etkinleştirildiğini bildiriyor; hazırlanan rollback etkileniyor. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27140"/>
+        <location filename="../src/MainWindow.cpp" line="27141"/>
         <source>Browse the repaired system&apos;s folders through temporary read-only mounts. Browsing writes nothing, and every copy re-validates the chosen path before writing.</source>
         <translation>Onarılan sistemin klasörlerine geçici salt okunur bağlamalar üzerinden göz atın. Göz atma hiçbir şey yazmaz ve her kopya yazmadan önce seçilen yolu yeniden doğrular.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27156"/>
+        <location filename="../src/MainWindow.cpp" line="27157"/>
         <source>Open a read-only folder view; the mount is released when the browser closes.</source>
         <translation>Salt okunur bir klasör görünümü açın; tarayıcı kapandığında bağlama serbest bırakılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27252"/>
+        <location filename="../src/MainWindow.cpp" line="27253"/>
         <source>The selected repair filesystem is mounted read-only for the whole browse session. The mount is released when the browser closes; the host filesystem is never used as the folder tree.</source>
         <translation>Seçilen onarım dosya sistemi, tüm göz atma oturumu boyunca salt okunur olarak bağlanır. Tarayıcı kapandığında bağlama serbest bırakılır; ana bilgisayar dosya sistemi hiçbir zaman klasör ağacı olarak kullanılmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28053"/>
+        <location filename="../src/MainWindow.cpp" line="28054"/>
         <source>[exit %1 — declined; nothing was changed]</source>
         <translation>[exit %1 - reddedildi; hiçbir şey değişmedi]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28054"/>
+        <location filename="../src/MainWindow.cpp" line="28055"/>
         <source>[exit %1 — failed; nothing was changed]</source>
         <translation>[exit %1 - başarısız oldu; hiçbir şey değişmedi]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28056"/>
+        <location filename="../src/MainWindow.cpp" line="28057"/>
         <source>[declined; nothing was changed]</source>
         <translation>[reddedildi; hiçbir şey değişmedi]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28057"/>
+        <location filename="../src/MainWindow.cpp" line="28058"/>
         <source>[failed; nothing was changed]</source>
         <translation>[Ne yazık ki, hiçbir şey değişmedi]</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28080"/>
+        <location filename="../src/MainWindow.cpp" line="28081"/>
         <source>%1 command was declined at an interactive prompt; nothing was changed: %2</source>
         <translation>%1 komut etkileşimli bir istemde reddedildi; hiçbir şey değişmedi: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28437"/>
+        <location filename="../src/MainWindow.cpp" line="28438"/>
         <source>Kernel holds: unsupported (%1).</source>
         <translation>Çekirdek tutmaları: desteklenmiyor (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28439"/>
+        <location filename="../src/MainWindow.cpp" line="28440"/>
         <source>Kernel holds: none.</source>
         <translation>Çekirdek tutmaları: yok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28441"/>
+        <location filename="../src/MainWindow.cpp" line="28442"/>
         <source>Kernel holds: %1.</source>
         <translation>Çekirdek tutmaları: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28582"/>
+        <location filename="../src/MainWindow.cpp" line="28583"/>
         <source>Target capability evidence refreshed from the cached target diagnostics.</source>
         <translation>Hedef yetenek kanıtları, önbelleğe alınmış hedef tanılamalardan yenilendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28688"/>
+        <location filename="../src/MainWindow.cpp" line="28689"/>
         <source>Install the package &apos;%1&apos; on the running host through the guarded package backend? This modifies the running host and invalidates cached running-host diagnostics.</source>
         <translation>Korumalı paketin geri gönderilmesiyle çalışan “%1” paketi yükleyin mi? Bu mod, çalışan hostni ve önbellek koşu-host tanılarını geçersiz kılar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28704"/>
+        <location filename="../src/MainWindow.cpp" line="28705"/>
         <source>Install %1 on the running host</source>
         <translation>%1&apos;i çalışan host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28920"/>
-        <location filename="../src/MainWindow.cpp" line="28962"/>
+        <location filename="../src/MainWindow.cpp" line="28921"/>
+        <location filename="../src/MainWindow.cpp" line="28963"/>
         <source>Enable /home snapshot configuration</source>
         <translation>Enable /home anlık yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28924"/>
+        <location filename="../src/MainWindow.cpp" line="28925"/>
         <source>Enable /home snapshot configuration on the running host</source>
         <translation>Enable /home anlık konfigürasyonu koşu host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28935"/>
-        <location filename="../src/MainWindow.cpp" line="28946"/>
-        <location filename="../src/MainWindow.cpp" line="28977"/>
-        <location filename="../src/MainWindow.cpp" line="28988"/>
+        <location filename="../src/MainWindow.cpp" line="28936"/>
+        <location filename="../src/MainWindow.cpp" line="28947"/>
+        <location filename="../src/MainWindow.cpp" line="28978"/>
+        <location filename="../src/MainWindow.cpp" line="28989"/>
         <source>Enable /home snapshot configuration output
 %1</source>
         <translation>Enable /home anlık yapılandırma çıktı
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28937"/>
-        <location filename="../src/MainWindow.cpp" line="28979"/>
+        <location filename="../src/MainWindow.cpp" line="28938"/>
+        <location filename="../src/MainWindow.cpp" line="28980"/>
         <source>Enable /home snapshot configuration failed</source>
         <translation>Enable /home anlık yapılandırma başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28938"/>
-        <location filename="../src/MainWindow.cpp" line="28980"/>
+        <location filename="../src/MainWindow.cpp" line="28939"/>
+        <location filename="../src/MainWindow.cpp" line="28981"/>
         <source>The guarded /home snapshot configuration creation failed. Review the captured helper output in Logs.</source>
         <translation>Korumalı /home anlık yapılandırma yaratımı başarısız oldu. Logs&apos;te yakalanan yardımcı çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28966"/>
+        <location filename="../src/MainWindow.cpp" line="28967"/>
         <source>Enable /home snapshot configuration for the repair target</source>
         <translation>Enable /home onarım hedefi için anlık konfigürasyon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29014"/>
+        <location filename="../src/MainWindow.cpp" line="29015"/>
         <source>The /home snapshot configuration was declined; nothing was changed on the running host.</source>
         <translation>/home anlık konfigürasyonu azaldı; çalışan host üzerinde hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29015"/>
+        <location filename="../src/MainWindow.cpp" line="29016"/>
         <source>The /home snapshot configuration was declined; nothing was changed in the repair target.</source>
         <translation>/home anlık konfigürasyonu azaldı; onarım hedefinde hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29021"/>
+        <location filename="../src/MainWindow.cpp" line="29022"/>
         <source>The Snapper /home configuration already exists on the running host; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>snapper /home konfigürasyonu zaten çalışan host üzerinde var; hiçbir değişiklik yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29022"/>
+        <location filename="../src/MainWindow.cpp" line="29023"/>
         <source>The Snapper /home configuration already exists in the repair target; no changes were made. The capability evidence is re-probed so the Boot capabilities row reflects the current state.</source>
         <translation>snapper /home konfigürasyonu zaten onarım hedefinde var; hiçbir değişiklik yapılmadı. Kapasite kanıtı yeniden ortaya çıkıyor, böylece Boot yetenekleri sıra mevcut durumu yansıtıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29067"/>
+        <location filename="../src/MainWindow.cpp" line="29068"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.</source>
         <translation>İlk Snapper snapshot konfigürasyonunu oluşturun ve seçilen onarım hedefi için ilk anlık.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29068"/>
+        <location filename="../src/MainWindow.cpp" line="29069"/>
         <source>Create the initial Snapper snapshot configuration and the first snapshot on the running host.</source>
         <translation>İlk Snapper snapshot yapılandırmasını oluşturun ve koşu hostunda ilk anlık görüntüler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29075"/>
+        <location filename="../src/MainWindow.cpp" line="29076"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot for the selected repair target.</source>
         <translation>İlk snapper /home anlık konfigürasyonunu, mağazayı (Ni107X) oluşturun ve seçilmiş onarım hedefi için ilk anlık.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29076"/>
+        <location filename="../src/MainWindow.cpp" line="29077"/>
         <source>Create the initial Snapper /home snapshot configuration, the store (outside /home) and the first snapshot on the running host.</source>
         <translation>İlk snapper /home anlık konfigürasyonu, mağaza (N107X) ve koşu hostunda ilk anlık.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29082"/>
+        <location filename="../src/MainWindow.cpp" line="29083"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Kayıp Snapper önkoşulları onarım hedefine yükleyin, sonra ilk anlık konfigürasyonu ve ilk anlık görüntüler yaratır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29083"/>
+        <location filename="../src/MainWindow.cpp" line="29084"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial snapshot configuration and the first snapshot.</source>
         <translation>Kayıp Snapper önkoşullarını çalıştırın, sonra ilk anlık konfigürasyonu ve ilk anlıkı yaratın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29089"/>
+        <location filename="../src/MainWindow.cpp" line="29090"/>
         <source>Install the missing Snapper prerequisites into the repair target, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Kayıp snapper önkoşullarını onarım hedefine yükleyin, sonra ilk /home anlık konfigürasyonu, mağaza (Ni107X) ve ilk anlık.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29090"/>
+        <location filename="../src/MainWindow.cpp" line="29091"/>
         <source>Install the missing Snapper prerequisites on the running host, then create the initial /home snapshot configuration, the store (outside /home) and the first snapshot.</source>
         <translation>Kayıp snapper önkoşullarını çalıştırın, sonra ilk /home anlık konfigürasyonunu, mağazayı (Ni107X) ve ilk anlık görüntüler oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29095"/>
+        <location filename="../src/MainWindow.cpp" line="29096"/>
         <source>Install %1 on the running host (the recovery environment that runs the filesystem check tools).</source>
         <translation>%1&apos;i koşu hostunda ( Dosya sistemi kontrol araçlarını kullanan kurtarma ortamı).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29374"/>
+        <location filename="../src/MainWindow.cpp" line="29375"/>
         <source>Run diagnostic — %1</source>
         <translation>Run tanı - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29690"/>
-        <location filename="../src/MainWindow.cpp" line="29702"/>
+        <location filename="../src/MainWindow.cpp" line="29691"/>
+        <location filename="../src/MainWindow.cpp" line="29703"/>
         <source>target</source>
         <translation>Hedef hedef hedefi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30379"/>
-        <location filename="../src/MainWindow.cpp" line="32094"/>
-        <location filename="../src/MainWindow.cpp" line="32399"/>
+        <location filename="../src/MainWindow.cpp" line="30380"/>
+        <location filename="../src/MainWindow.cpp" line="32095"/>
+        <location filename="../src/MainWindow.cpp" line="32400"/>
         <source>Display walk-through: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Ekran yürüyüşleri: etkilenen tanı bölümleri yerinde yeniden oluşturuldu (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30383"/>
-        <location filename="../src/MainWindow.cpp" line="32096"/>
-        <location filename="../src/MainWindow.cpp" line="32401"/>
+        <location filename="../src/MainWindow.cpp" line="30384"/>
+        <location filename="../src/MainWindow.cpp" line="32097"/>
+        <location filename="../src/MainWindow.cpp" line="32402"/>
         <source>Interactive repair session: the affected diagnostic sections were regenerated in place (%1).</source>
         <translation>Etkileşimli onarım seansı: etkilenen tanı bölümleri yerinde yeniden oluşturuldu (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30604"/>
+        <location filename="../src/MainWindow.cpp" line="30605"/>
         <source>Target state changed after the last diagnostic or repair action. Please regenerate diagnostics before starting another repair.</source>
         <translation>Hedef durumu son tanı veya onarım eylemi sonrasında değişti. Lütfen başka bir onarım başlamadan önce yeniden teşhis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30608"/>
-        <location filename="../src/MainWindow.cpp" line="30647"/>
+        <location filename="../src/MainWindow.cpp" line="30609"/>
+        <location filename="../src/MainWindow.cpp" line="30648"/>
         <source>Repair tool %1 is available in the selected scope&apos;s cached diagnostics.</source>
         <translation>Seçilmiş kapsamın önbellek tanılarında %1 onarım aracı mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30699"/>
+        <location filename="../src/MainWindow.cpp" line="30700"/>
         <source>Unrecognised running-host default-entry capability evidence: %1. Run running-host diagnostics again, and update Boot Bitch if the helper format changed.</source>
         <translation>Kayıtsız koşu-host varsayılan yetenek kanıtı: %1. Run running-host diagnosiss again, and update Boot Bitch if the helper format değişti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30705"/>
+        <location filename="../src/MainWindow.cpp" line="30706"/>
         <source>The running host&apos;s verified default boot entry can be restored or promoted.</source>
         <translation>Koşu sahibinin doğrulanmış varsayılan önyükleme girişi restore edilebilir veya etkinleştirilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30711"/>
+        <location filename="../src/MainWindow.cpp" line="30712"/>
         <source>The cached running-host diagnostics do not decide whether the host default entry can be restored. Regenerate running-host diagnostics in Host Maintenance, and update Boot Bitch if the helper format changed.</source>
         <translation>Önbellekli koşu-host tanıları, host varsayılan girişin geri alınmayacağına karar vermez. Host Bakım&apos;daki canlı tanıları yeniden üretin ve Boot Bitch&apos;i yardım formatı değiştirseydi güncelle.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30712"/>
+        <location filename="../src/MainWindow.cpp" line="30713"/>
         <source>No running-host default-entry capability evidence is cached. Run read-only running-host diagnostics in Host Maintenance before using Make Default.</source>
         <translation>Hiçbir running-host default-entry kapasite kanıtı önbelleklenir. Satın almadan önce Host Bakım&apos;da sadece koşu-host tanıları çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30757"/>
+        <location filename="../src/MainWindow.cpp" line="30758"/>
         <source>A background refresh that follows the completed diagnostics is still finishing; this repair unlocks automatically in a moment.</source>
         <translation>Tamamlanan tanıları takip eden bir arka plan yenileme hala bitmektedir; bu onarım bir anda otomatik olarak ortaya çıkmaktadır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30771"/>
-        <location filename="../src/MainWindow.cpp" line="41657"/>
+        <location filename="../src/MainWindow.cpp" line="30772"/>
+        <location filename="../src/MainWindow.cpp" line="41658"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Bir teşhis çalışması hala bu kapsamın ilerlemesindedir; bu onarım, çalıştırın tamamlandığında otomatik olarak ortaya çıkmaktadır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30791"/>
+        <location filename="../src/MainWindow.cpp" line="30792"/>
         <source>Run the %1 diagnostic for the protected running host before starting this maintenance action.</source>
         <translation>Bu bakım eylemi başlamadan önce korumalı çalışan için %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30794"/>
+        <location filename="../src/MainWindow.cpp" line="30795"/>
         <source>Required read-only running-host diagnostics are cached for this maintenance action.</source>
         <translation>Gerekli okuma-sadece koşu-host tanıları bu bakım eylemi için önbelleklenir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30803"/>
+        <location filename="../src/MainWindow.cpp" line="30804"/>
         <source>Run the selected target diagnostic before starting this repair.</source>
         <translation>Bu onarımı başlamadan önce seçilen hedef teşhisini çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30814"/>
+        <location filename="../src/MainWindow.cpp" line="30815"/>
         <source>Target state changed after the last diagnostic or repair action. Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Hedef durumu son tanı veya onarım eylemi sonrasında değişti. Bu onarıma başlamadan önce bu hedef için %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30815"/>
+        <location filename="../src/MainWindow.cpp" line="30816"/>
         <source>Run the %1 diagnostic for this target before starting this repair.</source>
         <translation>Bu onarıma başlamadan önce bu hedef için %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30818"/>
+        <location filename="../src/MainWindow.cpp" line="30819"/>
         <source>Required read-only diagnostic evidence is cached for this repair tool.</source>
         <translation>Gerekli okuma-sadece tanı kanıtları bu onarım aracı için önbelleklenir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31575"/>
+        <location filename="../src/MainWindow.cpp" line="31576"/>
         <source>package metadata refreshed — changes were applied</source>
         <translation>Paket metadata yenilendi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31576"/>
+        <location filename="../src/MainWindow.cpp" line="31577"/>
         <source>package metadata already current — no changes</source>
         <translation>Paket metadata zaten mevcut – hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31577"/>
+        <location filename="../src/MainWindow.cpp" line="31578"/>
         <source>package metadata refresh failed</source>
         <translation>Paket metadata yenileme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31578"/>
+        <location filename="../src/MainWindow.cpp" line="31579"/>
         <source>package metadata refresh not checked</source>
         <translation>paketi metadata yenileme kontrol etmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31579"/>
+        <location filename="../src/MainWindow.cpp" line="31580"/>
         <source>package metadata refresh did not run</source>
         <translation>Paket metadata yenilenme koşmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31581"/>
+        <location filename="../src/MainWindow.cpp" line="31582"/>
         <source>package configuration completed — changes were applied</source>
         <translation>Paket konfigürasyonu tamamlandı - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31582"/>
+        <location filename="../src/MainWindow.cpp" line="31583"/>
         <source>nothing to configure</source>
         <translation>Yapılandırılacak bir şey yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31583"/>
+        <location filename="../src/MainWindow.cpp" line="31584"/>
         <source>package configuration failed</source>
         <translation>Paket konfigürasyonu başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31584"/>
+        <location filename="../src/MainWindow.cpp" line="31585"/>
         <source>package configuration not checked</source>
         <translation>Paket yapılandırması kontrol edilmez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31585"/>
+        <location filename="../src/MainWindow.cpp" line="31586"/>
         <source>package configuration did not run</source>
         <translation>Paket yapılandırması çalıştırmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31587"/>
+        <location filename="../src/MainWindow.cpp" line="31588"/>
         <source>broken dependencies repaired — changes were applied</source>
         <translation>Kırık bağımlılıklar tamir edildi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31588"/>
+        <location filename="../src/MainWindow.cpp" line="31589"/>
         <source>no broken dependencies</source>
         <translation>Kırık bağımlılık yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31589"/>
+        <location filename="../src/MainWindow.cpp" line="31590"/>
         <source>broken dependency repair failed</source>
         <translation>Kırık bağımlılık onarımı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31590"/>
+        <location filename="../src/MainWindow.cpp" line="31591"/>
         <source>broken dependency repair not checked</source>
         <translation>Kırık bağımlılık onarımı kontrol etmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31591"/>
+        <location filename="../src/MainWindow.cpp" line="31592"/>
         <source>broken dependency repair did not run</source>
         <translation>Kırık bağımlılık onarımı çalıştıramadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31593"/>
+        <location filename="../src/MainWindow.cpp" line="31594"/>
         <source>packages upgraded — changes were applied</source>
         <translation>Yükseltilmiş paketler - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31594"/>
+        <location filename="../src/MainWindow.cpp" line="31595"/>
         <source>no packages to upgrade</source>
         <translation>Yükseltmek için paket yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31595"/>
+        <location filename="../src/MainWindow.cpp" line="31596"/>
         <source>package upgrade failed</source>
         <translation>Paket yükseltme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31596"/>
+        <location filename="../src/MainWindow.cpp" line="31597"/>
         <source>package upgrade not checked</source>
         <translation>Paket yükseltme kontrol edilmez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31597"/>
+        <location filename="../src/MainWindow.cpp" line="31598"/>
         <source>package upgrade did not run</source>
         <translation>Paket yükseltmesi koşmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31599"/>
+        <location filename="../src/MainWindow.cpp" line="31600"/>
         <source>DKMS modules rebuilt — changes were applied</source>
         <translation>DKMS modülleri yeniden inşa edildi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31600"/>
+        <location filename="../src/MainWindow.cpp" line="31601"/>
         <source>DKMS modules already current — no changes</source>
         <translation>DKMS modülleri zaten mevcut – hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31601"/>
+        <location filename="../src/MainWindow.cpp" line="31602"/>
         <source>DKMS rebuild failed</source>
         <translation>DKMS yeniden inşa başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31602"/>
+        <location filename="../src/MainWindow.cpp" line="31603"/>
         <source>DKMS rebuild not checked</source>
         <translation>DKMS yeniden yapılandırılmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31603"/>
+        <location filename="../src/MainWindow.cpp" line="31604"/>
         <source>DKMS rebuild did not run</source>
         <translation>DKMS yeniden inşa edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31605"/>
+        <location filename="../src/MainWindow.cpp" line="31606"/>
         <source>display manager repaired — changes were applied</source>
         <translation>Gösteri yöneticisi tamir edildi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31606"/>
+        <location filename="../src/MainWindow.cpp" line="31607"/>
         <source>display manager already correct — no changes</source>
         <translation>Ekran yöneticisi zaten doğru – hiçbir değişiklik yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31607"/>
+        <location filename="../src/MainWindow.cpp" line="31608"/>
         <source>display manager repair failed</source>
         <translation>Gösteri yöneticisi onarım başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31608"/>
+        <location filename="../src/MainWindow.cpp" line="31609"/>
         <source>display manager repair not checked</source>
         <translation>Gösteri yöneticisi onarımı kontrol etmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31609"/>
+        <location filename="../src/MainWindow.cpp" line="31610"/>
         <source>display manager repair did not run</source>
         <translation>Ekran yöneticisi onarımı çalıştıramadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31611"/>
+        <location filename="../src/MainWindow.cpp" line="31612"/>
         <source>initramfs rebuilt — images regenerated</source>
         <translation>initramfs yeniden inşa edildi - görüntüler yeniden oluşturuldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31612"/>
+        <location filename="../src/MainWindow.cpp" line="31613"/>
         <source>initramfs already current — no changes</source>
         <translation>initramfs zaten mevcut – hiçbir değişiklik yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31613"/>
+        <location filename="../src/MainWindow.cpp" line="31614"/>
         <source>initramfs rebuild failed</source>
         <translation>initramfs yeniden inşa başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31614"/>
+        <location filename="../src/MainWindow.cpp" line="31615"/>
         <source>initramfs rebuild not checked</source>
         <translation>initramfs yeniden inşa kontrol edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31615"/>
+        <location filename="../src/MainWindow.cpp" line="31616"/>
         <source>initramfs rebuild did not run</source>
         <translation>initramfs yeniden inşa edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31617"/>
+        <location filename="../src/MainWindow.cpp" line="31618"/>
         <source>EFI boot path repaired — changes were applied</source>
         <translation>EFI boot yolu tamir edildi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31618"/>
+        <location filename="../src/MainWindow.cpp" line="31619"/>
         <source>EFI boot path already correct — no changes</source>
         <translation>EFI boot yolu zaten doğru - hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31619"/>
+        <location filename="../src/MainWindow.cpp" line="31620"/>
         <source>EFI boot path repair failed</source>
         <translation>EFI boot yolu onarımı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31620"/>
+        <location filename="../src/MainWindow.cpp" line="31621"/>
         <source>EFI boot path repair not checked</source>
         <translation>EFI boot yolu onarımı kontrol etmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31621"/>
+        <location filename="../src/MainWindow.cpp" line="31622"/>
         <source>EFI boot path repair did not run</source>
         <translation>EFI boot yolu onarımı çalıştıramadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31623"/>
+        <location filename="../src/MainWindow.cpp" line="31624"/>
         <source>GRUB configuration regenerated — changes were applied</source>
         <translation>GRUB konfigürasyonu yeniden oluşturuldu - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31624"/>
+        <location filename="../src/MainWindow.cpp" line="31625"/>
         <source>GRUB configuration already current — no changes</source>
         <translation>GRUB konfigürasyonu zaten mevcut – hiçbir değişiklik yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31625"/>
+        <location filename="../src/MainWindow.cpp" line="31626"/>
         <source>GRUB regeneration failed</source>
         <translation>GRUB Yenilenme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31626"/>
+        <location filename="../src/MainWindow.cpp" line="31627"/>
         <source>GRUB regeneration not checked</source>
         <translation>GRUB Yenilenme kontrol edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31627"/>
+        <location filename="../src/MainWindow.cpp" line="31628"/>
         <source>GRUB regeneration did not run</source>
         <translation>GRUB Yenilenme koşmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31629"/>
+        <location filename="../src/MainWindow.cpp" line="31630"/>
         <source>extlinux configuration regenerated — changes were applied</source>
         <translation>extlinux konfigürasyonu yeniden oluşturuldu - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31630"/>
+        <location filename="../src/MainWindow.cpp" line="31631"/>
         <source>extlinux configuration already current — no changes</source>
         <translation>extlinux konfigürasyonu zaten mevcut – hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31631"/>
+        <location filename="../src/MainWindow.cpp" line="31632"/>
         <source>extlinux regeneration failed</source>
         <translation>extlinux Yenilenme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31632"/>
+        <location filename="../src/MainWindow.cpp" line="31633"/>
         <source>extlinux regeneration not checked</source>
         <translation>extlinux Yenilenme kontrol edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31633"/>
+        <location filename="../src/MainWindow.cpp" line="31634"/>
         <source>extlinux regeneration did not run</source>
         <translation>extlinux yenilenme koşmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31635"/>
+        <location filename="../src/MainWindow.cpp" line="31636"/>
         <source>file system repaired — changes were applied</source>
         <translation>Dosya sistemi tamir edildi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31636"/>
+        <location filename="../src/MainWindow.cpp" line="31637"/>
         <source>no file system errors found — no changes</source>
         <translation>Hiçbir dosya sistemi hataları bulunamadı - hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31637"/>
+        <location filename="../src/MainWindow.cpp" line="31638"/>
         <source>file system repair failed</source>
         <translation>Dosya sistemi onarımı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31638"/>
+        <location filename="../src/MainWindow.cpp" line="31639"/>
         <source>not all filesystems were checked</source>
         <translation>Tüm dosya sistemleri kontrol edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31639"/>
+        <location filename="../src/MainWindow.cpp" line="31640"/>
         <source>file system repair did not run</source>
         <translation>Dosya sistemi onarımı çalıştıramadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31641"/>
+        <location filename="../src/MainWindow.cpp" line="31642"/>
         <source>boot stack reconciled — changes were applied</source>
         <translation>boot stack uzlaştı - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31642"/>
+        <location filename="../src/MainWindow.cpp" line="31643"/>
         <source>boot stack already current — no changes</source>
         <translation>Bot zaten mevcut – hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31643"/>
+        <location filename="../src/MainWindow.cpp" line="31644"/>
         <source>boot stack repair failed</source>
         <translation>Bot onarımı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31644"/>
+        <location filename="../src/MainWindow.cpp" line="31645"/>
         <source>boot stack not checked</source>
         <translation>Bot kontrol etmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31645"/>
+        <location filename="../src/MainWindow.cpp" line="31646"/>
         <source>boot stack repair did not run</source>
         <translation>Bot onarımı çalıştırmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31647"/>
+        <location filename="../src/MainWindow.cpp" line="31648"/>
         <source>validation completed — changes were applied</source>
         <translation>Geçerlilik tamamlandı - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31648"/>
+        <location filename="../src/MainWindow.cpp" line="31649"/>
         <source>validation is read-only — no changes</source>
         <translation>Geçerlilik sadece okunur - hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31649"/>
+        <location filename="../src/MainWindow.cpp" line="31650"/>
         <source>validation failed</source>
         <translation>Geçerlilik başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31650"/>
+        <location filename="../src/MainWindow.cpp" line="31651"/>
         <source>validation not checked</source>
         <translation>doğrulama kontrol edilmez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31651"/>
+        <location filename="../src/MainWindow.cpp" line="31652"/>
         <source>validation did not run</source>
         <translation>Geçerlilik koşmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31653"/>
+        <location filename="../src/MainWindow.cpp" line="31654"/>
         <source>host boot default updated — changes were applied</source>
         <translation>host boot default güncellendi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31654"/>
+        <location filename="../src/MainWindow.cpp" line="31655"/>
         <source>host boot default already correct — no changes</source>
         <translation>host boot default zaten doğru - hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31655"/>
+        <location filename="../src/MainWindow.cpp" line="31656"/>
         <source>host boot default update failed</source>
         <translation>host boot default update başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31656"/>
+        <location filename="../src/MainWindow.cpp" line="31657"/>
         <source>host boot default not checked</source>
         <translation>host boot default kontrol etmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31657"/>
+        <location filename="../src/MainWindow.cpp" line="31658"/>
         <source>host boot default update did not run</source>
         <translation>host boot default update çalıştırmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31659"/>
+        <location filename="../src/MainWindow.cpp" line="31660"/>
         <source>firmware boot order updated — changes were applied</source>
         <translation>Donanım boot order güncellendi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31660"/>
+        <location filename="../src/MainWindow.cpp" line="31661"/>
         <source>firmware boot order already current — no changes</source>
         <translation>Yazılım boot düzeni zaten mevcut – hiçbir değişiklik yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31661"/>
+        <location filename="../src/MainWindow.cpp" line="31662"/>
         <source>firmware boot order update failed</source>
         <translation>Yazılım boot order update başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31662"/>
+        <location filename="../src/MainWindow.cpp" line="31663"/>
         <source>firmware boot order not checked</source>
         <translation>Yazılım boot siparişi kontrol edilmez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31663"/>
+        <location filename="../src/MainWindow.cpp" line="31664"/>
         <source>firmware boot order update did not run</source>
         <translation>Yazılım boot order update&apos;i çalıştırmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31665"/>
+        <location filename="../src/MainWindow.cpp" line="31666"/>
         <source>firmware boot entry deleted — changes were applied</source>
         <translation>Donanım girişi silindi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31666"/>
+        <location filename="../src/MainWindow.cpp" line="31667"/>
         <source>firmware boot entry was already absent — no changes</source>
         <translation>Programlama girişi zaten mevcut değildi - hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31667"/>
+        <location filename="../src/MainWindow.cpp" line="31668"/>
         <source>firmware boot entry delete failed</source>
         <translation>Ürün yazılımı önyükleme girdisi silme başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31668"/>
-        <location filename="../src/MainWindow.cpp" line="31674"/>
+        <location filename="../src/MainWindow.cpp" line="31669"/>
+        <location filename="../src/MainWindow.cpp" line="31675"/>
         <source>firmware boot entry not checked</source>
         <translation>Donanım girişi kontrol edilmez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31669"/>
+        <location filename="../src/MainWindow.cpp" line="31670"/>
         <source>firmware boot entry delete did not run</source>
         <translation>Yazılım boot girişi silinmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31671"/>
+        <location filename="../src/MainWindow.cpp" line="31672"/>
         <source>firmware boot entry renamed — changes were applied</source>
         <translation>Yazılım boot girişi yeniden adlandırıldı - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31672"/>
+        <location filename="../src/MainWindow.cpp" line="31673"/>
         <source>firmware boot entry label already correct — no changes</source>
         <translation>Programlama girişi etiketi zaten doğru - hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31673"/>
+        <location filename="../src/MainWindow.cpp" line="31674"/>
         <source>firmware boot entry rename failed</source>
         <translation>Programlama girişi adı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31675"/>
+        <location filename="../src/MainWindow.cpp" line="31676"/>
         <source>firmware boot entry rename did not run</source>
         <translation>Yazılım boot girişi adı çalıştırmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31677"/>
+        <location filename="../src/MainWindow.cpp" line="31678"/>
         <source>repair successful — changes were applied</source>
         <translation>Başarılı onarım - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31678"/>
+        <location filename="../src/MainWindow.cpp" line="31679"/>
         <source>no repair needed — no changes were detected</source>
         <translation>Gerekli onarım yok - hiçbir değişiklik tespit edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31679"/>
+        <location filename="../src/MainWindow.cpp" line="31680"/>
         <source>repair failed</source>
         <translation>onarım başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31680"/>
+        <location filename="../src/MainWindow.cpp" line="31681"/>
         <source>not checked — no repair was attempted</source>
         <translation>Kontrol etme - onarımı denemedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31681"/>
+        <location filename="../src/MainWindow.cpp" line="31682"/>
         <source>repair did not run</source>
         <translation>onarım işe yaramadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31693"/>
+        <location filename="../src/MainWindow.cpp" line="31694"/>
         <source>%1 modules rebuilt — changes were applied</source>
         <translation>%1 modülleri yeniden inşa edildi - değişiklikler uygulandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31694"/>
+        <location filename="../src/MainWindow.cpp" line="31695"/>
         <source>%1 modules already current — no changes</source>
         <translation>%1 modülleri zaten mevcut – hiçbir değişiklik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31695"/>
+        <location filename="../src/MainWindow.cpp" line="31696"/>
         <source>%1 rebuild failed</source>
         <translation>%1 yeniden inşa başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31696"/>
+        <location filename="../src/MainWindow.cpp" line="31697"/>
         <source>%1 rebuild not checked</source>
         <translation>%1 yeniden inşa kontrol edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31697"/>
+        <location filename="../src/MainWindow.cpp" line="31698"/>
         <source>%1 rebuild did not run</source>
         <translation>%1 yeniden inşa edilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31753"/>
-        <location filename="../src/MainWindow.cpp" line="31807"/>
+        <location filename="../src/MainWindow.cpp" line="31754"/>
+        <location filename="../src/MainWindow.cpp" line="31808"/>
         <source>aborted — stopped at your request</source>
         <translation>Aborted - isteğinizde durdu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31769"/>
+        <location filename="../src/MainWindow.cpp" line="31770"/>
         <source>the privileged helper reported a failure</source>
         <translation>ayrıcalıklı yardımcı bir başarısızlık bildirdi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31792"/>
-        <location filename="../src/MainWindow.cpp" line="31877"/>
-        <location filename="../src/MainWindow.cpp" line="31892"/>
-        <location filename="../src/MainWindow.cpp" line="31906"/>
-        <location filename="../src/MainWindow.cpp" line="39794"/>
+        <location filename="../src/MainWindow.cpp" line="31793"/>
+        <location filename="../src/MainWindow.cpp" line="31878"/>
+        <location filename="../src/MainWindow.cpp" line="31893"/>
+        <location filename="../src/MainWindow.cpp" line="31907"/>
+        <location filename="../src/MainWindow.cpp" line="39795"/>
         <source>unknown</source>
         <translation>Bilinmeyen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31865"/>
+        <location filename="../src/MainWindow.cpp" line="31866"/>
         <source>✓ %1 successful · ✗ %2 failed · ▪ %3 no repair needed</source>
         <translation>✓ %1 başarılı · ✗ %2 başarısız oldu · ▪ %3 hiçbir onarım gerekli değildi</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="31881"/>
-        <location filename="../src/MainWindow.cpp" line="31896"/>
-        <location filename="../src/MainWindow.cpp" line="31910"/>
-        <source>see the %1 stage line</source>
-        <translation>%1 aşaması çizgisini görün</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="31882"/>
         <location filename="../src/MainWindow.cpp" line="31897"/>
         <location filename="../src/MainWindow.cpp" line="31911"/>
+        <source>see the %1 stage line</source>
+        <translation>%1 aşaması çizgisini görün</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="31883"/>
+        <location filename="../src/MainWindow.cpp" line="31898"/>
+        <location filename="../src/MainWindow.cpp" line="31912"/>
         <source>see the stage lines for %1</source>
         <translation>%1 için aşama hatları görmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31883"/>
+        <location filename="../src/MainWindow.cpp" line="31884"/>
         <source> · ▪ %1 not checked — %2</source>
         <translation>· ▪ %1 kontrol edilmedi - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31898"/>
+        <location filename="../src/MainWindow.cpp" line="31899"/>
         <source> · ▪ %1 not run — %2</source>
         <translation>· ▪ %1 çalışmıyor - %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31916"/>
+        <location filename="../src/MainWindow.cpp" line="31917"/>
         <source> — review the failed stages in Logs.</source>
         <translation>- Logs&apos;teki başarısız aşamaları gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31922"/>
+        <location filename="../src/MainWindow.cpp" line="31923"/>
         <source> — the plan was stopped at your request.</source>
         <translation>- plan isteğinizde durduruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31924"/>
+        <location filename="../src/MainWindow.cpp" line="31925"/>
         <source> — the plan stopped before any stage completed.</source>
         <translation>- Plan herhangi bir aşamada tamamlanmadan önce durduruldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31926"/>
+        <location filename="../src/MainWindow.cpp" line="31927"/>
         <source> — no changes were applied; some checks were skipped.</source>
         <translation>- Hiçbir değişiklik uygulanmadı; bazı çekler atıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31928"/>
+        <location filename="../src/MainWindow.cpp" line="31929"/>
         <source> — no repair was needed; cached diagnostics remain valid.</source>
         <translation>- Hiçbir onarım gerekli değildi; ön teşhisler geçerli kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31930"/>
+        <location filename="../src/MainWindow.cpp" line="31931"/>
         <source> — changes were applied.</source>
         <translation>- değişiklikler uygulandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32122"/>
+        <location filename="../src/MainWindow.cpp" line="32123"/>
         <source>repair failed after a modifying action. Regenerate diagnostics before the next repair.</source>
         <translation>Bir değişiklik eylemden sonra onarım başarısız oldu. Bir sonraki onarımdan önce teşhis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32124"/>
-        <location filename="../src/MainWindow.cpp" line="43870"/>
+        <location filename="../src/MainWindow.cpp" line="32125"/>
+        <location filename="../src/MainWindow.cpp" line="43871"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>Seçilen sistem onarım eylemi tarafından değiştirildi. Bir sonraki onarımdan önce teşhis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32126"/>
-        <location filename="../src/MainWindow.cpp" line="32511"/>
-        <location filename="../src/MainWindow.cpp" line="32619"/>
-        <location filename="../src/MainWindow.cpp" line="32655"/>
-        <location filename="../src/MainWindow.cpp" line="43871"/>
+        <location filename="../src/MainWindow.cpp" line="32127"/>
+        <location filename="../src/MainWindow.cpp" line="32512"/>
+        <location filename="../src/MainWindow.cpp" line="32620"/>
+        <location filename="../src/MainWindow.cpp" line="32656"/>
+        <location filename="../src/MainWindow.cpp" line="43872"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Seçilen sistem onarım eylemi tarafından değiştirildi. Stale önbellek tanı bölümleri: %1. Bir sonraki onarımdan önce otomatik olarak üretilirler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32128"/>
+        <location filename="../src/MainWindow.cpp" line="32129"/>
         <source>capability evidence re-probed after a package install that made no package changes. Stale cached diagnostic sections: %1. They will be regenerated automatically.</source>
         <translation>Bir paket yüklemeden sonra bir paket değişikliği tekrar kanıtlayın. Stale önbellek tanı bölümleri: %1. Otomatik olarak yeniden oluşturulacaktır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32518"/>
-        <location filename="../src/MainWindow.cpp" line="32626"/>
+        <location filename="../src/MainWindow.cpp" line="32519"/>
+        <location filename="../src/MainWindow.cpp" line="32627"/>
         <source>the staged rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>hazırlanan geri alım zaten geri alınmıştı; anlık görüntü tanılama bölümleri (%1) gerçek duruma göre yeniden kontrol edilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32661"/>
+        <location filename="../src/MainWindow.cpp" line="32662"/>
         <source>the staged /home rollback was already un-staged; the snapshot diagnostic sections (%1) are re-probed against the live state.</source>
         <translation>hazırlanan /home geri alımı zaten geri alınmıştı; anlık görüntü tanılama bölümleri (%1) gerçek duruma göre yeniden kontrol edilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32731"/>
+        <location filename="../src/MainWindow.cpp" line="32732"/>
         <source>selected system was modified by a shell command. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>Seçilen sistem bir Shell komut tarafından değiştirildi. Stale önbellek tanı bölümleri: %1. Bir sonraki onarımdan önce otomatik olarak üretilirler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32814"/>
+        <location filename="../src/MainWindow.cpp" line="32815"/>
         <source>Automatic running-host diagnostics regeneration skipped: Host Maintenance is not active.</source>
         <translation>Otomatik koşu-host tanıları yenilendi: Host Bakım aktif değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32843"/>
+        <location filename="../src/MainWindow.cpp" line="32844"/>
         <source>Regenerating target diagnostics</source>
         <translation>Hedef tanılarını Yeniden Üretmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32844"/>
+        <location filename="../src/MainWindow.cpp" line="32845"/>
         <source>Regenerating running-host diagnostics</source>
         <translation>Etkili koşu-host tanıları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32858"/>
-        <location filename="../src/MainWindow.cpp" line="33846"/>
+        <location filename="../src/MainWindow.cpp" line="32859"/>
+        <location filename="../src/MainWindow.cpp" line="33847"/>
         <source>Running…</source>
         <translation>Koşu…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19292"/>
-        <location filename="../src/MainWindow.cpp" line="32860"/>
-        <location filename="../src/MainWindow.cpp" line="33935"/>
+        <location filename="../src/MainWindow.cpp" line="19293"/>
+        <location filename="../src/MainWindow.cpp" line="32861"/>
+        <location filename="../src/MainWindow.cpp" line="33936"/>
         <source>Running Target diagnostics…</source>
         <translation>Hedef tanıları…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="19291"/>
-        <location filename="../src/MainWindow.cpp" line="32860"/>
-        <location filename="../src/MainWindow.cpp" line="33935"/>
+        <location filename="../src/MainWindow.cpp" line="19292"/>
+        <location filename="../src/MainWindow.cpp" line="32861"/>
+        <location filename="../src/MainWindow.cpp" line="33936"/>
         <source>Running Host diagnostics…</source>
         <translation>Host tanıları…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32952"/>
-        <location filename="../src/MainWindow.cpp" line="33082"/>
-        <location filename="../src/MainWindow.cpp" line="33345"/>
-        <location filename="../src/MainWindow.cpp" line="34029"/>
+        <location filename="../src/MainWindow.cpp" line="32953"/>
+        <location filename="../src/MainWindow.cpp" line="33083"/>
+        <location filename="../src/MainWindow.cpp" line="33346"/>
+        <location filename="../src/MainWindow.cpp" line="34030"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
         <translation>Discarded %1 tanıları, çünkü aktif kapsamı talep çalışırken değişti.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32961"/>
-        <location filename="../src/MainWindow.cpp" line="33087"/>
-        <location filename="../src/MainWindow.cpp" line="33350"/>
-        <location filename="../src/MainWindow.cpp" line="34039"/>
+        <location filename="../src/MainWindow.cpp" line="32962"/>
+        <location filename="../src/MainWindow.cpp" line="33088"/>
+        <location filename="../src/MainWindow.cpp" line="33351"/>
+        <location filename="../src/MainWindow.cpp" line="34040"/>
         <source>scope changed during diagnostics</source>
         <translation>Form tanı sırasında değişti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32982"/>
-        <location filename="../src/MainWindow.cpp" line="33109"/>
+        <location filename="../src/MainWindow.cpp" line="32983"/>
+        <location filename="../src/MainWindow.cpp" line="33110"/>
         <source>Diagnostics run cancelled by the user; cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Tanılar kullanıcı tarafından iptal edildi; Bu kapsamın önbellek kanıtı geçersiz oldu. Herhangi bir onarımdan önce tekrar teşhisleri çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32993"/>
+        <location filename="../src/MainWindow.cpp" line="32994"/>
         <source>The multi-section diagnostics regeneration failed; the requested sections stay stale.</source>
         <translation>Multi-bölüm tanıları yenilenmedi; talep edilen bölümler durmaktadır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33025"/>
-        <location filename="../src/MainWindow.cpp" line="33163"/>
-        <location filename="../src/MainWindow.cpp" line="33536"/>
+        <location filename="../src/MainWindow.cpp" line="33026"/>
+        <location filename="../src/MainWindow.cpp" line="33164"/>
+        <location filename="../src/MainWindow.cpp" line="33537"/>
         <source>%1 diagnostic run: %2</source>
         <translation>%1 tanı çalışması: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13766"/>
-        <location filename="../src/MainWindow.cpp" line="14114"/>
-        <location filename="../src/MainWindow.cpp" line="32953"/>
-        <location filename="../src/MainWindow.cpp" line="33026"/>
-        <location filename="../src/MainWindow.cpp" line="33083"/>
-        <location filename="../src/MainWindow.cpp" line="33164"/>
-        <location filename="../src/MainWindow.cpp" line="33304"/>
-        <location filename="../src/MainWindow.cpp" line="33346"/>
-        <location filename="../src/MainWindow.cpp" line="33536"/>
-        <location filename="../src/MainWindow.cpp" line="34030"/>
-        <location filename="../src/MainWindow.cpp" line="34077"/>
-        <location filename="../src/MainWindow.cpp" line="34295"/>
+        <location filename="../src/MainWindow.cpp" line="13767"/>
+        <location filename="../src/MainWindow.cpp" line="14115"/>
+        <location filename="../src/MainWindow.cpp" line="32954"/>
+        <location filename="../src/MainWindow.cpp" line="33027"/>
+        <location filename="../src/MainWindow.cpp" line="33084"/>
+        <location filename="../src/MainWindow.cpp" line="33165"/>
+        <location filename="../src/MainWindow.cpp" line="33305"/>
+        <location filename="../src/MainWindow.cpp" line="33347"/>
+        <location filename="../src/MainWindow.cpp" line="33537"/>
+        <location filename="../src/MainWindow.cpp" line="34031"/>
+        <location filename="../src/MainWindow.cpp" line="34078"/>
+        <location filename="../src/MainWindow.cpp" line="34296"/>
         <source>Target</source>
         <translation>Hedef</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9434"/>
+        <location filename="../src/MainWindow.cpp" line="9435"/>
         <source>Ordinary repairs need a non-host target; the host uses its own maintenance mode.</source>
         <translation>Sıradan onarımların non-host hedefine ihtiyacı vardır; host kendi bakım modunu kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10058"/>
+        <location filename="../src/MainWindow.cpp" line="10059"/>
         <source>End the privileged session and close Boot Bitch-owned LUKS mappings.</source>
         <translation>ayrıcalıklı oturuma son verin ve Boot Bitch&apos;in sahip olduğu LUKS haritalarını kapatın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10223"/>
+        <location filename="../src/MainWindow.cpp" line="10224"/>
         <source>Restore the host&apos;s default boot entry and make it default.</source>
         <translation>Hostnin varsayılan önyükleme girişini geri yükleyin ve varsayılan hale getirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10342"/>
+        <location filename="../src/MainWindow.cpp" line="10343"/>
         <source>No repair target committed; rows are inspection-only until Select Target.</source>
         <translation>Hiçbir onarım hedefi işlemez; satırlar yalnızca Hedefe kadar denetimlenir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10416"/>
-        <location filename="../src/MainWindow.cpp" line="16591"/>
+        <location filename="../src/MainWindow.cpp" line="10417"/>
+        <location filename="../src/MainWindow.cpp" line="16592"/>
         <source>Best component visible before privileged probing.</source>
         <translation>En iyi bileşen ayrıcalıklı denetimden önce görünür.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10553"/>
+        <location filename="../src/MainWindow.cpp" line="10554"/>
         <source>Read or edit the selected target configuration file.</source>
         <translation>Seçilen hedef yapılandırma dosyasını okuyun veya düzenler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10689"/>
+        <location filename="../src/MainWindow.cpp" line="10690"/>
         <source>Copy the diagnostic results to the clipboard.</source>
         <translation>Tanık sonuçları panoya kopyalayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10690"/>
+        <location filename="../src/MainWindow.cpp" line="10691"/>
         <source>Save the diagnostic results to a file.</source>
         <translation>Tanık sonuçları bir dosyaya kaydedin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10832"/>
-        <location filename="../src/MainWindow.cpp" line="11242"/>
+        <location filename="../src/MainWindow.cpp" line="10833"/>
+        <location filename="../src/MainWindow.cpp" line="11243"/>
         <source>Reboot the host after confirmation; all users are signed out.</source>
         <translation>Onaytan sonra hostni yeniden satın alın; tüm kullanıcılar imzalanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11244"/>
+        <location filename="../src/MainWindow.cpp" line="11245"/>
         <source>Hide the reminder until Host Maintenance is re-entered.</source>
         <translation>Host Bakım yeniden girinceye kadar hatırlatmayı bırakın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11449"/>
+        <location filename="../src/MainWindow.cpp" line="11450"/>
         <source>Run a read-only rollback preflight, then promote a writable copy to @.</source>
         <translation>Bir okuma-sadece geri dönüş Preflight&apos;ı çalıştırın, sonra @ olarak yazılabilir bir kopyayı etkinleştirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11689"/>
-        <location filename="../src/MainWindow.cpp" line="11709"/>
+        <location filename="../src/MainWindow.cpp" line="11690"/>
+        <location filename="../src/MainWindow.cpp" line="11710"/>
         <source>Kernel: %1</source>
         <translation>Teknik: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11692"/>
-        <location filename="../src/MainWindow.cpp" line="11712"/>
+        <location filename="../src/MainWindow.cpp" line="11693"/>
+        <location filename="../src/MainWindow.cpp" line="11713"/>
         <source>Initramfs: %1</source>
         <translation>Initramfs: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11695"/>
+        <location filename="../src/MainWindow.cpp" line="11696"/>
         <source>This entry is the current extlinux default.</source>
         <translation>Bu giriş şu anki extlinux varsayılan.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12168"/>
-        <location filename="../src/MainWindow.cpp" line="12406"/>
-        <location filename="../src/MainWindow.cpp" line="12537"/>
+        <location filename="../src/MainWindow.cpp" line="12169"/>
+        <location filename="../src/MainWindow.cpp" line="12407"/>
+        <location filename="../src/MainWindow.cpp" line="12538"/>
         <source>Boot menu</source>
         <translation>Önyükleme menüsü</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12170"/>
+        <location filename="../src/MainWindow.cpp" line="12171"/>
         <source>Switch between the UEFI/UKI firmware entries and the read-only boot menu.</source>
         <translation>UEFI /UKI Donanım girişleri ve sadece önyükleme menüsü arasında geçiş.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12267"/>
-        <location filename="../src/MainWindow.cpp" line="12422"/>
-        <location filename="../src/MainWindow.cpp" line="13768"/>
-        <location filename="../src/MainWindow.cpp" line="14116"/>
+        <location filename="../src/MainWindow.cpp" line="12268"/>
+        <location filename="../src/MainWindow.cpp" line="12423"/>
+        <location filename="../src/MainWindow.cpp" line="13769"/>
+        <location filename="../src/MainWindow.cpp" line="14117"/>
         <source>Save</source>
         <translation>Kaydet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12396"/>
+        <location filename="../src/MainWindow.cpp" line="12397"/>
         <source>Switch the view selector to Boot menu to list the current scope&apos;s boot menu read-only.</source>
         <translation>Mevcut kapsamın önyükleme menüsünü listelemek için görünüm seçici veya Boot menüsüne geçiş. sadece.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12766"/>
+        <location filename="../src/MainWindow.cpp" line="12767"/>
         <source>No UEFI firmware boot entries were found — this system is BIOS/legacy or lacks efibootmgr, so there is no firmware boot order to manage.</source>
         <translation>No UEFI Yazılım önyükleme girişleri bulundu - bu sistem BIOS/legacy veya eksik efibootmgr, bu yüzden yönetmek için bir bilgisayar önyüklemesi yoktur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12809"/>
+        <location filename="../src/MainWindow.cpp" line="12810"/>
         <source>Loading boot menu</source>
         <translation>Önyükleme menüsü yükleniyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12827"/>
-        <location filename="../src/MainWindow.cpp" line="12847"/>
-        <location filename="../src/MainWindow.cpp" line="12908"/>
-        <location filename="../src/MainWindow.cpp" line="12942"/>
+        <location filename="../src/MainWindow.cpp" line="12828"/>
+        <location filename="../src/MainWindow.cpp" line="12848"/>
+        <location filename="../src/MainWindow.cpp" line="12909"/>
+        <location filename="../src/MainWindow.cpp" line="12943"/>
         <source>List boot menu</source>
         <translation>Önyükleme menüsünü listele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12869"/>
+        <location filename="../src/MainWindow.cpp" line="12870"/>
         <source>The boot menu could not be loaded. See Logs for details.</source>
         <translation>boot menüsü yüklenemezdi. Logs&apos;i ayrıntılar için görün.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12982"/>
+        <location filename="../src/MainWindow.cpp" line="12983"/>
         <source>No boot menu entries were found.</source>
         <translation>Hiçbir boot menu girişi bulunamadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12932"/>
-        <location filename="../src/MainWindow.cpp" line="12964"/>
-        <location filename="../src/MainWindow.cpp" line="13002"/>
+        <location filename="../src/MainWindow.cpp" line="12933"/>
+        <location filename="../src/MainWindow.cpp" line="12965"/>
+        <location filename="../src/MainWindow.cpp" line="13003"/>
         <source>Loaded %1 boot menu entries.</source>
         <translation>Loaded %1 boot menu entries.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13066"/>
+        <location filename="../src/MainWindow.cpp" line="13067"/>
         <source>Renamed to &quot;%1&quot; — Save applies it.</source>
         <translation>&quot;%1&quot; olarak adlandırılmış - Kaydet bunu uygular.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13433"/>
+        <location filename="../src/MainWindow.cpp" line="13434"/>
         <source>Boot menu on %1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13455"/>
+        <location filename="../src/MainWindow.cpp" line="13456"/>
         <source>%1 boot menu entries loaded read-only.</source>
         <translation>%1 boot menü girişleri yalnızca okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13458"/>
+        <location filename="../src/MainWindow.cpp" line="13459"/>
         <source>%1 boot menu viewing is available. Load Menu to list the boot menu read-only.</source>
         <translation>%1 boot menüsü görüntüleme mevcuttur. Load Menu to list the boot menu salt okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13468"/>
+        <location filename="../src/MainWindow.cpp" line="13469"/>
         <source>%1 firmware boot entries loaded. Reorder rows, edit labels or mark an entry for deletion, then Save to apply all changes.</source>
         <translation>%1 Donanım girişleri yükleniyor. Yeniden sipariş satırları, etiketleri düzenler veya silme için bir giriş işaret eder, sonra tüm değişiklikleri uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13501"/>
+        <location filename="../src/MainWindow.cpp" line="13502"/>
         <source>Load the %1 boot menu read-only.</source>
         <translation>%1 boot menüsünü sadece okuyun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13595"/>
+        <location filename="../src/MainWindow.cpp" line="13596"/>
         <source>No pending firmware boot entry changes. Reorder rows, edit labels or mark an entry for deletion first.</source>
         <translation>Beklemek girişi değişiklikleri beklemez. Yeniden sipariş satırları, etiketleri düzenler veya ilk önce silme için bir giriş işaret eder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13684"/>
+        <location filename="../src/MainWindow.cpp" line="13685"/>
         <source>Save firmware boot entry changes unavailable</source>
         <translation>Kaydetware boot değişiklikleri kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13688"/>
+        <location filename="../src/MainWindow.cpp" line="13689"/>
         <source>Load boot entries before saving changes.</source>
         <translation>Değişiklikleri kurtarmadan önce yükleme girişleri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13702"/>
+        <location filename="../src/MainWindow.cpp" line="13703"/>
         <source>No pending firmware boot entry changes to save.</source>
         <translation>Beklemek için bilgisayar önyükleme değişiklikleri beklemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13749"/>
+        <location filename="../src/MainWindow.cpp" line="13750"/>
         <source>Reorder firmware boot order to: %1</source>
         <translation>Reorder Software boot order to: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13753"/>
+        <location filename="../src/MainWindow.cpp" line="13754"/>
         <source>Delete Boot%1 (%2)</source>
         <translation>Delete Boot%1 (%2)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13759"/>
+        <location filename="../src/MainWindow.cpp" line="13760"/>
         <source>Rename Boot%1 (%2) to &quot;%3&quot;</source>
         <translation>Rename Boot%1 (%2) to &quot;%3&quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13764"/>
+        <location filename="../src/MainWindow.cpp" line="13765"/>
         <source>Save firmware boot entry changes</source>
         <translation>Save Software entry changes</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13763"/>
+        <location filename="../src/MainWindow.cpp" line="13764"/>
         <source>Apply all pending firmware boot entry changes?</source>
         <translation>Tüm beklenmeyen Bilgisayar önyükleme değişiklikleri uygulayın?</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13765"/>
+        <location filename="../src/MainWindow.cpp" line="13766"/>
         <source>%1 disk: %2
 Root: %3
 
@@ -15784,59 +15789,59 @@ Kök: %3
 Her değişiklik, girişi tekrar kontrol eden doğrulanmış yardımcı aracılığıyla çalışır, yazar, geri okur ve herhangi bir yanlışlıkta önceki durumu geri döndürür.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13766"/>
-        <location filename="../src/MainWindow.cpp" line="14114"/>
-        <location filename="../src/MainWindow.cpp" line="15256"/>
-        <location filename="../src/MainWindow.cpp" line="32953"/>
-        <location filename="../src/MainWindow.cpp" line="33026"/>
-        <location filename="../src/MainWindow.cpp" line="33083"/>
-        <location filename="../src/MainWindow.cpp" line="33164"/>
-        <location filename="../src/MainWindow.cpp" line="33304"/>
-        <location filename="../src/MainWindow.cpp" line="33346"/>
-        <location filename="../src/MainWindow.cpp" line="33536"/>
-        <location filename="../src/MainWindow.cpp" line="34030"/>
-        <location filename="../src/MainWindow.cpp" line="34077"/>
-        <location filename="../src/MainWindow.cpp" line="34295"/>
+        <location filename="../src/MainWindow.cpp" line="13767"/>
+        <location filename="../src/MainWindow.cpp" line="14115"/>
+        <location filename="../src/MainWindow.cpp" line="15257"/>
+        <location filename="../src/MainWindow.cpp" line="32954"/>
+        <location filename="../src/MainWindow.cpp" line="33027"/>
+        <location filename="../src/MainWindow.cpp" line="33084"/>
+        <location filename="../src/MainWindow.cpp" line="33165"/>
+        <location filename="../src/MainWindow.cpp" line="33305"/>
+        <location filename="../src/MainWindow.cpp" line="33347"/>
+        <location filename="../src/MainWindow.cpp" line="33537"/>
+        <location filename="../src/MainWindow.cpp" line="34031"/>
+        <location filename="../src/MainWindow.cpp" line="34078"/>
+        <location filename="../src/MainWindow.cpp" line="34296"/>
         <source>Host</source>
         <translation>Ana makine</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13787"/>
+        <location filename="../src/MainWindow.cpp" line="13788"/>
         <source>Save firmware boot order</source>
         <translation>Save Software boot order</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13811"/>
+        <location filename="../src/MainWindow.cpp" line="13812"/>
         <source>reorder: %1</source>
         <translation>Yeniden sipariş: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13852"/>
+        <location filename="../src/MainWindow.cpp" line="13853"/>
         <source>delete Boot%1: %2</source>
         <translation>Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13908"/>
+        <location filename="../src/MainWindow.cpp" line="13909"/>
         <source>rename Boot%1: %2</source>
         <translation>Boot%1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13938"/>
+        <location filename="../src/MainWindow.cpp" line="13939"/>
         <source>Firmware boot entry changes saved.</source>
         <translation>Firmaware boot girişi değişiklikleri kurtarıldı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13968"/>
+        <location filename="../src/MainWindow.cpp" line="13969"/>
         <source>Firmware boot entry changes failed: %1</source>
         <translation>Firmaware boot girişi değişiklikleri başarısız oldu: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13970"/>
+        <location filename="../src/MainWindow.cpp" line="13971"/>
         <source>Firmware boot entry changes failed</source>
         <translation>Firmaware boot girişi değişiklikleri başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="13970"/>
+        <location filename="../src/MainWindow.cpp" line="13971"/>
         <source>One or more firmware boot entry changes failed:
 %1
 
@@ -15847,113 +15852,113 @@ Pending changes were kept so you can retry. Full helper output is available in L
 Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam yardımcı çıktı Logs&apos;te mevcuttur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14231"/>
+        <location filename="../src/MainWindow.cpp" line="14232"/>
         <source>Deletion of Boot%1 cancelled.</source>
         <translation>Boot%1&apos;in silinmesi iptal edildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14238"/>
+        <location filename="../src/MainWindow.cpp" line="14239"/>
         <source>Boot%1 marked for deletion — press Save to apply.</source>
         <translation>Boot%1 deletion için işaretlendi - basın uygulamak için tasarruf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14299"/>
+        <location filename="../src/MainWindow.cpp" line="14300"/>
         <source>Boot%1 rename staged — press Save to apply.</source>
         <translation>Boot%1 yeniden adlandırılmış - Uygulamayı Kurtarın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14464"/>
+        <location filename="../src/MainWindow.cpp" line="14465"/>
         <source>Clear the command output window.</source>
         <translation>Komut çıkış penceresini açın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14579"/>
-        <location filename="../src/MainWindow.cpp" line="27072"/>
+        <location filename="../src/MainWindow.cpp" line="14580"/>
+        <location filename="../src/MainWindow.cpp" line="27073"/>
         <source>Copy staged items and verify them; same-name destinations are overwritten.</source>
         <translation>Kopyalanmış öğeleri kopyalayın ve onları doğrulayın; aynı isim destinasyonları yazılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14688"/>
+        <location filename="../src/MainWindow.cpp" line="14689"/>
         <source>Smart mode validates UID/GID mapping and falls back to the destination owner.</source>
         <translation>Akıllı mod UID/GID haritasını doğrular ve varış sahibine geri düşer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14882"/>
+        <location filename="../src/MainWindow.cpp" line="14883"/>
         <source>Save the application log to a file.</source>
         <translation>Uygulama logunu bir dosyaya kaydedin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14883"/>
+        <location filename="../src/MainWindow.cpp" line="14884"/>
         <source>Clear the on-screen action register.</source>
         <translation>Ekrandaki aksiyon kayıtlarını temizleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14918"/>
+        <location filename="../src/MainWindow.cpp" line="14919"/>
         <source>Start a new session log file.</source>
         <translation>Yeni bir oturum açma dosyasına başlayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14919"/>
+        <location filename="../src/MainWindow.cpp" line="14920"/>
         <source>Delete the selected session log.</source>
         <translation>Seçilmiş seans logunu delete.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14920"/>
+        <location filename="../src/MainWindow.cpp" line="14921"/>
         <source>Refresh the session log list.</source>
         <translation>Oturum log listesini yenileyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14950"/>
+        <location filename="../src/MainWindow.cpp" line="14951"/>
         <source>Fuzzy filter; a term starting with @ selects a whole diagnostic section.</source>
         <translation>Fuzzy filtre; @ ile başlayan bir terim tüm teşhis bölümünü seçer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14976"/>
+        <location filename="../src/MainWindow.cpp" line="14977"/>
         <source>Filter the log by entry kind.</source>
         <translation>Giriş türü ile giriş yapın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15181"/>
+        <location filename="../src/MainWindow.cpp" line="15182"/>
         <source>Read-only check of root, /boot, ESP and /home, then per-device repair.</source>
         <translation>Sadece kök kontrolü, /boot, ESP ve /home, sonra per-device onarımı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15155"/>
+        <location filename="../src/MainWindow.cpp" line="15156"/>
         <source>Regenerate cached diagnostics after repairs or target changes.</source>
         <translation>Onarımlar veya hedef değişikliklerden sonra tekrarlayıcı tanılar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="15415"/>
+        <location filename="../src/MainWindow.cpp" line="15416"/>
         <source>Re-probe the available repair capabilities.</source>
         <translation>Mevcut onarım kabiliyetlerini yeniden açın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="8830"/>
+        <location filename="../src/MainWindow.cpp" line="8831"/>
         <source>Number of the action (0 = Abort)</source>
         <translation>Eylem Sayısı (0 = Abort)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20645"/>
+        <location filename="../src/MainWindow.cpp" line="20646"/>
         <source>Committed repair target: %1</source>
         <translation>Seçilmiş onarım hedefi: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20874"/>
+        <location filename="../src/MainWindow.cpp" line="20875"/>
         <source>List host root snapshots read-only.</source>
         <translation>Katılımcı kök anlık görüntüler sadece okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20875"/>
+        <location filename="../src/MainWindow.cpp" line="20876"/>
         <source>List root snapshots read-only.</source>
         <translation>Liste kök anlık görüntüler sadece okunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21057"/>
+        <location filename="../src/MainWindow.cpp" line="21058"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the boot stack.</source>
         <translation>Bir geri dönüş planını doğrulayın, @ olarak yazılabilir bir kopyayı etkinleştirin ve boot yığınını uzlaştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21058"/>
+        <location filename="../src/MainWindow.cpp" line="21059"/>
         <source>Validate a rollback plan, promote a writable copy to @, and reconcile the bootloader.</source>
         <translation>Bir geri dönüş planını doğrulayın, @ olarak yazılabilir bir kopyayı etkinleştirin ve bootloader&apos;i uzlaştırın.</translation>
     </message>
@@ -15962,54 +15967,54 @@ Pending değişiklikleri devam etti, böylece yeniden deneme yapabilirsiniz. Tam
         <translation type="vanished">Anlık görüntü #%1 · %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26957"/>
-        <location filename="../src/MainWindow.cpp" line="27033"/>
+        <location filename="../src/MainWindow.cpp" line="26958"/>
+        <location filename="../src/MainWindow.cpp" line="27034"/>
         <source>Absolute path inside the repaired system, e.g. /home/user/document.txt.</source>
         <translation>onarım sistemi içinde mutlak yol, e.g. /home/user/document.txt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26986"/>
-        <location filename="../src/MainWindow.cpp" line="27052"/>
+        <location filename="../src/MainWindow.cpp" line="26987"/>
+        <location filename="../src/MainWindow.cpp" line="27053"/>
         <source>Browse read-only and choose an absolute destination path.</source>
         <translation>Sadece okumaya göz atın ve mutlak bir varış yolunu seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="27747"/>
+        <location filename="../src/MainWindow.cpp" line="27748"/>
         <source>Commands stay disabled until diagnostics generation completes.</source>
         <translation>Komutlar, teşhis nesli tamamlanmış olana kadar devre dışı kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30734"/>
+        <location filename="../src/MainWindow.cpp" line="30735"/>
         <source>Restore the host&apos;s %1 and place it first in BootOrder.</source>
         <translation>Host %1&apos;i geri yükleyin ve ilk olarak BootOrder&apos;te yerleştirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="30735"/>
+        <location filename="../src/MainWindow.cpp" line="30736"/>
         <source>Restore the host&apos;s %1 and make it the default.</source>
         <translation>Host %1&apos;i geri yükleyin ve varsayılan yapın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33253"/>
+        <location filename="../src/MainWindow.cpp" line="33254"/>
         <source>A privileged operation is already running; the diagnostic was not started. Try again when it finishes.</source>
         <translation>ayrıcalıklı bir operasyon zaten çalışıyor; tanı başlamadı. Tamamlandığında tekrar deneyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33269"/>
-        <location filename="../src/MainWindow.cpp" line="33796"/>
+        <location filename="../src/MainWindow.cpp" line="33270"/>
+        <location filename="../src/MainWindow.cpp" line="33797"/>
         <source>Host diagnostic refused: %1</source>
         <translation>Host tanı reddetti: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28683"/>
-        <location filename="../src/MainWindow.cpp" line="28766"/>
-        <location filename="../src/MainWindow.cpp" line="28917"/>
-        <location filename="../src/MainWindow.cpp" line="33273"/>
-        <location filename="../src/MainWindow.cpp" line="33800"/>
+        <location filename="../src/MainWindow.cpp" line="28684"/>
+        <location filename="../src/MainWindow.cpp" line="28767"/>
+        <location filename="../src/MainWindow.cpp" line="28918"/>
+        <location filename="../src/MainWindow.cpp" line="33274"/>
+        <location filename="../src/MainWindow.cpp" line="33801"/>
         <source>Host Maintenance required</source>
         <translation>Host Bakım Gerekli</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23149"/>
+        <location filename="../src/MainWindow.cpp" line="23150"/>
         <source>Rolling back again preserves the currently running %1 as a new timestamped home rollback undo point and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -16018,248 +16023,248 @@ Continue only if you intend to replace the staged rollback.</source>
 Yalnızca hazırlanan geri alımı değiştirmek istiyorsanız devam edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33553"/>
-        <location filename="../src/MainWindow.cpp" line="33810"/>
+        <location filename="../src/MainWindow.cpp" line="33554"/>
+        <location filename="../src/MainWindow.cpp" line="33811"/>
         <source>No repair target selected</source>
         <translation>Hiçbir onarım hedefi seçilmiş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33560"/>
+        <location filename="../src/MainWindow.cpp" line="33561"/>
         <source>Read target configuration</source>
         <translation>Hedef yapılandırma konfigürasyonunu okuyun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33564"/>
+        <location filename="../src/MainWindow.cpp" line="33565"/>
         <source>Configuration unavailable</source>
         <translation>Oluşturulmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33575"/>
+        <location filename="../src/MainWindow.cpp" line="33576"/>
         <source>Edit target %1</source>
         <translation>Edit hedef %1X</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33578"/>
+        <location filename="../src/MainWindow.cpp" line="33579"/>
         <source>Edit this target file through the guarded administrator helper. A successful save invalidates cached diagnostics; rerun diagnostics before repair. Generated files such as /boot/grub/grub.cfg may be replaced by the next bootloader update.</source>
         <translation>Korumalı yönetici yardımcısı aracılığıyla bu hedef dosyayı analiz edin. Başarılı bir kurtarma önbellekli tanılar; onarımdan önce yeniden teşhis. /boot/grub/grub.cfg gibi dosyaları bir sonraki bootloader güncellemesi ile değiştirilebilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33594"/>
+        <location filename="../src/MainWindow.cpp" line="33595"/>
         <source>Save Target File</source>
         <translation>Hedef Dosyasını Kurtarın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33598"/>
-        <location filename="../src/MainWindow.cpp" line="33637"/>
+        <location filename="../src/MainWindow.cpp" line="33599"/>
+        <location filename="../src/MainWindow.cpp" line="33638"/>
         <source>Write target configuration</source>
         <translation>Write Target configuration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33599"/>
+        <location filename="../src/MainWindow.cpp" line="33600"/>
         <source>Write the edited contents to %1? This modifies the repair target and invalidates cached diagnostics.</source>
         <translation>%1 için düzenlenmiş içerikleri yazın? Bu, onarım hedefini değiştirir ve önbellek tanıları geçersiz kılar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33610"/>
+        <location filename="../src/MainWindow.cpp" line="33611"/>
         <source>Configuration write refused</source>
         <translation>Revizyon yazısı reddedildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33610"/>
+        <location filename="../src/MainWindow.cpp" line="33611"/>
         <source>The edited content contains NUL bytes; the guarded write refuses it.</source>
         <translation>Düzenlenen içerik NUL bytes içerir; bekçili yazı bunu reddediyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33615"/>
+        <location filename="../src/MainWindow.cpp" line="33616"/>
         <source>File too large</source>
         <translation>Dosya çok büyük</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33615"/>
+        <location filename="../src/MainWindow.cpp" line="33616"/>
         <source>The edited file is larger than 1 MiB; the guarded write refuses it. Edit the file from a console instead.</source>
         <translation>Düzenlenen dosya 1 MiB&apos;den daha büyük; Korumalı yazı bunu reddediyor. Dosyayı yerine bir konsoldan hazırlayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33620"/>
+        <location filename="../src/MainWindow.cpp" line="33621"/>
         <source>Configuration write unavailable</source>
         <translation>Yapı yazılmadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33620"/>
+        <location filename="../src/MainWindow.cpp" line="33621"/>
         <source>The edited content could not be written to a private temporary file in the application log directory; the write was not started.</source>
         <translation>Düzenlenen içerik, uygulama log defterinde özel bir geçici dosyaya yazılamaz; yazı başlamadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33648"/>
+        <location filename="../src/MainWindow.cpp" line="33649"/>
         <source>Configuration write failed</source>
         <translation>Yapı yazısı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33656"/>
+        <location filename="../src/MainWindow.cpp" line="33657"/>
         <source>target configuration edited: %1. Regenerate diagnostics before the next repair.</source>
         <translation>Hedef konfigürasyonu düzenlendi: %1. Bir sonraki onarımdan önce teşhis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33669"/>
+        <location filename="../src/MainWindow.cpp" line="33670"/>
         <source>Configuration saved</source>
         <translation>Yapın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33777"/>
+        <location filename="../src/MainWindow.cpp" line="33778"/>
         <source>The full diagnostic report is already running; results appear when it completes.</source>
         <translation>Tam tanı raporu zaten çalışıyor; sonuçlar tamamlandığında görünüyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33781"/>
+        <location filename="../src/MainWindow.cpp" line="33782"/>
         <source>Full diagnostics will run after the current diagnostic finishes.</source>
         <translation>Tam tanı, mevcut tanının sona ermesinden sonra çalışacak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33810"/>
+        <location filename="../src/MainWindow.cpp" line="33811"/>
         <source>Select a repair target in Systems, or enter Host Maintenance for running-host diagnostics.</source>
         <translation>Sistemde bir onarım hedefi seçin veya çalıştırıcı tanılar için Host Bakım girin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34079"/>
+        <location filename="../src/MainWindow.cpp" line="34080"/>
         <source>Starting all available read-only diagnostics (%1 scope).</source>
         <translation>Tüm mevcut okuma-sadece tanıları başlatın (%1 kapsamı).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34100"/>
+        <location filename="../src/MainWindow.cpp" line="34101"/>
         <source>All available read-only diagnostic summaries generated and cached by diagnostic.</source>
         <translation>Tüm mevcut okuma-sadece tanılı summaries tanı tarafından oluşturulan ve önbelleklenmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34101"/>
+        <location filename="../src/MainWindow.cpp" line="34102"/>
         <source>Run All diagnostics failed; failed output was not cached as successful diagnostic data.</source>
         <translation>Tüm teşhisler başarısız oldu; başarısız çıktı başarılı tanı verileri olarak önlenmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34250"/>
+        <location filename="../src/MainWindow.cpp" line="34251"/>
         <source>Automatic read-only diagnostics regeneration is deferred until the running privileged operation finishes (%1).</source>
         <translation>Otomatik okuma-yalnızca yenilenme, çalışan ayrıcalıklı operasyon sona erinceye kadar ertelenmiştir (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34283"/>
+        <location filename="../src/MainWindow.cpp" line="34284"/>
         <source>Automatic read-only diagnostics regeneration is pending until administrator authorization is active (%1).</source>
         <translation>Otomatik okuma-yalnızca yenilenme, yönetici izni aktif olana kadar bekliyor (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34294"/>
+        <location filename="../src/MainWindow.cpp" line="34295"/>
         <source>%1 diagnostics queued — waiting for administrator authorization…</source>
         <translation>%1 tanı kuyrukları sıralandı - yönetici izini bekleyin…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34311"/>
+        <location filename="../src/MainWindow.cpp" line="34312"/>
         <source>Automatic read-only diagnostics regeneration scheduled after %1.</source>
         <translation>%1&apos;ten sonra planlanan otomatik okuma-sadece tanı yenilenir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34415"/>
+        <location filename="../src/MainWindow.cpp" line="34416"/>
         <source>Automatically regenerating read-only diagnostics (%1).</source>
         <translation>Otomatik olarak okunabilir okuma-sadece tanı (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34416"/>
+        <location filename="../src/MainWindow.cpp" line="34417"/>
         <source>stale evidence</source>
         <translation>stale kanıtlar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34419"/>
+        <location filename="../src/MainWindow.cpp" line="34420"/>
         <source>Regenerating read-only diagnostics…</source>
         <translation>Okunma okuma-sadece tanıları…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34457"/>
+        <location filename="../src/MainWindow.cpp" line="34458"/>
         <source>Read-only diagnostics regenerated automatically.</source>
         <translation>Sadece tanıları otomatik olarak yeniden üretilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34458"/>
+        <location filename="../src/MainWindow.cpp" line="34459"/>
         <source>Automatic diagnostics regeneration did not complete; repair actions remain disabled until diagnostics are regenerated.</source>
         <translation>Otomatik tanı rejenerasyonu tamamlanmadı; teşhisler yeniden dönüştürülinceye kadar onarım işlemleri devre dışı kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34462"/>
+        <location filename="../src/MainWindow.cpp" line="34463"/>
         <source>Automatic read-only diagnostics regeneration completed.</source>
         <translation>Otomatik okuma-yalnızca yenilenme tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34463"/>
+        <location filename="../src/MainWindow.cpp" line="34464"/>
         <source>Automatic read-only diagnostics regeneration failed; cached evidence remains stale.</source>
         <translation>Otomatik okuma-yalnızca yenilenme başarısız oldu; önbellekli kanıtlar durmaktadır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34633"/>
+        <location filename="../src/MainWindow.cpp" line="34634"/>
         <source>Diagnostic results copied</source>
         <translation>Tanı sonuçları kopyalandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34634"/>
+        <location filename="../src/MainWindow.cpp" line="34635"/>
         <source>Diagnostic results copied to the clipboard.</source>
         <translation>Tanı sonuçları panoya kopyaladı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34658"/>
+        <location filename="../src/MainWindow.cpp" line="34659"/>
         <source>Unable to save diagnostics</source>
         <translation>Tanıkları kurtarmak için kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34664"/>
+        <location filename="../src/MainWindow.cpp" line="34665"/>
         <source>Diagnostics saved to %1</source>
         <translation>Tanıklar %1&apos;e kurtarıldı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34673"/>
+        <location filename="../src/MainWindow.cpp" line="34674"/>
         <source>Save application log</source>
         <translation>Save application log</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34682"/>
+        <location filename="../src/MainWindow.cpp" line="34683"/>
         <source>Unable to save log</source>
         <translation>Şifreyi kurtarmak için kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34690"/>
+        <location filename="../src/MainWindow.cpp" line="34691"/>
         <source>Log saved to %1</source>
         <translation>Giriş %1&apos;e kurtarıldı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34729"/>
+        <location filename="../src/MainWindow.cpp" line="34730"/>
         <source>Action register cleared. No persistent target logs were modified.</source>
         <translation>Eylem kaydı temizlendi. Sürekli hedef girişleri değiştirilmiş değildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34795"/>
-        <location filename="../src/MainWindow.cpp" line="35650"/>
+        <location filename="../src/MainWindow.cpp" line="34796"/>
+        <location filename="../src/MainWindow.cpp" line="35651"/>
         <source> · %1</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34823"/>
+        <location filename="../src/MainWindow.cpp" line="34824"/>
         <source>%1 — %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35576"/>
+        <location filename="../src/MainWindow.cpp" line="35577"/>
         <source>Session log %1 generated %2</source>
         <translation>Oturum log %1 üretti %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35642"/>
+        <location filename="../src/MainWindow.cpp" line="35643"/>
         <source>Current session</source>
         <translation>Şimdiki seans</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35646"/>
+        <location filename="../src/MainWindow.cpp" line="35647"/>
         <source>Current session — not started</source>
         <translation>Şimdiki oturum - başlamadı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31768"/>
-        <location filename="../src/MainWindow.cpp" line="31777"/>
-        <location filename="../src/MainWindow.cpp" line="31782"/>
-        <location filename="../src/MainWindow.cpp" line="35648"/>
+        <location filename="../src/MainWindow.cpp" line="31769"/>
+        <location filename="../src/MainWindow.cpp" line="31778"/>
+        <location filename="../src/MainWindow.cpp" line="31783"/>
+        <location filename="../src/MainWindow.cpp" line="35649"/>
         <source> — %1</source>
         <translation type="unfinished"></translation>
     </message>
@@ -16272,7 +16277,7 @@ Continue only if you intend to replace the staged rollback.</source>
 Yalnızca hazırlanan geri alımı değiştirmek istiyorsanız devam edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23271"/>
+        <location filename="../src/MainWindow.cpp" line="23272"/>
         <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
@@ -16281,7 +16286,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya devam edip manuel olarak yeniden başlatmak için Daha Sonra&apos;yı kullanın. Home geri almayı istediğiniz zaman Snapshots sekmesinden hazırlıktan çıkarın (İptal).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24014"/>
+        <location filename="../src/MainWindow.cpp" line="24015"/>
         <source>Rolling back again preserves the currently running %1 as a new timestamped rollback undo point and replaces the staged snapshot. The earlier staged %1 remains on disk but is no longer the recorded undo point.
 
 Continue only if you intend to replace the staged rollback.</source>
@@ -16290,82 +16295,82 @@ Continue only if you intend to replace the staged rollback.</source>
 Yalnızca hazırlanan geri alımı değiştirmek istiyorsanız devam edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24940"/>
+        <location filename="../src/MainWindow.cpp" line="24941"/>
         <source>Home snapshot deletion failed: %1 — the deletion did not complete.</source>
         <translation>Home snapshot deletion başarısız oldu: %1 - deletion tamamlanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25000"/>
+        <location filename="../src/MainWindow.cpp" line="25001"/>
         <source>the driver module build</source>
         <translation>sürücü modülü derlemesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25003"/>
+        <location filename="../src/MainWindow.cpp" line="25004"/>
         <source>the initramfs rebuild</source>
         <translation>initramfs yeniden derlemesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25006"/>
+        <location filename="../src/MainWindow.cpp" line="25007"/>
         <source>the EFI / UKI boot path repair</source>
         <translation>EFI / UKI önyükleme yolu onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25009"/>
+        <location filename="../src/MainWindow.cpp" line="25010"/>
         <source>the GRUB configuration regeneration</source>
         <translation>GRUB yapılandırmasının yeniden üretilmesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25012"/>
+        <location filename="../src/MainWindow.cpp" line="25013"/>
         <source>the extlinux configuration regeneration</source>
         <translation>extlinux yapılandırmasının yeniden üretilmesi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25015"/>
+        <location filename="../src/MainWindow.cpp" line="25016"/>
         <source>the boot-stack reconciliation</source>
         <translation>önyükleme yığını uzlaşması</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25018"/>
+        <location filename="../src/MainWindow.cpp" line="25019"/>
         <source>the default boot entry change</source>
         <translation>varsayılan önyükleme girdisi değişikliği</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25021"/>
+        <location filename="../src/MainWindow.cpp" line="25022"/>
         <source>the graphics driver repair</source>
         <translation>grafik sürücüsü onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25698"/>
+        <location filename="../src/MainWindow.cpp" line="25699"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again (the preserved %1 undo point remains on disk), so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Hazırlanan rollback zaten geri alındı — çalışan kök yeniden btrfs varsayılan kökü (korunan %1 geri alma noktası diskte kalır), bekleyen hiçbir şey yok. İptal bu eski hatırlatmayı temizler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25712"/>
+        <location filename="../src/MainWindow.cpp" line="25713"/>
         <source>Reboot required — the running host will start %1 after the next reboot. The current root is preserved as the %2 undo point.</source>
         <translation>Yeniden başlatma gerekli — çalışan ana makine, bir sonraki yeniden başlatmadan sonra %1&apos;i başlatır. Geçerli kök, %2 geri alma noktası olarak korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25714"/>
+        <location filename="../src/MainWindow.cpp" line="25715"/>
         <source>timestamped rollback</source>
         <translation>zaman damgalı rollback</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25747"/>
+        <location filename="../src/MainWindow.cpp" line="25748"/>
         <source>Staged home rollback already reversed — the running /home is the canonical home subvolume again (the preserved %1 undo point remains on disk), so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Hazırlanan /home geri alımı zaten geri alındı — çalışan /home yeniden kurallı /home alt hacmi (korunan %1 geri alma noktası diskte kalır), bekleyen hiçbir şey yok. İptal bu eski hatırlatmayı temizler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26152"/>
+        <location filename="../src/MainWindow.cpp" line="26153"/>
         <source>Requesting an explicit running-host reboot.</source>
         <translation>Açık bir koşu-host yeniden talep etmek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26352"/>
+        <location filename="../src/MainWindow.cpp" line="26353"/>
         <source>Staged running-host rollback cancelled; the original root is restored immediately — no reboot is required.</source>
         <translation>Hazırlanan host geri alımı iptal edildi; orijinal kök hemen geri yüklenir — yeniden başlatma gerekmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26354"/>
+        <location filename="../src/MainWindow.cpp" line="26355"/>
         <source>The staged running-host rollback was un-staged.
 
 The preserved pre-rollback root was restored as the default root and its boot stack passed reconciliation; the running system is already the original root, so no reboot is required. The staged snapshot root stays on disk under a timestamped name.</source>
@@ -16374,13 +16379,13 @@ The preserved pre-rollback root was restored as the default root and its boot st
 Korunan geri alım öncesi kök varsayılan kök olarak geri yüklendi ve önyükleme yığını uzlaşmayı geçti; çalışan sistem zaten orijinal kök, yeniden başlatma gerekmez. Hazırlanan anlık görüntü kökü zaman damgalı bir adla diskte kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26756"/>
+        <location filename="../src/MainWindow.cpp" line="26757"/>
         <source>The staged running-host /home rollback was un-staged: the preserved pre-rollback home subvolume is the /home subvolume again and the running session keeps serving it. No reboot is required; the cancel is complete.</source>
         <translation>Hazırlanan host /home geri alımı geri alındı: korunan geri alım öncesi /home alt hacmi yeniden /home alt hacmi oldu ve çalışan oturum onu sunmaya devam ediyor. Yeniden başlatma gerekmez; iptal tamamlandı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26764"/>
-        <location filename="../src/MainWindow.cpp" line="26851"/>
+        <location filename="../src/MainWindow.cpp" line="26765"/>
+        <location filename="../src/MainWindow.cpp" line="26852"/>
         <source>The staged /home rollback was un-staged.
 
 The preserved pre-rollback home subvolume was restored as /home — the original /home is restored immediately and no reboot is required. The staged home content stays on disk under a timestamped name.</source>
@@ -16389,427 +16394,427 @@ The preserved pre-rollback home subvolume was restored as /home — the original
 Korunan geri alım öncesi /home alt hacmi /home olarak geri yüklendi — orijinal /home hemen geri yüklenir ve yeniden başlatma gerekmez. Hazırlanan /home içeriği zaman damgalı bir adla diskte kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="31913"/>
+        <location filename="../src/MainWindow.cpp" line="31914"/>
         <source>%1 aborted — %2</source>
         <translation>%1 aborted – %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35715"/>
+        <location filename="../src/MainWindow.cpp" line="35716"/>
         <source>Viewing prior session log %1 — generated %2 — read only</source>
         <translation>Önceki oturum log %1&apos;i görmek - %2 üretti - sadece okuyun</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35740"/>
+        <location filename="../src/MainWindow.cpp" line="35741"/>
         <source>Started a new session log; earlier files remain available in the session list.</source>
         <translation>Yeni bir oturum açma başlattı; önceki dosyalar oturum listesinde kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35816"/>
+        <location filename="../src/MainWindow.cpp" line="35817"/>
         <source>Note:</source>
         <translation>Not:</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35855"/>
-        <location filename="../src/MainWindow.cpp" line="35868"/>
+        <location filename="../src/MainWindow.cpp" line="35856"/>
+        <location filename="../src/MainWindow.cpp" line="35869"/>
         <source>NOTE: %1</source>
         <translation>NOT: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35911"/>
-        <location filename="../src/MainWindow.cpp" line="35948"/>
-        <location filename="../src/MainWindow.cpp" line="35972"/>
+        <location filename="../src/MainWindow.cpp" line="35912"/>
+        <location filename="../src/MainWindow.cpp" line="35949"/>
+        <location filename="../src/MainWindow.cpp" line="35973"/>
         <source>Delete session log</source>
         <translation>Delete seansı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35912"/>
+        <location filename="../src/MainWindow.cpp" line="35913"/>
         <source>Delete %1 permanently? This cannot be undone.</source>
         <translation>Delete %1 kalıcı olarak? Bu geri alınmaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35974"/>
+        <location filename="../src/MainWindow.cpp" line="35975"/>
         <source>Unable to delete %1.</source>
         <translation>%1&apos;i silmek için kullanılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35978"/>
+        <location filename="../src/MainWindow.cpp" line="35979"/>
         <source>Deleted prior session log %1.</source>
         <translation>Daha önce oturum açma %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36031"/>
-        <location filename="../src/MainWindow.cpp" line="36092"/>
+        <location filename="../src/MainWindow.cpp" line="36032"/>
+        <location filename="../src/MainWindow.cpp" line="36093"/>
         <source>Session log retention removed %1 older file(s); at most 20 files / 10 MB are kept.</source>
         <translation>Oturum log saklama %1 eski dosya(lar); çoğu 20 dosya / 10 MB tutulur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36882"/>
+        <location filename="../src/MainWindow.cpp" line="36883"/>
         <source>(no matching entries for this filter)</source>
         <translation>(Bu filtre için eşleşen girişler)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36979"/>
+        <location filename="../src/MainWindow.cpp" line="36980"/>
         <source>Root component fallback refused: resolved component %1 backs the protected running system; keeping %2 as the committed component.</source>
         <translation>Kök bileşen geri çekilmeyi reddetti: %1, korunan işletim sistemini geri aldı; %2&apos;i kararlı bir bileşen olarak tutuyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36989"/>
+        <location filename="../src/MainWindow.cpp" line="36990"/>
         <source>Root component fallback refused: resolved component %1 is not provably on the same top-level device as %2; keeping %2 as the committed component.</source>
         <translation>Kök bileşen geri çekilmeyi reddetti: %1, %2 olarak aynı üst düzey cihazda kanıtlanmamıştır; %2&apos;i taahhüt edilen bileşen olarak tutmak.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36998"/>
+        <location filename="../src/MainWindow.cpp" line="36999"/>
         <source>Target root component confirmed by privileged evidence: %1 (was %2). The committed target now uses the resolved component.</source>
         <translation>Hedef kök bileşeni ayrıcalıklı kanıtlarla doğrulandı: %1 ( %2). Şu anda kararlı hedef, çözüm bileşeni kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37248"/>
+        <location filename="../src/MainWindow.cpp" line="37249"/>
         <source>Boot Bitch must run from a different booted Linux environment than the system being repaired. Use a Linux live USB or another Linux installation on a different physical drive. The running host is protected from ordinary repair-target selection, but it can be explicitly selected through Host Maintenance for guarded native diagnostics and supported maintenance stages. Diagnostics follow the Systems page: the selected repair drive while Host Maintenance is off, or the protected running host while it is active. The first root action requests administrator authorization once for this Boot Bitch window; File → Lock Administrator Session ends that helper session immediately.</source>
         <translation>Boot Bitch, sistem tamir edildiğinden farklı bir booted Linux ortamından geçmelidir. Bir Linux canlı USB veya başka bir Linux kurulumunu farklı bir fiziksel sürücü üzerinde kullanın. Çalışan host sıradan onarım-target seçiminden korunuyor, ancak açıkça yerel tanıları korumak ve bakım aşamalarını destekledi. Tanılar Sistem sayfasını takip eder: Host Bakım kapalıyken seçilmiş onarım sürüşü veya aktifken korunan koşu host. İlk kök eylemi, bu Boot Bitch penceresi için bir kez yönetici izni talep eder; Dosya → Lock Administrator Sean hemen bu yardımcı seansı sona erer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37263"/>
+        <location filename="../src/MainWindow.cpp" line="37264"/>
         <source>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</source>
         <translation>&lt;h3&gt;Boot Bitch %1&lt;/h3&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37264"/>
+        <location filename="../src/MainWindow.cpp" line="37265"/>
         <source>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; CaptainMorgan12&lt;/p&gt;&lt;p&gt;A native Qt 6 Linux recovery and boot-repair utility.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Developer:&lt;/b&gt; KaptanMorgan12&lt;/p&gt;&lt;p&gt;Bir yerli Qt 6 Linux kurtarma ve boot-remate faydalı.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37266"/>
+        <location filename="../src/MainWindow.cpp" line="37267"/>
         <source>&lt;p&gt;&lt;b&gt;Guarded repair mode:&lt;/b&gt; read-only diagnostics can inspect either the protected Running Host or an explicitly selected repair drive. Debian/Ubuntu-family repairs can run through a privileged helper after confirmation; Host Maintenance enables the same supported stages natively on the active system after repeating the host identity and boot-mount checks.&lt;/p&gt;</source>
         <translation>&lt;p&gt;&lt;b&gt;Guarded onarım modu:&lt;/b&gt; salt okunur tanılar ya korumalı Run Host ya da açıkça seçilmiş bir onarım sürüşünü inceleyebilir. Debian/Ubuntu-aile onarımları onay aldıktan sonra ayrıcalıklı bir yardımcı aracılığıyla çalıştırılabilir; Host Bakım, host kimliği ve ön kontrolleri tekrar ettikten sonra aynı destekleyici aşamalara olanak sağlar.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37267"/>
+        <location filename="../src/MainWindow.cpp" line="37268"/>
         <source>&lt;p&gt;Arch-family systems expose backend profiling and guarded package, initramfs, GRUB and conventional EFI repairs when their transaction-specific preflights pass. Fedora/RPM-family systems expose guarded dnf package transactions, dracut initramfs rebuilds, GRUB2 configuration and boot-code repair, and the systemd GDM display path from the same probe evidence; other RPM-family systems remain diagnostics-only until their transaction backend is implemented.&lt;/p&gt;</source>
         <translation>&lt;p&gt;Arch-aile sistemleri arka uç profilleme ve koruma paketi ortaya koyar, initramfs, GRUB ve geleneksel EFI, işlem özel ön ışıklarının geçtiğinde onarımlar. Fedora/RPM-aile sistemleri dnf paketi işlemlerini koruyor, dracut initramfs yeniden inşa ediyor, GRUB2 yapılandırma ve boot-code onarımı ve sistemli GDM ekran yolu aynı kanıtlardan gösteriyor; diğer RPM-aile sistemleri sadece işlem sonuna kadar tanımaktadır.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37268"/>
+        <location filename="../src/MainWindow.cpp" line="37269"/>
         <source>&lt;p&gt;The first privileged action authorizes one narrow helper session for the current Boot Bitch window while the Qt GUI remains unprivileged. It can be ended at any time from File → Lock Administrator Session.&lt;/p&gt;</source>
         <translation>&lt;p&gt; Mevcut Boot Bitch penceresi için bir dar yardımcı seansı yazarken Qt GUI eksik kalırken. File → Lock Manager Oturumundan herhangi bir zamanda sona erebilir.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="37269"/>
+        <location filename="../src/MainWindow.cpp" line="37270"/>
         <source>&lt;p&gt;LUKS target unlock, verified bidirectional File Copy, read-only host/repair diagnostics, transactional Btrfs snapshot rollback, offline graphical login recovery, distribution-aware EFI/UKI repair and boot-stack reconciliation are enabled through the guarded helper. Snapshot rollback preserves the previous @ and automatically restores it if critical post-switch reconciliation fails.&lt;/p&gt;</source>
         <translation>&lt;p&gt;LUKS hedefi kilidini açın, doğrulanmış iki yönlü Dosya Kopyası, sadece host / eksik teşhisleri, işlemsel Btrfs anlık geri dönüş, çevrimdışı grafik giriş kurtarma, dağıtım-aware EFI /UKI onarım ve önbellek-stack uzlaşması, koruma yardımıyla etkinleştirilir. Snapshot rollback önceki @&apos;u korur ve otomatik olarak kritik posta sonrası uzlaşma başarısız olursa geri döndürür.&lt;/p&gt;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38709"/>
-        <location filename="../src/MainWindow.cpp" line="43574"/>
+        <location filename="../src/MainWindow.cpp" line="38710"/>
+        <location filename="../src/MainWindow.cpp" line="43575"/>
         <source>Restore detected graphical login manager</source>
         <translation>Elde edilen grafik giriş yöneticisi geri yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38710"/>
+        <location filename="../src/MainWindow.cpp" line="38711"/>
         <source>Reinstall EFI bootloader</source>
         <translation>EFI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38724"/>
-        <location filename="../src/MainWindow.cpp" line="42509"/>
+        <location filename="../src/MainWindow.cpp" line="38725"/>
+        <location filename="../src/MainWindow.cpp" line="42510"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Alp GRUB EFI yükleyici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38726"/>
-        <location filename="../src/MainWindow.cpp" line="42512"/>
+        <location filename="../src/MainWindow.cpp" line="38727"/>
+        <location filename="../src/MainWindow.cpp" line="42513"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regenerate Alp GRUB yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38736"/>
-        <location filename="../src/MainWindow.cpp" line="42482"/>
+        <location filename="../src/MainWindow.cpp" line="38737"/>
+        <location filename="../src/MainWindow.cpp" line="42483"/>
         <source>Update GRUB2 configuration</source>
         <translation>Update GRUB2 yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38738"/>
-        <location filename="../src/MainWindow.cpp" line="42485"/>
+        <location filename="../src/MainWindow.cpp" line="38739"/>
+        <location filename="../src/MainWindow.cpp" line="42486"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Yeniden yükleme GRUB2 bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38745"/>
-        <location filename="../src/MainWindow.cpp" line="42556"/>
+        <location filename="../src/MainWindow.cpp" line="38746"/>
+        <location filename="../src/MainWindow.cpp" line="42557"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Rebuild initramfs (dracut)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38788"/>
+        <location filename="../src/MainWindow.cpp" line="38789"/>
         <source>%1. %2</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38790"/>
+        <location filename="../src/MainWindow.cpp" line="38791"/>
         <source>Execution order %1: %2</source>
         <translation>Execution order %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38803"/>
+        <location filename="../src/MainWindow.cpp" line="38804"/>
         <source>1 stage selected</source>
         <translation>1 aşama seçilmiş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38804"/>
+        <location filename="../src/MainWindow.cpp" line="38805"/>
         <source>%1 stages selected</source>
         <translation>%1 aşamaları seçilmiş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38853"/>
+        <location filename="../src/MainWindow.cpp" line="38854"/>
         <source>No selected stages are available. %1</source>
         <translation>Seçilen aşamalar mevcut değildir. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38860"/>
+        <location filename="../src/MainWindow.cpp" line="38861"/>
         <source> Please regenerate diagnostics before starting another repair.</source>
         <translation>Lütfen başka bir onarım başlamadan önce yeniden teşhis.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38863"/>
+        <location filename="../src/MainWindow.cpp" line="38864"/>
         <source>Ready: required cached read-only diagnostics are available for the selected stages. Review them in Diagnostics or Logs before confirming.</source>
         <translation>Hazır: gerekli önbellekli okuma-sadece tanıları seçilmiş aşamalar için mevcuttur. Onları doğrulamadan önce Teşhis veya Logs&apos;te gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38869"/>
-        <location filename="../src/MainWindow.cpp" line="43617"/>
+        <location filename="../src/MainWindow.cpp" line="38870"/>
+        <location filename="../src/MainWindow.cpp" line="43618"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Tam Onarım aşamaları seçilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38898"/>
+        <location filename="../src/MainWindow.cpp" line="38899"/>
         <source>Disabled in Settings</source>
         <translation>Ayarlarda Engelliler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38905"/>
+        <location filename="../src/MainWindow.cpp" line="38906"/>
         <source>Enabled in Settings</source>
         <translation>Enabled in Settings</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38906"/>
+        <location filename="../src/MainWindow.cpp" line="38907"/>
         <source>Disabled in Settings — enable it to include this stage</source>
         <translation>Ayarlarda başarısız oldu - bu aşamayı içerecek şekilde etkinleştirin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38910"/>
+        <location filename="../src/MainWindow.cpp" line="38911"/>
         <source>Always preflight</source>
         <translation>Her zaman Preflight</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38952"/>
-        <location filename="../src/MainWindow.cpp" line="38954"/>
-        <location filename="../src/MainWindow.cpp" line="38960"/>
+        <location filename="../src/MainWindow.cpp" line="38953"/>
+        <location filename="../src/MainWindow.cpp" line="38955"/>
+        <location filename="../src/MainWindow.cpp" line="38961"/>
         <source>Manual recovery tool</source>
         <translation>Manual kurtarma aracı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38965"/>
+        <location filename="../src/MainWindow.cpp" line="38966"/>
         <source>Unavailable: %1</source>
         <translation>Un available: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39182"/>
+        <location filename="../src/MainWindow.cpp" line="39183"/>
         <source>Orphaned headers (no matching kernel): %1.</source>
         <translation>Yetmiş Başlıklar (bağlantılı çekirdek): %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39247"/>
+        <location filename="../src/MainWindow.cpp" line="39248"/>
         <source>Current display manager: %1.</source>
         <translation>Geçerli görüntü yöneticisi: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39250"/>
+        <location filename="../src/MainWindow.cpp" line="39251"/>
         <source>Vendor default display manager: %1.</source>
         <translation>Satıcının varsayılan görüntü yöneticisi: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39253"/>
+        <location filename="../src/MainWindow.cpp" line="39254"/>
         <source>Display manager conflict: %1.</source>
         <translation>Görüntü yöneticisi çakışması: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39260"/>
+        <location filename="../src/MainWindow.cpp" line="39261"/>
         <source>Unlock console routing: the disk-unlock prompt is routed to a non-visible console; the repair appends console=tty0 last.</source>
         <translation>Kilit açma konsol yönlendirmesi: disk kilit açma istemi görünmeyen bir konsola yönlendirilir; onarım console=tty0&apos;ı sona ekler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39262"/>
+        <location filename="../src/MainWindow.cpp" line="39263"/>
         <source>Unlock console routing: the unlock prompt stays on the visible screen (the last registered console is tty0).</source>
         <translation>Kilit açma konsol yönlendirmesi: kilit açma istemi görünür ekranda kalır (son kayıtlı konsol tty0&apos;dır).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39264"/>
+        <location filename="../src/MainWindow.cpp" line="39265"/>
         <source>Unlock console routing: no disk-unlock prompt is expected from this boot configuration.</source>
         <translation>Kilit açma konsol yönlendirmesi: bu önyükleme yapılandırmasından disk kilit açma istemi beklenmiyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39266"/>
+        <location filename="../src/MainWindow.cpp" line="39267"/>
         <source>Unlock console routing: the effective console layout could not be determined read-only.</source>
         <translation>Kilit açma konsol yönlendirmesi: etkili konsol düzeni salt okunur olarak belirlenemedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39282"/>
+        <location filename="../src/MainWindow.cpp" line="39283"/>
         <source>Module build system: %1.</source>
         <translation>Modül derleme sistemi: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39324"/>
+        <location filename="../src/MainWindow.cpp" line="39325"/>
         <source>Input verdict: %1.</source>
         <translation>Giriş kararı: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39327"/>
+        <location filename="../src/MainWindow.cpp" line="39328"/>
         <source>Input layout: %1.</source>
         <translation>Giriş düzeni: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39357"/>
+        <location filename="../src/MainWindow.cpp" line="39358"/>
         <source>Network classification: %1.</source>
         <translation>Ağ sınıflandırması: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39360"/>
+        <location filename="../src/MainWindow.cpp" line="39361"/>
         <source>Network config backend: %1.</source>
         <translation>Ağ yapılandırma arka ucu: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39363"/>
+        <location filename="../src/MainWindow.cpp" line="39364"/>
         <source>Network reachability: %1.</source>
         <translation>Ağ erişilebilirliği: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39402"/>
+        <location filename="../src/MainWindow.cpp" line="39403"/>
         <source>Snapshot rollback: available.</source>
         <translation>Snapshot geri alma: kullanılabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39407"/>
+        <location filename="../src/MainWindow.cpp" line="39408"/>
         <source>Snapshot rollback: unavailable (%1).</source>
         <translation>Snapshot geri alma: kullanılamıyor (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39412"/>
+        <location filename="../src/MainWindow.cpp" line="39413"/>
         <source>Root snapshot store: %1.</source>
         <translation>Root anlık görüntü mağazası: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39415"/>
+        <location filename="../src/MainWindow.cpp" line="39416"/>
         <source>Home snapshot store: %1.</source>
         <translation>Home anlık görüntü mağazası: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39432"/>
+        <location filename="../src/MainWindow.cpp" line="39433"/>
         <source>Snapshot evidence (read-only):</source>
         <translation>Snapshot kanıtı (yalnızca okunur):</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39636"/>
+        <location filename="../src/MainWindow.cpp" line="39637"/>
         <source>Select and commit a repair target, then run its diagnostics.</source>
         <translation>Bir onarım hedefi seçin ve onaylayın, ardından tanılamalarını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39641"/>
+        <location filename="../src/MainWindow.cpp" line="39642"/>
         <source>Run the kernel diagnostic for the current scope first.</source>
         <translation>Önce geçerli kapsam için çekirdek tanılamasını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39644"/>
+        <location filename="../src/MainWindow.cpp" line="39645"/>
         <source>The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.</source>
         <translation>Önbelleğe alınmış çekirdek tanılaması çekirdek yöneticisi kanıtlarından daha eskidir; çekirdek tanılamasını yeniden çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39719"/>
+        <location filename="../src/MainWindow.cpp" line="39720"/>
         <source>The kernel diagnostic did not resolve a boot entry for this kernel; re-run the kernel diagnostic.</source>
         <translation>Çekirdek tanılaması bu çekirdek için bir önyükleme girdisi çözümlemedi; çekirdek tanılamasını yeniden çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39729"/>
+        <location filename="../src/MainWindow.cpp" line="39730"/>
         <source>This kernel has no resolved boot menu entry, so the next-boot switch cannot target it.</source>
         <translation>Bu çekirdeğin çözümlenmiş önyükleme menüsü girdisi yok, bu yüzden sonraki önyükleme geçişi onu hedefleyemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39734"/>
+        <location filename="../src/MainWindow.cpp" line="39735"/>
         <source>The boot loader&apos;s default is not the saved-entry mode, so the next-boot switch cannot take effect.</source>
         <translation>Önyükleyicinin varsayılanı kayıtlı girdi modu değil, bu yüzden sonraki önyükleme geçişi etkili olamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39739"/>
+        <location filename="../src/MainWindow.cpp" line="39740"/>
         <source>This scope has no GRUB environment block, so the next-boot switch cannot be written.</source>
         <translation>Bu kapsamın GRUB ortam bloğu yok, bu yüzden sonraki önyükleme geçişi yazılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39744"/>
+        <location filename="../src/MainWindow.cpp" line="39745"/>
         <source>This scope&apos;s GRUB environment block is not a valid block, so the next-boot switch cannot be written.</source>
         <translation>Bu kapsamın GRUB ortam bloğu geçerli bir blok değil, bu yüzden sonraki önyükleme geçişi yazılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39749"/>
+        <location filename="../src/MainWindow.cpp" line="39750"/>
         <source>This scope lacks the GRUB environment editor, so the next-boot switch cannot be written.</source>
         <translation>Bu kapsamda GRUB ortam düzenleyicisi yok, bu yüzden sonraki önyükleme geçişi yazılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39753"/>
+        <location filename="../src/MainWindow.cpp" line="39754"/>
         <source>The next-boot switch is unavailable for this kernel (%1).</source>
         <translation>Sonraki önyükleme geçişi bu çekirdek (%1) için kullanılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39762"/>
+        <location filename="../src/MainWindow.cpp" line="39763"/>
         <source>built</source>
         <translation>derlendi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39765"/>
+        <location filename="../src/MainWindow.cpp" line="39766"/>
         <source>not built</source>
         <translation>derlenmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39768"/>
+        <location filename="../src/MainWindow.cpp" line="39769"/>
         <source>in kernel</source>
         <translation>çekirdekte</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39771"/>
+        <location filename="../src/MainWindow.cpp" line="39772"/>
         <source>failed (state blocker)</source>
         <translation>başarısız (durum engelleyici)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39776"/>
+        <location filename="../src/MainWindow.cpp" line="39777"/>
         <source>failed (incompatible; ceiling %1)</source>
         <translation>başarısız (uyumsuz; tavan %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39779"/>
+        <location filename="../src/MainWindow.cpp" line="39780"/>
         <source>failed (incompatible)</source>
         <translation>başarısız (uyumsuz)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39782"/>
+        <location filename="../src/MainWindow.cpp" line="39783"/>
         <source>not installable</source>
         <translation>kurulamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39785"/>
+        <location filename="../src/MainWindow.cpp" line="39786"/>
         <source>not available</source>
         <translation>mevcut değil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39788"/>
+        <location filename="../src/MainWindow.cpp" line="39789"/>
         <source>would build</source>
         <translation>derlenirdi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39791"/>
+        <location filename="../src/MainWindow.cpp" line="39792"/>
         <source>would fail</source>
         <translation>başarısız olurdu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40075"/>
-        <location filename="../src/MainWindow.cpp" line="40081"/>
-        <location filename="../src/MainWindow.cpp" line="41023"/>
+        <location filename="../src/MainWindow.cpp" line="40076"/>
+        <location filename="../src/MainWindow.cpp" line="40082"/>
+        <location filename="../src/MainWindow.cpp" line="41024"/>
         <source>Kernel manager</source>
         <translation>Çekirdek yöneticisi</translation>
     </message>
@@ -16836,68 +16841,68 @@ Eylemler:
 Çekirdek yükseltme zincirini tutmak, meta paket zincirini sabitler; böylece bir sonraki dağıtım yükseltmesi sistemi bozan bir çekirdeği çekemez. Her eylem, bir onayla korumalı yardımcı üzerinden çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40101"/>
+        <location filename="../src/MainWindow.cpp" line="40102"/>
         <source>Kernel manager status</source>
         <translation>Çekirdek yöneticisi durumu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40106"/>
+        <location filename="../src/MainWindow.cpp" line="40107"/>
         <source>Kernel manager table</source>
         <translation>Çekirdek yöneticisi tablosu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40112"/>
-        <location filename="../src/MainWindow.cpp" line="40158"/>
-        <location filename="../src/MainWindow.cpp" line="40731"/>
+        <location filename="../src/MainWindow.cpp" line="40113"/>
+        <location filename="../src/MainWindow.cpp" line="40159"/>
+        <location filename="../src/MainWindow.cpp" line="40732"/>
         <source>Kernel</source>
         <translation>Çekirdek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40112"/>
-        <location filename="../src/MainWindow.cpp" line="40731"/>
+        <location filename="../src/MainWindow.cpp" line="40113"/>
+        <location filename="../src/MainWindow.cpp" line="40732"/>
         <source>State</source>
         <translation>Durum</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40112"/>
-        <location filename="../src/MainWindow.cpp" line="40731"/>
+        <location filename="../src/MainWindow.cpp" line="40113"/>
+        <location filename="../src/MainWindow.cpp" line="40732"/>
         <source>Hold</source>
         <translation>Tutma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40248"/>
+        <location filename="../src/MainWindow.cpp" line="40249"/>
         <source>Hold the kernel upgrade chain</source>
         <translation>Çekirdek yükseltme zincirini tut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40249"/>
+        <location filename="../src/MainWindow.cpp" line="40250"/>
         <source>Release the kernel holds</source>
         <translation>Çekirdek tutmalarını serbest bırak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40252"/>
+        <location filename="../src/MainWindow.cpp" line="40253"/>
         <source>Remove orphaned build support</source>
         <translation>Yetim derleme desteğini kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40202"/>
-        <location filename="../src/MainWindow.cpp" line="40253"/>
+        <location filename="../src/MainWindow.cpp" line="40203"/>
+        <location filename="../src/MainWindow.cpp" line="40254"/>
         <source>Install older kernel</source>
         <translation>Daha eski çekirdeği kur</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40254"/>
+        <location filename="../src/MainWindow.cpp" line="40255"/>
         <source>Boot into it next reboot</source>
         <translation>Bir sonraki yeniden başlatmada ondan önyükle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40208"/>
-        <location filename="../src/MainWindow.cpp" line="40255"/>
+        <location filename="../src/MainWindow.cpp" line="40209"/>
+        <location filename="../src/MainWindow.cpp" line="40256"/>
         <source>Hold kernel</source>
         <translation>Çekirdeği tut</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40082"/>
+        <location filename="../src/MainWindow.cpp" line="40083"/>
         <source>Manage the scope&apos;s kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).
 
 Actions:
@@ -16920,214 +16925,214 @@ Eylemler:
 Çekirdek yükseltme zincirini tutmak, meta paket zincirini sabitler; böylece bir sonraki dağıtım yükseltmesi sistemi bozan bir çekirdeği çekemez. Her eylem, bir onayla korumalı yardımcı üzerinden çalışır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40206"/>
+        <location filename="../src/MainWindow.cpp" line="40207"/>
         <source>Switch the next-boot default to this installed kernel.</source>
         <translation>Sonraki önyükleme varsayılanını bu kurulu çekirdeğe geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40211"/>
-        <location filename="../src/MainWindow.cpp" line="40256"/>
+        <location filename="../src/MainWindow.cpp" line="40212"/>
+        <location filename="../src/MainWindow.cpp" line="40257"/>
         <source>Release kernel hold</source>
         <translation>Çekirdek tutmasını serbest bırak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40214"/>
-        <location filename="../src/MainWindow.cpp" line="40257"/>
+        <location filename="../src/MainWindow.cpp" line="40215"/>
+        <location filename="../src/MainWindow.cpp" line="40258"/>
         <source>Remove kernel</source>
         <translation>Çekirdeği kaldır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40226"/>
-        <location filename="../src/MainWindow.cpp" line="40258"/>
-        <location filename="../src/MainWindow.cpp" line="41080"/>
+        <location filename="../src/MainWindow.cpp" line="40227"/>
+        <location filename="../src/MainWindow.cpp" line="40259"/>
+        <location filename="../src/MainWindow.cpp" line="41081"/>
         <source>Load additional kernels</source>
         <translation>Ek çekirdekleri yükle</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40358"/>
+        <location filename="../src/MainWindow.cpp" line="40359"/>
         <source>Scope: running host</source>
         <translation>Kapsam: çalışan ana makine</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40359"/>
+        <location filename="../src/MainWindow.cpp" line="40360"/>
         <source>none selected</source>
         <translation>hiçbiri seçilmedi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40615"/>
+        <location filename="../src/MainWindow.cpp" line="40616"/>
         <source>running</source>
         <translation>çalışıyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40618"/>
+        <location filename="../src/MainWindow.cpp" line="40619"/>
         <source>newest</source>
         <translation>en yeni</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40626"/>
+        <location filename="../src/MainWindow.cpp" line="40627"/>
         <source>%1 MiB</source>
         <translation>%1 MiB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40627"/>
+        <location filename="../src/MainWindow.cpp" line="40628"/>
         <source>%1 KiB</source>
         <translation>%1 KiB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40631"/>
+        <location filename="../src/MainWindow.cpp" line="40632"/>
         <source>removable</source>
         <translation>çıkarılabilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40634"/>
+        <location filename="../src/MainWindow.cpp" line="40635"/>
         <source>stale</source>
         <translation>eski</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40637"/>
+        <location filename="../src/MainWindow.cpp" line="40638"/>
         <source>broken</source>
         <translation>bozuk</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40640"/>
+        <location filename="../src/MainWindow.cpp" line="40641"/>
         <source>incomplete</source>
         <translation>eksik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40643"/>
+        <location filename="../src/MainWindow.cpp" line="40644"/>
         <source>orphaned residue</source>
         <translation>yetim kalıntı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40646"/>
+        <location filename="../src/MainWindow.cpp" line="40647"/>
         <source>missing headers</source>
         <translation>eksik başlıklar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40683"/>
+        <location filename="../src/MainWindow.cpp" line="40684"/>
         <source>unsupported (%1)</source>
         <translation>desteklenmiyor (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40685"/>
-        <location filename="../src/MainWindow.cpp" line="40702"/>
+        <location filename="../src/MainWindow.cpp" line="40686"/>
+        <location filename="../src/MainWindow.cpp" line="40703"/>
         <source>not held</source>
         <translation>tutulmuyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40699"/>
+        <location filename="../src/MainWindow.cpp" line="40700"/>
         <source>held (%1)</source>
         <translation>tutulan (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40700"/>
+        <location filename="../src/MainWindow.cpp" line="40701"/>
         <source>held kernel %1</source>
         <translation>tutulan çekirdek %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40717"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>not installed</source>
         <translation>kurulu değil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40718"/>
+        <location filename="../src/MainWindow.cpp" line="40719"/>
         <source>not held (not installed)</source>
         <translation>tutulmuyor (kurulu değil)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40754"/>
+        <location filename="../src/MainWindow.cpp" line="40755"/>
         <source>The kernel the boot loader boots from next: the explicit saved selection, or the last successfully booted kernel when no selection is set.</source>
         <translation>Önyükleyicinin bir sonraki açılışta başlatacağı çekirdek: açıkça kaydedilmiş seçim veya hiçbir seçim ayarlanmamışsa en son başarıyla başlatılan çekirdek.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40768"/>
+        <location filename="../src/MainWindow.cpp" line="40769"/>
         <source>Yes</source>
         <translation>Evet</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40770"/>
+        <location filename="../src/MainWindow.cpp" line="40771"/>
         <source>The next boot will use this kernel: the BLS default entry names it.</source>
         <translation>Sonraki açılış bu çekirdeği kullanır: BLS varsayılan girdisi onu adlandırır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40771"/>
+        <location filename="../src/MainWindow.cpp" line="40772"/>
         <source>The next boot will use this kernel: the grubenv saved_entry names it.</source>
         <translation>Sonraki açılış bu çekirdeği kullanır: grubenv saved_entry&apos;si onu adlandırır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40773"/>
+        <location filename="../src/MainWindow.cpp" line="40774"/>
         <source>Yes (current)</source>
         <translation>Evet (geçerli)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40775"/>
+        <location filename="../src/MainWindow.cpp" line="40776"/>
         <source>No explicit next-boot selection is set; the boot history names this kernel as the last successful boot.</source>
         <translation>Bir sonraki açılış için açık bir seçim ayarlanmamış; açılış geçmişi bu çekirdeği son başarılı açılış olarak adlandırır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40776"/>
+        <location filename="../src/MainWindow.cpp" line="40777"/>
         <source>No explicit next-boot selection is set; the last successful boot used this kernel (the running kernel).</source>
         <translation>Bir sonraki açılış için açık bir seçim ayarlanmamış; son başarılı açılış bu çekirdeği kullandı (çalışan çekirdek).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40779"/>
+        <location filename="../src/MainWindow.cpp" line="40780"/>
         <source>repository-latest %1</source>
         <translation>depodaki en yeni çekirdek %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40783"/>
+        <location filename="../src/MainWindow.cpp" line="40784"/>
         <source>repository-latest %1 · not installed</source>
         <translation>depodaki en yeni çekirdek %1 · kurulu değil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40784"/>
+        <location filename="../src/MainWindow.cpp" line="40785"/>
         <source>%1 · %2 · %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40919"/>
-        <location filename="../src/MainWindow.cpp" line="40970"/>
+        <location filename="../src/MainWindow.cpp" line="40920"/>
+        <location filename="../src/MainWindow.cpp" line="40971"/>
         <source>This scope&apos;s package backend has no kernel hold mechanism.</source>
         <translation>Bu kapsamın paket arka ucunda çekirdek tutma mekanizması yok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40920"/>
-        <location filename="../src/MainWindow.cpp" line="40971"/>
+        <location filename="../src/MainWindow.cpp" line="40921"/>
+        <location filename="../src/MainWindow.cpp" line="40972"/>
         <source>Kernel holds are not supported on this scope: %1</source>
         <translation>Çekirdek tutmaları bu kapsamda desteklenmiyor: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40922"/>
+        <location filename="../src/MainWindow.cpp" line="40923"/>
         <source>No kernel metapackage chain was found on this scope.</source>
         <translation>Bu kapsamda çekirdek meta paket zinciri bulunamadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40923"/>
+        <location filename="../src/MainWindow.cpp" line="40924"/>
         <source>The kernel metapackage chain is already fully held.</source>
         <translation>Çekirdek meta paket zinciri zaten tamamen tutuluyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40925"/>
+        <location filename="../src/MainWindow.cpp" line="40926"/>
         <source>No kernel holds exist.</source>
         <translation>Çekirdek tutması yok.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40927"/>
+        <location filename="../src/MainWindow.cpp" line="40928"/>
         <source>No orphaned headers are installed.</source>
         <translation>Yetim başlık kurulu değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40929"/>
+        <location filename="../src/MainWindow.cpp" line="40930"/>
         <source>No orphaned kernel components are installed.</source>
         <translation>Yetim çekirdek bileşeni kurulu değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40931"/>
+        <location filename="../src/MainWindow.cpp" line="40932"/>
         <source>No orphaned kernel build support is installed.</source>
         <translation>Yetim çekirdek derleme desteği kurulu değil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40933"/>
+        <location filename="../src/MainWindow.cpp" line="40934"/>
         <source>No additional kernel candidates were found in this scope&apos;s repositories.</source>
         <translation>Bu kapsamın depolarında ek çekirdek adayı bulunamadı.</translation>
     </message>
@@ -17140,10 +17145,10 @@ Eylemler:
         <translation type="vanished">Kurulu daha eski bir çekirdek seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40937"/>
         <location filename="../src/MainWindow.cpp" line="40938"/>
         <location filename="../src/MainWindow.cpp" line="40939"/>
         <location filename="../src/MainWindow.cpp" line="40940"/>
+        <location filename="../src/MainWindow.cpp" line="40941"/>
         <source>Select an installed kernel.</source>
         <translation>Kurulu bir çekirdek seçin.</translation>
     </message>
@@ -17156,12 +17161,12 @@ Eylemler:
         <translation type="vanished">&quot;Bir sonraki yeniden başlatmada ondan önyükle&quot; uyumsuz bir modül derlemesi daha yeni bir çekirdeği engellerken kurulu daha eski bir çekirdek için geçerlidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40972"/>
+        <location filename="../src/MainWindow.cpp" line="40973"/>
         <source>This kernel&apos;s packages are already held.</source>
         <translation>Bu çekirdeğin paketleri zaten tutuluyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40974"/>
+        <location filename="../src/MainWindow.cpp" line="40975"/>
         <source>This kernel has no held packages.</source>
         <translation>Bu çekirdeğin tutulan paketi yok.</translation>
     </message>
@@ -17170,77 +17175,77 @@ Eylemler:
         <translation type="vanished">Bu çekirdeğin paketleri tutuluyor; önce tutmayı serbest bırakın (bir tutma asla otomatik olarak kaldırılmaz).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40983"/>
+        <location filename="../src/MainWindow.cpp" line="40984"/>
         <source>This kernel is not a removal candidate (it is protected as running/newest, or healthy).</source>
         <translation>Bu çekirdek bir kaldırma adayı değil (çalışan/en yeni olarak korunuyor veya sağlıklı).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41000"/>
+        <location filename="../src/MainWindow.cpp" line="41001"/>
         <source>Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Çekirdek yöneticisi eylemi reddedildi: önce %1 tanılamasını çalıştırın (önbelleğe alınmış çekirdek kanıtı yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41002"/>
+        <location filename="../src/MainWindow.cpp" line="41003"/>
         <source>Kernel manager unavailable</source>
         <translation>Çekirdek yöneticisi kullanılamıyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41003"/>
+        <location filename="../src/MainWindow.cpp" line="41004"/>
         <source>Run the %1 diagnostic before using the Kernel manager.</source>
         <translation>Çekirdek yöneticisini kullanmadan önce %1 tanılamasını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41089"/>
+        <location filename="../src/MainWindow.cpp" line="41090"/>
         <source>The additional kernel families this scope&apos;s repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.</source>
         <translation>Bu kapsamın depolarının kurulabilir olduğunu kanıtladığı ek çekirdek aileleri ve dürüst mainline durumu. Bir aileyi kurmak, korunan paket arka ucu üzerinden tam paket çiftini yükler ve bir sonraki açılış geçişini sunar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41098"/>
+        <location filename="../src/MainWindow.cpp" line="41099"/>
         <source>Family</source>
         <translation>Aile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41098"/>
+        <location filename="../src/MainWindow.cpp" line="41099"/>
         <source>Version</source>
         <translation>Sürüm</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41125"/>
+        <location filename="../src/MainWindow.cpp" line="41126"/>
         <source>installable</source>
         <translation>kurulabilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41128"/>
+        <location filename="../src/MainWindow.cpp" line="41129"/>
         <source>not installable — %1</source>
         <translation>kurulamaz — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41132"/>
+        <location filename="../src/MainWindow.cpp" line="41133"/>
         <source>unproven — %1</source>
         <translation>kanıtlanmamış — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41136"/>
+        <location filename="../src/MainWindow.cpp" line="41137"/>
         <source>foreign source — %1</source>
         <translation>yabancı kaynak — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41140"/>
+        <location filename="../src/MainWindow.cpp" line="41141"/>
         <source>unproven</source>
         <translation>kanıtlanmamış</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41158"/>
+        <location filename="../src/MainWindow.cpp" line="41159"/>
         <source>mainline</source>
         <translation>mainline</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41226"/>
+        <location filename="../src/MainWindow.cpp" line="41227"/>
         <source>Install selected family</source>
         <translation>Seçili aileyi kur</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41227"/>
+        <location filename="../src/MainWindow.cpp" line="41228"/>
         <source>Close</source>
         <translation>Kapat</translation>
     </message>
@@ -17249,179 +17254,179 @@ Eylemler:
         <translation type="vanished">Kurulabilir bir ek çekirdek ailesi seçin (mainline satırı, çekirdek onarımının yalıtılmış kanıtı üzerinden ilerler).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41275"/>
+        <location filename="../src/MainWindow.cpp" line="41276"/>
         <source>Select a tool to review its workflow.</source>
         <translation>İş akışını gözden geçirmek için bir araç seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41323"/>
+        <location filename="../src/MainWindow.cpp" line="41324"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Çalışan host veya seçilen onarım sistemini kontrol edin, dosya sistemi metadata, boot dosyaları, haritaper tutarlılık ve herhangi bir onarım eyleminden önce bağımlılık hazırlığı. Bu, isteğe bağlı Full Onarım aşamasından ziyade bağımsız bir güvenlik ışığıdır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41326"/>
+        <location filename="../src/MainWindow.cpp" line="41327"/>
         <source>Validate</source>
         <translation>Geçerlilik</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41328"/>
+        <location filename="../src/MainWindow.cpp" line="41329"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Full Onarım: Otomatik güvenlik ön ışık</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41331"/>
+        <location filename="../src/MainWindow.cpp" line="41332"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>dpkg paket yapılandırmasını çalışan host veya seçilmiş onarım sisteminde tamamlayın. Bu, Ayarlar Glo3X Full Tamir planı → Complete kesinti paketi yapılandırması tarafından kontrol edilen aynı aşamadır, ancak burada da bağımsız olarak çalıştırılabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41333"/>
+        <location filename="../src/MainWindow.cpp" line="41334"/>
         <source>Complete Configuration</source>
         <translation>Tamamlayıcı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41335"/>
-        <location filename="../src/MainWindow.cpp" line="41346"/>
-        <location filename="../src/MainWindow.cpp" line="41357"/>
-        <location filename="../src/MainWindow.cpp" line="41385"/>
-        <location filename="../src/MainWindow.cpp" line="41396"/>
-        <location filename="../src/MainWindow.cpp" line="41429"/>
-        <location filename="../src/MainWindow.cpp" line="41472"/>
-        <location filename="../src/MainWindow.cpp" line="41499"/>
-        <location filename="../src/MainWindow.cpp" line="41514"/>
-        <location filename="../src/MainWindow.cpp" line="41521"/>
-        <location filename="../src/MainWindow.cpp" line="41532"/>
+        <location filename="../src/MainWindow.cpp" line="41336"/>
+        <location filename="../src/MainWindow.cpp" line="41347"/>
+        <location filename="../src/MainWindow.cpp" line="41358"/>
+        <location filename="../src/MainWindow.cpp" line="41386"/>
+        <location filename="../src/MainWindow.cpp" line="41397"/>
+        <location filename="../src/MainWindow.cpp" line="41430"/>
+        <location filename="../src/MainWindow.cpp" line="41473"/>
+        <location filename="../src/MainWindow.cpp" line="41500"/>
+        <location filename="../src/MainWindow.cpp" line="41515"/>
+        <location filename="../src/MainWindow.cpp" line="41522"/>
+        <location filename="../src/MainWindow.cpp" line="41533"/>
         <source>Full Repair plan: %1</source>
         <translation>Full Tamir planı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41338"/>
+        <location filename="../src/MainWindow.cpp" line="41339"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Onarım paketi, zorunlu güvenlik ön ışığından sonra çalışan host veya seçilmiş onarım sistemine bağlıdır. Debian/Ubuntu APT kullanır; Arch bir sandbox-preflighted full pacman işlemi kullanır; Alp ilk önce bir simülasyonla apk&apos;i kullanır. Bu haritalar doğrudan Glo3X Tamir kırık paketi bağımlılıklara bağlı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41341"/>
+        <location filename="../src/MainWindow.cpp" line="41342"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM eksik veya yozlaşmış paket dosyaları bir dnf yeniden yükleme işlemi aracılığıyla geri yükler.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41344"/>
+        <location filename="../src/MainWindow.cpp" line="41345"/>
         <source>Repair Dependencies</source>
         <translation>Onarım Bağımlılığı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41349"/>
+        <location filename="../src/MainWindow.cpp" line="41350"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Uygulamalı paketler geliştirmeden çalıştırılan host veya seçilmiş onarım sistemindeki yeni Debian/Ubuntu APT metadata. Arch ve Alp, kısmi bir metadata-sadece işlem reddediyor; onların muhafız yükseltmeleri paketin kendisini yeniliyor. Bu haritalar doğrudan Glo3X Yeni paketi metadata&apos;yı ayarlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41352"/>
+        <location filename="../src/MainWindow.cpp" line="41353"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora, dnf docache&apos;yi standalone metadata aşaması olarak kullanıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41355"/>
+        <location filename="../src/MainWindow.cpp" line="41356"/>
         <source>Refresh Metadata</source>
         <translation>Metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41383"/>
+        <location filename="../src/MainWindow.cpp" line="41384"/>
         <source>Simulate and Upgrade</source>
         <translation>Simulate ve Yükseltme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35108"/>
+        <location filename="../src/MainWindow.cpp" line="35109"/>
         <source>Rebuild DKMS</source>
         <translation>Rebuild DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41427"/>
+        <location filename="../src/MainWindow.cpp" line="41428"/>
         <source>Restore Graphical Login</source>
         <translation>Grafiksel Girişi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41464"/>
+        <location filename="../src/MainWindow.cpp" line="41465"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>initramfs görüntülerini çalıştırma host veya seçilmiş onarım sistemi için sadece haritadan sonra ve şifreli tutarlı kontroller geçer. helper, update-initramfs&apos;i Debian/Ubuntu&apos;da kullanıyor, Arch&apos;ta özel mkinitcpio denemeleri ve Alp&apos;deki mkinitfs denemeleri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41470"/>
+        <location filename="../src/MainWindow.cpp" line="41471"/>
         <source>Rebuild Initramfs</source>
         <translation>Rebuild Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41497"/>
+        <location filename="../src/MainWindow.cpp" line="41498"/>
         <source>Repair EFI / UKI</source>
         <translation>EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41502"/>
+        <location filename="../src/MainWindow.cpp" line="41503"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2 yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41506"/>
+        <location filename="../src/MainWindow.cpp" line="41507"/>
         <source>Regenerate GRUB2</source>
         <translation>Regenerate GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41509"/>
+        <location filename="../src/MainWindow.cpp" line="41510"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Çalışan host veya seçilmiş onarım sistemini GRUB menüsü / konfigürasyonu zorunlu güvenlik ön ışığından sonra yapılandırın. Debian/Ubuntu update-grub kullanır; Arch ve Alp, izole bir deneme çıktısıyla grub-mkconfig&apos;i kullanır, bir giriş izni ve bir önceki menü girişi kaybolduğunda geri döndürür. Bu, EFI yükleyici dosyalarını yeniden yüklemez; EFI / UKI bootloader&apos;in kendisinin onarıma ihtiyacı olduğunda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41511"/>
+        <location filename="../src/MainWindow.cpp" line="41512"/>
         <source>Regenerate GRUB</source>
         <translation>Regenerate GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41517"/>
+        <location filename="../src/MainWindow.cpp" line="41518"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Çalışan host veya seçilmiş onarım sistemini extlinux bootloader yapılandırmasını zorunlu güvenlik ön ışığından sonra yeniden üret. tespit edilen syslinux /extlinux geriend, giriş izni olan bir koruma ve bir boot-artifact yedeklemesi ile güncelleştirme-extlinux kullanır; mevcut boot girişleri asla düşmez. Bu yapılandırmayı sadece yeniden üretir ve bootloader dosyalarını yeniden yüklemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41519"/>
+        <location filename="../src/MainWindow.cpp" line="41520"/>
         <source>Regenerate extlinux</source>
         <translation>Regenerate extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41530"/>
+        <location filename="../src/MainWindow.cpp" line="41531"/>
         <source>Check File Systems</source>
         <translation>Check File Systems</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41545"/>
+        <location filename="../src/MainWindow.cpp" line="41546"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41547"/>
-        <location filename="../src/MainWindow.cpp" line="41555"/>
+        <location filename="../src/MainWindow.cpp" line="41548"/>
+        <location filename="../src/MainWindow.cpp" line="41556"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Full Tamir planı: Manual kurtarma aracı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41578"/>
+        <location filename="../src/MainWindow.cpp" line="41579"/>
         <source>Repair kernels</source>
         <translation>Tamir çekirdeği</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41582"/>
+        <location filename="../src/MainWindow.cpp" line="41583"/>
         <source>Unknown repair tool</source>
         <translation>Bilinmeyen onarım aracı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41583"/>
+        <location filename="../src/MainWindow.cpp" line="41584"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Bu öğe için onarım akışı kaydedilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28339"/>
-        <location filename="../src/MainWindow.cpp" line="41584"/>
+        <location filename="../src/MainWindow.cpp" line="28340"/>
+        <location filename="../src/MainWindow.cpp" line="41585"/>
         <source>Unavailable</source>
         <translation>Un available</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41403"/>
+        <location filename="../src/MainWindow.cpp" line="41404"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Grafiksel oturum açmayı onarmak için kanıta dayalı bir oturum yürütün: varsayılan oturum açma yöneticisini geri yükleyin (kurulu paketlerin kanıtlarından türetilir, asla sabit kodlanmış bir eşleme değil) veya geçişi adlandıran bir onayın ardından başka bir yöneticiye geçin, her adım burada yeniden doğrulanır. Beklenen bir disk kilit açma istemi, görünür kalması için konsol yönlendirmesini onarılmış olarak alır; yardımcı kendisi asla bir grafik oturumu başlatmaz.</translation>
     </message>
@@ -17430,155 +17435,155 @@ Eylemler:
         <translation type="vanished">openrc&apos;te, üst düzey bağlantı yönetici başlamadan restore edilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41538"/>
+        <location filename="../src/MainWindow.cpp" line="41539"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Kısmi bir güncelleme veya anlık görüntü geri yüklemesinden sonra kökü önyükleme yapıtlarıyla uzlaştırın: mapper/crypttab&apos;ı doğrulayın, kurulu çekirdeklerin initramfs görüntülerini yeniden oluşturun, önyükleyici yolunu onarın ve yapılandırmasını yeniden üretin, her adım burada yeniden doğrulanır; bu oturumda zaten çalışmış bir EFI / UKI onarımı yeniden kullanılır. Çekirdekler ve ilgisiz önyükleme girdileri asla silinmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41566"/>
+        <location filename="../src/MainWindow.cpp" line="41567"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Eksik ana dizinlerin onarımını ekrandaki adli kanıtlarla yürütün: ana dizini eksik olan her hesap, doğru sahiplikle iskelet şablonundan yeniden oluşturulur veya kanıtlanmış bir yedekleme kaynağından (/home anlık görüntüsü veya geri alma noktası) varsa geri yüklenir. Değişikliği onaylayana kadar hiçbir şey oluşturulmaz veya kopyalanmaz; neden olarak kanıtlanan bir Boot Bitch geri alması, kör bir yeniden oluşturma yerine /home geri almasına yönlendirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41586"/>
+        <location filename="../src/MainWindow.cpp" line="41587"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Full Tamir planı: Yok</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41610"/>
+        <location filename="../src/MainWindow.cpp" line="41611"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Reuse: Bu seanstan gelen bootloader onarımı yeniden kullanılabilir (kendi bootloader yeniden inşa edilir ve GRUB yenilenme atılır).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42415"/>
+        <location filename="../src/MainWindow.cpp" line="42416"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Bu aşama varsayılan olarak kapalıdır: Tam Onarımda eklemek için burada seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42492"/>
+        <location filename="../src/MainWindow.cpp" line="42493"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Tamir kırık paketi bağımlılıklara (tüm tespit edilen paket yöneticileri)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42495"/>
+        <location filename="../src/MainWindow.cpp" line="42496"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Yükseltilmiş paketler (tüm tespit edilen paket yöneticileri)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42502"/>
+        <location filename="../src/MainWindow.cpp" line="42503"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Alp paketleri (apk düzeltme)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42505"/>
+        <location filename="../src/MainWindow.cpp" line="42506"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Alp paketlerini yükseltme (apk yükseltme)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42521"/>
+        <location filename="../src/MainWindow.cpp" line="42522"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Tamir Arch paketi bağımlılıklara bağlıdır (tam pacman işlemi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42524"/>
+        <location filename="../src/MainWindow.cpp" line="42525"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Arch paketleri (tam pacman işlemi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42532"/>
+        <location filename="../src/MainWindow.cpp" line="42533"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Fedora paketleri (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42535"/>
+        <location filename="../src/MainWindow.cpp" line="42536"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Yeni paket metadata (dnf Makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42538"/>
+        <location filename="../src/MainWindow.cpp" line="42539"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Fedora paketleri (dnf yükseltme)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42543"/>
+        <location filename="../src/MainWindow.cpp" line="42544"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Elde edilen grafik giriş yöneticisi (OpenRC run level)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42551"/>
+        <location filename="../src/MainWindow.cpp" line="42552"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Tespit edilen grafik giriş yöneticisi (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42560"/>
+        <location filename="../src/MainWindow.cpp" line="42561"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Rebuild initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42564"/>
+        <location filename="../src/MainWindow.cpp" line="42565"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Rebuild initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42569"/>
-        <location filename="../src/MainWindow.cpp" line="43342"/>
+        <location filename="../src/MainWindow.cpp" line="42570"/>
+        <location filename="../src/MainWindow.cpp" line="43343"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Regenerate extlinux yapılandırma</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42590"/>
+        <location filename="../src/MainWindow.cpp" line="42591"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Çalışan host korunuyor ve kendisinden tamir edilemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42594"/>
+        <location filename="../src/MainWindow.cpp" line="42595"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Seçilen Linux kökü hala LUKS şifreli. İlk önce, taze cihazlar, sonra haritalanmış dosya sistemini seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42598"/>
+        <location filename="../src/MainWindow.cpp" line="42599"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Seçilen hedef üzerinde uyumlu Linux kök dosya sistemi tespit edilmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42609"/>
+        <location filename="../src/MainWindow.cpp" line="42610"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec/Polkit onarım operasyonlarına başvurmak için gereklidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42629"/>
+        <location filename="../src/MainWindow.cpp" line="42630"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Çalışan disk ve kök bileşeni çözülmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42636"/>
+        <location filename="../src/MainWindow.cpp" line="42637"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Seçilmiş host kimliği artık korumalı koşu sistemi olarak işaretlenmemektedir. Yeniden denemeden önce yeni cihazlar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42646"/>
+        <location filename="../src/MainWindow.cpp" line="42647"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit host bakımına başvurmak için gereklidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42651"/>
+        <location filename="../src/MainWindow.cpp" line="42652"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Kapalı host açık koruma için hazırdır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42659"/>
+        <location filename="../src/MainWindow.cpp" line="42660"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>İlk önce korumalı koşu oyun kartında Host Bakım seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42669"/>
+        <location filename="../src/MainWindow.cpp" line="42670"/>
         <source>Confirm changes to the running host</source>
         <translation>Çalışan hostne değişiklikleri onaylayın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42670"/>
+        <location filename="../src/MainWindow.cpp" line="42671"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -17595,12 +17600,12 @@ Takip edilen değişiklikler aktif sistemde yerli olarak çalışacak:
 Seçilmiş diskin geri döndüğünü bağımsız olarak tekrar kontrol eder /, /boot ve /boot/efi ve aynı paketi uygular, haritaper, EFI /NVRAM ve GRUB koruma önlemleri onarım hedefleri için kullanılır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42678"/>
+        <location filename="../src/MainWindow.cpp" line="42679"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Seçilen onarım sistemine değişiklikleri onaylayın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42679"/>
+        <location filename="../src/MainWindow.cpp" line="42680"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -17617,178 +17622,178 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
 Çalışan host bağımsız olarak yeniden kontrol edilir ve ayrıcalıklı yardımcı tarafından reddedilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42676"/>
-        <location filename="../src/MainWindow.cpp" line="42685"/>
+        <location filename="../src/MainWindow.cpp" line="42677"/>
+        <location filename="../src/MainWindow.cpp" line="42686"/>
         <source>Run Repair</source>
         <translation>Onarımı Çalıştır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42703"/>
+        <location filename="../src/MainWindow.cpp" line="42704"/>
         <source>Repair unavailable</source>
         <translation>Onarımlar Yok Edilemez</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43116"/>
+        <location filename="../src/MainWindow.cpp" line="43117"/>
         <source>%1 failed</source>
         <translation>%1 başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43116"/>
+        <location filename="../src/MainWindow.cpp" line="43117"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>onarım eylemi başarısız oldu. Başarısız aşama ve onun nedeni için Logs&apos;te yakalanan yardımcı çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43236"/>
+        <location filename="../src/MainWindow.cpp" line="43237"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>Bir dosya sistemi kontrol ve onarım zaten çalışıyor. Başka bir onarım başlamadan önce bitirmek için bekleyin; bu istek kuyruklanmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43240"/>
+        <location filename="../src/MainWindow.cpp" line="43241"/>
         <source>File system repair in progress</source>
         <translation>Dosya sistemi ilerlemede onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43258"/>
-        <location filename="../src/MainWindow.cpp" line="43624"/>
+        <location filename="../src/MainWindow.cpp" line="43259"/>
+        <location filename="../src/MainWindow.cpp" line="43625"/>
         <source>Repair diagnostics required</source>
         <translation>Gerekli teşhisler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="14362"/>
-        <location filename="../src/MainWindow.cpp" line="43262"/>
-        <location filename="../src/MainWindow.cpp" line="43415"/>
+        <location filename="../src/MainWindow.cpp" line="14363"/>
+        <location filename="../src/MainWindow.cpp" line="43263"/>
+        <location filename="../src/MainWindow.cpp" line="43416"/>
         <source>Repair tool unavailable</source>
         <translation>Onarım aracı mevcut değil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="9160"/>
+        <location filename="../src/MainWindow.cpp" line="9161"/>
         <source>Device: %1 · File system: %2 · Mount: %3 · Check tool: %4</source>
         <translation>Cihaz: %1 · Dosya sistemi: %2 · Mount: %3 · Check aracı: %4</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10216"/>
-        <location filename="../src/MainWindow.cpp" line="16180"/>
+        <location filename="../src/MainWindow.cpp" line="10217"/>
+        <location filename="../src/MainWindow.cpp" line="16181"/>
         <source>Host Maintenance — run guarded repair stages against the running system.</source>
         <translation>Host Bakım - koşu sistemine karşı koruma aşamalarını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10243"/>
+        <location filename="../src/MainWindow.cpp" line="10244"/>
         <source>Click a column header to sort by it; click again to reverse the order.</source>
         <translation>Bu arada bir sütun başlığına tıklayın; siparişi tersine çevirmek için tekrar tıklayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10334"/>
+        <location filename="../src/MainWindow.cpp" line="10335"/>
         <source>Establish the privileged helper session for the current scope now.</source>
         <translation>Mevcut kapsamı için ayrıcalıklı yardım oturumu oluşturun.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="10637"/>
-        <location filename="../src/MainWindow.cpp" line="29229"/>
+        <location filename="../src/MainWindow.cpp" line="10638"/>
+        <location filename="../src/MainWindow.cpp" line="29230"/>
         <source>Run the selected read-only diagnostic for the current scope.</source>
         <translation>Mevcut kapsamı için seçilmiş okuma-sadece tanıyı çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="11715"/>
+        <location filename="../src/MainWindow.cpp" line="11716"/>
         <source>This entry is the current GRUB legacy default.</source>
         <translation>Bu giriş mevcut GRUB mirası varsayılandır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="12977"/>
+        <location filename="../src/MainWindow.cpp" line="12978"/>
         <source>No boot menu configuration was found on this drive. The system may have no GRUB, extlinux/syslinux or GRUB legacy boot menu, or its configuration lives elsewhere.</source>
         <translation>Bu sürücüde boot menu konfigürasyonu bulunamadı. Sistem GRUB, extlinux/syslinux veya GRUB mirası boot menüsüne sahip olmayabilir veya yapılandırma başka yerlerde yaşar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16007"/>
+        <location filename="../src/MainWindow.cpp" line="16008"/>
         <source>Inspect this partition/volume. %1</source>
         <translation>Inspect this partition/volume. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16012"/>
+        <location filename="../src/MainWindow.cpp" line="16013"/>
         <source>Select this physical drive as the repair target. %1</source>
         <translation>Bu fiziksel sürüşü onarım hedefi olarak seçin. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16325"/>
+        <location filename="../src/MainWindow.cpp" line="16326"/>
         <source>Exit Host Maintenance — return to ordinary repair-target mode.</source>
         <translation>Çıkış Host Bakım - sıradan onarım-hedefleme modunda geri dön.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16673"/>
+        <location filename="../src/MainWindow.cpp" line="16674"/>
         <source>Unlock %1 via cryptsetup through the privileged helper; the passphrase is never logged.</source>
         <translation>Unlock %1 ayrıcalıklı yardımcı aracılığıyla şifrelenir; geçiş asla giriş değildir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="16676"/>
+        <location filename="../src/MainWindow.cpp" line="16677"/>
         <source>An unlocked Linux filesystem is already visible; Boot Bitch reuses the existing mapper.</source>
         <translation>Açıklanmış bir Linux dosya sistemi zaten görünür; Boot Bitch mevcut haritayı yeniden kullanır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20492"/>
+        <location filename="../src/MainWindow.cpp" line="20493"/>
         <source>Running host selected for guarded maintenance: %1 · Root component: %2</source>
         <translation>Korumalı bakım için host seçildi: %1 · Kök bileşeni: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20499"/>
+        <location filename="../src/MainWindow.cpp" line="20500"/>
         <source> · Automatically detected system component: %1</source>
         <translation>· Otomatik olarak tespit edilen sistem bileşeni: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20521"/>
+        <location filename="../src/MainWindow.cpp" line="20522"/>
         <source>Running host selected for the Host Shell: %1 · Root component: %2</source>
         <translation>Host Shell için host olmak: %1 · Kök bileşeni: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20549"/>
+        <location filename="../src/MainWindow.cpp" line="20550"/>
         <source>Row selection is inspection only; press Select Target to commit a repair drive.</source>
         <translation>Row seçimi sadece denetim altındadır; basın bir onarım sürüşü yapmak için hedef seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="20550"/>
+        <location filename="../src/MainWindow.cpp" line="20551"/>
         <source>Committed repair target: Repair, Diagnostics, Snapshots and File Copy target this drive until Select Target picks another. %1</source>
         <translation>Seçilmiş onarım hedefi: Onarım, Teşhis, Snapshots ve Dosya Kopyası, Hedefi Seçene kadar bu sürücüyü hedefletir. %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="29350"/>
+        <location filename="../src/MainWindow.cpp" line="29351"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
         <translation>Cached %1 sonucu; Taze veriler için Re-run kullanın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33368"/>
+        <location filename="../src/MainWindow.cpp" line="33369"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and cached evidence for this scope was invalidated. Run the diagnostics again before any repair.</source>
         <translation>Kullanıcı tarafından iptal edilen tanı; kısmi sonuç bu kapsamın iptal edilmesi ve önbellek kanıtları geçersiz oldu. Herhangi bir onarımdan önce tekrar teşhisleri çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33372"/>
+        <location filename="../src/MainWindow.cpp" line="33373"/>
         <source>Diagnostic cancelled by the user; the partial result was discarded and this diagnostic&apos;s cached section was invalidated. Run it again before any repair.</source>
         <translation>Kullanıcı tarafından iptal edilen tanı; kısmi sonuç bozuldu ve bu tanının önbellek bölümü geçersiz oldu. Onu herhangi bir onarımdan önce tekrar çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41363"/>
+        <location filename="../src/MainWindow.cpp" line="41364"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Paket işlemi ilk olarak, denetim önerilen ortadan kaldırmaları, sonra güvenli bir yükseltme uygulayın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41366"/>
+        <location filename="../src/MainWindow.cpp" line="41367"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu bir apt modu (yükleme veya tam sınıflama) simülasyon geri bildiriminden seçer.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41369"/>
+        <location filename="../src/MainWindow.cpp" line="41370"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>tespit edilen apk geriend kendi koruma yükseltme işlemini de yürütüyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41373"/>
+        <location filename="../src/MainWindow.cpp" line="41374"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch, sandboxed indir preflight&apos;tan sonra tam bir pacman işlemi yürütüyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41376"/>
+        <location filename="../src/MainWindow.cpp" line="41377"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alp, simülasyondan sonra bir apk yükseltme işlemi yürütüyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41379"/>
+        <location filename="../src/MainWindow.cpp" line="41380"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora, bir kaldırma ve aşağılamasız, imzalı simülasyondan sonra bir dnf yükseltme işlemi yürütüyor.</translation>
     </message>
@@ -17801,13 +17806,13 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
         <translation type="vanished">Tespit edilen geri dönüş GDM3; konfigürasyonu / etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41413"/>
-        <location filename="../src/MainWindow.cpp" line="41493"/>
+        <location filename="../src/MainWindow.cpp" line="41414"/>
+        <location filename="../src/MainWindow.cpp" line="41494"/>
         <source>The detected backend is %1.</source>
         <translation>Tespit edilen arka uç %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41467"/>
+        <location filename="../src/MainWindow.cpp" line="41468"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>tespit edilen dracut her biri kernel&apos;i /boot vmlinuz ve initramfs görüntüsü ile bir deneme inşa etmeyi haklı çıkarır ve her görüntüyü geri döndürür, böylece başarısız bir doğrulama geri döndürür.</translation>
     </message>
@@ -17836,236 +17841,236 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
         <translation type="vanished">Fedora BIOS&apos;da bu haritayı / şifretabını hedef alıyor, dracut initramfs görüntülerini yeniden inşa ediyor ve GRUB2 yapılandırmasını yeniden şekillendiriyor (yalnızca; muhafızlı bootloader yeniden yükleme GRUB aşamasında kalıyor).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42410"/>
+        <location filename="../src/MainWindow.cpp" line="42411"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Henüz önbellek kapasite kanıtı yok; kurtarılan seçiminiz devam ediyor ve tanılardan sonra yeniden kontrol ediliyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43267"/>
+        <location filename="../src/MainWindow.cpp" line="43268"/>
         <source>Validate running host</source>
         <translation>Validate running host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43272"/>
+        <location filename="../src/MainWindow.cpp" line="43273"/>
         <source>Validate repair target</source>
         <translation>Geçerli onarım hedefi</translation>
-    </message>
-    <message>
-        <location filename="../src/MainWindow.cpp" line="43286"/>
-        <location filename="../src/MainWindow.cpp" line="43631"/>
-        <location filename="../src/MainWindow.cpp" line="44077"/>
-        <source>running host</source>
-        <translation>Koşu host</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="43287"/>
         <location filename="../src/MainWindow.cpp" line="43632"/>
         <location filename="../src/MainWindow.cpp" line="44078"/>
+        <source>running host</source>
+        <translation>Koşu host</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="43288"/>
+        <location filename="../src/MainWindow.cpp" line="43633"/>
+        <location filename="../src/MainWindow.cpp" line="44079"/>
         <source>selected repair system</source>
         <translation>Seçilmiş onarım sistemi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43291"/>
+        <location filename="../src/MainWindow.cpp" line="43292"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>%1&apos;teki komple kesme paketi yapılandırması dpkg ile -configure -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43295"/>
+        <location filename="../src/MainWindow.cpp" line="43296"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Tamir kırık APT paketi %1&apos;e bağımlıdır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43299"/>
+        <location filename="../src/MainWindow.cpp" line="43300"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>%1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43303"/>
+        <location filename="../src/MainWindow.cpp" line="43304"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Mounttıma özgü işlem preflight&apos;ı çalıştırın, sonra %1 için güvenli bir yükseltme seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43325"/>
+        <location filename="../src/MainWindow.cpp" line="43326"/>
         <source>Rebuild initramfs</source>
         <translation>Yeniden inşa initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43327"/>
+        <location filename="../src/MainWindow.cpp" line="43328"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Deneme-build ve sonra %1 için tüm initramfs görüntüleri yeniden inşa edin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43329"/>
+        <location filename="../src/MainWindow.cpp" line="43330"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43333"/>
-        <location filename="../src/MainWindow.cpp" line="43357"/>
+        <location filename="../src/MainWindow.cpp" line="43334"/>
+        <location filename="../src/MainWindow.cpp" line="43358"/>
         <source>detected bootloader</source>
         <translation>tespit edilen bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43335"/>
+        <location filename="../src/MainWindow.cpp" line="43336"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>%1 %2 önyükleme yolunu muhafız veya satıcı inşaatçı aracılığıyla tamir edin, diğer her önyükleme girişinin korunması</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43336"/>
+        <location filename="../src/MainWindow.cpp" line="43337"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Korumalı installer sadece dosyaları yazarken doğrulanmış bir varsayılan giriş geri yükleme sadece dosyaları yazdı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4959"/>
-        <location filename="../src/MainWindow.cpp" line="43338"/>
+        <location filename="../src/MainWindow.cpp" line="4960"/>
+        <location filename="../src/MainWindow.cpp" line="43339"/>
         <source>Regenerate GRUB configuration</source>
         <translation>GRUB konfigürasyonu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33305"/>
-        <location filename="../src/MainWindow.cpp" line="33313"/>
+        <location filename="../src/MainWindow.cpp" line="33306"/>
+        <location filename="../src/MainWindow.cpp" line="33314"/>
         <source>Running %1 diagnostic: %2</source>
         <translation>%1 tanısı: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33821"/>
+        <location filename="../src/MainWindow.cpp" line="33822"/>
         <source>Regenerating Host diagnostics automatically</source>
         <translation>Host tanılarını otomatik olarak yeniden tanımlamak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33822"/>
+        <location filename="../src/MainWindow.cpp" line="33823"/>
         <source>Regenerating Target diagnostics automatically</source>
         <translation>Hedef tanılarını otomatik olarak yeniden tanımlamak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33824"/>
+        <location filename="../src/MainWindow.cpp" line="33825"/>
         <source>Running all Host diagnostics</source>
         <translation>Tüm Host tanılarını Koşuyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33825"/>
+        <location filename="../src/MainWindow.cpp" line="33826"/>
         <source>Running all Target diagnostics</source>
         <translation>Tüm Hedef tanılarını Koşuyor</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32936"/>
-        <location filename="../src/MainWindow.cpp" line="34401"/>
+        <location filename="../src/MainWindow.cpp" line="32937"/>
+        <location filename="../src/MainWindow.cpp" line="34402"/>
         <source>Regenerating Host diagnostics</source>
         <translation>Regeneating Host tanıları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="28119"/>
+        <location filename="../src/MainWindow.cpp" line="28120"/>
         <source>No</source>
         <translation>Hayır</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="32935"/>
-        <location filename="../src/MainWindow.cpp" line="34402"/>
+        <location filename="../src/MainWindow.cpp" line="32936"/>
+        <location filename="../src/MainWindow.cpp" line="34403"/>
         <source>Regenerating Target diagnostics</source>
         <translation>Hedef tanılarını Yeniden Üretmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="33600"/>
+        <location filename="../src/MainWindow.cpp" line="33601"/>
         <source>Write</source>
         <translation>Yaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34128"/>
+        <location filename="../src/MainWindow.cpp" line="34129"/>
         <source>automatic diagnostics regeneration enabled</source>
         <translation>Otomatik tanı Yenilenme etkinleştirildi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34131"/>
+        <location filename="../src/MainWindow.cpp" line="34132"/>
         <source>running-host maintenance deselected</source>
         <translation>running-host bakım des seçilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34134"/>
+        <location filename="../src/MainWindow.cpp" line="34135"/>
         <source>running-host maintenance selected</source>
         <translation>run-host bakım seçilmiş</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34137"/>
+        <location filename="../src/MainWindow.cpp" line="34138"/>
         <source>running-host default boot entry changed</source>
         <translation>çalışan ana makinenin varsayılan önyükleme girdisi değişti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34140"/>
+        <location filename="../src/MainWindow.cpp" line="34141"/>
         <source>repair target selection changed</source>
         <translation>onarım hedef seçimi değişti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34143"/>
+        <location filename="../src/MainWindow.cpp" line="34144"/>
         <source>diagnostic cancelled by the user</source>
         <translation>Kullanıcı tarafından iptal edilen tanı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34146"/>
+        <location filename="../src/MainWindow.cpp" line="34147"/>
         <source>snapshot rollback completed</source>
         <translation>snapshot rollback tamamlandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34149"/>
+        <location filename="../src/MainWindow.cpp" line="34150"/>
         <source>snapshot rollback failed</source>
         <translation>snapshot rollback başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34152"/>
+        <location filename="../src/MainWindow.cpp" line="34153"/>
         <source>target diagnostic identity changed</source>
         <translation>Hedef tanı kimliği değişti</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34155"/>
+        <location filename="../src/MainWindow.cpp" line="34156"/>
         <source>target configuration edited</source>
         <translation>Hedef konfigürasyonu düzenleyici</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34158"/>
+        <location filename="../src/MainWindow.cpp" line="34159"/>
         <source>administrator authorization became active</source>
         <translation>yönetici izni aktif hale geldi</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34161"/>
+        <location filename="../src/MainWindow.cpp" line="34162"/>
         <source>Full Repair plan completed</source>
         <translation>Full Tamir planı tamamlandı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="34164"/>
+        <location filename="../src/MainWindow.cpp" line="34165"/>
         <source>a package install that made no package changes (capability evidence re-probe)</source>
         <translation>Paket değişiklikleri yapan bir paket yükleme (kapability kanıt re-probe)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35697"/>
+        <location filename="../src/MainWindow.cpp" line="35698"/>
         <source>ERROR: cannot read the session log %1</source>
         <translation>ERROR: Oturum log %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35797"/>
+        <location filename="../src/MainWindow.cpp" line="35798"/>
         <source>The selected log entry is not a valid session log; the note was not written.</source>
         <translation>Seçilen giriş geçerli bir oturum açma değildir; not yazılmamıştı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35822"/>
+        <location filename="../src/MainWindow.cpp" line="35823"/>
         <source>This note will be appended to the selected session log %1.</source>
         <translation>Bu not, seçilmiş oturum log %1&apos;e uygulanabilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35831"/>
+        <location filename="../src/MainWindow.cpp" line="35832"/>
         <source>Enter the note text</source>
         <translation>Not text girin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35872"/>
+        <location filename="../src/MainWindow.cpp" line="35873"/>
         <source>The selected session log %1 is not writable; the note was not added.</source>
         <translation>Seçilen oturum log %1 tarif edilemez değildir; not eklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35882"/>
+        <location filename="../src/MainWindow.cpp" line="35883"/>
         <source>NOTE appended to prior session log %1: %2</source>
         <translation>Önceki oturum açma %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="35975"/>
+        <location filename="../src/MainWindow.cpp" line="35976"/>
         <source>Unable to delete %1.
 
 %2</source>
@@ -18074,22 +18079,22 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
 %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="36065"/>
+        <location filename="../src/MainWindow.cpp" line="36066"/>
         <source>Session log retention</source>
         <translation>Oturum açma Saati</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38797"/>
+        <location filename="../src/MainWindow.cpp" line="38798"/>
         <source>No Full Repair stages selected — use Configure Plan or Settings.</source>
         <translation>Seçilen Tam Onarım aşamaları yok - Configure Plan veya Ayarları kullanın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="38852"/>
+        <location filename="../src/MainWindow.cpp" line="38853"/>
         <source>No repair stages are selected. Use Configure Plan to choose the stages Full Repair will run.</source>
         <translation>Hiçbir onarım aşaması seçilir. Tam onarım aşamaları seçmek için Configure Plan kullanın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39135"/>
+        <location filename="../src/MainWindow.cpp" line="39136"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
         <translation>Repository son çekirdek: %1 (en yeni oluşturulan en yeniden daha yeni; %2).</translation>
     </message>
@@ -18098,12 +18103,12 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
         <translation type="vanished">openrc&apos;de üst düzey bağlantı restore edilmiştir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41447"/>
+        <location filename="../src/MainWindow.cpp" line="41448"/>
         <source>Repair input devices</source>
         <translation>Hasar cihazları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41459"/>
+        <location filename="../src/MainWindow.cpp" line="41460"/>
         <source>Repair network</source>
         <translation>Tamir ağı</translation>
     </message>
@@ -18112,53 +18117,53 @@ Aşağıdaki hedef sistem değişiklikleri çalışacak:
         <translation type="vanished">Başarısız bir yükleme ESP yedeklemesini geri yükler; kodlanmış girişler dağıtım /vendor etiketini tutar ve modelini tutar ve diğer disklerdeki ilgili girişler asla kaldırılamaz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41503"/>
+        <location filename="../src/MainWindow.cpp" line="41504"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Çalışan host veya seçilmiş onarım sistemi GRUB2 konfigürasyonu (grub2-mk yapılandırı - hayır-grubenv-update, /boot/grub2/grub.cfg with the BLS entries protected) after the required security preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. Okunma sadece boot-code probe, MBR veya BIOS boot partition bölümünün kırık olduğunu bulduğunda, aynı aşama bir bekçi/köyükleme gerçekleştiriyor - hedef=i386-PC boot-code reinstall with backup and rollback; It never write Software NVRAM or reinstalls EFI loader files - EFI loader&apos;in kendisi onarıma ihtiyaç duyduğunda.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41574"/>
+        <location filename="../src/MainWindow.cpp" line="41575"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Oluşturulan çekirdek envanterini gözden geçirin ve bir beton çekirdek onarım eylemi seçin: en eski / süperleri kaldırılmış veya en yeni çekirdeği ortadan kaldırır, yetimli başlıkları/komponentler / geliştirme desteği, eksik başlıkları yüklemek, eksik bir çekirdek yüklemek veya repository-latest çekirdeği kurmak. Hiçbir şey bir eylem seçmek ve onaylayana kadar kaldırılamaz veya değiştirilemez. Koşu çekirdeği her zaman korunuyor ve kalan çekirdekler initramfs görüntüleri ve bootloader konfigürasyonu bir geri yüklemeden sonra yeniden üretilir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41716"/>
+        <location filename="../src/MainWindow.cpp" line="41717"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Kanıtlardan bir GPU sürücü onarım eylemi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41718"/>
+        <location filename="../src/MainWindow.cpp" line="41719"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Kanıtlardan bir giriş cihazı onarım eylemi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41720"/>
+        <location filename="../src/MainWindow.cpp" line="41721"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Kanıtlardan bir ağ onarım eylemi seçin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42776"/>
+        <location filename="../src/MainWindow.cpp" line="42777"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>ayrıcalıklı eylemlere başlayın: %1 %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42806"/>
+        <location filename="../src/MainWindow.cpp" line="42807"/>
         <source>Running Host repair: %1…</source>
         <translation>Host onarımı: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42807"/>
+        <location filename="../src/MainWindow.cpp" line="42808"/>
         <source>Running Target repair: %1…</source>
         <translation>Hedef onarımı: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18512"/>
+        <location filename="../src/MainWindow.cpp" line="18513"/>
         <source>a stage reported a change before the stop; its changes may already be applied</source>
         <translation>Durmadan önce bir aşama rapor edildi; değişiklikleri zaten uygulanabilir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="18513"/>
-        <location filename="../src/MainWindow.cpp" line="18520"/>
+        <location filename="../src/MainWindow.cpp" line="18514"/>
+        <location filename="../src/MainWindow.cpp" line="18521"/>
         <source>no changes were made</source>
         <translation>Hiçbir değişiklik yapılmadı</translation>
     </message>
@@ -18171,95 +18176,95 @@ The previous root was retained as a timestamped rollback undo point and the boot
 Önceki kök, zamansız bir geri dönüş noktası olarak muhafaza edildi ve bot uzlaşmaya geçti. Desteklenen kök, bir sonraki botların onarımı sırasında etki alır - normalde hazır olduğunda hedefi yeniden başlatır ( kurtarma hostunu asla yeniden başlatmaz).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24593"/>
-        <location filename="../src/MainWindow.cpp" line="24598"/>
-        <location filename="../src/MainWindow.cpp" line="24644"/>
+        <location filename="../src/MainWindow.cpp" line="24594"/>
+        <location filename="../src/MainWindow.cpp" line="24599"/>
+        <location filename="../src/MainWindow.cpp" line="24645"/>
         <source>Snapshot deletion unavailable</source>
         <translation>Snapshot deletion kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24645"/>
+        <location filename="../src/MainWindow.cpp" line="24646"/>
         <source>Select one or more snapshots first; rollback undo points cannot be deleted.</source>
         <translation>İlk önce bir veya daha fazla anlık seçin; geri dönüşümlü puanlar silinemez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24672"/>
+        <location filename="../src/MainWindow.cpp" line="24673"/>
         <source>Deleting running-host snapshots</source>
         <translation>koşu-host snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24675"/>
+        <location filename="../src/MainWindow.cpp" line="24676"/>
         <source>Deleting snapshots</source>
         <translation>Görüntüleri Deleting snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24689"/>
+        <location filename="../src/MainWindow.cpp" line="24690"/>
         <source>Deleting %1 running-host Btrfs snapshot(s): %2.</source>
         <translation>%1 koşu-host btrfs snapshot (s): %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24694"/>
+        <location filename="../src/MainWindow.cpp" line="24695"/>
         <source>Deleting %1 Btrfs snapshot(s) for the repair target: %2.</source>
         <translation>%1 btrfs anlık (s) onarım hedefi için: %2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24700"/>
+        <location filename="../src/MainWindow.cpp" line="24701"/>
         <source>Delete running-host Btrfs snapshots</source>
         <translation>Delete running-host btrfs snapshots</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24703"/>
+        <location filename="../src/MainWindow.cpp" line="24704"/>
         <source>Delete Btrfs snapshots</source>
         <translation>Delete btrfs anlık görüntüler</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24788"/>
+        <location filename="../src/MainWindow.cpp" line="24789"/>
         <source>%1 (%2)</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24792"/>
+        <location filename="../src/MainWindow.cpp" line="24793"/>
         <source>Deleted: %1 · Already gone: %2 · Failed: %3</source>
         <translation>Deleted: %1 · Zaten gitti: %2 · Başarısız: %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24820"/>
+        <location filename="../src/MainWindow.cpp" line="24821"/>
         <source>The snapshot deletion completed (%1); the snapshot inventory is reloaded in the background.</source>
         <translation>snapshot deletion tamamlandı (%1); anlık envanter arka planda yeniden yükleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24849"/>
+        <location filename="../src/MainWindow.cpp" line="24850"/>
         <source>The snapshot deletion was declined at the confirmation prompt; nothing was changed.</source>
         <translation>snapshot deletion, onay anında azaldı; hiçbir şey değişmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24859"/>
-        <location filename="../src/MainWindow.cpp" line="24946"/>
+        <location filename="../src/MainWindow.cpp" line="24860"/>
+        <location filename="../src/MainWindow.cpp" line="24947"/>
         <source>Failed: %1</source>
         <translation>Başarısız: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24882"/>
+        <location filename="../src/MainWindow.cpp" line="24883"/>
         <source>The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.</source>
         <translation>Fotoğraf kısmen tamamlandı: %1. Snapshots detaylarındaki per-id sonuçları pane ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24884"/>
+        <location filename="../src/MainWindow.cpp" line="24885"/>
         <source>Snapshot deletion partially completed: %1</source>
         <translation>Snapshot deletion kısmen tamamlandı: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24961"/>
+        <location filename="../src/MainWindow.cpp" line="24962"/>
         <source>The snapshot deletion failed.</source>
         <translation>snapshot deletion başarısız oldu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="24963"/>
+        <location filename="../src/MainWindow.cpp" line="24964"/>
         <source>Snapshot deletion failed</source>
         <translation>Snapshot deletion başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25696"/>
+        <location filename="../src/MainWindow.cpp" line="25697"/>
         <source>Staged rollback already reversed — the running root is the Btrfs default root again, so nothing is pending. Cancel clears this stale reminder.</source>
         <translation>Hazırlanan rollback zaten tersine döndü - koşu kökü tekrar btrfs varsayılan köküdür, bu yüzden hiçbir şey beklemez. Bu durgun hatırlatmayı iptal edin.</translation>
     </message>
@@ -18268,28 +18273,28 @@ The previous root was retained as a timestamped rollback undo point and the boot
         <translation type="vanished">Home anlık görüntüsü geri alma hazırlandı — geri alınan /home anlık görüntüsü bir sonraki yeniden başlatmada etkili olur (önceki /home alt hacmi bir geri alma noktası olarak korunur).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25987"/>
+        <location filename="../src/MainWindow.cpp" line="25988"/>
         <source>Home snapshot rollback staged — the repair target will start home snapshot %1 as /home at its next boot (the previous /home subvolume is kept as an undo point).</source>
         <translation>Home anlık görüntüsü geri alma hazırlandı — onarım hedefi bir sonraki açılışında Home anlık görüntüsü %1&apos;i /home olarak başlatır (önceki /home alt hacmi bir geri alma noktası olarak korunur).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26371"/>
+        <location filename="../src/MainWindow.cpp" line="26372"/>
         <source>The staged running-host rollback was already un-staged: the running root is the Btrfs default root again. Nothing was changed and the stale reboot reminder was cleared.</source>
         <translation>Hazırlanan koşu-host rollback zaten iptal edilmişti: koşu kökü yine btrfs varsayılan kök. Hiçbir şey değiştirilmedi ve merdiven yeniden başlatma hatırlatması temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26373"/>
+        <location filename="../src/MainWindow.cpp" line="26374"/>
         <source>Staged running-host rollback was already un-staged; the stale reboot reminder was cleared.</source>
         <translation>Hazırlanan koşu-host rollback zaten hazırlıksizdi; merdiven yeniden başlatma hatırlatması temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26374"/>
-        <location filename="../src/MainWindow.cpp" line="26582"/>
+        <location filename="../src/MainWindow.cpp" line="26375"/>
+        <location filename="../src/MainWindow.cpp" line="26583"/>
         <source>Staged rollback already un-staged</source>
         <translation>Hazırlanan rollback zaten hazırlıksiz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26375"/>
+        <location filename="../src/MainWindow.cpp" line="26376"/>
         <source>The staged running-host rollback was already reversed — the running root is the Btrfs default root again.
 
 Nothing was pending and nothing was changed. The stale reboot reminder and its banner were cleared.</source>
@@ -18298,12 +18303,12 @@ Nothing was pending and nothing was changed. The stale reboot reminder and its b
 Hiçbir şey beklemedi ve hiçbir şey değişmedi. Garle yeniden hatırlatma ve bayrağı temizlendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26401"/>
+        <location filename="../src/MainWindow.cpp" line="26402"/>
         <source>The helper found no resolvable staged running-host rollback; the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
         <translation>Kiracı, yönetilemez bir hazırlık bulamadı; durgun yeniden hatırlatma ve bayrağı temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="26404"/>
+        <location filename="../src/MainWindow.cpp" line="26405"/>
         <source>The privileged helper found no staged running-host rollback to cancel.
 
 Nothing was changed, and the stale reboot reminder and its banner were cleared. Review the Snapshots output and Logs.</source>
@@ -18312,13 +18317,13 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
 Hiçbir şey değişmedi ve durgun yeniden hatırlatma ve bayrağı temizlendi. Snapshots çıktısını gözden geçirin ve Logs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39130"/>
-        <location filename="../src/MainWindow.cpp" line="39294"/>
+        <location filename="../src/MainWindow.cpp" line="39131"/>
+        <location filename="../src/MainWindow.cpp" line="39295"/>
         <source>Kernel build compiler: %1.</source>
         <translation>Çekirdek derleme derleyicisi: %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39172"/>
+        <location filename="../src/MainWindow.cpp" line="39173"/>
         <source>%1 (headers not installable: %2)</source>
         <translation>%1 (belirli olmayanlar: %2)</translation>
     </message>
@@ -18331,12 +18336,12 @@ Hiçbir şey değişmedi ve durgun yeniden hatırlatma ve bayrağı temizlendi. 
         <translation type="vanished">openrc ile yürüyüş, yöneticinin varsayılan run level symlink&apos;i başlatmadan geri yükleyin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41550"/>
+        <location filename="../src/MainWindow.cpp" line="41551"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Test edilen initramfs görüntüyü yeniden inşa etmek için boot-bitch Num Lock modülü ekleyin ve initrd görüntüyü yeniden inşa edin (s), bu yüzden Num Lock en erken çizme noktasından geliyor: sürücü şifresi hızlı (bir yerde), sonra grafik giriş ve konsol giriş durumu miras alıyor. Değişim bir sonraki çizmede etkisi alır; masaüstün kendi Num Lock ayarı asla değişmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41553"/>
+        <location filename="../src/MainWindow.cpp" line="41554"/>
         <source>Enable Num Lock</source>
         <translation>Num Lock&apos;u Etkinleştir</translation>
     </message>
@@ -18345,310 +18350,310 @@ Hiçbir şey değişmedi ve durgun yeniden hatırlatma ve bayrağı temizlendi. 
         <translation type="vanished">Eksik ana dizinlerin onarımını ekrandaki adli kanıtlarla yürütün: ana dizini eksik olan her hesap, doğru sahiplikle iskelet şablonundan yeniden oluşturulur veya kanıtlanmış bir yedekleme kaynağından (/home anlık görüntüsü veya geri alma noktası) varsa geri yüklenir. Kesin değişikliği onaylayana kadar hiçbir şey oluşturulmaz veya kopyalanmaz; neden olarak kanıtlanan bir Boot Bitch geri alması, kör bir yeniden oluşturma yerine /home geri almasına yönlendirir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42876"/>
+        <location filename="../src/MainWindow.cpp" line="42877"/>
         <source>Repair output</source>
         <translation>Tamir Çıktısı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43133"/>
+        <location filename="../src/MainWindow.cpp" line="43134"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Dosya Kopyaı tanınamaz dosya sistemi değişikliği yapmadı; önbellekli tanı kullanılabilir kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43238"/>
+        <location filename="../src/MainWindow.cpp" line="43239"/>
         <source>%1 refused: %2</source>
         <translation>%1 reddetti: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43307"/>
+        <location filename="../src/MainWindow.cpp" line="43308"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Test edilen %2 inşa sistemini kullanarak %1&apos;teki kutu çekirdek modüllerini yeniden inşa edin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43340"/>
+        <location filename="../src/MainWindow.cpp" line="43341"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Deneme-jenere ve sonra %1 GRUB konfigürasyonunu yeniden üretin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43344"/>
+        <location filename="../src/MainWindow.cpp" line="43345"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>%1 extlinux bootloader konfigürasyonunu bir giriş izni ile yeniden tanımlamak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43346"/>
+        <location filename="../src/MainWindow.cpp" line="43347"/>
         <source>Reconcile boot stack</source>
         <translation>Reconcile boot stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43359"/>
+        <location filename="../src/MainWindow.cpp" line="43360"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>%1&apos;e karşı geçerli harita / şifretab</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43360"/>
+        <location filename="../src/MainWindow.cpp" line="43361"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Kombinasyon ve initramfs&apos;i kurmak için yeniden inşa etmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43361"/>
+        <location filename="../src/MainWindow.cpp" line="43362"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Tespit edilen %1 boot yolunu tamir edin, sadece tekrar varsayılan destinasyonları kaldırın</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43362"/>
+        <location filename="../src/MainWindow.cpp" line="43363"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Tespit edilen bootloader konfigürasyonunu Yeniden Üretin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43364"/>
+        <location filename="../src/MainWindow.cpp" line="43365"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Bu %1 için zaten bootloader onarımını kullanın: Tekrarlanan bootloader yeniden atlayın ve GRUB Yenilenme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43411"/>
+        <location filename="../src/MainWindow.cpp" line="43412"/>
         <source>Enable Num Lock early boot</source>
         <translation>Enable Num Lock erken boot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43415"/>
+        <location filename="../src/MainWindow.cpp" line="43416"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Seçilmiş araç için onarım akışı kayıt edilmez.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43422"/>
+        <location filename="../src/MainWindow.cpp" line="43423"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>%1 için sadece tanı kanıtlarını kullanarak (%2 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43426"/>
-        <location filename="../src/MainWindow.cpp" line="43653"/>
+        <location filename="../src/MainWindow.cpp" line="43427"/>
+        <location filename="../src/MainWindow.cpp" line="43654"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Sadece tanılar tamamlandı; onarımı onaylamadan önce Logs&apos;teki tam kanıtları gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43476"/>
+        <location filename="../src/MainWindow.cpp" line="43477"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>GPU sürücüsü onarımı reddetti: İlk önce %1 tanısını çalıştırın (kayıtlı GPU kanıtları yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43478"/>
+        <location filename="../src/MainWindow.cpp" line="43479"/>
         <source>GPU driver repair unavailable</source>
         <translation>GPU sürücüsü onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43478"/>
+        <location filename="../src/MainWindow.cpp" line="43479"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>GPU sürücüsü onarımı başlamadan önce %1 teşhisini çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43507"/>
+        <location filename="../src/MainWindow.cpp" line="43508"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Giriş cihazı onarımı reddetti: İlk önce %1 tanısını çalıştırın (kok giriş kanıtı yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43509"/>
+        <location filename="../src/MainWindow.cpp" line="43510"/>
         <source>Input device repair unavailable</source>
         <translation>Giriş cihazı onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43509"/>
+        <location filename="../src/MainWindow.cpp" line="43510"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Giriş cihazı onarımı başlamadan önce %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43530"/>
+        <location filename="../src/MainWindow.cpp" line="43531"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Ağ onarımı reddetti: İlk önce %1 tanısını çalıştırın (kullanılan ağ kanıtı).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43532"/>
+        <location filename="../src/MainWindow.cpp" line="43533"/>
         <source>Network repair unavailable</source>
         <translation>Ağ onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43532"/>
+        <location filename="../src/MainWindow.cpp" line="43533"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Ağ onarımı başlamadan önce %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43557"/>
+        <location filename="../src/MainWindow.cpp" line="43558"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Grafiksel giriş onarımı reddetti: %1 teşhisini ilk önce çalıştırın (önlü ekran kanıtları yok).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43559"/>
+        <location filename="../src/MainWindow.cpp" line="43560"/>
         <source>Graphical login repair unavailable</source>
         <translation>Grafiksel giriş onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43559"/>
+        <location filename="../src/MainWindow.cpp" line="43560"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Grafiksel giriş onarımı başlamadan önce %1 tanısını çalıştırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43634"/>
+        <location filename="../src/MainWindow.cpp" line="43635"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Sadece dosya sistemini kontrol edin, sonra seçilen cihazları tamir edin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43636"/>
+        <location filename="../src/MainWindow.cpp" line="43637"/>
         <source>Repair broken APT dependencies</source>
         <translation>Tamir kırık APT bağımlılıkları</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43637"/>
+        <location filename="../src/MainWindow.cpp" line="43638"/>
         <source>Refresh APT package metadata</source>
         <translation>Yeni APT paketi metadata</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43638"/>
+        <location filename="../src/MainWindow.cpp" line="43639"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Simulate APT ilk olarak güvenli bir yükseltme / tam-upgrad /dist-upgrad işlemi seçin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43640"/>
+        <location filename="../src/MainWindow.cpp" line="43641"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Tespit edilen ekran yöneticisi ve grafiksel geri yükleme. Kriptoyu içeride başlatmadan önce hedef</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43641"/>
+        <location filename="../src/MainWindow.cpp" line="43642"/>
         <source>Rebuild all initramfs images</source>
         <translation>Tüm initramfs görüntüleri yeniden inşa etmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43642"/>
+        <location filename="../src/MainWindow.cpp" line="43643"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>%1 EFI / UKI boot yolunu doğruladı ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43643"/>
+        <location filename="../src/MainWindow.cpp" line="43644"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>%1 GRUB konfigürasyonunu Yeniden Üretin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43644"/>
+        <location filename="../src/MainWindow.cpp" line="43645"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>%1 extlinux konfigürasyonunu Yeniden Üretin</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43650"/>
+        <location filename="../src/MainWindow.cpp" line="43651"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Tam onarım için önbellek okuma-sadece tanı kanıtlarını kullanarak (%1 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43765"/>
+        <location filename="../src/MainWindow.cpp" line="43766"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Full Tamir planı çalışıyor. Sadece dosya sistemi ön aşamayı kontrol eder, sonra seçilmiş onarım aşamaları; her aşamanın çıktı akışları burada tam olarak geçerlidir.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44003"/>
+        <location filename="../src/MainWindow.cpp" line="44004"/>
         <source>File system check unavailable</source>
         <translation>Dosya sistemi kontrolü mevcut değildir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44018"/>
+        <location filename="../src/MainWindow.cpp" line="44019"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Sadece dosya sistemi kontrolü (Tam onarım öncesi) %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44020"/>
+        <location filename="../src/MainWindow.cpp" line="44021"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Elli okuma-sadece dosya sistemi check (standalone, %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44029"/>
+        <location filename="../src/MainWindow.cpp" line="44030"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Check File Systems (Tam Onarım öncesi)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44030"/>
+        <location filename="../src/MainWindow.cpp" line="44031"/>
         <source>Check File Systems (manual)</source>
         <translation>Check File Systems (manual)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44037"/>
+        <location filename="../src/MainWindow.cpp" line="44038"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>imtiyazlı yardımcı hiçbir dosya sistemi kontrol çıktı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44039"/>
+        <location filename="../src/MainWindow.cpp" line="44040"/>
         <source>File system check output
 %1</source>
         <translation>Dosya sistemi kontrol çıktı
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44044"/>
+        <location filename="../src/MainWindow.cpp" line="44045"/>
         <source>File system check failed</source>
         <translation>Dosya sistemi kontrolü başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44044"/>
+        <location filename="../src/MainWindow.cpp" line="44045"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Sadece dosya sistemi kontrolü başarısız oldu. Bu nedenle Logs&apos;te yakalanan yardımcı çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44060"/>
+        <location filename="../src/MainWindow.cpp" line="44061"/>
         <source>File system repair unavailable</source>
         <translation>Dosya sistemi onarımı kullanılamaz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44073"/>
+        <location filename="../src/MainWindow.cpp" line="44074"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Dosya sistemlerini kontrol etmek ve tamir etmek (Tam Onarım)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44074"/>
+        <location filename="../src/MainWindow.cpp" line="44075"/>
         <source>Checking and repairing file systems</source>
         <translation>Dosya sistemlerini kontrol etmek ve tamir etmek</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44124"/>
+        <location filename="../src/MainWindow.cpp" line="44125"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 monte edilmiş dosya sistemi (s) atıldı çünkü kontrol araçları çevrimdışı-sadece</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44128"/>
+        <location filename="../src/MainWindow.cpp" line="44129"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1 dosya sistemi (s) desteklenmez veya yüklü çek aracına sahip değildir</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44132"/>
+        <location filename="../src/MainWindow.cpp" line="44133"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>%1 kökünde dosya sistemi hataları tespit edilmedi, /boot, ESP veya /home filesystems. Hiçbir tamir yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44134"/>
+        <location filename="../src/MainWindow.cpp" line="44135"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>%1 kökünde tamir edilebilir dosya sistemi hataları tespit edilmedi, /boot, ESP veya / ev dosya sistemleri, ancak %2. Hiçbir tamir yapılmadı.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44166"/>
+        <location filename="../src/MainWindow.cpp" line="44167"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Sadece kontrol, %1 monte edilmiş dosya sistemi (s) üzerinde bu ortamda güvenli onarım modu olmayan sorunlar buldu. Filesystem&apos;yi geride bıraktı ve tekrar kontrol edin veya onu kullanmayan canlı bir sistemden tamir edin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44187"/>
+        <location filename="../src/MainWindow.cpp" line="44188"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Dosya sistemi onarımı herhangi bir onarımın yapılmadan önce iptal edildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44199"/>
+        <location filename="../src/MainWindow.cpp" line="44200"/>
         <source>Run %1 repair on %2</source>
         <translation>%1 %2 onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44220"/>
+        <location filename="../src/MainWindow.cpp" line="44221"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Tehlikeli Btrfs onarım</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44221"/>
+        <location filename="../src/MainWindow.cpp" line="44222"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs kontrolü - son sınıf bir araç</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44222"/>
+        <location filename="../src/MainWindow.cpp" line="44223"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -18659,89 +18664,89 @@ Run btrfs check -re blank on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44226"/>
+        <location filename="../src/MainWindow.cpp" line="44227"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Tehlikeli Btrfs onarımı</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44228"/>
+        <location filename="../src/MainWindow.cpp" line="44229"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs kontrolü - ekstra tehlike onayında iptal edildi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44263"/>
+        <location filename="../src/MainWindow.cpp" line="44264"/>
         <source>File system repair (%1)</source>
         <translation>Dosya sistemi onarım (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44264"/>
+        <location filename="../src/MainWindow.cpp" line="44265"/>
         <source>File system repair (%1, manual)</source>
         <translation>Dosya sistemi onarım (%1, manuel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44268"/>
+        <location filename="../src/MainWindow.cpp" line="44269"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>imtiyazlı yardımcı hiçbir onarım çıktısı geri dönmedi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44270"/>
+        <location filename="../src/MainWindow.cpp" line="44271"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Dosya sistemi %1 için onarım çıktı (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44305"/>
+        <location filename="../src/MainWindow.cpp" line="44306"/>
         <source>File system repair failed</source>
         <translation>Dosya sistemi onarımı başarısız oldu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44305"/>
+        <location filename="../src/MainWindow.cpp" line="44306"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Bir veya daha fazla dosya sistemi onarımı başarısız oldu. Başarısız cihaz ve onun nedeni için Logs&apos;te yakalanan yardımcı çıktıyı gözden geçirin.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44532"/>
+        <location filename="../src/MainWindow.cpp" line="44533"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Device columns auto-size. İyi genişliklere kaydırın.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4741"/>
+        <location filename="../src/MainWindow.cpp" line="4742"/>
         <source>Staged state: re-preserving the running %1 home as %2 and moving the earlier staged home aside (it stays on disk, no longer the recorded undo point).</source>
         <translation>Hazırlanan durum: çalışan %1 evini %2 olarak yeniden korumak ve önceki hazırlanan evi kenara taşımak (disk üzerinde kalır, artık kayıtlı geri alma noktası değildir).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4742"/>
+        <location filename="../src/MainWindow.cpp" line="4743"/>
         <source>Promoting the writable home rollback candidate %1 to the home subvolume %2.</source>
         <translation>Yazılabilir home geri alma adayı %1, home alt hacmi %2 olarak etkinleştiriliyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4743"/>
+        <location filename="../src/MainWindow.cpp" line="4744"/>
         <source>PASS: the promoted home subvolume %1 is verified (subvolume ID %2); the fstab /home entry resolves by name.</source>
         <translation>PASS: etkinleştirilen home alt hacmi %1 doğrulandı (alt hacim kimliği %2); fstab /home girdisi ada göre çözümleniyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4833"/>
+        <location filename="../src/MainWindow.cpp" line="4834"/>
         <source>The persisted %1 staged-source record (snapshot %2) was stale — the live staged state is gone, so the record was cleared and the snapshot is no longer protected from deletion.</source>
         <translation>Korunmuş %1 hazırlık kaynağı kaydı (anlık görüntü %2) eskiydi — canlı hazırlanmış durum ortadan kalktığı için kayıt temizlendi ve anlık görüntü artık silinmeye karşı korunmuyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21889"/>
+        <location filename="../src/MainWindow.cpp" line="21890"/>
         <source>Resolve the staged running-host rollback state</source>
         <translation>Hazırlanan çalışan ana bilgisayar geri alma durumunu çöz</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21953"/>
+        <location filename="../src/MainWindow.cpp" line="21954"/>
         <source>Re-resolved the staged running-host /home rollback: the live /home mount still runs the preserved undo subvolume, so the staging is pending the next reboot. The staged banner and Cancel are restored.</source>
         <translation>Hazırlanan çalışan ana bilgisayar /home geri alımı yeniden çözüldü: canlı /home bağlaması hâlâ korunmuş geri alma noktası alt hacmini çalıştırıyor, bu nedenle hazırlık sonraki yeniden başlatmayı bekliyor. Hazırlık başlığı ve İptal geri yüklendi.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="21961"/>
+        <location filename="../src/MainWindow.cpp" line="21962"/>
         <source>The live running-host evidence proves the staged /home rollback is already resolved; the reminder stays visible with the stale wording until Cancel clears it.</source>
         <translation>Çalışan ana bilgisayarın canlı kanıtları, hazırlanan /home geri alımının zaten çözüldüğünü kanıtlıyor; İptal temizleyene kadar hatırlatma eski ifadeyle görünür kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="23270"/>
+        <location filename="../src/MainWindow.cpp" line="23271"/>
         <source>Home snapshot %1 is staged as the running host&apos;s /home for the next reboot.</source>
         <translation>Home anlık görüntüsü %1, sonraki yeniden başlatma için çalışan ana bilgisayarın /home birimi olarak hazırlandı.</translation>
     </message>
@@ -18752,12 +18757,12 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Hemen yeniden başlatmak için Şimdi yeniden başlat seçeneğini, çalışmaya devam edip elle yeniden başlatmak için Sonra seçeneğini kullanın. Home geri alımını istediğiniz zaman Anlık Görüntüler sekmesinden kaldırabilirsiniz (İptal).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25601"/>
+        <location filename="../src/MainWindow.cpp" line="25602"/>
         <source>The running-host /home rollback took effect at boot %1; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>Çalışan ana bilgisayar /home geri alımı %1 önyüklemesinde etkili oldu; İptal temizleyene kadar hatırlatma çözülmüş olarak görünür kalır.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25929"/>
+        <location filename="../src/MainWindow.cpp" line="25930"/>
         <source>The refreshed running-host snapshot evidence proves the staged home rollback was already reversed; the reminder stays visible as resolved until Cancel clears it.</source>
         <translation>Çalışan ana bilgisayarın yenilenen anlık görüntü kanıtları, hazırlanan /home geri alımının zaten geri alındığını kanıtlıyor; İptal temizleyene kadar hatırlatma çözülmüş olarak görünür kalır.</translation>
     </message>
@@ -18770,17 +18775,17 @@ Hemen yeniden başlatmak için Şimdi yeniden başlat seçeneğini, çalışmaya
         <translation type="vanished">Hazırlanan çalışan ana bilgisayar /home geri alımı hazırlıktan çıkarıldı; sonraki yeniden başlatmaya kadar bekleyen başka bir hazırlanmış home durumu kalıyor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25736"/>
+        <location filename="../src/MainWindow.cpp" line="25737"/>
         <source>Reboot required — the running host will start the original home after the next reboot. The running session keeps serving the current /home until then.</source>
         <translation>Yeniden başlatma gerekli — çalışan ana bilgisayar, sonraki yeniden başlatmanın ardından özgün /home dizinini başlatır. Çalışan oturum, o zamana kadar geçerli /home dizinini sunmaya devam eder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25751"/>
+        <location filename="../src/MainWindow.cpp" line="25752"/>
         <source>Reboot required — the running host will start the rolled-back /home snapshot after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>Yeniden başlatma gerekli — çalışan ana bilgisayar, sonraki yeniden başlatmanın ardından geri alınan /home anlık görüntüsünü başlatır. Önceki /home alt hacmi geri alma noktası olarak korunur.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25753"/>
+        <location filename="../src/MainWindow.cpp" line="25754"/>
         <source>Reboot required — the running host will start home snapshot %1 after the next reboot. The previous /home subvolume is kept as an undo point.</source>
         <translation>Yeniden başlatma gerekli — çalışan ana bilgisayar, sonraki yeniden başlatmanın ardından home anlık görüntüsü %1 dosyasını başlatır. Önceki /home alt hacmi geri alma noktası olarak korunur.</translation>
     </message>
@@ -18789,7 +18794,7 @@ Hemen yeniden başlatmak için Şimdi yeniden başlat seçeneğini, çalışmaya
         <translation type="vanished">Hazırlanan çalışan ana bilgisayar /home geri alımı hazırlıktan çıkarıldı; çalışan ana bilgisayar, özgün /home dizinine dönen sonraki yeniden başlatmaya kadar geçerli /home dizinini sunmaya devam eder.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="25589"/>
+        <location filename="../src/MainWindow.cpp" line="25590"/>
         <source>The running-host /home rollback cancel took effect at boot %1; the running host returned to the original home and the reminder was cleared.</source>
         <translation>Çalışan ana bilgisayar /home geri alımının iptali %1 önyüklemesinde etkili oldu; çalışan ana bilgisayar özgün /home dizinine döndü ve hatırlatma temizlendi.</translation>
     </message>

@@ -3875,3 +3875,9 @@ Selectively hold this kernel's package set so the next upgrade keeps it pinned; 
 Release the selective hold on this kernel's package set; the next upgrade can move it again.
 Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.
 Open the additional kernel candidates the scope's repositories prove installable, plus the honest mainline state.
+
+# --- [helper] the managed-metapackage-already-pins msg-key localisation (the
+# already-pinned downgrade acceptance): the legacy GUI renders the ported
+# helper's msg: token verbatim (the [helper] bucket decision, plan-0.2.33
+# §4 L1, round 33); the ported helper carries the identical msg key. ---
+The managed metapackage %1 is already installed at the version pinning the surviving kernel %2; nothing to re-point.

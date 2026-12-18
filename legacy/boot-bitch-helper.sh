@@ -68786,6 +68786,13 @@ apt_managed_metapackage_version_pinning()
 # WITH the transaction, never silently upgraded to the replacement).  Every
 # downgraded managed metapackage must be downgraded (an Inst row carrying the
 # target version), never removed and never left at its pinned-newest version.
+# The already-pinned no-op is a legal transaction shape, never a refusal (the
+# user's TUXEDO removal finding): when the installed metapackage is already at
+# the spec version, apt prints "already the newest version" with no Inst row
+# and the transaction reduces to the removals — accepted with an informational
+# line exactly when the installed metapackage's pins ALREADY reference the
+# surviving kernel (the pin holds by construction, nothing needs re-pointing);
+# a missing Inst row without that installed-pins proof stays refused.
 # Round 76 (the replacement-install refusal): no OTHER linux-<kind> package
 # may be Installed — an upgrade of a metapackage or the install of a NEW
 # versioned kernel package (the repository replacement apt proposed) would defeat
@@ -68825,6 +68832,18 @@ apt_kernel_managed_downgrade_is_safe()
         ver="${spec#*=}"
         inst_line="$(grep -E "^Inst ${pkg} " <<<"$output" || true)"
         if [[ -z "$inst_line" ]]; then
+            # The already-pinned no-op (the user's TUXEDO removal finding):
+            # the metapackage is installed at exactly the spec version, so
+            # apt reports "already the newest version" with no Inst row and
+            # the transaction reduces to the removals.  When the installed
+            # metapackage's pins ALREADY reference the surviving kernel the
+            # pin holds by construction and nothing needs re-pointing — a
+            # legal transaction shape, never a refusal.  Without that proof
+            # the no-Inst-row case stays the downgrade refusal it always was.
+            if apt_kernel_metapackage_pins_kernel "$pkg" "$surviving"; then
+                msg_log managed-metapackage-already-pins "$pkg" "$surviving"
+                continue
+            fi
             msg_log managed-metapackage-downgrade-refused "$pkg" "$surviving"
             return 1
         fi
