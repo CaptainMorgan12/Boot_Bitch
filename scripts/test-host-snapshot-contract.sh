@@ -6240,6 +6240,32 @@ grep -Fq 'reason:snapshot-delete-cannot-verify' <<<"$home_undo_cannot" \
 [[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
     || { echo 'FAIL: the cannot-verify /home undo delete still removed the stale undo' >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# Round 241 (the round-39 home-scope adjacent): the ROOT delete verb must
+# classify a home-undo name as HOME and refuse it with the named home reason.
+# The pre-round-241 shape let a @home-rollback-before-* name ride the ROOT
+# classification (a wrong-arm delete when a newer root undo out-stamped it);
+# now the batch resolves the home scope through the SAME single source (the
+# fstab + store ladder) and refuses the home-undo name on the root arm.
+# ---------------------------------------------------------------------------
+build_home_undo_delete_fixture
+root_verb_home_undo="$(run_harness "$home_rollback_env; run_host_snapshots delete @home-rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-home-undo' <<<"$root_verb_home_undo" \
+    || { echo 'FAIL: the ROOT verb did not refuse a home-undo name with the home reason' >&2; printf '%s\n' "$root_verb_home_undo" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@home-rollback-before-20261203-101010:failed' <<<"$root_verb_home_undo" \
+    || { echo 'FAIL: the ROOT verb home-undo refusal outcome is missing' >&2; printf '%s\n' "$root_verb_home_undo" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the ROOT verb deleted a home-undo name instead of refusing it' >&2; exit 1; }
+
+# R241 (the round-39 tombstone ruling): the ROOT delete verb refuses a
+# -failed- tombstone with the honest invalid-id reason (the tombstone is the
+# cancel/un-stage verb's domain — D1 covers only -before- undo points, never
+# a delete target).
+build_undo_delete_fixture
+root_verb_tombstone="$(run_harness 'run_host_snapshots delete @rollback-failed-20260101-000000' 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-invalid-id' <<<"$root_verb_tombstone" \
+    || { echo 'FAIL: the ROOT verb did not refuse a -failed- tombstone with the invalid-id reason' >&2; printf '%s\n' "$root_verb_tombstone" >&2; exit 1; }
+
 # Target scope (the scope-coverage rule): the target home verb's undo arm
 # routes the stale /home undo through the top-level undo arm.
 build_target_home_undo_fixture() {
@@ -6272,5 +6298,16 @@ grep -Fq 'reason:snapshot-delete-current-home-undo' <<<"$target_home_undo_curren
     || { echo 'FAIL: the target current /home undo delete did not refuse with the home D6 reason' >&2; printf '%s\n' "$target_home_undo_current" >&2; exit 1; }
 [[ -e "$sandbox/top/@home-rollback-before-20261204-121212" ]] \
     || { echo 'FAIL: the target current /home undo subvolume was deleted despite the refusal' >&2; exit 1; }
+
+# R241-T1 (the scope-coverage rule): the target ROOT verb refuses a home-undo
+# name the same way (the same shared batch path, the same single-source home
+# classification).
+build_target_home_undo_fixture
+target_root_verb_home_undo="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots delete @home-rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-home-undo' <<<"$target_root_verb_home_undo" \
+    || { echo 'FAIL: the target ROOT verb did not refuse a home-undo name with the home reason' >&2; printf '%s\n' "$target_root_verb_home_undo" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the target ROOT verb deleted a home-undo name instead of refusing it' >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."

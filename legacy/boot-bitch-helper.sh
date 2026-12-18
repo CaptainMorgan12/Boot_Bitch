@@ -54025,7 +54025,14 @@ target_list_snapshots()
 # a per-layout hardcode.  Only the `before` kind matches — a rollback
 # preserves the current root under `-before-`, so only `-before-` names are
 # undo points; `-new-`/`-failed-` staging artifacts are never rollback
-# targets.  Round 176 (ITEM 1): the shape gate is ANCHORED (`^…$`
+# targets.  Round 241 (the round-39 tombstone ruling, documented): the
+# `-failed-`/`-new-` tombstones are the cancel/un-stage verb's domain (the
+# failed transaction's staged-root tombstone and the pending candidate),
+# NEVER a snapshot-delete target — a D1 undo-point delete covers only the
+# `-before-` undo points, and a `-failed-`/`-new-` name handed to the delete
+# verb fails this gate and is refused with the honest
+# `snapshot-delete-invalid-id` reason (pinned by the contract fixtures).
+# Round 176 (ITEM 1): the shape gate is ANCHORED (`^…$`
 # semantics) — the previous `*` glob also matched `/`, so a traversal-shaped
 # name passed the shape check and was stopped only by the later
 # existence/subvolume check on the joined path.  The anchored gate rejects
@@ -58678,6 +58685,23 @@ snapshot_undo_delete_batch()
     shift 2
     (($# >= 1)) || fail "The rollback-backup deletion batch is empty."
 
+    # Round 241 (the round-39 home-scope adjacent): the ROOT undo arm resolves
+    # the home scope HERE, in the shared batch path (the HOME arm already
+    # resolved it — its verb fails closed on an unresolvable scope before
+    # dispatching).  A home-undo name passed manually to the root verb must
+    # classify as HOME (and be refused below) through the SINGLE
+    # classification source (snapshot_resolve_home_scope +
+    # snapshot_undo_name_belongs_to_home), never as a ROOT undo point — the
+    # pre-round-241 shape let a @home-rollback-before-* name ride the root
+    # classification (the wrong routing / a wrong-arm delete when a newer root
+    # undo out-stamped it).  The resolution is fail-soft: an unresolvable home
+    # scope never blocks a root-undo deletion (the name simply cannot be
+    # attributed to home then and keeps the pre-existing fail-closed-to-root
+    # classification).
+    if [[ "$kind" == "root" ]]; then
+        snapshot_resolve_home_scope || true
+    fi
+
     # The D6 keep: resolve the newest preserved undo points read-only, before
     # anything else.  rc 2 (a tied newest stamp, or a tool that cannot execute)
     # is the fail-closed state — no name is provably stale-safe.
@@ -58695,6 +58719,20 @@ snapshot_undo_delete_batch()
             failed=$((failed + 1))
             printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-invalid-id "$name")"
             msg_log snapshot-delete-undo-invalid "$name"
+            continue
+        fi
+        # Round 241 (the round-39 home-scope adjacent): the scope-vs-kind
+        # routing — a home-undo name on the ROOT arm is refused with the named
+        # home reason (the GUI routes by --scope home; this closes the
+        # CLI/manual path — a /home rollback backup is never a root delete
+        # target, never a wrong-arm delete).
+        if [[ "$kind" == "root" && -n "${SNAPSHOT_HOME_NAME:-}" ]] \
+            && snapshot_undo_name_belongs_to_home "$name" "${SNAPSHOT_HOME_NAME}"; then
+            refused+="${refused:+ }$name"
+            refused_count=$((refused_count + 1))
+            failed=$((failed + 1))
+            printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-home-undo)"
+            msg_log snapshot-delete-undo-home-scope "$name"
             continue
         fi
         local class="deletable"

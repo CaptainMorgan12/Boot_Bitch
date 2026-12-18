@@ -2888,6 +2888,11 @@ it is the actively staged rollback snapshot — cancel the staged rollback first
 # GUI, the round-104/134/135/146/147/220/227 N-A precedent).
 the current (newest) preserved undo point — protected; cancel the staged rollback first.
 the current (newest) preserved /home undo point — protected; cancel the staged /home rollback first.
+# Round 241 (the round-39 home-scope adjacent): the ROOT delete verb's
+# cross-scope refusal — a home-undo name handed to the root verb is never a
+# root delete target (the GUI routes by --scope home).  [helper] bucket: the
+# legacy GUI shows the ported helper's reason:/msg: lines verbatim.
+a /home rollback backup, not a root rollback backup — delete it from the /home scope instead.
 the preserved undo-point state could not be verified; nothing can be deleted safely.
 btrfs refused the deletion (exit code %1).
 btrfs reported success but the rollback backup is still present on the top level.
@@ -2895,6 +2900,7 @@ Rollback backup %1 deleted.
 Rollback backup %1 was already gone; nothing was deleted.
 Rollback backup %1 cannot be deleted: it is the current (newest) preserved undo point — cancel the staged rollback first.
 Rollback backup %1 cannot be deleted: it is the current (newest) preserved /home undo point — cancel the staged /home rollback first.
+Rollback backup %1 cannot be deleted from the root scope: it is a /home rollback backup — delete it from the /home scope instead.
 Rollback backup %1 cannot be deleted: the preserved undo-point state could not be verified.
 %1 is not a deletable rollback-backup name.
 Rollback backup %1 could not be deleted: btrfs refused it (exit code %2).

@@ -3921,6 +3921,10 @@ const ReasonSpec kReasonSpecs[] = {
     // residue.
     { "snapshot-delete-current-undo", QT_TRANSLATE_NOOP("MainWindow", "the current (newest) preserved undo point — protected; cancel the staged rollback first.") },
     { "snapshot-delete-current-home-undo", QT_TRANSLATE_NOOP("MainWindow", "the current (newest) preserved /home undo point — protected; cancel the staged /home rollback first.") },
+    // Round 241 (the round-39 home-scope adjacent): the ROOT delete verb's
+    // cross-scope refusal — a home-undo name handed to the root verb is
+    // never a root delete target (the GUI routes by --scope home).
+    { "snapshot-delete-home-undo", QT_TRANSLATE_NOOP("MainWindow", "a /home rollback backup, not a root rollback backup — delete it from the /home scope instead.") },
     { "snapshot-delete-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "the preserved undo-point state could not be verified; nothing can be deleted safely.") },
     { "snapshot-delete-undo-refused", QT_TRANSLATE_NOOP("MainWindow", "btrfs refused the deletion (exit code %1).") },
     { "snapshot-delete-undo-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "btrfs reported success but the rollback backup is still present on the top level.") },
@@ -4845,6 +4849,10 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-delete-undo-absent", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 was already gone; nothing was deleted.") },
     { "snapshot-delete-undo-current", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the current (newest) preserved undo point — cancel the staged rollback first.") },
     { "snapshot-delete-undo-current-home", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the current (newest) preserved /home undo point — cancel the staged /home rollback first.") },
+    // Round 241 (the round-39 home-scope adjacent): the ROOT delete verb's
+    // cross-scope refusal display line (the /home undo name is never a root
+    // delete target).
+    { "snapshot-delete-undo-home-scope", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted from the root scope: it is a /home rollback backup — delete it from the /home scope instead.") },
     { "snapshot-delete-undo-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: the preserved undo-point state could not be verified.") },
     { "snapshot-delete-undo-invalid", QT_TRANSLATE_NOOP("MainWindow", "%1 is not a deletable rollback-backup name.") },
     { "snapshot-delete-undo-refused", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 could not be deleted: btrfs refused it (exit code %2).") },
