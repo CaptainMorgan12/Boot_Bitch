@@ -51983,6 +51983,77 @@ list_snapshots()
 # stays the root undo-point, and anything else fails closed to root (the
 # historical presentation).  The home undo carries the honest "Home
 # rollback backup" status, never the root-validation wording.
+
+# Round 235 (the stale rollback-staging cleanup, D1/D6): resolve the NEWEST
+# preserved undo point per scope — the D6 safety-net keep.  The newest root
+# undo (the @-era @rollback-before-<stamp> / the round-143
+# <root>-rollback-before-<stamp> with the greatest stamp) is the last
+# rollback's recovery artifact AND, by construction (the round-226 "the
+# current staged rollback is the latest transaction"), the current staged
+# rollback's preserved root — so protecting the newest root undo covers both
+# the D1 "current staged preserved name" exclusion and the D6 "newest
+# preserved undo point" keep.  The newest HOME undo is resolved the same way
+# (the /home opt-in's artifact; the home undo stays protected — it is the
+# home rollback's recovery artifact, never stale-staging cleanup).  Emits one
+# `root=<name>` and one `home=<name>` line (either may be empty) and returns
+# 0 when resolved, 2 when the state CANNOT be verified — a tied newest stamp
+# (two undos share the greatest stamp — the round-226 ambiguity) or a scope
+# tool that cannot execute.  rc 2 is the fail-closed state: with no
+# provable newest, no undo point is provably stale-safe, so NOTHING is
+# deletable (the D1 "a record that cannot be read fails closed" rule).
+# Read-only; the candidate set and the three-way proof match
+# list_rollback_undo_points() exactly, so the two never disagree.
+snapshot_newest_undo_points()
+{
+    local name path tool="" home_name="" scope_tag stamp
+    local newest_root="" newest_home="" root_stamp="" home_stamp="" root_tie=0 home_tie=0
+    local proof_rc=0 cannot_verify=0
+    [[ -n "${SNAPSHOT_HOME_NAME:-}" ]] && home_name="$SNAPSHOT_HOME_NAME"
+
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 2
+
+    while IFS= read -r path; do
+        [[ -n "$path" ]] || continue
+        name="${path##*/}"
+        if "$tool" subvolume show "$path" >/dev/null 2>&1; then
+            :
+        else
+            proof_rc=$?
+            # rc 1 = the tool ran and answered not-a-subvolume (drop it); any
+            # OTHER non-zero status (126/127, the foreign/non-executable class)
+            # is the cannot-verify class, never a silent drop.
+            (( proof_rc == 1 )) || cannot_verify=1
+            continue
+        fi
+        scope_tag="undo-point"
+        if [[ -n "$home_name" ]] \
+            && snapshot_undo_name_belongs_to_home "$name" "$home_name"; then
+            scope_tag="home"
+        fi
+        stamp="$(snapshot_undo_name_stamp "$name" || true)"
+        [[ -n "$stamp" ]] || continue
+        if [[ "$scope_tag" == "home" ]]; then
+            if [[ -z "$newest_home" ]] || [[ "$stamp" > "$home_stamp" ]]; then
+                newest_home="$name"; home_stamp="$stamp"; home_tie=0
+            elif [[ "$stamp" == "$home_stamp" ]]; then
+                home_tie=1
+            fi
+        else
+            if [[ -z "$newest_root" ]] || [[ "$stamp" > "$root_stamp" ]]; then
+                newest_root="$name"; root_stamp="$stamp"; root_tie=0
+            elif [[ "$stamp" == "$root_stamp" ]]; then
+                root_tie=1
+            fi
+        fi
+    done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d \
+        \( -name '@rollback-before-*' -o -name '*-rollback-before-*' \) 2>/dev/null | sort)
+    (( cannot_verify == 1 || root_tie == 1 || home_tie == 1 )) && return 2
+    printf 'root=%s\n' "${newest_root:-}"
+    printf 'home=%s\n' "${newest_home:-}"
+    return 0
+}
+
 list_rollback_undo_points()
 {
     local name path created ro_prop status rel scope_tag desc home_name="" tool=""
@@ -52004,6 +52075,19 @@ list_rollback_undo_points()
     if [[ -z "$tool" ]]; then
         cannot_verify=1
     fi
+
+    # Round 235 (the stale rollback-staging cleanup): resolve the newest
+    # preserved undo point per scope ONCE (the D6 keep) so each row's additive
+    # delete-classification column names its stale-safe/protected state.  The
+    # resolver's rc 2 (a tied newest stamp, or a tool that cannot execute)
+    # marks every row cannot-verify — the list still succeeds (rc 0), but no
+    # row reads as deletable (the fail-closed state).  The loop's OWN
+    # enumeration cannot-verify (a row the tool could not prove) keeps the
+    # historical rc 2 -> the list verb fails.
+    local newest_root="" newest_home="" newest_rc=0 newest_out=""
+    newest_out="$(snapshot_newest_undo_points)" || newest_rc=$?
+    newest_root="$(sed -n 's/^root=//p' <<<"$newest_out" | head -n1)"
+    newest_home="$(sed -n 's/^home=//p' <<<"$newest_out" | head -n1)"
 
     while IFS= read -r path; do
         [[ -n "$path" ]] || continue
@@ -52087,14 +52171,29 @@ list_rollback_undo_points()
             fi
         fi
         rel="${path#"$SNAPSHOT_TOP"/}"
-        printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
+        # Round 235 (the stale rollback-staging cleanup, D1/D6): the per-row
+        # delete classification.  deletable = provably stale-safe; current-undo
+        # = the newest preserved root undo point (the D6 keep — the "current
+        # undo point — protected" reason); home-undo = the /home rollback's
+        # recovery artifact (protected); cannot-verify = the newest resolution
+        # could not be proven (the fail-closed state — nothing deletable).
+        local delete_class="deletable"
+        if (( newest_rc == 2 )); then
+            delete_class="cannot-verify"
+        elif [[ "$scope_tag" == "home" ]]; then
+            delete_class="home-undo"
+        elif [[ -n "$newest_root" && "$name" == "$newest_root" ]]; then
+            delete_class="current-undo"
+        fi
+        printf 'SNAPSHOT\t%s\t%s\t%s\t%s\t%s\t%s\t%s\t%s\n' \
             "$name" \
             "$(snapshot_b64 "$created")" \
             "$(snapshot_b64 "rollback-backup")" \
             "$(snapshot_b64 "$desc")" \
             "$(snapshot_b64 "$status")" \
             "$(snapshot_b64 "$rel")" \
-            "$(snapshot_b64 "$scope_tag")"
+            "$(snapshot_b64 "$scope_tag")" \
+            "$(snapshot_b64 "$delete_class")"
     done < <(find "$SNAPSHOT_TOP" -mindepth 1 -maxdepth 1 -type d \
         \( -name '@rollback-before-*' -o -name '*-rollback-before-*' \) 2>/dev/null | sort)
     if (( cannot_verify == 1 )); then
@@ -56744,35 +56843,293 @@ snapshot_delete_batch()
     printf '%s=SUCCESS\n' "$result_marker"
 }
 
+# ---------------------------------------------------------------------------
+# Round 235 (the stale rollback-staging cleanup, D1–D6): the rollback-backup
+# (undo-point) deletion arm.  The numeric Snapper ids stay on the
+# snapshot_delete_batch path unchanged; THIS arm deletes the provably-safe
+# stale staging subvolumes (`@rollback-before-*` / `<name>-rollback-before-*`)
+# through the SCOPE's own btrfs, gated by the D1 class and the D6 newest-undo
+# keep.  A name that is NOT provably stale-safe is refused with the named
+# reason; a classification that cannot be verified fails closed (NOTHING
+# deletable); a deletion whose ABSENT state the re-enumeration cannot prove
+# fails closed (the round-74/75 residue discipline — never a
+# `|| true`-swallowed delete).
+# ---------------------------------------------------------------------------
+
+# True (rc 0) when $1 is STILL a real subvolume at the top level after a
+# deletion — the ABSENT-verification residue.  rc 1 = provably gone (the
+# re-enumeration would drop it); rc 2 = cannot verify (the scope tool cannot
+# execute — the caller fails closed).  Read-only.
+snapshot_undo_name_still_listed()
+{
+    local name="$1" path tool=""
+    [[ -n "$name" && -n "${SNAPSHOT_TOP:-}" ]] || return 1
+    path="$SNAPSHOT_TOP/$name"
+    [[ -e "$path" ]] || return 1
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] || return 2
+    "$tool" subvolume show "$path" >/dev/null 2>&1
+}
+
+# Round 235 (D2): the undo-point deletion CONFIRM (the round-134 channel,
+# 120 s window).  ONE prompt per batch names the count + the resolved
+# subvolume names (a bounded list) + the HONEST consequence — the preserved
+# pre-rollback state is removed permanently (the undo points are recovery
+# artifacts, so the CONFIRM must say what is lost).  A decline is per-action
+# (the batch reports DECLINED, never an abort); the call site guards the rc.
+confirm_snapshot_undo_delete()
+{
+    local scope="$1" names="$2" name listed="" shown=0 extra="" count=0
+    local prompt_text
+    shell_interactive_ready || return 0
+    for name in $names; do
+        count=$((count + 1))
+    done
+    for name in $names; do
+        if (( shown < 8 )); then
+            listed+="${listed:+ }$name"
+            shown=$((shown + 1))
+        else
+            extra=" (and $((count - shown)) more)"
+            break
+        fi
+    done
+    prompt_text="CONFIRM DELETE ROLLBACK BACKUPS"$'\n'
+    prompt_text+="Scope: $scope"$'\n'
+    prompt_text+="$count preserved pre-rollback rollback backup(s) are about to be permanently deleted from the Btrfs top level: $listed$extra."$'\n'
+    prompt_text+="This removes the preserved pre-rollback state permanently and cannot be undone."$'\n'
+    prompt_text+="Answer: type y or yes to delete; type n or no (or let the ${CONFIRM_ANSWER_WINDOW_SECONDS}-second window expire) to skip it and change nothing."
+    if ! helper_menu_prompt "$prompt_text" "$CONFIRM_ANSWER_WINDOW_SECONDS"; then
+        return 1
+    fi
+    case "$HELPER_MENU_ANSWER" in
+        y|Y|yes) return 0 ;;
+        *) return 1 ;;
+    esac
+}
+
+# The shared undo-point batch core: $1 = the scope label (the CONFIRM's
+# Scope:), the names follow.  Classifies each name against the newest
+# preserved undo point read-only (the D6 keep), ONE CONFIRM names the count +
+# names + the permanent-loss consequence, then deletes each provably-safe name
+# through the scope's own btrfs and verifies the ABSENT state by
+# re-enumeration.  Emits the per-id SNAPSHOT_DELETE_OUTCOME= lines and the
+# scope-qualified SNAPSHOT_DELETE_RESULT_UNDO=SUCCESS|DECLINED|PARTIAL|FAILED
+# marker (distinct from the numeric batch's marker so a mixed request never
+# double-reports).
+# The staged-state single source for the NAME classification is the on-disk
+# preserved-root scan (snapshot_newest_undo_points — the newest-stamp root
+# undo, which by construction IS the current staged rollback's preserved root,
+# the round-226 rule): the numeric `staged-rollback-source.<disk>` record
+# guards the staged SOURCE SNAPSHOT ID on the numeric path, never a
+# rollback-backup NAME, so it is irrelevant here.  A state that cannot be
+# resolved (a tied newest stamp, or a tool that cannot execute) returns rc 2
+# from the resolver -> the fail-closed state, nothing deletable.
+snapshot_undo_delete_batch()
+{
+    local scope="$1" name
+    local newest_out="" newest_root="" newest_home="" newest_rc=0
+    local resolved="" resolved_count=0 refused="" refused_count=0
+    local deleted=0 unchanged=0 failed=0 changed_reported=0
+    local path="" delete_rc=0 still_rc=0 tool=""
+    shift
+    (($# >= 1)) || fail "The rollback-backup deletion batch is empty."
+
+    # The D6 keep: resolve the newest preserved undo points read-only, before
+    # anything else.  rc 2 (a tied newest stamp, or a tool that cannot execute)
+    # is the fail-closed state — no name is provably stale-safe.
+    newest_out="$(snapshot_newest_undo_points)" || newest_rc=$?
+    newest_root="$(sed -n 's/^root=//p' <<<"$newest_out" | head -n1)"
+    newest_home="$(sed -n 's/^home=//p' <<<"$newest_out" | head -n1)"
+
+    # Classify + resolve each name read-only BEFORE the CONFIRM (the prompt
+    # names the RESOLVED names).  A protected name is a per-id refusal, never a
+    # silent skip; a name that is not a staging shape is refused fail-closed.
+    for name in "$@"; do
+        if ! snapshot_undo_point_name_usable "$name"; then
+            refused+="${refused:+ }$name"
+            refused_count=$((refused_count + 1))
+            failed=$((failed + 1))
+            printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-invalid-id "$name")"
+            msg_log snapshot-delete-undo-invalid "$name"
+            continue
+        fi
+        local class="deletable"
+        if (( newest_rc == 2 )); then
+            class="cannot-verify"
+        elif [[ -n "$newest_home" && "$name" == "$newest_home" ]]; then
+            class="home-undo"
+        elif [[ -n "$newest_root" && "$name" == "$newest_root" ]]; then
+            class="current-undo"
+        fi
+        if [[ "$class" != "deletable" ]]; then
+            refused+="${refused:+ }$name"
+            refused_count=$((refused_count + 1))
+            failed=$((failed + 1))
+            case "$class" in
+                current-undo)
+                    printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-current-undo)"
+                    msg_log snapshot-delete-undo-current "$name"
+                    ;;
+                home-undo)
+                    printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-home-undo)"
+                    msg_log snapshot-delete-undo-home "$name"
+                    ;;
+                *)
+                    printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-cannot-verify)"
+                    msg_log snapshot-delete-undo-cannot-verify "$name"
+                    ;;
+            esac
+            continue
+        fi
+        resolved+="${resolved:+ }$name"
+        resolved_count=$((resolved_count + 1))
+    done
+
+    if (( resolved_count == 0 )); then
+        # A proven all-refused batch: nothing is deletable.  The per-id
+        # outcomes above name each refusal.  Emit the FAILED verdict and
+        # return 0 — the undo arm NEVER fails the whole verb (a mixed batch's
+        # numeric arm still runs); the GUI's verdict combines both arms.
+        printf '%s=FAILED\n' "SNAPSHOT_DELETE_RESULT_UNDO"
+        return 0
+    fi
+
+    # D2: ONE CONFIRM per batch (the round-134 channel).  A decline is
+    # per-action, never an abort.
+    local declined=0
+    confirm_snapshot_undo_delete "$scope" "$resolved" || declined=1
+    if (( declined == 1 )); then
+        repair_change_status snapshot-delete "skipped|reason:user-declined"
+        printf '%s=DECLINED\n' "SNAPSHOT_DELETE_RESULT_UNDO"
+        msg_log snapshot-delete-undo-declined
+        return 0
+    fi
+
+    # The top level is rw ONLY for this verb (the staged-home-delete twin);
+    # the EXIT cleanup still detaches it.
+    TARGET_WRITE_INTENT=1
+    if ! mount -o remount,rw "$SNAPSHOT_TOP" 2>/dev/null; then
+        fail "Could not remount the Btrfs top level writable for the rollback-backup deletion; no rollback backup was deleted."
+    fi
+    tool="$(scope_top_btrfs_tool || true)"
+    [[ -n "$tool" ]] \
+        || fail "$(reason missing-btrfs-progs). Rollback-backup deletion requires the btrfs tool on the scope."
+
+    # Delete each name through the scope's own btrfs, then verify the ABSENT
+    # state by re-enumeration (a surviving subvolume fails closed).
+    for name in "$@"; do
+        if [[ -n "$refused" && " $refused " == *" $name "* ]]; then
+            continue
+        fi
+        path="$SNAPSHOT_TOP/$name"
+        if [[ ! -e "$path" ]]; then
+            (( unchanged += 1 ))
+            printf 'SNAPSHOT_DELETE_OUTCOME=%s:unchanged|already-gone\n' "$name"
+            msg_log snapshot-delete-undo-absent "$name"
+            continue
+        fi
+        set +e
+        "$tool" subvolume delete "$path" 2>&1 | session_log_tee
+        delete_rc=${PIPESTATUS[0]}
+        set -e
+        if (( delete_rc != 0 )); then
+            (( failed += 1 ))
+            printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-undo-refused "$delete_rc")"
+            msg_log snapshot-delete-undo-refused "$name" "$delete_rc"
+            continue
+        fi
+        # Round-74/75 ABSENT verification: the re-enumeration must prove the
+        # name gone.  A surviving subvolume (rc 0) or an unverifiable state
+        # (rc 2) fails closed — the row stays, the reason names the residue.
+        set +e
+        snapshot_undo_name_still_listed "$name"
+        still_rc=$?
+        set -e
+        if (( still_rc != 1 )); then
+            (( failed += 1 ))
+            printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-undo-verify-failed)"
+            msg_log snapshot-delete-undo-verify-failed "$name"
+            continue
+        fi
+        (( deleted += 1 ))
+        printf 'SNAPSHOT_DELETE_OUTCOME=%s:deleted\n' "$name"
+        msg_log snapshot-delete-undo-one "$name"
+        if (( changed_reported == 0 )); then
+            changed_reported=1
+            # Round-194-style change evidence published at the FIRST applied
+            # deletion, so a cancel/failure mid-batch carries it.
+            repair_change_status_force snapshot-delete changed
+        fi
+    done
+
+    # Best-effort: return the top to read-only for the remainder of the
+    # session (the staged-home-delete twin).
+    mount -o remount,ro "$SNAPSHOT_TOP" 2>/dev/null || true
+
+    if (( failed > 0 && deleted == 0 )); then
+        printf '%s=FAILED\n' "SNAPSHOT_DELETE_RESULT_UNDO"
+        return 0
+    fi
+    if (( failed > 0 )); then
+        msg_log snapshot-delete-undo-partial "$deleted" "$unchanged" "$failed"
+        printf '%s=PARTIAL\n' "SNAPSHOT_DELETE_RESULT_UNDO"
+        return 0
+    fi
+    msg_log snapshot-delete-undo-complete "$deleted" "$unchanged" 0
+    printf '%s=SUCCESS\n' "SNAPSHOT_DELETE_RESULT_UNDO"
+}
+
 # Target scope: delete the named snapshots in the selected repair target.
 delete_snapshot_target()
 {
-    local fstype id
-    (($# >= 1)) || fail "snapshots delete requires at least one numeric snapshot id."
+    local fstype id arg
+    local numeric_ids="" undo_names="" have_numeric=0 have_undo=0
+    (($# >= 1)) || fail "snapshots delete requires at least one numeric snapshot id or a rollback backup name."
     CURRENT_STAGE="delete target snapshots"
     prepare_target ro
+
+    # Round 235 (D1): split the batch — numeric Snapper ids (the existing
+    # snapper path, unchanged) vs rollback staging names (the undo-point arm).
+    # A name that is neither is refused fail-closed.
+    for arg in "$@"; do
+        if [[ "$arg" =~ ^[0-9]+$ ]]; then
+            numeric_ids+="${numeric_ids:+ }$arg"; have_numeric=1
+        elif snapshot_undo_point_name_usable "$arg"; then
+            undo_names+="${undo_names:+ }$arg"; have_undo=1
+        else
+            fail "$(reason snapshot-delete-invalid-id "$arg"). Only numeric Snapper snapshot ids and Boot Bitch rollback-backup names can be deleted."
+        fi
+    done
 
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Snapshot deletion requires a Btrfs repair root."
-    target_has_executable /usr/sbin/snapper /usr/bin/snapper \
-        || fail "$(reason missing-snapper). Snapper is the required snapshot store owner; enable snapshot configuration (Boot capabilities) first."
-    target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
-        || fail "$(reason missing-btrfs-progs). Snapshot deletion requires btrfs-progs."
-    snapshot_config_file_ok "$TARGET_ROOT" \
-        || fail "$(reason no-snapper-root-config). The Snapper root configuration does not exist; enable snapshot configuration (Boot capabilities) first."
-    [[ -d "$TARGET_ROOT/.snapshots" ]] \
-        || fail "$(reason no-snapshot-store). The .snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
-    if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
+
+    # The undo-point arm: mount the top level and delete the provably-safe
+    # names through the scope's own btrfs (the D1 class + the D6 keep).
+    if (( have_undo == 1 )); then
+        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "$(reason missing-btrfs-progs). Rollback-backup deletion requires btrfs-progs."
+        mount_snapshot_top
+        snapshot_undo_delete_batch "the selected repair target" $undo_names
     fi
 
-    for id in "$@"; do
-        [[ "$id" =~ ^[0-9]+$ ]] \
-            || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
-    done
-
-    snapshot_delete_batch "$TARGET_ROOT" "the selected repair target" "$ROOT_CANONICAL" root "$@"
+    # The numeric path (unchanged preflights + batch).
+    if (( have_numeric == 1 )); then
+        target_has_executable /usr/sbin/snapper /usr/bin/snapper \
+            || fail "$(reason missing-snapper). Snapper is the required snapshot store owner; enable snapshot configuration (Boot capabilities) first."
+        target_has_executable /usr/sbin/btrfs /usr/bin/btrfs \
+            || fail "$(reason missing-btrfs-progs). Snapshot deletion requires btrfs-progs."
+        snapshot_config_file_ok "$TARGET_ROOT" \
+            || fail "$(reason no-snapper-root-config). The Snapper root configuration does not exist; enable snapshot configuration (Boot capabilities) first."
+        [[ -d "$TARGET_ROOT/.snapshots" ]] \
+            || fail "$(reason no-snapshot-store). The .snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
+        if pgrep -x snapper >/dev/null 2>&1; then
+            fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
+        fi
+        snapshot_delete_batch "$TARGET_ROOT" "the selected repair target" "$ROOT_CANONICAL" root $numeric_ids
+    fi
 }
 
 # F5 B1 (P4): the guarded HOME snapshot deletion (repair-target scope).  The
@@ -56830,42 +57187,63 @@ delete_snapshot_target_home()
 # Host scope: delete the named snapshots on the running host natively.
 delete_snapshot_host()
 {
-    local fstype id
-    (($# >= 1)) || fail "host-snapshots delete requires at least one numeric snapshot id."
+    local fstype id arg
+    local numeric_ids="" undo_names="" have_numeric=0 have_undo=0
+    (($# >= 1)) || fail "host-snapshots delete requires at least one numeric snapshot id or a rollback backup name."
     CURRENT_STAGE="delete host snapshots"
     RUNNING_HOST_MODE=1
     prepare_running_host "$TARGET_DISK" "$ROOT_DEVICE" no
 
+    # Round 235 (D1): split the batch — numeric Snapper ids (the existing
+    # snapper path, unchanged) vs rollback staging names (the undo-point arm).
+    for arg in "$@"; do
+        if [[ "$arg" =~ ^[0-9]+$ ]]; then
+            numeric_ids+="${numeric_ids:+ }$arg"; have_numeric=1
+        elif snapshot_undo_point_name_usable "$arg"; then
+            undo_names+="${undo_names:+ }$arg"; have_undo=1
+        else
+            fail "$(reason snapshot-delete-invalid-id "$arg"). Only numeric Snapper snapshot ids and Boot Bitch rollback-backup names can be deleted."
+        fi
+    done
+
     fstype="$(lsblk -ndo FSTYPE "$ROOT_CANONICAL" 2>/dev/null | head -n1 || true)"
     [[ "$fstype" == "btrfs" ]] \
         || fail "$(reason not-btrfs-root "${fstype:-unknown}"). Host snapshot deletion requires a Btrfs running host root."
-    command -v snapper >/dev/null 2>&1 \
-        || fail "$(reason missing-snapper). Snapper is the required snapshot store owner; enable snapshot configuration (Boot capabilities) first."
-    command -v btrfs >/dev/null 2>&1 \
-        || fail "$(reason missing-btrfs-progs). Host snapshot deletion requires btrfs-progs."
-    host_snapshot_snapper_config_ok \
-        || fail "$(reason no-snapper-root-config). No Snapper root configuration manages /; enable snapshot configuration (Boot capabilities) first."
-    # Round 220: the staged-rollback state is a fail-closed refusal — the
-    # migrated store lives inside the promoted root and the running config's
-    # /.snapshots is gone BY DESIGN, so the running snapper cannot reach it.
-    [[ -d /.snapshots && -z "${FAKE_NO_RUNNING_STORE:-}" ]] \
-        || fail "$(reason no-snapshot-store). The /.snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
-    if pgrep -x snapper >/dev/null 2>&1; then
-        fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
+
+    # The undo-point arm: mount the top level and delete the provably-safe
+    # names through the scope's own btrfs (the D1 class + the D6 keep).
+    if (( have_undo == 1 )); then
+        command -v btrfs >/dev/null 2>&1 \
+            || fail "$(reason missing-btrfs-progs). Host rollback-backup deletion requires btrfs-progs."
+        mount_snapshot_top
+        snapshot_undo_delete_batch "the running host" $undo_names
     fi
-    ( host_package_manager_gate ) >/dev/null 2>&1 \
-        || fail "A package manager or package-manager lock is active; refusing a concurrent host snapshot deletion."
 
-    for id in "$@"; do
-        [[ "$id" =~ ^[0-9]+$ ]] \
-            || fail "$(reason snapshot-delete-invalid-id "$id"). Only numeric Snapper snapshot ids can be deleted; rollback undo points are recovery artifacts and are never deleted."
-    done
+    # The numeric path (unchanged preflights + batch).
+    if (( have_numeric == 1 )); then
+        command -v snapper >/dev/null 2>&1 \
+            || fail "$(reason missing-snapper). Snapper is the required snapshot store owner; enable snapshot configuration (Boot capabilities) first."
+        command -v btrfs >/dev/null 2>&1 \
+            || fail "$(reason missing-btrfs-progs). Host snapshot deletion requires btrfs-progs."
+        host_snapshot_snapper_config_ok \
+            || fail "$(reason no-snapper-root-config). No Snapper root configuration manages /; enable snapshot configuration (Boot capabilities) first."
+        # Round 220: the staged-rollback state is a fail-closed refusal — the
+        # migrated store lives inside the promoted root and the running config's
+        # /.snapshots is gone BY DESIGN, so the running snapper cannot reach it.
+        [[ -d /.snapshots && -z "${FAKE_NO_RUNNING_STORE:-}" ]] \
+            || fail "$(reason no-snapshot-store). The /.snapshots store does not exist; enable snapshot configuration (Boot capabilities) first."
+        if pgrep -x snapper >/dev/null 2>&1; then
+            fail "$(reason snapper-running). Refusing a concurrent Snapper transaction (a distribution apt snapshot hook or a Snapper timer may be running it); wait a moment and retry."
+        fi
+        ( host_package_manager_gate ) >/dev/null 2>&1 \
+            || fail "A package manager or package-manager lock is active; refusing a concurrent host snapshot deletion."
 
-    # Round 232 (the stale-record lifecycle): the batch's live staged-state
-    # gate probes the top level — mount it (read-only, EXIT-detached) so the
-    # three-way verdict is real, never the unverifiable fallback.
-    mount_snapshot_top
-    snapshot_delete_batch "" "the running host" "$ROOT_CANONICAL" root "$@"
+        # Round 232 (the stale-record lifecycle): the batch's live staged-state
+        # gate probes the top level — mount it (read-only, EXIT-detached) so the
+        # three-way verdict is real, never the unverifiable fallback.
+        mount_snapshot_top
+        snapshot_delete_batch "" "the running host" "$ROOT_CANONICAL" root $numeric_ids
+    fi
 }
 
 # F5 B1 (P4): the guarded HOME snapshot deletion (running-host scope).  The
@@ -57069,7 +57447,7 @@ run_snapshots()
                     *) fail "snapshots delete --scope expects root or home." ;;
                 esac
             else
-                [[ $# -ge 2 ]] || fail "snapshots delete requires at least one numeric snapshot id."
+                [[ $# -ge 2 ]] || fail "snapshots delete requires at least one numeric snapshot id or a rollback backup name."
             fi
             ;;
         plan|rollback)
@@ -60241,7 +60619,7 @@ run_host_snapshots()
                     *) fail "host-snapshots delete --scope expects root or home." ;;
                 esac
             else
-                [[ $# -ge 2 ]] || fail "host-snapshots delete requires at least one numeric snapshot id."
+                [[ $# -ge 2 ]] || fail "host-snapshots delete requires at least one numeric snapshot id or a rollback backup name."
             fi
             ;;
         plan|rollback)

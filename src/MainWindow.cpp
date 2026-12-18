@@ -3910,6 +3910,16 @@ const ReasonSpec kReasonSpecs[] = {
     // PARTIAL rendering).
     { "snapshot-delete-staged", QT_TRANSLATE_NOOP("MainWindow", "it is the actively staged rollback snapshot — cancel the staged rollback first.") },
     { "snapshot-delete-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "snapper reported success but the snapshot is still in the store.") },
+    // Round 235 (the stale rollback-staging cleanup): the undo-point delete
+    // arm's per-row refusal reasons — the D6 "current undo point — protected"
+    // reason (the VISIBLE reason, never a silent exclusion), the home-undo
+    // keep, the fail-closed cannot-verify, the btrfs refusal, and the
+    // ABSENT-verification residue.
+    { "snapshot-delete-current-undo", QT_TRANSLATE_NOOP("MainWindow", "the current (newest) preserved undo point — protected; cancel the staged rollback first.") },
+    { "snapshot-delete-home-undo", QT_TRANSLATE_NOOP("MainWindow", "the /home rollback's preserved undo point — protected.") },
+    { "snapshot-delete-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "the preserved undo-point state could not be verified; nothing can be deleted safely.") },
+    { "snapshot-delete-undo-refused", QT_TRANSLATE_NOOP("MainWindow", "btrfs refused the deletion (exit code %1).") },
+    { "snapshot-delete-undo-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "btrfs reported success but the rollback backup is still present on the top level.") },
     { "snapshot-store-exists", QT_TRANSLATE_NOOP("MainWindow", "A .snapshots store already exists without a Snapper root configuration; it is left untouched and no automatic merge is attempted.") },
     { "syslinux-bios-no-efi", QT_TRANSLATE_NOOP("MainWindow", "syslinux/extlinux (BIOS) boot detected; no EFI boot path is available.") },
     { "sysvinit-display-unsupported", QT_TRANSLATE_NOOP("MainWindow", "A sysvinit display-manager script was detected; offline repair is not implemented for sysvinit.") },
@@ -4823,6 +4833,19 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-delete-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "Snapshot %1: snapper reported success but the snapshot is still in the store; the outcome is recorded as a failure.") },
     { "snapshot-delete-complete", QT_TRANSLATE_NOOP("MainWindow", "Snapshot deletion complete: %1 deleted, %2 already gone, %3 failed.") },
     { "snapshot-delete-partial", QT_TRANSLATE_NOOP("MainWindow", "Snapshot deletion partially completed: %1 deleted, %2 already gone, %3 failed.") },
+    // Round 235 (the stale rollback-staging cleanup): the undo-point delete
+    // arm's display lines (per-id and batch verdicts).
+    { "snapshot-delete-undo-one", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 deleted.") },
+    { "snapshot-delete-undo-absent", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 was already gone; nothing was deleted.") },
+    { "snapshot-delete-undo-current", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the current (newest) preserved undo point — cancel the staged rollback first.") },
+    { "snapshot-delete-undo-home", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the /home rollback's preserved undo point.") },
+    { "snapshot-delete-undo-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: the preserved undo-point state could not be verified.") },
+    { "snapshot-delete-undo-invalid", QT_TRANSLATE_NOOP("MainWindow", "%1 is not a deletable rollback-backup name.") },
+    { "snapshot-delete-undo-refused", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 could not be deleted: btrfs refused it (exit code %2).") },
+    { "snapshot-delete-undo-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1: btrfs reported success but the backup is still present; the outcome is recorded as a failure.") },
+    { "snapshot-delete-undo-declined", QT_TRANSLATE_NOOP("MainWindow", "ROLLBACK BACKUP DELETE SKIPPED: the confirmation prompt was declined or expired; no changes were made.") },
+    { "snapshot-delete-undo-complete", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup deletion complete: %1 deleted, %2 already gone, %3 failed.") },
+    { "snapshot-delete-undo-partial", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup deletion partially completed: %1 deleted, %2 already gone, %3 failed.") },
     // Round 227 (plan §1 item 21): the staged-source delete guard — the per-id
     // terminal information naming the protected snapshot, the unresolvable
     // record's honest ambiguity report, and the record-write failure report.
@@ -21096,6 +21119,9 @@ void MainWindow::updateSnapshotControls()
     QString deleteReason;
     int deletableSelected = 0;
     int undoSelected = 0;
+    bool currentUndoSelected = false;
+    bool homeUndoSelected = false;
+    bool cannotVerifySelected = false;
     if (deleteCandidate) {
         QString capabilityReason;
         if (!manualSnapshotCreateAvailable(&capabilityReason)) {
@@ -21122,14 +21148,39 @@ void MainWindow::updateSnapshotControls()
                         ++deletableSelected;
                     }
                 } else {
-                    ++undoSelected;
+                    // Round 235 (the stale rollback-staging cleanup): the
+                    // undo-row classification (the helper's 9th column).  A
+                    // provably-safe stale undo name is deletable; the protected
+                    // classes disable with their named reason (the D6 visible
+                    // reason, never a silent exclusion).
+                    const QString deleteClass = selectedItem->data(Qt::UserRole + 3).toString();
+                    if (deleteClass == QStringLiteral("deletable")) {
+                        ++deletableSelected;
+                    } else {
+                        ++undoSelected;
+                        if (deleteClass == QStringLiteral("current-undo")) {
+                            currentUndoSelected = true;
+                        } else if (deleteClass == QStringLiteral("home-undo")) {
+                            homeUndoSelected = true;
+                        } else if (deleteClass == QStringLiteral("cannot-verify")) {
+                            cannotVerifySelected = true;
+                        }
+                    }
                 }
             }
             deleteCandidate = deletableSelected >= 1;
             if (!deleteCandidate) {
-                deleteReason = undoSelected > 0
-                    ? tr("Rollback undo points are recovery artifacts and cannot be deleted.")
-                    : (ready ? tr("Select one or more snapshots first.") : reason);
+                if (currentUndoSelected) {
+                    deleteReason = tr("The selected rollback backup is the current (newest) preserved undo point — protected; cancel the staged rollback first.");
+                } else if (homeUndoSelected) {
+                    deleteReason = tr("The selected rollback backup is the /home rollback's preserved undo point and cannot be deleted.");
+                } else if (cannotVerifySelected) {
+                    deleteReason = tr("The preserved undo-point state could not be verified, so the rollback backup cannot be deleted safely.");
+                } else if (undoSelected > 0) {
+                    deleteReason = tr("Rollback undo points are recovery artifacts and cannot be deleted.");
+                } else {
+                    deleteReason = ready ? tr("Select one or more snapshots first.") : reason;
+                }
             }
         }
     } else {
@@ -21645,6 +21696,17 @@ void MainWindow::loadSnapshots(bool background)
             && snapshot.scope != QStringLiteral("undo-point")) {
             snapshot.scope = QStringLiteral("root");
         }
+        // Round 235 (the stale rollback-staging cleanup): the additive 9th
+        // delete-classification column (undo rows only — numeric snapshots
+        // carry none).  An unrecognized tag fails closed to protected
+        // (cannot-verify), never deletable.
+        snapshot.deleteClass = fields.size() >= 9 ? decode(fields.at(8)) : QString();
+        if (snapshot.deleteClass != QStringLiteral("deletable")
+            && snapshot.deleteClass != QStringLiteral("current-undo")
+            && snapshot.deleteClass != QStringLiteral("home-undo")
+            && snapshot.deleteClass != QStringLiteral("cannot-verify")) {
+            snapshot.deleteClass = QString();
+        }
         rows.append(snapshot);
     }
 
@@ -22059,6 +22121,9 @@ void MainWindow::appendSnapshotTableRow(const SnapshotInventoryRow &snapshot)
     idItem->setData(Qt::UserRole + 2,
                     snapshot.scope.isEmpty() ? QStringLiteral("root")
                                              : snapshot.scope);
+    // Round 235 (the stale rollback-staging cleanup): the per-row delete
+    // classification (the helper's evidence) — the delete gate reads it.
+    idItem->setData(Qt::UserRole + 3, snapshot.deleteClass);
     m_snapshotTable->setItem(row, 0, idItem);
     m_snapshotTable->setItem(row, 1, new SortableTableItem(
         snapshot.created, QVariant::fromValue(snapshotCreatedDateTime(snapshot.created))));
@@ -24605,12 +24670,14 @@ void MainWindow::deleteSelectedSnapshots()
         ? QStringLiteral("SNAPSHOT_DELETE_RESULT_HOME")
         : QStringLiteral("SNAPSHOT_DELETE_RESULT");
 
-    // Collect the selected VISIBLE numeric snapshots in row order.  Undo
-    // rows (non-numeric ids / the rollback-backup type) are never deletable;
-    // a selection without any numeric snapshot refuses here with the honest
-    // reason and re-evaluates the button state.  F5 B1 (P4): the Home scope
-    // collects the selected HOME rows only.
+    // Collect the selected VISIBLE deletable rows in row order: numeric
+    // snapshots (the existing path) + the provably-safe rollback backup names
+    // (the round-235 undo-point arm).  Protected undo rows are never
+    // deletable; a selection without any deletable row refuses here with the
+    // honest reason.  F5 B1 (P4): the Home scope collects the selected HOME
+    // rows only (and never undo names — home undo points stay protected).
     QStringList ids;
+    QStringList undoNames;
     int firstDeletedRow = -1;
     for (int row = 0; row < m_snapshotTable->rowCount(); ++row) {
         if (m_snapshotTable->isRowHidden(row)) {
@@ -24627,22 +24694,35 @@ void MainWindow::deleteSelectedSnapshots()
         const QString id = item->data(Qt::UserRole).toString();
         bool numeric = false;
         id.toULongLong(&numeric);
-        if (!numeric) {
+        if (numeric) {
+            const QTableWidgetItem *typeItem = m_snapshotTable->item(row, 2);
+            if (typeItem
+                && typeItem->data(Qt::UserRole).toString() == QStringLiteral("rollback-backup")) {
+                continue;
+            }
+            if (!ids.contains(id)) {
+                if (firstDeletedRow < 0) {
+                    firstDeletedRow = row;
+                }
+                ids.append(id);
+            }
             continue;
         }
-        const QTableWidgetItem *typeItem = m_snapshotTable->item(row, 2);
-        if (typeItem
-            && typeItem->data(Qt::UserRole).toString() == QStringLiteral("rollback-backup")) {
+        // Round 235: an undo row dispatches through the helper's OWN
+        // classification — the helper refuses a protected name with its
+        // per-id reason (the D6 visible reason, never a silent exclusion);
+        // the GUI-side gating above only shapes the button state.
+        if (homeScope) {
             continue;
         }
-        if (!ids.contains(id)) {
+        if (!undoNames.contains(id)) {
             if (firstDeletedRow < 0) {
                 firstDeletedRow = row;
             }
-            ids.append(id);
+            undoNames.append(id);
         }
     }
-    if (ids.isEmpty()) {
+    if (ids.isEmpty() && undoNames.isEmpty()) {
         runOkDialog(this, tr("Snapshot deletion unavailable"),
                     tr("Select one or more snapshots first; rollback undo points cannot be deleted."));
         updateSnapshotControls();
@@ -24684,18 +24764,20 @@ void MainWindow::deleteSelectedSnapshots()
         arguments.append(QStringLiteral("home"));
     }
     arguments += ids;
-    appendLog(hostScope
-                  ? (homeScope
-                      ? tr("Deleting %1 running-host /home Btrfs snapshot(s): %2.")
-                            .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))
-                      : tr("Deleting %1 running-host Btrfs snapshot(s): %2.")
-                            .arg(ids.size()).arg(ids.join(QStringLiteral(", "))))
-                  : (homeScope
-                      ? tr("Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.")
-                            .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))
-                      : tr("Deleting %1 Btrfs snapshot(s) for the repair target: %2.")
-                            .arg(ids.size()).arg(ids.join(QStringLiteral(", ")))),
-              QStringLiteral("INFO"), LogEntryKind::Snapshot);
+    arguments += undoNames;
+    const QString deletedNames = (ids + undoNames).join(QStringLiteral(", "));
+    const QString deleteLogMessage = hostScope
+        ? (homeScope
+            ? tr("Deleting %1 running-host /home Btrfs snapshot(s): %2.")
+                  .arg(ids.size()).arg(deletedNames)
+            : tr("Deleting %1 running-host Btrfs snapshot(s) + %2 rollback backup(s): %3.")
+                  .arg(ids.size()).arg(undoNames.size()).arg(deletedNames))
+        : (homeScope
+            ? tr("Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.")
+                  .arg(ids.size()).arg(deletedNames)
+            : tr("Deleting %1 Btrfs snapshot(s) + %2 rollback backup(s) for the repair target: %3.")
+                  .arg(ids.size()).arg(undoNames.size()).arg(deletedNames));
+    appendLog(deleteLogMessage, QStringLiteral("INFO"), LogEntryKind::Snapshot);
     const QString output = runPrivilegedRequest(
         hostScope ? (homeScope
             ? tr("Delete running-host /home Btrfs snapshots")
@@ -24794,7 +24876,17 @@ void MainWindow::deleteSelectedSnapshots()
     const QString summary = tr("Deleted: %1 · Already gone: %2 · Failed: %3")
                                 .arg(deleted).arg(unchanged).arg(failedCount);
 
-    if (succeeded && output.contains(resultMarker + QStringLiteral("=SUCCESS"))) {
+    // Round 235 (the stale rollback-staging cleanup): the undo-point arm
+    // emits the scope-qualified SNAPSHOT_DELETE_RESULT_UNDO marker (distinct
+    // from the numeric batch's marker), so a mixed or undo-only request never
+    // double-reports.  Each arm's verdict is checked only when that arm ran.
+    const QString undoMarker = QStringLiteral("SNAPSHOT_DELETE_RESULT_UNDO");
+    const bool numericArmRan = !ids.isEmpty();
+    const bool undoArmRan = !undoNames.isEmpty();
+    const bool numericSuccess = !numericArmRan || output.contains(resultMarker + QStringLiteral("=SUCCESS"));
+    const bool undoSuccess = !undoArmRan || output.contains(undoMarker + QStringLiteral("=SUCCESS"));
+
+    if (succeeded && numericSuccess && undoSuccess) {
         // Round 135 (X3): the generation bump defeats the "already loaded"
         // dedupe so the deleted rows disappear without leaving and re-entering
         // the scope (the create completion's pattern).
@@ -24835,7 +24927,9 @@ void MainWindow::deleteSelectedSnapshots()
             previousSiblingId);
         return;
     }
-    if (output.contains(resultMarker + QStringLiteral("=DECLINED"))) {
+    const bool numericDeclined = numericArmRan && output.contains(resultMarker + QStringLiteral("=DECLINED"));
+    const bool undoDeclined = undoArmRan && output.contains(undoMarker + QStringLiteral("=DECLINED"));
+    if (numericDeclined || undoDeclined) {
         // Round 134 (ITEM R1): the honest skipped outcome — the CONFIRM was
         // declined or expired BEFORE any mutation; nothing changed, nothing is
         // invalidated, no failure dialog.
@@ -24853,7 +24947,13 @@ void MainWindow::deleteSelectedSnapshots()
         updateSnapshotControls();
         return;
     }
-    if (succeeded && output.contains(resultMarker + QStringLiteral("=PARTIAL"))) {
+    const bool numericPartial = numericArmRan && output.contains(resultMarker + QStringLiteral("=PARTIAL"));
+    const bool undoPartial = undoArmRan && output.contains(undoMarker + QStringLiteral("=PARTIAL"));
+    // Round 235: a mixed batch where one arm deleted and the other refused
+    // (or failed to verify) is PARTIAL — the shared per-id outcome stream
+    // spans both arms, so the combined counts are the cross-arm truth.
+    const bool crossArmPartial = succeeded && deleted > 0 && failedCount > 0;
+    if (succeeded && (numericPartial || undoPartial || crossArmPartial)) {
         // Round 220 (D6): the batch applied some deletions but at least one
         // id failed — the honest PARTIAL outcome with the per-id reasons.
         QString failedList;

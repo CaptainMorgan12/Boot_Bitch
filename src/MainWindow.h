@@ -182,6 +182,11 @@ struct SnapshotInventoryRow {
     QString status;
     QString relativePath;
     QString scope;
+    // Round 235 (the stale rollback-staging cleanup): the helper's additive
+    // 9th-column per-row delete classification (deletable | current-undo |
+    // home-undo | cannot-verify); empty for numeric snapshots (the existing
+    // numeric delete path).
+    QString deleteClass;
 };
 
 // One parsed firmware boot entry from the helper's `efi-list` TAB-separated

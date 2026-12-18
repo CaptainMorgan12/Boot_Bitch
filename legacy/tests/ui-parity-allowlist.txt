@@ -2289,6 +2289,17 @@ The snapshot deletion completed (%1); the snapshot inventory is reloaded in the 
 The snapshot deletion did not complete. Review the Logs for the outcome.
 The snapshot deletion failed.
 The snapshot deletion partially completed: %1. Review the per-id outcomes in the Snapshots details pane and Logs.
+# --- Round 235 (the stale rollback-staging cleanup): the modern-GUI-only
+# delete gating + appendLog wording for the undo-point delete arm.  [feature]
+# bucket: the legacy Qt3 GUI has no Snapshots-tab delete flow (the
+# round-104/134/135/146/147/220/227 N-A precedent; the 9th-column
+# deletable/protected classification and the per-row disabled reasons never
+# render there).  The helper's own msg:/reason: keys ride the [helper] block.
+Deleting %1 running-host Btrfs snapshot(s) + %2 rollback backup(s): %3.
+Deleting %1 Btrfs snapshot(s) + %2 rollback backup(s) for the repair target: %3.
+The selected rollback backup is the current (newest) preserved undo point — protected; cancel the staged rollback first.
+The selected rollback backup is the /home rollback's preserved undo point and cannot be deleted.
+The preserved undo-point state could not be verified, so the rollback backup cannot be deleted safely.
 # --- Round 13 of 0.2.32 (the delete-completion auto-inspect): the honest
 # fallback notes.  [feature] bucket: the legacy Qt3 GUI has no Snapshots
 # tab (the round-104/134/135/146/147 N-A precedent).
@@ -2870,6 +2881,27 @@ Snapshot %1 cannot be deleted: it is the actively staged rollback snapshot — c
 A staged rollback state exists but its source snapshot id could not be resolved; the staged snapshot is not protected from this deletion.
 The staged rollback completed but its source snapshot record could not be persisted; the staged snapshot is not protected from deletion until the record is written.
 it is the actively staged rollback snapshot — cancel the staged rollback first.
+# --- Round 235 (the stale rollback-staging cleanup): the helper msg-key +
+# reason-key localisations for the undo-point delete arm.  [helper] bucket:
+# the legacy GUI shows the ported helper's msg:/reason: lines verbatim (the
+# port carries the identical undo-delete verbs — Etch has no btrfs/snapper
+# GUI, the round-104/134/135/146/147/220/227 N-A precedent).
+the current (newest) preserved undo point — protected; cancel the staged rollback first.
+the /home rollback's preserved undo point — protected.
+the preserved undo-point state could not be verified; nothing can be deleted safely.
+btrfs refused the deletion (exit code %1).
+btrfs reported success but the rollback backup is still present on the top level.
+Rollback backup %1 deleted.
+Rollback backup %1 was already gone; nothing was deleted.
+Rollback backup %1 cannot be deleted: it is the current (newest) preserved undo point — cancel the staged rollback first.
+Rollback backup %1 cannot be deleted: it is the /home rollback's preserved undo point.
+Rollback backup %1 cannot be deleted: the preserved undo-point state could not be verified.
+%1 is not a deletable rollback-backup name.
+Rollback backup %1 could not be deleted: btrfs refused it (exit code %2).
+Rollback backup %1: btrfs reported success but the backup is still present; the outcome is recorded as a failure.
+ROLLBACK BACKUP DELETE SKIPPED: the confirmation prompt was declined or expired; no changes were made.
+Rollback backup deletion complete: %1 deleted, %2 already gone, %3 failed.
+Rollback backup deletion partially completed: %1 deleted, %2 already gone, %3 failed.
 # --- Round 149/150 (the /boot capture + the target /home opt-in): the
 # helper msg-key localisations for the round-149 /boot capture expansion
 # (boot-capture-* / boot-restore-* / the separate-boot bounded-capture

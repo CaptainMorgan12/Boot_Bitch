@@ -206,6 +206,11 @@ case "${1:-}" in
                 # a nonzero pin models a delete that cannot run (the leftover
                 # naming arm), never a silent delete swallow.
                 [[ "${FAKE_BTRFS_DELETE_RC:-0}" == 0 ]] || exit "${FAKE_BTRFS_DELETE_RC}"
+                # Round 235 (the stale rollback-staging cleanup): the residue
+                # seam — a keep pin models a delete that REPORTS success but
+                # leaves the subvolume behind (the ABSENT re-enumeration then
+                # fails closed), never a silent drop.
+                [[ "${FAKE_BTRFS_DELETE_KEEP:-0}" == 1 ]] && exit 0
                 rm -rf -- "${3:-}"
                 ;;
             create)
@@ -819,7 +824,7 @@ if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="1" && $NF=="cm9vdA=="' <<<"$filtered_hos
     printf '%s\n' "$filtered_host_list" >&2
     exit 1
 fi
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $NF=="aG9tZQ=="' <<<"$filtered_host_list" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $8=="aG9tZQ=="' <<<"$filtered_host_list" | grep -q .; then
     echo 'FAIL: the host list did not list the @home/.snapshots store with the scope=home tag' >&2
     printf '%s\n' "$filtered_host_list" >&2
     exit 1
@@ -911,7 +916,7 @@ if awk -F'\t' '$1=="SNAPSHOT" && $8!="aG9tZQ=="' <<<"$scope_home_list" | grep -q
     printf '%s\n' "$scope_home_list" >&2
     exit 1
 fi
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $NF=="aG9tZQ=="' <<<"$scope_home_list" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $8=="aG9tZQ=="' <<<"$scope_home_list" | grep -q .; then
     echo 'FAIL: --scope home did not list the home row 2' >&2; printf '%s\n' "$scope_home_list" >&2; exit 1
 fi
 scope_root_list="$(run_harness 'run_host_snapshots list --scope root')"
@@ -1006,7 +1011,7 @@ grep -Fq $'SNAPSHOT\t1\t' <<<"$staged_list" \
     || { echo 'FAIL: the staged host list dropped the migrated store snapshot 1' >&2; printf '%s\n' "$staged_list" >&2; exit 1; }
 grep -Fq $'SNAPSHOT\t2\t' <<<"$staged_list" \
     || { echo 'FAIL: the staged host list dropped the migrated store snapshot 2' >&2; printf '%s\n' "$staged_list" >&2; exit 1; }
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="9" && $NF=="aG9tZQ=="' <<<"$staged_list" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="9" && $8=="aG9tZQ=="' <<<"$staged_list" | grep -q .; then
     echo 'FAIL: the staged host list did not keep the @home/.snapshots store with the scope=home tag' >&2
     printf '%s\n' "$staged_list" >&2
     exit 1
@@ -2403,12 +2408,12 @@ build_home_host_fixture
 mkdir -p "$sandbox/top/@rollback-before-20261203-101010" \
          "$sandbox/top/@home-rollback-before-20261203-101010"
 d8_list="$(run_harness "$home_rollback_env; run_host_snapshots list")"
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="@home-rollback-before-20261203-101010" && $NF=="aG9tZQ=="' <<<"$d8_list" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="@home-rollback-before-20261203-101010" && $8=="aG9tZQ=="' <<<"$d8_list" | grep -q .; then
     echo 'FAIL: the D8 ladder did not tag the home undo with scope=home' >&2
     printf '%s\n' "$d8_list" >&2
     exit 1
 fi
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="@rollback-before-20261203-101010" && $NF=="dW5kby1wb2ludA=="' <<<"$d8_list" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="@rollback-before-20261203-101010" && $8=="dW5kby1wb2ludA=="' <<<"$d8_list" | grep -q .; then
     echo 'FAIL: the D8 ladder moved the root undo out of the undo-point scope' >&2
     printf '%s\n' "$d8_list" >&2
     exit 1
@@ -3847,7 +3852,7 @@ grep -Fq $'SNAPSHOT\t1\t' <<<"$damaged_list" \
 # @home store is the home scope, the root store stays root.
 grep -Fq $'SNAPSHOT\t7\t' <<<"$damaged_list" \
     || { echo 'FAIL: the damaged-target fail-open list dropped the foreign-store snapshot 7' >&2; printf '%s\n' "$damaged_list" >&2; exit 1; }
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="7" && $NF=="aG9tZQ=="' <<<"$damaged_list" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="7" && $8=="aG9tZQ=="' <<<"$damaged_list" | grep -q .; then
     echo 'FAIL: the damaged-target fail-open list did not tag the @home store row with scope=home' >&2
     printf '%s\n' "$damaged_list" >&2
     exit 1
@@ -3958,7 +3963,7 @@ if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="1" && $NF=="cm9vdA=="' <<<"$target_filte
     printf '%s\n' "$target_filtered" >&2
     exit 1
 fi
-if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $NF=="aG9tZQ=="' <<<"$target_filtered" | grep -q .; then
+if ! awk -F'\t' '$1=="SNAPSHOT" && $2=="2" && $8=="aG9tZQ=="' <<<"$target_filtered" | grep -q .; then
     echo 'FAIL: the target list did not list the @home/.snapshots store with the scope=home tag' >&2
     printf '%s\n' "$target_filtered" >&2
     exit 1
@@ -6073,5 +6078,95 @@ grep -Fq 'PLAN_OK=1' <<<"$s16_9b_t" \
     || { echo 'FAIL: the degraded target home plan did not complete with PLAN_OK=1' >&2; printf '%s\n' "$s16_9b_t" >&2; exit 1; }
 grep -Fq 'Created: unavailable (btrfs metadata unavailable)' <<<"$s16_9b_t" \
     || { echo 'FAIL: the degraded target home plan lacks the Created metadata-unavailable marker' >&2; printf '%s\n' "$s16_9b_t" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Round 235 (the stale rollback-staging cleanup): the undo-point delete arm.
+# A provably-safe stale staging name deletes (CONFIRM accepted) with the
+# ABSENT re-enumeration proof; a decline changes nothing; the CURRENT (newest)
+# preserved undo refuses with the D6 reason; a residue the re-enumeration
+# still lists fails closed; a cannot-verify tool state refuses honestly.
+# ---------------------------------------------------------------------------
+build_undo_delete_fixture() {
+    local top="$sandbox/top"
+    rm -rf -- "$top" "${sandbox:?}/home" "${sandbox:?}/etc-snapper"
+    mkdir -p "$top/@/etc" "$top/@/.snapshots/1/snapshot/etc" \
+        "$sandbox/home"/.snapshots/7/snapshot
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@/.snapshots/1/snapshot/etc/os-release"
+    cat > "$top/@/.snapshots/1/info.xml" <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>root store snapshot</description>
+</snapshot>
+XML
+    cat > "$sandbox/home"/.snapshots/7/info.xml <<'XML'
+<?xml version="1.0"?>
+<snapshot>
+  <type>single</type>
+  <description>home store snapshot (home scope)</description>
+</snapshot>
+XML
+    # Two root undo points: the older (20261203) is the provably-safe stale
+    # name; the newer (20261204) is the D6-protected current undo point.  Each
+    # carries a valid root so the label proof succeeds (the classification is
+    # driven for real — never a stub).
+    mkdir -p "$top/@rollback-before-20261203-101010/etc" \
+             "$top/@rollback-before-20261204-121212/etc"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@rollback-before-20261203-101010/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@rollback-before-20261203-101010/etc/fstab"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@rollback-before-20261204-121212/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@rollback-before-20261204-121212/etc/fstab"
+}
+
+# R235-1: the provably-safe stale name deletes — accepted CONFIRM, the older
+# undo gone (the ABSENT re-enumeration proves it), the newer current undo kept.
+build_undo_delete_fixture
+undo_delete_accept="$(run_harness 'run_host_snapshots delete @rollback-before-20261203-101010')"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_UNDO=SUCCESS' <<<"$undo_delete_accept" \
+    || { echo 'FAIL: the stale undo delete did not succeed' >&2; printf '%s\n' "$undo_delete_accept" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@rollback-before-20261203-101010:deleted' <<<"$undo_delete_accept" \
+    || { echo 'FAIL: the stale undo delete did not emit the deleted outcome' >&2; printf '%s\n' "$undo_delete_accept" >&2; exit 1; }
+[[ ! -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the stale undo subvolume survived the accepted delete' >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261204-121212" ]] \
+    || { echo 'FAIL: the accepted delete removed the current undo point' >&2; exit 1; }
+
+# R235-2: the decline changes nothing (per-action, never an abort).
+build_undo_delete_fixture
+undo_delete_decline="$(run_harness 'confirm_snapshot_undo_delete() { return 1; }; run_host_snapshots delete @rollback-before-20261203-101010')"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_UNDO=DECLINED' <<<"$undo_delete_decline" \
+    || { echo 'FAIL: the stale undo delete decline was not reported' >&2; printf '%s\n' "$undo_delete_decline" >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the declined delete still removed the stale undo subvolume' >&2; exit 1; }
+
+# R235-3: the current (newest) preserved undo refuses with the D6 reason.
+build_undo_delete_fixture
+undo_delete_current="$(run_harness 'run_host_snapshots delete @rollback-before-20261204-121212' 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-current-undo' <<<"$undo_delete_current" \
+    || { echo 'FAIL: the current undo delete did not refuse with the D6 reason' >&2; printf '%s\n' "$undo_delete_current" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@rollback-before-20261204-121212:failed' <<<"$undo_delete_current" \
+    || { echo 'FAIL: the current undo refusal outcome is missing' >&2; printf '%s\n' "$undo_delete_current" >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261204-121212" ]] \
+    || { echo 'FAIL: the current undo subvolume was deleted despite the refusal' >&2; exit 1; }
+
+# R235-4: a residue the re-enumeration still lists fails closed (the delete
+# reported success but the subvolume survived — the round-74/75 discipline).
+build_undo_delete_fixture
+undo_delete_residue="$(run_harness 'export FAKE_BTRFS_DELETE_KEEP=1; run_host_snapshots delete @rollback-before-20261203-101010' 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-undo-verify-failed' <<<"$undo_delete_residue" \
+    || { echo 'FAIL: the residue delete did not fail closed with the verify reason' >&2; printf '%s\n' "$undo_delete_residue" >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the residue delete removed the subvolume it could not verify' >&2; exit 1; }
+
+# R235-5: a cannot-verify tool state refuses honestly (a degraded subvolume
+# proof on the newest undo -> the fail-closed state, nothing deletable).
+build_undo_delete_fixture
+undo_delete_cannot="$(run_harness "export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@rollback-before-20261204-121212\"; run_host_snapshots delete @rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-cannot-verify' <<<"$undo_delete_cannot" \
+    || { echo 'FAIL: the cannot-verify delete did not refuse honestly' >&2; printf '%s\n' "$undo_delete_cannot" >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the cannot-verify delete still removed the stale undo' >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."
