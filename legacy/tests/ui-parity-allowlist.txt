@@ -3761,7 +3761,11 @@ Remove kernel
 Remove orphaned build support
 Run the %1 diagnostic before using the Kernel manager.
 Run the kernel diagnostic for the current scope first.
-Scope: running host
+# (2026-12-17, the Default-column round): "Scope: running host" (the
+# kernel-manager's tab-specific scope label) left the modern source — the
+# scope-label reuse makes the Kernels tab render the shared "Host
+# maintenance: %1" / "Target: %1" wording, so the modern-only entry is gone
+# (the legacy GUI never carried it; nothing to port).
 Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility.
 Select an installed kernel.
 Select and commit a repair target, then run its diagnostics.
@@ -3796,8 +3800,15 @@ repository-latest %1 · not installed
 running
 stale
 # (2026-12-17, the integration close): the boot-selection column tooltips + the strict held-membership forms — the modern-only Kernels-tab surface (the D6 ruling).
-No explicit next-boot selection is set; the boot history names this kernel as the last successful boot.
-No explicit next-boot selection is set; the last successful boot used this kernel (the running kernel).
+# (2026-12-17, the Default-column round): the two Default-column tooltip tails
+# were reworded (the "No explicit next-boot selection is set; " prefix was
+# dropped — the tails now render only when the marker shows), and the
+# standalone Default-column cells ("Standard kernel" / "Running kernel") are
+# new modern-only Kernels-tab strings with no legacy analog.
+The boot history names this kernel as the last successful boot.
+The last successful boot used this kernel (the running kernel).
+Running kernel
+Standard kernel
 The kernel the boot loader boots from next: the explicit saved selection, or the last successfully booted kernel when no selection is set.
 The next boot will use this kernel: the BLS default entry names it.
 The next boot will use this kernel: the grubenv saved_entry names it.

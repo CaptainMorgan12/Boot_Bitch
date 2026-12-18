@@ -32172,6 +32172,23 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
     // nothing (the indicator drains honestly).
     m_repairCompletionRegenPending = false;
     updateBusyIndicator();
+    // Round N (the Default-column completion re-derive — the user's TUXEDO
+    // finding): a completed kernel-family repair must re-derive the Kernels
+    // table at the completion marker — the invalidation below just removed
+    // the cached kernel section, so the re-render shows the honest
+    // "evidence regenerating" gate state instead of the pre-action rows, and
+    // the fresh render lands when the scheduled regeneration commits (the
+    // existing refreshCapabilities → updateTabVisibility chain).  Without
+    // this, the tab kept showing the pre-action rows until the regen
+    // finished — or forever with auto-refresh disabled.
+    const auto kernelsFamilyKey = [](const QStringList &keys) {
+        for (const QString &key : keys) {
+            if (key == QStringLiteral("kernels") || key.startsWith(QStringLiteral("kernels:"))) {
+                return true;
+            }
+        }
+        return false;
+    };
     if (failed) {
         // Round 194 (ITEM 3): the failure invalidation follows the explicit
         // change evidence — the scoped set for the stages the transcript
@@ -32185,6 +32202,9 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
             return;
         }
         invalidateDiagnosticsForRepair(changedKeys, /*failed=*/false, reason, kind);
+        if (kernelsFamilyKey(changedKeys)) {
+            refreshKernelManagerTable();
+        }
         return;
     }
     const QStringList invalidatingKeys =
@@ -32224,6 +32244,9 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
     }
     invalidateDiagnosticsForRepair(invalidatingKeys, /*failed=*/false, reason, kind,
                                     /*modified=*/true, freshSections);
+    if (kernelsFamilyKey(invalidatingKeys)) {
+        refreshKernelManagerTable();
+    }
 }
 
 // Round 119 (ITEM 1): the success-terminal handler.  runPrivilegedRequest()
@@ -32402,6 +32425,21 @@ void MainWindow::handleIndividualRepairCancelTerminal(const QStringList &toolKey
                                 : tr("Interactive repair session: the affected diagnostic sections were regenerated in place (%1).")
                                       .arg(orderedDiagnosticSections(m_walkthroughCommittedSections.values()).join(QStringLiteral(", "))),
                             QStringLiteral("INFO"), kind);
+            // Round N (the Default-column completion re-derive — the user's
+            // TUXEDO finding): the in-terminal commit cached the FRESH kernel
+            // section, so re-render the Kernels table from it (the same
+            // kernels-family re-derive as the success/failure completions).
+            const auto kernelsCancelKey = [&keys] {
+                for (const QString &key : keys) {
+                    if (key == QStringLiteral("kernels") || key.startsWith(QStringLiteral("kernels:"))) {
+                        return true;
+                    }
+                }
+                return false;
+            };
+            if (kernelsCancelKey()) {
+                refreshKernelManagerTable();
+            }
             return;
         }
     }
@@ -32422,6 +32460,23 @@ void MainWindow::handleIndividualRepairCancelTerminal(const QStringList &toolKey
                     QStringLiteral("WARNING"), kind);
     scheduleEvidenceRefresh(
         QStringLiteral("cancelled repair reported a change before the abort"));
+    // Round N (the Default-column completion re-derive — the user's TUXEDO
+    // finding): a cancelled kernel-family repair that reported a change
+    // invalidated the cached kernel section — re-render the Kernels table
+    // from the honest post-cancel state instead of the pre-action rows.
+    {
+        const auto kernelsCancelKey = [&keys] {
+            for (const QString &key : keys) {
+                if (key == QStringLiteral("kernels") || key.startsWith(QStringLiteral("kernels:"))) {
+                    return true;
+                }
+            }
+            return false;
+        };
+        if (kernelsCancelKey()) {
+            refreshKernelManagerTable();
+        }
+    }
 }
 
 // Round 120 (ITEM 2): the Boot entries Save batch's success-terminal handler —
@@ -40355,8 +40410,12 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerTable->clearContents();
     m_kernelManagerTable->setRowCount(0);
     if (m_kernelManagerScopeLabel) {
+        // The shared scope-label form (updateTargetLabels' per-tab wording):
+        // the Kernels tab reuses the "Host maintenance: %1" / "Target: %1"
+        // strings with the device path — no tab-specific wording.
         m_kernelManagerScopeLabel->setText(m_hostMaintenanceMode
-            ? tr("Scope: running host")
+            ? tr("Host maintenance: %1").arg(m_hostPrimaryPath.isEmpty()
+                ? QStringLiteral("unresolved") : m_hostPrimaryPath)
             : tr("Target: %1").arg(m_previewTargetPath.isEmpty() ? tr("none selected") : m_previewTargetPath));
     }
     if (!gateReason.isEmpty()) {
@@ -40389,9 +40448,10 @@ void MainWindow::refreshKernelManagerTable()
     QHash<QString, QString> installedSizes;        // version -> "size="
     QHash<QString, QPair<QString, QString>> priorCandidates; // version -> (candidate, pkgs)
     QHash<QString, QString> bootSelections; // version -> "available" | "unavailable|reason:..."
-    // The Default-column evidence (the "Kernel default boot:" line): the
-    // explicit saved selection ("explicit <kver> source=...") or the honest
-    // unselected state ("unselected fallback=<kver> basis=...").
+    // The Default-column evidence: the "Standard kernel:" human marker plus
+    // the "explicit <kver> source=..." classification line (the explicit saved
+    // selection) or the honest unselected state
+    // ("unselected fallback=<kver> basis=...").
     QString kernelDefaultExplicitKver;
     QString kernelDefaultExplicitSource;
     QString kernelDefaultFallback;
@@ -40532,20 +40592,37 @@ void MainWindow::refreshKernelManagerTable()
             if (!kver.isEmpty() && !state.isEmpty()) {
                 bootSelections.insert(kver, state);
             }
-        } else if (starts(line, "Kernel default boot:")) {
-            // The Default column (the user's "Boot default" design): which
-            // installed kernel the boot chain boots from next —
-            // "explicit <kver> source=<saved-entry|bls-default>" (the
-            // saved_entry/BLS default names that kernel) or
-            // "unselected fallback=<kver> basis=<running|boot-history>"
-            // (no explicit selection; the last successful boot used that
-            // kernel) / "unselected fallback=none".  SOFT evidence — an
-            // older baseline simply lacks this line (the fallback below).
-            const QString rest = line.mid(20).trimmed();
-            const QStringList tokens = rest.split(QLatin1Char(' '), Qt::SkipEmptyParts);
+        } else if (starts(line, "Standard kernel:")) {
+            // The user-facing explicit-default evidence line (the "Standard
+            // kernel: %1." human marker — the "Running kernel: %1." /
+            // "Newest installed kernel: %1." register): emitted ONLY when the
+            // default-boot evidence classifies an explicit selection.  The
+            // classification line below is the same fact's machine rendering
+            // (it carries the source detail for the marker tooltip).  SOFT
+            // evidence — an older baseline simply lacks the line.
+            kernelDefaultBootSawLine = true;
+            QString kver = line.mid(17).trimmed();
+            if (kver.endsWith(QLatin1Char('.'))) {
+                kver.chop(1);
+            }
+            if (!kver.isEmpty()) {
+                kernelDefaultExplicitKver = kver;
+            }
+        } else if (starts(line, "explicit ") || starts(line, "unselected ")) {
+            // The Default-column classification evidence — the helper's ACTUAL
+            // bare emission (the helper is the shipped evidence producer; the
+            // "Kernel default boot:" prefix this parser once expected never
+            // existed in the emission, which left the Default column stale):
+            //   explicit <kver> source=<saved-entry|bls-default>
+            //   unselected fallback=<kver> basis=<running|boot-history>
+            //   unselected fallback=none
+            // The explicit kver comes from the "Standard kernel:" line above
+            // when present; the "explicit ..." line's source feeds the marker
+            // tooltip (and the kver stays the belt-and-braces fallback).
+            const QStringList tokens = line.split(QLatin1Char(' '), Qt::SkipEmptyParts);
             if (!tokens.isEmpty() && tokens.first() == QStringLiteral("explicit")) {
                 kernelDefaultBootSawLine = true;
-                if (tokens.size() >= 2) {
+                if (kernelDefaultExplicitKver.isEmpty() && tokens.size() >= 2) {
                     kernelDefaultExplicitKver = tokens.at(1);
                 }
                 for (const QString &token : tokens) {
@@ -40588,11 +40665,11 @@ void MainWindow::refreshKernelManagerTable()
         }
     }
 
-    // The Default column derives from the "Kernel default boot:" evidence
-    // line.  An older baseline without the line (the table gate already
-    // excludes it) falls back honestly to the running kernel — the design's
-    // no-explicit-selection shape (host scope only; a target has no running
-    // kernel).
+    // The Default column derives from the "Standard kernel:" / bare
+    // classification evidence.  An older baseline without the lines (the table
+    // gate already excludes it) falls back honestly to the running kernel —
+    // the design's no-explicit-selection shape (host scope only; a target has
+    // no running kernel).
     if (!kernelDefaultBootSawLine && !running.isEmpty() && running != QStringLiteral("none")) {
         kernelDefaultFallback = running;
         kernelDefaultBasis = QStringLiteral("running");
@@ -40652,18 +40729,27 @@ void MainWindow::refreshKernelManagerTable()
             || orphanedKernels.contains(version);
         row.hasIncompat = incompatKernels.contains(version);
         row.bootSelection = bootSelections.value(version);
-        // The Default-column state: the explicit saved selection names
-        // exactly one row; without one, the last-successful-boot fallback
-        // kernel carries the honest "current" marker.
+        // The Default column carries BOTH markers (the user's coexistence
+        // ruling): the designated next-boot kernel ("Standard kernel") and the
+        // running kernel ("Running kernel") show regardless of each other; on
+        // the same row the stronger "Standard kernel" marker wins.  The
+        // running marker's kernel is the running-kernel evidence on the host
+        // (the fallback line is only emitted in the unselected state — the
+        // explicit classification returns early), else the unselected-fallback
+        // kernel (the target's boot-history basis).
+        const QString runningMarkerKver = !kernelDefaultFallback.isEmpty()
+            && kernelDefaultFallback != QStringLiteral("none")
+                ? kernelDefaultFallback
+                : running;
         if (!kernelDefaultExplicitKver.isEmpty() && version == kernelDefaultExplicitKver) {
             row.defaultBootKind = QStringLiteral("explicit");
             row.defaultBootSource = kernelDefaultExplicitSource;
-        } else if (kernelDefaultExplicitKver.isEmpty()
-                   && !kernelDefaultFallback.isEmpty()
-                   && kernelDefaultFallback != QStringLiteral("none")
-                   && version == kernelDefaultFallback) {
-            row.defaultBootKind = QStringLiteral("current");
-            row.defaultBootSource = kernelDefaultBasis;
+        } else if (!runningMarkerKver.isEmpty()
+                   && runningMarkerKver != QStringLiteral("none")
+                   && version == runningMarkerKver) {
+            row.defaultBootKind = QStringLiteral("running");
+            row.defaultBootSource = kernelDefaultBasis.isEmpty()
+                ? QStringLiteral("running") : kernelDefaultBasis;
         }
         const QPair<QString, QString> prior = priorCandidates.value(version);
         row.priorCandidateVersion = prior.first;
@@ -40761,20 +40847,21 @@ void MainWindow::refreshKernelManagerTable()
     for (int r = 0; r < rows.size(); ++r) {
         const KernelManagerRow &row = rows.at(r);
         // The Default column: the honest next-boot marker (the explicit
-        // saved selection) or the honest fallback marker (no explicit
-        // selection — the last successful boot), the other rows blank.
+        // saved selection) and the running-kernel marker — the user's two
+        // noun phrases ("Standard kernel" / "Running kernel"), both shown
+        // when both apply, the other rows blank.
         QString defaultText;
         QString defaultTip;
         if (row.defaultBootKind == QStringLiteral("explicit")) {
-            defaultText = tr("Yes");
+            defaultText = tr("Standard kernel");
             defaultTip = row.defaultBootSource == QStringLiteral("bls-default")
                 ? tr("The next boot will use this kernel: the BLS default entry names it.")
                 : tr("The next boot will use this kernel: the grubenv saved_entry names it.");
-        } else if (row.defaultBootKind == QStringLiteral("current")) {
-            defaultText = tr("Yes (current)");
+        } else if (row.defaultBootKind == QStringLiteral("running")) {
+            defaultText = tr("Running kernel");
             defaultTip = row.defaultBootSource == QStringLiteral("boot-history")
-                ? tr("No explicit next-boot selection is set; the boot history names this kernel as the last successful boot.")
-                : tr("No explicit next-boot selection is set; the last successful boot used this kernel (the running kernel).");
+                ? tr("The boot history names this kernel as the last successful boot.")
+                : tr("The last successful boot used this kernel (the running kernel).");
         }
         const QString identity = row.repoLatest
             ? tr("repository-latest %1").arg(row.version)

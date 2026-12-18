@@ -36973,7 +36973,16 @@ grubenv_saved_entry_evidence()
 # The kernel manager's Default-column evidence (the user's "Boot default"
 # design): which installed kernel the boot chain will boot from next.
 # ---------------------------------------------------------------------------
-# Prints ONE of
+# Prints (the explicit state emits the human marker AND the machine
+# classification line — one fact, two renderings; the human line is the
+# user-facing evidence, the classification line carries the source detail the
+# GUI's marker tooltip consumes)
+#   Standard kernel: <kver>.               the user-facing human evidence line
+#                                          (the "Running kernel: %1." /
+#                                          "Newest installed kernel: %1."
+#                                          register) — emitted ONLY when the
+#                                          default-boot evidence classifies an
+#                                          explicit selection
 #   explicit <kver> source=saved-entry     the grubenv saved_entry under
 #                                          GRUB_DEFAULT=saved resolves to <kver>
 #                                          (non-BLS GRUB — the shared
@@ -37010,6 +37019,7 @@ kernel_default_boot_evidence()
             if [[ "$default_setting" == saved && -n "$saved_entry" ]]; then
                 while IFS=$'\t' read -r version id; do
                     if [[ "$id" == "$saved_entry" && -n "$version" ]]; then
+                        printf 'Standard kernel: %s.\n' "$version"
                         printf 'explicit %s source=bls-default\n' "$version"
                         return 0
                     fi
@@ -37023,6 +37033,7 @@ kernel_default_boot_evidence()
             if [[ "$default_setting" == saved ]] \
                 && IFS=$'\t' read -r kind value kver < <(grubenv_saved_entry_classification || true) \
                 && [[ "$kind" == resolved && -n "$kver" ]]; then
+                printf 'Standard kernel: %s.\n' "$kver"
                 printf 'explicit %s source=saved-entry\n' "$kver"
                 return 0
             fi

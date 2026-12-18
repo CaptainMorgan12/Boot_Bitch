@@ -2605,9 +2605,12 @@ private:
         // baseline lacks the lines (the button fails closed either way).
         QString bootSelection;
         // The Default column (the user's "Boot default" design): the honest
-        // next-boot state per row — "explicit" (the saved selection names
-        // this kernel), "current" (no explicit selection; the last
-        // successful boot used this kernel) or empty (the honest blank).
+        // per-row markers — "explicit" (the saved selection names this
+        // kernel — the "Standard kernel" marker) and "running" (the running
+        // kernel — the "Running kernel" marker; the target's boot-history
+        // fallback basis rides the same kind), both shown when both apply,
+        // or empty (the honest blank).  The stronger "explicit" marker wins
+        // when the same row is both.
         // defaultBootSource names the evidence basis for the tooltip:
         // saved-entry | bls-default | running | boot-history.
         QString defaultBootKind;

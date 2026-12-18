@@ -66,7 +66,7 @@ for fn in apt_installed_kernel_packages apt_installed_kernel_support_packages ap
     pacman_install_missing_kernel_headers \
     repair_kernel_cleanup repair_kernel_remove_oldest repair_kernel_remove_newest \
     repair_kernel_remove_orphaned_headers repair_kernel_remove_orphaned_kernels \
-    repair_kernel_remove_orphaned_support \
+    repair_kernel_remove_orphaned_support kernel_default_boot_evidence \
     repair_kernel_install_headers repair_kernel_reinstall repair_kernel_install_repo_latest \
     repair_kernel_verify; do
     grep -q "^${fn}()" "$HELPER" || fail "helper is missing ${fn}()"
@@ -5975,5 +5975,71 @@ KERNEL_BASELINE_B64=""
 # End of the F2/F3 scope: drop the fixture dpkg stub (the contract's last
 # block) — nothing after this point runs under the harness environment.
 unset -f dpkg fixture_cmpver_groups
+
+# ---------------------------------------------------------------------------
+# The Default-column evidence emission shape (the parser/emitter contract —
+# the user's TUXEDO finding): the GUI parses the helper's ACTUAL emission —
+# the human "Standard kernel: %1." marker for the explicit selection (the
+# machine "explicit ..." classification line beside it carries the source
+# detail) and the bare "unselected ..." lines for the honest unselected
+# state.  Drive the REAL kernel_default_boot_evidence with stubbed readers
+# across the honest shapes (a self-contained subshell — nothing leaks back
+# into the harness).
+# ---------------------------------------------------------------------------
+(
+    evd_root="$sandbox/evidence"
+    mkdir -p "$evd_root/etc/default" "$evd_root/boot/grub" "$evd_root/boot/loader/entries"
+    printf 'GRUB_DEFAULT=saved\n' > "$evd_root/etc/default/grub"
+    grub_env_path() { printf '/boot/grub/grubenv\n'; }
+    grub2_layout_detected() { return "${EVD_BLS:-1}"; }
+    fedora_bls_entry_ids() { printf '7.2.0-fake\tabc123-7.2.0-fake\n'; }
+    grubenv_saved_entry_classification() {
+        printf 'resolved\tgnulinux-advanced-abc-7.1.8.2-tuxedo\t7.1.8.2-tuxedo\n'
+    }
+    boot_history_collect() { :; }
+    TARGET_ROOT="$evd_root"
+    TARGET_BOOTLOADER_BACKEND=grub
+
+    # A: non-BLS explicit saved_entry -> the human marker + the machine line.
+    : > "$evd_root/boot/grub/grubenv"
+    RUNNING_HOST_MODE=1
+    KERNEL_RUNNING='7.1.9.1-tuxedo'
+    evd_out="$(kernel_default_boot_evidence)"
+    printf '%s\n' "$evd_out" | grep -qx 'Standard kernel: 7.1.8.2-tuxedo.' \
+        || fail 'explicit saved_entry emits the human "Standard kernel: <kver>." marker'
+    printf '%s\n' "$evd_out" | grep -qx 'explicit 7.1.8.2-tuxedo source=saved-entry' \
+        || fail 'explicit saved_entry keeps the machine classification line'
+    [[ "$(printf '%s\n' "$evd_out" | wc -l)" -eq 2 ]] \
+        || fail 'the explicit state emits exactly the two lines (human marker + classification)'
+
+    # B: GRUB_DEFAULT is not saved -> the bare unselected line only.
+    printf 'GRUB_DEFAULT=0\n' > "$evd_root/etc/default/grub"
+    evd_out="$(kernel_default_boot_evidence)"
+    printf '%s\n' "$evd_out" | grep -qx 'unselected fallback=7.1.9.1-tuxedo basis=running' \
+        || fail 'the unselected state emits the bare fallback line'
+    if printf '%s\n' "$evd_out" | grep -q 'Standard kernel'; then
+        fail 'the unselected state must not emit a Standard kernel line'
+    fi
+    printf 'GRUB_DEFAULT=saved\n' > "$evd_root/etc/default/grub"
+
+    # C: BLS explicit -> the human marker with the bls-default machine line.
+    EVD_BLS=0
+    printf 'saved_entry=abc123-7.2.0-fake\n' > "$evd_root/boot/grub/grubenv"
+    evd_out="$(kernel_default_boot_evidence)"
+    printf '%s\n' "$evd_out" | grep -qx 'Standard kernel: 7.2.0-fake.' \
+        || fail 'BLS saved_entry emits the human Standard kernel marker'
+    printf '%s\n' "$evd_out" | grep -qx 'explicit 7.2.0-fake source=bls-default' \
+        || fail 'BLS saved_entry keeps the machine bls-default classification line'
+    EVD_BLS=1
+
+    # D: target scope without a boot-history proof -> the honest none line.
+    rm -f "$evd_root/boot/grub/grubenv"
+    RUNNING_HOST_MODE=0
+    KERNEL_RUNNING=''
+    BOOT_HISTORY_LAST_SUCCESSFUL_KERNEL=''
+    evd_out="$(kernel_default_boot_evidence)"
+    printf '%s\n' "$evd_out" | grep -qx 'unselected fallback=none' \
+        || fail 'no provable fallback reports fallback=none'
+)
 
 echo 'kernels-cleanup-contract: PASS'
