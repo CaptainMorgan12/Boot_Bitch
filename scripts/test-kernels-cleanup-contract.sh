@@ -191,6 +191,41 @@ awk '/^adaptive_initramfs_repair\(\)$/,/^}/' "$HELPER" \
     | grep -F 'is_tuxedo_uki_layout' >/dev/null \
     || fail 'the verify-only shape does not consult the UKI-embed consumer gate'
 
+# ---- C1b (the 2026-12-18 UKI re-point fix) static wiring -------------------
+# The shared re-point helper exists and every kernels-family path whose dpkg/
+# apt apply can trigger the vendor UKI postrm hook (remove-partial /
+# remove-orphaned-support) re-points the UKI at the newest kernel on a
+# UKI-primary layout, while the make-default (boot-prior) re-embeds the
+# SELECTED kernel through the same helper.
+grep -q '^tuxedo_uki_repoint_kernel()' "$HELPER" \
+    || fail 'the shared UKI re-point helper is missing'
+awk '/^repair_kernel_remove_partial\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'tuxedo_uki_repoint_kernel "$(newest_tuxedo_kernel)"' >/dev/null \
+    || fail 'remove-partial does not re-point the UKI at the newest kernel'
+awk '/^repair_kernel_remove_partial\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'is_tuxedo_uki_layout' >/dev/null \
+    || fail 'remove-partial does not gate the re-point on the UKI-primary layout'
+awk '/^repair_kernel_remove_orphaned_support\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'tuxedo_uki_repoint_kernel "$(newest_tuxedo_kernel)"' >/dev/null \
+    || fail 'remove-orphaned-support does not re-point the UKI at the newest kernel'
+awk '/^repair_kernel_remove_orphaned_support\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'is_tuxedo_uki_layout' >/dev/null \
+    || fail 'remove-orphaned-support does not gate the re-point on the UKI-primary layout'
+awk '/^kernel_boot_selection_ensure\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'tuxedo_uki_repoint_kernel "$kver"' >/dev/null \
+    || fail 'boot-prior does not re-embed the selected kernel through the shared helper'
+awk '/^kernel_boot_selection_ensure\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'reason kernel-boot-default-switched-uki' >/dev/null \
+    || fail 'boot-prior does not emit the both-paths completion reason'
+# The honest mismatch evidence: the re-point names the embedded kernel AND the
+# requested kernel and fails closed (never a silent wrong embed).
+awk '/^tuxedo_uki_repoint_kernel\(\)$/,/^}/' "$HELPER" \
+    | grep -F "but kernel '\$kver' was requested" >/dev/null \
+    || fail 'the re-point helper lost the embedded-vs-requested mismatch evidence line'
+awk '/^tuxedo_uki_repoint_kernel\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'msg_log uki-embedded-kernel' >/dev/null \
+    || fail 'the re-point helper lost the post-cleanup embedded-kernel evidence line'
+
 # ---------------------------------------------------------------------------
 # Behavioural harness
 # ---------------------------------------------------------------------------
@@ -2648,6 +2683,180 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     adaptive_initramfs_repair >/dev/null 2>&1 || true
     grep -qx 'full' "$MODE_CAPTURE" \
         || fail "a bare adaptive_initramfs_repair call must stay the full shape, got: $(cat "$MODE_CAPTURE")"
+)
+
+# ---- C1b: the cleanup paths re-point the UKI at the NEWEST (remove-partial) --
+# The vendor postrm hook fires when the partial kernel's packages purge and
+# rebuilds TUX.EFI from the chroot's uname (the RUNNING kernel) — on a
+# UKI-primary layout the stage must re-point the UKI at the NEWEST installed
+# kernel and regenerate the bootloader config; a non-UKI layout stays without
+# the re-point (nothing consumes the kernel inventory there).
+(
+    write_tuxedo_fixture
+    rm -f "$fake_root/boot/vmlinuz-7.1.8.2-tuxedo-amd64"
+    recollect_kernel_inventory
+    grep -q '7.1.8.2-tuxedo-amd64' <<<"${KERNEL_PARTIAL[*]}" \
+        || fail 'fixture must surface the partial kernel for the re-point test'
+    REPOINT_LOG="$sandbox/partial-repoint.log"
+    : > "$REPOINT_LOG"
+    apt_kernel_remove_partial_stage() {
+        KERNEL_CLEANUP_APPLIED=true
+        repair_change_status "$KERNEL_STAGE_STATUS_KEY" changed
+    }
+    tuxedo_uki_repoint_kernel() { printf '%s\n' "$1" >> "$REPOINT_LOG"; }
+    adaptive_grub_stage() { printf 'grub\n' >> "$REPOINT_LOG"; }
+    adaptive_extlinux_repair() { printf 'extlinux\n' >> "$REPOINT_LOG"; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    TARGET_BOOTLOADER_BACKEND=grub
+
+    # Non-UKI layout: no re-point fires.
+    is_tuxedo_uki_layout() { return 1; }
+    repair_kernel_remove_partial 7.1.8.2-tuxedo-amd64
+    [[ -s "$REPOINT_LOG" ]] \
+        && fail "remove-partial on a non-UKI layout must not re-point the UKI: $(cat "$REPOINT_LOG")"
+
+    # UKI-primary layout: the re-point fires for the NEWEST kernel and the
+    # bootloader config is regenerated.
+    : > "$REPOINT_LOG"
+    is_tuxedo_uki_layout() { return 0; }
+    repair_kernel_remove_partial 7.1.8.2-tuxedo-amd64
+    grep -qx '7.1.9.1-tuxedo-amd64' "$REPOINT_LOG" \
+        || fail "remove-partial must re-point the UKI at the NEWEST kernel, got: $(cat "$REPOINT_LOG")"
+    grep -qx 'grub' "$REPOINT_LOG" \
+        || fail 'remove-partial must regenerate the bootloader config after the re-point'
+)
+
+# ---- C1b: remove-orphaned-support re-points only on an APPLIED removal ------
+# A changed orphaned build-support purge re-points the UKI at the newest
+# kernel on a UKI-primary layout; a proven no-op does not.
+(
+    write_kbuild_fixture
+    recollect_kernel_inventory
+    grep -q '7.1.10.2' <<<"${KERNEL_ORPHANED_SUPPORT_VERSIONS[*]}" \
+        || fail 'fixture must surface the orphaned build-support version'
+    REPOINT_LOG="$sandbox/ors-repoint.log"
+    : > "$REPOINT_LOG"
+    tuxedo_uki_repoint_kernel() { printf '%s\n' "$1" >> "$REPOINT_LOG"; }
+    adaptive_grub_stage() { printf 'grub\n' >> "$REPOINT_LOG"; }
+    adaptive_extlinux_repair() { printf 'extlinux\n' >> "$REPOINT_LOG"; }
+    run_selected_chroot() {
+        printf '%s\n' \
+            'Reading package lists...' \
+            'Remv linux-kbuild-7.1.10.2 [7.1.10.2]' \
+            '0 upgraded, 0 newly installed, 1 to remove and 0 not upgraded.'
+        return 0
+    }
+    run_chroot_try_display() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT=''; return 0; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    TARGET_BOOTLOADER_BACKEND=grub
+    is_tuxedo_uki_layout() { return 0; }
+
+    # The apply succeeds: changed -> the re-point fires for the newest.
+    status_line="$(repair_kernel_remove_orphaned_support)"
+    grep -q '^Repair change status kernels:remove-orphaned-support: changed$' <<<"$status_line" \
+        || fail 'orphaned build-support removal must report changed'
+    grep -qx '7.1.13.1-tuxedo-amd64' "$REPOINT_LOG" \
+        || fail "remove-orphaned-support must re-point the UKI at the NEWEST kernel, got: $(cat "$REPOINT_LOG")"
+
+    # The simulation reports no work: unchanged -> no re-point.
+    : > "$REPOINT_LOG"
+    run_selected_chroot() {
+        printf '%s\n' \
+            'Reading package lists...' \
+            '0 upgraded, 0 newly installed, 0 to remove and 0 not upgraded.'
+        return 0
+    }
+    status_line="$(repair_kernel_remove_orphaned_support)"
+    grep -q '^Repair change status kernels:remove-orphaned-support: unchanged|reason:no-orphaned-build-support$' <<<"$status_line" \
+        || fail 'a no-op orphaned build-support removal must report unchanged'
+    if [[ -s "$REPOINT_LOG" ]]; then
+        fail "a no-op removal must not re-point the UKI: $(cat "$REPOINT_LOG")"
+    fi
+)
+
+# ---- C1b: the make-default (boot-prior) re-embed ----------------------------
+# On a UKI-primary layout the CONFIRM names BOTH actions, the shared re-point
+# runs for the SELECTED kernel and the completion carries the both-paths
+# reason; a non-UKI host keeps the plain switch (saved_entry alone).
+(
+    write_tuxedo_fixture
+    recollect_kernel_inventory
+    CONFIRM_LOG="$sandbox/boot-prior-confirm.log"
+    REPOINT_LOG="$sandbox/boot-prior-repoint.log"
+    STATUS_LOG="$sandbox/boot-prior-status.log"
+    : > "$CONFIRM_LOG"
+    : > "$REPOINT_LOG"
+    : > "$STATUS_LOG"
+    dkms_incompat_remedy_confirm() { printf '%s\n' "$1" >> "$CONFIRM_LOG"; return 0; }
+    dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|saved_entry=x\n'; return 0; }
+    tuxedo_uki_repoint_kernel() { printf '%s\n' "$1" >> "$REPOINT_LOG"; }
+    repair_change_status() { printf '%s|%s\n' "$1" "$2" >> "$STATUS_LOG"; }
+    repair_reboot_required_emit() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+
+    # Non-UKI host: the saved_entry alone; the CONFIRM keeps the plain wording.
+    is_tuxedo_uki_layout() { return 1; }
+    kernel_boot_selection_ensure 7.1.8.2-tuxedo-amd64 kernels:boot-prior
+    grep -q 'Switch the next-boot default to the installed kernel 7.1.8.2-tuxedo-amd64 — the system boots it on the next reboot.' "$CONFIRM_LOG" \
+        || fail 'the non-UKI boot-prior CONFIRM must keep the plain switch wording'
+    [[ -s "$REPOINT_LOG" ]] \
+        && fail 'a non-UKI boot-prior must not re-embed the UKI'
+    grep -q 'kernels:boot-prior|changed|reason:kernel-boot-default-switched|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the non-UKI boot-prior must keep the plain switched reason, got: $(cat "$STATUS_LOG")"
+
+    # UKI-primary host: the CONFIRM names BOTH actions, the re-embed runs for
+    # the SELECTED kernel and the completion carries the both-paths reason.
+    : > "$CONFIRM_LOG"
+    : > "$REPOINT_LOG"
+    : > "$STATUS_LOG"
+    is_tuxedo_uki_layout() { return 0; }
+    kernel_boot_selection_ensure 7.1.8.2-tuxedo-amd64 kernels:boot-prior
+    grep -q 'rebuild the TUXEDO UKI to embed it' "$CONFIRM_LOG" \
+        || fail 'the UKI-primary boot-prior CONFIRM must name the UKI re-embed'
+    grep -qx '7.1.8.2-tuxedo-amd64' "$REPOINT_LOG" \
+        || fail "boot-prior must re-embed the SELECTED kernel, got: $(cat "$REPOINT_LOG")"
+    grep -q 'kernels:boot-prior|changed|reason:kernel-boot-default-switched-uki|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the UKI-primary boot-prior must carry the both-paths reason, got: $(cat "$STATUS_LOG")"
+)
+
+# ---- C1b: the re-point's honest mismatch branch (never a silent wrong embed) --
+# The vendor hook leaves the UKI embedding the RUNNING kernel; the read-back
+# must name the embedded-vs-requested mismatch, fall back to the direct build
+# and fail closed when the embed still does not name the requested kernel.
+(
+    write_tuxedo_fixture
+    : > "$sandbox/repoint-fail.log"
+    mkdir -p "$fake_root/usr/sbin"
+    touch "$fake_root/usr/sbin/update-initramfs"
+    chmod +x "$fake_root/usr/sbin/update-initramfs"
+    TARGET_BOOTLOADER_BACKEND=grub
+    esp_writable_preflight() { return 0; }
+    run_chroot_try_display() {
+        local label="$1"; shift
+        CHROOT_TRY_RC=0
+        CHROOT_TRY_OUTPUT=''
+        printf 'x' > "$TARGET_ROOT/boot/initrd.img-${@: -1}"
+    }
+    tuxedo_uki_embedded_kernel() { printf '7.1.8.2-tuxedo-amd64\n'; return 0; }
+    tuxedo_uki_direct_build() { printf 'direct\n' >> "$sandbox/repoint-fail.log"; return 0; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    if command -v objcopy >/dev/null 2>&1; then
+        set +e
+        repoint_out="$(tuxedo_uki_repoint_kernel 7.1.9.1-tuxedo-amd64 2>&1)"
+        repoint_rc=$?
+        set -e
+        [[ "$repoint_rc" -ne 0 ]] || fail 'a mismatching embedded kernel must fail the re-point closed'
+        grep -q "embeds '7.1.8.2-tuxedo-amd64' but kernel '7.1.9.1-tuxedo-amd64' was requested" <<<"$repoint_out" \
+            || fail "the re-point failure must name the embedded-vs-requested mismatch: $repoint_out"
+        grep -q 'msg:uki-vendor-stale' <<<"$repoint_out" \
+            || fail 'the stale-embed evidence line is missing from the re-point transcript'
+        grep -qx 'direct' "$sandbox/repoint-fail.log" \
+            || fail 'a stale vendor embed must fall back to the direct ukify rebuild'
+    fi
 )
 
 # ---- C2 condensation smoke (the counted lines + the fail-open re-print) -----

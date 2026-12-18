@@ -67924,6 +67924,93 @@ rebuild_tuxedo_uki()
     fi
 }
 
+# The shared UKI re-point for one NAMED kernel version (the 2026-12-18 re-point
+# fix — the user's live TUXEDO finding).  Drives the vendor UKI generator for
+# exactly <kver> through update-initramfs {-u|-c} -k <kver> (the proven
+# mechanism: the vendor post-update hook regenerates the UKI from the NAMED
+# version — never the chroot's uname, which resolves to the recovery/running
+# kernel), then reads the embedded kernel back and proves it names <kver>.  A
+# stale vendor build falls back to the direct ukify rebuild for the same
+# version; an embed that still does not name <kver> fails closed with the
+# honest embedded-vs-requested evidence line (never a silent wrong embed).  The
+# preflight carries the ESP space check, the generator availability check and
+# the writability gate before the generator is driven.  Shared by the
+# kernels-family cleanup re-point (remove-partial / remove-orphaned-support,
+# which re-point at the NEWEST installed kernel) and the make-default
+# (kernels:boot-prior) re-embed (which re-points at the SELECTED kernel) — one
+# helper, one machinery, both paths.
+tuxedo_uki_repoint_kernel()
+{
+    local kver="$1"
+    local initrd="$TARGET_ROOT/boot/initrd.img-$kver" mode="-u"
+    local uki="$TARGET_ROOT/boot/efi/EFI/BOOT/TUX.EFI" embedded=""
+    local hook_failure="" esp_free_kb uki_kb required_kb
+
+    [[ -n "$kver" ]] || fail "Refusing to re-point the TUXEDO UKI: no kernel version was selected."
+    [[ -f "$TARGET_ROOT/boot/vmlinuz-$kver" ]] \
+        || fail "Refusing to re-point the TUXEDO UKI at kernel $kver: no matching vmlinuz is installed."
+    [[ -x "$TARGET_ROOT/usr/sbin/update-initramfs" ]] \
+        || fail "update-initramfs is not installed in the target system; the TUXEDO UKI cannot be re-pointed at kernel $kver."
+
+    # The preflight (the make-default ruling): the ESP writability gate and the
+    # space check run BEFORE the generator is driven (the same margins
+    # preflight_tuxedo_uki enforces for the full UKI rebuild).
+    esp_writable_preflight check
+    esp_free_kb="$(df -Pk "$TARGET_ROOT/boot/efi" 2>/dev/null | awk 'NR==2 {print $4}' | head -1)"
+    uki_kb="$(du -Pk "$uki" 2>/dev/null | awk '{print $1}' | head -1 || true)"
+    [[ "$uki_kb" =~ ^[0-9]+$ ]] || uki_kb=196608
+    required_kb=$((uki_kb + 65536))
+    if [[ "$esp_free_kb" =~ ^[0-9]+$ ]] && ((esp_free_kb < required_kb)); then
+        fail "EFI System Partition has ${esp_free_kb} KiB free; at least ${required_kb} KiB is required for a safe TUXEDO UKI re-point."
+    fi
+
+    if [[ ! -s "$initrd" ]]; then
+        msg_log uki-no-initramfs "$kver"
+        mode="-c"
+    fi
+    log "Re-point the TUXEDO UKI at kernel $kver (the vendor hook is driven with the named version, never the running-kernel autodetection)."
+    run_chroot_try_display "$(msg update-initramfs "$kver")" update-initramfs "$mode" -k "$kver"
+    if ((CHROOT_TRY_RC != 0)) && output_suggests_mapper_path_failure "$CHROOT_TRY_OUTPUT"; then
+        if repair_stale_mapper_mount_alias; then
+            run_chroot_try_display "$(msg retry-initramfs "$kver")" \
+                update-initramfs "$mode" -k "$kver"
+        fi
+    fi
+    if ((CHROOT_TRY_RC != 0)); then
+        # Round 208 (the postinst-hook class): the same post-build hook
+        # tolerance the initramfs stage applies — a verified image with a
+        # broken vendor hook is reported, never neutralized.
+        hook_failure="$(initramfs_post_hook_failure "$CHROOT_TRY_OUTPUT" || true)"
+        if [[ -n "$hook_failure" ]] && initramfs_image_readable "$kver"; then
+            printf '%s\n' "WARNING: the initramfs image for $kver was built and verified, but a post-build hook failed afterwards: ${hook_failure%%|*} (run-parts exit code ${hook_failure#*|}). The image is usable; the broken hook belongs to the target's own configuration and is reported, not modified."
+        else
+            fail "initramfs generation failed for $kver while re-pointing the TUXEDO UKI."
+        fi
+    fi
+    [[ -s "$initrd" ]] || fail "initramfs command succeeded but /boot/initrd.img-$kver is missing or empty."
+
+    # The honest post-cleanup evidence: read the embedded kernel back and never
+    # leave a silent wrong embed (the uki diagnostic's "Embedded kernel:" line).
+    if command -v objcopy >/dev/null 2>&1; then
+        embedded="$(tuxedo_uki_embedded_kernel "$uki" || true)"
+        msg_log uki-embedded-kernel "${embedded:-unknown}"
+        if [[ -n "$embedded" && "$embedded" != "$kver" ]]; then
+            msg_log uki-vendor-stale "${embedded:-unknown}" "$kver"
+            tuxedo_uki_direct_build "$kver" "$uki"
+            embedded="$(tuxedo_uki_embedded_kernel "$uki" || true)"
+            msg_log uki-embedded-kernel "${embedded:-unknown}"
+        fi
+        if [[ "$embedded" != "$kver" ]]; then
+            printf '%s\n' "WARNING: the TUXEDO UKI embeds '${embedded:-unknown}' but kernel '$kver' was requested — the primary-path boot loads ${embedded:-unknown}, not $kver." | tee -a "$SESSION_LOG" >&2 || true
+            fail "The TUXEDO UKI embeds '${embedded:-unknown}' but kernel '$kver' was requested."
+        fi
+        log "TUXEDO UKI re-point verified: the embedded kernel reads back as $kver."
+    else
+        msg_log uki-objcopy-failed
+        printf '%s\n' "WARNING: objcopy is not installed on the recovery host; the TUXEDO UKI embedded kernel could not be read back after the re-point (the embedded-vs-requested check was skipped)." | tee -a "$SESSION_LOG" || true
+    fi
+}
+
 # Return 0 when the decoded cmdline explicitly selects the promoted Btrfs @
 # root subvolume.  The vendor builder's FINAL_SUBVOL strips the leading slash,
 # so a rebuilt image carries `subvol=@` (optionally doubled as
@@ -71915,7 +72002,10 @@ apt_cleanup_orphaned_headers()
 # kernel's own build-support packages are never in the expected set (the
 # inventory only orphaned versions whose kernel is gone).  Emits its own
 # `kernels` change status so the stage reads changed when only orphaned
-# build-support packages were removed.
+# build-support packages were removed.  Returns 0 when a removal was APPLIED
+# (changed) and 1 on a proven no-op (no candidates, or a simulation that
+# reported no work) so the caller can decide the follow-on regen — the
+# 2026-12-18 UKI re-point fix consumes exactly that signal.
 apt_cleanup_orphaned_build_support()
 {
     local output sim_rc i pkg
@@ -71931,7 +72021,7 @@ apt_cleanup_orphaned_build_support()
 
     if ((${#remove_packages[@]} == 0)); then
         repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason no-orphaned-build-support)"
-        return 0
+        return 1
     fi
 
     msg_log orphaned-build-support-plan "${#remove_packages[@]}" "${remove_packages[*]}"
@@ -71959,7 +72049,7 @@ apt_cleanup_orphaned_build_support()
 
     if apt_transaction_reported_no_changes "$output"; then
         repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason no-orphaned-build-support)"
-        return 0
+        return 1
     fi
 
     run_chroot_try_display_bounded "$(msg remove-orphaned-kernel-build-support)" apt-get -y "${APT_NEVER_PROMPT_OPTIONS[@]:-}" remove --purge "${remove_packages[@]:-}"
@@ -71976,6 +72066,7 @@ apt_cleanup_orphaned_build_support()
     fi
 
     repair_change_status "$KERNEL_STAGE_STATUS_KEY" changed
+    return 0
 }
 
 # Round 76 (the remove-newest re-resolution — the user's live finding): true
@@ -74729,17 +74820,48 @@ repair_kernel_boot_prior()
 # write contract: only saved_entry written, every other key preserved, the
 # byte-identical restore on failure).  The CONFIRM names the boot change; an
 # unavailable switch reports the honest reason (never a silent partial).
+#
+# The 2026-12-18 make-default re-embed ruling (the user's live TUXEDO
+# finding): on a UKI-primary layout the saved_entry write re-points ONLY the
+# GRUB fallback path while the UKI (the PRIMARY path) keeps its old embed, so
+# "the system boots it on the next reboot" overstates.  On that layout the
+# switch ALSO re-embeds the SELECTED kernel into the UKI (the shared
+# tuxedo_uki_repoint_kernel helper — the vendor generator driven with the
+# NAMED version, never the running-kernel autodetection, with the ESP
+# preflight and the read-back-verified claim), and the CONFIRM plus the
+# completion texts name BOTH actions.  On a non-UKI host the saved_entry
+# alone stays (unchanged).  A failed re-embed fails the action: the
+# saved_entry is already switched, but the honest failure names the
+# un-verified primary path instead of claiming the system boots the kernel.
 # $1 = kernel version, $2 = the status key.
 kernel_boot_selection_ensure()
 {
-    local kver="$1" status_key="${2:-kernels}" switch_out switch_note
-    if ! dkms_incompat_remedy_confirm "Switch the next-boot default to the installed kernel $kver — the system boots it on the next reboot."; then
+    local kver="$1" status_key="${2:-kernels}" switch_out switch_note uki_primary=false confirm_text=""
+    is_tuxedo_uki_layout && uki_primary=true
+    if [[ "$uki_primary" == true ]]; then
+        confirm_text="Switch the next-boot default to the installed kernel $kver and rebuild the TUXEDO UKI to embed it — the system boots it on the next reboot through both the UKI and the GRUB fallback path."
+    else
+        confirm_text="Switch the next-boot default to the installed kernel $kver — the system boots it on the next reboot."
+    fi
+    if ! dkms_incompat_remedy_confirm "$confirm_text"; then
         msg_log kernel-boot-default-declined "$kver"
         repair_change_status "$status_key" "unchanged|$(reason user-declined)"
         return 0
     fi
     switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$kver" 2>/dev/null || true)"
     if [[ "$switch_out" == *boot-default-switched* ]]; then
+        # The UKI re-embed runs AFTER the saved_entry write succeeded (the
+        # round-72 discipline keeps the guarded write first; the fallback path
+        # is correct even if the primary-path re-embed then fails).
+        if [[ "$uki_primary" == true ]]; then
+            tuxedo_uki_repoint_kernel "$kver"
+            repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched-uki "$kver")"
+            # F1 (P1): the next-boot default now boots the named kernel on both
+            # paths — the change only takes effect at the next reboot (D4: the
+            # unavailable/declined branch below emits nothing).
+            repair_reboot_required_emit kernels "the next-boot default now boots kernel $kver through both the UKI and the GRUB fallback path"
+            return 0
+        fi
         repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched "$kver")"
         # F1 (P1): the next-boot default now boots the named kernel — the
         # change only takes effect at the next reboot (D4: the unavailable/
@@ -76871,9 +76993,12 @@ repair_kernel_remove_stale()
 # The remaining packages are removed through the guarded simulation-first apt
 # partial-removal stage (apt_kernel_removal_is_safe + protected-set).  The
 # running kernel is never removed (a partial kernel has no module tree, so it
-# can never be running; asserted anyway).  No initramfs/bootloader regen is
-# needed: the partial kernel had no vmlinuz/module tree, so nothing bootable
-# changes.  Removal is apt/dpkg-only: a non-apt backend fails closed with
+# can never be running; asserted anyway).  Nothing bootable changes in the
+# GRUB fallback path (the partial kernel had no vmlinuz/module tree), BUT the
+# purge runs the vendor postrm hook — on a UKI-primary layout that hook
+# rebuilds TUX.EFI from the running kernel, so the stage re-points the UKI at
+# the newest installed kernel afterwards (the shared re-point helper, see the
+# body).  Removal is apt/dpkg-only: a non-apt backend fails closed with
 # reason remove-partial-unsupported (see the body), so an apk/rpm partial
 # kernel is never routed to the dpkg-based resolver.
 repair_kernel_remove_partial()
@@ -76898,8 +77023,28 @@ repair_kernel_remove_partial()
     KERNEL_REMOVE_MODE=partial
     KERNEL_REMOVE_THIS_VERSION="$v"
     KERNEL_STAGE_STATUS_KEY="kernels:remove-partial"
+    KERNEL_CLEANUP_APPLIED=false
     apt_kernel_remove_partial_stage "$v"
     dpkg_path_owner_map_clear
+    # The 2026-12-18 UKI re-point fix (the user's live TUXEDO finding): the
+    # partial-kernel purge runs the vendor postrm hook (/etc/kernel/postrm.d/
+    # zz-tuxedo-uki), which rebuilds the TUXEDO UKI from the chroot's uname —
+    # the RUNNING kernel, never the newest.  On a UKI-primary layout the UKI
+    # IS a genuine consumer of the kernel inventory, so re-point it at the
+    # NEWEST installed kernel (the verified update-initramfs -u mechanism)
+    # and prove the embedded kernel reads back as the newest, then regenerate
+    # the bootloader config (the fallback path).  The post-cleanup evidence
+    # (the embedded-kernel line) is emitted by the shared re-point helper so
+    # the embedded-vs-newest mismatch can never hide.
+    if [[ "$KERNEL_CLEANUP_APPLIED" == true ]] && is_tuxedo_uki_layout; then
+        kernel_inventory_recollect_after_removal
+        tuxedo_uki_repoint_kernel "$(newest_tuxedo_kernel)"
+        if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
+            adaptive_extlinux_repair
+        else
+            adaptive_grub_stage
+        fi
+    fi
     KERNEL_REMOVE_MODE=""
     KERNEL_REMOVE_THIS_VERSION=""
     KERNEL_PARTIAL_PKGS=()
@@ -76929,13 +77074,30 @@ repair_kernel_remove_orphaned_headers()
 # Remove the orphaned kernel build/support packages (linux-kbuild-<ver> etc.
 # whose kernel version is gone), reusing the guarded apt cleanup and reporting
 # the sub-action key.  The removal mutates the dpkg file-list database, so the
-# cached path->package index is dropped afterward.
+# cached path->package index is dropped afterward.  The 2026-12-18 UKI re-point
+# fix: the purge runs the vendor postrm hook (zz-tuxedo-uki), which rebuilds
+# the TUXEDO UKI from the running kernel — on a UKI-primary layout the stage
+# re-points the UKI at the newest installed kernel afterwards (the shared
+# re-point helper, the same genuine-consumer machinery the make-default
+# re-embed uses).
 repair_kernel_remove_orphaned_support()
 {
+    local applied=false
     repair_kernel_prepare_inventory
     KERNEL_STAGE_STATUS_KEY="kernels:remove-orphaned-support"
-    apt_cleanup_orphaned_build_support
+    if apt_cleanup_orphaned_build_support; then
+        applied=true
+    fi
     dpkg_path_owner_map_clear
+    if [[ "$applied" == true ]] && is_tuxedo_uki_layout; then
+        kernel_inventory_recollect_after_removal
+        tuxedo_uki_repoint_kernel "$(newest_tuxedo_kernel)"
+        if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
+            adaptive_extlinux_repair
+        else
+            adaptive_grub_stage
+        fi
+    fi
     KERNEL_STAGE_STATUS_KEY="kernels"
 }
 

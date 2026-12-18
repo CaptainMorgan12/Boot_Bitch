@@ -3758,6 +3758,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "prior-kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to the prior compatible kernel %1 — the system boots it on the next reboot until the module's compatible version lands.") },
     { "prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 — the system boots it on the next reboot.") },
+    { "kernel-boot-default-switched-uki", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 and the TUXEDO UKI now embeds it — the system boots it on the next reboot through both the UKI and the GRUB fallback path.") },
     { "kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "prior-kernel-installed-monitoring", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.") },
     { "prior-kernel-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module's declared ceiling is kernel %3); the repositories carry no older compatible candidate.") },
@@ -40528,7 +40529,8 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
     {
         QStringList params = statusParams(
             {QStringLiteral("kernels:boot-prior")},
-            {QStringLiteral("kernel-boot-default-switched")});
+            {QStringLiteral("kernel-boot-default-switched"),
+             QStringLiteral("kernel-boot-default-switched-uki")});
         if (params.isEmpty()) {
             params = statusParams(
                 {QStringLiteral("kernels:install-prior")},
@@ -40537,7 +40539,8 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         if (!params.isEmpty() && !params.first().isEmpty()) {
             switchedKver = params.first();
         } else if (changedStatus({QStringLiteral("kernels:boot-prior")},
-                                 {QStringLiteral("kernel-boot-default-switched")})
+                                 {QStringLiteral("kernel-boot-default-switched"),
+                                  QStringLiteral("kernel-boot-default-switched-uki")})
                    && !version.isEmpty()) {
             switchedKver = version;
         }
