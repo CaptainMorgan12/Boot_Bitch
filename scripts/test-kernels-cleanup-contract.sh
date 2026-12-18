@@ -67,6 +67,8 @@ for fn in apt_installed_kernel_packages apt_installed_kernel_support_packages ap
     repair_kernel_cleanup repair_kernel_remove_oldest repair_kernel_remove_newest \
     repair_kernel_remove_orphaned_headers repair_kernel_remove_orphaned_kernels \
     repair_kernel_remove_orphaned_support kernel_default_boot_evidence \
+    grub_menuentry_resolver grub_menuentry_id_for_kernel \
+    grub_menuentry_kernel_for_selection grubenv_saved_entry_classification \
     repair_kernel_install_headers repair_kernel_reinstall repair_kernel_install_repo_latest \
     repair_kernel_verify; do
     grep -q "^${fn}()" "$HELPER" || fail "helper is missing ${fn}()"
@@ -6040,6 +6042,106 @@ unset -f dpkg fixture_cmpver_groups
     evd_out="$(kernel_default_boot_evidence)"
     printf '%s\n' "$evd_out" | grep -qx 'unselected fallback=none' \
         || fail 'no provable fallback reports fallback=none'
+)
+
+# ---------------------------------------------------------------------------
+# The saved_entry classification + menuentry resolver contract (the user's
+# live TUXEDO finding): the make-default claimed a switch while the grubenv
+# still held the version-less title `TUXEDO OS GNU/Linux` — the resolver
+# could not see the stock `$menuentry_id_option 'id'` form and fell back to
+# the TITLE, and the classification's kver-substring test could not map the
+# title back to a kernel, so the fresh diagnostic stayed "unselected".  The
+# SHARED resolver now parses BOTH id forms (--id and $menuentry_id_option)
+# and drives both directions (id-for-kernel + kernel-for-selection, the
+# id-or-title per-segment match GRUB itself uses).  The user's exact
+# grub.cfg shape (the live recording) pins the behavior: the simple entry's
+# title and gnulinux-simple id resolve to the kernel that entry loads, the
+# advanced id-chain resolves to the older kernel, and the stale shapes
+# (a title naming no entry, a chain naming a removed kernel) stay honest —
+# never a silent resolve.
+# ---------------------------------------------------------------------------
+(
+    cls_root="$sandbox/classification"
+    mkdir -p "$cls_root/etc/default" "$cls_root/boot/grub"
+    printf 'GRUB_DEFAULT=saved\n' > "$cls_root/etc/default/grub"
+    cat > "$cls_root/boot/grub/grub.cfg" <<'EOCFG'
+menuentry 'TUXEDO OS GNU/Linux' --class tuxedo --class gnu-linux --class gnu --class os $menuentry_id_option 'gnulinux-simple-11111111-2222-3333-4444-555555555555' {
+	linux	/@/boot/vmlinuz-7.3.9+tux.1.1-txos-amd64 root=UUID=11111111-2222-3333-4444-555555555555 ro
+}
+submenu 'Advanced options for TUXEDO OS GNU/Linux' $menuentry_id_option 'gnulinux-advanced-11111111-2222-3333-4444-555555555555' {
+	menuentry 'TUXEDO OS GNU/Linux, with Linux 7.3.9+tux.1.1-txos-amd64' --class tuxedo $menuentry_id_option 'gnulinux-7.3.9+tux.1.1-txos-amd64-advanced-11111111-2222-3333-4444-555555555555' {
+		linux	/@/boot/vmlinuz-7.3.9+tux.1.1-txos-amd64 root=UUID=11111111-2222-3333-4444-555555555555 ro
+	}
+	menuentry 'TUXEDO OS GNU/Linux, with Linux 7.2.13+tux.1.1-tuxedo-amd64' --class tuxedo $menuentry_id_option 'gnulinux-7.2.13+tux.1.1-tuxedo-amd64-advanced-11111111-2222-3333-4444-555555555555' {
+		linux	/@/boot/vmlinuz-7.2.13+tux.1.1-tuxedo-amd64 root=UUID=11111111-2222-3333-4444-555555555555 ro
+	}
+}
+EOCFG
+    # The installed images the resolved kver must prove against (the round-74
+    # residue gate: an entry for a REMOVED kernel never resolves).
+    touch "$cls_root/boot/vmlinuz-7.3.9+tux.1.1-txos-amd64" \
+        "$cls_root/boot/vmlinuz-7.2.13+tux.1.1-tuxedo-amd64"
+    grub_config_path() { printf '/boot/grub/grub.cfg\n'; }
+    grub_env_path() { printf '/boot/grub/grubenv\n'; }
+    grub2_layout_detected() { return 1; }
+    TARGET_ROOT="$cls_root"
+
+    # F1: the forward resolver returns the REAL ids (never the version-less
+    # title the pre-round parser fell back to — the write's read-back proof
+    # would have short-circuited on the title and claimed a phantom switch).
+    cls_id="$(grub_menuentry_id_for_kernel 7.3.9+tux.1.1-txos-amd64)"
+    [[ "$cls_id" == 'gnulinux-simple-11111111-2222-3333-4444-555555555555' ]] \
+        || fail "the forward resolver returns the simple entry's \$menuentry_id_option id, got: ${cls_id:-<empty>}"
+    cls_id="$(grub_menuentry_id_for_kernel 7.2.13+tux.1.1-tuxedo-amd64)"
+    [[ "$cls_id" == 'gnulinux-advanced-11111111-2222-3333-4444-555555555555>gnulinux-7.2.13+tux.1.1-tuxedo-amd64-advanced-11111111-2222-3333-4444-555555555555' ]] \
+        || fail "the forward resolver returns the advanced id-chain, got: ${cls_id:-<empty>}"
+
+    # F2: the reverse walk resolves the exact selector forms GRUB matches —
+    # the simple entry's TITLE (the user's live saved_entry) and its id.
+    cls_kver="$(grub_menuentry_kernel_for_selection 'TUXEDO OS GNU/Linux')"
+    [[ "$cls_kver" == '7.3.9+tux.1.1-txos-amd64' ]] \
+        || fail "the simple entry's title resolves to its kernel, got: ${cls_kver:-<empty>}"
+    cls_kver="$(grub_menuentry_kernel_for_selection 'gnulinux-simple-11111111-2222-3333-4444-555555555555')"
+    [[ "$cls_kver" == '7.3.9+tux.1.1-txos-amd64' ]] \
+        || fail "the simple entry's id resolves to its kernel, got: ${cls_kver:-<empty>}"
+    cls_kver="$(grub_menuentry_kernel_for_selection 'gnulinux-advanced-11111111-2222-3333-4444-555555555555>gnulinux-7.2.13+tux.1.1-tuxedo-amd64-advanced-11111111-2222-3333-4444-555555555555')"
+    [[ "$cls_kver" == '7.2.13+tux.1.1-tuxedo-amd64' ]] \
+        || fail "the advanced id-chain resolves to the older kernel, got: ${cls_kver:-<empty>}"
+    cls_kver="$(grub_menuentry_kernel_for_selection 'Advanced options for TUXEDO OS GNU/Linux>TUXEDO OS GNU/Linux, with Linux 7.2.13+tux.1.1-tuxedo-amd64')"
+    [[ "$cls_kver" == '7.2.13+tux.1.1-tuxedo-amd64' ]] \
+        || fail "the title-chain resolves to the older kernel, got: ${cls_kver:-<empty>}"
+
+    # F3: the classification emits the resolved/stale/unmatched trio.
+    printf 'saved_entry=TUXEDO OS GNU/Linux\n' > "$cls_root/boot/grub/grubenv"
+    cls_out="$(grubenv_saved_entry_classification)"
+    printf '%s\n' "$cls_out" | grep -qx $'resolved\tTUXEDO OS GNU/Linux\t7.3.9+tux.1.1-txos-amd64' \
+        || fail "the classification resolves the title saved_entry, got: $(printf '%s' "$cls_out" | tr '\t' '|')"
+    printf 'saved_entry=gnulinux-simple-11111111-2222-3333-4444-555555555555\n' > "$cls_root/boot/grub/grubenv"
+    cls_out="$(grubenv_saved_entry_classification)"
+    printf '%s\n' "$cls_out" | grep -qx $'resolved\tgnulinux-simple-11111111-2222-3333-4444-555555555555\t7.3.9+tux.1.1-txos-amd64' \
+        || fail "the classification resolves the simple-id saved_entry, got: $(printf '%s' "$cls_out" | tr '\t' '|')"
+
+    # F4: the stale shape — a title naming NO entry stays stale (never a
+    # silent resolve), and a value naming an entry whose kernel image is
+    # gone (the round-74 residue shape) is stale too.
+    printf 'saved_entry=TUXEDO OS (removed)\n' > "$cls_root/boot/grub/grubenv"
+    cls_out="$(grubenv_saved_entry_classification)"
+    printf '%s\n' "$cls_out" | grep -qx $'stale\tTUXEDO OS (removed)' \
+        || fail "an unresolvable saved_entry stays stale, got: $(printf '%s' "$cls_out" | tr '\t' '|')"
+    rm -f "$cls_root/boot/vmlinuz-7.2.13+tux.1.1-tuxedo-amd64"
+    printf 'saved_entry=gnulinux-advanced-11111111-2222-3333-4444-555555555555>gnulinux-7.2.13+tux.1.1-tuxedo-amd64-advanced-11111111-2222-3333-4444-555555555555\n' > "$cls_root/boot/grub/grubenv"
+    cls_out="$(grubenv_saved_entry_classification)"
+    if printf '%s\n' "$cls_out" | grep -q '^resolved'; then
+        fail 'a saved_entry naming an entry whose kernel image is gone must stay unresolved (the residue shape)'
+    fi
+    touch "$cls_root/boot/vmlinuz-7.2.13+tux.1.1-tuxedo-amd64"
+
+    # F5: the unmatched shape (GRUB_DEFAULT != saved).
+    printf 'saved_entry=TUXEDO OS (removed)\n' > "$cls_root/boot/grub/grubenv"
+    printf 'GRUB_DEFAULT=0\n' > "$cls_root/etc/default/grub"
+    cls_out="$(grubenv_saved_entry_classification)"
+    printf '%s\n' "$cls_out" | grep -qx $'unmatched\tTUXEDO OS (removed)\t0' \
+        || fail "a non-saved GRUB_DEFAULT reports the unmatched shape, got: $(printf '%s' "$cls_out" | tr '\t' '|')"
 )
 
 echo 'kernels-cleanup-contract: PASS'

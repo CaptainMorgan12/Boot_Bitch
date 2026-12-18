@@ -32189,6 +32189,12 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
         }
         return false;
     };
+    // The cached kernel section the mutation patches: captured BEFORE the
+    // invalidation (which drops it) — the in-place mutation keeps the rows.
+    const auto cachedKernelSection = [this]() {
+        return (m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache)
+            .value(QStringLiteral("kernel"));
+    };
     if (failed) {
         // Round 194 (ITEM 3): the failure invalidation follows the explicit
         // change evidence — the scoped set for the stages the transcript
@@ -32201,9 +32207,16 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
                             QStringLiteral("INFO"), kind);
             return;
         }
+        const QString kernelSectionBefore = kernelsFamilyKey(changedKeys)
+            && !m_walkthroughCommittedSections.contains(QStringLiteral("kernel"))
+            ? cachedKernelSection() : QString();
         invalidateDiagnosticsForRepair(changedKeys, /*failed=*/false, reason, kind);
         if (kernelsFamilyKey(changedKeys)) {
-            refreshKernelManagerTable();
+            if (m_walkthroughCommittedSections.contains(QStringLiteral("kernel"))) {
+                refreshKernelManagerTable();
+            } else {
+                applyKernelManagerCompletionMutation(kernelSectionBefore, transcript);
+            }
         }
         return;
     }
@@ -32242,10 +32255,20 @@ void MainWindow::scheduleRepairCompletionRegeneration(const QStringList &toolKey
             freshSections = m_walkthroughCommittedSections;
         }
     }
+    // The in-place mutation skips when the walk-through's in-terminal commit
+    // already refreshed the kernel section (the fresh evidence IS post-action
+    // — no interim patch to apply; the committed render stays).
+    const QString kernelSectionBefore =
+        kernelsFamilyKey(invalidatingKeys) && !freshSections.contains(QStringLiteral("kernel"))
+        ? cachedKernelSection() : QString();
     invalidateDiagnosticsForRepair(invalidatingKeys, /*failed=*/false, reason, kind,
                                     /*modified=*/true, freshSections);
     if (kernelsFamilyKey(invalidatingKeys)) {
-        refreshKernelManagerTable();
+        if (freshSections.contains(QStringLiteral("kernel"))) {
+            refreshKernelManagerTable();
+        } else {
+            applyKernelManagerCompletionMutation(kernelSectionBefore, transcript);
+        }
     }
 }
 
@@ -32451,6 +32474,20 @@ void MainWindow::handleIndividualRepairCancelTerminal(const QStringList &toolKey
             QStringLiteral("cancelled repair reported a change before the abort"));
         return;
     }
+    QString kernelSectionBefore;
+    const auto kernelsCancelKey = [&keys] {
+        for (const QString &key : keys) {
+            if (key == QStringLiteral("kernels") || key.startsWith(QStringLiteral("kernels:"))) {
+                return true;
+            }
+        }
+        return false;
+    };
+    const bool kernelsCancel = kernelsCancelKey();
+    if (kernelsCancel && !m_walkthroughCommittedSections.contains(QStringLiteral("kernel"))) {
+        kernelSectionBefore = (m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache)
+                                  .value(QStringLiteral("kernel"));
+    }
     markDiagnosticSectionsStale(m_hostMaintenanceMode, affected);
     updateDiagnosticDetails();
     updateFullRepairSummary();
@@ -32463,18 +32500,15 @@ void MainWindow::handleIndividualRepairCancelTerminal(const QStringList &toolKey
     // Round N (the Default-column completion re-derive — the user's TUXEDO
     // finding): a cancelled kernel-family repair that reported a change
     // invalidated the cached kernel section — re-render the Kernels table
-    // from the honest post-cancel state instead of the pre-action rows.
-    {
-        const auto kernelsCancelKey = [&keys] {
-            for (const QString &key : keys) {
-                if (key == QStringLiteral("kernels") || key.startsWith(QStringLiteral("kernels:"))) {
-                    return true;
-                }
-            }
-            return false;
-        };
-        if (kernelsCancelKey()) {
+    // from the honest post-cancel state instead of the pre-action rows.  The
+    // in-place mutation keeps the cached rows and mutates only the records
+    // the changed outcome names (the user's ruling); the gate state renders
+    // only when there was genuinely no cached evidence.
+    if (kernelsCancel) {
+        if (kernelSectionBefore.isEmpty()) {
             refreshKernelManagerTable();
+        } else {
+            applyKernelManagerCompletionMutation(kernelSectionBefore, transcript);
         }
     }
 }
@@ -39634,6 +39668,10 @@ void MainWindow::runKernelRepairSession()
     // owns its own in-terminal regen commits — clear the round-210 latch so a
     // previous session's committed set can never be reused for this one.
     m_walkthroughCommittedSections.clear();
+    // The walk-through's completion consumes the in-terminal fresh section
+    // (never the single-verb mutation), so the remembered action identity
+    // from an earlier single-verb dispatch must not survive into it.
+    m_kernelManagerLastActionVersion.clear();
     // The repair entry title carries the stable "Kernel repair" prefix so the
     // Logs kernel-repair topic filter matches every sub-action entry.
     runRepairHelper(tr("Kernel repair"), arguments, LogEntryKind::Repair, QStringLiteral("kernels"));
@@ -40383,6 +40421,356 @@ QWidget *MainWindow::buildKernelsPage()
     return page;
 }
 
+// ---------------------------------------------------------------------------
+// The in-place post-action mutation (the user's ruling: "should be cached
+// only the changes should mutate relevant record and/or fields") — the
+// kernels-family completion KEEPS the cached rows and mutates only the
+// records the action's known outcome names (the raw change-status lines +
+// the verb + the remembered dispatch identity), never blanking the table to
+// the gate state while cached evidence exists.  The scheduled regeneration
+// still replaces the mutated state with the fresh diagnostic when it lands
+// (the single source of truth); this is the honest interim.  An unclassifiable
+// outcome leaves the cached section byte-identical (the pre-action rows
+// stay — honest, and the regen replaces them).
+// ---------------------------------------------------------------------------
+
+// The pure text patch: the cached kernel section mutated per the raw
+// kernels-family change-status lines in the transcript (the raw status keys
+// ARE the verbs — never folded).  `version` is the remembered dispatch
+// identity (the fallback for the bare `changed` statuses that carry no
+// param).
+QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section,
+                                                          const QString &transcript,
+                                                          const QString &version)
+{
+    // The RAW (unfolded) kernels-family change-status lines: the completion's
+    // folded keys (kernels:boot-prior -> kernels) lose the per-verb identity.
+    struct KernelStatus {
+        QString key;
+        QString status; // changed | unchanged|reason:... | skipped|...
+    };
+    QList<KernelStatus> statuses;
+    {
+        static const QRegularExpression statusRe(
+            QStringLiteral("^Repair change status ([A-Za-z0-9._:-]+): (.+)$"));
+        const QStringList lines = transcript.split(QLatin1Char('\n'));
+        for (const QString &rawLine : lines) {
+            const QString line = rawLine.trimmed();
+            const QRegularExpressionMatch match = statusRe.match(line);
+            if (!match.hasMatch()) {
+                continue;
+            }
+            const QString key = match.captured(1);
+            if (!key.startsWith(QStringLiteral("kernels"))) {
+                continue;
+            }
+            statuses.append({key, match.captured(2).trimmed()});
+        }
+    }
+    const auto changedStatus = [&statuses](const QStringList &keys, const QStringList &reasons) {
+        for (const KernelStatus &s : statuses) {
+            if (!keys.contains(s.key)) {
+                continue;
+            }
+            if (!s.status.startsWith(QStringLiteral("changed"))) {
+                continue;
+            }
+            if (reasons.isEmpty()) {
+                return true;
+            }
+            for (const QString &reason : reasons) {
+                if (s.status.contains(QStringLiteral("reason:") + reason)) {
+                    return true;
+                }
+            }
+        }
+        return false;
+    };
+    const auto statusParams = [&statuses](const QStringList &keys, const QStringList &reasons) {
+        for (const KernelStatus &s : statuses) {
+            if (!keys.contains(s.key) || !s.status.startsWith(QStringLiteral("changed"))) {
+                continue;
+            }
+            bool reasonOk = reasons.isEmpty();
+            for (const QString &reason : reasons) {
+                if (s.status.contains(QStringLiteral("reason:") + reason)) {
+                    reasonOk = true;
+                    break;
+                }
+            }
+            if (!reasonOk) {
+                continue;
+            }
+            QStringList params;
+            for (const QString &token : s.status.split(QLatin1Char('|'))) {
+                if (token.startsWith(QStringLiteral("param:"))) {
+                    params.append(token.mid(QStringLiteral("param:").size()));
+                }
+            }
+            return params;
+        }
+        return QStringList();
+    };
+
+    QStringList lines = section.split(QLatin1Char('\n'));
+    bool touched = false;
+    const auto isDefaultBootLine = [](const QString &line) {
+        return line.startsWith(QLatin1String("Standard kernel:"))
+            || line.startsWith(QLatin1String("explicit "))
+            || line.startsWith(QLatin1String("unselected "));
+    };
+
+    // 1. The next-boot default switch: the named kernel's Default cell
+    //    mutates to the explicit marker; the other rows recompute (the
+    //    running marker derives from the running-kernel evidence once the
+    //    fallback line is gone — the renderer's own derivation).
+    QString switchedKver;
+    {
+        QStringList params = statusParams(
+            {QStringLiteral("kernels:boot-prior")},
+            {QStringLiteral("kernel-boot-default-switched")});
+        if (params.isEmpty()) {
+            params = statusParams(
+                {QStringLiteral("kernels:install-prior")},
+                {QStringLiteral("prior-kernel-boot-default-switched")});
+        }
+        if (!params.isEmpty() && !params.first().isEmpty()) {
+            switchedKver = params.first();
+        } else if (changedStatus({QStringLiteral("kernels:boot-prior")},
+                                 {QStringLiteral("kernel-boot-default-switched")})
+                   && !version.isEmpty()) {
+            switchedKver = version;
+        }
+    }
+    if (!switchedKver.isEmpty()) {
+        QStringList kept;
+        for (const QString &line : lines) {
+            if (!isDefaultBootLine(line)) {
+                kept.append(line);
+            }
+        }
+        kept.append(QStringLiteral("Standard kernel: %1.").arg(switchedKver));
+        kept.append(QStringLiteral("explicit %1 source=saved-entry").arg(switchedKver));
+        lines = kept;
+        touched = true;
+    }
+
+    // 2. The per-kernel removal: drop every per-version evidence line keyed
+    //    to the removed kernel (the row vanishes with its state, hold, boot-
+    //    selection and matrix cells — the fresh diagnostic re-derives the
+    //    surviving set when it lands).
+    if (changedStatus({QStringLiteral("kernels:remove-this")}, {}) && !version.isEmpty()) {
+        const auto versionKeyed = [&version](const QString &line, const QString &prefix) {
+            return line.startsWith(prefix)
+                && line.mid(prefix.size()).trimmed().section(QLatin1Char(' '), 0, 0) == version;
+        };
+        QStringList kept;
+        for (const QString &line : lines) {
+            if (versionKeyed(line, QStringLiteral("Kernel installed:"))
+                || versionKeyed(line, QStringLiteral("Kernel removable:"))
+                || versionKeyed(line, QStringLiteral("Kernel stale:"))
+                || versionKeyed(line, QStringLiteral("Kernel broken:"))
+                || versionKeyed(line, QStringLiteral("Kernel incomplete:"))
+                || versionKeyed(line, QStringLiteral("Kernel missing headers:"))
+                || versionKeyed(line, QStringLiteral("Kernel boot selection:"))
+                || versionKeyed(line, QStringLiteral("Kernel prior compatible candidate:"))
+                || versionKeyed(line, QStringLiteral("Kernel protected:"))
+                || (line.startsWith(QStringLiteral("Kernel module build matrix:"))
+                    && line.mid(QStringLiteral("Kernel module build matrix:").size())
+                           .trimmed().section(QStringLiteral("|"), 0, 0) == version)
+                || (line.startsWith(QStringLiteral("Kernel module build incompatibility:"))
+                    && line.contains(QStringLiteral("kernel=") + version))) {
+                continue;
+            }
+            kept.append(line);
+        }
+        lines = kept;
+        touched = true;
+    }
+
+    // 3. The global orphaned-class cleanups: the whole evidence class
+    //    drops (the removed rows/pseudo-rows they feed vanish with them).
+    const auto dropLinesWithPrefix = [&lines, &touched](const QString &prefix) {
+        QStringList kept;
+        for (const QString &line : lines) {
+            if (!line.startsWith(prefix)) {
+                kept.append(line);
+            }
+        }
+        lines = kept;
+        touched = true;
+    };
+    if (changedStatus({QStringLiteral("kernels:remove-orphaned-headers")}, {})) {
+        dropLinesWithPrefix(QStringLiteral("Kernel orphaned headers:"));
+    }
+    if (changedStatus({QStringLiteral("kernels:remove-orphaned-kernels")}, {})) {
+        dropLinesWithPrefix(QStringLiteral("Kernel orphaned kernel:"));
+    }
+    if (changedStatus({QStringLiteral("kernels:remove-orphaned-support")}, {})) {
+        dropLinesWithPrefix(QStringLiteral("Kernel orphaned build support:"));
+    }
+
+    // 4. Hold / release: the named packages join or leave the `Kernel held:`
+    //    line (the held cell derives from the grouped packages + that list —
+    //    the same single source the renderer consumes).
+    QStringList holdAdd;
+    QStringList holdRemove;
+    {
+        static const QRegularExpression heldRe(
+            QStringLiteral("^Kernel upgrades held: (.*)\\.\\s*$"));
+        static const QRegularExpression releasedRe(
+            QStringLiteral("^Kernel holds released: (.*)\\.\\s*$"));
+        const bool holdChanged = changedStatus({QStringLiteral("kernels:hold")}, {});
+        const bool unholdChanged = changedStatus({QStringLiteral("kernels:unhold")}, {});
+        const QStringList lines = transcript.split(QLatin1Char('\n'));
+        for (const QString &rawLine : lines) {
+            const QString line = rawLine.trimmed();
+            const QRegularExpressionMatch h = heldRe.match(line);
+            if (h.hasMatch() && holdChanged) {
+                holdAdd = h.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+            }
+            const QRegularExpressionMatch r = releasedRe.match(line);
+            if (r.hasMatch() && unholdChanged) {
+                holdRemove = r.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+            }
+        }
+    }
+    if (!holdAdd.isEmpty() || !holdRemove.isEmpty()) {
+        QStringList held;
+        for (const QString &line : lines) {
+            if (line.startsWith(QStringLiteral("Kernel held:"))) {
+                held = line.mid(QStringLiteral("Kernel held:").size()).trimmed()
+                           .split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
+                break;
+            }
+        }
+        for (const QString &pkg : holdRemove) {
+            held.removeAll(pkg);
+        }
+        for (const QString &pkg : holdAdd) {
+            if (!held.contains(pkg)) {
+                held.append(pkg);
+            }
+        }
+        QStringList kept;
+        bool replaced = false;
+        for (const QString &line : lines) {
+            if (line.startsWith(QStringLiteral("Kernel held:"))) {
+                if (replaced) {
+                    continue;
+                }
+                kept.append(held.isEmpty()
+                                ? QStringLiteral("Kernel held: none")
+                                : QStringLiteral("Kernel held: ") + held.join(QLatin1Char(' ')));
+                replaced = true;
+            } else {
+                kept.append(line);
+            }
+        }
+        if (!replaced) {
+            kept.append(held.isEmpty()
+                            ? QStringLiteral("Kernel held: none")
+                            : QStringLiteral("Kernel held: ") + held.join(QLatin1Char(' ')));
+        }
+        lines = kept;
+        touched = true;
+    }
+
+    // 5. The installs: insert the row for the version the outcome names
+    //    (the params carry it — the remembered dispatch version cannot name
+    //    a prior candidate the derivation picked); the -default verdicts
+    //    also apply the Default-cell mutation.
+    QString installedVersion;
+    bool installedAsDefault = false;
+    for (const KernelStatus &s : statuses) {
+        if (!s.key.startsWith(QStringLiteral("kernels:install"))
+            || !s.status.startsWith(QStringLiteral("changed"))) {
+            continue;
+        }
+        const QStringList prior = statusParams(
+            {s.key},
+            {QStringLiteral("prior-kernel-installed-default"),
+             QStringLiteral("prior-kernel-installed"),
+             QStringLiteral("prior-kernel-general-installed-default"),
+             QStringLiteral("prior-kernel-general-installed")});
+        if (!prior.isEmpty() && !prior.first().isEmpty()) {
+            installedVersion = prior.first();
+            installedAsDefault = s.status.contains(
+                                     QStringLiteral("reason:prior-kernel-installed-default"))
+                                 || s.status.contains(QStringLiteral("reason:prior-kernel-general-installed-default"));
+            break;
+        }
+        const QStringList additional = statusParams(
+            {s.key},
+            {QStringLiteral("kernel-additional-installed-default"),
+             QStringLiteral("kernel-additional-installed")});
+        if (!additional.isEmpty() && additional.size() >= 2 && !additional.at(1).isEmpty()) {
+            installedVersion = additional.at(1);
+            installedAsDefault = s.status.contains(
+                QStringLiteral("reason:kernel-additional-installed-default"));
+            break;
+        }
+    }
+    if (!installedVersion.isEmpty()) {
+        bool alreadyListed = false;
+        for (const QString &line : lines) {
+            if (line.startsWith(QStringLiteral("Kernel installed:"))
+                && line.mid(QStringLiteral("Kernel installed:").size()).trimmed()
+                       .section(QLatin1Char(' '), 0, 0) == installedVersion) {
+                alreadyListed = true;
+                break;
+            }
+        }
+        if (!alreadyListed) {
+            lines.append(QStringLiteral("Kernel installed: %1").arg(installedVersion));
+            touched = true;
+        }
+        if (installedAsDefault && switchedKver.isEmpty()) {
+            QStringList kept;
+            for (const QString &line : lines) {
+                if (!isDefaultBootLine(line)) {
+                    kept.append(line);
+                }
+            }
+            kept.append(QStringLiteral("Standard kernel: %1.").arg(installedVersion));
+            kept.append(QStringLiteral("explicit %1 source=saved-entry").arg(installedVersion));
+            lines = kept;
+            touched = true;
+        }
+    }
+
+    if (!touched) {
+        return section;
+    }
+    return lines.join(QLatin1Char('\n'));
+}
+
+// The completion-side application: capture happens BEFORE the invalidation
+// (which drops the cached section), and the mutation writes the honest
+// interim back so the renderer keeps the rows.  An empty captured section is
+// genuinely-no-cached-evidence: the gate state renders (never a fabricated
+// row).  The scheduled regeneration keeps running (the section stays in the
+// stale set) and replaces the mutated state with the fresh diagnostic.
+void MainWindow::applyKernelManagerCompletionMutation(const QString &sectionBefore,
+                                                      const QString &transcript)
+{
+    const QString version = m_kernelManagerLastActionVersion;
+    m_kernelManagerLastActionVersion.clear();
+    if (sectionBefore.trimmed().isEmpty()) {
+        refreshKernelManagerTable();
+        return;
+    }
+    const QString mutated = mutateKernelManagerSectionAfterAction(
+        sectionBefore, transcript, version);
+    auto &cache = m_hostMaintenanceMode ? m_hostDiagnosticCache : m_targetDiagnosticCache;
+    auto &times = m_hostMaintenanceMode ? m_hostDiagnosticTimes : m_targetDiagnosticTimes;
+    cache.insert(QStringLiteral("kernel"), mutated);
+    if (!times.contains(QStringLiteral("kernel"))) {
+        times.insert(QStringLiteral("kernel"), QDateTime::currentDateTime());
+    }
+    refreshKernelManagerTable();
+}
+
 // Re-render the table + the action gating from the cached kernel section
 // (the fail-closed single source of truth).
 void MainWindow::refreshKernelManagerTable()
@@ -41108,6 +41496,11 @@ void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &k
     arguments << QStringLiteral("--baseline")
               << QString::fromLatin1(section.toUtf8().toBase64());
     m_walkthroughCommittedSections.clear();
+    // The completion-side in-place mutation's identity input: remember the
+    // dispatched kernel version (the status lines carry it only for some
+    // verbs — the remembered dispatch is the single reliable identity; the
+    // single-request gate keeps one kernel action live at a time).
+    m_kernelManagerLastActionVersion = kernelVersion;
     runRepairHelper(tr("Kernel manager"), arguments, LogEntryKind::Repair,
                     QStringLiteral("kernels"));
 }

@@ -38490,6 +38490,21 @@ diagnostic_uki()
 #   resolved\t<value>\t<kver>     the value matches installed kernel <kver>
 # and nothing when the grubenv or the saved_entry is absent, or when the
 # Fedora/RHEL BLS layout decides the entry (its own paths).  Read-only.
+#
+# Resolution order (both fail closed, never a silent resolve):
+#   1. the grub.cfg walk (grub_menuentry_kernel_for_selection): the selector
+#      matches the config exactly as GRUB matches it — id-or-title per
+#      nesting segment — and the entry's own vmlinuz names the kernel.  This
+#      is the live-truth shape (a saved_entry holding the simple entry's
+#      TITLE or its gnulinux-simple-<uuid> id resolves to the kernel that
+#      entry actually loads).
+#   2. the legacy kver-embedded id fallback (gnulinux-<kver>-advanced-<uuid>):
+#      a saved_entry containing an INSTALLED kernel version resolves to it —
+#      the pre-round behavior kept for scopes without a grub.cfg (the
+#      host-default contract's RS1/B1 shapes).
+#   A resolved kver must ALWAYS have its /boot/vmlinuz-<kver> image present
+#   (the round-74 residue shape: a config listing an entry for a removed
+#   kernel never reads as a bootable default).
 grubenv_saved_entry_classification()
 {
     local grubenv saved_entry default_setting kver found=""
@@ -38502,15 +38517,18 @@ grubenv_saved_entry_classification()
     [[ -n "$saved_entry" ]] || return 0
     default_setting="$(legacy_sed_ext -n 's/^[[:space:]]*GRUB_DEFAULT[[:space:]]*=[[:space:]]*"?([^"#[:space:]]+)"?.*/\1/p' \
         "$TARGET_ROOT/etc/default/grub" 2>/dev/null | head -n1 || true)"
-    while IFS= read -r kver; do
-        [[ -n "$kver" ]] || continue
-        if [[ "$saved_entry" == *"$kver"* ]]; then
-            found="$kver"
-            break
-        fi
-    done < <(installed_kernel_versions)
-    if [[ -n "$found" ]]; then
-        printf 'resolved\t%s\t%s\n' "$saved_entry" "$found"
+    kver="$(grub_menuentry_kernel_for_selection "$saved_entry" 2>/dev/null || true)"
+    if [[ -z "$kver" ]]; then
+        while IFS= read -r cand; do
+            [[ -n "$cand" ]] || continue
+            if [[ "$saved_entry" == *"$cand"* ]]; then
+                kver="$cand"
+                break
+            fi
+        done < <(installed_kernel_versions)
+    fi
+    if [[ -n "$kver" && -f "$TARGET_ROOT/boot/vmlinuz-$kver" ]]; then
+        printf 'resolved\t%s\t%s\n' "$saved_entry" "$kver"
     elif [[ "$default_setting" == saved ]]; then
         printf 'stale\t%s\n' "$saved_entry"
     else
@@ -70006,21 +70024,29 @@ dkms_incompat_prior_boot_default_available_for_kernel()
 # reboot"): resolve the prior kernel's GRUB menuentry id from the target's
 # grub.cfg — the saved_entry value that makes GRUB boot that kernel.  Tracks
 # submenu nesting (`submenu>entry`, the shape GRUB's saved_entry uses).
-# F-I: the id is the menuentry's `--id` token, de-quoted (the stock
-# 10_linux template always writes `--id 'gnulinux-…'` — quoted — while
-# GRUB's saved_entry match compares the UNQUOTED id); the bare TITLE is
-# only the last resort for entries without an --id (a title-form
-# saved_entry matches by title, which is unreliable on targets whose ids
-# differ from the titles).  Prints the id or nothing (fail closed: an
-# unparsable or ambiguous entry never resolves).
-# Read-only; bounded.
-grub_menuentry_id_for_kernel()
+# The id is the menuentry's `--id` token OR its `$menuentry_id_option`
+# variable value (the stock grub-mkconfig template writes
+# `$menuentry_id_option 'gnulinux-…'` — the user's live TUXEDO grub.cfg
+# carries exactly that form, which the pre-round literal `--id` reader never
+# saw and therefore resolved the bare TITLE 'TUXEDO OS GNU/Linux' — a
+# version-less value the saved_entry classification could not map back to a
+# kernel).  The bare TITLE remains the last resort for entries without any
+# id form (a title-form saved_entry matches by title, which is unreliable on
+# targets whose ids differ from the titles).  The submenu path segment uses
+# the submenu's OWN id (falling back to its title) — the id-chain shape
+# GRUB's save_env writes.  Prints the id or nothing (fail closed: an
+# unparsable or ambiguous entry never resolves).  Read-only; bounded.
+#
+# The SHARED resolver below drives BOTH directions — the forward
+# id-for-kernel walk and the reverse kernel-for-saved-entry walk (the
+# classification) — from one awk program so the two can never diverge
+# (never a second divergent parser, the standing single-source rule).
+grub_menuentry_resolver()
 {
-    local cand="$1" config
-    [[ -n "$cand" ]] || return 1
+    local mode="$1" sel="$2" want="$3" config
     config="$TARGET_ROOT$(grub_config_path)"
     [[ -f "$config" ]] || return 1
-    awk -v want="vmlinuz-$cand" -v sq="'" -v dq='"' '
+    awk -v mode="$mode" -v sel="$sel" -v want="$want" -v sq="'" -v dq='"' '
         function title_of(line,   q, s, e) {
             q = ""
             if (index(line, sq) > 0) q = sq
@@ -70036,43 +70062,82 @@ grub_menuentry_id_for_kernel()
             if (match(line, /--id[[:space:]]+[^[:space:]{}]+/)) {
                 id = substr(line, RSTART + 5, RLENGTH - 5)
                 sub(/^[[:space:]]+/, "", id)
-                if (length(id) >= 2 &&
-                    ((substr(id, 1, 1) == sq && substr(id, length(id), 1) == sq) ||
-                     (substr(id, 1, 1) == dq && substr(id, length(id), 1) == dq)))
-                    id = substr(id, 2, length(id) - 2)
+            } else if (match(line, /\$menuentry_id_option[[:space:]]+[^[:space:]{}]+/)) {
+                id = substr(line, RSTART + 20, RLENGTH - 20)
+                sub(/^[[:space:]]+/, "", id)
             }
+            if (id != "" && length(id) >= 2 &&
+                ((substr(id, 1, 1) == sq && substr(id, length(id), 1) == sq) ||
+                 (substr(id, 1, 1) == dq && substr(id, length(id), 1) == dq)))
+                id = substr(id, 2, length(id) - 2)
             return id
         }
         {
             line = $0
             if (in_entry == 0 && line ~ /^[[:space:]]*}/ && depth > 0) {
-                n = split(subpath, parts, ">")
-                if (n <= 1) subpath = ""
-                else {
-                    subpath = parts[1]
-                    for (i = 2; i < n; i++) subpath = subpath ">" parts[i]
-                }
                 depth--
                 next
             }
-            if (line ~ /^[[:space:]]*submenu /) {
-                t = title_of(line)
-                if (t == "" || index(t, ">") > 0) exit 1
-                subpath = (subpath == "" ? t : subpath ">" t)
+            if (in_entry == 0 && line ~ /^[[:space:]]*submenu /) {
+                sid = id_of(line)
+                stitle = title_of(line)
+                if (sid == "" && stitle == "") exit 1
+                if ((sid != "" && index(sid, ">") > 0) ||
+                    (stitle != "" && index(stitle, ">") > 0)) exit 1
                 depth++
+                path_id[depth] = sid
+                path_title[depth] = stitle
                 next
             }
             if (in_entry == 0 && line ~ /^[[:space:]]*menuentry /) {
                 in_entry = 1
-                entry = id_of(line)
-                if (entry == "") entry = title_of(line)
-                if (entry == "" || index(entry, ">") > 0) exit 1
+                eid = id_of(line)
+                etitle = title_of(line)
+                if (eid == "" && etitle == "") exit 1
+                if ((eid != "" && index(eid, ">") > 0) ||
+                    (etitle != "" && index(etitle, ">") > 0)) exit 1
+                sel_ok = 1
+                if (mode == "kernel") {
+                    # GRUB resolves the saved_entry selector per segment
+                    # against the id OR the title of each nesting level —
+                    # the same either/or match, never a substring guess.
+                    sel_ok = 0
+                    n = split(sel, segs, ">")
+                    if (n == depth + 1) {
+                        sel_ok = 1
+                        for (i = 1; i <= depth; i++) {
+                            if (!((path_id[i] != "" && segs[i] == path_id[i]) ||
+                                  (path_title[i] != "" && segs[i] == path_title[i]))) {
+                                sel_ok = 0
+                                break
+                            }
+                        }
+                        if (sel_ok == 1 &&
+                            !((eid != "" && segs[n] == eid) ||
+                              (etitle != "" && segs[n] == etitle))) sel_ok = 0
+                    }
+                }
                 next
             }
             if (in_entry == 1) {
                 if (line ~ /^[[:space:]]*}/) { in_entry = 0; next }
-                if (index(line, want) > 0 && line ~ /(linux|linuxefi|linux16)[[:space:]]/) {
-                    print (subpath == "" ? entry : subpath ">" entry)
+                if (line !~ /(^|[[:space:]])(linux|linuxefi|linux16)[[:space:]]/ ||
+                    match(line, /vmlinuz-[^[:space:]]+/) == 0) next
+                if (mode == "id") {
+                    if (index(line, want) == 0) next
+                    chain = ""
+                    for (i = 1; i <= depth; i++) {
+                        seg = (path_id[i] != "" ? path_id[i] : path_title[i])
+                        chain = (chain == "" ? seg : chain ">" seg)
+                    }
+                    leaf = (eid != "" ? eid : etitle)
+                    if (chain != "") printf "%s>%s\n", chain, leaf
+                    else printf "%s\n", leaf
+                    done = 1
+                    exit 0
+                }
+                if (sel_ok == 1) {
+                    printf "%s\n", substr(line, RSTART + 8, RLENGTH - 8)
                     done = 1
                     exit 0
                 }
@@ -70080,6 +70145,25 @@ grub_menuentry_id_for_kernel()
         }
         END { if (done != 1) exit 1 }
     ' "$config" 2>/dev/null || true
+}
+
+# The forward direction: the saved_entry selector (the menuentry id chain)
+# that makes GRUB boot <cand>.
+grub_menuentry_id_for_kernel()
+{
+    local cand="$1"
+    [[ -n "$cand" ]] || return 1
+    grub_menuentry_resolver id "" "vmlinuz-$cand"
+}
+
+# The reverse direction: the installed kernel version a saved_entry selector
+# names — the same parser, walked backwards (id-or-title per segment, exactly
+# as GRUB resolves it).  Prints the vmlinuz version or nothing (fail closed).
+grub_menuentry_kernel_for_selection()
+{
+    local sel="$1"
+    [[ -n "$sel" ]] || return 1
+    grub_menuentry_resolver kernel "$sel" ""
 }
 
 # F-F (the round-72 switch was dead on Fedora-BIOS-BLS): the unified

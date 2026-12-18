@@ -565,6 +565,24 @@ private:
     void distributeKernelManagerColumns();
     void dispatchKernelManagerVerb(const QString &verb, const QString &kernelVersion,
                                    const QString &family = QString());
+    // The in-place post-action mutation (the user's ruling: the cached rows
+    // must stay — only the changed record/fields mutate at the completion
+    // marker, from the action's known outcome).  Applies the mutation to the
+    // captured pre-invalidation kernel section, writes the honest interim
+    // back into the cache and re-renders; an empty captured section renders
+    // the gate state (genuinely no cached evidence).  The scheduled
+    // regeneration still replaces the mutated state when the fresh
+    // diagnostic lands (the single source of truth).
+    void applyKernelManagerCompletionMutation(const QString &sectionBefore,
+                                              const QString &transcript);
+    // The pure text patch: the cached kernel section mutated per the
+    // kernels-family change-status lines in the transcript (the raw status
+    // keys ARE the verbs — never folded).  `version` is the remembered
+    // dispatch identity (the fallback for the bare `changed` statuses that
+    // carry no param).
+    static QString mutateKernelManagerSectionAfterAction(const QString &section,
+                                                         const QString &transcript,
+                                                         const QString &version);
     // The additional-kernel install surface (the user's finding): the
     // candidate list dialog (the vendor flavors + the honest mainline row)
     // opened by the Load additional kernels button.
@@ -2637,6 +2655,13 @@ private:
     // The scope identity the rendered rows belong to; a scope change
     // re-renders from the incoming scope's cache.
     QString m_kernelManagerScopeKey;
+    // The in-flight single-verb kernel action (the completion-side in-place
+    // mutation's remembered identity input): the selected kernel version of
+    // the dispatched verb.  Set on every Kernels-tab dispatch (the
+    // single-request gate keeps one action live), consumed and cleared by
+    // the completion mutation; the walk-through session dispatch clears it
+    // too (its in-terminal commit carries the fresh section instead).
+    QString m_kernelManagerLastActionVersion;
 
     // ---- GRUB boot-menu view (host and target scope) -----------------------
     QTreeWidget *m_grubMenuTree = nullptr;
