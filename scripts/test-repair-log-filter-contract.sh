@@ -382,4 +382,43 @@ twice_uki="$(filter_run "$uki_fail_out")"
 twice_snap="$(filter_run "$snap_out")"
 [[ "$twice_snap" == "$snap_out" ]] || fail_test 'C2 snapshot condensation is not idempotent'
 
-echo "PASS: repair-log TPM2/LUKS verbose noise is filtered with errors preserved; the C2 snapshot/regen condensations collapse with fail-open re-prints."
+# ---------------------------------------------------------------------------
+# C2.3 (the per-run-note condensation): when BOOT_BITCH_SUPPRESS_RUN_NOTES=1
+# the filter drops the repeated per-kernel "Command successful." and the
+# TPM2/LUKS verbose-filter summary lines so the caller emits ONE counted note
+# per request; the per-kernel build evidence (the update-initramfs headers)
+# stays verbatim and failures still re-print (the fail-open rule).
+# ---------------------------------------------------------------------------
+filter_run_suppress() {
+    BOOT_BITCH_SUPPRESS_RUN_NOTES=1 bash -c \
+        'source <(sed "/^main \"\$@\"\$/d" "$1"); repair_log_filter' \
+        _ "$HELPER" <<<"$1"
+}
+
+notes_two_kernels="update-initramfs: Generating /boot/initrd.img-6.1.0-1
+	tpm2-blob:  00 9e 00 20 62 7d 75 83
+	Keyslot:    3
+Command successful.
+update-initramfs: Generating /boot/initrd.img-6.1.0-2
+	tpm2-blob:  00 9e 00 20 62 7d 75 83
+	Keyslot:    3
+Command successful."
+notes_out="$(filter_run_suppress "$notes_two_kernels")"
+grep -Fq 'update-initramfs: Generating /boot/initrd.img-6.1.0-1' <<<"$notes_out" \
+    || fail_test 'the suppressed mode must keep the per-kernel initramfs header (kernel 1)'
+grep -Fq 'update-initramfs: Generating /boot/initrd.img-6.1.0-2' <<<"$notes_out" \
+    || fail_test 'the suppressed mode must keep the per-kernel initramfs header (kernel 2)'
+grep -Fq 'TPM2/LUKS verbose output filtered' <<<"$notes_out" \
+    && fail_test 'the suppressed mode must drop the per-run TPM2/LUKS summary'
+grep -Fq 'Command successful.' <<<"$notes_out" \
+    && fail_test 'the suppressed mode must drop the per-run Command successful. line'
+
+# Fail-open: a failure inside the suppressed run still re-prints.
+notes_fail="update-initramfs: Generating /boot/initrd.img-6.1.0-1
+	tpm2-blob:  00 9e 00 20 62 7d 75 83
+update-initramfs: failed for /boot/initrd.img-6.1.0-1 with 1."
+notes_fail_out="$(filter_run_suppress "$notes_fail")"
+grep -Fq 'update-initramfs: failed for /boot/initrd.img-6.1.0-1 with 1.' <<<"$notes_fail_out" \
+    || fail_test 'the suppressed mode must never hide a per-kernel failure'
+
+echo "PASS: repair-log TPM2/LUKS verbose noise is filtered with errors preserved; the C2 snapshot/regen condensations collapse with fail-open re-prints; the C2.3 per-run-note suppression drops the repeated notes but keeps the per-kernel evidence and failures."

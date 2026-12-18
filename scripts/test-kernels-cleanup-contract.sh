@@ -2807,12 +2807,24 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     grep -q 'kernels:boot-prior|changed|reason:kernel-boot-default-switched|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
         || fail "the non-UKI boot-prior must keep the plain switched reason, got: $(cat "$STATUS_LOG")"
 
+    # Non-UKI already-correct: the saved_entry already names the kernel — the
+    # switch is a genuine no-op (unchanged|boot-default-already-correct), never
+    # changed (the make-default no-op honesty).
+    : > "$CONFIRM_LOG"
+    : > "$STATUS_LOG"
+    dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|already-correct\n'; return 0; }
+    is_tuxedo_uki_layout() { return 1; }
+    kernel_boot_selection_ensure 7.1.8.2-tuxedo-amd64 kernels:boot-prior
+    grep -q 'kernels:boot-prior|unchanged|reason:boot-default-already-correct|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the non-UKI already-correct boot-prior must report the honest unchanged verdict, got: $(cat "$STATUS_LOG")"
+
     # UKI-primary host: the CONFIRM names BOTH actions, the re-embed runs for
     # the SELECTED kernel and the completion carries the both-paths reason.
     : > "$CONFIRM_LOG"
     : > "$REPOINT_LOG"
     : > "$STATUS_LOG"
     is_tuxedo_uki_layout() { return 0; }
+    dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|saved_entry=x\n'; return 0; }
     kernel_boot_selection_ensure 7.1.8.2-tuxedo-amd64 kernels:boot-prior
     grep -q 'rebuild the TUXEDO UKI to embed it' "$CONFIRM_LOG" \
         || fail 'the UKI-primary boot-prior CONFIRM must name the UKI re-embed'

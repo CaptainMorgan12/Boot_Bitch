@@ -3245,7 +3245,13 @@ No prior repository kernel is available that the module %1 still supports (insta
 No prior repository kernel the module %1 still supports is available (installed kernel %2; the module's declared ceiling is kernel %3); nothing was changed.
 Prior kernel %1 installed: boot it temporarily until the module %2's compatible version lands (the tool re-checks the repositories on the next diagnostic).
 The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.
-The next-boot default was switched to the prior compatible kernel %1 — the system boots it on the next reboot until the module's compatible version lands.
+# (2026-12-18, the adjacents batch): the dkms-incompat switch wording reworded
+# "the system boots it" -> "the GRUB fallback path boots it" (the honest
+# fallback-path phrasing); the boot-default-already-correct no-op reason is the
+# make-default no-op honesty — both [helper] bucket (the legacy GUI renders the
+# ported helper's reason: prose verbatim, the round-33 raw-render acceptance).
+The next-boot default was switched to the prior compatible kernel %1 — the GRUB fallback path boots it on the next reboot until the module's compatible version lands.
+The next-boot default already names kernel %1; nothing was changed.
 The next-boot default could not be switched: %1.
 # (2026-12-17, the "Boot into it" gating generalization): the generalized
 # kernel-manager boot-selection verb's helper prose — the same [helper]
@@ -3841,7 +3847,13 @@ The boot history names this kernel as the last successful boot.
 The last successful boot used this kernel (the running kernel).
 Running kernel
 Standard kernel
-The kernel the boot loader boots from next: the explicit saved selection, or the last successfully booted kernel when no selection is set.
+# (2026-12-18, the adjacents batch): the Default-column header tooltip tail
+# reworded (both markers coexist now — the designated next-boot AND the last
+# successfully booted kernel, each marked on its row) and the target-scope
+# marker cell ("Last successfully booted") is a distinct honest cell the
+# legacy GUI has no Kernels tab to render — [feature] bucket.
+Last successfully booted
+The kernel the boot loader boots from next (the explicit saved selection) and the last successfully booted kernel, each marked on its row.
 The next boot will use this kernel: the BLS default entry names it.
 The next boot will use this kernel: the grubenv saved_entry names it.
 Yes (current)

@@ -7726,7 +7726,11 @@ repair_log_filter()
     # translation corpus is untouched.
     local awk_runner=(awk)
     command -v stdbuf >/dev/null 2>&1 && awk_runner=(stdbuf -oL -eL awk)
-    "${awk_runner[@]}" '
+    # The per-run-note suppression gate (the C2.3 extension): when
+    # BOOT_BITCH_SUPPRESS_RUN_NOTES=1 the filter drops the repeated per-kernel
+    # "Command successful." and TPM2/LUKS-verbose-summary notes so the caller
+    # (adaptive_initramfs_repair) emits ONE counted note per request instead.
+    "${awk_runner[@]}" -v suppress_run_notes="${BOOT_BITCH_SUPPRESS_RUN_NOTES:-0}" '
     function is_hex_bytes(line) {
         return line ~ /^[[:space:]]*([0-9a-fA-F][0-9a-fA-F][[:space:]]+)*[0-9a-fA-F][0-9a-fA-F][[:space:]]*$/
     }
@@ -7742,6 +7746,9 @@ repair_log_filter()
     function is_snap_store_io_line(line) {
         return line ~ /IO[[:space:]]+[Ee]rror[[:space:]]*\([^)]*\.snapshots is not a btrfs subvolume\)/ || line ~ /(^|[^a-z])\.snapshots is not a btrfs subvolume/
     }
+    function is_command_success(line) {
+        return line ~ /^Command successful\.?[[:space:]]*$/
+    }
     function field_value(line,    value) {
         value = line
         sub(/^[[:space:]]*[^:]+:[[:space:]]*/, "", value)
@@ -7749,6 +7756,9 @@ repair_log_filter()
         return value
     }
     function emit_summary(    parts) {
+        if (suppress_run_notes) {
+            return
+        }
         parts = ""
         if (hash_pcrs != "") { parts = parts " tpm2-hash-pcrs=" hash_pcrs }
         if (pcr_bank != "") { parts = parts " tpm2-pcr-bank=" pcr_bank }
@@ -8008,6 +8018,9 @@ repair_log_filter()
         }
 
         # ----------------------------------------------------------- C2.1 --
+        if (suppress_run_notes && is_command_success(line)) {
+            next
+        }
         snap_emit(line)
     }
     END {
@@ -18052,11 +18065,15 @@ dkms_repair_failure_resolution()
         # The every-kernel refactor: the retry re-runs the rebuild for EVERY
         # affected kernel (never the single pinned target) — a module update
         # must re-prove the build against each kernel that had failed.
-        local retry_kver retry_ok=true
+        local retry_kver retry_ok=true retry_any_ok=false
         for retry_kver in $failed_kvers; do
             [[ -n "$retry_kver" ]] || continue
             run_dkms_autoinstall "$(msg retry-dkms-after-remedy)" "$retry_kver"
-            (( CHROOT_TRY_RC == 0 )) || retry_ok=false
+            if (( CHROOT_TRY_RC == 0 )); then
+                retry_any_ok=true
+            else
+                retry_ok=false
+            fi
         done
         if [[ "$retry_ok" == true ]]; then
             # The rebuild re-run succeeded: the remedy's own change verdict
@@ -18067,7 +18084,16 @@ dkms_repair_failure_resolution()
             return 0
         fi
         msg_log dkms-remedy-retry-still-failing
-        repair_change_status dkms "unchanged|$(reason module-build-incompatible "$verdict_mod" "$verdict_kver" "$verdict_bound")"
+        # The partial-success ruling (the user's): when SOME kernels rebuilt and
+        # some still fail, the succeeded rebuilds are a real change that must
+        # invalidate the cache honestly — report changed with the FAILED kernel
+        # still named (the verdict kernel is the failing one).  A fully-failed
+        # retry (no kernel succeeded) keeps the pinned unchanged verdict.
+        if [[ "$retry_any_ok" == true ]]; then
+            repair_change_status dkms "changed|$(reason module-build-incompatible "$verdict_mod" "$verdict_kver" "$verdict_bound")"
+        else
+            repair_change_status dkms "unchanged|$(reason module-build-incompatible "$verdict_mod" "$verdict_kver" "$verdict_bound")"
+        fi
         return 0
     fi
     # A decline/no-op/unavailable leg reported its own honest verdict.
@@ -27676,7 +27702,7 @@ adaptive_initramfs_repair()
     elif [[ "$TARGET_INITRAMFS_BACKEND" == dracut ]]; then
         adaptive_dracut_initramfs_repair
     elif [[ "$TARGET_INITRAMFS_BACKEND" == initramfs-tools ]]; then
-        local kver img_mode incompat_hint
+        local kver img_mode incompat_hint run_count=0 note_seen=0
         local -a kernels=()
 
         preflight_initramfs
@@ -27690,6 +27716,13 @@ adaptive_initramfs_repair()
             [[ -n "$SESSION_LOG" ]] && printf '[%s] %s\n' "$(date '+%H:%M:%S')" "initramfs verify-only: the UKI-embed chain consumes the kernel inventory on this UKI-primary layout, so every surviving kernel keeps its real update-initramfs -u (the vendor hook regenerates the UKI from it)." >> "$SESSION_LOG" 2>/dev/null || true
         fi
         mapfile -t kernels < <(repair_kernel_versions installed)
+        # The C2.3 per-run-note condensation (the user's finding): on a
+        # multi-kernel repair the repeated per-run TPM2/LUKS verbose-filter and
+        # "Command successful." notes collapse to ONE counted note per request.
+        # A single-kernel repair keeps the historical per-run notes.
+        if (( ${#kernels[@]} > 1 )); then
+            export BOOT_BITCH_SUPPRESS_RUN_NOTES=1
+        fi
         for kver in "${kernels[@]}"; do
             if [[ -s "$TARGET_ROOT/boot/initrd.img-$kver" ]]; then
                 img_mode="-u"
@@ -27764,7 +27797,21 @@ adaptive_initramfs_repair()
                 msg_log lsinitramfs-verified "$kver"
             fi
             msg_log initramfs-verified "$kver"
+            run_count=$((run_count + 1))
+            if grep -qE '^Command successful\.?[[:space:]]*$|tpm2-hash-pcrs:|tpm2-blob:|Keyslot:' <<<"$CHROOT_TRY_OUTPUT"; then
+                note_seen=1
+            fi
         done
+        unset BOOT_BITCH_SUPPRESS_RUN_NOTES 2>/dev/null || true
+        # ONE counted note per request (the C2.3 condensation): the repeated
+        # per-run TPM2/LUKS verbose-filter and "Command successful." notes
+        # collapse to this single line; the per-kernel build evidence above
+        # stays verbatim.  Failures were never suppressed (the fail-open rule),
+        # so a broken run re-prints its error through the normal fail() path.
+        if [[ "$note_seen" == 1 && "$run_count" -gt 1 ]]; then
+            log "update-initramfs: the repeated per-run TPM2/LUKS verbose-filter and \"Command successful.\" notes were condensed to this single note across $run_count kernel run(s) (the per-kernel build evidence above stays verbatim)."
+            [[ -n "$SESSION_LOG" ]] && printf '[%s] %s\n' "$(date '+%H:%M:%S')" "update-initramfs: the repeated per-run TPM2/LUKS verbose-filter and \"Command successful.\" notes were condensed to this single note across $run_count kernel run(s) (the per-kernel build evidence above stays verbatim)." >> "$SESSION_LOG" 2>/dev/null || true
+        fi
     else
         fail "The detected initramfs backend '${TARGET_INITRAMFS_BACKEND:-unknown}' has no guarded repair implementation (mkinitfs, mkinitcpio, dracut and initramfs-tools are supported)."
     fi
@@ -70221,13 +70268,18 @@ dkms_incompat_remedy_switch_prior_boot_default()
         repair_change_status "$status_key" "unchanged|$(reason prior-kernel-unavailable "$mod_ver" "$kver" "${bound:-unknown}")"
         return 0
     fi
-    if ! dkms_incompat_remedy_confirm "Switch the next-boot default to the prior compatible kernel $cand — the system boots it on the next reboot until the module $mod_ver's compatible version lands."; then
+    if ! dkms_incompat_remedy_confirm "Switch the next-boot default to the prior compatible kernel $cand — the GRUB fallback path boots it on the next reboot until the module $mod_ver's compatible version lands."; then
         msg_log module-prior-kernel-declined "$mod_ver"
         repair_change_status "$status_key" "unchanged|$(reason user-declined)"
         return 0
     fi
     switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$cand" 2>/dev/null || true)"
-    if [[ "$switch_out" == *boot-default-switched* ]]; then
+    if [[ "$switch_out" == *already-correct* ]]; then
+        # The saved_entry already names the prior kernel: a genuine no-op must
+        # never report changed (the make-default no-op honesty).  No reboot
+        # marker — nothing changed.
+        repair_change_status "$status_key" "unchanged|$(reason boot-default-already-correct "$cand")"
+    elif [[ "$switch_out" == *boot-default-switched* ]]; then
         repair_change_status "$status_key" "changed|$(reason prior-kernel-boot-default-switched "$cand")"
         # F1 (P1): the next-boot default now boots the prior kernel — the
         # change only takes effect at the next reboot (D4: the unavailable/
@@ -73617,6 +73669,13 @@ kernel_boot_selection_ensure()
             # paths — the change only takes effect at the next reboot (D4: the
             # unavailable/declined branch below emits nothing).
             repair_reboot_required_emit kernels "the next-boot default now boots kernel $kver through both the UKI and the GRUB fallback path"
+            return 0
+        fi
+        if [[ "$switch_out" == *already-correct* ]]; then
+            # The saved_entry already names this kernel: the non-UKI switch is
+            # a genuine no-op and must never report changed (the make-default
+            # no-op honesty).  No reboot marker — nothing changed.
+            repair_change_status "$status_key" "unchanged|$(reason boot-default-already-correct "$kver")"
             return 0
         fi
         repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched "$kver")"

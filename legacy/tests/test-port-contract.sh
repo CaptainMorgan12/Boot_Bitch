@@ -304,6 +304,14 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # substitution, not a mount-sweep hot-loop site, so the mount-sweep
 # process-substitution rewrite count is unchanged (6).  No other audited
 # count changed.
+# the adjacents batch (2026-12-18, the small round-2 helper drift — the C2.3
+# per-run-note suppression, the boot-default-already-correct reason, the
+# dkms-incompat switch wording and the partial-success prefix flip):
+# array [@] expansions 1405 -> 1406 (the C2.3 per-run-note condensation's
+# `if (( ${#kernels[@]} > 1 )); then` count guard — its `${#kernels[@]}`
+# length expansion is the single new `[@]}` site; the C2.3 awk gate, the
+# already-correct branch and the partial-success `retry_any_ok` flip add no
+# array expansions).  No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -333,7 +341,7 @@ for rule in \
     'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1405' \
+    'array \[@\] expansions \(all forms\) +1406' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

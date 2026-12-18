@@ -3755,7 +3755,8 @@ const ReasonSpec kReasonSpecs[] = {
     { "module-build-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it) or update the module's package.") },
     { "prior-kernel-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable: %2).") },
     { "prior-kernel-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.") },
-    { "prior-kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to the prior compatible kernel %1 — the system boots it on the next reboot until the module's compatible version lands.") },
+    { "prior-kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to the prior compatible kernel %1 — the GRUB fallback path boots it on the next reboot until the module's compatible version lands.") },
+    { "boot-default-already-correct", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default already names kernel %1; nothing was changed.") },
     { "prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 — the system boots it on the next reboot.") },
     { "kernel-boot-default-switched-uki", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 and the TUXEDO UKI now embeds it — the system boots it on the next reboot through both the UKI and the GRUB fallback path.") },
@@ -20994,6 +20995,7 @@ void MainWindow::updateSnapshotControls()
         QString deleteReason;
         int deletableSelected = 0;
         int undoSelected = 0;
+        bool homeUndoDeleteSelected = false;
         if (deleteCandidate) {
             QString capabilityReason;
             if (!manualHomeSnapshotCreateAvailable(&capabilityReason)) {
@@ -21026,15 +21028,26 @@ void MainWindow::updateSnapshotControls()
                         }
                     } else {
                         ++undoSelected;
+                        // The home-undo named reason (the round-235 delete
+                        // classification) surfaces here — the Home view's
+                        // delete gate names the protected /home undo point
+                        // instead of the generic rollback-artifact reason.
+                        if (idItem->data(Qt::UserRole + 3).toString() == QStringLiteral("home-undo")) {
+                            homeUndoDeleteSelected = true;
+                        }
                     }
                 }
                 deleteCandidate = deletableSelected >= 1;
                 if (!deleteCandidate) {
-                    deleteReason = undoSelected > 0
-                        ? tr("Rollback undo points are recovery artifacts and cannot be deleted.")
-                        : (ready
+                    if (homeUndoDeleteSelected) {
+                        deleteReason = tr("The selected rollback backup is the /home rollback's preserved undo point and cannot be deleted.");
+                    } else if (undoSelected > 0) {
+                        deleteReason = tr("Rollback undo points are recovery artifacts and cannot be deleted.");
+                    } else {
+                        deleteReason = ready
                             ? homeScopeDisabledReason(tr("Select one or more home snapshots first."))
-                            : reason);
+                            : reason;
+                    }
                 }
             }
         } else {
@@ -41327,9 +41340,12 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerTable->setHorizontalHeaderLabels(headers);
     // The Default-column header tooltip names the honest two-state basis
     // (the column-header tooltip contract; set after the label change so the
-    // ToolTipRole survives the header-item replacement).
+    // ToolTipRole survives the header-item replacement).  Both markers coexist
+    // now, so the tooltip names the designated next-boot (the explicit saved
+    // selection) and the last successfully booted kernel, never the stale
+    // "when no selection is set" qualifier.
     m_kernelManagerTable->model()->setHeaderData(3, Qt::Horizontal,
-        tr("The kernel the boot loader boots from next: the explicit saved selection, or the last successfully booted kernel when no selection is set."),
+        tr("The kernel the boot loader boots from next (the explicit saved selection) and the last successfully booted kernel, each marked on its row."),
         Qt::ToolTipRole);
     // The wrapped header height follows the section labels and their current
     // widths; re-derive it after the label change.
@@ -41349,10 +41365,16 @@ void MainWindow::refreshKernelManagerTable()
                 ? tr("The next boot will use this kernel: the BLS default entry names it.")
                 : tr("The next boot will use this kernel: the grubenv saved_entry names it.");
         } else if (row.defaultBootKind == QStringLiteral("running")) {
-            defaultText = tr("Running kernel");
-            defaultTip = row.defaultBootSource == QStringLiteral("boot-history")
-                ? tr("The boot history names this kernel as the last successful boot.")
-                : tr("The last successful boot used this kernel (the running kernel).");
+            if (row.defaultBootSource == QStringLiteral("boot-history")) {
+                // The target scope has no running kernel: its marker is the
+                // last-successfully-booted kernel per the boot history — a
+                // distinct honest cell, never the host's "Running kernel".
+                defaultText = tr("Last successfully booted");
+                defaultTip = tr("The boot history names this kernel as the last successful boot.");
+            } else {
+                defaultText = tr("Running kernel");
+                defaultTip = tr("The last successful boot used this kernel (the running kernel).");
+            }
         }
         const QString identity = row.repoLatest
             ? tr("repository-latest %1").arg(row.version)

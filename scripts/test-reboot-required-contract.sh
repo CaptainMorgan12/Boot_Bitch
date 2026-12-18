@@ -437,6 +437,15 @@ dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched
 kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"
 grep -q '^Repair reboot required: kernels|the next-boot default now boots the prior compatible kernel 7.2.12+deb14-amd64$' <<<"$kernel_out" \
     || fail "the changed boot-default switch must emit the kernels marker with the real identifier (got: $kernel_out)"
+# The already-correct switch is a genuine no-op: no reboot marker, and the
+# honest unchanged verdict (the round-2 make-default no-op honesty).
+dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|already-correct\n'; }
+kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"
+if grep -q '^Repair reboot required: ' <<<"$kernel_out"; then
+    fail "the already-correct switch must emit no marker (got: $kernel_out)"
+fi
+grep -q 'unchanged|reason:boot-default-already-correct|param:7.2.12+deb14-amd64' <<<"$kernel_out" \
+    || fail "the already-correct switch must report the honest unchanged verdict (got: $kernel_out)"
 dkms_incompat_prior_kernel_boot_default_ensure() { printf 'reason:no-grubenv\n'; }
 prior_kernel_switch_reason_words() { printf 'no-grubenv\n'; }
 kernel_out="$(dkms_incompat_remedy_switch_prior_boot_default 7.3.4-tuxedo-amd64 kernels)"
