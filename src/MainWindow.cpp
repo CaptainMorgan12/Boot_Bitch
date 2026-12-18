@@ -3916,10 +3916,11 @@ const ReasonSpec kReasonSpecs[] = {
     // Round 235 (the stale rollback-staging cleanup): the undo-point delete
     // arm's per-row refusal reasons — the D6 "current undo point — protected"
     // reason (the VISIBLE reason, never a silent exclusion), the home-undo
-    // keep, the fail-closed cannot-verify, the btrfs refusal, and the
-    // ABSENT-verification residue.
+    // keep (round 236: the newest /home undo carries the home D6 analog), the
+    // fail-closed cannot-verify, the btrfs refusal, and the ABSENT-verification
+    // residue.
     { "snapshot-delete-current-undo", QT_TRANSLATE_NOOP("MainWindow", "the current (newest) preserved undo point — protected; cancel the staged rollback first.") },
-    { "snapshot-delete-home-undo", QT_TRANSLATE_NOOP("MainWindow", "the /home rollback's preserved undo point — protected.") },
+    { "snapshot-delete-current-home-undo", QT_TRANSLATE_NOOP("MainWindow", "the current (newest) preserved /home undo point — protected; cancel the staged /home rollback first.") },
     { "snapshot-delete-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "the preserved undo-point state could not be verified; nothing can be deleted safely.") },
     { "snapshot-delete-undo-refused", QT_TRANSLATE_NOOP("MainWindow", "btrfs refused the deletion (exit code %1).") },
     { "snapshot-delete-undo-verify-failed", QT_TRANSLATE_NOOP("MainWindow", "btrfs reported success but the rollback backup is still present on the top level.") },
@@ -4843,7 +4844,7 @@ const MsgSpec kMsgSpecs[] = {
     { "snapshot-delete-undo-one", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 deleted.") },
     { "snapshot-delete-undo-absent", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 was already gone; nothing was deleted.") },
     { "snapshot-delete-undo-current", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the current (newest) preserved undo point — cancel the staged rollback first.") },
-    { "snapshot-delete-undo-home", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the /home rollback's preserved undo point.") },
+    { "snapshot-delete-undo-current-home", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: it is the current (newest) preserved /home undo point — cancel the staged /home rollback first.") },
     { "snapshot-delete-undo-cannot-verify", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 cannot be deleted: the preserved undo-point state could not be verified.") },
     { "snapshot-delete-undo-invalid", QT_TRANSLATE_NOOP("MainWindow", "%1 is not a deletable rollback-backup name.") },
     { "snapshot-delete-undo-refused", QT_TRANSLATE_NOOP("MainWindow", "Rollback backup %1 could not be deleted: btrfs refused it (exit code %2).") },
@@ -20993,13 +20994,16 @@ void MainWindow::updateSnapshotControls()
             : createReason);
 
         // Delete: the same home gate + the selected VISIBLE home rows whose
-        // id is numeric (the round-220 rule mirrored — home undo rows are
-        // recovery artifacts, never deletable).
+        // id is numeric (the round-220 rule mirrored) OR — round 236 — a home
+        // undo row whose per-row classification is deletable (the provably-safe
+        // stale /home undo point); the newest /home undo stays protected with
+        // the D6 reason.
         bool deleteCandidate = ready;
         QString deleteReason;
         int deletableSelected = 0;
         int undoSelected = 0;
-        bool homeUndoDeleteSelected = false;
+        bool currentHomeUndoSelected = false;
+        bool cannotVerifySelected = false;
         if (deleteCandidate) {
             QString capabilityReason;
             if (!manualHomeSnapshotCreateAvailable(&capabilityReason)) {
@@ -21031,20 +21035,29 @@ void MainWindow::updateSnapshotControls()
                             ++deletableSelected;
                         }
                     } else {
-                        ++undoSelected;
-                        // The home-undo named reason (the round-235 delete
-                        // classification) surfaces here — the Home view's
-                        // delete gate names the protected /home undo point
-                        // instead of the generic rollback-artifact reason.
-                        if (idItem->data(Qt::UserRole + 3).toString() == QStringLiteral("home-undo")) {
-                            homeUndoDeleteSelected = true;
+                        // Round 236 (the home-undo cleanup): a home undo row
+                        // reads its per-row classification — deletable (the
+                        // provably-safe stale /home undo) enables the delete;
+                        // the protected classes disable with their named reason.
+                        const QString deleteClass = idItem->data(Qt::UserRole + 3).toString();
+                        if (deleteClass == QStringLiteral("deletable")) {
+                            ++deletableSelected;
+                        } else {
+                            ++undoSelected;
+                            if (deleteClass == QStringLiteral("current-home-undo")) {
+                                currentHomeUndoSelected = true;
+                            } else if (deleteClass == QStringLiteral("cannot-verify")) {
+                                cannotVerifySelected = true;
+                            }
                         }
                     }
                 }
                 deleteCandidate = deletableSelected >= 1;
                 if (!deleteCandidate) {
-                    if (homeUndoDeleteSelected) {
-                        deleteReason = tr("The selected rollback backup is the /home rollback's preserved undo point and cannot be deleted.");
+                    if (currentHomeUndoSelected) {
+                        deleteReason = tr("The selected rollback backup is the current (newest) preserved /home undo point — protected; cancel the staged /home rollback first.");
+                    } else if (cannotVerifySelected) {
+                        deleteReason = tr("The preserved undo-point state could not be verified, so the rollback backup cannot be deleted safely.");
                     } else if (undoSelected > 0) {
                         deleteReason = tr("Rollback undo points are recovery artifacts and cannot be deleted.");
                     } else {
@@ -21177,7 +21190,7 @@ void MainWindow::updateSnapshotControls()
                         ++undoSelected;
                         if (deleteClass == QStringLiteral("current-undo")) {
                             currentUndoSelected = true;
-                        } else if (deleteClass == QStringLiteral("home-undo")) {
+                        } else if (deleteClass == QStringLiteral("current-home-undo")) {
                             homeUndoSelected = true;
                         } else if (deleteClass == QStringLiteral("cannot-verify")) {
                             cannotVerifySelected = true;
@@ -21190,7 +21203,7 @@ void MainWindow::updateSnapshotControls()
                 if (currentUndoSelected) {
                     deleteReason = tr("The selected rollback backup is the current (newest) preserved undo point — protected; cancel the staged rollback first.");
                 } else if (homeUndoSelected) {
-                    deleteReason = tr("The selected rollback backup is the /home rollback's preserved undo point and cannot be deleted.");
+                    deleteReason = tr("The selected rollback backup is the current (newest) preserved /home undo point — protected; cancel the staged /home rollback first.");
                 } else if (cannotVerifySelected) {
                     deleteReason = tr("The preserved undo-point state could not be verified, so the rollback backup cannot be deleted safely.");
                 } else if (undoSelected > 0) {
@@ -21720,7 +21733,7 @@ void MainWindow::loadSnapshots(bool background)
         snapshot.deleteClass = fields.size() >= 9 ? decode(fields.at(8)) : QString();
         if (snapshot.deleteClass != QStringLiteral("deletable")
             && snapshot.deleteClass != QStringLiteral("current-undo")
-            && snapshot.deleteClass != QStringLiteral("home-undo")
+            && snapshot.deleteClass != QStringLiteral("current-home-undo")
             && snapshot.deleteClass != QStringLiteral("cannot-verify")) {
             snapshot.deleteClass = QString();
         }
@@ -24692,7 +24705,10 @@ void MainWindow::deleteSelectedSnapshots()
     // (the round-235 undo-point arm).  Protected undo rows are never
     // deletable; a selection without any deletable row refuses here with the
     // honest reason.  F5 B1 (P4): the Home scope collects the selected HOME
-    // rows only (and never undo names — home undo points stay protected).
+    // rows only.  Round 236 (the home-undo cleanup): a home undo row whose
+    // classification is deletable joins the batch (routed through the home
+    // verb's top-level undo arm via --scope home); a protected home undo row
+    // is skipped here (the gating above already refused the selection).
     QStringList ids;
     QStringList undoNames;
     int firstDeletedRow = -1;
@@ -24729,7 +24745,8 @@ void MainWindow::deleteSelectedSnapshots()
         // classification — the helper refuses a protected name with its
         // per-id reason (the D6 visible reason, never a silent exclusion);
         // the GUI-side gating above only shapes the button state.
-        if (homeScope) {
+        if (homeScope
+            && item->data(Qt::UserRole + 3).toString() != QStringLiteral("deletable")) {
             continue;
         }
         if (!undoNames.contains(id)) {
@@ -24785,13 +24802,13 @@ void MainWindow::deleteSelectedSnapshots()
     const QString deletedNames = (ids + undoNames).join(QStringLiteral(", "));
     const QString deleteLogMessage = hostScope
         ? (homeScope
-            ? tr("Deleting %1 running-host /home Btrfs snapshot(s): %2.")
-                  .arg(ids.size()).arg(deletedNames)
+            ? tr("Deleting %1 running-host /home Btrfs snapshot(s) + %2 rollback backup(s): %3.")
+                  .arg(ids.size()).arg(undoNames.size()).arg(deletedNames)
             : tr("Deleting %1 running-host Btrfs snapshot(s) + %2 rollback backup(s): %3.")
                   .arg(ids.size()).arg(undoNames.size()).arg(deletedNames))
         : (homeScope
-            ? tr("Deleting %1 /home Btrfs snapshot(s) for the repair target: %2.")
-                  .arg(ids.size()).arg(deletedNames)
+            ? tr("Deleting %1 /home Btrfs snapshot(s) + %2 rollback backup(s) for the repair target: %3.")
+                  .arg(ids.size()).arg(undoNames.size()).arg(deletedNames)
             : tr("Deleting %1 Btrfs snapshot(s) + %2 rollback backup(s) for the repair target: %3.")
                   .arg(ids.size()).arg(undoNames.size()).arg(deletedNames));
     appendLog(deleteLogMessage, QStringLiteral("INFO"), LogEntryKind::Snapshot);

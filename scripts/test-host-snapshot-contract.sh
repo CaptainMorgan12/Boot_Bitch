@@ -1354,8 +1354,12 @@ home_refuse 'home create with package lock' \
 home_refuse 'home delete without config' \
     'FAKE_HOME_CONFIG_RC=1; run_host_snapshots delete --scope home 7' \
     'reason:no-snapper-home-config'
-home_refuse 'home delete of a non-numeric id' \
-    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots delete --scope home @home-rollback-before-20260101-000000' \
+# Round 236 (the home-undo cleanup): a `/home` rollback-backup name is now a
+# valid deletable id (routed to the top-level undo arm), so the refusal checks
+# a name that is NEITHER numeric NOR a rollback-backup name — the -failed-
+# tombstone (never a deletable undo point).
+home_refuse 'home delete of a non-deletable id' \
+    'FAKE_HOME_FSTAB=@home; FAKE_HOME_MOUNT=@home; run_host_snapshots delete --scope home @home-rollback-failed-20260101-000000' \
     'reason:snapshot-delete-invalid-id'
 
 # 2f-1b (round 230, the auto-enable): a scope with NO home config and NO
@@ -6168,5 +6172,105 @@ grep -Fq 'reason:snapshot-delete-cannot-verify' <<<"$undo_delete_cannot" \
     || { echo 'FAIL: the cannot-verify delete did not refuse honestly' >&2; printf '%s\n' "$undo_delete_cannot" >&2; exit 1; }
 [[ -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
     || { echo 'FAIL: the cannot-verify delete still removed the stale undo' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Round 236 (the home-undo cleanup): the /home undo-point delete arm.  The
+# stale /home undo points (top-level `<home>-rollback-before-*`, siblings of
+# the root and /home subvolumes — never inside the home snapshot store) are
+# deleted through the top-level undo arm with the SAME D1/D6 discipline: the
+# provably-safe stale name deletes (CONFIRM accepted) with the ABSENT
+# re-enumeration proof; a decline changes nothing; the CURRENT (newest) /home
+# undo refuses with the home D6 reason; a residue fails closed; a
+# cannot-verify tool state refuses honestly.  BOTH scopes (host + target).
+# ---------------------------------------------------------------------------
+build_home_undo_delete_fixture() {
+    build_home_host_fixture
+    local top="$sandbox/top"
+    # Two /home undo points: the older (20261203) is the provably-safe stale
+    # name; the newer (20261204) is the D6-protected current /home undo point.
+    mkdir -p "$top/@home-rollback-before-20261203-101010" \
+             "$top/@home-rollback-before-20261204-121212"
+}
+
+# R236-H1: the stale /home undo deletes — accepted CONFIRM, the older undo
+# gone (the ABSENT re-enumeration proves it), the newer current /home undo kept.
+build_home_undo_delete_fixture
+home_undo_accept="$(run_harness "$home_rollback_env; run_host_snapshots delete --scope home @home-rollback-before-20261203-101010")"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_UNDO=SUCCESS' <<<"$home_undo_accept" \
+    || { echo 'FAIL: the stale /home undo delete did not succeed' >&2; printf '%s\n' "$home_undo_accept" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@home-rollback-before-20261203-101010:deleted' <<<"$home_undo_accept" \
+    || { echo 'FAIL: the stale /home undo delete did not emit the deleted outcome' >&2; printf '%s\n' "$home_undo_accept" >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the stale /home undo subvolume survived the accepted delete' >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261204-121212" ]] \
+    || { echo 'FAIL: the accepted /home undo delete removed the current undo point' >&2; exit 1; }
+
+# R236-H2: the /home undo decline changes nothing (per-action, never an abort).
+build_home_undo_delete_fixture
+home_undo_decline="$(run_harness "$home_rollback_env; confirm_snapshot_undo_delete() { return 1; }; run_host_snapshots delete --scope home @home-rollback-before-20261203-101010")"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_UNDO=DECLINED' <<<"$home_undo_decline" \
+    || { echo 'FAIL: the /home undo delete decline was not reported' >&2; printf '%s\n' "$home_undo_decline" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the declined /home undo delete still removed the stale undo subvolume' >&2; exit 1; }
+
+# R236-H3: the current (newest) /home undo refuses with the home D6 reason.
+build_home_undo_delete_fixture
+home_undo_current="$(run_harness "$home_rollback_env; run_host_snapshots delete --scope home @home-rollback-before-20261204-121212" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-current-home-undo' <<<"$home_undo_current" \
+    || { echo 'FAIL: the current /home undo delete did not refuse with the home D6 reason' >&2; printf '%s\n' "$home_undo_current" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@home-rollback-before-20261204-121212:failed' <<<"$home_undo_current" \
+    || { echo 'FAIL: the current /home undo refusal outcome is missing' >&2; printf '%s\n' "$home_undo_current" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261204-121212" ]] \
+    || { echo 'FAIL: the current /home undo subvolume was deleted despite the refusal' >&2; exit 1; }
+
+# R236-H4: a /home undo residue the re-enumeration still lists fails closed.
+build_home_undo_delete_fixture
+home_undo_residue="$(run_harness "$home_rollback_env; export FAKE_BTRFS_DELETE_KEEP=1; run_host_snapshots delete --scope home @home-rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-undo-verify-failed' <<<"$home_undo_residue" \
+    || { echo 'FAIL: the /home undo residue delete did not fail closed with the verify reason' >&2; printf '%s\n' "$home_undo_residue" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the /home undo residue delete removed the subvolume it could not verify' >&2; exit 1; }
+
+# R236-H5: a cannot-verify tool state refuses honestly (a degraded subvolume
+# proof on the newest /home undo -> the fail-closed state, nothing deletable).
+build_home_undo_delete_fixture
+home_undo_cannot="$(run_harness "$home_rollback_env; export FAKE_SUBVOL_SHOW_DEGRADED_PATHS=\"$sandbox/top/@home-rollback-before-20261204-121212\"; run_host_snapshots delete --scope home @home-rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-cannot-verify' <<<"$home_undo_cannot" \
+    || { echo 'FAIL: the cannot-verify /home undo delete did not refuse honestly' >&2; printf '%s\n' "$home_undo_cannot" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the cannot-verify /home undo delete still removed the stale undo' >&2; exit 1; }
+
+# Target scope (the scope-coverage rule): the target home verb's undo arm
+# routes the stale /home undo through the top-level undo arm.
+build_target_home_undo_fixture() {
+    build_target_home_fixture
+    local top="$sandbox/top"
+    mkdir -p "$top/@home-rollback-before-20261203-101010" \
+             "$top/@home-rollback-before-20261204-121212"
+    install_target_btrfs_stub "$top/@"
+}
+
+# R236-T1: the target stale /home undo deletes — the D1 class + the D6 keep.
+build_target_home_undo_fixture
+target_home_undo_accept="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots delete --scope home @home-rollback-before-20261203-101010")"
+grep -Fq 'SNAPSHOT_DELETE_RESULT_UNDO=SUCCESS' <<<"$target_home_undo_accept" \
+    || { echo 'FAIL: the target stale /home undo delete did not succeed' >&2; printf '%s\n' "$target_home_undo_accept" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@home-rollback-before-20261203-101010:deleted' <<<"$target_home_undo_accept" \
+    || { echo 'FAIL: the target stale /home undo delete did not emit the deleted outcome' >&2; printf '%s\n' "$target_home_undo_accept" >&2; exit 1; }
+[[ ! -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the target stale /home undo subvolume survived the accepted delete' >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261204-121212" ]] \
+    || { echo 'FAIL: the target accepted /home undo delete removed the current undo point' >&2; exit 1; }
+
+# R236-T2: the target current (newest) /home undo refuses with the home D6
+# reason (the protected row never deletes on the target either).
+build_target_home_undo_fixture
+target_home_undo_current="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots delete --scope home @home-rollback-before-20261204-121212" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-current-home-undo' <<<"$target_home_undo_current" \
+    || { echo 'FAIL: the target current /home undo delete did not refuse with the home D6 reason' >&2; printf '%s\n' "$target_home_undo_current" >&2; exit 1; }
+[[ -e "$sandbox/top/@home-rollback-before-20261204-121212" ]] \
+    || { echo 'FAIL: the target current /home undo subvolume was deleted despite the refusal' >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."
