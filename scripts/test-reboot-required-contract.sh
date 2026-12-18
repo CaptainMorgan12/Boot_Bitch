@@ -192,6 +192,43 @@ out="$(repair_reboot_required_clear display-switch)"
 out="$(repair_reboot_required_clear '')"
 [[ -z "$out" ]] || fail 'an empty clear key must emit nothing'
 
+# ---- numlock_mechanism_present: the any-vs-all span (0.2.35 fix) -----------
+# The per-image loop must require EVERY installed kernel image to carry the
+# payload — one carrying + one stale must FAIL (the apply path then rebuilds
+# the stale image), all-carrying early-exits, and zero images fail closed.
+# The REAL sourced function is driven (not stubbed) via a fake lister.
+numlock_any_root="$sandbox/numlock-all"
+mkdir -p "$numlock_any_root/etc/initramfs-tools/hooks" \
+         "$numlock_any_root/etc/initramfs-tools/scripts/init-top" \
+         "$numlock_any_root/boot"
+printf 'x' > "$numlock_any_root/etc/initramfs-tools/hooks/bb-numlock"
+printf 'x' > "$numlock_any_root/etc/initramfs-tools/scripts/init-top/bb-numlock"
+TARGET_ROOT="$numlock_any_root"
+TARGET_INITRAMFS_BACKEND=initramfs-tools
+TARGET_SERVICE_MANAGER=systemd
+# The lister ladder: a shell function satisfies `command -v lsinitramfs`, and
+# the payload line is emitted only for the "carries" image (the stale image
+# lists something else).
+lsinitramfs() { [[ "$1" == *carries* ]] && printf 'usr/libexec/boot-bitch/numlock-on\n'; }
+touch "$numlock_any_root/boot/initrd.img-1.0-carries" \
+      "$numlock_any_root/boot/initrd.img-2.0-stale"
+if numlock_mechanism_present; then
+    fail 'numlock_mechanism_present must FAIL while one image lacks the payload'
+fi
+# Both images carrying -> the already-enabled early-exit.
+mv "$numlock_any_root/boot/initrd.img-2.0-stale" \
+   "$numlock_any_root/boot/initrd.img-2.0-carries"
+numlock_mechanism_present \
+    || fail 'numlock_mechanism_present must PASS when every image carries the payload'
+# Zero images -> fail closed (nothing to prove, nothing proven).
+rm -f "$numlock_any_root/boot/initrd.img-1.0-carries" \
+      "$numlock_any_root/boot/initrd.img-2.0-carries"
+if numlock_mechanism_present; then
+    fail 'numlock_mechanism_present must FAIL closed on zero installed images'
+fi
+unset -f lsinitramfs
+TARGET_ROOT="$fake_root"
+
 # ---- numlock: the changed apply emits; the no-op does not -------------------
 numlock_payload_path() { printf '%s\n' "$sandbox/numlock-on"; }
 touch "$sandbox/numlock-on"

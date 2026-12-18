@@ -16996,14 +16996,20 @@ numlock_mechanism_present()
         return 0
     fi
     $files_ok || return 1
-    local img="" listing=""
-    # Round 31 (the Fedora finding): the presence proof must span EVERY
-    # installed image — the lexically-first glob match can be a kernel the
-    # family's rebuild left untouched (the stale 7.2.14 beside the rebuilt
-    # 7.3.3 on the Fedora rig), and the rebuilt image is the proof target.
+    local img="" listing="" any_image=false
+    # Round 31 (the Fedora finding) + the any-vs-all fix: the presence proof
+    # must span EVERY installed image — the lexically-first glob match can be
+    # a kernel the family's rebuild left untouched (the stale 7.2.14 beside
+    # the rebuilt 7.3.3 on the Fedora rig), and the rebuilt image is the
+    # proof target.  ONE image carrying the payload is NOT proof: EVERY
+    # installed image must carry it, or the apply path (whose rebuild covers
+    # the missing images) must run — the earlier `grep … && return 0`
+    # short-circuited on the first carrying image and reported
+    # `numlock-already-enabled` while a stale sibling image stayed unbuilt.
     for img in "$TARGET_ROOT"/boot/initrd.img-* "$TARGET_ROOT"/boot/initrd-*.img \
                "$TARGET_ROOT"/boot/initramfs-*.img "$TARGET_ROOT"/boot/initramfs-*; do
         [[ -f "$img" ]] || continue
+        any_image=true
         if command -v lsinitramfs >/dev/null 2>&1; then
             listing="$(lsinitramfs "$img" 2>/dev/null || true)"
         elif command -v lsinitrd >/dev/null 2>&1; then
@@ -17017,9 +17023,11 @@ numlock_mechanism_present()
             # lister — the mkinitfs gzip-cpio images list via zcat+cpio.
             listing="$(zcat "$img" 2>/dev/null | cpio -t 2>/dev/null || true)"
         fi
-        grep -q 'numlock-on' <<<"$listing" && return 0
+        grep -q 'numlock-on' <<<"$listing" || return 1
     done
-    return 1
+    # Fail closed on zero installed images (nothing to prove, nothing proven).
+    $any_image || return 1
+    return 0
 }
 
 numlock_integrate_initramfs_tools()
