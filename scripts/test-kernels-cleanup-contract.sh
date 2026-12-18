@@ -232,6 +232,40 @@ awk '/^tuxedo_uki_repoint_kernel\(\)$/,/^}/' "$HELPER" \
     | grep -F 'msg_log uki-embedded-kernel' >/dev/null \
     || fail 'the re-point helper lost the post-cleanup embedded-kernel evidence line'
 
+# ---- C1c (the C1 whole-loop UKI-embed read-back) static wiring -------------
+# The C1 removal flows end their initramfs stage with the UKI re-embedding the
+# newest (the verify-only -u ordering) but, unlike tuxedo_uki_repoint_kernel,
+# they previously never read the embed back.  Each removal flow must now read
+# the embedded kernel back after the initramfs stage on a UKI-primary layout
+# (the shared tuxedo_uki_verify_newest_embedded helper, gated on
+# is_tuxedo_uki_layout) so a silent wrong embed is impossible there too.
+grep -q '^tuxedo_uki_verify_newest_embedded()' "$HELPER" \
+    || fail 'the shared removal-flow UKI-embed read-back helper is missing'
+for fn in repair_kernel_cleanup repair_kernel_remove_oldest repair_kernel_remove_newest \
+    repair_kernel_remove_this repair_kernel_remove_stale; do
+    awk "/^${fn}\\(\\)\$/,/^}/" "$HELPER" \
+        | grep -F 'tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"' >/dev/null \
+        || fail "${fn} does not read the UKI embed back after the initramfs stage"
+    awk "/^${fn}\\(\\)\$/,/^}/" "$HELPER" \
+        | grep -F 'is_tuxedo_uki_layout' >/dev/null \
+        || fail "${fn} does not gate the read-back on the UKI-primary layout"
+done
+# The read-back helper carries the embedded-kernel evidence line and the
+# fail-closed embedded-vs-newest mismatch WARNING (never a silent wrong embed).
+awk '/^tuxedo_uki_verify_newest_embedded\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'msg_log uki-embedded-kernel' >/dev/null \
+    || fail 'the removal-flow read-back helper lost the embedded-kernel evidence line'
+awk '/^tuxedo_uki_verify_newest_embedded\(\)$/,/^}/' "$HELPER" \
+    | grep -F "but the newest installed kernel is '\$kver'" >/dev/null \
+    || fail 'the removal-flow read-back helper lost the embedded-vs-newest mismatch evidence line'
+# The headers-purge verdict (the round-33 adjacent): remove-orphaned-headers
+# removes ONLY linux-headers-* packages, so the vendor UKI postrm hook does not
+# fire and no re-point is needed — the path must NOT re-point.
+if awk '/^repair_kernel_remove_orphaned_headers\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'tuxedo_uki_repoint_kernel' >/dev/null; then
+    fail 'remove-orphaned-headers must NOT re-point the UKI (the headers purge does not dispatch the postrm hook)'
+fi
+
 # ---------------------------------------------------------------------------
 # Behavioural harness
 # ---------------------------------------------------------------------------
@@ -2898,6 +2932,52 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
             || fail 'the stale-embed evidence line is missing from the re-point transcript'
         grep -qx 'direct' "$sandbox/repoint-fail.log" \
             || fail 'a stale vendor embed must fall back to the direct ukify rebuild'
+    fi
+)
+
+# ---- C1c: the removal-flow UKI-embed read-back (the C1 whole-loop) ----------
+# The removal flows end their initramfs stage with the UKI re-embedding the
+# newest (the verify-only -u ordering).  The read-back must then prove the
+# embedded kernel names the newest installed kernel: a matching embed emits the
+# uki-embedded-kernel evidence and succeeds; a wrong embed fails closed with the
+# embedded-vs-newest mismatch WARNING (never a silent wrong embed).
+(
+    write_tuxedo_fixture
+    recollect_kernel_inventory
+    READBACK_LOG="$sandbox/readback.log"
+    : > "$READBACK_LOG"
+    kernel_cleanup_stage() { KERNEL_CLEANUP_APPLIED=true; }
+    adaptive_initramfs_repair() { printf 'initramfs\n' >> "$READBACK_LOG"; }
+    adaptive_grub_stage() { printf 'grub\n' >> "$READBACK_LOG"; }
+    adaptive_extlinux_repair() { printf 'extlinux\n' >> "$READBACK_LOG"; }
+    is_tuxedo_uki_layout() { return 0; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    TARGET_BOOTLOADER_BACKEND=grub
+
+    if command -v objcopy >/dev/null 2>&1; then
+        # Matching embed: the read-back emits the evidence and the removal
+        # completes (no failure).
+        tuxedo_uki_current_embedded_kernel() { printf '7.1.9.1-tuxedo-amd64\n'; return 0; }
+        set +e
+        readback_out="$(repair_kernel_remove_oldest 2>&1)"
+        readback_rc=$?
+        set -e
+        [[ "$readback_rc" -eq 0 ]] || fail "the read-back must succeed on a matching embed: $readback_out"
+        grep -q 'msg:uki-embedded-kernel|param:7.1.9.1-tuxedo-amd64' <<<"$readback_out" \
+            || fail "the removal flow must emit the embedded-kernel evidence: $readback_out"
+
+        # Wrong embed: the read-back names the mismatch and fails closed.
+        tuxedo_uki_current_embedded_kernel() { printf '7.1.8.2-tuxedo-amd64\n'; return 0; }
+        set +e
+        readback_out="$(repair_kernel_remove_oldest 2>&1)"
+        readback_rc=$?
+        set -e
+        [[ "$readback_rc" -ne 0 ]] || fail 'a wrong embedded kernel must fail the removal flow closed'
+        grep -q "embeds '7.1.8.2-tuxedo-amd64' but the newest installed kernel is '7.1.9.1-tuxedo-amd64'" <<<"$readback_out" \
+            || fail "the removal-flow read-back must name the embedded-vs-newest mismatch: $readback_out"
+        grep -q 'msg:uki-embedded-kernel|param:7.1.8.2-tuxedo-amd64' <<<"$readback_out" \
+            || fail "the removal-flow read-back must name the embedded kernel in its evidence line: $readback_out"
     fi
 )
 

@@ -66910,6 +66910,37 @@ tuxedo_uki_repoint_kernel()
     fi
 }
 
+# The C1 whole-loop UKI-embed read-back (the round-33 adjacent): the removal
+# flows' initramfs stage (adaptive_initramfs_repair verify-only) ends its -u
+# ordering at the newest kernel, so the vendor post-update hook re-embeds the
+# newest — but, unlike tuxedo_uki_repoint_kernel, the removal flows never read
+# the embed back to prove it.  This shared verification closes that gap on a
+# UKI-primary layout: read the embedded kernel back (the uki diagnostic's
+# "Embedded kernel:" line) and fail closed when it does not name the newest
+# installed kernel — a silent wrong embed is impossible there too.  The re-point
+# itself is NOT repeated (the initramfs stage already drove the vendor generator
+# by the -u ordering); this is the read-back only.  Reuses
+# tuxedo_uki_current_embedded_kernel + the uki-embedded-kernel evidence line —
+# one helper, no divergence.
+tuxedo_uki_verify_newest_embedded()
+{
+    local kver="$1" embedded=""
+    [[ -n "$kver" ]] \
+        || fail "Refusing to verify the TUXEDO UKI embed: no newest installed kernel version was resolved."
+    if command -v objcopy >/dev/null 2>&1; then
+        embedded="$(tuxedo_uki_current_embedded_kernel 2>/dev/null || true)"
+        msg_log uki-embedded-kernel "${embedded:-unknown}"
+        if [[ "$embedded" != "$kver" ]]; then
+            printf '%s\n' "WARNING: the TUXEDO UKI embeds '${embedded:-unknown}' but the newest installed kernel is '$kver' — the primary-path boot loads ${embedded:-unknown}, not $kver." | tee -a "$SESSION_LOG" >&2 || true
+            fail "The TUXEDO UKI embeds '${embedded:-unknown}' but the newest installed kernel is '$kver'."
+        fi
+        log "TUXEDO UKI embed verified: the embedded kernel reads back as the newest installed kernel $kver."
+    else
+        msg_log uki-objcopy-failed
+        printf '%s\n' "WARNING: objcopy is not installed on the recovery host; the TUXEDO UKI embedded kernel could not be read back after the kernel removal (the embedded-vs-newest check was skipped)." | tee -a "$SESSION_LOG" || true
+    fi
+}
+
 # Return 0 when the decoded cmdline explicitly selects the promoted Btrfs @
 # root subvolume.  The vendor builder's FINAL_SUBVOL strips the leading slash,
 # so a rebuilt image carries `subvol=@` (optionally doubled as
@@ -70841,6 +70872,10 @@ apt_orphaned_headers_removal_is_safe()
 # common-headers packages are removed via apt, then the leftover on-disk header
 # directories are swept by the zombie cleanup.  Emits its own `kernels` change
 # status so the stage reads changed when only orphaned headers were removed.
+# Only linux-headers-* packages are ever removed here, so the vendor UKI postrm
+# hook (/etc/kernel/postrm.d/zz-tuxedo-uki — dispatched by linux-image-*
+# maintainer scripts) does NOT fire: a headers purge never re-embeds TUX.EFI,
+# and the caller needs no UKI re-point (see repair_kernel_remove_orphaned_headers).
 apt_cleanup_orphaned_headers()
 {
     local v pkg arch_headers output sim_rc
@@ -75692,6 +75727,12 @@ repair_kernel_cleanup()
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
         adaptive_initramfs_repair verify-only
+        # The C1 whole-loop UKI-embed read-back: on a UKI-primary layout the
+        # verify-only -u ordering re-embeds the newest kernel; read it back and
+        # fail closed on a wrong embed (see tuxedo_uki_verify_newest_embedded).
+        if is_tuxedo_uki_layout; then
+            tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"
+        fi
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75804,6 +75845,12 @@ repair_kernel_remove_oldest()
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
         adaptive_initramfs_repair verify-only
+        # The C1 whole-loop UKI-embed read-back: on a UKI-primary layout the
+        # verify-only -u ordering re-embeds the newest kernel; read it back and
+        # fail closed on a wrong embed (see tuxedo_uki_verify_newest_embedded).
+        if is_tuxedo_uki_layout; then
+            tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"
+        fi
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75830,6 +75877,12 @@ repair_kernel_remove_newest()
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
         adaptive_initramfs_repair verify-only
+        # The C1 whole-loop UKI-embed read-back: on a UKI-primary layout the
+        # verify-only -u ordering re-embeds the newest kernel; read it back and
+        # fail closed on a wrong embed (see tuxedo_uki_verify_newest_embedded).
+        if is_tuxedo_uki_layout; then
+            tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"
+        fi
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75866,6 +75919,12 @@ repair_kernel_remove_this()
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
         adaptive_initramfs_repair verify-only
+        # The C1 whole-loop UKI-embed read-back: on a UKI-primary layout the
+        # verify-only -u ordering re-embeds the newest kernel; read it back and
+        # fail closed on a wrong embed (see tuxedo_uki_verify_newest_embedded).
+        if is_tuxedo_uki_layout; then
+            tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"
+        fi
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75903,6 +75962,12 @@ repair_kernel_remove_stale()
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
         adaptive_initramfs_repair verify-only
+        # The C1 whole-loop UKI-embed read-back: on a UKI-primary layout the
+        # verify-only -u ordering re-embeds the newest kernel; read it back and
+        # fail closed on a wrong embed (see tuxedo_uki_verify_newest_embedded).
+        if is_tuxedo_uki_layout; then
+            tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"
+        fi
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75980,7 +76045,15 @@ repair_kernel_remove_partial()
 }
 
 # Remove the orphaned header packages (headers without a matching kernel),
-# reusing the existing cleanup and reporting the sub-action key.
+# reusing the existing cleanup and reporting the sub-action key.  No UKI
+# re-point follows (the round-33 adjacent verdict): the purge removes ONLY
+# linux-headers-* packages (the arch headers + their -common-* depends — see
+# apt_cleanup_orphaned_headers), and the vendor UKI postrm hook
+# (/etc/kernel/postrm.d/zz-tuxedo-uki) is dispatched by the linux-image-*
+# package maintainer scripts, never by linux-headers-* — so the headers purge
+# does not re-embed TUX.EFI and there is nothing to re-point.  (The paths whose
+# purge DOES run the hook — remove-partial / remove-orphaned-support — re-point
+# via tuxedo_uki_repoint_kernel.)
 repair_kernel_remove_orphaned_headers()
 {
     repair_kernel_prepare_inventory
