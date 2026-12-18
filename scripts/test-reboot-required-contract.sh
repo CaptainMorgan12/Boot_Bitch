@@ -455,4 +455,41 @@ fi
 grep -q 'unchanged|reason:prior-kernel-boot-default-unavailable' <<<"$kernel_out" \
     || fail 'the unavailable switch must report the honest unchanged verdict'
 
+# ---- kernels: the install-prior backend-aware completion (the 2026-12-18
+# ruling): on a UKI-primary layout the completion names BOTH facts (the
+# fallback + the primary UKI's still-embedded kernel) — never the "the system
+# boots it" overstatement; a non-UKI layout keeps the next-boot claim.
+SAFE_APT_INSTALL_NO_CHANGES_STUB=0
+dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
+dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched\n'; }
+prior_kernel_switch_reason_words() { :; }
+is_tuxedo_uki_layout() { return 0; }
+tuxedo_uki_current_embedded_kernel() { printf '7.3.9-tuxedo-amd64\n'; }
+kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
+grep -q 'changed|reason:prior-kernel-installed-default-uki|param:7.2.12+deb14-amd64|param:7.3.9-tuxedo-amd64' <<<"$kernel_out" \
+    || fail "the UKI-primary prior-kernel install must carry the fallback-only both-facts reason (got: $kernel_out)"
+if grep -q 'reason:prior-kernel-installed-default|' <<<"$kernel_out"; then
+    fail "the UKI-primary prior-kernel install must not carry the plain next-boot claim (got: $kernel_out)"
+fi
+# The reboot marker stays (the fallback change takes effect on reboot) and
+# names the identifier, never a "the system boots it" claim.
+grep -q '^Repair reboot required: kernels|the prior compatible kernel 7.2.12+deb14-amd64$' <<<"$kernel_out" \
+    || fail "the UKI-primary prior-kernel install must keep the identifier-only reboot marker (got: $kernel_out)"
+
+# The general (no-incompatibility-evidence) install-prior on UKI-primary
+# carries the same fallback-only honesty.
+dkms_incompat_for_kernel() { return 0; }
+kernel_install_prior_resolved() { printf '7.2.12+deb14-amd64\tlinux-image-7.2.12+deb14-amd64\n'; }
+kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
+grep -q 'changed|reason:prior-kernel-general-installed-default-uki|param:7.2.12+deb14-amd64|param:7.3.9-tuxedo-amd64' <<<"$kernel_out" \
+    || fail "the UKI-primary general install-prior must carry the fallback-only both-facts reason (got: $kernel_out)"
+
+# A non-UKI layout keeps the next-boot claim (the GRUB/BLS path IS the boot
+# path).
+is_tuxedo_uki_layout() { return 1; }
+dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
+kernel_out="$(dkms_incompat_remedy_install_prior_kernel 7.3.4-tuxedo-amd64 kernels)"
+grep -q 'changed|reason:prior-kernel-installed-default|param:7.2.12+deb14-amd64' <<<"$kernel_out" \
+    || fail "the non-UKI prior-kernel install must keep the next-boot claim (got: $kernel_out)"
+
 echo 'reboot-required-contract: PASS'

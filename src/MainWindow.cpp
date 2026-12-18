@@ -3755,16 +3755,18 @@ const ReasonSpec kReasonSpecs[] = {
     { "module-build-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it) or update the module's package.") },
     { "prior-kernel-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable: %2).") },
     { "prior-kernel-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.") },
+    { "prior-kernel-installed-default-uki", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.") },
     { "prior-kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to the prior compatible kernel %1 — the GRUB fallback path boots it on the next reboot until the module's compatible version lands.") },
     { "boot-default-already-correct", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default already names kernel %1; nothing was changed.") },
     { "prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 — the system boots it on the next reboot.") },
-    { "kernel-boot-default-switched-uki", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to kernel %1 and the TUXEDO UKI now embeds it — the system boots it on the next reboot through both the UKI and the GRUB fallback path.") },
+    { "kernel-boot-default-switched-uki", QT_TRANSLATE_NOOP("MainWindow", "The fallback now boots kernel %1; the primary UKI still boots its embedded kernel %2.") },
     { "kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
     { "prior-kernel-installed-monitoring", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.") },
     { "prior-kernel-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module's declared ceiling is kernel %3); the repositories carry no older compatible candidate.") },
     { "prior-kernel-general-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior compatible kernel resolves in this scope's repositories for kernel %1 (no installable image older than %1 within its series); nothing was changed.") },
     { "prior-kernel-general-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed and set as the next-boot default — the system boots it on the next reboot.") },
+    { "prior-kernel-general-installed-default-uki", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.") },
     { "prior-kernel-general-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.") },
     { "prior-kernel-protected", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 cannot be installed: the transaction would remove the protected kernel package %2 (the unsigned image variant of the same kernel version is installed). Removing protected kernel packages is refused by Boot Bitch's safety policy; nothing was changed.") },
     { "missing-graphical-target", QT_TRANSLATE_NOOP("MainWindow", "graphical.target is missing from the target.") },
@@ -4073,6 +4075,7 @@ const MsgSpec kMsgSpecs[] = {
         { "install-prior-kernel", QT_TRANSLATE_NOOP("MainWindow", "Install the prior compatible kernel %1 and switch the next-boot default to it") },
         { "kernel-removal-residue", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 was removed; sweeping its on-disk residue (the module-directory leftovers the package manager left behind).") },
         { "module-prior-kernel-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the next-boot default: the system boots it on the next reboot until the module %2's compatible version lands.") },
+        { "module-prior-kernel-boot-default-uki", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel %2.") },
         { "module-prior-kernel-boot-default-set", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default was switched to the prior kernel %1 (grubenv saved_entry=%2).") },
         { "module-prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.") },
         { "module-prior-kernel-boot-default-unchanged", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default already names the prior kernel %1 (grubenv saved_entry=%2); nothing was written.") },
@@ -4083,6 +4086,7 @@ const MsgSpec kMsgSpecs[] = {
         { "prior-kernel-install-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for kernel %1 was declined; nothing was changed.") },
         { "prior-kernel-protected-refusal", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for kernel %1 cannot proceed: installing it would remove the protected kernel package %2; nothing was installed.") },
         { "prior-kernel-general-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the next-boot default — the system boots it on the next reboot.") },
+        { "prior-kernel-general-boot-default-uki", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.") },
         { "kernel-install-repo-latest-declined-incompat", QT_TRANSLATE_NOOP("MainWindow", "The repository-latest kernel install was declined: the installed DKMS module %1 declares a lower highest-compatible kernel version.") },
         { "module-prior-kernel-guidance", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed: boot it temporarily until the module %2's compatible version lands (the tool re-checks the repositories on the next diagnostic).") },
         { "module-prior-kernel-monitoring", QT_TRANSLATE_NOOP("MainWindow", "Boot the prior kernel now; the module %1 update stays monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %2) on the next diagnostic.") },
@@ -40806,14 +40810,18 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         const QStringList prior = statusParams(
             {s.key},
             {QStringLiteral("prior-kernel-installed-default"),
+             QStringLiteral("prior-kernel-installed-default-uki"),
              QStringLiteral("prior-kernel-installed"),
              QStringLiteral("prior-kernel-general-installed-default"),
+             QStringLiteral("prior-kernel-general-installed-default-uki"),
              QStringLiteral("prior-kernel-general-installed")});
         if (!prior.isEmpty() && !prior.first().isEmpty()) {
             installedVersion = prior.first();
             installedAsDefault = s.status.contains(
                                      QStringLiteral("reason:prior-kernel-installed-default"))
-                                 || s.status.contains(QStringLiteral("reason:prior-kernel-general-installed-default"));
+                                 || s.status.contains(QStringLiteral("reason:prior-kernel-installed-default-uki"))
+                                 || s.status.contains(QStringLiteral("reason:prior-kernel-general-installed-default"))
+                                 || s.status.contains(QStringLiteral("reason:prior-kernel-general-installed-default-uki"));
             break;
         }
         const QStringList additional = statusParams(

@@ -68184,6 +68184,19 @@ tuxedo_uki_embedded_kernel()
     return 1
 }
 
+# The primary UKI's currently-embedded kernel (read-only) — the make-default
+# and install-prior completions name it: on a UKI-primary layout the primary
+# path stays fixed at whatever the UKI embeds (the make-default no longer
+# re-embeds it).  Prints the kernel version or `unknown` (never fails the
+# caller — the fail-closed honest fallback when the embed cannot be read).
+tuxedo_uki_current_embedded_kernel()
+{
+    local uki="$TARGET_ROOT/boot/efi/EFI/BOOT/TUX.EFI" embedded=""
+    [[ -s "$uki" ]] || { printf 'unknown\n'; return 0; }
+    embedded="$(tuxedo_uki_embedded_kernel "$uki" 2>/dev/null || true)"
+    printf '%s\n' "${embedded:-unknown}"
+}
+
 # Direct UKI fallback for a stale vendor build.  An older/variant vendor script
 # can leave TUX.EFI stale (its host-tainted LUKS probe exits 0 on "Unencrypted"
 # without rebuilding).  Rebuild the UKI directly with ukify against the target's
@@ -71698,7 +71711,7 @@ dkms_incompat_remedy_install_prior_kernel()
 {
     local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
     local switch_avail="" switch_note="" switch_out="" general=0 resolved=""
-    local prior_joined="" prior_refused=""
+    local prior_joined="" prior_refused="" uki_primary=false embedded=""
     local -a prior_pkgs=()
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
     if [[ -n "$entry" ]]; then
@@ -71851,12 +71864,33 @@ dkms_incompat_remedy_install_prior_kernel()
     # The ensure's log lines precede the machine verdict in the captured
     # output — match the verdict anywhere, never a line-prefix match.
     if [[ "$switch_out" == *boot-default-switched* ]]; then
+        # The backend-aware completion (the 2026-12-18 ruling): the saved_entry
+        # write governs only the GRUB fallback on a UKI-primary layout — the
+        # completion names both facts there; on GRUB/BLS/extlinux the next-boot
+        # claim stays (the switch IS the boot path).  `already-correct` never
+        # reaches here (the ensure reports it as boot-default-switched|
+        # already-correct, handled as a no-op by the switch verb only; the
+        # install verb treats a fresh switch as changed).
+        is_tuxedo_uki_layout && uki_primary=true
+        if [[ "$uki_primary" == true ]]; then
+            embedded="$(tuxedo_uki_current_embedded_kernel 2>/dev/null || true)"
+        fi
         if (( general == 1 )); then
-            msg_log prior-kernel-general-boot-default "$cand"
-            repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-default "$cand")"
+            if [[ "$uki_primary" == true ]]; then
+                msg_log prior-kernel-general-boot-default-uki "$cand" "${embedded:-unknown}"
+                repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-default-uki "$cand" "${embedded:-unknown}")"
+            else
+                msg_log prior-kernel-general-boot-default "$cand"
+                repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-default "$cand")"
+            fi
         else
-            msg_log module-prior-kernel-boot-default "$cand" "$mod_ver"
-            repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default "$cand")"
+            if [[ "$uki_primary" == true ]]; then
+                msg_log module-prior-kernel-boot-default-uki "$cand" "${embedded:-unknown}"
+                repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default-uki "$cand" "${embedded:-unknown}")"
+            else
+                msg_log module-prior-kernel-boot-default "$cand" "$mod_ver"
+                repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default "$cand")"
+            fi
         fi
     else
         switch_note="${switch_out#*reason:}"
@@ -75282,25 +75316,24 @@ repair_kernel_boot_prior()
 # byte-identical restore on failure).  The CONFIRM names the boot change; an
 # unavailable switch reports the honest reason (never a silent partial).
 #
-# The 2026-12-18 make-default re-embed ruling (the user's live TUXEDO
-# finding): on a UKI-primary layout the saved_entry write re-points ONLY the
-# GRUB fallback path while the UKI (the PRIMARY path) keeps its old embed, so
-# "the system boots it on the next reboot" overstates.  On that layout the
-# switch ALSO re-embeds the SELECTED kernel into the UKI (the shared
-# tuxedo_uki_repoint_kernel helper — the vendor generator driven with the
-# NAMED version, never the running-kernel autodetection, with the ESP
-# preflight and the read-back-verified claim), and the CONFIRM plus the
-# completion texts name BOTH actions.  On a non-UKI host the saved_entry
-# alone stays (unchanged).  A failed re-embed fails the action: the
-# saved_entry is already switched, but the honest failure names the
-# un-verified primary path instead of claiming the system boots the kernel.
+# The 2026-12-18 backend-aware ruling (the user's refinement): the make-default
+# acts on the GRUB/UEFI fallback only.  The round-33 re-embed is REVERTED —
+# on a UKI-primary layout the primary UKI stays the newest and is never
+# re-embedded here (tuxedo_uki_repoint_kernel stays for the CLEANUP paths
+# only).  The completion therefore reports, keyed off the detected boot
+# implementation: on UKI-primary "the fallback now boots kernel X; the primary
+# UKI still boots the embedded kernel Y" (both facts); on GRUB/BLS/extlinux
+# "the next boot now uses kernel X" (as before); and where the switch cannot
+# be done, the honest "cannot be changed [reason]" (never a false claim).
 # $1 = kernel version, $2 = the status key.
 kernel_boot_selection_ensure()
 {
-    local kver="$1" status_key="${2:-kernels}" switch_out switch_note uki_primary=false confirm_text=""
+    local kver="$1" status_key="${2:-kernels}" switch_out switch_note uki_primary=false embedded="" confirm_text=""
     is_tuxedo_uki_layout && uki_primary=true
     if [[ "$uki_primary" == true ]]; then
-        confirm_text="Switch the next-boot default to the installed kernel $kver and rebuild the TUXEDO UKI to embed it — the system boots it on the next reboot through both the UKI and the GRUB fallback path."
+        # The fallback-only CONFIRM: the make-default no longer re-embeds the
+        # UKI — the primary path stays fixed at the embedded kernel.
+        confirm_text="Switch the next-boot default (the GRUB fallback) to the installed kernel $kver — the primary UKI still boots its embedded kernel."
     else
         confirm_text="Switch the next-boot default to the installed kernel $kver — the system boots it on the next reboot."
     fi
@@ -75311,23 +75344,20 @@ kernel_boot_selection_ensure()
     fi
     switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$kver" 2>/dev/null || true)"
     if [[ "$switch_out" == *boot-default-switched* ]]; then
-        # The UKI re-embed runs AFTER the saved_entry write succeeded (the
-        # round-72 discipline keeps the guarded write first; the fallback path
-        # is correct even if the primary-path re-embed then fails).
-        if [[ "$uki_primary" == true ]]; then
-            tuxedo_uki_repoint_kernel "$kver"
-            repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched-uki "$kver")"
-            # F1 (P1): the next-boot default now boots the named kernel on both
-            # paths — the change only takes effect at the next reboot (D4: the
-            # unavailable/declined branch below emits nothing).
-            repair_reboot_required_emit kernels "the next-boot default now boots kernel $kver through both the UKI and the GRUB fallback path"
-            return 0
-        fi
         if [[ "$switch_out" == *already-correct* ]]; then
-            # The saved_entry already names this kernel: the non-UKI switch is
-            # a genuine no-op and must never report changed (the make-default
+            # The saved_entry already names this kernel: the switch is a
+            # genuine no-op and must never report changed (the make-default
             # no-op honesty).  No reboot marker — nothing changed.
             repair_change_status "$status_key" "unchanged|$(reason boot-default-already-correct "$kver")"
+            return 0
+        fi
+        if [[ "$uki_primary" == true ]]; then
+            # The fallback-only completion names BOTH facts: the saved_entry
+            # now boots the selected kernel on the fallback path, while the
+            # primary UKI still boots whatever it embeds (never re-embedded).
+            embedded="$(tuxedo_uki_current_embedded_kernel 2>/dev/null || true)"
+            repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched-uki "$kver" "${embedded:-unknown}")"
+            repair_reboot_required_emit kernels "the fallback now boots kernel $kver; the primary UKI still boots its embedded kernel ${embedded:-unknown}"
             return 0
         fi
         repair_change_status "$status_key" "changed|$(reason kernel-boot-default-switched "$kver")"

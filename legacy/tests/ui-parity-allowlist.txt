@@ -3937,8 +3937,14 @@ Open the additional kernel candidates the scope's repositories prove installable
 # §4 L1, round 33); the ported helper carries the identical msg key. ---
 The managed metapackage %1 is already installed at the version pinning the surviving kernel %2; nothing to re-point.
 
-# --- [feature] the kernel-boot-default-switched-uki reason (the UKI re-embed
-# next-boot default switch): the TUXEDO UKI re-point is a UKI/EFI feature the
-# GRUB-legacy Etch layout lacks, so this reason key is N/A there (the ported
-# helper carries the code, but Etch never reaches the UKI re-embed path). ---
-The next-boot default was switched to kernel %1 and the TUXEDO UKI now embeds it — the system boots it on the next reboot through both the UKI and the GRUB fallback path.
+# --- [feature] the backend-aware boot-selection UKI reasons: the make-default
+# fallback-only completion (kernel-boot-default-switched-uki) and the four
+# install-prior -uki completions name the primary UKI's embedded kernel — a
+# UKI/EFI behavior the GRUB-legacy Etch layout lacks, so these reason keys are
+# N/A there (the ported helper carries the code, but Etch never reaches the
+# UKI-primary path). ---
+The fallback now boots kernel %1; the primary UKI still boots its embedded kernel %2.
+The prior repository kernel %1 (a version the module still supports) was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.
+The prior compatible kernel %1 was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.
+Prior kernel %1 installed and set as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel %2.
+Prior kernel %1 installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.

@@ -195,8 +195,10 @@ awk '/^adaptive_initramfs_repair\(\)$/,/^}/' "$HELPER" \
 # The shared re-point helper exists and every kernels-family path whose dpkg/
 # apt apply can trigger the vendor UKI postrm hook (remove-partial /
 # remove-orphaned-support) re-points the UKI at the newest kernel on a
-# UKI-primary layout, while the make-default (boot-prior) re-embeds the
-# SELECTED kernel through the same helper.
+# UKI-primary layout.  The make-default (boot-prior) no longer re-embeds (the
+# 2026-12-18 backend-aware ruling REVERTED the round-33 re-embed): it acts on
+# the GRUB/UEFI fallback only, and its UKI-primary completion names BOTH facts
+# (the fallback kernel + the primary UKI's still-embedded kernel).
 grep -q '^tuxedo_uki_repoint_kernel()' "$HELPER" \
     || fail 'the shared UKI re-point helper is missing'
 awk '/^repair_kernel_remove_partial\(\)$/,/^}/' "$HELPER" \
@@ -211,12 +213,16 @@ awk '/^repair_kernel_remove_orphaned_support\(\)$/,/^}/' "$HELPER" \
 awk '/^repair_kernel_remove_orphaned_support\(\)$/,/^}/' "$HELPER" \
     | grep -F 'is_tuxedo_uki_layout' >/dev/null \
     || fail 'remove-orphaned-support does not gate the re-point on the UKI-primary layout'
+if awk '/^kernel_boot_selection_ensure\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'tuxedo_uki_repoint_kernel' >/dev/null; then
+    fail 'boot-prior must NOT re-embed the UKI (the round-33 re-embed is reverted)'
+fi
 awk '/^kernel_boot_selection_ensure\(\)$/,/^}/' "$HELPER" \
-    | grep -F 'tuxedo_uki_repoint_kernel "$kver"' >/dev/null \
-    || fail 'boot-prior does not re-embed the selected kernel through the shared helper'
+    | grep -F 'tuxedo_uki_current_embedded_kernel' >/dev/null \
+    || fail 'boot-prior does not name the primary UKI'"'"'s embedded kernel in its completion'
 awk '/^kernel_boot_selection_ensure\(\)$/,/^}/' "$HELPER" \
-    | grep -F 'reason kernel-boot-default-switched-uki' >/dev/null \
-    || fail 'boot-prior does not emit the both-paths completion reason'
+    | grep -F 'reason kernel-boot-default-switched-uki "$kver" "${embedded:-unknown}"' >/dev/null \
+    || fail 'boot-prior does not emit the fallback-only both-facts completion reason'
 # The honest mismatch evidence: the re-point names the embedded kernel AND the
 # requested kernel and fails closed (never a silent wrong embed).
 awk '/^tuxedo_uki_repoint_kernel\(\)$/,/^}/' "$HELPER" \
@@ -2776,10 +2782,13 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     fi
 )
 
-# ---- C1b: the make-default (boot-prior) re-embed ----------------------------
-# On a UKI-primary layout the CONFIRM names BOTH actions, the shared re-point
-# runs for the SELECTED kernel and the completion carries the both-paths
-# reason; a non-UKI host keeps the plain switch (saved_entry alone).
+# ---- C1b: the make-default (boot-prior) fallback-only switch ---------------
+# The 2026-12-18 backend-aware ruling REVERTED the round-33 re-embed: on a
+# UKI-primary layout the CONFIRM names the fallback-only action (no re-embed),
+# the shared re-point does NOT run, and the completion carries the
+# fallback-only both-facts reason (the selected kernel + the primary UKI's
+# still-embedded kernel); a non-UKI host keeps the plain switch (saved_entry
+# alone, the next-boot claim).
 (
     write_tuxedo_fixture
     recollect_kernel_inventory
@@ -2792,6 +2801,7 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     dkms_incompat_remedy_confirm() { printf '%s\n' "$1" >> "$CONFIRM_LOG"; return 0; }
     dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|saved_entry=x\n'; return 0; }
     tuxedo_uki_repoint_kernel() { printf '%s\n' "$1" >> "$REPOINT_LOG"; }
+    tuxedo_uki_current_embedded_kernel() { printf '7.1.9.1-tuxedo-amd64\n'; return 0; }
     repair_change_status() { printf '%s|%s\n' "$1" "$2" >> "$STATUS_LOG"; }
     repair_reboot_required_emit() { :; }
     REPAIR_CHANGE_STATUS_COLLECT=0
@@ -2818,20 +2828,40 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     grep -q 'kernels:boot-prior|unchanged|reason:boot-default-already-correct|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
         || fail "the non-UKI already-correct boot-prior must report the honest unchanged verdict, got: $(cat "$STATUS_LOG")"
 
-    # UKI-primary host: the CONFIRM names BOTH actions, the re-embed runs for
-    # the SELECTED kernel and the completion carries the both-paths reason.
+    # UKI-primary host: the CONFIRM names the fallback-only action (no re-embed
+    # claim), the re-point does NOT run, and the completion carries the
+    # fallback-only both-facts reason (selected kernel + still-embedded kernel).
     : > "$CONFIRM_LOG"
     : > "$REPOINT_LOG"
     : > "$STATUS_LOG"
     is_tuxedo_uki_layout() { return 0; }
     dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|saved_entry=x\n'; return 0; }
     kernel_boot_selection_ensure 7.1.8.2-tuxedo-amd64 kernels:boot-prior
-    grep -q 'rebuild the TUXEDO UKI to embed it' "$CONFIRM_LOG" \
-        || fail 'the UKI-primary boot-prior CONFIRM must name the UKI re-embed'
-    grep -qx '7.1.8.2-tuxedo-amd64' "$REPOINT_LOG" \
-        || fail "boot-prior must re-embed the SELECTED kernel, got: $(cat "$REPOINT_LOG")"
-    grep -q 'kernels:boot-prior|changed|reason:kernel-boot-default-switched-uki|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
-        || fail "the UKI-primary boot-prior must carry the both-paths reason, got: $(cat "$STATUS_LOG")"
+    grep -q 'the GRUB fallback' "$CONFIRM_LOG" \
+        || fail 'the UKI-primary boot-prior CONFIRM must name the fallback-only action'
+    if grep -q 'rebuild the TUXEDO UKI' "$CONFIRM_LOG"; then
+        fail 'the UKI-primary boot-prior CONFIRM must NOT claim the re-embed'
+    fi
+    if [[ -s "$REPOINT_LOG" ]]; then
+        fail "a UKI-primary boot-prior must NOT re-embed the UKI (got: $(cat "$REPOINT_LOG"))"
+    fi
+    grep -q 'kernels:boot-prior|changed|reason:kernel-boot-default-switched-uki|param:7.1.8.2-tuxedo-amd64|param:7.1.9.1-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the UKI-primary boot-prior must carry the fallback-only both-facts reason, got: $(cat "$STATUS_LOG")"
+
+    # UKI-primary already-correct: the saved_entry already names the kernel — a
+    # genuine no-op (never changed, never a re-embed) on the UKI-primary layout
+    # too (the make-default no-op honesty).
+    : > "$CONFIRM_LOG"
+    : > "$REPOINT_LOG"
+    : > "$STATUS_LOG"
+    is_tuxedo_uki_layout() { return 0; }
+    dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|already-correct\n'; return 0; }
+    kernel_boot_selection_ensure 7.1.8.2-tuxedo-amd64 kernels:boot-prior
+    grep -q 'kernels:boot-prior|unchanged|reason:boot-default-already-correct|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the UKI-primary already-correct boot-prior must report the honest unchanged verdict, got: $(cat "$STATUS_LOG")"
+    if [[ -s "$REPOINT_LOG" ]]; then
+        fail 'the UKI-primary already-correct boot-prior must not re-embed the UKI'
+    fi
 )
 
 # ---- C1b: the re-point's honest mismatch branch (never a silent wrong embed) --
