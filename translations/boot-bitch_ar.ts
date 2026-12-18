@@ -66,7 +66,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="658"/>
         <source>EFI / UKI bootloader</source>
-        <translation>EFI / UKI bootloader</translation>
+        <translation>مُحَمِّل الإقلاع EFI / UKI</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="660"/>
@@ -282,12 +282,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2853"/>
         <source>Summarizes the selected system, protection state, mounted identity and inspection readiness.</source>
-        <translation>Summarizes the selected system, protection state, mounted identity and inspection readiness.</translation>
+        <translation>يلخص النظام المحدد وحالة الحماية والهوية المُركَّبة وجاهزية الفحص.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2853"/>
         <source>Summarize the selected system, protection state and inspection readiness.</source>
-        <translation>Summarize the selected system, protection state and inspection readiness.</translation>
+        <translation>تلخيص النظام المحدد وحالة الحماية وجاهزية الفحص.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2853"/>
@@ -403,7 +403,7 @@
         <location filename="../src/MainWindow.cpp" line="2859"/>
         <location filename="../src/MainWindow.cpp" line="5261"/>
         <location filename="../src/MainWindow.cpp" line="11019"/>
-        <location filename="../src/MainWindow.cpp" line="41473"/>
+        <location filename="../src/MainWindow.cpp" line="41508"/>
         <source>GRUB configuration</source>
         <translation>GRUB</translation>
     </message>
@@ -436,7 +436,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2860"/>
         <source>Inspect the ESP, UKI images and firmware entries.</source>
-        <translation>Inspect the ESP, UKI images and firmware entries.</translation>
+        <translation>افحص ESP وصور UKI ومدخلات البرمجيات الثابتة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2860"/>
@@ -447,7 +447,7 @@
         <location filename="../src/MainWindow.cpp" line="2861"/>
         <location filename="../src/MainWindow.cpp" line="5263"/>
         <location filename="../src/MainWindow.cpp" line="11013"/>
-        <location filename="../src/MainWindow.cpp" line="41363"/>
+        <location filename="../src/MainWindow.cpp" line="41398"/>
         <source>Graphical login / display manager</source>
         <translation>/ مدير عرض</translation>
     </message>
@@ -522,7 +522,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2872"/>
         <source>Summarize filesystem capacity and free space.</source>
-        <translation>Summarize filesystem capacity and free space.</translation>
+        <translation>تلخيص سعة نظام الملفات والمساحة الحرة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2872"/>
@@ -575,7 +575,7 @@
         <location filename="../src/MainWindow.cpp" line="2875"/>
         <location filename="../src/MainWindow.cpp" line="5269"/>
         <source>Btrfs status</source>
-        <translation>Btrfs status</translation>
+        <translation>حالة Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2875"/>
@@ -741,17 +741,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3583"/>
         <source>The initramfs backend is booster, which the current repair implementation does not handle.</source>
-        <translation>The initramfs backend is booster, which the current repair implementation does not handle.</translation>
+        <translation>واجهة initramfs هي booster، وهي لا تدعمها تنفيذة الإصلاح الحالية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3591"/>
         <source>initramfs, EFI/UKI and GRUB artifacts are byte-identical.</source>
-        <translation>initramfs, EFI/UKI and GRUB artifacts are byte-identical.</translation>
+        <translation>قطع initramfs وEFI/UKI وGRUB متطابقة بالبايت.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3592"/>
         <source>initramfs and GRUB2 artifacts are byte-identical.</source>
-        <translation>initramfs and GRUB2 artifacts are byte-identical.</translation>
+        <translation>قطع initramfs وGRUB2 متطابقة بالبايت.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3593"/>
@@ -841,7 +841,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
         <location filename="../src/MainWindow.cpp" line="11016"/>
-        <location filename="../src/MainWindow.cpp" line="41514"/>
+        <location filename="../src/MainWindow.cpp" line="41549"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock في مراحل الإقلاع المبكرة</translation>
     </message>
@@ -969,7 +969,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3610"/>
         <source>No missing package files were detected; dnf5 check is reported as evidence.</source>
-        <translation>No missing package files were detected; dnf5 check is reported as evidence.</translation>
+        <translation>لم تُكتشف ملفات حزم ناقصة؛ يُبلَّغ فحص dnf5 كدليل.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3611"/>
@@ -979,7 +979,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3612"/>
         <source>dnf5 simulated no package changes and the rpm database is byte-identical.</source>
-        <translation>dnf5 simulated no package changes and the rpm database is byte-identical.</translation>
+        <translation>حاكى dnf5 عدم وجود تغييرات في الحزم وقاعدة بيانات rpm متطابقة بالبايت.</translation>
     </message>
     <message>
         <source>The installed version of %1 is no longer in the enabled repositories; the reinstall cannot restore it. Upgrade the system to the currently available version instead.</source>
@@ -1057,7 +1057,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3637"/>
         <source>extlinux default label set to %1.</source>
-        <translation>extlinux default label set to %1.</translation>
+        <translation>عُيِّنت تسمية extlinux الافتراضية إلى %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3638"/>
@@ -1067,7 +1067,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3639"/>
         <source>MBR, BIOS boot partition and i386-pc modules are byte-identical.</source>
-        <translation>MBR, BIOS boot partition and i386-pc modules are byte-identical.</translation>
+        <translation>أجزاء MBR وقسم إقلاع BIOS ووحدات i386-pc متطابقة بالبايت.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3640"/>
@@ -1097,7 +1097,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3645"/>
         <source>GRUB detected on legacy BIOS; no EFI boot path is available.</source>
-        <translation>GRUB detected on legacy BIOS; no EFI boot path is available.</translation>
+        <translation>تم اكتشاف GRUB على BIOS تقليدي؛ لا يوجد مسار إقلاع EFI متاح.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3646"/>
@@ -1217,17 +1217,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3703"/>
         <source>The running host EFI System Partition could not be resolved.</source>
-        <translation>The running host EFI System Partition could not be resolved.</translation>
+        <translation>تعذّر حل قسم نظام EFI للمضيف الجاري.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3709"/>
         <source>The target dpkg database or executable is incomplete.</source>
-        <translation>The target dpkg database or executable is incomplete.</translation>
+        <translation>قاعدة بيانات dpkg للهدف أو الملف التنفيذي غير مكتمل.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3710"/>
         <source>Rebuilt initramfs images are byte-identical.</source>
-        <translation>Rebuilt initramfs images are byte-identical.</translation>
+        <translation>صور initramfs المُعاد بناؤها متطابقة بالبايت.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3711"/>
@@ -1242,7 +1242,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3713"/>
         <source>The grubenv file is missing or not a valid GRUB environment block.</source>
-        <translation>The grubenv file is missing or not a valid GRUB environment block.</translation>
+        <translation>ملف grubenv مفقود أو ليس كتلة بيئة GRUB صالحة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3721"/>
@@ -1262,7 +1262,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3734"/>
         <source>The current kernel is intact; no removable, incomplete or orphaned kernel components were found.</source>
-        <translation>The current kernel is intact; no removable, incomplete or orphaned kernel components were found.</translation>
+        <translation>النواة الحالية سليمة؛ لم تُعثر على مكونات نواة قابلة للإزالة أو غير مكتملة أو يتيمة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3735"/>
@@ -1327,7 +1327,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3750"/>
         <source>dnf5 is not installed in the target system.</source>
-        <translation>dnf5 is not installed in the target system.</translation>
+        <translation>dnf5 غير مثبت في نظام الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3751"/>
@@ -1438,7 +1438,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3780"/>
         <source>The GRUB ZFS module (zfs.mod) is not installed in the target.</source>
-        <translation>The GRUB ZFS module (zfs.mod) is not installed in the target.</translation>
+        <translation>وحدة GRUB الخاصة بـ ZFS (zfs.mod) غير مثبتة في الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3781"/>
@@ -1473,7 +1473,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3789"/>
         <source>pacman is not installed in the target.</source>
-        <translation>pacman is not installed in the target.</translation>
+        <translation>pacman غير مثبت في الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3790"/>
@@ -1503,7 +1503,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3795"/>
         <source>The syslinux package is not installed according to the detected package manager.</source>
-        <translation>The syslinux package is not installed according to the detected package manager.</translation>
+        <translation>حزمة syslinux غير مثبتة وفق مدير الحزم المكتشف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3796"/>
@@ -1528,7 +1528,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3800"/>
         <source>The zfs-initramfs hook is not installed in the target (no /usr/share/initramfs-tools/hooks/zfs).</source>
-        <translation>The zfs-initramfs hook is not installed in the target (no /usr/share/initramfs-tools/hooks/zfs).</translation>
+        <translation>خطاف zfs-initramfs غير مثبت في الهدف (لا يوجد /usr/share/initramfs-tools/hooks/zfs).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3801"/>
@@ -1538,37 +1538,37 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3802"/>
         <source>Multiple extlinux entries reference the running kernel %1 (%2).</source>
-        <translation>Multiple extlinux entries reference the running kernel %1 (%2).</translation>
+        <translation>تشير مدخلات extlinux متعددة إلى النواة الجارية %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3803"/>
         <source>The running @ root contains nested subvolumes that this release does not migrate: %1.</source>
-        <translation>The running @ root contains nested subvolumes that this release does not migrate: %1.</translation>
+        <translation>يحتوي الجذر الجاري @ على مجلدات فرعية متداخلة لا يهاجرها هذا الإصدار: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3804"/>
         <source>The proprietary NVIDIA driver needs network access to fetch the package set; this offline target has no usable APT sources.</source>
-        <translation>The proprietary NVIDIA driver needs network access to fetch the package set; this offline target has no usable APT sources.</translation>
+        <translation>يحتاج برنامج تشغيل NVIDIA الملكي إلى وصول شبكي لجلب مجموعة الحزم؛ لا توجد مصادر APT صالحة لهذا الهدف غير المتصل.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3805"/>
         <source>No EFI boot path was detected for the Alpine target (bootloader backend %1).</source>
-        <translation>No EFI boot path was detected for the Alpine target (bootloader backend %1).</translation>
+        <translation>لم يُكتشف مسار إقلاع EFI لهدف Alpine (واجهة مُحَمِّل الإقلاع %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3806"/>
         <source>No installed Alpine kernels were found under target /boot.</source>
-        <translation>No installed Alpine kernels were found under target /boot.</translation>
+        <translation>لم تُعثر على أنوية Alpine مثبتة تحت /boot في الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3807"/>
         <source>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</source>
-        <translation>No /boot (and no resolved EFI System Partition) is visible for the selected scope.</translation>
+        <translation>لا يظهر /boot (ولا قسم نظام EFI مُحلَّل) للنطاق المحدد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3808"/>
         <source>No installed versioned kernel packages were found; the newest kernel cannot be identified.</source>
-        <translation>No installed versioned kernel packages were found; the newest kernel cannot be identified.</translation>
+        <translation>لم تُعثر على حزم نواة مُرقّمة مثبتة؛ لا يمكن تحديد أحدث نواة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3809"/>
@@ -1578,22 +1578,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3810"/>
         <source>No orphaned kernel build/support packages (linux-kbuild or other versioned helpers whose kernel is gone) were found.</source>
-        <translation>No orphaned kernel build/support packages (linux-kbuild or other versioned helpers whose kernel is gone) were found.</translation>
+        <translation>لم تُعثر على حزم بناء/دعم نواة يتيمة (linux-kbuild أو مساعدات مُرقّمة أخرى اختفت أنويتها).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3811"/>
         <source>No orphaned kernel headers (headers without a matching kernel) were found.</source>
-        <translation>No orphaned kernel headers (headers without a matching kernel) were found.</translation>
+        <translation>لم تُعثر على رؤوس نواة يتيمة (رؤوس دون نواة مطابقة).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3812"/>
         <source>No orphaned kernel components (module trees or boot files without an owning package) were found.</source>
-        <translation>No orphaned kernel components (module trees or boot files without an owning package) were found.</translation>
+        <translation>لم تُعثر على مكونات نواة يتيمة (أشجار وحدات أو ملفات إقلاع دون حزمة مالكة).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3813"/>
         <source>No incomplete kernel packages (an installed image without its on-disk files) were found.</source>
-        <translation>No incomplete kernel packages (an installed image without its on-disk files) were found.</translation>
+        <translation>لم تُعثر على حزم نواة غير مكتملة (صورة مثبتة دون ملفاتها على القرص).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3814"/>
@@ -1618,7 +1618,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3819"/>
         <source>No EFI System Partition was identified for the selected Arch target.</source>
-        <translation>No EFI System Partition was identified for the selected Arch target.</translation>
+        <translation>لم يُحدَّد قسم نظام EFI لهدف Arch المحدد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3820"/>
@@ -1643,37 +1643,37 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3824"/>
         <source>The target has no enabled dnf repositories.</source>
-        <translation>The target has no enabled dnf repositories.</translation>
+        <translation>لا توجد مستودعات dnf مفعَّلة في الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3825"/>
         <source>The target has no enabled dnf repositories to refresh.</source>
-        <translation>The target has no enabled dnf repositories to refresh.</translation>
+        <translation>لا توجد مستودعات dnf مفعَّلة في الهدف لتحديثها.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3826"/>
         <source>No installed dracut kernels were found under target /boot.</source>
-        <translation>No installed dracut kernels were found under target /boot.</translation>
+        <translation>لم تُعثر على أنوية dracut مثبتة تحت /boot في الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3827"/>
         <source>No EFI-stub initramfs image (initramfs-*) is present at the EFI System Partition root.</source>
-        <translation>No EFI-stub initramfs image (initramfs-*) is present at the EFI System Partition root.</translation>
+        <translation>لا توجد صورة initramfs بنمط EFI-stub (initramfs-*) في جذر قسم نظام EFI.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3828"/>
         <source>No EFI-stub kernel image (vmlinuz-*) is present at the EFI System Partition root.</source>
-        <translation>No EFI-stub kernel image (vmlinuz-*) is present at the EFI System Partition root.</translation>
+        <translation>لا توجد صورة نواة بنمط EFI-stub (vmlinuz-*) في جذر قسم نظام EFI.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3829"/>
         <source>No EFI System Partition candidate on the selected disk.</source>
-        <translation>No EFI System Partition candidate on the selected disk.</translation>
+        <translation>لا يوجد مرشح لقسم نظام EFI على القرص المحدد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3830"/>
         <source>No EFI System Partition is present or derivable on the selected disk.</source>
-        <translation>No EFI System Partition is present or derivable on the selected disk.</translation>
+        <translation>لا يوجد قسم نظام EFI حاضرًا أو قابلًا للاستنتاج على القرص المحدد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3831"/>
@@ -1698,7 +1698,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3836"/>
         <source>No supported initramfs backend (mkinitfs, mkinitcpio, dracut or initramfs-tools) was detected.</source>
-        <translation>No supported initramfs backend (mkinitfs, mkinitcpio, dracut or initramfs-tools) was detected.</translation>
+        <translation>لم تُكتشف واجهة initramfs مدعومة (mkinitfs أو mkinitcpio أو dracut أو initramfs-tools).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3837"/>
@@ -1708,7 +1708,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3838"/>
         <source>No installed kernel module directories were found for mkinitcpio.</source>
-        <translation>No installed kernel module directories were found for mkinitcpio.</translation>
+        <translation>لم تُعثر على مجلدات وحدات نواة مثبتة لـ mkinitcpio.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3839"/>
@@ -1718,12 +1718,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3840"/>
         <source>No guarded package-manager backend that can both answer installed-state and install packages was detected (detected: %1).</source>
-        <translation>No guarded package-manager backend that can both answer installed-state and install packages was detected (detected: %1).</translation>
+        <translation>لم تُكتشف واجهة مدير حزم محروسة تستطيع الإجابة عن حالة التثبيت وتثبيت الحزم معًا (المكتشف: %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3841"/>
         <source>No guarded package-manager backend was detected (detected: %1).</source>
-        <translation>No guarded package-manager backend was detected (detected: %1).</translation>
+        <translation>لم تُكتشف واجهة مدير حزم محروسة (المكتشف: %1).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3842"/>
@@ -1743,7 +1743,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3845"/>
         <source>No supported service manager (systemd or OpenRC) was detected in the target.</source>
-        <translation>No supported service manager (systemd or OpenRC) was detected in the target.</translation>
+        <translation>لم يُكتشف مدير خدمات مدعوم (systemd أو OpenRC) في الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3846"/>
@@ -1803,12 +1803,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3881"/>
         <source>The nomodeset one-boot fallback is refused for UKI/EFI-stub layouts that cannot produce a one-shot artifact.</source>
-        <translation>The nomodeset one-boot fallback is refused for UKI/EFI-stub layouts that cannot produce a one-shot artifact.</translation>
+        <translation>يُرفض بديل nomodeset للإقلاع الواحد لتخطيطات UKI/EFI-stub التي لا تستطيع إنتاج قطعة لمرة واحدة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3882"/>
         <source>The OpenRC default runlevel already enabled %1.</source>
-        <translation>The OpenRC default runlevel already enabled %1.</translation>
+        <translation>مستوى التشغيل الافتراضي في OpenRC مفعَّل بالفعل: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3883"/>
@@ -1823,7 +1823,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3885"/>
         <source>The pacman transaction reported no packages to install, upgrade or remove.</source>
-        <translation>The pacman transaction reported no packages to install, upgrade or remove.</translation>
+        <translation>أبلغت معاملة pacman عن عدم وجود حزم للتثبيت أو الترقية أو الإزالة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3886"/>
@@ -1858,7 +1858,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3892"/>
         <source>The running kernel release could not be determined (uname -r is empty).</source>
-        <translation>The running kernel release could not be determined (uname -r is empty).</translation>
+        <translation>تعذّر تحديد إصدار النواة الجارية (uname -r فارغ).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3893"/>
@@ -2235,7 +2235,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3913"/>
         <source>syslinux/extlinux (BIOS) boot detected; no EFI boot path is available.</source>
-        <translation>syslinux/extlinux (BIOS) boot detected; no EFI boot path is available.</translation>
+        <translation>اكتُشف إقلاع syslinux/extlinux (BIOS)؛ لا يوجد مسار إقلاع EFI متاح.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3914"/>
@@ -2265,7 +2265,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3919"/>
         <source>TUX.EFI does not embed a kernel version (.uname).</source>
-        <translation>TUX.EFI does not embed a kernel version (.uname).</translation>
+        <translation>لا يضمّن TUX.EFI إصدار نواة (.uname).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3920"/>
@@ -2275,7 +2275,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3921"/>
         <source>Unable to create a temporary file for UKI section inspection.</source>
-        <translation>Unable to create a temporary file for UKI section inspection.</translation>
+        <translation>تعذّر إنشاء ملف مؤقت لفحص قسم UKI.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3922"/>
@@ -2290,12 +2290,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3924"/>
         <source>The running host ZFS root pool is not resolvable (zpool is not installed or the pool is not imported).</source>
-        <translation>The running host ZFS root pool is not resolvable (zpool is not installed or the pool is not imported).</translation>
+        <translation>مجمع جذر ZFS للمضيف الجاري غير قابل للحل (zpool غير مثبت أو المجمع غير مستورد).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3925"/>
         <source>The extlinux label %1 cannot be written to /etc/update-extlinux.conf safely.</source>
-        <translation>The extlinux label %1 cannot be written to /etc/update-extlinux.conf safely.</translation>
+        <translation>لا يمكن كتابة تسمية extlinux %1 إلى /etc/update-extlinux.conf بأمان.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3926"/>
@@ -2765,7 +2765,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4090"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms preflight: headers/build tree present for %1</translation>
+        <translation>فحص akms المبدئي: الرؤوس/شجرة البناء حاضرة لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4091"/>
@@ -2785,7 +2785,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4094"/>
         <source>PASS: refreshed the firmware fallback loader EFI/boot/bootx64.efi from %1.</source>
-        <translation>PASS: refreshed the firmware fallback loader EFI/boot/bootx64.efi from %1.</translation>
+        <translation>نجاح: حُدِّث مُحَمِّل البرمجيات الثابتة الاحتياطي EFI/boot/bootx64.efi من %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4095"/>
@@ -2800,12 +2800,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4097"/>
         <source>Detected %1 EFI-stub firmware entry(ies) on the selected ESP (%2); reconciling firmware state without file synthesis.</source>
-        <translation>Detected %1 EFI-stub firmware entry(ies) on the selected ESP (%2); reconciling firmware state without file synthesis.</translation>
+        <translation>تم اكتشاف %1 من مدخلات البرمجيات الثابتة EFI-stub على ESP المحدد (%2)؛ تجري مطابقة حالة البرمجيات الثابتة دون توليد ملفات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4098"/>
         <source>PASS: Alpine EFI-stub firmware entries verified; no ESP files were changed.</source>
-        <translation>PASS: Alpine EFI-stub firmware entries verified; no ESP files were changed.</translation>
+        <translation>نجاح: تم التحقق من مدخلات البرمجيات الثابتة EFI-stub في Alpine؛ لم تتغير ملفات ESP.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4099"/>
@@ -2825,17 +2825,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4102"/>
         <source>PASS: Alpine initramfs rebuilt and verified for %1</source>
-        <translation>PASS: Alpine initramfs rebuilt and verified for %1</translation>
+        <translation>نجاح: أُعيد بناء initramfs في Alpine والتحقق منه لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4103"/>
         <source>Alpine missing-file repair: reinstalling %1 package(s) with missing files: %2</source>
-        <translation>Alpine missing-file repair: reinstalling %1 package(s) with missing files: %2</translation>
+        <translation>إصلاح الملفات الناقصة في Alpine: إعادة تثبيت %1 من الحزم ذات الملفات الناقصة: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4104"/>
         <source>Alpine missing-file detection: no missing package files; running the dependency-only apk fix transaction.</source>
-        <translation>Alpine missing-file detection: no missing package files; running the dependency-only apk fix transaction.</translation>
+        <translation>اكتشاف الملفات الناقصة في Alpine: لا توجد ملفات حزم ناقصة؛ تشغيل معاملة إصلاح apk للاعتماديات فقط.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4105"/>
@@ -2865,32 +2865,32 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4110"/>
         <source>Alpine apk preflight: %1</source>
-        <translation>Alpine apk preflight: %1</translation>
+        <translation>فحص apk المبدئي في Alpine: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
         <source>REFUSED: apk simulation proposes %1 package changes (safety limit: %2).</source>
-        <translation>REFUSED: apk simulation proposes %1 package changes (safety limit: %2).</translation>
+        <translation>مرفوض: تقترح محاكاة apk %1 من تغييرات الحزم (حد الأمان: %2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>REFUSED: apk simulation reported unresolved or conflicting packages.</source>
-        <translation>REFUSED: apk simulation reported unresolved or conflicting packages.</translation>
+        <translation>مرفوض: أبلغت محاكاة apk عن حزم غير محلولة أو متعارضة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
         <source>REFUSED: apk simulation proposes a package downgrade.</source>
-        <translation>REFUSED: apk simulation proposes a package downgrade.</translation>
+        <translation>مرفوض: تقترح محاكاة apk تخفيض إصدار حزمة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4114"/>
         <source>REFUSED: apk simulation reported a locked package database.</source>
-        <translation>REFUSED: apk simulation reported a locked package database.</translation>
+        <translation>مرفوض: أبلغت محاكاة apk عن قاعدة بيانات حزم مقفلة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4115"/>
         <source>REFUSED: apk simulation reported incomplete repository metadata.</source>
-        <translation>REFUSED: apk simulation reported incomplete repository metadata.</translation>
+        <translation>مرفوض: أبلغت محاكاة apk عن بيانات مستودعات وصفية ناقصة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4116"/>
@@ -2905,12 +2905,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4118"/>
         <source>REFUSED: apk simulation reported an untrusted package signature.</source>
-        <translation>REFUSED: apk simulation reported an untrusted package signature.</translation>
+        <translation>مرفوض: أبلغت محاكاة apk عن توقيع حزمة غير موثوق.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4119"/>
         <source>REFUSED: apk simulation reported an error Boot Bitch does not recognize as safe.</source>
-        <translation>REFUSED: apk simulation reported an error Boot Bitch does not recognize as safe.</translation>
+        <translation>مرفوض: أبلغت محاكاة apk عن خطأ لا يعتبره Boot Bitch آمنًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4120"/>
@@ -2940,7 +2940,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4125"/>
         <source>apt intent translated: %1</source>
-        <translation>apt intent translated: %1</translation>
+        <translation>نية apt مترجمة: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4126"/>
@@ -2960,7 +2960,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4129"/>
         <source>REFUSED: APT simulation proposes removing essential packages.</source>
-        <translation>REFUSED: APT simulation proposes removing essential packages.</translation>
+        <translation>مرفوض: تقترح محاكاة APT إزالة حزم أساسية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4130"/>
@@ -2970,7 +2970,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4131"/>
         <source>REFUSED: APT simulation would remove %1 packages (safety limit: %2).</source>
-        <translation>REFUSED: APT simulation would remove %1 packages (safety limit: %2).</translation>
+        <translation>مرفوض: ستزيل محاكاة APT %1 من الحزم (حد الأمان: %2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4132"/>
@@ -2980,7 +2980,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4133"/>
         <source>WARN: accepted release metadata change for %1; metadata refreshed.</source>
-        <translation>WARN: accepted release metadata change for %1; metadata refreshed.</translation>
+        <translation>تحذير: قُبل تغيير بيانات إصدار وصفية لـ %1؛ حُدِّثت البيانات الوصفية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4134"/>
@@ -3005,7 +3005,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4138"/>
         <source>PASS: Arch initramfs images rebuilt and verified.</source>
-        <translation>PASS: Arch initramfs images rebuilt and verified.</translation>
+        <translation>نجاح: أُعيد بناء صور initramfs في Arch والتحقق منها.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4139"/>
@@ -3030,22 +3030,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4143"/>
         <source>BEGIN: %1</source>
-        <translation>BEGIN: %1</translation>
+        <translation>البداية: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4144"/>
         <source>BEGIN: package backend %1 (%2)</source>
-        <translation>BEGIN: package backend %1 (%2)</translation>
+        <translation>البداية: واجهة الحزم %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4145"/>
         <source>BEGIN: Refresh package metadata</source>
-        <translation>BEGIN: Refresh package metadata</translation>
+        <translation>البداية: تحديث بيانات الحزم</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4146"/>
         <source>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</source>
-        <translation>Arch GRUB layout detected; applying the guarded conventional EFI reinstall after initramfs preflight.</translation>
+        <translation>تم اكتشاف تخطيط GRUB الخاص بـ Arch؛ يُطبَّق إعادة تثبيت EFI التقليدي المحروس بعد فحص initramfs المبدئي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4147"/>
@@ -3065,7 +3065,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4150"/>
         <source>Fedora BIOS GRUB2 layout detected; no EFI/UKI artifacts are part of boot-stack reconciliation.</source>
-        <translation>Fedora BIOS GRUB2 layout detected; no EFI/UKI artifacts are part of boot-stack reconciliation.</translation>
+        <translation>تم اكتشاف تخطيط GRUB2 في Fedora BIOS؛ لا تُعد أي قطع EFI/UKI جزءًا من مطابقة حزمة الإقلاع.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4151"/>
@@ -3085,7 +3085,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4154"/>
         <source>SIMULATE/PREFLIGHT: complete boot-stack reconciliation</source>
-        <translation>SIMULATE/PREFLIGHT: complete boot-stack reconciliation</translation>
+        <translation>محاكاة/فحص مبدئي: مطابقة حزمة الإقلاع الكاملة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4155"/>
@@ -3121,7 +3121,7 @@
         <location filename="../src/MainWindow.cpp" line="4161"/>
         <location filename="../src/MainWindow.cpp" line="4162"/>
         <source>Command: %1</source>
-        <translation>Command: %1</translation>
+        <translation>الأمر: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4163"/>
@@ -3146,7 +3146,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4167"/>
         <source>COPY COMPLETE</source>
-        <translation>COPY COMPLETE</translation>
+        <translation>اكتمل النسخ</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4168"/>
@@ -3221,17 +3221,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4182"/>
         <source>Created target destination directory %1 with inherited owner %2:%3</source>
-        <translation>Created target destination directory %1 with inherited owner %2:%3</translation>
+        <translation>أُنشئ مجلد الوجهة %1 مع مالك موروث %2:%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4183"/>
         <source>Mapper/crypttab consistency gate: PASS</source>
-        <translation>Mapper/crypttab consistency gate: PASS</translation>
+        <translation>بوابة اتساق Mapper/crypttab: ناجحة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4184"/>
         <source>Mapper/crypttab gate: no target crypttab entries; PASS</source>
-        <translation>Mapper/crypttab gate: no target crypttab entries; PASS</translation>
+        <translation>بوابة Mapper/crypttab: لا توجد مدخلات crypttab للهدف؛ ناجحة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4185"/>
@@ -3460,7 +3460,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4241"/>
         <source>%1 was configured offline only; Boot Bitch intentionally did not start a graphical session.</source>
-        <translation>%1 was configured offline only; Boot Bitch intentionally did not start a graphical session.</translation>
+        <translation>تمت تهيئة %1 دون اتصال فقط؛ لم يبدأ Boot Bitch جلسة رسومية عمدًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4242"/>
@@ -3470,7 +3470,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4243"/>
         <source>%1 was configured offline only; Boot Bitch intentionally did not start a graphical session inside the chroot.</source>
-        <translation>%1 was configured offline only; Boot Bitch intentionally did not start a graphical session inside the chroot.</translation>
+        <translation>تمت تهيئة %1 دون اتصال فقط؛ لم يبدأ Boot Bitch جلسة رسومية داخل chroot عمدًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4244"/>
@@ -3490,7 +3490,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4247"/>
         <source>WARNING: %1 ExecStart is not executable in the target: %2</source>
-        <translation>WARNING: %1 ExecStart is not executable in the target: %2</translation>
+        <translation>تحذير: ExecStart الخاص بـ %1 غير قابل للتنفيذ في الهدف: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4248"/>
@@ -3510,7 +3510,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4251"/>
         <source>Detected Alpine OpenRC display manager: %1 (%2)</source>
-        <translation>Detected Alpine OpenRC display manager: %1 (%2)</translation>
+        <translation>تم اكتشاف مدير عرض OpenRC في Alpine: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4252"/>
@@ -3525,7 +3525,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4254"/>
         <source>%1 will be configured offline only; Boot Bitch will not start a graphical session.</source>
-        <translation>%1 will be configured offline only; Boot Bitch will not start a graphical session.</translation>
+        <translation>ستتم تهيئة %1 دون اتصال فقط؛ لن يبدأ Boot Bitch جلسة رسومية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4255"/>
@@ -3535,7 +3535,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4256"/>
         <source>SIMULATE/PREFLIGHT: OpenRC graphical login / display manager (offline only)</source>
-        <translation>SIMULATE/PREFLIGHT: OpenRC graphical login / display manager (offline only)</translation>
+        <translation>محاكاة/فحص مبدئي: تسجيل الدخول الرسومي / مدير العرض عبر OpenRC (دون اتصال فقط)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4257"/>
@@ -3550,12 +3550,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4259"/>
         <source>Selected %1 from last-boot display-manager journal evidence.</source>
-        <translation>Selected %1 from last-boot display-manager journal evidence.</translation>
+        <translation>اختير %1 من دليل سجل مدير العرض لآخر إقلاع.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4260"/>
         <source>Selected %1 from last-boot display-manager journal evidence because multiple managers are installed.</source>
-        <translation>Selected %1 from last-boot display-manager journal evidence because multiple managers are installed.</translation>
+        <translation>اختير %1 من دليل سجل مدير العرض لآخر إقلاع لأن عدة مديرين مثبتون.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4261"/>
@@ -3600,7 +3600,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4269"/>
         <source>WARNING: headless systemd verification reported issues for %1 (the manager will not be started during repair).</source>
-        <translation>WARNING: headless systemd verification reported issues for %1 (the manager will not be started during repair).</translation>
+        <translation>تحذير: أبلغ تحقق systemd بدون واجهة عن مشكلات لـ %1 (لن يُبدأ المدير أثناء الإصلاح).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4270"/>
@@ -3797,37 +3797,37 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4338"/>
         <source>dnf5 repository metadata cache rewritten (cache fingerprint changed); reporting the metadata refresh as changed.</source>
-        <translation>dnf5 repository metadata cache rewritten (cache fingerprint changed); reporting the metadata refresh as changed.</translation>
+        <translation>أُعيدت كتابة مخبأ بيانات مستودعات dnf5 الوصفية (تغيرت بصمة المخبأ)؛ يُبلَّغ تحديث البيانات الوصفية كتغيير.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4339"/>
         <source>PASS: dnf5 metadata cache refreshed (repository metadata cache is byte-identical).</source>
-        <translation>PASS: dnf5 metadata cache refreshed (repository metadata cache is byte-identical).</translation>
+        <translation>نجاح: حُدِّث مخبأ بيانات dnf5 الوصفية (مخبأ بيانات المستودعات الوصفية متطابق بالبايت).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4340"/>
         <source>REFUSED: dnf5 simulation reported an unresolved or conflicting transaction.</source>
-        <translation>REFUSED: dnf5 simulation reported an unresolved or conflicting transaction.</translation>
+        <translation>مرفوض: أبلغت محاكاة dnf5 عن معاملة غير محلولة أو متعارضة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4341"/>
         <source>REFUSED: dnf5 simulation proposes a package downgrade.</source>
-        <translation>REFUSED: dnf5 simulation proposes a package downgrade.</translation>
+        <translation>مرفوض: تقترح محاكاة dnf5 تخفيض إصدار حزمة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4342"/>
         <source>REFUSED: dnf5 simulation failed with exit code %1.</source>
-        <translation>REFUSED: dnf5 simulation failed with exit code %1.</translation>
+        <translation>مرفوض: فشلت محاكاة dnf5 برمز الخروج %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4343"/>
         <source>REFUSED: dnf5 simulation reported a locked package database.</source>
-        <translation>REFUSED: dnf5 simulation reported a locked package database.</translation>
+        <translation>مرفوض: أبلغت محاكاة dnf5 عن قاعدة بيانات حزم مقفلة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4344"/>
         <source>REFUSED: dnf5 simulation reported incomplete repository metadata.</source>
-        <translation>REFUSED: dnf5 simulation reported incomplete repository metadata.</translation>
+        <translation>مرفوض: أبلغت محاكاة dnf5 عن بيانات مستودعات وصفية ناقصة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4345"/>
@@ -3842,47 +3842,47 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4347"/>
         <source>REFUSED: dnf5 simulation proposes package removals.</source>
-        <translation>REFUSED: dnf5 simulation proposes package removals.</translation>
+        <translation>مرفوض: تقترح محاكاة dnf5 إزالة حزم.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4348"/>
         <source>REFUSED: dnf5 simulation would replace %1 packages (safety limit: %2).</source>
-        <translation>REFUSED: dnf5 simulation would replace %1 packages (safety limit: %2).</translation>
+        <translation>مرفوض: ستستبدل محاكاة dnf5 %1 من الحزم (حد الأمان: %2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4349"/>
         <source>REFUSED: dnf5 simulation reported an untrusted or missing package signature key.</source>
-        <translation>REFUSED: dnf5 simulation reported an untrusted or missing package signature key.</translation>
+        <translation>مرفوض: أبلغت محاكاة dnf5 عن مفتاح توقيع حزمة غير موثوق أو مفقود.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4350"/>
         <source>REFUSED: dnf5 simulation proposes %1 package changes (safety limit: %2).</source>
-        <translation>REFUSED: dnf5 simulation proposes %1 package changes (safety limit: %2).</translation>
+        <translation>مرفوض: تقترح محاكاة dnf5 %1 من تغييرات الحزم (حد الأمان: %2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4351"/>
         <source>REFUSED: dnf5 simulation reported an error Boot Bitch does not recognize as safe.</source>
-        <translation>REFUSED: dnf5 simulation reported an error Boot Bitch does not recognize as safe.</translation>
+        <translation>مرفوض: أبلغت محاكاة dnf5 عن خطأ لا يعتبره Boot Bitch آمنًا.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4352"/>
         <source>dnf5 preflight version: %1</source>
-        <translation>dnf5 preflight version: %1</translation>
+        <translation>إصدار فحص dnf5 المبدئي: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4353"/>
         <source>SIMULATE/PREFLIGHT: dracut guarded per-kernel rebuild for %1 installed kernel(s) (single build per kernel; verified before any /boot write)</source>
-        <translation>SIMULATE/PREFLIGHT: dracut guarded per-kernel rebuild for %1 installed kernel(s) (single build per kernel; verified before any /boot write)</translation>
+        <translation>محاكاة/فحص مبدئي: إعادة بناء dracut المحروسة لكل نواة لـ %1 من الأنوية المثبتة (بناء واحد لكل نواة؛ يُتحقق منه قبل أي كتابة في /boot)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4354"/>
         <source>dracut preflight version: %1</source>
-        <translation>dracut preflight version: %1</translation>
+        <translation>إصدار فحص dracut المبدئي: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4355"/>
         <source>e2fsck preen left uncorrected errors (exit code 4); running the confirmed forced repair pass.</source>
-        <translation>e2fsck preen left uncorrected errors (exit code 4); running the confirmed forced repair pass.</translation>
+        <translation>ترك e2fsck preen أخطاء غير مصححة (رمز الخروج 4)؛ جارٍ تشغيل تمريرة الإصلاح القسري المؤكدة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4356"/>
@@ -3892,7 +3892,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4357"/>
         <source>EFI bootloader ID: %1</source>
-        <translation>EFI bootloader ID: %1</translation>
+        <translation>معرّف مُحَمِّل الإقلاع EFI: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4358"/>
@@ -3902,12 +3902,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4359"/>
         <source>PASS: EFI BootOrder grouped by drive; all retained firmware entries remain present.</source>
-        <translation>PASS: EFI BootOrder grouped by drive; all retained firmware entries remain present.</translation>
+        <translation>نجاح: جُمِّع BootOrder في EFI حسب القرص؛ بقيت كل مدخلات البرمجيات الثابتة المحفوظة حاضرة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4360"/>
         <source>Grouping EFI BootOrder by drive and normal boot use: %1</source>
-        <translation>Grouping EFI BootOrder by drive and normal boot use: %1</translation>
+        <translation>تجميع BootOrder في EFI حسب القرص والاستخدام العادي للإقلاع: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4361"/>
@@ -3937,7 +3937,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4366"/>
         <source>PASS: %1 firmware entry restored as Boot%2 on selected system ESP %3.</source>
-        <translation>PASS: %1 firmware entry restored as Boot%2 on selected system ESP %3.</translation>
+        <translation>نجاح: أُعيد مدخل البرمجيات الثابتة %1 كـ Boot%2 على ESP النظام المحدد %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4367"/>
@@ -3952,7 +3952,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4369"/>
         <source>EFI grouping did not retain Boot%1 first; re-promoting it once.</source>
-        <translation>EFI grouping did not retain Boot%1 first; re-promoting it once.</translation>
+        <translation>لم يُبقِ تجميع EFI على Boot%1 أولًا؛ تجري إعادة ترقيته مرة واحدة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4370"/>
@@ -4032,7 +4032,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4385"/>
         <source>EFI System Partition: %1 (%2)</source>
-        <translation>EFI System Partition: %1 (%2)</translation>
+        <translation>قسم نظام EFI: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4386"/>
@@ -4047,7 +4047,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4388"/>
         <source>Removing duplicate/legacy selected-ESP firmware destination Boot%1.</source>
-        <translation>Removing duplicate/legacy selected-ESP firmware destination Boot%1.</translation>
+        <translation>جارٍ إزالة وجهة البرمجيات الثابتة المكررة/القديمة Boot%1 من ESP المحدد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4389"/>
@@ -4057,7 +4057,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4390"/>
         <source>Set EFI BootOrder to %1.</source>
-        <translation>Set EFI BootOrder to %1.</translation>
+        <translation>تعيين BootOrder في EFI إلى %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4391"/>
@@ -4137,7 +4137,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4406"/>
         <source>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</source>
-        <translation>ESP mount cleanup: unmounted leaked ro layer target=%1 source=%2 id=%3</translation>
+        <translation>تنظيف تركيب ESP: أُزيلت طبقة القراءة فقط المتبقية الهدف=%1 المصدر=%2 المعرّف=%3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4407"/>
@@ -4172,17 +4172,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4413"/>
         <source>Extlinux default entry: label=%1 kernel=%2 action=set</source>
-        <translation>Extlinux default entry: label=%1 kernel=%2 action=set</translation>
+        <translation>مدخل extlinux الافتراضي: التسمية=%1 النواة=%2 الإجراء=تعيين</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4414"/>
         <source>Extlinux default entry: label=%1 kernel=%2 action=unchanged</source>
-        <translation>Extlinux default entry: label=%1 kernel=%2 action=unchanged</translation>
+        <translation>مدخل extlinux الافتراضي: التسمية=%1 النواة=%2 الإجراء=دون تغيير</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4415"/>
         <source>PASS: /boot/extlinux.conf regenerated and verified; the boot sector was not written.</source>
-        <translation>PASS: /boot/extlinux.conf regenerated and verified; the boot sector was not written.</translation>
+        <translation>نجاح: أُعيد توليد /boot/extlinux.conf والتحقق منه؛ لم يُكتب قطاع الإقلاع.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4416"/>
@@ -4242,12 +4242,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4427"/>
         <source>PASS: Fedora initramfs for %1 rebuilt byte-identical; temporary build discarded.</source>
-        <translation>PASS: Fedora initramfs for %1 rebuilt byte-identical; temporary build discarded.</translation>
+        <translation>نجاح: أُعيد بناء initramfs لـ %1 في Fedora متطابقًا بالبايت؛ أُسقط البناء المؤقت.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4428"/>
         <source>PASS: Fedora initramfs rebuilt and verified for %1</source>
-        <translation>PASS: Fedora initramfs rebuilt and verified for %1</translation>
+        <translation>نجاح: أُعيد بناء initramfs في Fedora والتحقق منه لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4429"/>
@@ -4277,12 +4277,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4434"/>
         <source>REPAIR: %1 (%2) on %3 (fstype=%4, uuid=%5, mount=%6)</source>
-        <translation>REPAIR: %1 (%2) on %3 (fstype=%4, uuid=%5, mount=%6)</translation>
+        <translation>إصلاح: %1 (%2) على %3 (fstype=%4, uuid=%5, mount=%6)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4435"/>
         <source>FAIL: file system repair (%1) reported unresolved issues for %2 (exit code %3).</source>
-        <translation>FAIL: file system repair (%1) reported unresolved issues for %2 (exit code %3).</translation>
+        <translation>فشل: أبلغ إصلاح نظام الملفات (%1) عن مشكلات غير محلولة لـ %2 (رمز الخروج %3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4436"/>
@@ -4302,7 +4302,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4439"/>
         <source>FAIL: file system repair (%1) timed out for %2 (exit code %3).</source>
-        <translation>FAIL: file system repair (%1) timed out for %2 (exit code %3).</translation>
+        <translation>فشل: انتهت مهلة إصلاح نظام الملفات (%1) لـ %2 (رمز الخروج %3).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4440"/>
@@ -4472,7 +4472,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4474"/>
         <source>PASS: GRUB2 BIOS boot code reinstalled and verified (partition table byte-identical).</source>
-        <translation>PASS: GRUB2 BIOS boot code reinstalled and verified (partition table byte-identical).</translation>
+        <translation>نجاح: أُعيد تثبيت كود إقلاع GRUB2 BIOS والتحقق منه (جدول الأقسام متطابق بالبايت).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4475"/>
@@ -4527,7 +4527,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4485"/>
         <source>WARNING: host destination is group-writable; the copied files may be modified by the owning group: %1</source>
-        <translation>WARNING: host destination is group-writable; the copied files may be modified by the owning group: %1</translation>
+        <translation>تحذير: وجهة المضيف قابلة للكتابة من المجموعة؛ قد تعدل المجموعة المالكة الملفات المنسوخة: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4486"/>
@@ -4542,7 +4542,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4488"/>
         <source>Canonical running-host EFI loader verified: %1 (%2) on %3.</source>
-        <translation>Canonical running-host EFI loader verified: %1 (%2) on %3.</translation>
+        <translation>تم التحقق من مُحَمِّل EFI القانوني للمضيف الجاري: %1 (%2) على %3.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4489"/>
@@ -4603,7 +4603,7 @@
         <location filename="../src/MainWindow.cpp" line="4500"/>
         <location filename="../src/MainWindow.cpp" line="4688"/>
         <source>CRITICAL: could not determine the preserved root subvolume ID.</source>
-        <translation>CRITICAL: could not determine the preserved root subvolume ID.</translation>
+        <translation>حرج: تعذّر تحديد معرّف المجلد الفرعي الجذري المحفوظ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4501"/>
@@ -4613,23 +4613,23 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4502"/>
         <source>CRITICAL: could not move the nested @/.snapshots child back into the preserved root.</source>
-        <translation>CRITICAL: could not move the nested @/.snapshots child back into the preserved root.</translation>
+        <translation>حرج: تعذّر نقل المجلد الفرعي المتداخل @/.snapshots إلى الجذر المحفوظ.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4503"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</source>
-        <translation>CRITICAL: could not remount the Btrfs top-level filesystem read-write during host rollback recovery.</translation>
+        <translation>حرج: تعذّرت إعادة تركيب نظام ملفات Btrfs العلوي بالقراءة والكتابة أثناء استرداد تراجع المضيف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4504"/>
         <location filename="../src/MainWindow.cpp" line="4693"/>
         <source>CRITICAL: could not restore the previous Btrfs default subvolume.</source>
-        <translation>CRITICAL: could not restore the previous Btrfs default subvolume.</translation>
+        <translation>حرج: تعذّرت استعادة المجلد الفرعي الافتراضي السابق لـ Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4505"/>
         <source>RUNNING-HOST SNAPSHOT ROLLBACK COMPLETE</source>
-        <translation>RUNNING-HOST SNAPSHOT ROLLBACK COMPLETE</translation>
+        <translation>اكتمل تراجع لقطة المضيف الجاري</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4506"/>
@@ -4672,7 +4672,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4513"/>
         <source>Migrating nested @/.snapshots child subvolume into the promoted root.</source>
-        <translation>Migrating nested @/.snapshots child subvolume into the promoted root.</translation>
+        <translation>جارٍ ترحيل المجلد الفرعي المتداخل @/.snapshots إلى الجذر المُرقّى.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4514"/>
@@ -4822,12 +4822,12 @@
         <location filename="../src/MainWindow.cpp" line="4552"/>
         <location filename="../src/MainWindow.cpp" line="4810"/>
         <source>Previous root retained as: %1</source>
-        <translation>Previous root retained as: %1</translation>
+        <translation>الجذر السابق محفوظ باسم: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4553"/>
         <source>Promoted root: @ (subvolume ID %1); the running system keeps the previous root until reboot.</source>
-        <translation>Promoted root: @ (subvolume ID %1); the running system keeps the previous root until reboot.</translation>
+        <translation>الجذر المُرقّى: @ (معرّف المجلد الفرعي %1)؛ يُبقي النظام الجاري الجذر السابق حتى إعادة التشغيل.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4554"/>
@@ -4837,7 +4837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4555"/>
         <source>ROLLBACK: restored BootOrder=%1 and removed created entry Boot%2; firmware state equals the pre-change capture.</source>
-        <translation>ROLLBACK: restored BootOrder=%1 and removed created entry Boot%2; firmware state equals the pre-change capture.</translation>
+        <translation>التراجع: أُعيد BootOrder=%1 وأُزيل المدخل المنشأ Boot%2؛ حالة البرمجيات الثابتة تطابق اللقطة قبل التغيير.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4556"/>
@@ -4852,7 +4852,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4558"/>
         <source>Selected rollback target: %1</source>
-        <translation>Selected rollback target: %1</translation>
+        <translation>هدف التراجع المحدد: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4559"/>
@@ -4872,7 +4872,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4562"/>
         <source>FAIL: Running-host shell command was cancelled at an interactive prompt.</source>
-        <translation>FAIL: Running-host shell command was cancelled at an interactive prompt.</translation>
+        <translation>فشل: أُلغي أمر صدفة المضيف الجاري عند موجه تفاعلي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4563"/>
@@ -4887,7 +4887,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4565"/>
         <source>FAIL: Running-host shell command (exit code %1)</source>
-        <translation>FAIL: Running-host shell command (exit code %1)</translation>
+        <translation>فشل: أمر صدفة المضيف الجاري (رمز الخروج %1)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4566"/>
@@ -4902,7 +4902,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4568"/>
         <source>Host TUXEDO UKI firmware entry already present: Boot%1 on %2.</source>
-        <translation>Host TUXEDO UKI firmware entry already present: Boot%1 on %2.</translation>
+        <translation>مدخل البرمجيات الثابتة TUXEDO UKI للمضيف موجود بالفعل: Boot%1 على %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4569"/>
@@ -4917,7 +4917,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4571"/>
         <source>PASS: host TUXEDO UKI firmware entry restored as Boot%1 on %2.</source>
-        <translation>PASS: host TUXEDO UKI firmware entry restored as Boot%1 on %2.</translation>
+        <translation>نجاح: أُعيد مدخل البرمجيات الثابتة TUXEDO UKI للمضيف كـ Boot%1 على %2.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4572"/>
@@ -4942,12 +4942,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4576"/>
         <source>PASS: initramfs %1 verified by mkinitfs -l build-input listing</source>
-        <translation>PASS: initramfs %1 verified by mkinitfs -l build-input listing</translation>
+        <translation>نجاح: تم التحقق من initramfs %1 عبر قائمة mkinitfs -l لمدخلات البناء</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4577"/>
         <source>SIMULATE/PREFLIGHT: initramfs generation for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: initramfs generation for %1 installed kernel(s)</translation>
+        <translation>محاكاة/فحص مبدئي: توليد initramfs لـ %1 من الأنوية المثبتة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4578"/>
@@ -4957,12 +4957,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4579"/>
         <source>PASS: initramfs verified for %1</source>
-        <translation>PASS: initramfs verified for %1</translation>
+        <translation>نجاح: تم التحقق من initramfs لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4580"/>
         <source>PASS: initramfs %1 verified by zcat/cpio listing</source>
-        <translation>PASS: initramfs %1 verified by zcat/cpio listing</translation>
+        <translation>نجاح: تم التحقق من initramfs %1 عبر قائمة zcat/cpio</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4581"/>
@@ -4987,7 +4987,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4585"/>
         <source>Kernel cleanup plan: removing %1 versioned kernel package(s): %2</source>
-        <translation>Kernel cleanup plan: removing %1 versioned kernel package(s): %2</translation>
+        <translation>خطة تنظيف النواة: إزالة %1 من حزم النواة المُرقّمة: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4586"/>
@@ -5041,12 +5041,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4596"/>
         <source>Installing the repository-latest kernel image: %1</source>
-        <translation>Installing the repository-latest kernel image: %1</translation>
+        <translation>جارٍ تثبيت أحدث صورة نواة في المستودعات: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4597"/>
         <source>Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.</source>
-        <translation>Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.</translation>
+        <translation>خطة تنظيف النواة اليتيمة: إزالة مكونات النواة %1 المتبقية على القرص.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4598"/>
@@ -5056,7 +5056,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4599"/>
         <source>FAIL: a protected kernel package was removed by the transaction; restoring protected package(s): %1</source>
-        <translation>FAIL: a protected kernel package was removed by the transaction; restoring protected package(s): %1</translation>
+        <translation>فشل: أزالت المعاملة حزمة نواة محمية؛ تجري استعادة الحزم المحمية: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4600"/>
@@ -5171,7 +5171,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4628"/>
         <source>SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)</translation>
+        <translation>محاكاة/فحص مبدئي: محاولات بناء mkinitcpio لـ %1 من الأنوية المثبتة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4629"/>
@@ -5181,7 +5181,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4630"/>
         <source>SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)</source>
-        <translation>SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)</translation>
+        <translation>محاكاة/فحص مبدئي: محاولات بناء mkinitfs لـ %1 من الأنوية المثبتة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4631"/>
@@ -5221,22 +5221,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4638"/>
         <source>FAIL: ntfsfix could not fully repair %1 (exit code %2); run Windows chkdsk /f for a real NTFS repair.</source>
-        <translation>FAIL: ntfsfix could not fully repair %1 (exit code %2); run Windows chkdsk /f for a real NTFS repair.</translation>
+        <translation>فشل: لم يستطع ntfsfix إصلاح %1 بالكامل (رمز الخروج %2)؛ شغّل Windows chkdsk /f لإصلاح NTFS حقيقي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4639"/>
         <source>NOTE: ntfsfix only clears the NTFS dirty state; Windows chkdsk /f is required for a real NTFS repair.</source>
-        <translation>NOTE: ntfsfix only clears the NTFS dirty state; Windows chkdsk /f is required for a real NTFS repair.</translation>
+        <translation>ملاحظة: يمسح ntfsfix حالة NTFS المتسخة فقط؛ يلزم Windows chkdsk /f لإصلاح NTFS حقيقي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4640"/>
         <source>Orphaned kernel build/support cleanup plan: removing %1 package(s): %2</source>
-        <translation>Orphaned kernel build/support cleanup plan: removing %1 package(s): %2</translation>
+        <translation>خطة تنظيف بناء/دعم النواة اليتيم: إزالة %1 من الحزم: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4641"/>
         <source>FAIL: orphaned kernel build/support removal exited %1</source>
-        <translation>FAIL: orphaned kernel build/support removal exited %1</translation>
+        <translation>فشل: خرجت إزالة بناء/دعم النواة اليتيم برمز %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4642"/>
@@ -5296,27 +5296,27 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4653"/>
         <source>WARN: pacman encountered %1 recoverable mirror retrieval failure(s).</source>
-        <translation>WARN: pacman encountered %1 recoverable mirror retrieval failure(s).</translation>
+        <translation>تحذير: واجه pacman %1 من إخفاقات استرجاع المرايا القابلة للاسترداد.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4654"/>
         <source>PASS: Arch pacman transaction preflight resolved without removals.</source>
-        <translation>PASS: Arch pacman transaction preflight resolved without removals.</translation>
+        <translation>نجاح: حُلّ فحص معاملة pacman في Arch المبدئي دون إزالات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4655"/>
         <source>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</source>
-        <translation>REFUSED: pacman preflight proposes %1 packages (safety limit: 1000).</translation>
+        <translation>مرفوض: يقترح فحص pacman المبدئي %1 من الحزم (حد الأمان: 1000).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4656"/>
         <source>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</source>
-        <translation>REFUSED: pacman preflight reported repository, download or transaction integrity errors.</translation>
+        <translation>مرفوض: أبلغ فحص pacman المبدئي عن أخطاء سلامة في المستودعات أو التنزيل أو المعاملة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4657"/>
         <source>REFUSED: pacman preflight proposes removals or unresolved dependencies.</source>
-        <translation>REFUSED: pacman preflight proposes removals or unresolved dependencies.</translation>
+        <translation>مرفوض: يقترح فحص pacman المبدئي إزالات أو اعتماديات غير محلولة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4658"/>
@@ -5411,17 +5411,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4676"/>
         <source>Remounting confirmed target filesystem read-write for file copy</source>
-        <translation>Remounting confirmed target filesystem read-write for file copy</translation>
+        <translation>جارٍ إعادة تركيب نظام ملفات الهدف المؤكد بالقراءة والكتابة لنسخ الملفات</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>Remounting confirmed target root read-write</source>
-        <translation>Remounting confirmed target root read-write</translation>
+        <translation>جارٍ إعادة تركيب جذر الهدف المؤكد بالقراءة والكتابة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>
         <source>Remounting target data filesystem %1 read-write</source>
-        <translation>Remounting target data filesystem %1 read-write</translation>
+        <translation>جارٍ إعادة تركيب نظام ملفات بيانات الهدف %1 بالقراءة والكتابة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4679"/>
@@ -5476,7 +5476,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4692"/>
         <source>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</source>
-        <translation>CRITICAL: could not remount the Btrfs top-level filesystem read-write during rollback recovery.</translation>
+        <translation>حرج: تعذّرت إعادة تركيب نظام ملفات Btrfs العلوي بالقراءة والكتابة أثناء استرداد التراجع.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4695"/>
@@ -5501,12 +5501,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4699"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored; failed candidate retained as %1.</source>
-        <translation>ROLLBACK FAILED SAFELY: original @ restored; failed candidate retained as %1.</translation>
+        <translation>فشل التراجع بأمان: أُعيد @ الأصلي؛ أُبقي المرشح الفاشل باسم %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4700"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after default-subvolume failure; failed candidate retained as %1.</source>
-        <translation>ROLLBACK FAILED SAFELY: original @ restored after default-subvolume failure; failed candidate retained as %1.</translation>
+        <translation>فشل التراجع بأمان: أُعيد @ الأصلي بعد فشل المجلد الفرعي الافتراضي؛ أُبقي المرشح الفاشل باسم %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4701"/>
@@ -5526,7 +5526,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4704"/>
         <source>ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.</source>
-        <translation>ROLLBACK FAILED SAFELY: original @ restored after candidate mount failure; failed candidate retained as %1.</translation>
+        <translation>فشل التراجع بأمان: أُعيد @ الأصلي بعد فشل تركيب المرشح؛ أُبقي المرشح الفاشل باسم %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4705"/>
@@ -5621,7 +5621,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4724"/>
         <source>Transactional rollback selected: snapshot %1 (%2).</source>
-        <translation>Transactional rollback selected: snapshot %1 (%2).</translation>
+        <translation>اختير التراجع الانتقالي: اللقطة %1 (%2).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4725"/>
@@ -5816,7 +5816,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4777"/>
         <source>rpm preflight version: %1</source>
-        <translation>rpm preflight version: %1</translation>
+        <translation>إصدار فحص rpm المبدئي: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4778"/>
@@ -5836,22 +5836,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4781"/>
         <source>Selected EFI System Partition: %1 (%2) mounted at %3</source>
-        <translation>Selected EFI System Partition: %1 (%2) mounted at %3</translation>
+        <translation>قسم نظام EFI المحدد: %1 (%2) مُركَّب عند %3</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4782"/>
         <source>SELinux enforcement: %1</source>
-        <translation>SELinux enforcement: %1</translation>
+        <translation>تطبيق SELinux: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4783"/>
         <source>SELinux status: %1</source>
-        <translation>SELinux status: %1</translation>
+        <translation>حالة SELinux: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4784"/>
         <source>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</source>
-        <translation>SELinux status: sestatus/getenforce are not installed in the target; recorded as unavailable.</translation>
+        <translation>حالة SELinux: sestatus/getenforce غير مثبتين في الهدف؛ سُجِّل كغير متاح.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4785"/>
@@ -5881,12 +5881,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4790"/>
         <source>SIMULATE: apk %1 --simulate (no packages will be changed)</source>
-        <translation>SIMULATE: apk %1 --simulate (no packages will be changed)</translation>
+        <translation>محاكاة: apk %1 --simulate (لن تتغير أي حزم)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4791"/>
         <source>SIMULATE: apt-get %1 (no packages will be changed)</source>
-        <translation>SIMULATE: apt-get %1 (no packages will be changed)</translation>
+        <translation>محاكاة: apt-get %1 (لن تتغير أي حزم)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4792"/>
@@ -5896,12 +5896,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4793"/>
         <source>SIMULATE: dnf5 %1 --assumeno (no packages will be changed)</source>
-        <translation>SIMULATE: dnf5 %1 --assumeno (no packages will be changed)</translation>
+        <translation>محاكاة: dnf5 %1 --assumeno (لن تتغير أي حزم)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4794"/>
         <source>SIMULATE: apt-get --fix-broken install (no packages will be changed)</source>
-        <translation>SIMULATE: apt-get --fix-broken install (no packages will be changed)</translation>
+        <translation>محاكاة: apt-get --fix-broken install (لن تتغير أي حزم)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4795"/>
@@ -5936,22 +5936,22 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4801"/>
         <source>Initramfs/UKI/GRUB reconciliation: PASS</source>
-        <translation>Initramfs/UKI/GRUB reconciliation: PASS</translation>
+        <translation>مطابقة Initramfs/UKI/GRUB: ناجحة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4802"/>
         <source>Btrfs default subvolume now points to the promoted @.</source>
-        <translation>Btrfs default subvolume now points to the promoted @.</translation>
+        <translation>المجلد الفرعي الافتراضي لـ Btrfs يشير الآن إلى @ المُرقّى.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4803"/>
         <source>Snapshot inventory complete: %1 snapshot(s) found.</source>
-        <translation>Snapshot inventory complete: %1 snapshot(s) found.</translation>
+        <translation>اكتمل جرد اللقطات: عُثر على %1 من اللقطات.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4804"/>
         <source>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</source>
-        <translation>Snapshot inventory complete: %1 snapshot(s) + %2 rollback backup(s) found.</translation>
+        <translation>اكتمل جرد اللقطات: عُثر على %1 من اللقطات + %2 من نسخ التراجع الاحتياطية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4807"/>
@@ -5961,17 +5961,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4808"/>
         <source>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</source>
-        <translation>Snapshot inventory complete: %1 root snapshot(s) + %2 home snapshot(s) + %3 rollback backup(s) found.</translation>
+        <translation>اكتمل جرد اللقطات: عُثر على %1 من لقطات الجذر + %2 من لقطات /home + %3 من نسخ التراجع الاحتياطية.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4809"/>
         <source>Snapshot inventory skipped: %1 is not Btrfs.</source>
-        <translation>Snapshot inventory skipped: %1 is not Btrfs.</translation>
+        <translation>تجاوز جرد اللقطات: %1 ليس Btrfs.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4811"/>
         <source>SNAPSHOT ROLLBACK COMPLETE</source>
-        <translation>SNAPSHOT ROLLBACK COMPLETE</translation>
+        <translation>اكتمل تراجع اللقطة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4812"/>
@@ -6041,7 +6041,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4834"/>
         <source>Selected snapshot: %1</source>
-        <translation>Selected snapshot: %1</translation>
+        <translation>اللقطة المحددة: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4835"/>
@@ -6161,7 +6161,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4862"/>
         <source>Removed leaked Boot Bitch session mount at %1 (source=%2)</source>
-        <translation>Removed leaked Boot Bitch session mount at %1 (source=%2)</translation>
+        <translation>أُزيل تركيب جلسة Boot Bitch المتسرب عند %1 (المصدر=%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4863"/>
@@ -6196,7 +6196,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4869"/>
         <source>TRY exit code: %1 (%2)</source>
-        <translation>TRY exit code: %1 (%2)</translation>
+        <translation>رمز خروج المحاولة: %1 (%2)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4870"/>
@@ -6221,7 +6221,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4874"/>
         <source>TUXEDO UKI embedded kernel: %1</source>
-        <translation>TUXEDO UKI embedded kernel: %1</translation>
+        <translation>النواة المضمنة في TUXEDO UKI: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4875"/>
@@ -6286,12 +6286,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4887"/>
         <source>PASS: TUXEDO UKI preflight prerequisites are satisfied.</source>
-        <translation>PASS: TUXEDO UKI preflight prerequisites are satisfied.</translation>
+        <translation>نجاح: استُوفيت متطلبات فحص TUXEDO UKI المبدئي.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4888"/>
         <source>PASS: TUXEDO UKI rebuilt for %1 on selected ESP %2</source>
-        <translation>PASS: TUXEDO UKI rebuilt for %1 on selected ESP %2</translation>
+        <translation>نجاح: أُعيد بناء TUXEDO UKI لـ %1 على ESP المحدد %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4889"/>
@@ -6366,7 +6366,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4903"/>
         <source>GRUB config: %1</source>
-        <translation>GRUB config: %1</translation>
+        <translation>إعدادات GRUB: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4904"/>
@@ -6386,7 +6386,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4907"/>
         <source>Root filesystem: %1</source>
-        <translation>Root filesystem: %1</translation>
+        <translation>نظام ملفات الجذر: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4908"/>
@@ -6421,7 +6421,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4914"/>
         <source>PASS: zpool scrub clean; clearing pool error counters with zpool clear.</source>
-        <translation>PASS: zpool scrub clean; clearing pool error counters with zpool clear.</translation>
+        <translation>نجاح: تنظيف zpool scrub سليم؛ تصفير عدادات أخطاء المجمع عبر zpool clear.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4921"/>
@@ -6461,7 +6461,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4929"/>
         <source>Create missing initramfs for %1</source>
-        <translation>Create missing initramfs for %1</translation>
+        <translation>إنشاء initramfs الناقص لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4930"/>
@@ -6471,12 +6471,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4931"/>
         <source>Inspect akmods state</source>
-        <translation>Inspect akmods state</translation>
+        <translation>فحص حالة akmods</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4932"/>
         <source>Inspect akms state</source>
-        <translation>Inspect akms state</translation>
+        <translation>فحص حالة akms</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4933"/>
@@ -6531,23 +6531,23 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4943"/>
         <source>Rebuild akmods modules for kernel %1</source>
-        <translation>Rebuild akmods modules for kernel %1</translation>
+        <translation>إعادة بناء وحدات akmods للنواة %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4944"/>
         <location filename="../src/MainWindow.cpp" line="35094"/>
         <source>Rebuild AKMS modules</source>
-        <translation>Rebuild AKMS modules</translation>
+        <translation>إعادة بناء وحدات AKMS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4945"/>
         <source>Rebuild Alpine initramfs for %1 with mkinitfs</source>
-        <translation>Rebuild Alpine initramfs for %1 with mkinitfs</translation>
+        <translation>إعادة بناء initramfs في Alpine لـ %1 عبر mkinitfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4946"/>
         <source>Rebuild Arch initramfs images with mkinitcpio -P</source>
-        <translation>Rebuild Arch initramfs images with mkinitcpio -P</translation>
+        <translation>إعادة بناء صور initramfs في Arch عبر mkinitcpio -P</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4948"/>
@@ -6562,7 +6562,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4950"/>
         <source>Record dracut version</source>
-        <translation>Record dracut version</translation>
+        <translation>تسجيل إصدار dracut</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4951"/>
@@ -6572,7 +6572,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4952"/>
         <source>Record rpm version</source>
-        <translation>Record rpm version</translation>
+        <translation>تسجيل إصدار rpm</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4953"/>
@@ -6617,7 +6617,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4962"/>
         <source>Reinstall GRUB EFI bootloader</source>
-        <translation>Reinstall GRUB EFI bootloader</translation>
+        <translation>إعادة تثبيت مُحَمِّل الإقلاع GRUB EFI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4963"/>
@@ -6627,17 +6627,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4964"/>
         <source>Reinstall GRUB EFI bootloader files</source>
-        <translation>Reinstall GRUB EFI bootloader files</translation>
+        <translation>إعادة تثبيت ملفات مُحَمِّل الإقلاع GRUB EFI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4965"/>
         <source>Reinstall GRUB2 BIOS boot code</source>
-        <translation>Reinstall GRUB2 BIOS boot code</translation>
+        <translation>إعادة تثبيت كود إقلاع GRUB2 BIOS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4966"/>
         <source>Reinstall protected kernel packages (rollback)</source>
-        <translation>Reinstall protected kernel packages (rollback)</translation>
+        <translation>إعادة تثبيت حزم النواة المحمية (تراجع)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4967"/>
@@ -6648,12 +6648,12 @@
         <location filename="../src/MainWindow.cpp" line="4968"/>
         <location filename="../src/MainWindow.cpp" line="39532"/>
         <source>Remove orphaned kernel build support</source>
-        <translation>Remove orphaned kernel build support</translation>
+        <translation>إزالة دعم بناء النواة اليتيم</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4969"/>
         <source>Remove orphaned kernel headers</source>
-        <translation>Remove orphaned kernel headers</translation>
+        <translation>إزالة رؤوس النواة اليتيمة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4970"/>
@@ -6693,7 +6693,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4978"/>
         <source>Retry GRUB EFI bootloader files without NVRAM update</source>
-        <translation>Retry GRUB EFI bootloader files without NVRAM update</translation>
+        <translation>إعادة محاولة ملفات مُحَمِّل الإقلاع GRUB EFI دون تحديث NVRAM</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4979"/>
@@ -6708,7 +6708,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4981"/>
         <source>RPM file ownership mapping (rpm -qf, %1 missing files)</source>
-        <translation>RPM file ownership mapping (rpm -qf, %1 missing files)</translation>
+        <translation>خريطة ملكية ملفات RPM (rpm -qf، %1 من الملفات الناقصة)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4982"/>
@@ -6768,7 +6768,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4993"/>
         <source>Update initramfs for %1</source>
-        <translation>Update initramfs for %1</translation>
+        <translation>تحديث initramfs لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4994"/>
@@ -7481,12 +7481,12 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="7969"/>
         <source>%1 volume</source>
-        <translation>%1 volume</translation>
+        <translation>المجلد %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="7971"/>
         <source>Partition</source>
-        <translation>التجزئة</translation>
+        <translation>القسم</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="7976"/>
@@ -7496,7 +7496,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="8797"/>
         <source>Preparing the Boot Bitch administrator session; authorization may be requested before the action starts.</source>
-        <translation>Preparing the Boot Bitch administrator session; authorization may be requested before the action starts.</translation>
+        <translation>جارٍ إعداد جلسة مدير Boot Bitch؛ قد يُطلب التفويض قبل بدء الإجراء.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8832"/>
@@ -7806,7 +7806,7 @@ Your reordered view was kept so you can retry. Full helper output is available i
     <message>
         <location filename="../src/MainWindow.cpp" line="15280"/>
         <location filename="../src/MainWindow.cpp" line="15357"/>
-        <location filename="../src/MainWindow.cpp" line="41063"/>
+        <location filename="../src/MainWindow.cpp" line="41098"/>
         <source>Packages</source>
         <translation>الحزم</translation>
     </message>
@@ -8338,12 +8338,12 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">اعقد جلسة تفاعلية قائمة على الأدلة لإصلاح تسجيل الدخول الرسومي: استعد مدير تسجيل الدخول الافتراضي (مستمدًا من أدلة الحزم المثبتة، وليس خريطة مضمّنة أبدًا) أو انتقل إلى مدير آخر خلف تأكيد يسمّي الانتقال، مع إعادة التحقق من كل خطوة هنا. إذا كان الإقلاع يتوقع مطالبة فتح القرص، يُصلَح توجيه وحدة التحكم لتبقى المطالبة مرئية؛ ولا يبدأ المساعد جلسة رسومية بنفسه أبدًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41372"/>
+        <location filename="../src/MainWindow.cpp" line="41407"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>الواجهة الخلفية المكتشفة GDM (تسمية Fedora): التكوين في /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41375"/>
+        <location filename="../src/MainWindow.cpp" line="41410"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>الواجهة الخلفية المكتشفة GDM3: التكوين في /etc/gdm3/daemon.conf.</translation>
     </message>
@@ -8352,52 +8352,52 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">مع OpenRC يُستعاد الرابط الرمزي لمستوى التشغيل الافتراضي دون بدء المدير.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41400"/>
+        <location filename="../src/MainWindow.cpp" line="41435"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>تمشي جلسة تفاعلية مدفوعة بالأدلة لتصليح سائق GPU؛ وتكييف القائمة مع الأدلة التشخيصية، ويعاد التحقق من كل خطوة محروسة في هذه النافذة قبل الخيار التالي، ويبقي هبوط النويدات المفردة على السائق المكسور.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41410"/>
+        <location filename="../src/MainWindow.cpp" line="41445"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>تمشي جلسة تفاعلية مدفوعة بالأدلة لتصليح لوحة المفاتيح والفئران ومدخلات اللمسات؛ وتكيف القائمة مع الأدلة التشخيصية، ويعاد التحقق من كل إجراء في هذه النافذة قبل الخيار التالي، وتغطي الخطوات الحراسة السائقين، والنماذج، والبرمجيات، والقائمة السوداء، والثغرات الخفية في الهوية البشرية، ونماذج لوحات المفاتيح من طراز initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41421"/>
+        <location filename="../src/MainWindow.cpp" line="41456"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>خض جلسة تفاعلية قائمة على الأدلة لإصلاح مكدس الشبكة؛ تتكيف القائمة مع أدلة التشخيص، ويُعاد التحقق من كل إجراء في هذه النافذة قبل الخيار التالي، وتغطي الخطوات المحروسة برامج التشغيل والوحدات والبرنامج الثابت وقوائم الحظر ووحدات NIC في initramfs والعنونة والمسارات وDNS. تغييرات الاتصال الحي لا تلمس أبداً الواجهة التي تحمل المسار الافتراضي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41443"/>
+        <location filename="../src/MainWindow.cpp" line="41478"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>أصلح مسار الإقلاع باستخدام المثبِّت المحروس أو منشئ المورِّد للواجهة الخلفية المكتشفة، مع استعادة إدخال مُحمِّل افتراضي واحد تم التحقق منه والحفاظ على إدخالات البرنامج الثابت وBootOrder لبقية أقسام ESP.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41446"/>
+        <location filename="../src/MainWindow.cpp" line="41481"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>UKI المورِّد (مثل منشئ TUXEDO TUX.EFI): يُعاد بناؤه أو تسجيله عبر منشئه الرسمي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41449"/>
+        <location filename="../src/MainWindow.cpp" line="41484"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: يصلح رمز الإقلاع في تخطيط BIOS، تاركًا /boot/grub2/grub.cfg وإدخالات BLS سليمة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41452"/>
+        <location filename="../src/MainWindow.cpp" line="41487"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: يُصلَح عبر تكوينه ورمز الإقلاع، وليس عبر EFI أبدًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41455"/>
+        <location filename="../src/MainWindow.cpp" line="41490"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: grub-install محروس على ESP المُتحقَّق منه، يستعيد إدخال مُحمِّل مورِّد واحدًا تم التحقق منه إذا كان المثبِّت يكتب الملفات فقط.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41460"/>
+        <location filename="../src/MainWindow.cpp" line="41495"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>التثبيت الفاشل يستعيد نسخة ESP الاحتياطية؛ ولا تُحذف أبدًا الإدخالات غير ذات الصلة على الأقراص الأخرى.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41492"/>
+        <location filename="../src/MainWindow.cpp" line="41527"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>التحقق أولاً من أنظمة ملفات الجذر و/boot وESP و/home الخاصة بالمضيف قيد التشغيل أو بنظام الإصلاح المحدد للقراءة فقط، ثم إصلاح الأجهزة التي أبلغت عن أخطاء فقط باستخدام أدوات الفحص الأصلية المكتشفة، مع إبلاغ كل نتيجة في هذه النافذة. يرفض الإصلاح دون اتصال أنظمة الملفات ما زالت مُركَّبة، ولا يُصلَح جذر المضيف قيد التشغيل دون اتصال أبداً، وتُبلَّغ أنظمة الملفات غير المدعومة بدلاً من التخمين بشأنها.</translation>
     </message>
@@ -8414,30 +8414,30 @@ Review the Logs for the outcome.</source>
         <translation type="vanished">أكمل إصلاح المجلد الرئيسي المفقود مع الأدلة الجنائية على الشاشة: يُعاد إنشاء كل حساب مجلدُه الرئيسي مفقود من قالب الهيكل العظمي للنطاق مع التصحيح المناسب للملكية، أو يُستعاد من مصدر نسخ احتياطي مُثبت (لقطة /home أو نقطة التراجع) إن وُجد. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير الدقيق، ويُحوَّل تراجع Boot Bitch المُثبت كسبب إلى تراجع /home بدلًا من إعادة إنشاء عمياء.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41534"/>
+        <location filename="../src/MainWindow.cpp" line="41569"/>
         <source>Repair Missing Homes</source>
         <translation>إصلاح المنازل المفقودة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41699"/>
+        <location filename="../src/MainWindow.cpp" line="41734"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>تمشي من خلال إعادة تجديد أو استعادة منازل المستخدمين المفقودين.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25447"/>
-        <location filename="../src/MainWindow.cpp" line="43172"/>
+        <location filename="../src/MainWindow.cpp" line="43207"/>
         <source>Reboot required</source>
         <translation>إعادة التشغيل المطلوبة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25448"/>
-        <location filename="../src/MainWindow.cpp" line="43173"/>
+        <location filename="../src/MainWindow.cpp" line="43208"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>يلزم إعادة التشغيل حتى يسري التغيير المكتمل.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25449"/>
-        <location filename="../src/MainWindow.cpp" line="43174"/>
+        <location filename="../src/MainWindow.cpp" line="43209"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8450,27 +8450,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 استخدموا إعادة التشغيل الآن لإعادة التشغيل على الفور، أو فيما بعد للحفاظ على العمل وإعادة التشغيل يدويا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43554"/>
+        <location filename="../src/MainWindow.cpp" line="43589"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>ورفض إصلاح حسابات المستعمل: تشغيل تشخيص %1 أولا (لا يوجد دليل بيئي مربوط).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43556"/>
+        <location filename="../src/MainWindow.cpp" line="43591"/>
         <source>User accounts repair unavailable</source>
         <translation>إصلاح حسابات المستعملين</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43556"/>
+        <location filename="../src/MainWindow.cpp" line="43591"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>تشغيل تشخيص %1 قبل بدء إصلاح حسابات المستخدمين.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43749"/>
+        <location filename="../src/MainWindow.cpp" line="43784"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>انتهت خطة إصلاح كاملة مع الفشل. Review the per-stage results (%1) in Logs, then close this window.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43751"/>
+        <location filename="../src/MainWindow.cpp" line="43786"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>انتهت خطة إصلاح كاملة. Review the per-stage results (%1) in Logs, then close this window.</translation>
     </message>
@@ -8496,7 +8496,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="9102"/>
         <location filename="../src/MainWindow.cpp" line="38698"/>
-        <location filename="../src/MainWindow.cpp" line="44166"/>
+        <location filename="../src/MainWindow.cpp" line="44201"/>
         <source>Repair file system errors</source>
         <translation>أخطاء نظام ملفات إصلاحية</translation>
     </message>
@@ -8568,7 +8568,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     <message>
         <location filename="../src/MainWindow.cpp" line="9567"/>
         <source>Review the session log and diagnostic history.</source>
-        <translation>Review the session log and diagnostic history.</translation>
+        <translation>راجع سجل الجلسة وتاريخ التشخيص.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="9568"/>
@@ -8619,8 +8619,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11014"/>
-        <location filename="../src/MainWindow.cpp" line="41396"/>
-        <location filename="../src/MainWindow.cpp" line="43459"/>
+        <location filename="../src/MainWindow.cpp" line="41431"/>
+        <location filename="../src/MainWindow.cpp" line="43494"/>
         <source>GPU driver repair</source>
         <translation>إصلاح سائقي GPU</translation>
     </message>
@@ -8815,8 +8815,8 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11022"/>
-        <location filename="../src/MainWindow.cpp" line="41530"/>
-        <location filename="../src/MainWindow.cpp" line="43567"/>
+        <location filename="../src/MainWindow.cpp" line="41565"/>
+        <location filename="../src/MainWindow.cpp" line="43602"/>
         <source>Missing home repair</source>
         <translation>إصلاح منزلي مفقود</translation>
     </message>
@@ -8974,7 +8974,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16446"/>
-        <location filename="../src/MainWindow.cpp" line="42836"/>
+        <location filename="../src/MainWindow.cpp" line="42871"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>المُساعد المُميز لم يُعيد أيّ ناتج تشخيصي.</translation>
     </message>
@@ -8988,9 +8988,9 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="32182"/>
         <location filename="../src/MainWindow.cpp" line="32193"/>
         <location filename="../src/MainWindow.cpp" line="32373"/>
-        <location filename="../src/MainWindow.cpp" line="43798"/>
-        <location filename="../src/MainWindow.cpp" line="44116"/>
-        <location filename="../src/MainWindow.cpp" line="44312"/>
+        <location filename="../src/MainWindow.cpp" line="43833"/>
+        <location filename="../src/MainWindow.cpp" line="44151"/>
+        <location filename="../src/MainWindow.cpp" line="44347"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>لم تُرصد أي تغييرات في النظام؛ تظل التشخيصات المخزنة صالحة.</translation>
     </message>
@@ -9053,7 +9053,7 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="18071"/>
         <location filename="../src/MainWindow.cpp" line="18109"/>
         <source>Cancelling diagnostic run…</source>
-        <translation>Cancelling diagnostic run…</translation>
+        <translation>جارٍ إلغاء تشغيل التشخيص…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="18216"/>
@@ -9599,12 +9599,12 @@ The previous /home subvolume was preserved as a timestamped home rollback undo p
         <location filename="../src/MainWindow.cpp" line="28618"/>
         <location filename="../src/MainWindow.cpp" line="28693"/>
         <source>Install %1</source>
-        <translation>Install %1</translation>
+        <translation>تثبيت %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28629"/>
         <source>Install %1 into the repair target</source>
-        <translation>Install %1 into the repair target</translation>
+        <translation>تثبيت %1 في هدف الإصلاح</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28646"/>
@@ -9656,20 +9656,20 @@ Package: %1
         <location filename="../src/MainWindow.cpp" line="30815"/>
         <location filename="../src/MainWindow.cpp" line="39567"/>
         <location filename="../src/MainWindow.cpp" line="39569"/>
-        <location filename="../src/MainWindow.cpp" line="40965"/>
-        <location filename="../src/MainWindow.cpp" line="40968"/>
-        <location filename="../src/MainWindow.cpp" line="41629"/>
-        <location filename="../src/MainWindow.cpp" line="41642"/>
-        <location filename="../src/MainWindow.cpp" line="43441"/>
-        <location filename="../src/MainWindow.cpp" line="43443"/>
-        <location filename="../src/MainWindow.cpp" line="43472"/>
-        <location filename="../src/MainWindow.cpp" line="43474"/>
-        <location filename="../src/MainWindow.cpp" line="43495"/>
-        <location filename="../src/MainWindow.cpp" line="43497"/>
-        <location filename="../src/MainWindow.cpp" line="43522"/>
-        <location filename="../src/MainWindow.cpp" line="43524"/>
-        <location filename="../src/MainWindow.cpp" line="43554"/>
-        <location filename="../src/MainWindow.cpp" line="43556"/>
+        <location filename="../src/MainWindow.cpp" line="41000"/>
+        <location filename="../src/MainWindow.cpp" line="41003"/>
+        <location filename="../src/MainWindow.cpp" line="41664"/>
+        <location filename="../src/MainWindow.cpp" line="41677"/>
+        <location filename="../src/MainWindow.cpp" line="43476"/>
+        <location filename="../src/MainWindow.cpp" line="43478"/>
+        <location filename="../src/MainWindow.cpp" line="43507"/>
+        <location filename="../src/MainWindow.cpp" line="43509"/>
+        <location filename="../src/MainWindow.cpp" line="43530"/>
+        <location filename="../src/MainWindow.cpp" line="43532"/>
+        <location filename="../src/MainWindow.cpp" line="43557"/>
+        <location filename="../src/MainWindow.cpp" line="43559"/>
+        <location filename="../src/MainWindow.cpp" line="43589"/>
+        <location filename="../src/MainWindow.cpp" line="43591"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9686,7 +9686,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="30937"/>
         <source>Missing %1: install the %2 package from the Boot capabilities table.</source>
-        <translation>Missing %1: install the %2 package from the Boot capabilities table.</translation>
+        <translation>%1 ناقص: ثبّت الحزمة %2 من جدول قدرات الإقلاع.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="34704"/>
@@ -9706,28 +9706,28 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="35091"/>
         <source>Rebuild akmods modules</source>
-        <translation>Rebuild akmods modules</translation>
+        <translation>إعادة بناء وحدات akmods</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35103"/>
         <source>Rebuild akmods</source>
-        <translation>Rebuild akmods</translation>
+        <translation>إعادة بناء akmods</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35106"/>
         <source>Rebuild AKMS</source>
-        <translation>Rebuild AKMS</translation>
+        <translation>إعادة بناء AKMS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38933"/>
         <location filename="../src/MainWindow.cpp" line="38935"/>
         <location filename="../src/MainWindow.cpp" line="38940"/>
         <location filename="../src/MainWindow.cpp" line="38942"/>
-        <location filename="../src/MainWindow.cpp" line="41404"/>
-        <location filename="../src/MainWindow.cpp" line="41414"/>
-        <location filename="../src/MainWindow.cpp" line="41426"/>
-        <location filename="../src/MainWindow.cpp" line="41536"/>
-        <location filename="../src/MainWindow.cpp" line="41545"/>
+        <location filename="../src/MainWindow.cpp" line="41439"/>
+        <location filename="../src/MainWindow.cpp" line="41449"/>
+        <location filename="../src/MainWindow.cpp" line="41461"/>
+        <location filename="../src/MainWindow.cpp" line="41571"/>
+        <location filename="../src/MainWindow.cpp" line="41580"/>
         <source>Interactive tool — run individually</source>
         <translation>أداة تفاعلية - تشغيل فردية</translation>
     </message>
@@ -9739,12 +9739,12 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39123"/>
         <source>Newest installed kernel: %1.</source>
-        <translation>Newest installed kernel: %1.</translation>
+        <translation>أحدث نواة مثبتة: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39139"/>
         <source>Repository latest kernel: %1 (newer than the installed newest).</source>
-        <translation>Repository latest kernel: %1 (newer than the installed newest).</translation>
+        <translation>أحدث نواة في المستودعات: %1 (أحدث من المثبتة الأحدث).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39143"/>
@@ -9774,7 +9774,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39190"/>
         <source>Orphaned kernel build support (kernel gone): %1.</source>
-        <translation>Orphaned kernel build support (kernel gone): %1.</translation>
+        <translation>دعم بناء نواة يتيم (النواة اختفت): %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39194"/>
@@ -9789,25 +9789,25 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39520"/>
         <source>Remove newest kernel</source>
-        <translation>Remove newest kernel</translation>
+        <translation>إزالة أحدث نواة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39524"/>
-        <location filename="../src/MainWindow.cpp" line="40158"/>
-        <location filename="../src/MainWindow.cpp" line="40222"/>
+        <location filename="../src/MainWindow.cpp" line="40186"/>
+        <location filename="../src/MainWindow.cpp" line="40250"/>
         <source>Remove orphaned headers</source>
         <translation>إزالة الرعاة الأيتام</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39528"/>
-        <location filename="../src/MainWindow.cpp" line="40223"/>
+        <location filename="../src/MainWindow.cpp" line="40251"/>
         <source>Remove orphaned kernel components</source>
-        <translation>Remove orphaned kernel components</translation>
+        <translation>إزالة مكونات النواة اليتيمة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39536"/>
         <source>Install missing headers</source>
-        <translation>Install missing headers</translation>
+        <translation>تثبيت الرؤوس الناقصة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39540"/>
@@ -9857,57 +9857,57 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
 يُثبّت تثبيت سلسلة ترقية النواة سلسلة الحزم الفوقية حتى لا تتمكن ترقية التوزيعة التالية من سحب نواة معطِّلة. تُنفَّذ كل الإجراءات عبر المساعد المحمي مع تأكيد.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40152"/>
+        <location filename="../src/MainWindow.cpp" line="40180"/>
         <source>Hold kernel upgrades</source>
         <translation>تثبيت ترقيات النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40153"/>
+        <location filename="../src/MainWindow.cpp" line="40181"/>
         <source>Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release.</source>
         <translation>تثبيت سلسلة ترقية حزم النواة الفوقية حتى لا تتمكن ترقية التوزيعة التالية من سحب نواة معطِّلة. قابل للعكس؛ تعيد Boot Bitch التحقق عند كل تشخيص للنواة وتوفر التحرير.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40155"/>
+        <location filename="../src/MainWindow.cpp" line="40183"/>
         <source>Release holds</source>
         <translation>تحرير التثبيتات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40156"/>
+        <location filename="../src/MainWindow.cpp" line="40184"/>
         <source>Release the selective kernel holds (apt-mark unhold, dnf5 versionlock delete or pacman IgnorePkg) so the next upgrade can move the kernel again.</source>
         <translation>تحرير تثبيتات النواة الانتقائية (apt-mark unhold أو dnf5 versionlock delete أو pacman IgnorePkg) حتى يتمكن التحديث التالي من تحريك النواة مجددًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40159"/>
+        <location filename="../src/MainWindow.cpp" line="40187"/>
         <source>Remove the orphaned header packages and residue — headers installed without a matching kernel.</source>
         <translation>إزالة حزم الرؤوس اليتيمة وبقاياها — رؤوس مثبَّتة بدون نواة مطابقة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40161"/>
+        <location filename="../src/MainWindow.cpp" line="40189"/>
         <source>Remove kernel residue</source>
         <translation>إزالة بقايا النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40162"/>
+        <location filename="../src/MainWindow.cpp" line="40190"/>
         <source>Remove the orphaned kernel components — files whose owning packages are already gone.</source>
         <translation>إزالة مكونات النواة اليتيمة — ملفات اختفت حزمها المالكة بالفعل.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40164"/>
+        <location filename="../src/MainWindow.cpp" line="40192"/>
         <source>Remove build residue</source>
         <translation>إزالة بقايا البناء</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40165"/>
+        <location filename="../src/MainWindow.cpp" line="40193"/>
         <source>Remove the orphaned kernel build-support residue — headers and sources without a matching kernel.</source>
         <translation>إزالة بقايا دعم بناء النواة اليتيمة — رؤوس ومصادر بدون نواة مطابقة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40175"/>
+        <location filename="../src/MainWindow.cpp" line="40203"/>
         <source>Install the prior compatible repository kernel for the selected kernel and boot it next.</source>
         <translation>ثبّت النواة المتوافقة السابقة من المستودع للنواة المحددة وأقلع منها في المرة التالية.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40177"/>
+        <location filename="../src/MainWindow.cpp" line="40205"/>
         <source>Boot into it</source>
         <translation>الإقلاع منه</translation>
     </message>
@@ -9916,42 +9916,42 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
         <translation type="vanished">تحويل افتراضي الإقلاع التالي إلى هذه النواة الأقدم المثبَّتة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40181"/>
+        <location filename="../src/MainWindow.cpp" line="40209"/>
         <source>Selectively hold this kernel&apos;s package set so the next upgrade keeps it pinned; reversible via Release kernel hold.</source>
         <translation>تثبيت مجموعة حزم هذه النواة بشكل انتقائي بحيث يُبقيه التحديث التالي مثبَّتًا؛ قابل للعكس عبر «تحرير تثبيت النواة».</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40184"/>
+        <location filename="../src/MainWindow.cpp" line="40212"/>
         <source>Release the selective hold on this kernel&apos;s package set; the next upgrade can move it again.</source>
         <translation>تحرير التثبيت الانتقائي لمجموعة حزم هذه النواة؛ يستطيع التحديث التالي تحريكها مجددًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40187"/>
+        <location filename="../src/MainWindow.cpp" line="40215"/>
         <source>Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.</source>
         <translation>أزل هذه النواة عبر إزالة النواة المحمية — النواة قيد التشغيل والنواة الأحدث محميتان دائمًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40199"/>
+        <location filename="../src/MainWindow.cpp" line="40227"/>
         <source>Open the additional kernel candidates the scope&apos;s repositories prove installable, plus the honest mainline state.</source>
         <translation>افتح مرشّحي النوى الإضافيين الذين تثبت مستودعات هذا النطاق إمكانية تثبيتهم، بالإضافة إلى حالة mainline الصادقة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40902"/>
+        <location filename="../src/MainWindow.cpp" line="40936"/>
         <source>Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility.</source>
         <translation>اختر نواة مثبَّتة لها مرشّح متوافق سابق أو عدم توافق مثبَت في بناء الوحدة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40915"/>
+        <location filename="../src/MainWindow.cpp" line="40949"/>
         <source>No prior compatible kernel resolves in this scope&apos;s repositories for this kernel; the install-older action does not apply.</source>
         <translation>لا يُحلّ أي نواة متوافقة سابقة في مستودعات هذا النطاق لهذه النواة؛ لا ينطبق إجراء «تثبيت نواة أقدم».</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41347"/>
+        <location filename="../src/MainWindow.cpp" line="41382"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>هذه الخرائط تتجه مباشرةً إلى (سيتينغز جي إل 3 إكس)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41353"/>
+        <location filename="../src/MainWindow.cpp" line="41388"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. ويرفض المساعد هذا الإجراء عندما لا يتم تركيب نظام البناء المكتشف في النظام المختار.</translation>
     </message>
@@ -9960,33 +9960,33 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
         <translation type="vanished">طابِق الجذر مع عناصر الإقلاع الخاصة به بعد تحديث جزئي أو استعادة لقطة: تحقَّق من mapper/crypttab، وأعد بناء صور initramfs للأنوية المثبتة، وأصلح مسار مُحمِّل الإقلاع وأعد توليد تكوينه، مع إعادة التحقق من كل خطوة هنا؛ ويُعاد استخدام إصلاح EFI / UKI الذي جرى بالفعل في هذه الجلسة بينما يستمر التحقق من mapper/crypttab ومطابقة initramfs. لا تُحذف الأنوية أو إدخالات الإقلاع غير ذات الصلة أبدًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41507"/>
+        <location filename="../src/MainWindow.cpp" line="41542"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>أهداف Fedora BIOS تعيد توليد صور dracut وتكوين GRUB2 فقط؛ وتبقى إعادة تثبيت رمز الإقلاع المحروسة في مرحلة GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41612"/>
-        <location filename="../src/MainWindow.cpp" line="41621"/>
-        <location filename="../src/MainWindow.cpp" line="41650"/>
+        <location filename="../src/MainWindow.cpp" line="41647"/>
+        <location filename="../src/MainWindow.cpp" line="41656"/>
+        <location filename="../src/MainWindow.cpp" line="41685"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 الحالة: غير متاحة - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41644"/>
+        <location filename="../src/MainWindow.cpp" line="41679"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 الحالة: غير متاح - التشخيص المفقود: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41677"/>
+        <location filename="../src/MainWindow.cpp" line="41712"/>
         <source>Rebuild %1 kernel modules.</source>
-        <translation>Rebuild %1 kernel modules.</translation>
+        <translation>إعادة بناء وحدات النواة %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41697"/>
+        <location filename="../src/MainWindow.cpp" line="41732"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>اختر اصلاح الكنز من الدليل</translation>
     </message>
@@ -10046,82 +10046,82 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>تشغيل المراحل المختارة باستخدام التشخيصات المخبأة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41402"/>
+        <location filename="../src/MainWindow.cpp" line="41437"/>
         <source>Repair GPU driver</source>
         <translation>سائق إصلاح GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41665"/>
+        <location filename="../src/MainWindow.cpp" line="41700"/>
         <source>Run the read-only safety preflight.</source>
         <translation>أديري مُسبق الأمان فقط</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41667"/>
+        <location filename="../src/MainWindow.cpp" line="41702"/>
         <source>Check and repair the detected file systems.</source>
         <translation>فحص وتصليح نظم الملفات المكتشفة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41669"/>
+        <location filename="../src/MainWindow.cpp" line="41704"/>
         <source>Complete interrupted package configuration.</source>
         <translation>تم قطع تشكيلة كاملة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41671"/>
+        <location filename="../src/MainWindow.cpp" line="41706"/>
         <source>Repair broken package dependencies.</source>
         <translation>إصلاح المعالين المكسورين</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41673"/>
+        <location filename="../src/MainWindow.cpp" line="41708"/>
         <source>Refresh package metadata.</source>
         <translation>حزمة التكرار</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41675"/>
+        <location filename="../src/MainWindow.cpp" line="41710"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>قم بتبسيط وتطبيق حزمة آمنة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41679"/>
+        <location filename="../src/MainWindow.cpp" line="41714"/>
         <source>Restore the graphical login manager.</source>
         <translation>أعدّي مدير تسجيل الرسوم البيانية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41687"/>
+        <location filename="../src/MainWindow.cpp" line="41722"/>
         <source>Rebuild initramfs images.</source>
-        <translation>Rebuild initramfs images.</translation>
+        <translation>إعادة بناء صور initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41689"/>
+        <location filename="../src/MainWindow.cpp" line="41724"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Reair the EFI / UKI boot path.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41691"/>
+        <location filename="../src/MainWindow.cpp" line="41726"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Regenerate the GRUB2 composition.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41691"/>
+        <location filename="../src/MainWindow.cpp" line="41726"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Regenerate the GRUB composition.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41693"/>
+        <location filename="../src/MainWindow.cpp" line="41728"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Regenerate the extlinux formation.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41695"/>
+        <location filename="../src/MainWindow.cpp" line="41730"/>
         <source>Reconcile the boot stack.</source>
         <translation>اعيدوا ربط كومة الأحذية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41701"/>
+        <location filename="../src/MainWindow.cpp" line="41736"/>
         <source>No repair workflow is registered.</source>
         <translation>لم يسجل أي تدفق للتصليح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41709"/>
+        <location filename="../src/MainWindow.cpp" line="41744"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>يعيد استخدام إصلاح محمّل الإقلاع في هذه الجلسة؛ لا يزال mapper/crypttab وinitramfs يعملان.</translation>
     </message>
@@ -10133,7 +10133,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="3563"/>
         <source>akmods found no packages to rebuild; the kernel module state is unchanged.</source>
-        <translation>akmods found no packages to rebuild; the kernel module state is unchanged.</translation>
+        <translation>لم يجد akmods حزمًا لإعادة بنائها؛ حالة وحدات النواة دون تغيير.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3564"/>
@@ -10322,7 +10322,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10089"/>
         <source>Wrap Log Lines</source>
-        <translation>Wrap Log Lines</translation>
+        <translation>طي أسطر السجل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10094"/>
@@ -10333,7 +10333,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10095"/>
         <location filename="../src/MainWindow.cpp" line="37247"/>
         <source>Using Boot Bitch</source>
-        <translation>Using Boot Bitch</translation>
+        <translation>استخدام Boot Bitch</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10098"/>
@@ -10349,7 +10349,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10131"/>
         <source>Re-scan connected storage and repair targets.</source>
-        <translation>Re-scan connected storage and repair targets.</translation>
+        <translation>إعادة فحص التخزين المتصل وأهداف الإصلاح.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10168"/>
@@ -10359,7 +10359,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10179"/>
         <source>Detecting protected storage…</source>
-        <translation>Detecting protected storage…</translation>
+        <translation>جارٍ اكتشاف التخزين المحمي…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10199"/>
@@ -10423,7 +10423,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11338"/>
         <location filename="../src/MainWindow.cpp" line="15280"/>
         <location filename="../src/MainWindow.cpp" line="15348"/>
-        <location filename="../src/MainWindow.cpp" line="41063"/>
+        <location filename="../src/MainWindow.cpp" line="41098"/>
         <source>Status</source>
         <translation>الحالة</translation>
     </message>
@@ -10494,7 +10494,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10366"/>
         <source>Selected drive details</source>
-        <translation>Selected drive details</translation>
+        <translation>تفاصيل القرص المحدد</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10406"/>
@@ -10585,7 +10585,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="14414"/>
         <location filename="../src/MainWindow.cpp" line="14565"/>
         <location filename="../src/MainWindow.cpp" line="20486"/>
-        <location filename="../src/MainWindow.cpp" line="40065"/>
+        <location filename="../src/MainWindow.cpp" line="40093"/>
         <source>Target: none selected</source>
         <translation>الهدف: لم يُختار أحد</translation>
     </message>
@@ -10634,7 +10634,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10620"/>
         <location filename="../src/MainWindow.cpp" line="27673"/>
-        <location filename="../src/MainWindow.cpp" line="42579"/>
+        <location filename="../src/MainWindow.cpp" line="42614"/>
         <source>Ready</source>
         <translation>جاهز</translation>
     </message>
@@ -10665,7 +10665,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="10688"/>
         <source>Save Results…</source>
-        <translation>Save Results…</translation>
+        <translation>حفظ النتائج…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10799"/>
@@ -10682,7 +10682,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="10860"/>
         <location filename="../src/MainWindow.cpp" line="38795"/>
         <source>No stages selected</source>
-        <translation>No stages selected</translation>
+        <translation>لم تُحدَّد مراحل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10866"/>
@@ -10696,7 +10696,7 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10891"/>
-        <location filename="../src/MainWindow.cpp" line="43620"/>
+        <location filename="../src/MainWindow.cpp" line="43655"/>
         <source>Run Full Repair</source>
         <translation>الإصلاح الكامل</translation>
     </message>
@@ -10712,37 +10712,37 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10959"/>
-        <location filename="../src/MainWindow.cpp" line="43582"/>
-        <location filename="../src/MainWindow.cpp" line="43695"/>
-        <location filename="../src/MainWindow.cpp" line="43716"/>
+        <location filename="../src/MainWindow.cpp" line="43617"/>
+        <location filename="../src/MainWindow.cpp" line="43730"/>
+        <location filename="../src/MainWindow.cpp" line="43751"/>
         <source>Full Repair</source>
         <translation>الإصلاح الكامل</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11004"/>
-        <location filename="../src/MainWindow.cpp" line="41287"/>
+        <location filename="../src/MainWindow.cpp" line="41322"/>
         <source>Validate environment</source>
         <translation>البيئة الموثوقة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11005"/>
-        <location filename="../src/MainWindow.cpp" line="41488"/>
-        <location filename="../src/MainWindow.cpp" line="44107"/>
-        <location filename="../src/MainWindow.cpp" line="44138"/>
+        <location filename="../src/MainWindow.cpp" line="41523"/>
+        <location filename="../src/MainWindow.cpp" line="44142"/>
+        <location filename="../src/MainWindow.cpp" line="44173"/>
         <source>File system repair</source>
         <translation>إصلاح النظام</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11006"/>
-        <location filename="../src/MainWindow.cpp" line="41295"/>
-        <location filename="../src/MainWindow.cpp" line="43254"/>
+        <location filename="../src/MainWindow.cpp" line="41330"/>
+        <location filename="../src/MainWindow.cpp" line="43289"/>
         <source>Complete package configuration</source>
         <translation>تشكيلة كاملة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11007"/>
-        <location filename="../src/MainWindow.cpp" line="41302"/>
-        <location filename="../src/MainWindow.cpp" line="43258"/>
+        <location filename="../src/MainWindow.cpp" line="41337"/>
+        <location filename="../src/MainWindow.cpp" line="43293"/>
         <source>Repair broken dependencies</source>
         <translation>إصلاح المعالين المكسورين</translation>
     </message>
@@ -10750,41 +10750,41 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11008"/>
         <location filename="../src/MainWindow.cpp" line="15185"/>
         <location filename="../src/MainWindow.cpp" line="38701"/>
-        <location filename="../src/MainWindow.cpp" line="41313"/>
-        <location filename="../src/MainWindow.cpp" line="42422"/>
-        <location filename="../src/MainWindow.cpp" line="43262"/>
+        <location filename="../src/MainWindow.cpp" line="41348"/>
+        <location filename="../src/MainWindow.cpp" line="42457"/>
+        <location filename="../src/MainWindow.cpp" line="43297"/>
         <source>Refresh package metadata</source>
         <translation>برنامج تجديد البيانات الوصفية</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11009"/>
         <location filename="../src/MainWindow.cpp" line="38702"/>
-        <location filename="../src/MainWindow.cpp" line="41324"/>
-        <location filename="../src/MainWindow.cpp" line="43266"/>
+        <location filename="../src/MainWindow.cpp" line="41359"/>
+        <location filename="../src/MainWindow.cpp" line="43301"/>
         <source>Upgrade installed packages</source>
         <translation>حزمة رُكبت من الدرجة الأعلى</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11012"/>
-        <location filename="../src/MainWindow.cpp" line="41428"/>
+        <location filename="../src/MainWindow.cpp" line="41463"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11018"/>
-        <location filename="../src/MainWindow.cpp" line="41440"/>
+        <location filename="../src/MainWindow.cpp" line="41475"/>
         <source>EFI / UKI bootloader</source>
-        <translation>EFI / UKI bootloader</translation>
+        <translation>مُحَمِّل الإقلاع EFI / UKI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11020"/>
-        <location filename="../src/MainWindow.cpp" line="41481"/>
+        <location filename="../src/MainWindow.cpp" line="41516"/>
         <source>extlinux configuration</source>
         <translation>extlinux</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11021"/>
-        <location filename="../src/MainWindow.cpp" line="41499"/>
+        <location filename="../src/MainWindow.cpp" line="41534"/>
         <source>Boot stack reconciliation</source>
         <translation>مصالحة سريعة</translation>
     </message>
@@ -10795,13 +10795,13 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11070"/>
-        <location filename="../src/MainWindow.cpp" line="41239"/>
+        <location filename="../src/MainWindow.cpp" line="41274"/>
         <source>Select a repair tool</source>
         <translation>اختيار أداة إصلاح</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11073"/>
-        <location filename="../src/MainWindow.cpp" line="41242"/>
+        <location filename="../src/MainWindow.cpp" line="41277"/>
         <source>Run Tool</source>
         <translation>تشغيل الأداة</translation>
     </message>
@@ -10827,7 +10827,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="25453"/>
         <location filename="../src/MainWindow.cpp" line="26119"/>
         <location filename="../src/MainWindow.cpp" line="26131"/>
-        <location filename="../src/MainWindow.cpp" line="43178"/>
+        <location filename="../src/MainWindow.cpp" line="43213"/>
         <source>Reboot Now</source>
         <translation>إعادة التشغيل</translation>
     </message>
@@ -10836,7 +10836,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11243"/>
         <location filename="../src/MainWindow.cpp" line="22830"/>
         <location filename="../src/MainWindow.cpp" line="25454"/>
-        <location filename="../src/MainWindow.cpp" line="43179"/>
+        <location filename="../src/MainWindow.cpp" line="43214"/>
         <source>Later</source>
         <translation>لاحقا</translation>
     </message>
@@ -10877,12 +10877,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="11426"/>
         <source>Load Snapshots</source>
-        <translation>Load Snapshots</translation>
+        <translation>تحميل اللقطات</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11428"/>
         <source>Inspect Selected</source>
-        <translation>Inspect Selected</translation>
+        <translation>فحص المحدد</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11429"/>
@@ -10898,12 +10898,12 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="11579"/>
         <location filename="../src/MainWindow.cpp" line="11687"/>
         <source>Label: %1</source>
-        <translation>Label: %1</translation>
+        <translation>التسمية: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11580"/>
         <source>Loader: %1</source>
-        <translation>Loader: %1</translation>
+        <translation>المُحَمِّل: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11581"/>
@@ -10924,7 +10924,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="11585"/>
         <source>Drive: %1</source>
-        <translation>Drive: %1</translation>
+        <translation>القرص: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11588"/>
@@ -10949,7 +10949,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="11606"/>
         <source>Direct (UKI)</source>
-        <translation>Direct (UKI)</translation>
+        <translation>مباشر (UKI)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11609"/>
@@ -11100,7 +11100,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="12269"/>
         <location filename="../src/MainWindow.cpp" line="14370"/>
         <source>EFI-/UKI Restore</source>
-        <translation>EFI-/UKI Restore</translation>
+        <translation>استعادة EFI-/UKI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12342"/>
@@ -11109,15 +11109,15 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12342"/>
-        <location filename="../src/MainWindow.cpp" line="40084"/>
-        <location filename="../src/MainWindow.cpp" line="40697"/>
+        <location filename="../src/MainWindow.cpp" line="40112"/>
+        <location filename="../src/MainWindow.cpp" line="40731"/>
         <source>Default</source>
         <translation>الافتراضي</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12414"/>
         <source>Load Menu</source>
-        <translation>Load Menu</translation>
+        <translation>تحميل القائمة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12601"/>
@@ -11328,7 +11328,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14637"/>
         <source>Remove the selected staged source entries from this list.</source>
-        <translation>Remove the selected staged source entries from this list.</translation>
+        <translation>إزالة مدخلات المصدر المُرحَّلة المحددة من هذه القائمة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14638"/>
@@ -11344,7 +11344,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14674"/>
         <source>Choose Path…</source>
-        <translation>Choose Path…</translation>
+        <translation>اختر المسار…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14680"/>
@@ -11426,7 +11426,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="13888"/>
         <source>Rename firmware boot entry</source>
-        <translation>Rename firmware boot entry</translation>
+        <translation>إعادة تسمية مدخل إقلاع البرمجيات الثابتة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14323"/>
@@ -11456,7 +11456,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="14371"/>
         <source>Reinstall the EFI/UKI bootloader and re-create or re-label missing firmware entries</source>
-        <translation>Reinstall the EFI/UKI bootloader and re-create or re-label missing firmware entries</translation>
+        <translation>إعادة تثبيت مُحَمِّل الإقلاع EFI/UKI وإعادة إنشاء أو إعادة تسمية مدخلات البرمجيات الثابتة الناقصة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14380"/>
@@ -11532,7 +11532,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="4927"/>
         <location filename="../src/MainWindow.cpp" line="15183"/>
         <location filename="../src/MainWindow.cpp" line="38699"/>
-        <location filename="../src/MainWindow.cpp" line="43600"/>
+        <location filename="../src/MainWindow.cpp" line="43635"/>
         <source>Complete interrupted package configuration</source>
         <translation>تشكيلة كاملة متوقفة</translation>
     </message>
@@ -11540,13 +11540,13 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <location filename="../src/MainWindow.cpp" line="15184"/>
         <location filename="../src/MainWindow.cpp" line="38700"/>
-        <location filename="../src/MainWindow.cpp" line="42419"/>
+        <location filename="../src/MainWindow.cpp" line="42454"/>
         <source>Repair broken package dependencies</source>
         <translation>التصليحات المكسورة</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15186"/>
-        <location filename="../src/MainWindow.cpp" line="42425"/>
+        <location filename="../src/MainWindow.cpp" line="42460"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>ترقية الحزم المثبتة (محاكاة APT تكيفية)</translation>
     </message>
@@ -11558,34 +11558,34 @@ Status: unavailable — missing diagnostic: %1</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15189"/>
-        <location filename="../src/MainWindow.cpp" line="42433"/>
+        <location filename="../src/MainWindow.cpp" line="42468"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>اكتشف ريستوور مدير تسجيلات بيانية ورسوم بيانية. الهدف</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15188"/>
         <location filename="../src/MainWindow.cpp" line="38708"/>
-        <location filename="../src/MainWindow.cpp" line="42436"/>
+        <location filename="../src/MainWindow.cpp" line="42471"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
-        <translation>Rebuild initramfs after mapper/crypttab validation</translation>
+        <translation>إعادة بناء initramfs بعد التحقق من mapper/crypttab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15190"/>
-        <location filename="../src/MainWindow.cpp" line="42413"/>
+        <location filename="../src/MainWindow.cpp" line="42448"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Reair EFI / UKI boot path (explicit target ESP repair)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15191"/>
         <location filename="../src/MainWindow.cpp" line="38711"/>
-        <location filename="../src/MainWindow.cpp" line="42416"/>
+        <location filename="../src/MainWindow.cpp" line="42451"/>
         <source>Update GRUB configuration</source>
         <translation>Update GRUB composition</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15192"/>
         <location filename="../src/MainWindow.cpp" line="38712"/>
-        <location filename="../src/MainWindow.cpp" line="42439"/>
+        <location filename="../src/MainWindow.cpp" line="42474"/>
         <source>Update extlinux configuration</source>
         <translation>Update extlinux composition</translation>
     </message>
@@ -11612,12 +11612,12 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="15433"/>
         <source>Require mapper/crypttab consistency before initramfs rebuild</source>
-        <translation>Require mapper/crypttab consistency before initramfs rebuild</translation>
+        <translation>اشتراط اتساق mapper/crypttab قبل إعادة بناء initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15434"/>
         <source>Preserve pre-rollback Btrfs root and auto-restore it on validation failure</source>
-        <translation>Preserve pre-rollback Btrfs root and auto-restore it on validation failure</translation>
+        <translation>الحفاظ على جذر Btrfs قبل التراجع واستعادته تلقائيًا عند فشل التحقق</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15435"/>
@@ -11649,7 +11649,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="15279"/>
         <location filename="../src/MainWindow.cpp" line="15336"/>
         <source>Command</source>
-        <translation>القيادة</translation>
+        <translation>الأمر</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15279"/>
@@ -11898,7 +11898,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="16681"/>
         <source>The protected running host cannot be unlocked or modified by Boot Bitch.</source>
-        <translation>The protected running host cannot be unlocked or modified by Boot Bitch.</translation>
+        <translation>لا يمكن لـ Boot Bitch فك قفل المضيف الجاري المحمي أو تعديله.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16704"/>
@@ -11919,7 +11919,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="16717"/>
         <source>The running system cannot be selected as a repair target.</source>
-        <translation>The running system cannot be selected as a repair target.</translation>
+        <translation>لا يمكن اختيار النظام الجاري كهدف إصلاح.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16726"/>
@@ -12084,7 +12084,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20256"/>
         <source>The selected drive does not currently contain a locked LUKS component that needs to be opened.</source>
-        <translation>The selected drive does not currently contain a locked LUKS component that needs to be opened.</translation>
+        <translation>لا يحتوي القرص المحدد حاليًا على مكون LUKS مقفل يحتاج إلى فتح.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20263"/>
@@ -12095,8 +12095,8 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="17320"/>
         <location filename="../src/MainWindow.cpp" line="20263"/>
-        <location filename="../src/MainWindow.cpp" line="42568"/>
-        <location filename="../src/MainWindow.cpp" line="42605"/>
+        <location filename="../src/MainWindow.cpp" line="42603"/>
+        <location filename="../src/MainWindow.cpp" line="42640"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>لم يُعثر على مساعد Boot Bitch المميز. أعد بناء شجرة المصدر هذه أو ثبّتها.</translation>
     </message>
@@ -12113,7 +12113,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20327"/>
         <source>LUKS volume:</source>
-        <translation>LUKS volume:</translation>
+        <translation>مجلد LUKS:</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20347"/>
@@ -12123,7 +12123,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20354"/>
         <source>LUKS passphrase</source>
-        <translation>LUKS passphrase</translation>
+        <translation>عبارة مرور LUKS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20359"/>
@@ -12153,7 +12153,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20435"/>
         <source>The LUKS passphrase was not accepted.</source>
-        <translation>The LUKS passphrase was not accepted.</translation>
+        <translation>لم تُقبل عبارة مرور LUKS.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20436"/>
@@ -12173,14 +12173,14 @@ Full helper output is available in Logs.</source>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20495"/>
-        <location filename="../src/MainWindow.cpp" line="40331"/>
+        <location filename="../src/MainWindow.cpp" line="40359"/>
         <source>Target: %1</source>
         <translation>الهدف: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20496"/>
         <source>Selected physical repair drive: %1</source>
-        <translation>Selected physical repair drive: %1</translation>
+        <translation>قرص الإصلاح الفعلي المحدد: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20545"/>
@@ -12200,7 +12200,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="20843"/>
         <source>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</source>
-        <translation>The selected Linux root is not Btrfs, so Btrfs snapshots are not available.</translation>
+        <translation>جذر Linux المحدد ليس Btrfs، لذا لقطات Btrfs غير متاحة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11448"/>
@@ -12227,12 +12227,12 @@ Full helper output is available in Logs.</source>
         <location filename="../src/MainWindow.cpp" line="12277"/>
         <location filename="../src/MainWindow.cpp" line="13616"/>
         <source>Re-create or re-label missing UKI/fallback/WebFAI/iPXE entries.</source>
-        <translation>Re-create or re-label missing UKI/fallback/WebFAI/iPXE entries.</translation>
+        <translation>إعادة إنشاء أو إعادة تسمية مدخلات UKI/fallback/WebFAI/iPXE الناقصة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13593"/>
         <source>Apply pending reorder, delete and rename changes.</source>
-        <translation>Apply pending reorder, delete and rename changes.</translation>
+        <translation>تطبيق تغييرات إعادة الترتيب والحذف وإعادة التسمية المعلقة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13601"/>
@@ -12321,7 +12321,7 @@ Full helper output is available in Logs.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21298"/>
         <source>Loading Btrfs snapshots in the background…</source>
-        <translation>Loading Btrfs snapshots in the background…</translation>
+        <translation>جارٍ تحميل لقطات Btrfs في الخلفية…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21375"/>
@@ -12364,7 +12364,7 @@ No snapshot was loaded and the target was not modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21458"/>
         <source>Loading Btrfs snapshots</source>
-        <translation>Loading Btrfs snapshots</translation>
+        <translation>جارٍ تحميل لقطات Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21496"/>
@@ -12374,7 +12374,7 @@ No snapshot was loaded and the target was not modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="21497"/>
         <source>Load Btrfs snapshots</source>
-        <translation>Load Btrfs snapshots</translation>
+        <translation>تحميل لقطات Btrfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="21573"/>
@@ -12422,12 +12422,12 @@ No snapshot or target file was modified.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="22404"/>
         <source>Inspect running-host Btrfs snapshot %1</source>
-        <translation>Inspect running-host Btrfs snapshot %1</translation>
+        <translation>فحص لقطة Btrfs %1 للمضيف الجاري</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22407"/>
         <source>Inspect Btrfs snapshot %1</source>
-        <translation>Inspect Btrfs snapshot %1</translation>
+        <translation>فحص لقطة Btrfs %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="22362"/>
@@ -12656,7 +12656,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="26954"/>
         <source>2. Choose destination on this host</source>
-        <translation>2. Choose destination on this host</translation>
+        <translation>2. اختر الوجهة على هذا المضيف</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="26955"/>
@@ -12720,7 +12720,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="26985"/>
         <source>Browse Target Folders…</source>
-        <translation>Browse Target Folders…</translation>
+        <translation>تصفح مجلدات الهدف…</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="27092"/>
@@ -12931,7 +12931,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="11010"/>
         <location filename="../src/MainWindow.cpp" line="39583"/>
-        <location filename="../src/MainWindow.cpp" line="41538"/>
+        <location filename="../src/MainWindow.cpp" line="41573"/>
         <source>Kernel repair</source>
         <translation>إصلاح العجلات</translation>
     </message>
@@ -12963,7 +12963,7 @@ The host reboots only after this separate confirmation.</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="27986"/>
         <source>The repair target identity is incomplete; no chroot shell command was sent.</source>
-        <translation>The repair target identity is incomplete; no chroot shell command was sent.</translation>
+        <translation>هوية هدف الإصلاح غير مكتملة؛ لم يُرسل أي أمر صدفة chroot.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28009"/>
@@ -13156,7 +13156,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="29347"/>
         <source>Cached: %1 result</source>
-        <translation>Cached: %1 result</translation>
+        <translation>مخزّن مؤقتًا: نتيجة %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="29351"/>
@@ -13319,7 +13319,7 @@ Sources:
     <message>
         <location filename="../src/MainWindow.cpp" line="30593"/>
         <location filename="../src/MainWindow.cpp" line="30799"/>
-        <location filename="../src/MainWindow.cpp" line="42548"/>
+        <location filename="../src/MainWindow.cpp" line="42583"/>
         <source>Select a repair target in Systems first.</source>
         <translation>اختيار هدف إصلاح في النظم أولا.</translation>
     </message>
@@ -13390,15 +13390,15 @@ Sources:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11015"/>
-        <location filename="../src/MainWindow.cpp" line="41406"/>
-        <location filename="../src/MainWindow.cpp" line="43485"/>
+        <location filename="../src/MainWindow.cpp" line="41441"/>
+        <location filename="../src/MainWindow.cpp" line="43520"/>
         <source>Input device repair</source>
         <translation>إصلاح أجهزة المدخلات</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11017"/>
-        <location filename="../src/MainWindow.cpp" line="41416"/>
-        <location filename="../src/MainWindow.cpp" line="43508"/>
+        <location filename="../src/MainWindow.cpp" line="41451"/>
+        <location filename="../src/MainWindow.cpp" line="43543"/>
         <source>Network / connectivity repair</source>
         <translation>الشبكة/التصليح</translation>
     </message>
@@ -14826,7 +14826,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="30771"/>
-        <location filename="../src/MainWindow.cpp" line="41622"/>
+        <location filename="../src/MainWindow.cpp" line="41657"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>ولا يزال التشخيص جاريا في هذا المجال؛ وهذا التصليح يفتح تلقائيا عندما يكتمل الركض.</translation>
     </message>
@@ -15347,7 +15347,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="31877"/>
         <location filename="../src/MainWindow.cpp" line="31892"/>
         <location filename="../src/MainWindow.cpp" line="31906"/>
-        <location filename="../src/MainWindow.cpp" line="39766"/>
+        <location filename="../src/MainWindow.cpp" line="39794"/>
         <source>unknown</source>
         <translation>مجهول</translation>
     </message>
@@ -15417,7 +15417,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32124"/>
-        <location filename="../src/MainWindow.cpp" line="43835"/>
+        <location filename="../src/MainWindow.cpp" line="43870"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>وقد عُدِّل نظام مختار بإجراء إصلاح. تجديد التشخيص قبل الإصلاح القادم</translation>
     </message>
@@ -15426,7 +15426,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="32511"/>
         <location filename="../src/MainWindow.cpp" line="32619"/>
         <location filename="../src/MainWindow.cpp" line="32655"/>
-        <location filename="../src/MainWindow.cpp" line="43836"/>
+        <location filename="../src/MainWindow.cpp" line="43871"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>وقد عُدِّل نظام مختار بإجراء إصلاح. Stale cached diagnostic sections: %1. وسيتم تجديدها تلقائيا قبل الإصلاح المقبل.</translation>
     </message>
@@ -15464,7 +15464,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="32844"/>
         <source>Regenerating running-host diagnostics</source>
-        <translation>Regenerating running-host diagnostics</translation>
+        <translation>جارٍ إعادة توليد تشخيصات المضيف الجاري</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32858"/>
@@ -15492,7 +15492,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="33345"/>
         <location filename="../src/MainWindow.cpp" line="34029"/>
         <source>Discarded %1 diagnostics because the active scope changed while the request was running.</source>
-        <translation>Discarded %1 diagnostics because the active scope changed while the request was running.</translation>
+        <translation>أُسقطت تشخيصات %1 لأن النطاق النشط تغيّر أثناء تشغيل الطلب.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32961"/>
@@ -15597,7 +15597,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
         <location filename="../src/MainWindow.cpp" line="11689"/>
         <location filename="../src/MainWindow.cpp" line="11709"/>
         <source>Kernel: %1</source>
-        <translation>Kernel: %1</translation>
+        <translation>النواة: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11692"/>
@@ -15723,7 +15723,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="13749"/>
         <source>Reorder firmware boot order to: %1</source>
-        <translation>Reorder firmware boot order to: %1</translation>
+        <translation>إعادة ترتيب ترتيب إقلاع البرمجيات الثابتة إلى: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13753"/>
@@ -15733,7 +15733,7 @@ The helper output carries HOME_ROLLBACK_CANCEL_RECOVERY and any CRITICAL lines v
     <message>
         <location filename="../src/MainWindow.cpp" line="13759"/>
         <source>Rename Boot%1 (%2) to &quot;%3&quot;</source>
-        <translation>Rename Boot%1 (%2) to &quot;%3&quot;</translation>
+        <translation>إعادة تسمية Boot%1 (%2) إلى &quot;%3&quot;</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13764"/>
@@ -15785,7 +15785,7 @@ Root: %3
     <message>
         <location filename="../src/MainWindow.cpp" line="13811"/>
         <source>reorder: %1</source>
-        <translation>reorder: %1</translation>
+        <translation>إعادة ترتيب: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13852"/>
@@ -15795,7 +15795,7 @@ Root: %3
     <message>
         <location filename="../src/MainWindow.cpp" line="13908"/>
         <source>rename Boot%1: %2</source>
-        <translation>rename Boot%1: %2</translation>
+        <translation>إعادة تسمية Boot%1: %2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="13938"/>
@@ -15852,7 +15852,7 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="14688"/>
         <source>Smart mode validates UID/GID mapping and falls back to the destination owner.</source>
-        <translation>Smart mode validates UID/GID mapping and falls back to the destination owner.</translation>
+        <translation>يتحقق الوضع الذكي من تعيين UID/GID ويعود إلى مالك الوجهة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14882"/>
@@ -15897,12 +15897,12 @@ Pending changes were kept so you can retry. Full helper output is available in L
     <message>
         <location filename="../src/MainWindow.cpp" line="15155"/>
         <source>Regenerate cached diagnostics after repairs or target changes.</source>
-        <translation>Regenerate cached diagnostics after repairs or target changes.</translation>
+        <translation>إعادة توليد التشخيصات المخزنة مؤقتًا بعد الإصلاحات أو تغييرات الهدف.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15415"/>
         <source>Re-probe the available repair capabilities.</source>
-        <translation>Re-probe the available repair capabilities.</translation>
+        <translation>إعادة فحص قدرات الإصلاح المتاحة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="8830"/>
@@ -15998,7 +15998,7 @@ Continue only if you intend to replace the staged rollback.</source>
         <location filename="../src/MainWindow.cpp" line="33553"/>
         <location filename="../src/MainWindow.cpp" line="33810"/>
         <source>No repair target selected</source>
-        <translation>No repair target selected</translation>
+        <translation>لم يُحدَّد هدف إصلاح</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="33560"/>
@@ -16253,7 +16253,9 @@ Continue only if you intend to replace the staged rollback.</source>
         <source>Reboot required — the running host will start home snapshot %1 as /home after the next reboot. The previous /home subvolume is kept as the home rollback undo point and the running session keeps serving the current /home until you reboot.
 
 Use Reboot Now to reboot immediately, or Later to keep working and reboot manually. Un-stage the home rollback any time from the Snapshots tab (Cancel).</source>
-        <translation type="unfinished"></translation>
+        <translation>إعادة التشغيل مطلوبة — سيبدأ المضيف الجاري لقطة home %1 كـ /home بعد إعادة التشغيل التالية. يُحفظ المجلد الفرعي /home السابق كنقطة تراجع للتراجع الرئيسي وتستمر الجلسة الجارية في خدمة /home الحالي حتى تُعيد التشغيل.
+
+استخدم «إعادة التشغيل الآن» لإعادة التشغيل فورًا، أو «لاحقًا» لمواصلة العمل وإعادة التشغيل يدويًا. ألغِ تجهيز تراجع /home في أي وقت من علامة تبويب Snapshots (إلغاء).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="24014"/>
@@ -16459,44 +16461,44 @@ The preserved pre-rollback root was restored as the default root and its boot st
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38709"/>
-        <location filename="../src/MainWindow.cpp" line="43539"/>
+        <location filename="../src/MainWindow.cpp" line="43574"/>
         <source>Restore detected graphical login manager</source>
         <translation>مُكتشفة مُدير لوحات بيانية</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38710"/>
         <source>Reinstall EFI bootloader</source>
-        <translation>Reinstall EFI bootloader</translation>
+        <translation>إعادة تثبيت مُحَمِّل الإقلاع EFI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38724"/>
-        <location filename="../src/MainWindow.cpp" line="42474"/>
+        <location filename="../src/MainWindow.cpp" line="42509"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
-        <translation>Reinstall Alpine GRUB EFI loader</translation>
+        <translation>إعادة تثبيت مُحَمِّل GRUB EFI في Alpine</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38726"/>
-        <location filename="../src/MainWindow.cpp" line="42477"/>
+        <location filename="../src/MainWindow.cpp" line="42512"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regenerine GRUB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38736"/>
-        <location filename="../src/MainWindow.cpp" line="42447"/>
+        <location filename="../src/MainWindow.cpp" line="42482"/>
         <source>Update GRUB2 configuration</source>
         <translation>تحديث إعدادات GRUB2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38738"/>
-        <location filename="../src/MainWindow.cpp" line="42450"/>
+        <location filename="../src/MainWindow.cpp" line="42485"/>
         <source>Reinstall GRUB2 bootloader</source>
-        <translation>Reinstall GRUB2 bootloader</translation>
+        <translation>إعادة تثبيت مُحَمِّل الإقلاع GRUB2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38745"/>
-        <location filename="../src/MainWindow.cpp" line="42521"/>
+        <location filename="../src/MainWindow.cpp" line="42556"/>
         <source>Rebuild initramfs (dracut)</source>
-        <translation>Rebuild initramfs (dracut)</translation>
+        <translation>إعادة بناء initramfs (dracut)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38788"/>
@@ -16535,7 +16537,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38869"/>
-        <location filename="../src/MainWindow.cpp" line="43582"/>
+        <location filename="../src/MainWindow.cpp" line="43617"/>
         <source>No Full Repair stages are selected.</source>
         <translation>ولا يتم اختيار أي مراحل إصلاح كاملة.</translation>
     </message>
@@ -16547,7 +16549,7 @@ The preserved pre-rollback root was restored as the default root and its boot st
     <message>
         <location filename="../src/MainWindow.cpp" line="38905"/>
         <source>Enabled in Settings</source>
-        <translation>Enabled in Settings</translation>
+        <translation>مُفعَّل في الإعدادات</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38906"/>
@@ -16682,94 +16684,94 @@ The preserved pre-rollback root was restored as the default root and its boot st
         <translation>تشخيص النواة المخزَّن مؤقتًا يسبق أدلة مدير النواة؛ أعد تشغيل تشخيص النواة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39691"/>
+        <location filename="../src/MainWindow.cpp" line="39719"/>
         <source>The kernel diagnostic did not resolve a boot entry for this kernel; re-run the kernel diagnostic.</source>
         <translation>لم يحسم تشخيص النواة إدخال إقلاع لهذه النواة؛ أعد تشغيل تشخيص النواة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39701"/>
+        <location filename="../src/MainWindow.cpp" line="39729"/>
         <source>This kernel has no resolved boot menu entry, so the next-boot switch cannot target it.</source>
         <translation>لا تملك هذه النواة إدخالًا محسومًا في قائمة الإقلاع، لذا لا يمكن لتحويل الإقلاع التالي استهدافها.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39706"/>
+        <location filename="../src/MainWindow.cpp" line="39734"/>
         <source>The boot loader&apos;s default is not the saved-entry mode, so the next-boot switch cannot take effect.</source>
         <translation>افتراضي مُحَمِّل الإقلاع ليس وضع الإدخال المحفوظ، لذا لا يمكن لتحويل الإقلاع التالي أن يسري.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39711"/>
+        <location filename="../src/MainWindow.cpp" line="39739"/>
         <source>This scope has no GRUB environment block, so the next-boot switch cannot be written.</source>
         <translation>لا يملك هذا النطاق كتلة بيئة GRUB، لذا لا يمكن كتابة تحويل الإقلاع التالي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39716"/>
+        <location filename="../src/MainWindow.cpp" line="39744"/>
         <source>This scope&apos;s GRUB environment block is not a valid block, so the next-boot switch cannot be written.</source>
         <translation>كتلة بيئة GRUB لهذا النطاق ليست كتلة صالحة، لذا لا يمكن كتابة تحويل الإقلاع التالي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39721"/>
+        <location filename="../src/MainWindow.cpp" line="39749"/>
         <source>This scope lacks the GRUB environment editor, so the next-boot switch cannot be written.</source>
         <translation>يفتقر هذا النطاق إلى محرر بيئة GRUB، لذا لا يمكن كتابة تحويل الإقلاع التالي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39725"/>
+        <location filename="../src/MainWindow.cpp" line="39753"/>
         <source>The next-boot switch is unavailable for this kernel (%1).</source>
         <translation>تحويل الإقلاع التالي غير متاح لهذه النواة (%1).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39734"/>
+        <location filename="../src/MainWindow.cpp" line="39762"/>
         <source>built</source>
         <translation>مبني</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39737"/>
+        <location filename="../src/MainWindow.cpp" line="39765"/>
         <source>not built</source>
         <translation>غير مبني</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39740"/>
+        <location filename="../src/MainWindow.cpp" line="39768"/>
         <source>in kernel</source>
         <translation>مدمج في النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39743"/>
+        <location filename="../src/MainWindow.cpp" line="39771"/>
         <source>failed (state blocker)</source>
         <translation>فشل (حاجب الحالة)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39748"/>
+        <location filename="../src/MainWindow.cpp" line="39776"/>
         <source>failed (incompatible; ceiling %1)</source>
         <translation>فشل (غير متوافق؛ السقف %1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39751"/>
+        <location filename="../src/MainWindow.cpp" line="39779"/>
         <source>failed (incompatible)</source>
         <translation>فشل (غير متوافق)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39754"/>
+        <location filename="../src/MainWindow.cpp" line="39782"/>
         <source>not installable</source>
         <translation>غير قابل للتثبيت</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39757"/>
+        <location filename="../src/MainWindow.cpp" line="39785"/>
         <source>not available</source>
         <translation>غير متاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39760"/>
+        <location filename="../src/MainWindow.cpp" line="39788"/>
         <source>would build</source>
         <translation>سيبني</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="39763"/>
+        <location filename="../src/MainWindow.cpp" line="39791"/>
         <source>would fail</source>
         <translation>سيفشل</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40047"/>
-        <location filename="../src/MainWindow.cpp" line="40053"/>
-        <location filename="../src/MainWindow.cpp" line="40988"/>
+        <location filename="../src/MainWindow.cpp" line="40075"/>
+        <location filename="../src/MainWindow.cpp" line="40081"/>
+        <location filename="../src/MainWindow.cpp" line="41023"/>
         <source>Kernel manager</source>
         <translation>مدير النواة</translation>
     </message>
@@ -16796,231 +16798,230 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
 تثبيت سلسلة ترقية النواة يثبّت سلسلة الحزم الفوقية حتى لا تتمكن ترقية التوزيعة التالية من سحب نواة معطِّلة. يعمل كل إجراء عبر المساعد المحمي مع تأكيد.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40073"/>
+        <location filename="../src/MainWindow.cpp" line="40101"/>
         <source>Kernel manager status</source>
         <translation>حالة مدير النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40078"/>
+        <location filename="../src/MainWindow.cpp" line="40106"/>
         <source>Kernel manager table</source>
         <translation>جدول مدير النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40084"/>
-        <location filename="../src/MainWindow.cpp" line="40130"/>
-        <location filename="../src/MainWindow.cpp" line="40697"/>
+        <location filename="../src/MainWindow.cpp" line="40112"/>
+        <location filename="../src/MainWindow.cpp" line="40158"/>
+        <location filename="../src/MainWindow.cpp" line="40731"/>
         <source>Kernel</source>
         <translation>النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40084"/>
-        <location filename="../src/MainWindow.cpp" line="40697"/>
+        <location filename="../src/MainWindow.cpp" line="40112"/>
+        <location filename="../src/MainWindow.cpp" line="40731"/>
         <source>State</source>
         <translation>الحالة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40084"/>
-        <location filename="../src/MainWindow.cpp" line="40697"/>
+        <location filename="../src/MainWindow.cpp" line="40112"/>
+        <location filename="../src/MainWindow.cpp" line="40731"/>
         <source>Hold</source>
         <translation>التثبيت</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40220"/>
+        <location filename="../src/MainWindow.cpp" line="40248"/>
         <source>Hold the kernel upgrade chain</source>
         <translation>تثبيت سلسلة ترقية النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40221"/>
+        <location filename="../src/MainWindow.cpp" line="40249"/>
         <source>Release the kernel holds</source>
         <translation>تحرير تثبيتات النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40224"/>
+        <location filename="../src/MainWindow.cpp" line="40252"/>
         <source>Remove orphaned build support</source>
         <translation>إزالة دعم البناء اليتيم</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40174"/>
-        <location filename="../src/MainWindow.cpp" line="40225"/>
+        <location filename="../src/MainWindow.cpp" line="40202"/>
+        <location filename="../src/MainWindow.cpp" line="40253"/>
         <source>Install older kernel</source>
         <translation>تثبيت نواة أقدم</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40226"/>
+        <location filename="../src/MainWindow.cpp" line="40254"/>
         <source>Boot into it next reboot</source>
         <translation>الإقلاع منه عند إعادة التشغيل التالية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40180"/>
-        <location filename="../src/MainWindow.cpp" line="40227"/>
+        <location filename="../src/MainWindow.cpp" line="40208"/>
+        <location filename="../src/MainWindow.cpp" line="40255"/>
         <source>Hold kernel</source>
         <translation>تثبيت النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40183"/>
-        <location filename="../src/MainWindow.cpp" line="40228"/>
+        <location filename="../src/MainWindow.cpp" line="40211"/>
+        <location filename="../src/MainWindow.cpp" line="40256"/>
         <source>Release kernel hold</source>
         <translation>تحرير تثبيت النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40186"/>
-        <location filename="../src/MainWindow.cpp" line="40229"/>
+        <location filename="../src/MainWindow.cpp" line="40214"/>
+        <location filename="../src/MainWindow.cpp" line="40257"/>
         <source>Remove kernel</source>
         <translation>إزالة النواة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40198"/>
-        <location filename="../src/MainWindow.cpp" line="40230"/>
-        <location filename="../src/MainWindow.cpp" line="41045"/>
+        <location filename="../src/MainWindow.cpp" line="40226"/>
+        <location filename="../src/MainWindow.cpp" line="40258"/>
+        <location filename="../src/MainWindow.cpp" line="41080"/>
         <source>Load additional kernels</source>
         <translation>تحميل نوى إضافية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40330"/>
+        <location filename="../src/MainWindow.cpp" line="40358"/>
         <source>Scope: running host</source>
         <translation>النطاق: المضيف قيد التشغيل</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40331"/>
+        <location filename="../src/MainWindow.cpp" line="40359"/>
         <source>none selected</source>
         <translation>لم يُختر شيء</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40587"/>
+        <location filename="../src/MainWindow.cpp" line="40615"/>
         <source>running</source>
         <translation>قيد التشغيل</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40590"/>
+        <location filename="../src/MainWindow.cpp" line="40618"/>
         <source>newest</source>
         <translation>الأحدث</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40598"/>
+        <location filename="../src/MainWindow.cpp" line="40626"/>
         <source>%1 MiB</source>
         <translation>%1 MiB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40599"/>
+        <location filename="../src/MainWindow.cpp" line="40627"/>
         <source>%1 KiB</source>
         <translation>%1 KiB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40603"/>
+        <location filename="../src/MainWindow.cpp" line="40631"/>
         <source>removable</source>
         <translation>قابل للإزالة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40606"/>
+        <location filename="../src/MainWindow.cpp" line="40634"/>
         <source>stale</source>
         <translation>قديمة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40609"/>
+        <location filename="../src/MainWindow.cpp" line="40637"/>
         <source>broken</source>
         <translation>معطوبة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40612"/>
+        <location filename="../src/MainWindow.cpp" line="40640"/>
         <source>incomplete</source>
         <translation>غير مكتملة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40615"/>
+        <location filename="../src/MainWindow.cpp" line="40643"/>
         <source>orphaned residue</source>
         <translation>بقايا يتيمة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40618"/>
+        <location filename="../src/MainWindow.cpp" line="40646"/>
         <source>missing headers</source>
         <translation>رؤوس مفقودة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40652"/>
+        <location filename="../src/MainWindow.cpp" line="40683"/>
         <source>unsupported (%1)</source>
         <translation>غير مدعوم (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40654"/>
-        <location filename="../src/MainWindow.cpp" line="40668"/>
+        <location filename="../src/MainWindow.cpp" line="40685"/>
+        <location filename="../src/MainWindow.cpp" line="40702"/>
         <source>not held</source>
         <translation>غير مثبَّت</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40665"/>
-        <location filename="../src/MainWindow.cpp" line="40666"/>
+        <location filename="../src/MainWindow.cpp" line="40699"/>
         <source>held (%1)</source>
         <translation>مثبَّت (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40683"/>
+        <location filename="../src/MainWindow.cpp" line="40717"/>
         <source>not installed</source>
         <translation>غير مثبَّتة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40684"/>
+        <location filename="../src/MainWindow.cpp" line="40718"/>
         <source>not held (not installed)</source>
         <translation>غير مثبَّت (غير مثبَّتة)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40745"/>
+        <location filename="../src/MainWindow.cpp" line="40779"/>
         <source>repository-latest %1</source>
         <translation>أحدث نواة في المستودع %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40749"/>
+        <location filename="../src/MainWindow.cpp" line="40783"/>
         <source>repository-latest %1 · not installed</source>
         <translation>أحدث نواة في المستودع %1 · غير مثبَّتة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40750"/>
+        <location filename="../src/MainWindow.cpp" line="40784"/>
         <source>%1 · %2 · %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40885"/>
-        <location filename="../src/MainWindow.cpp" line="40936"/>
+        <location filename="../src/MainWindow.cpp" line="40919"/>
+        <location filename="../src/MainWindow.cpp" line="40970"/>
         <source>This scope&apos;s package backend has no kernel hold mechanism.</source>
         <translation>خلفية الحزم لهذا النطاق ليس لديها آلية لتثبيت النواة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40886"/>
-        <location filename="../src/MainWindow.cpp" line="40937"/>
+        <location filename="../src/MainWindow.cpp" line="40920"/>
+        <location filename="../src/MainWindow.cpp" line="40971"/>
         <source>Kernel holds are not supported on this scope: %1</source>
         <translation>تثبيتات النواة غير مدعومة في هذا النطاق: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40888"/>
+        <location filename="../src/MainWindow.cpp" line="40922"/>
         <source>No kernel metapackage chain was found on this scope.</source>
         <translation>لم يتم العثور على سلسلة حزم فوقية للنواة في هذا النطاق.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40889"/>
+        <location filename="../src/MainWindow.cpp" line="40923"/>
         <source>The kernel metapackage chain is already fully held.</source>
         <translation>سلسلة الحزم الفوقية للنواة مثبَّتة بالكامل بالفعل.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40891"/>
+        <location filename="../src/MainWindow.cpp" line="40925"/>
         <source>No kernel holds exist.</source>
         <translation>لا توجد تثبيتات للنواة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40893"/>
+        <location filename="../src/MainWindow.cpp" line="40927"/>
         <source>No orphaned headers are installed.</source>
         <translation>لا توجد رؤوس يتيمة مثبَّتة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40895"/>
+        <location filename="../src/MainWindow.cpp" line="40929"/>
         <source>No orphaned kernel components are installed.</source>
         <translation>لا توجد مكونات نواة يتيمة مثبَّتة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40897"/>
+        <location filename="../src/MainWindow.cpp" line="40931"/>
         <source>No orphaned kernel build support is installed.</source>
         <translation>لا يوجد دعم بناء نواة يتيم مثبَّت.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40899"/>
+        <location filename="../src/MainWindow.cpp" line="40933"/>
         <source>No additional kernel candidates were found in this scope&apos;s repositories.</source>
         <translation>لم يتم العثور على مرشّحي نوى إضافية في مستودعات هذا النطاق.</translation>
     </message>
@@ -17033,10 +17034,10 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
         <translation type="vanished">اختر نواة أقدم مثبَّتة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40903"/>
-        <location filename="../src/MainWindow.cpp" line="40904"/>
-        <location filename="../src/MainWindow.cpp" line="40905"/>
-        <location filename="../src/MainWindow.cpp" line="40906"/>
+        <location filename="../src/MainWindow.cpp" line="40937"/>
+        <location filename="../src/MainWindow.cpp" line="40938"/>
+        <location filename="../src/MainWindow.cpp" line="40939"/>
+        <location filename="../src/MainWindow.cpp" line="40940"/>
         <source>Select an installed kernel.</source>
         <translation>اختر نواة مثبَّتة.</translation>
     </message>
@@ -17049,92 +17050,91 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
         <translation type="vanished">«الإقلاع منه» ينطبق على نواة أقدم مثبَّتة بينما تحجب وحدة بناء غير متوافقة نواة أحدث.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40938"/>
+        <location filename="../src/MainWindow.cpp" line="40972"/>
         <source>This kernel&apos;s packages are already held.</source>
         <translation>حزم هذه النواة مثبَّتة بالفعل.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40940"/>
+        <location filename="../src/MainWindow.cpp" line="40974"/>
         <source>This kernel has no held packages.</source>
         <translation>لا توجد حزم مثبَّتة لهذه النواة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40945"/>
         <source>This kernel&apos;s packages are held; release the hold first (a hold is never lifted automatically).</source>
-        <translation>حزم هذه النواة مثبَّتة؛ حرّر التثبيت أولاً (لا يُرفع التثبيت تلقائيًا أبدًا).</translation>
+        <translation type="vanished">حزم هذه النواة مثبَّتة؛ حرّر التثبيت أولاً (لا يُرفع التثبيت تلقائيًا أبدًا).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40948"/>
+        <location filename="../src/MainWindow.cpp" line="40983"/>
         <source>This kernel is not a removal candidate (it is protected as running/newest, or healthy).</source>
         <translation>هذه النواة ليست مرشحة للإزالة (إنها محمية كقيد التشغيل/الأحدث، أو سليمة).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40965"/>
+        <location filename="../src/MainWindow.cpp" line="41000"/>
         <source>Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>رُفض إجراء مدير النواة: شغّل أولاً التشخيص %1 (لا توجد أدلة نواة مخزّنة مؤقتًا).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40967"/>
+        <location filename="../src/MainWindow.cpp" line="41002"/>
         <source>Kernel manager unavailable</source>
         <translation>مدير النواة غير متاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40968"/>
+        <location filename="../src/MainWindow.cpp" line="41003"/>
         <source>Run the %1 diagnostic before using the Kernel manager.</source>
         <translation>شغّل التشخيص %1 قبل استخدام مدير النواة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41054"/>
+        <location filename="../src/MainWindow.cpp" line="41089"/>
         <source>The additional kernel families this scope&apos;s repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.</source>
         <translation>عائلات النواة الإضافية التي تثبت مستودعات هذا النطاق إمكانية تثبيتها، بالإضافة إلى حالة mainline الصادقة. تثبيت عائلة يحمّل زوج الحزم الخاص بها بالضبط عبر خلفية الحزم المحروسة ويعرض تبديل الإقلاع التالي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41063"/>
+        <location filename="../src/MainWindow.cpp" line="41098"/>
         <source>Family</source>
         <translation>العائلة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41063"/>
+        <location filename="../src/MainWindow.cpp" line="41098"/>
         <source>Version</source>
         <translation>الإصدار</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41090"/>
+        <location filename="../src/MainWindow.cpp" line="41125"/>
         <source>installable</source>
         <translation>قابل للتثبيت</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41093"/>
+        <location filename="../src/MainWindow.cpp" line="41128"/>
         <source>not installable — %1</source>
         <translation>غير قابل للتثبيت — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41097"/>
+        <location filename="../src/MainWindow.cpp" line="41132"/>
         <source>unproven — %1</source>
         <translation>غير مُثبَت — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41101"/>
+        <location filename="../src/MainWindow.cpp" line="41136"/>
         <source>foreign source — %1</source>
         <translation>مصدر أجنبي — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41105"/>
+        <location filename="../src/MainWindow.cpp" line="41140"/>
         <source>unproven</source>
         <translation>غير مُثبَت</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41123"/>
+        <location filename="../src/MainWindow.cpp" line="41158"/>
         <source>mainline</source>
         <translation>mainline</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41191"/>
+        <location filename="../src/MainWindow.cpp" line="41226"/>
         <source>Install selected family</source>
         <translation>تثبيت العائلة المحددة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41192"/>
+        <location filename="../src/MainWindow.cpp" line="41227"/>
         <source>Close</source>
         <translation>إغلاق</translation>
     </message>
@@ -17143,82 +17143,82 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
         <translation type="vanished">اختر عائلة نواة إضافية قابلة للتثبيت (يمر صف mainline عبر الإثبات المعزول لإصلاح النواة).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41240"/>
+        <location filename="../src/MainWindow.cpp" line="41275"/>
         <source>Select a tool to review its workflow.</source>
         <translation>اختيار أداة لاستعراض سير عملها.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41288"/>
+        <location filename="../src/MainWindow.cpp" line="41323"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>افحص نقاط تركيب المضيف الحالي أو نظام الإصلاح المحدد وبيانات نظام الملفات وملفات الإقلاع واتساق الـ mapper وجاهزية التبعيات قبل أي إجراء إصلاح. هذا فحص تمهيدي أمان مستقل وليس مرحلة اختيارية من الإصلاح الكامل.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41291"/>
+        <location filename="../src/MainWindow.cpp" line="41326"/>
         <source>Validate</source>
         <translation>القيمة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41293"/>
+        <location filename="../src/MainWindow.cpp" line="41328"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>إصلاح كامل: السلامة التلقائية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41296"/>
+        <location filename="../src/MainWindow.cpp" line="41331"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>تم تعطيل كامل تركيبة رزمة من طراز dpkg في نظام الإصلاح الجاري أو المختار. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package formation, but it can also be run independently here.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41298"/>
+        <location filename="../src/MainWindow.cpp" line="41333"/>
         <source>Complete Configuration</source>
         <translation>تشكيلة كاملة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41300"/>
-        <location filename="../src/MainWindow.cpp" line="41311"/>
-        <location filename="../src/MainWindow.cpp" line="41322"/>
-        <location filename="../src/MainWindow.cpp" line="41350"/>
-        <location filename="../src/MainWindow.cpp" line="41361"/>
-        <location filename="../src/MainWindow.cpp" line="41394"/>
-        <location filename="../src/MainWindow.cpp" line="41437"/>
-        <location filename="../src/MainWindow.cpp" line="41464"/>
-        <location filename="../src/MainWindow.cpp" line="41479"/>
-        <location filename="../src/MainWindow.cpp" line="41486"/>
-        <location filename="../src/MainWindow.cpp" line="41497"/>
+        <location filename="../src/MainWindow.cpp" line="41335"/>
+        <location filename="../src/MainWindow.cpp" line="41346"/>
+        <location filename="../src/MainWindow.cpp" line="41357"/>
+        <location filename="../src/MainWindow.cpp" line="41385"/>
+        <location filename="../src/MainWindow.cpp" line="41396"/>
+        <location filename="../src/MainWindow.cpp" line="41429"/>
+        <location filename="../src/MainWindow.cpp" line="41472"/>
+        <location filename="../src/MainWindow.cpp" line="41499"/>
+        <location filename="../src/MainWindow.cpp" line="41514"/>
+        <location filename="../src/MainWindow.cpp" line="41521"/>
+        <location filename="../src/MainWindow.cpp" line="41532"/>
         <source>Full Repair plan: %1</source>
         <translation>خطة إصلاح كاملة: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41303"/>
+        <location filename="../src/MainWindow.cpp" line="41338"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>أصلح تبعيات الحزم في المضيف الحالي أو نظام الإصلاح المحدد بعد الفحص التمهيدي الإلزامي للأمان. يستخدم Debian/Ubuntu نظام APT؛ ويستخدم Arch معاملة pacman كاملة واحدة بفحص تمهيدي معزول؛ ويستخدم Alpine أمر apk fix مع محاكاة أولًا. يقابل هذا مباشرة الإعدادات ← إصلاح تبعيات الحزم المعطوبة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41306"/>
+        <location filename="../src/MainWindow.cpp" line="41341"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM res missing or corrupt package files via one simulated dnf reinstall transaction.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41309"/>
+        <location filename="../src/MainWindow.cpp" line="41344"/>
         <source>Repair Dependencies</source>
         <translation>مستويات الإصلاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41314"/>
+        <location filename="../src/MainWindow.cpp" line="41349"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. وترفض شركة آرتش وألبين عمداً إجراء معاملة جزئية على أساس البيانات الوصفية فقط؛ وتصلح ترقيتهما المحروسة الرقم القياسي للطرد نفسه. هذه الخرائط تتجه مباشرةً إلى (سيتينغز غ.ل-3X)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41317"/>
+        <location filename="../src/MainWindow.cpp" line="41352"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>تستخدم Fedora الأمر dnf makecache كمرحلة بيانات وصفية مستقلة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41320"/>
+        <location filename="../src/MainWindow.cpp" line="41355"/>
         <source>Refresh Metadata</source>
         <translation>تجديد البيانات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41348"/>
+        <location filename="../src/MainWindow.cpp" line="41383"/>
         <source>Simulate and Upgrade</source>
         <translation>التبسيط والارتقاء</translation>
     </message>
@@ -17228,94 +17228,94 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
         <translation>إعادة بناء DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41392"/>
+        <location filename="../src/MainWindow.cpp" line="41427"/>
         <source>Restore Graphical Login</source>
-        <translation>Restore Graphical Login</translation>
+        <translation>استعادة تسجيل الدخول الرسومي</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41429"/>
+        <location filename="../src/MainWindow.cpp" line="41464"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
-        <translation>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</translation>
+        <translation>أعد بناء صور initramfs للمضيف الجاري أو نظام الإصلاح المحدد فقط بعد نجاح فحوصات اتساق mapper وcrypttab. يستخدم المساعد update-initramfs على Debian/Ubuntu، ومحاولات mkinitcpio الخاصة بالمعاملة على Arch، ومحاولات mkinitfs على Alpine.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41435"/>
+        <location filename="../src/MainWindow.cpp" line="41470"/>
         <source>Rebuild Initramfs</source>
-        <translation>Rebuild Initramfs</translation>
+        <translation>إعادة بناء Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41462"/>
+        <location filename="../src/MainWindow.cpp" line="41497"/>
         <source>Repair EFI / UKI</source>
-        <translation>Repair EFI / UKI</translation>
+        <translation>إصلاح EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41467"/>
+        <location filename="../src/MainWindow.cpp" line="41502"/>
         <source>GRUB2 configuration</source>
         <translation>GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41471"/>
+        <location filename="../src/MainWindow.cpp" line="41506"/>
         <source>Regenerate GRUB2</source>
-        <translation>Regenerate GRUB2</translation>
+        <translation>إعادة توليد GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41474"/>
+        <location filename="../src/MainWindow.cpp" line="41509"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>أعد توليد قائمة/إعدادات GRUB للمضيف الحالي أو نظام الإصلاح المحدد بعد الفحص التمهيدي الإلزامي للأمان. يستخدم Debian/Ubuntu أمر update-grub؛ ويستخدم Arch وAlpine أمر grub-mkconfig مع إخراج تجريبي معزول وحارس يحافظ على المدخلات وتراجع عند احتمال فقدان مدخل قائمة سابق. لا يعيد هذا تثبيت ملفات محمّل EFI؛ استخدم محمّل EFI / UKI عندما يحتاج محمّل البرامج الثابتة نفسه إلى إصلاح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41476"/>
+        <location filename="../src/MainWindow.cpp" line="41511"/>
         <source>Regenerate GRUB</source>
-        <translation>Regenerate GRUB</translation>
+        <translation>إعادة توليد GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41482"/>
+        <location filename="../src/MainWindow.cpp" line="41517"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>اعادة تشغيل المضيف الجاهز أو مجموعة مختارة من نظام التصليح The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifactback; existing boot entries are never dropped. This regenerates the composition only and does not reinstall bootloader files.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41484"/>
+        <location filename="../src/MainWindow.cpp" line="41519"/>
         <source>Regenerate extlinux</source>
-        <translation>Regenerate extlinux</translation>
+        <translation>إعادة توليد extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41495"/>
+        <location filename="../src/MainWindow.cpp" line="41530"/>
         <source>Check File Systems</source>
         <translation>نظام الملفات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41510"/>
+        <location filename="../src/MainWindow.cpp" line="41545"/>
         <source>Reconcile Boot Stack</source>
-        <translation>Reconcile Boot Stack</translation>
+        <translation>مطابقة حزمة الإقلاع</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41512"/>
-        <location filename="../src/MainWindow.cpp" line="41520"/>
+        <location filename="../src/MainWindow.cpp" line="41547"/>
+        <location filename="../src/MainWindow.cpp" line="41555"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>خطة الإصلاح الكاملة: أداة الاسترداد الدليلي</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41543"/>
+        <location filename="../src/MainWindow.cpp" line="41578"/>
         <source>Repair kernels</source>
         <translation>أجهزة إصلاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41547"/>
+        <location filename="../src/MainWindow.cpp" line="41582"/>
         <source>Unknown repair tool</source>
         <translation>أداة إصلاح غير معروفة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41548"/>
+        <location filename="../src/MainWindow.cpp" line="41583"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>ولم يسجل أي تدفق للعمل الإصلاحي لهذا البند.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28339"/>
-        <location filename="../src/MainWindow.cpp" line="41549"/>
+        <location filename="../src/MainWindow.cpp" line="41584"/>
         <source>Unavailable</source>
         <translation>غير متاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40054"/>
+        <location filename="../src/MainWindow.cpp" line="40082"/>
         <source>Manage the scope&apos;s kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).
 
 Actions:
@@ -17338,215 +17338,225 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
 تثبيت سلسلة ترقية النواة يثبّت سلسلة الحزم الفوقية حتى لا تتمكن ترقية التوزيعة التالية من سحب نواة معطِّلة. يعمل كل إجراء عبر المساعد المحمي مع تأكيد.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40178"/>
+        <location filename="../src/MainWindow.cpp" line="40206"/>
         <source>Switch the next-boot default to this installed kernel.</source>
         <translation>تحويل افتراضي الإقلاع التالي إلى هذه النواة المثبَّتة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40720"/>
+        <location filename="../src/MainWindow.cpp" line="40700"/>
+        <source>held kernel %1</source>
+        <translation>نواة مثبَّتة %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="40754"/>
         <source>The kernel the boot loader boots from next: the explicit saved selection, or the last successfully booted kernel when no selection is set.</source>
-        <translation type="unfinished"></translation>
+        <translation>النواة التي سيقلع منها مُحَمِّل الإقلاع بعد ذلك: الاختيار المحفوظ الصريح، أو آخر نواة أُقلعت بنجاح عندما لا يكون هناك اختيار محدد.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40734"/>
+        <location filename="../src/MainWindow.cpp" line="40768"/>
         <source>Yes</source>
-        <translation type="unfinished"></translation>
+        <translation>نعم</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40736"/>
+        <location filename="../src/MainWindow.cpp" line="40770"/>
         <source>The next boot will use this kernel: the BLS default entry names it.</source>
-        <translation type="unfinished"></translation>
+        <translation>سوف يستخدم الإقلاع التالي هذه النواة: الإدخال الافتراضي لـ BLS يسمّيها.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40737"/>
+        <location filename="../src/MainWindow.cpp" line="40771"/>
         <source>The next boot will use this kernel: the grubenv saved_entry names it.</source>
-        <translation type="unfinished"></translation>
+        <translation>سوف يستخدم الإقلاع التالي هذه النواة: saved_entry في grubenv يسمّيها.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40739"/>
+        <location filename="../src/MainWindow.cpp" line="40773"/>
         <source>Yes (current)</source>
-        <translation type="unfinished"></translation>
+        <translation>نعم (الحالي)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40741"/>
+        <location filename="../src/MainWindow.cpp" line="40775"/>
         <source>No explicit next-boot selection is set; the boot history names this kernel as the last successful boot.</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد اختيار صريح للإقلاع التالي؛ يسمّي سجل الإقلاع هذه النواة كآخر إقلاع ناجح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40742"/>
+        <location filename="../src/MainWindow.cpp" line="40776"/>
         <source>No explicit next-boot selection is set; the last successful boot used this kernel (the running kernel).</source>
-        <translation type="unfinished"></translation>
+        <translation>لا يوجد اختيار صريح للإقلاع التالي؛ استخدم آخر إقلاع ناجح هذه النواة (النواة الجارية).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41206"/>
+        <location filename="../src/MainWindow.cpp" line="40980"/>
+        <source>held kernel %1 — removal is refused; use the release action to lift the hold</source>
+        <translation>نواة مثبَّتة %1 — الإزالة مرفوضة؛ استخدم إجراء التحرير لرفع التثبيت.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41241"/>
         <source>Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically).</source>
         <translation>اختر عائلة نواة إضافية قابلة للتثبيت (صف mainline معلوماتي — بنيات mainline هي تنزيلات خارجية لا يجلبها هذه الأداة تلقائيًا أبدًا).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41356"/>
+        <location filename="../src/MainWindow.cpp" line="41391"/>
         <source>A rebuild that still leaves broken or mismatched records offers guarded remedies: remove the stale broken records whose source directories are gone, or force-reinstall the mismatched modules and regenerate the initramfs.</source>
         <translation>تقدم إعادة البناء التي ما تزال تترك سجلات معطوبة أو غير متطابقة علاجات محمية: أزل السجلات القديمة المعطوبة التي اختفت أدلة مصادرها، أو أعد تثبيت الوحدات غير المتطابقة بالقوة وأعد توليد initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41368"/>
+        <location filename="../src/MainWindow.cpp" line="41403"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>اعقد جلسة تفاعلية قائمة على الأدلة لإصلاح تسجيل الدخول الرسومي: استعد مدير تسجيل الدخول الافتراضي (مستمدًا من أدلة الحزم المثبتة، وليس خريطة مضمّنة أبدًا) أو انتقل إلى مدير آخر خلف تأكيد يسمّي الانتقال، مع إعادة التحقق من كل خطوة هنا. مطالبة فتح القرص المتوقعة يُصلَح توجيه وحدة التحكم الخاص بها لتبقى مرئية؛ ولا يبدأ المساعد جلسة رسومية بنفسه أبدًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41389"/>
+        <location filename="../src/MainWindow.cpp" line="41424"/>
         <source>The runlevel link is restored.</source>
         <translation>تم استعادة الرابط ذو المستوى المتوسط</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41503"/>
+        <location filename="../src/MainWindow.cpp" line="41538"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>طابِق الجذر مع عناصر الإقلاع الخاصة به بعد تحديث جزئي أو استعادة لقطة: تحقَّق من mapper/crypttab، وأعد بناء صور initramfs للأنوية المثبتة، وأصلح مسار مُحمِّل الإقلاع وأعد توليد تكوينه، مع إعادة التحقق من كل خطوة هنا؛ ويُعاد استخدام إصلاح EFI / UKI الذي جرى بالفعل في هذه الجلسة. لا تُحذف الأنوية أو إدخالات الإقلاع غير ذات الصلة أبدًا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41531"/>
+        <location filename="../src/MainWindow.cpp" line="41566"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>أكمل إصلاح المجلدات الرئيسية المفقودة والأدلة الجنائية على الشاشة: كل حساب مجلدُه الرئيسي مفقود يُعاد إنشاؤه من قالب الهيكل العظمي بالملكية الصحيحة، أو يُستعاد من نسخة احتياطية مُثبتة (لقطة /home أو نقطة التراجع) إن وُجدت. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير؛ وتراجع Boot Bitch المُثبت كسبب يوجّه إلى تراجع /home بدلًا من إعادة إنشاء عمياء.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41551"/>
+        <location filename="../src/MainWindow.cpp" line="41586"/>
         <source>Full Repair plan: unavailable</source>
         <translation>خطة إصلاح كاملة: غير متاحة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41575"/>
+        <location filename="../src/MainWindow.cpp" line="41610"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader reconstruction and GRUB regeneration are abandoned).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42380"/>
+        <location filename="../src/MainWindow.cpp" line="42415"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>هذه المرحلة متوقفة عن التقصير: اختيارها هنا لإدراجها في الإصلاح الكامل.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42457"/>
+        <location filename="../src/MainWindow.cpp" line="42492"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>إصلاح المعالينات المكسورة (جميع مديري الطرود المكتشفين)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42460"/>
+        <location filename="../src/MainWindow.cpp" line="42495"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>حزم رُكبت (جميع مديري الطرود المكتشفين)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42467"/>
+        <location filename="../src/MainWindow.cpp" line="42502"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>حزمة ألبان إصلاحية (تصليح طرازapk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42470"/>
+        <location filename="../src/MainWindow.cpp" line="42505"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>حزمة ألبين من الدرجة الأعلى (تحسينات من طرازapk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42486"/>
+        <location filename="../src/MainWindow.cpp" line="42521"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>حزمة معالين من محفوظات الإصلاح (صفقة كاملة من طراز pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42489"/>
+        <location filename="../src/MainWindow.cpp" line="42524"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>تحسين مجموعات المحفوظات (صفقة كاملة من طراز pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42497"/>
+        <location filename="../src/MainWindow.cpp" line="42532"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>حزمة فيدورا (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42500"/>
+        <location filename="../src/MainWindow.cpp" line="42535"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>تحديث بيانات الحزم الوصفية (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42503"/>
+        <location filename="../src/MainWindow.cpp" line="42538"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>ترقية حزم Fedora (dnf upgrade)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42508"/>
+        <location filename="../src/MainWindow.cpp" line="42543"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
-        <translation>Restore detected graphical login manager (OpenRC runlevel)</translation>
+        <translation>استعادة مدير تسجيل الدخول الرسومي المكتشف (مستوى تشغيل OpenRC)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42516"/>
+        <location filename="../src/MainWindow.cpp" line="42551"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>استعادة مدير تسجيل الدخول الرسومي المكتشف (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42525"/>
+        <location filename="../src/MainWindow.cpp" line="42560"/>
         <source>Rebuild initramfs (mkinitfs)</source>
-        <translation>Rebuild initramfs (mkinitfs)</translation>
+        <translation>إعادة بناء initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42529"/>
+        <location filename="../src/MainWindow.cpp" line="42564"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
-        <translation>Rebuild initramfs (mkinitcpio)</translation>
+        <translation>إعادة بناء initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42534"/>
-        <location filename="../src/MainWindow.cpp" line="43307"/>
+        <location filename="../src/MainWindow.cpp" line="42569"/>
+        <location filename="../src/MainWindow.cpp" line="43342"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Regenerate extlinux composition</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42555"/>
+        <location filename="../src/MainWindow.cpp" line="42590"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>المضيف النافذ محمي ولا يمكن إصلاحه من نفسه</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42559"/>
+        <location filename="../src/MainWindow.cpp" line="42594"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>جذر لينكس المختار لا يزال مشفرة فكه أولاً، أجهزة إعادة تجديد، ثم اختيار الملفوف.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42563"/>
+        <location filename="../src/MainWindow.cpp" line="42598"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
-        <translation>No mountable Linux root filesystem has been identified on the selected target.</translation>
+        <translation>لم يُحدَّد نظام ملفات جذر Linux قابل للتركيب على الهدف المحدد.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42574"/>
+        <location filename="../src/MainWindow.cpp" line="42609"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>ويُطلب من شركة Pkexec/Polkit الإذن بعمليات الإصلاح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42594"/>
+        <location filename="../src/MainWindow.cpp" line="42629"/>
         <source>The running host disk and root component could not be resolved.</source>
-        <translation>The running host disk and root component could not be resolved.</translation>
+        <translation>تعذّر حل قرص المضيف الجاري ومكون الجذر.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42601"/>
+        <location filename="../src/MainWindow.cpp" line="42636"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>The selected host identity is no longer marked as the protected running system. أجهزة إعادة تجديد قبل إعادة التجريب</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42611"/>
+        <location filename="../src/MainWindow.cpp" line="42646"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>ويُطلب من شركة Pkexec/Polkit أن تأذن بالنفقة المضيفة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42616"/>
+        <location filename="../src/MainWindow.cpp" line="42651"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>المُضيف المُدير مُستعد للصيانة الحراسة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42624"/>
+        <location filename="../src/MainWindow.cpp" line="42659"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>اختيار الصيانة المضيفة على بطاقة التشغيل المحمية أولا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42634"/>
+        <location filename="../src/MainWindow.cpp" line="42669"/>
         <source>Confirm changes to the running host</source>
         <translation>تأكيد التغييرات التي أدخلت على المضيف الجاري</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42635"/>
+        <location filename="../src/MainWindow.cpp" line="42670"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -17563,12 +17573,12 @@ The helper independently re-checks that the selected disk backs /, /boot and /bo
 The helper independently re-checks that the selected disk backs /, /boot and /boot/efi, and applies the same package, mapper, EFI/NVRAM and GRUB preservation safeguards used for repair targets.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42643"/>
+        <location filename="../src/MainWindow.cpp" line="42678"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>إدخال تغييرات على نظام الإصلاح المختار</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42644"/>
+        <location filename="../src/MainWindow.cpp" line="42679"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -17585,46 +17595,46 @@ The running host is independently re-checked and refused by the privileged helpe
 ويعيد المضيف الجاهز التحقق منه بصورة مستقلة ويرفضه المساعد المميز.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42641"/>
-        <location filename="../src/MainWindow.cpp" line="42650"/>
+        <location filename="../src/MainWindow.cpp" line="42676"/>
+        <location filename="../src/MainWindow.cpp" line="42685"/>
         <source>Run Repair</source>
         <translation>إصلاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42668"/>
+        <location filename="../src/MainWindow.cpp" line="42703"/>
         <source>Repair unavailable</source>
         <translation>الإصلاح غير المتوفر</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43081"/>
+        <location filename="../src/MainWindow.cpp" line="43116"/>
         <source>%1 failed</source>
         <translation>%1 فشلت</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43081"/>
+        <location filename="../src/MainWindow.cpp" line="43116"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>لقد فشلت عملية الإصلاح Review the captured helper output in Logs for the failing stage and its reason.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43201"/>
+        <location filename="../src/MainWindow.cpp" line="43236"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>فحص وتصليح نظام الملفات يجريان بالفعل وانتظر أن تنتهي قبل بدء عملية إصلاح أخرى؛ ولم يتم البت في هذا الطلب.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43205"/>
+        <location filename="../src/MainWindow.cpp" line="43240"/>
         <source>File system repair in progress</source>
         <translation>إصلاح نظام الملفات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43223"/>
-        <location filename="../src/MainWindow.cpp" line="43589"/>
+        <location filename="../src/MainWindow.cpp" line="43258"/>
+        <location filename="../src/MainWindow.cpp" line="43624"/>
         <source>Repair diagnostics required</source>
         <translation>التشخيص المطلوب</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14362"/>
-        <location filename="../src/MainWindow.cpp" line="43227"/>
-        <location filename="../src/MainWindow.cpp" line="43380"/>
+        <location filename="../src/MainWindow.cpp" line="43262"/>
+        <location filename="../src/MainWindow.cpp" line="43415"/>
         <source>Repair tool unavailable</source>
         <translation>أداة الإصلاح غير متاحة</translation>
     </message>
@@ -17647,7 +17657,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="10334"/>
         <source>Establish the privileged helper session for the current scope now.</source>
-        <translation>Establish the privileged helper session for the current scope now.</translation>
+        <translation>أنشئ جلسة المساعد المتميز للنطاق الحالي الآن.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10637"/>
@@ -17658,7 +17668,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="11715"/>
         <source>This entry is the current GRUB legacy default.</source>
-        <translation>This entry is the current GRUB legacy default.</translation>
+        <translation>هذا المدخل هو الافتراضي الحالي لـ GRUB legacy.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="12977"/>
@@ -17718,7 +17728,7 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="29350"/>
         <source>Cached %1 result; use Re-run for fresh data.</source>
-        <translation>Cached %1 result; use Re-run for fresh data.</translation>
+        <translation>نتيجة %1 مخزنة مؤقتًا؛ استخدم إعادة التشغيل لبيانات جديدة.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="33368"/>
@@ -17731,32 +17741,32 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation>التشخيص الذي ألغاه المستعمل، النتيجة الجزئية تم التخلص منها، وقد تم إبطال هذا القسم التشخيصي تشغيله مرة أخرى قبل أي إصلاح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41328"/>
+        <location filename="../src/MainWindow.cpp" line="41363"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>تبسيط الصفقة أولاً، تفتيش عمليات الإزالة المقترحة، ثم تطبيق تحديث آمن.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41331"/>
+        <location filename="../src/MainWindow.cpp" line="41366"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>ويختار ديبيان/أوبونتو أسلوباً من طراز apt (زيادة أو زيادة كاملة) من تعليقات المحاكاة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41334"/>
+        <location filename="../src/MainWindow.cpp" line="41369"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>والخلفية المكتشفة من طراز apk تدير صفقاتها المحسنة الحراسة أيضا.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41338"/>
+        <location filename="../src/MainWindow.cpp" line="41373"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>ينفذ Arch معاملة pacman كاملة واحدة بعد الفحص المسبق للتنزيل المعزول.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41341"/>
+        <location filename="../src/MainWindow.cpp" line="41376"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>تنفذ Alpine معاملة apk upgrade محروسة واحدة بعد المحاكاة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41344"/>
+        <location filename="../src/MainWindow.cpp" line="41379"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>وتدير شركة فيدورا عملية رفع درجة حراسة من طراز dnf بعد إجراء محاكاة معفاة من الترميز وخالية من الدرجات وتحقق من التوقيع.</translation>
     </message>
@@ -17769,13 +17779,13 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">The detected backend is GDM3; its formation lives in /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41378"/>
-        <location filename="../src/MainWindow.cpp" line="41458"/>
+        <location filename="../src/MainWindow.cpp" line="41413"/>
+        <location filename="../src/MainWindow.cpp" line="41493"/>
         <source>The detected backend is %1.</source>
         <translation>التراجع المكتشف هو %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41432"/>
+        <location filename="../src/MainWindow.cpp" line="41467"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>The detected dracut backend couples each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</translation>
     </message>
@@ -17800,88 +17810,88 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">On a Fedora BIOS target this validates mapper/crypttab, rebuilds the dracut initramfs images and regenerates the GRUB2 composition (config-only; the guarded bootloader reinstall stays in the GRUB stage).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42375"/>
+        <location filename="../src/MainWindow.cpp" line="42410"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>لا يوجد دليل على القدرات المخبأة حتى الآن، واختياركم المنقذ يتم حفظه وإعادة فحصه بعد التشخيص.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43232"/>
+        <location filename="../src/MainWindow.cpp" line="43267"/>
         <source>Validate running host</source>
         <translation>مضيف مشرف</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43237"/>
+        <location filename="../src/MainWindow.cpp" line="43272"/>
         <source>Validate repair target</source>
         <translation>هدف الإصلاح المثمر</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43251"/>
-        <location filename="../src/MainWindow.cpp" line="43596"/>
-        <location filename="../src/MainWindow.cpp" line="44042"/>
+        <location filename="../src/MainWindow.cpp" line="43286"/>
+        <location filename="../src/MainWindow.cpp" line="43631"/>
+        <location filename="../src/MainWindow.cpp" line="44077"/>
         <source>running host</source>
         <translation>المضيف</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43252"/>
-        <location filename="../src/MainWindow.cpp" line="43597"/>
-        <location filename="../src/MainWindow.cpp" line="44043"/>
+        <location filename="../src/MainWindow.cpp" line="43287"/>
+        <location filename="../src/MainWindow.cpp" line="43632"/>
+        <location filename="../src/MainWindow.cpp" line="44078"/>
         <source>selected repair system</source>
         <translation>نظام إصلاح مختار</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43256"/>
+        <location filename="../src/MainWindow.cpp" line="43291"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>تشكيلة كاملة من الطرود المقطعة في %1 مع dpkg - الثقة - (أ)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43260"/>
+        <location filename="../src/MainWindow.cpp" line="43295"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>إصلاح تبعيات حزم APT المعطوبة في %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43264"/>
+        <location filename="../src/MainWindow.cpp" line="43299"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>تحديث بيانات حزم APT الوصفية في %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43268"/>
+        <location filename="../src/MainWindow.cpp" line="43303"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>تشغيل ضوء عمليات محددة للتوزيع، ثم اختيار ترقية آمنة ل %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43290"/>
+        <location filename="../src/MainWindow.cpp" line="43325"/>
         <source>Rebuild initramfs</source>
-        <translation>Rebuild initramfs</translation>
+        <translation>إعادة بناء initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43292"/>
+        <location filename="../src/MainWindow.cpp" line="43327"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>بناء المحاكمة ثم إعادة بناء جميع الصور من طراز initramfs إلى %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43294"/>
+        <location filename="../src/MainWindow.cpp" line="43329"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Reair EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43298"/>
-        <location filename="../src/MainWindow.cpp" line="43322"/>
+        <location filename="../src/MainWindow.cpp" line="43333"/>
+        <location filename="../src/MainWindow.cpp" line="43357"/>
         <source>detected bootloader</source>
         <translation>حمولة أحذية مكتشفة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43300"/>
+        <location filename="../src/MainWindow.cpp" line="43335"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>إصلاح مسار الأحذية %1 %2 من خلال متعهدها الحراس أو بائع البناء، مع الحفاظ على كل أحذية أخرى</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43301"/>
+        <location filename="../src/MainWindow.cpp" line="43336"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>إعادة واحدة تم التحقق من دخول المحملة الافتراضية عندما كتب المُحرّس فقط الملفات</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4959"/>
-        <location filename="../src/MainWindow.cpp" line="43303"/>
+        <location filename="../src/MainWindow.cpp" line="43338"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Regenerate GRUB composition</translation>
     </message>
@@ -17894,12 +17904,12 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="33821"/>
         <source>Regenerating Host diagnostics automatically</source>
-        <translation>Regenerating Host diagnostics automatically</translation>
+        <translation>جارٍ إعادة توليد تشخيصات المضيف تلقائيًا</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="33822"/>
         <source>Regenerating Target diagnostics automatically</source>
-        <translation>Regenerating Target diagnostics automatically</translation>
+        <translation>جارٍ إعادة توليد تشخيصات الهدف تلقائيًا</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="33824"/>
@@ -18050,15 +18060,15 @@ The running host is independently re-checked and refused by the privileged helpe
     <message>
         <location filename="../src/MainWindow.cpp" line="39135"/>
         <source>Repository latest kernel: %1 (newer than the installed newest; %2).</source>
-        <translation>Repository latest kernel: %1 (newer than the installed newest; %2).</translation>
+        <translation>أحدث نواة في المستودعات: %1 (أحدث من المثبتة الأحدث؛ %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41412"/>
+        <location filename="../src/MainWindow.cpp" line="41447"/>
         <source>Repair input devices</source>
         <translation>أجهزة مدخلات إصلاحية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41424"/>
+        <location filename="../src/MainWindow.cpp" line="41459"/>
         <source>Repair network</source>
         <translation>شبكة الإصلاح</translation>
     </message>
@@ -18067,42 +18077,42 @@ The running host is independently re-checked and refused by the privileged helpe
         <translation type="vanished">يستعيد التثبيت الفاشل نسخة ESP الاحتياطية؛ تحتفظ المدخلات المفكوكة بتسمية التوزيعة/المصنّع وطراز القرص، ولا تُحذف أبدًا مدخلات غير ذات صلة على أقراص أخرى.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41468"/>
+        <location filename="../src/MainWindow.cpp" line="41503"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>أعد توليد إعدادات GRUB2 للمضيف الحالي أو نظام الإصلاح المحدد (grub2-mkconfig --no-grubenv-update، و/boot/grub2/grub.cfg مع الحفاظ على مدخلات BLS) بعد الفحص التمهيدي الإلزامي للأمان، باستخدام حارس يحافظ على المدخلات وتراجع حتى لا يُفقد أي مدخل قائمة أو BLS. عندما يجد فحص كود الإقلاع للقراءة فقط أن MBR أو قسم إقلاع BIOS معطوب، تنفّذ المرحلة نفسها إعادة تثبيت كود إقلاع محروسة عبر grub2-install --target=i386-pc مع نسخة احتياطية وتراجع؛ لا تكتب أبدًا في NVRAM الخاص بالبرامج الثابتة ولا تعيد تثبيت ملفات محمّل EFI — استخدم محمّل EFI / UKI عندما يحتاج محمّل البرامج الثابتة نفسه إلى إصلاح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41539"/>
+        <location filename="../src/MainWindow.cpp" line="41574"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>راجع جرد الأنوية المثبتة واختر إجراء إصلاح نواة محددًا واحدًا: إزالة النواة الأقدم/المستبدَلة أو الأحدث، أو إزالة الرؤوس/المكونات/دعم البناء اليتيمة، أو تثبيت الرؤوس المفقودة، أو إعادة تثبيت نواة غير مكتملة، أو تثبيت أحدث نواة من المستودع. لا يُحذف أو يُعدَّل شيء حتى تختار إجراءً وتؤكده. تكون النواة قيد التشغيل محمية دائمًا، وتُعاد صور initramfs الخاصة بالأنوية المتبقية وإعدادات محمّل الإقلاع بعد الإزالة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41681"/>
+        <location filename="../src/MainWindow.cpp" line="41716"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>اختر عملية إصلاح السائق من الأدلة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41683"/>
+        <location filename="../src/MainWindow.cpp" line="41718"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>اختر عمل إصلاح جهاز المدخلات من الأدلة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41685"/>
+        <location filename="../src/MainWindow.cpp" line="41720"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>اختر عمل إصلاح الشبكة من الأدلة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42741"/>
+        <location filename="../src/MainWindow.cpp" line="42776"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>بدء العمل المميز: %1 على %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42771"/>
+        <location filename="../src/MainWindow.cpp" line="42806"/>
         <source>Running Host repair: %1…</source>
         <translation>إصلاح الرهائن: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42772"/>
+        <location filename="../src/MainWindow.cpp" line="42807"/>
         <source>Running Target repair: %1…</source>
         <translation>إصلاح الهدف: %1…</translation>
     </message>
@@ -18286,12 +18296,12 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">مع OpenRC، يستعيد المرشد رابط runlevel الافتراضي للمدير دون تشغيله.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41515"/>
+        <location filename="../src/MainWindow.cpp" line="41550"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>أضف وحدة قفل الأحذية إلى المفاعل المكتشف من طراز initramfs، وأعيد بناء صورة (الصور) من طراز initrd، لذا (نوم لوك) ينتقل من نقطة الحذاء الأولى: عجل التلقيم المتحرك (حيث يوجد)، ثم يرث لوح الرسم البياني وشعار القنصل الولاية. التغيير يصبح نافذاً في الأحذية التالية.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41518"/>
+        <location filename="../src/MainWindow.cpp" line="41553"/>
         <source>Enable Num Lock</source>
         <translation>تفعيل Num Lock</translation>
     </message>
@@ -18300,310 +18310,310 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
         <translation type="vanished">أكمل إصلاح المجلدات الرئيسية المفقودة والأدلة الجنائية على الشاشة: كل حساب مجلدُه الرئيسي مفقود يُعاد إنشاؤه من قالب الهيكل العظمي بالملكية الصحيحة، أو يُستعاد من نسخة احتياطية مُثبتة (لقطة /home أو نقطة التراجع) إن وُجدت. لا يُنشأ أو يُنسخ شيء حتى تؤكد التغيير الدقيق؛ وتراجع Boot Bitch المُثبت كسبب يوجّه إلى تراجع /home بدلًا من إعادة إنشاء عمياء.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42841"/>
+        <location filename="../src/MainWindow.cpp" line="42876"/>
         <source>Repair output</source>
         <translation>ناتج الإصلاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43098"/>
+        <location filename="../src/MainWindow.cpp" line="43133"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>ولم يحدث أي تغيير في الملفات ذات الصلة بالتشخيص؛ ولا تزال التشخيصات المأخوذة قابلة للاستخدام.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43203"/>
+        <location filename="../src/MainWindow.cpp" line="43238"/>
         <source>%1 refused: %2</source>
         <translation>رُفض %1: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43272"/>
+        <location filename="../src/MainWindow.cpp" line="43307"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
-        <translation>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</translation>
+        <translation>إعادة بناء وحدات النواة خارج الشجرة في %1 باستخدام نظام البناء المكتشف %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43305"/>
+        <location filename="../src/MainWindow.cpp" line="43340"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>هيئة المحاكمة ثم تجديد تشكيلة %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43309"/>
+        <location filename="../src/MainWindow.cpp" line="43344"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Regenerate the %1 extlinux bootloader formation with an entry-preserving guard</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43311"/>
+        <location filename="../src/MainWindow.cpp" line="43346"/>
         <source>Reconcile boot stack</source>
         <translation>كومة من الأحذية</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43324"/>
+        <location filename="../src/MainWindow.cpp" line="43359"/>
         <source>Validate mapper/crypttab against the %1</source>
-        <translation>Validate mapper/crypttab against the %1</translation>
+        <translation>التحقق من mapper/crypttab مقابل %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43325"/>
+        <location filename="../src/MainWindow.cpp" line="43360"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>بناء وإعادة بناء نظام &amp;quot; initramfs &amp;quot; للأجهزة المركبة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43326"/>
+        <location filename="../src/MainWindow.cpp" line="43361"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>إصلاح مسار الأحذية المكتشفة %1، بحيث لا تزيل سوى مقصدين مكررين</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43327"/>
+        <location filename="../src/MainWindow.cpp" line="43362"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Regenerate the detected bootloader formation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43329"/>
+        <location filename="../src/MainWindow.cpp" line="43364"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Reuse the bootloader repair already completed for this %1: leave the duplicate bootloader rebuild and GRUB regeneration</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43376"/>
+        <location filename="../src/MainWindow.cpp" line="43411"/>
         <source>Enable Num Lock early boot</source>
         <translation>أحذية مبكرة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43380"/>
+        <location filename="../src/MainWindow.cpp" line="43415"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>ولم يسجل أي تدفق للعمل الإصلاحي للأداة المختارة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43387"/>
+        <location filename="../src/MainWindow.cpp" line="43422"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>استخدام أدلة التشخيص المخزنة للقراءة فقط لـ %1 (%2 بايت).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43391"/>
-        <location filename="../src/MainWindow.cpp" line="43618"/>
+        <location filename="../src/MainWindow.cpp" line="43426"/>
+        <location filename="../src/MainWindow.cpp" line="43653"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>اكتملت عمليات التشخيص القراء فقط؛ واستعراض الأدلة الكاملة في لوغز قبل تأكيد الإصلاح.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43441"/>
+        <location filename="../src/MainWindow.cpp" line="43476"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>ورفض إصلاح سائقي GPU: تشغيل تشخيص %1 أولاً (لا يوجد أي دليل من نوع GPU).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43443"/>
+        <location filename="../src/MainWindow.cpp" line="43478"/>
         <source>GPU driver repair unavailable</source>
         <translation>إصلاح سائقي GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43443"/>
+        <location filename="../src/MainWindow.cpp" line="43478"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>تشغيل التشخيص %1 قبل بدء إصلاح سائق GPU.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43472"/>
+        <location filename="../src/MainWindow.cpp" line="43507"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>ورفض إصلاح أجهزة المدخلات: تشغيل تشخيص %1 أولاً (لا توجد أدلة على مدخلات مخدرة).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43474"/>
+        <location filename="../src/MainWindow.cpp" line="43509"/>
         <source>Input device repair unavailable</source>
         <translation>إصلاح أجهزة المدخلات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43474"/>
+        <location filename="../src/MainWindow.cpp" line="43509"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>تشغيل تشخيص %1 قبل بدء إصلاح جهاز المدخلات.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43495"/>
+        <location filename="../src/MainWindow.cpp" line="43530"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>ورفض إصلاح الشبكة: تشغيل تشخيص %1 أولا (لا توجد أدلة على وجود شبكة مخبأة).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43497"/>
+        <location filename="../src/MainWindow.cpp" line="43532"/>
         <source>Network repair unavailable</source>
         <translation>إصلاح الشبكات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43497"/>
+        <location filename="../src/MainWindow.cpp" line="43532"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>تشغيل تشخيص %1 قبل بدء إصلاح الشبكة.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43522"/>
+        <location filename="../src/MainWindow.cpp" line="43557"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>ورفضت عملية إصلاح قطع الأشجار التصويري: تشغيل تشخيص %1 أولاً (لا توجد أدلة على وجود مضغ).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43524"/>
+        <location filename="../src/MainWindow.cpp" line="43559"/>
         <source>Graphical login repair unavailable</source>
         <translation>التصليح الجمركي غير متاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43524"/>
+        <location filename="../src/MainWindow.cpp" line="43559"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>تشغيل التشخيص %1 قبل بدء التصليح البياني.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43599"/>
+        <location filename="../src/MainWindow.cpp" line="43634"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>افحص نظام الملفات فقط ثم اصلح الأجهزة المختارة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43601"/>
+        <location filename="../src/MainWindow.cpp" line="43636"/>
         <source>Repair broken APT dependencies</source>
         <translation>إصلاح تبعيات APT المعطوبة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43602"/>
+        <location filename="../src/MainWindow.cpp" line="43637"/>
         <source>Refresh APT package metadata</source>
         <translation>برنامج &amp;quot; APT &amp;quot;</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43603"/>
+        <location filename="../src/MainWindow.cpp" line="43638"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>حاكِ APT أولًا، ثم اختر معاملة ترقية/ترقية كاملة/ترقية توزيعة آمنة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43605"/>
+        <location filename="../src/MainWindow.cpp" line="43640"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>استعد مدير العرض المكتشف وgraphical.target دون تشغيل الواجهة الرسومية داخل chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43606"/>
+        <location filename="../src/MainWindow.cpp" line="43641"/>
         <source>Rebuild all initramfs images</source>
-        <translation>Rebuild all initramfs images</translation>
+        <translation>إعادة بناء كل صور initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43607"/>
+        <location filename="../src/MainWindow.cpp" line="43642"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Reair the %1 EFI / UKI boot path using its validated ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43608"/>
+        <location filename="../src/MainWindow.cpp" line="43643"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Regenerate the %1 GRUB composition</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43609"/>
+        <location filename="../src/MainWindow.cpp" line="43644"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Regenerate the %1 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43615"/>
+        <location filename="../src/MainWindow.cpp" line="43650"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>(ب) استخدام أدلة تشخيصية فقط للتصليح الكامل (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43730"/>
+        <location filename="../src/MainWindow.cpp" line="43765"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>خطة الإصلاح الكاملة جارية فحص نظام الملفات فقط يتم أولاً ثم مراحل الإصلاح المختارة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43968"/>
+        <location filename="../src/MainWindow.cpp" line="44003"/>
         <source>File system check unavailable</source>
         <translation>فحص نظام الملفات غير متاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43983"/>
+        <location filename="../src/MainWindow.cpp" line="44018"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>بدء تشغيل نظام الملفات الجاهزة (مرحلة ما قبل المرحلة الأولى) في %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43985"/>
+        <location filename="../src/MainWindow.cpp" line="44020"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>بدء العمل يدوياً بالتحقق من نظام الملفات فقط (المعيار، وليس جزءاً من خطة إصلاح كاملة) بشأن %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43994"/>
+        <location filename="../src/MainWindow.cpp" line="44029"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>نظم الملفات (التصليح قبل المرحلة)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43995"/>
+        <location filename="../src/MainWindow.cpp" line="44030"/>
         <source>Check File Systems (manual)</source>
         <translation>نظم الملفات (الرسمية)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44002"/>
+        <location filename="../src/MainWindow.cpp" line="44037"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>المُساعد المُميز لم يُعيد أيّ ناتج لفحص نظام الملفات.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44004"/>
+        <location filename="../src/MainWindow.cpp" line="44039"/>
         <source>File system check output
 %1</source>
         <translation>ناتج التحقق من النظام المالي
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44009"/>
+        <location filename="../src/MainWindow.cpp" line="44044"/>
         <source>File system check failed</source>
         <translation>فشل فحص النظام</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44009"/>
+        <location filename="../src/MainWindow.cpp" line="44044"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>فحص نظام الملفات فقط فشل راجعوا مخرجات المساعدين المأخوذة في (لوغز) لهذا السبب</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44025"/>
+        <location filename="../src/MainWindow.cpp" line="44060"/>
         <source>File system repair unavailable</source>
         <translation>إصلاح نظام الملفات</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44038"/>
+        <location filename="../src/MainWindow.cpp" line="44073"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>نظام التحقق من الملفات وإصلاحها (تجديد الملفات)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44039"/>
+        <location filename="../src/MainWindow.cpp" line="44074"/>
         <source>Checking and repairing file systems</source>
         <translation>التحقق من نظم الملفات وإصلاحها</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44089"/>
+        <location filename="../src/MainWindow.cpp" line="44124"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 mounted filesystem(s) were abandoned because their check tools are offline-only</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44093"/>
+        <location filename="../src/MainWindow.cpp" line="44128"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>%1 filesystem(s) غير مدعوم أو ليس لديه أداة تفتيش مجهزة</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44097"/>
+        <location filename="../src/MainWindow.cpp" line="44132"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>No file system errors were detected on the %1 root, /boot, ESP or /home filesystems. لم يتم إصلاحها</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44099"/>
+        <location filename="../src/MainWindow.cpp" line="44134"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>No repairable file system errors were detected on the %1 root, /boot, ESP or /home filesystems, but %2. لم يتم إصلاحها</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44131"/>
+        <location filename="../src/MainWindow.cpp" line="44166"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>The check للقراءة فقط found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. فك الملفات وتفقدها ثانية أو إصلاحها من نظام حي لا يستخدمها</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44152"/>
+        <location filename="../src/MainWindow.cpp" line="44187"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>الغى إصلاح النظام قبل إجراء أي إصلاح</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44164"/>
+        <location filename="../src/MainWindow.cpp" line="44199"/>
         <source>Run %1 repair on %2</source>
         <translation>تشغيل إصلاح %1 على %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44185"/>
+        <location filename="../src/MainWindow.cpp" line="44220"/>
         <source>Dangerous Btrfs repair</source>
         <translation>إصلاح Btrfs الخطير</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44186"/>
+        <location filename="../src/MainWindow.cpp" line="44221"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check --repair أداة الملاذ الأخير</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44187"/>
+        <location filename="../src/MainWindow.cpp" line="44222"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -18614,49 +18624,49 @@ Run btrfs check --repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44191"/>
+        <location filename="../src/MainWindow.cpp" line="44226"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>تشغيل إصلاح Btrfs الخطير</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44193"/>
+        <location filename="../src/MainWindow.cpp" line="44228"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>تدقيق من طراز btrfs - ألغيت الإعادة عند تأكيد الخطر الإضافي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44228"/>
+        <location filename="../src/MainWindow.cpp" line="44263"/>
         <source>File system repair (%1)</source>
         <translation>إصلاح نظام الملفات (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44229"/>
+        <location filename="../src/MainWindow.cpp" line="44264"/>
         <source>File system repair (%1, manual)</source>
         <translation>إصلاح نظام الملفات (%1, manual)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44233"/>
+        <location filename="../src/MainWindow.cpp" line="44268"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>المُساعد المُميز لم يُعيد أيّ ناتج إصلاحي.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44235"/>
+        <location filename="../src/MainWindow.cpp" line="44270"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>ناتج إصلاح نظام الملفات من طراز %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44270"/>
+        <location filename="../src/MainWindow.cpp" line="44305"/>
         <source>File system repair failed</source>
         <translation>فشل إصلاح النظام</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44270"/>
+        <location filename="../src/MainWindow.cpp" line="44305"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>فشل إصلاح واحد أو أكثر من نظام الملفات. راجع مخرج المساعد المأجور في (لوغس) للجهاز الفشل وسببه</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44497"/>
+        <location filename="../src/MainWindow.cpp" line="44532"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>أعمدة النبلاء ذات الحجم الآلي مُرشدين دراجيين إلى شعر مستعار جيد</translation>
     </message>

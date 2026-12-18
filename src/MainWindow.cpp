@@ -39679,6 +39679,34 @@ static bool kernelManagerHeldContains(const QStringList &held, const QString &pk
     return false;
 }
 
+// The STRICT per-kernel held membership (the user's TUXEDO finding): the
+// exact match, plus for the dnf5-versionlock backend the STORED-form match
+// (the NEVRA minus its arch — the name+evr form dnf5 stores).  A NAME-ONLY
+// match must never equate two different kernels' same-family packages — the
+// release read-back name-matched another kernel's held package, failed, and
+// the rollback re-applied the hold.  The per-kernel hold cell/buttons and
+// the disabled reasons all use this strict form.
+static bool kernelManagerHeldContainsStrict(const QStringList &held, const QString &pkg,
+                                            const QString &backend)
+{
+    if (pkg.isEmpty()) {
+        return false;
+    }
+    QString stored;
+    if (backend == QStringLiteral("dnf5-versionlock") && pkg.contains(QLatin1Char('.'))) {
+        stored = pkg.section(QLatin1Char('.'), 0, -2);
+    }
+    for (const QString &h : held) {
+        if (h == pkg) {
+            return true;
+        }
+        if (!stored.isEmpty() && stored != pkg && h == stored) {
+            return true;
+        }
+    }
+    return false;
+}
+
 // The honest disabled reason for the Boot-into button (the round-N gating
 // generalization — the user's TUXEDO finding): the helper's per-kernel
 // boot-selection evidence is "available" or "unavailable|reason:<r>", and the
@@ -40639,11 +40667,14 @@ void MainWindow::refreshKernelManagerTable()
         const QPair<QString, QString> prior = priorCandidates.value(version);
         row.priorCandidateVersion = prior.first;
         row.priorCandidatePkgs = prior.second;
-        // The hold state: any of the kernel's grouped packages held (the
-        // name-aware compare — F-B: the probe yields names, the grouped
-        // packages carry NEVRAs).
+        // The hold state: any of the kernel's grouped packages held.  STRICT
+        // per kernel (the user's TUXEDO finding): the exact match (plus the
+        // dnf5-versionlock stored form) — a NAME-ONLY match must never mark
+        // one kernel held because ANOTHER kernel's same-family package is
+        // held (the button pair mutates per the SELECTED kernel's state).
         for (const QString &pkg : installedPackages.value(version)) {
-            if (kernelManagerHeldContains(m_kernelManagerHeldPackages, pkg)) {
+            if (kernelManagerHeldContainsStrict(m_kernelManagerHeldPackages, pkg,
+                                                m_kernelManagerHoldBackend)) {
                 row.held = true;
                 break;
             }
@@ -40653,17 +40684,20 @@ void MainWindow::refreshKernelManagerTable()
         } else if (m_kernelManagerHoldBackend.isEmpty() || m_kernelManagerHoldBackend == QStringLiteral("none")) {
             row.holdState = tr("not held");
         } else if (row.held) {
-            QStringList heldHere;
+            int heldCount = 0;
             for (const QString &pkg : installedPackages.value(version)) {
-                if (kernelManagerHeldContains(m_kernelManagerHeldPackages, pkg)) {
-                    heldHere.append(pkg);
+                if (kernelManagerHeldContainsStrict(m_kernelManagerHeldPackages, pkg,
+                                                    m_kernelManagerHoldBackend)) {
+                    ++heldCount;
                 }
             }
             // The label-budget rule (the user's refinement): the cell shows
             // the CONCISE short form with the package count ("held (5)");
-            // the cell tooltip carries the full package set.
-            row.holdState = tr("held (%1)").arg(heldHere.size());
-            row.holdStateFull = tr("held (%1)").arg(heldHere.join(QStringLiteral(", ")));
+            // the tooltip carries just the kernel name (the version) — the
+            // FULL package set stays in the diagnostic's `Kernel held:`
+            // line (the authoritative detail, the user's split).
+            row.holdState = tr("held (%1)").arg(heldCount);
+            row.holdStateFull = tr("held kernel %1").arg(version);
         } else {
             row.holdState = tr("not held");
         }
@@ -40939,10 +40973,11 @@ void MainWindow::updateKernelManagerActions()
     arm(m_kernelReleaseButton, holdCapable && selected->held,
         tr("This kernel has no held packages."));
     // Remove kernel: the removable/stale/broken/incomplete candidates; the D4
-    // held refusal disables with the honest reason.
+    // held refusal disables with the honest reason (the clean kernel-name
+    // form — the user's label-budget ruling).
     if (selected->held) {
         arm(m_kernelRemoveButton, false,
-            tr("This kernel's packages are held; release the hold first (a hold is never lifted automatically)."));
+            tr("held kernel %1 — removal is refused; use the release action to lift the hold").arg(selected->version));
     } else {
         arm(m_kernelRemoveButton, selected->removable,
             tr("This kernel is not a removal candidate (it is protected as running/newest, or healthy)."));

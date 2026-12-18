@@ -13256,15 +13256,15 @@ kernel_inventory_collect()
         # Round 74 (the residue class): a version whose grouped package set is
         # empty — or whose every grouped package is already gone — is on-disk
         # residue, not a live kernel.  Offering "remove this kernel" for it
-        # re-runs a no-op apt transaction forever (the "Package '…' is not
-        # installed, so not removed" class); the orphaned-kernel cleanup is
-        # the resolution.  apt/dpkg-scoped (the residue evidence class); the
-        # other backends keep the pre-round-74 classification.  A HELD
-        # package IS installed (`hold ok installed`), so a fully-held kernel
-        # is a live kernel here, never residue.
-        if [[ "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]]; then
-            kernel_version_has_installed_packages "${KERNEL_INVENTORY_PKGS[$i]}" || continue
-        fi
+        # re-runs a no-op package transaction forever (the "Package '…' is
+        # not installed, so not removed" class); the orphaned-kernel cleanup
+        # is the resolution.  Round 0.2.35 H4 (the unification): the residue
+        # evidence class now covers apk and pacman too
+        # (kernel_version_packages_all_gone — the installed-database /
+        # local-database checks); rpm keeps the pre-round-74 classification.
+        # A HELD package IS installed (`hold ok installed`), so a fully-held
+        # kernel is a live kernel here, never residue.
+        kernel_version_packages_all_gone "${KERNEL_INVENTORY_PKGS[$i]}" && continue
         # Round N (the additional-family finding — the user's TUXEDO host): a
         # version an installed metapackage pins (the managed-default class) is
         # no longer excluded from the removable set.  The newest stays
@@ -13404,16 +13404,19 @@ kernel_inventory_collect()
     # Orphaned-kernel probe (zombie state): an inventory version whose grouped
     # package set is empty (no package owns its module tree nor its vmlinuz),
     # or — round 74 (the residue class) — whose grouped packages are ALL gone
-    # from the live dpkg status (the removal took the packages while the
+    # from the live package database (the removal took the packages while the
     # module-dir leftovers remain), or a stray /boot image with no module tree
-    # and no owning package.  Such a version is on-disk residue only and is
-    # removed by the zombie cleanup.
+    # and no owning package.  Round 0.2.35 H4: the all-gone check is the
+    # shared per-backend probe (kernel_version_packages_all_gone — the live
+    # dpkg status here; the apk/pacman branches below use the same class).
+    # Such a version is on-disk residue only and is removed by the zombie
+    # cleanup.
     local orphan_kver known pkgs_gone
     for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
         pkgs_gone=false
         [[ -z "${KERNEL_INVENTORY_PKGS[$i]}" ]] && pkgs_gone=true
-        if [[ "$pkgs_gone" == false && "${TARGET_PACKAGE_MANAGER:-}" == apt/dpkg ]] \
-            && ! kernel_version_has_installed_packages "${KERNEL_INVENTORY_PKGS[$i]}"; then
+        if [[ "$pkgs_gone" == false ]] \
+            && kernel_version_packages_all_gone "${KERNEL_INVENTORY_PKGS[$i]}"; then
             pkgs_gone=true
         fi
         [[ "$pkgs_gone" == true ]] \
@@ -13548,13 +13551,18 @@ kernel_inventory_collect()
     fi
     elif [[ "$apk_backend" == true ]]; then
     # apk orphaned-kernel probe (zombie residue): an inventory version whose
-    # grouped package set is empty (no apk package owns its module tree nor its
-    # boot image).  Ownership is mapped read-only through apk info --who-owns
-    # (never the dpkg path map), so a healthy Alpine kernel is never flagged.
+    # grouped package set is empty (no apk package owns its module tree nor
+    # its boot image), or — round 0.2.35 H4 (the residue-class unification)
+    # — whose grouped packages are ALL gone from the live apk database (the
+    # removal took the packages while the module-dir leftovers remain).
+    # Ownership is mapped read-only through apk info --who-owns (never the
+    # dpkg path map), so a healthy Alpine kernel is never flagged.
     local apk_orphan_i
     for apk_orphan_i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
-        [[ -z "${KERNEL_INVENTORY_PKGS[$apk_orphan_i]}" ]] \
-            && KERNEL_ORPHANED_KERNELS+=("${KERNEL_INVENTORY_VERSIONS[$apk_orphan_i]}")
+        if [[ -z "${KERNEL_INVENTORY_PKGS[$apk_orphan_i]}" ]] \
+            || kernel_version_packages_all_gone "${KERNEL_INVENTORY_PKGS[$apk_orphan_i]}"; then
+            KERNEL_ORPHANED_KERNELS+=("${KERNEL_INVENTORY_VERSIONS[$apk_orphan_i]}")
+        fi
     done
     # apk partial-kernel probe: a kernel whose module tree still exists and is
     # still owned by a package, but whose boot image is missing (alpine_kernel_pairs
@@ -13568,14 +13576,19 @@ kernel_inventory_collect()
         KERNEL_PARTIAL+=("$apk_partial_v")
     done
     elif [[ "$pacman_backend" == true ]]; then
-    # pacman orphaned-kernel probe (zombie residue): an inventory version whose
-    # grouped package set is empty (no pacman package owns its module tree).
+    # pacman orphaned-kernel probe (zombie residue): an inventory version
+    # whose grouped package set is empty (no pacman package owns its module
+    # tree), or — round 0.2.35 H4 (the residue-class unification) — whose
+    # grouped packages are ALL gone from the live pacman database (the
+    # removal took the package while the module-dir leftovers remain).
     # Ownership is mapped read-only through pacman -Qo (never the dpkg path
     # map), so a healthy Arch kernel is never flagged.
     local pacman_orphan_i
     for pacman_orphan_i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
-        [[ -z "${KERNEL_INVENTORY_PKGS[$pacman_orphan_i]}" ]] \
-            && KERNEL_ORPHANED_KERNELS+=("${KERNEL_INVENTORY_VERSIONS[$pacman_orphan_i]}")
+        if [[ -z "${KERNEL_INVENTORY_PKGS[$pacman_orphan_i]}" ]] \
+            || kernel_version_packages_all_gone "${KERNEL_INVENTORY_PKGS[$pacman_orphan_i]}"; then
+            KERNEL_ORPHANED_KERNELS+=("${KERNEL_INVENTORY_VERSIONS[$pacman_orphan_i]}")
+        fi
     done
 
     # pacman partial-kernel probe: a kernel PACKAGE (linux, linux-lts, ...) that
@@ -14119,6 +14132,48 @@ kernel_version_has_installed_packages()
         target_dpkg_package_installed "$pkg" && return 0
     done < <(tr ',' '\n' <<<"$joined")
     return 1
+}
+
+# Round 0.2.35 H4 (the pacman/alpine residue classification unification):
+# true when ONE kernel version's grouped owning packages are ALL gone from
+# the scope's own package database — the round-74 residue class, generalized
+# from apt/dpkg to the apk (the installed-database check) and pacman (the
+# local-database check) backends.  On those backends an EMPTY grouped set is
+# all-gone too (no owning package at all — the same residue class, matching
+# their orphaned probes); on rpm the empty set is NOT the residue class (an
+# unresolved rpm -qf probe is fail-closed-empty, never evidence of residue),
+# so rpm and unknown backends keep the pre-round-74 classification (false).
+# apt/dpkg delegates to kernel_version_has_installed_packages (the dpkg-status
+# check).  Read-only.
+kernel_version_packages_all_gone()
+{
+    local joined="$1" pkg
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            [[ -n "$joined" ]] || return 0
+            kernel_version_has_installed_packages "$joined" && return 1
+            return 0
+            ;;
+        apk)
+            [[ -n "$joined" ]] || return 0
+            while IFS= read -r pkg; do
+                [[ -n "$pkg" ]] || continue
+                target_apk_package_installed "$pkg" && return 1
+            done < <(tr ',' '\n' <<<"$joined")
+            return 0
+            ;;
+        pacman)
+            [[ -n "$joined" ]] || return 0
+            while IFS= read -r pkg; do
+                [[ -n "$pkg" ]] || continue
+                pacman_package_installed "$pkg" && return 1
+            done < <(tr ',' '\n' <<<"$joined")
+            return 0
+            ;;
+        *)
+            return 1
+            ;;
+    esac
 }
 
 # True when the supplied kernel version is in the pre-computed stale set (a
@@ -19257,7 +19312,10 @@ dkms_repair_failure_resolution()
         if ((${#KERNEL_MODULE_INCOMPAT[@]} > 0)); then
             verdict_mod="${KERNEL_MODULE_INCOMPAT[0]}"
             verdict_kver="${KERNEL_MODULE_INCOMPAT_KVER[0]}"
-            verdict_bound="$(dkms_incompat_bound_for_kernel "$verdict_kver" 2>/dev/null || true)"
+            # Round 0.2.35 (the bound-per-entry refinement): the verdict names
+            # the FIRST entry's own ceiling (never a shared per-kernel bound —
+            # a second entry naming the same kernel carries its own).
+            verdict_bound="$(dkms_incompat_bound_for_entry "$verdict_mod" 2>/dev/null || true)"
             verdict_bound="${verdict_bound:-unknown}"
         fi
     fi
@@ -60764,6 +60822,19 @@ confirm_home_rollback_cancel()
 # demoted undo, the tombstone — the recovery artifacts).  Emits
 # HOME_ROLLBACK_CANCEL_REMAINING=staged|artifacts|none|cannot-verify (plus
 # the running name when staged).
+# W4 (the design note, the documented bug-shape guard): the `staged` variant
+# is UNREACHABLE on the correct un-stage path BY CONSTRUCTION — the only
+# caller is the cancel's SUCCESS site, whose restore renamed the live
+# undo to the canonical home name, so the three-way probe's running-name
+# existence proof fails (rc 1).  The variant is kept DELIBERATELY: if a
+# regression ever left the staged signature intact after a "successful"
+# un-stage (the restore restored the wrong subvolume, a mangled rename, a
+# chained staging the un-stage missed), the probe reports `staged` honestly
+# instead of the false clean `none`/`artifacts` — the fail-closed report of
+# a violated invariant.  Do NOT remove the branch to simplify: removing it
+# would turn that bug shape into a silent misreport.  The variant is
+# consumed by nothing today (the GUI's full-un-stage ruling — the cancel is
+# terminal; the REMAINING probe drives no record and no label).
 host_home_cancel_remaining_state()
 {
     local home_name="${SNAPSHOT_HOME_NAME:-}" rc=0
@@ -69183,7 +69254,11 @@ dkms_module_owning_packages()
 
 # Round 64: the incompatibility evidence entry for one kernel version —
 # prints "<mod> <ver>\t<pkgs>" (0) or nothing (1).  Fail closed: no entry,
-# no offer.
+# no offer.  FIRST-ENTRY-PER-VERSION by contract (round 0.2.35, the
+# same-kver multi-module collapse note): two entries naming the SAME kernel
+# return the first collected one here — the per-kernel LABEL consumers use
+# this; the BOUND consumers use the per-entry
+# dkms_incompat_bound_for_entry below, never a shared first-entry bound.
 dkms_incompat_for_kernel()
 {
     local v="$1" i
@@ -69205,21 +69280,48 @@ dkms_incompat_module_for_kernel()
     printf '%s\n' "${entry%%$'\t'*}"
 }
 
-# Round 69 (the bound evidence): the module's declared compatibility ceiling
-# for one kernel's incompatibility entry — read LIVE from the module's
-# make.log (the repair runs with the target mounted, so the bound never needs
-# the cached baseline).  Prints the bound or nothing.  Read-only.
-dkms_incompat_bound_for_kernel()
+# Round 69 (the bound evidence): ONE incompatibility entry's OWN declared
+# compatibility ceiling — read LIVE from that entry's make.log (the repair
+# runs with the target mounted, so the bound never needs the cached
+# baseline).  Prints the bound or nothing.  Read-only.  $1 = the "<mod>
+# <ver>" entry label (KERNEL_MODULE_INCOMPAT[i]).
+dkms_incompat_bound_for_entry()
 {
-    local v="$1" entry mod_ver logpath bound
-    entry="$(dkms_incompat_for_kernel "$v" || true)"
-    [[ -n "$entry" ]] || return 1
-    mod_ver="${entry%%$'\t'*}"
+    local mod_ver="$1" logpath bound
+    [[ -n "$mod_ver" ]] || return 1
     logpath="$TARGET_ROOT/var/lib/dkms/${mod_ver%% *}/${mod_ver#* }/build/make.log"
     [[ -s "$logpath" ]] || return 1
     bound="$(dkms_make_log_compat_bound "$(head -c "$DKMS_MAKELOG_READ_BOUND" -- "$logpath" 2>/dev/null || true)" 2>/dev/null || true)"
     [[ -n "$bound" ]] || return 1
     printf '%s\n' "$bound"
+}
+
+# Round 69 (the bound evidence): the module's declared compatibility ceiling
+# governing one kernel's incompatibility entries.  Round 0.2.35 (the
+# same-kver multi-module collapse — the bound-per-entry refinement): the
+# FIRST-entry-per-version read made the governing bound depend on the
+# collection order when two entries name the SAME kernel (each carries its
+# own make.log ceiling).  This now returns the MOST RESTRICTIVE declared
+# bound across ALL entries naming the kernel — a candidate within it is
+# within every declared ceiling (order-independent); entries whose make.log
+# declares no ceiling contribute nothing (the honest-absence semantic stays
+# per entry, surfaced by the per-entry consumers via
+# dkms_incompat_bound_for_entry).  Prints the bound or nothing.  Read-only.
+dkms_incompat_bound_for_kernel()
+{
+    local v="$1" i bound=""
+    [[ -n "$v" ]] || return 1
+    while IFS= read -r bound; do
+        [[ -n "$bound" ]] || continue
+        printf '%s\n' "$bound"
+        return 0
+    done < <(
+        for i in "${!KERNEL_MODULE_INCOMPAT_KVER[@]}"; do
+            [[ "${KERNEL_MODULE_INCOMPAT_KVER[$i]}" == "$v" ]] || continue
+            dkms_incompat_bound_for_entry "${KERNEL_MODULE_INCOMPAT[$i]}" 2>/dev/null || true
+        done | grep -v '^$' | LC_ALL=C legacy_sort_versions
+    )
+    return 1
 }
 
 # Round 69 (the remedy recommendation — the coordinator's evidence-driven
@@ -69433,6 +69535,38 @@ kernel_prior_available_versions()
     esac
 }
 
+# Round 0.2.35 H12 (the prior-kernel same-family preference): the flavour
+# tokens of one kernel version string — the remainder after the leading
+# digit-dot version prefix and an optional numeric build token, i.e. the
+# part that names the kernel's family.  7.0.0-38-generic -> generic;
+# 7.0.0-34-realtime -> realtime; 7.2.12+deb14-amd64 -> deb14-amd64;
+# 6.12.121+deb13-rt-amd64 -> deb13-rt-amd64; 7.2.7.1-tuxedo-amd64 ->
+# tuxedo-amd64; 7.2.13+tux.1.1-txos-amd64 -> tux.1.1-txos-amd64.  A bare
+# version with no flavour tokens (7.2.12) prints nothing (fail closed — no
+# family to prefer).  The same strip shape as the round-72 series compare
+# (the leading digit-dot prefix), never a distro-ID parse.  Read-only.
+kernel_version_family()
+{
+    local v="$1" fam=""
+    [[ -n "$v" ]] || return 1
+    # The leading digit-dot version token comes off first (the round-72
+    # prefix strip — 7.2.12+deb14-amd64 -> +deb14-amd64,
+    # 7.0.0-38-generic -> -38-generic, 7.2.7.1-tuxedo-amd64 ->
+    # -tuxedo-amd64).
+    fam="${v#"${v%%[^0-9.]*}"}"
+    # One leading separator (+/-) drops.
+    fam="${fam#[-+]}"
+    # A numeric build token (-38 / -200) drops next, then its separator:
+    # the Ubuntu/Debian build number belongs to the version, never the
+    # family (7.0.0-38-generic and 7.0.0-34-generic are the SAME family).
+    if [[ "$fam" =~ ^[0-9]+ ]]; then
+        fam="${fam#"${fam%%[^0-9]*}"}"
+        fam="${fam#[-+.]}"
+    fi
+    [[ -n "$fam" ]] || return 1
+    printf '%s\n' "$fam"
+}
+
 # Round N (the install-older gating — the user's TUXEDO finding: the
 # "Install older kernel" button was disabled on a healthy host although the
 # kernel diagnostic's OWN additional-candidate evidence proved an installable
@@ -69454,7 +69588,13 @@ kernel_prior_available_versions()
 # bound — 7.2.12 is within the 7.2 series of a 7.2.13 kernel); the pick
 # orders by the STRIPPED version token, so among equal versions the flavor
 # suffix never outranks — the deterministic sort-first wins (the plain
-# family, amd64 before cloud-amd64/rt-amd64).  The picked candidate must
+# family, amd64 before cloud-amd64/rt-amd64).  Round 0.2.35 H12: the
+# same-family preference (kernel_version_family) — a candidate whose flavour
+# family matches <kver>'s own is preferred over a newer other-family pick
+# (the round-30 Ubuntu shape: 7.0.0-34-generic preferred over
+# 7.0.0-34-realtime for a 7.0.0-38-generic kernel); with NO same-family
+# candidate the flavour-agnostic newest pick stands (byte-identical to the
+# pre-H12 behavior).  The picked candidate must
 # then pass the round-71 installability proof (image+headers simulation) —
 # an undecidable or not-installable pick resolves nothing (fail closed).
 # pacman/apk stay the honest empty (their repositories carry exactly one
@@ -69463,6 +69603,7 @@ kernel_prior_available_versions()
 kernel_general_prior_candidate()
 {
     local kver="$1" series="" best="" best_tok="" v="" v_tok="" state=""
+    local fam="" vfam="" best_fam="" best_fam_tok=""
     [[ -n "$kver" ]] || return 1
     # The series-aware bound: the installed kernel's own series (the leading
     # digit-dot token minus the last dot group — 7.2.13+tux.1.1 -> 7.2).  The
@@ -69478,7 +69619,16 @@ kernel_general_prior_candidate()
             # The round-72 versioned-stanza scan over the SAME cache the
             # additional-candidate probe reads; ascending full-version order,
             # so among equal stripped tokens the sort-first (the plain family)
-            # is seen first and wins the tie.
+            # is seen first and wins the tie.  Round 0.2.35 H12 (the
+            # same-family preference): a candidate whose flavour family
+            # matches the selected kernel's own (kernel_version_family) is
+            # preferred — a non-generic flavour (realtime/rt/cloud/…) can no
+            # longer win the newest in-bound pick over the same-family
+            # version; when NO same-family candidate resolves the flavour-
+            # agnostic newest pick stands (the pre-H12 behavior, byte-
+            # identical — the round-N TUXEDO 7.2.12+deb14-amd64 resolution is
+            # preserved).
+            fam="$(kernel_version_family "$kver" 2>/dev/null || true)"
             while IFS= read -r v; do
                 [[ -n "$v" ]] || continue
                 kernel_version_older "$v" "$kver" || continue
@@ -69489,7 +69639,14 @@ kernel_general_prior_candidate()
                     best="$v"
                     best_tok="$v_tok"
                 fi
+                if [[ -n "$fam" && "$(kernel_version_family "$v" 2>/dev/null || true)" == "$fam" ]] \
+                    && { [[ -z "$best_fam" ]] \
+                        || [[ "$(kernel_version_compare "$v_tok" "$best_fam_tok")" == gt ]]; }; then
+                    best_fam="$v"
+                    best_fam_tok="$v_tok"
+                fi
             done < <(apt_kernel_available_image_versions 2>/dev/null)
+            best="${best_fam:-$best}"
             [[ -n "$best" ]] || return 1
             # The round-71 installability proof on the pick (the image +
             # headers pair the CONFIRM will name); positive evidence only.
@@ -69543,21 +69700,34 @@ kernel_install_prior_resolved()
 # Round 69 (remedy 3): the repository's PRIOR kernel candidate the
 # incompatible module still supports — the newest available versioned kernel
 # image strictly older than <kver> AND within the module's declared
-# compatibility ceiling <bound> (the series-aware compare below).  Prints the
-# version or nothing (no candidate = the honest prior-kernel-unavailable
-# refusal).  Read-only.
+# compatibility ceiling <bound> (the series-aware compare below).  Round
+# 0.2.35 H12 (the same-family preference): a candidate whose flavour family
+# (kernel_version_family) matches <kver>'s own is preferred — a non-generic
+# flavour can no longer win the newest in-bound pick over the same-family
+# version; with NO same-family candidate the flavour-agnostic newest pick
+# stands (the pre-H12 behavior, byte-identical).  Prints the version or
+# nothing (no candidate = the honest prior-kernel-unavailable refusal).
+# Read-only.
 dkms_incompat_prior_kernel_candidate()
 {
-    local kver="$1" bound="$2" v best=""
+    local kver="$1" bound="$2" v best="" fam="" best_fam=""
     [[ -n "$kver" ]] || return 1
     [[ -n "$bound" && "$bound" != unknown ]] || return 1
+    fam="$(kernel_version_family "$kver" 2>/dev/null || true)"
     while IFS= read -r v; do
         [[ -n "$v" ]] || continue
         if kernel_version_older "$v" "$kver" \
             && dkms_kernel_within_bound "$v" "$bound"; then
+            if [[ -n "$fam" && "$(kernel_version_family "$v" 2>/dev/null || true)" == "$fam" ]]; then
+                best_fam="$v"
+            fi
             best="$v"
         fi
     done < <(kernel_prior_available_versions 2>/dev/null)
+    if [[ -n "$best_fam" ]]; then
+        printf '%s\n' "$best_fam"
+        return 0
+    fi
     [[ -n "$best" ]] || return 1
     printf '%s\n' "$best"
 }
@@ -69625,8 +69795,11 @@ dkms_incompat_prior_kernel_available()
 # prints one `<mod> <ver>\t<bound>` line per installed DKMS module whose
 # declared compatibility ceiling does NOT admit R — every positive
 # module-vs-kernel incompatibility entry (round 64) whose LIVE make.log
-# ceiling (dkms_incompat_bound_for_kernel, round 69) fails the series-aware
-# compare (dkms_kernel_within_bound, round 72).  Prints nothing when no entry
+# ceiling fails the series-aware compare (dkms_kernel_within_bound,
+# round 72).  Round 0.2.35 (the bound-per-entry refinement): each entry
+# compares against ITS OWN make.log ceiling
+# (dkms_incompat_bound_for_entry) — two entries naming the SAME kernel no
+# longer share the first entry's bound.  Prints nothing when no entry
 # warns: a within-bound install target, or the honest absence — an entry
 # whose make.log declares no ceiling cannot warn (never a guess, the
 # round-30/32 semantics).  Composed ONLY of the existing derivation calls —
@@ -69636,7 +69809,7 @@ dkms_incompat_repo_latest_warning()
     local r="$1" i bound
     [[ -n "$r" ]] || return 0
     for i in "${!KERNEL_MODULE_INCOMPAT_KVER[@]}"; do
-        bound="$(dkms_incompat_bound_for_kernel "${KERNEL_MODULE_INCOMPAT_KVER[$i]}" 2>/dev/null || true)"
+        bound="$(dkms_incompat_bound_for_entry "${KERNEL_MODULE_INCOMPAT[$i]}" 2>/dev/null || true)"
         [[ -n "$bound" ]] || continue
         if ! dkms_kernel_within_bound "$r" "$bound" 2>/dev/null; then
             printf '%s\t%s\n' "${KERNEL_MODULE_INCOMPAT[$i]}" "$bound"
@@ -70152,6 +70325,8 @@ kernel_remove_newest_refusal_words()
 # Round 69 (the universal unblocker): the blocker note for the interrupted-
 # package-manager preflight — the first proven module-vs-kernel
 # incompatibility with its declared bound (empty when none is proven).
+# Round 0.2.35 (the bound-per-entry refinement): the bound is the NAMED
+# entry's OWN make.log ceiling (never a first-entry share).
 # Read-only; collects the positive evidence once when the arrays are cold.
 dkms_incompat_blocker_note()
 {
@@ -70162,7 +70337,7 @@ dkms_incompat_blocker_note()
     for i in "${!KERNEL_MODULE_INCOMPAT[@]}"; do
         mod_ver="${KERNEL_MODULE_INCOMPAT[$i]}"
         kver="${KERNEL_MODULE_INCOMPAT_KVER[$i]}"
-        bound="$(dkms_incompat_bound_for_kernel "$kver" 2>/dev/null || true)"
+        bound="$(dkms_incompat_bound_for_entry "$mod_ver" 2>/dev/null || true)"
         if [[ -n "$bound" && "$bound" != unknown ]]; then
             printf "the DKMS module %s genuinely cannot build against kernel %s (the module's declared highest compatible kernel version is %s)." "$mod_ver" "$kver" "$bound"
         else
@@ -71787,7 +71962,7 @@ apt_kernel_cleanup_stage()
         # on-disk residue (files no package owns) behind; the completion sweeps
         # every removal candidate whose packages are provably gone and
         # verifies the ABSENT state before the changed verdict.
-        local i ver
+        local i ver proof_joined
         for i in "${!KERNEL_INVENTORY_VERSIONS[@]}"; do
             ver="${KERNEL_INVENTORY_VERSIONS[$i]}"
             # Round 82 (the stale-evidence plan fix): the completion proves the
@@ -71801,11 +71976,23 @@ apt_kernel_cleanup_stage()
             done
             [[ -n "$plan_pkgs" ]] || plan_pkgs="${KERNEL_INVENTORY_PKGS[$i]}"
             kernel_was_removal_target "$plan_pkgs" "${remove_packages[@]:-}" || continue
-            if ! kernel_version_has_installed_packages "$plan_pkgs"; then
+            # Round 0.2.35 H11 (the cascade-path completion freshening — the
+            # H5/H9 sibling): the absence proof re-derives the removed
+            # version's grouped package set from the THEN-CURRENT package
+            # state at completion time (apt_fresh_kernel_package_set — the
+            # same live probe the plan uses); the plan-time union stays the
+            # fallback exactly when the fresh probe finds nothing (everything
+            # already gone — the round-82 plan pattern).  A package that
+            # appeared mid-session AFTER the plan was built is found by the
+            # fresh probe and its continued presence fails the absence proof
+            # closed — never a stale-proof `changed`.
+            fresh_joined="$(apt_fresh_kernel_package_set "$ver" | paste -sd, -)"
+            proof_joined="${fresh_joined:-$plan_pkgs}"
+            if ! kernel_version_has_installed_packages "$proof_joined"; then
                 msg_log kernel-removal-residue "$ver"
                 apt_kernel_zombie_cleanup "$ver" "${remove_packages[@]:-}"
             fi
-            apt_kernel_is_fully_removed "$ver" "$plan_pkgs" \
+            apt_kernel_is_fully_removed "$ver" "$proof_joined" \
                 || fail "Kernel removal reported success but kernel $ver is not provably absent (on-disk residue could not be swept)."
         done
 
@@ -72981,22 +73168,10 @@ kernel_menu_action_keys()
             action_keys+="prior-and-monitor "
         fi
     fi
-    # The 0.2.35 kernel-manager per-kernel hold rows (the D8 versioned ring):
-    # the WORKING kernel offers the hold (its own package set — the
-    # autoremove protection); any kernel whose grouped packages are held
-    # offers the release.  Gated on the hold backend evidence (never an
-    # offer on the apk unsupported shape or an older baseline).
-    if [[ -z "$KERNEL_HOLD_UNSUPPORTED" ]] \
-        && [[ -n "$KERNEL_HOLD_BACKEND" && "$KERNEL_HOLD_BACKEND" != none ]]; then
-        if [[ "$v" == "$KERNEL_LATEST" ]] \
-            && [[ -n "$(kernel_hold_target_packages versioned 2>/dev/null || true)" ]] \
-            && ! kernel_hold_set_fully_held "$(kernel_hold_target_packages versioned 2>/dev/null || true)"; then
-            action_keys+="hold-this "
-        fi
-        if kernel_hold_kernel_has_held "$ki"; then
-            action_keys+="release-this "
-        fi
-    fi
+    # The hold/release ACTION rows are gone from the menu (the user's
+    # ruling): the hold management is the Kernels TAB's surface — the menu
+    # keeps the informational held annotation + the D4 refusal only, and
+    # the kernel-hold/kernel-unhold VERBS stay for the tab's dispatch.
     printf '%s' "$action_keys"
 }
 
@@ -73070,12 +73245,6 @@ kernel_action_label()
             printf 'Switch the next-boot default to the prior compatible kernel %s — the system boots it on the next reboot (the kernel is already installed)' \
                 "$(dkms_incompat_prior_kernel_resolved "${2:-$KERNEL_REMOVE_THIS_VERSION}" 2>/dev/null || true)"
             ;;
-        hold-this)
-            printf 'Hold this kernel (%s) — pin it against upgrades and autoremoval' "${2:-$KERNEL_REMOVE_THIS_VERSION}"
-            ;;
-        release-this)
-            printf 'Release the hold on this kernel (%s)' "${2:-$KERNEL_REMOVE_THIS_VERSION}"
-            ;;
     esac
 }
 
@@ -73093,8 +73262,6 @@ kernel_action_short()
         install-prior-kernel) printf 'install prior compatible kernel + boot it next' ;;
         prior-and-monitor) printf 'prior kernel + monitor update' ;;
         switch-prior-boot-default) printf 'switch next-boot default to prior kernel' ;;
-        hold-this) printf 'hold this kernel' ;;
-        release-this) printf 'release the hold' ;;
     esac
 }
 
@@ -73436,6 +73603,31 @@ kernel_hold_entry_in_held()
     return 1
 }
 
+# The STRICT per-kernel hold membership (the user's TUXEDO finding): the
+# exact string match, plus for the dnf5-versionlock backend the STORED-form
+# match (the NEVRA minus its arch = the name+evr dnf5 stores).  A NAME-ONLY
+# match must never equate two different kernels' same-family packages — the
+# release read-back name-matched another kernel's held package, failed, and
+# the F-D rollback re-applied the hold (the observable "the unhold verb
+# dispatched the HOLD write").  The apply path's delta/read-back/rollback,
+# the D4 refusal and the menu annotation all use this strict form, so a hold
+# or release on one kernel NEVER touches another kernel's holds.
+kernel_hold_entry_in_held_strict()
+{
+    local entry="$1" stored="" held
+    shift
+    [[ -n "$entry" ]] || return 1
+    if [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]]; then
+        stored="${entry%.*}"
+    fi
+    for held in "$@"; do
+        [[ -n "$held" ]] || continue
+        [[ "$held" == "$entry" ]] && return 0
+        [[ -n "$stored" && "$stored" != "$entry" && "$held" == "$stored" ]] && return 0
+    done
+    return 1
+}
+
 # Read the IgnorePkg list of the scope's /etc/pacman.conf [options] section
 # (space-joined, the first line only — pacman's own convention).  Read-only.
 pacman_conf_ignorepkg_read()
@@ -73589,29 +73781,30 @@ kernel_hold_pretty()
     printf '%s' "$*" | tr ' ' ','
 }
 
-# True when every target package of the supplied space-joined set is held
-# (name-aware — F-B: the versionlock probe yields names, the targets carry
-# NEVRAs).
+# True when every target package of the supplied space-joined set is held.
+# STRICT per kernel (the user's TUXEDO finding): the exact string (plus the
+# dnf5-versionlock stored form) — a NAME-only match never lets another
+# kernel's hold satisfy the check.
 kernel_hold_set_fully_held()
 {
     local targets="$1" t
     [[ -n "$targets" ]] || return 1
     for t in $targets; do
-        kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]:-}" || return 1
+        kernel_hold_entry_in_held_strict "$t" "${KERNEL_HELD[@]:-}" || return 1
     done
     return 0
 }
 
 # True when any of the kernel's grouped packages is held (the per-kernel
-# release rows' gate).  Name-aware (F-B).  The grouped set is COMMA-joined
-# (the inventory's pkgs= field), so it is split before the compare — an
-# un-split iteration hands one comma-blob to the membership test and can
-# never see a held NEVRA.
+# gate).  STRICT per kernel (the user's TUXEDO finding).  The grouped set is
+# COMMA-joined (the inventory's pkgs= field), so it is split before the
+# compare — an un-split iteration hands one comma-blob to the membership
+# test and can never see a held NEVRA.
 kernel_hold_kernel_has_held()
 {
     local ki="$1" p
     while IFS= read -r p; do
-        kernel_hold_entry_in_held "$p" "${KERNEL_HELD[@]:-}" && return 0
+        kernel_hold_entry_in_held_strict "$p" "${KERNEL_HELD[@]:-}" && return 0
     done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
     return 1
 }
@@ -73664,23 +73857,27 @@ kernel_hold_recheck_evidence_flipped()
 # resolved target list, $4 = the kernel version label (the per-kernel rows).
 kernel_hold_confirm()
 {
-    local direction="$1" ring="$2" targets="$3" kernel_label="${4:-$KERNEL_LATEST}" action_label="" action_detail=""
+    local direction="$1" ring="$2" kernel_label="${4:-$KERNEL_LATEST}" action_label="" action_detail=""
     case "$direction:$ring" in
         hold:meta)
-            action_label="Hold the kernel upgrade chain ($(kernel_hold_pretty $targets))"
-            action_detail="This pins the kernel metapackage chain ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold so the next distribution upgrade cannot pull a newer kernel in."
+            action_label="Hold the kernel upgrade chain"
+            action_detail="This pins the kernel metapackage chain through the ${KERNEL_HOLD_BACKEND} hold so the next distribution upgrade cannot pull a newer kernel in."
             ;;
         hold:versioned|hold:this)
-            action_label="Hold the kernel ${kernel_label} ($(kernel_hold_pretty $targets))"
-            action_detail="This applies a deliberate, reversible pin to the kernel ${kernel_label}'s own package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold, so an upgrade or autoremove cannot remove this kernel's package set."
+            action_label="Hold the kernel ${kernel_label}"
+            action_detail="This applies a deliberate, reversible pin to the kernel ${kernel_label}'s own package set through the ${KERNEL_HOLD_BACKEND} hold, so an upgrade or autoremove cannot remove this kernel."
             ;;
         hold:all)
-            action_label="Hold the kernel upgrade chain and the installed kernel ($(kernel_hold_pretty $targets))"
-            action_detail="This pins both the kernel metapackage chain and the installed kernel ${KERNEL_LATEST}'s package set ($(kernel_hold_pretty $targets)) through the ${KERNEL_HOLD_BACKEND} hold."
+            action_label="Hold the kernel upgrade chain and the installed kernel"
+            action_detail="This pins both the kernel metapackage chain and the installed kernel ${KERNEL_LATEST}'s package set through the ${KERNEL_HOLD_BACKEND} hold."
+            ;;
+        unhold:this)
+            action_label="Release the holds on kernel ${kernel_label}"
+            action_detail="This releases the holds on kernel ${kernel_label} through the ${KERNEL_HOLD_BACKEND} backend. Kernel upgrades (and the autoremoval of superseded kernels) can arrive again afterwards."
             ;;
         unhold:*)
-            action_label="Release the kernel holds ($(kernel_hold_pretty $targets))"
-            action_detail="This releases the kernel holds on $(kernel_hold_pretty $targets) through the ${KERNEL_HOLD_BACKEND} backend. Kernel upgrades (and the autoremoval of superseded kernels) can arrive again afterwards."
+            action_label="Release the kernel holds"
+            action_detail="This releases the kernel holds through the ${KERNEL_HOLD_BACKEND} backend. Kernel upgrades (and the autoremoval of superseded kernels) can arrive again afterwards."
             ;;
         *)
             return 0
@@ -73763,7 +73960,7 @@ kernel_hold_write_excludepkgs()
     else
         local kept=""
         for p in ${entries:-}; do
-            kernel_hold_entry_in_held "$p" "${pkgs[@]:-}" || kept="${kept:+$kept }$p"
+            kernel_hold_entry_in_held_strict "$p" "${pkgs[@]:-}" || kept="${kept:+$kept }$p"
         done
         entries="$kept"
     fi
@@ -73790,7 +73987,7 @@ kernel_hold_write_ignorepkg()
     else
         local kept=""
         for p in ${entries:-}; do
-            kernel_hold_entry_in_held "$p" "${pkgs[@]:-}" || kept="${kept:+$kept }$p"
+            kernel_hold_entry_in_held_strict "$p" "${pkgs[@]:-}" || kept="${kept:+$kept }$p"
         done
         entries="$kept"
     fi
@@ -73839,15 +74036,16 @@ kernel_hold_apply()
     fi
     # Derive the delta: the packages the write actually adds/removes.  An
     # empty delta is the proven no-op — no write, no pre-apply status.  The
-    # membership is NAME-aware (F-B): the dnf5-versionlock probe yields bare
-    # names while the target sets carry NEVRAs.
+    # membership is STRICT per kernel (the user's TUXEDO finding): the exact
+    # string (plus the dnf5-versionlock stored form) — a NAME-only match
+    # must never let one kernel's hold act as another kernel's.
     if [[ "$direction" == hold ]]; then
         for t in $targets; do
-            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]:-}" || delta_pkgs+=("$t")
+            kernel_hold_entry_in_held_strict "$t" "${KERNEL_HELD[@]:-}" || delta_pkgs+=("$t")
         done
     else
         for t in $targets; do
-            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]:-}" && delta_pkgs+=("$t")
+            kernel_hold_entry_in_held_strict "$t" "${KERNEL_HELD[@]:-}" && delta_pkgs+=("$t")
         done
     fi
     if ((${#delta_pkgs[@]} == 0)); then
@@ -73870,17 +74068,18 @@ kernel_hold_apply()
     fi
     # Read back and verify the exact target state (an unverifiable write
     # fails closed — the config-edit class restores the byte-identical
-    # backup first).  The read-back compares what the probe actually yields
-    # (F-B: name-aware — the versionlock probe yields names, the delta
-    # carries NEVRAs).
+    # backup first).  The read-back is STRICT per kernel (the user's TUXEDO
+    # finding): the exact string (plus the dnf5-versionlock stored form) —
+    # a NAME-only match against ANOTHER kernel's held package must never
+    # fail the read-back and trip the rollback.
     kernel_hold_state_probe
     if [[ "$direction" == hold ]]; then
         for t in "${delta_pkgs[@]:-}"; do
-            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]:-}" || verify_ok=false
+            kernel_hold_entry_in_held_strict "$t" "${KERNEL_HELD[@]:-}" || verify_ok=false
         done
     else
         for t in "${delta_pkgs[@]:-}"; do
-            kernel_hold_entry_in_held "$t" "${KERNEL_HELD[@]:-}" && verify_ok=false
+            kernel_hold_entry_in_held_strict "$t" "${KERNEL_HELD[@]:-}" && verify_ok=false
         done
     fi
     if [[ "$verify_ok" != true ]]; then
@@ -73933,16 +74132,17 @@ kernel_hold_apply()
 # The D4 removal interplay: a HELD package refuses ordinary removal (the
 # removal plan must never silently fight the hold — never an automatic
 # unhold).  Prints the first held package of the supplied candidate list;
-# empty when none is held.  Read-only (the live hold probe).  Name-aware
-# (F-B: the removal candidates are NEVRAs, the versionlock probe yields
-# names — the D4 refusal must fire for a versioned hold).
+# empty when none is held.  Read-only (the live hold probe).  STRICT per
+# kernel (the user's TUXEDO finding): the exact string (plus the
+# dnf5-versionlock stored form) — one kernel's hold never refuses another
+# kernel's removal.
 kernel_held_among_packages()
 {
     local p
     kernel_hold_state_probe || return 1
     for p in "$@"; do
         [[ -n "$p" ]] || continue
-        kernel_hold_entry_in_held "$p" "${KERNEL_HELD[@]:-}" && { printf '%s\n' "$p"; return 0; }
+        kernel_hold_entry_in_held_strict "$p" "${KERNEL_HELD[@]:-}" && { printf '%s\n' "$p"; return 0; }
     done
     return 1
 }
@@ -73961,16 +74161,19 @@ kernel_held_removal_refusal_emit()
     return 0
 }
 
-# The per-kernel hold state annotation for the menu rows: "held (<pkgs>)"
-# when the kernel's grouped packages are held, empty otherwise.  Name-aware
-# (F-B); the comma-joined grouped set is split before the compare.
+# The per-kernel hold annotation for the menu rows: "held" when the
+# kernel's OWN grouped packages are held, empty otherwise.  STRICT per
+# kernel (the user's TUXEDO finding): the exact string (plus the
+# dnf5-versionlock stored form) — a NAME-only match must never annotate one
+# kernel with another kernel's hold.  The label-budget ruling dropped the
+# package list from the annotation (the full set stays in the `Kernel
+# held:` diagnostic line — the authoritative detail).
 kernel_hold_menu_state()
 {
-    local ki="$1" held_here="" p
+    local ki="$1" p
     while IFS= read -r p; do
-        kernel_hold_entry_in_held "$p" "${KERNEL_HELD[@]:-}" && held_here="${held_here:+$held_here }$p"
+        kernel_hold_entry_in_held_strict "$p" "${KERNEL_HELD[@]:-}" && { printf 'held'; return 0; }
     done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
-    [[ -n "$held_here" ]] && { printf 'held (%s)' "$(kernel_hold_pretty $held_here)"; return 0; }
     return 0
 }
 
@@ -75459,40 +75662,18 @@ kernel_interactive_menu()
             esac
         fi
 
-        # The 0.2.35 kernel-manager hold actions (the D8 rings + the D3
-        # re-check offer).  Offered only from the hold evidence (the cached
-        # `Kernel hold backend:` line or the live probe — never a guess; an
-        # older baseline without the line fails closed with no offer).  The
-        # backend's honest refusal (apk) is annotated, never a fake action.
-        local hold_meta_targets="" hold_reason_suffix="" holds_block=""
-        hold_meta_targets="$(kernel_hold_target_packages meta 2>/dev/null || true)"
+        # The hold state rides the menu as the INFORMATIONAL level-1 block
+        # only (the user's ruling): the hold/release ACTIONS are the Kernels
+        # tab's surface — the menu keeps the honest reporting (the held set
+        # + the backend, or the apk unsupported honesty), never the action
+        # prompts.  The kernel-hold/kernel-unhold verbs stay for the tab's
+        # dispatch.
+        local holds_block=""
         if [[ -n "$KERNEL_HOLD_UNSUPPORTED" ]]; then
             holds_block+="kernel holds: unsupported ($KERNEL_HOLD_UNSUPPORTED)"$'\n'
         elif [[ -n "$KERNEL_HOLD_BACKEND" && "$KERNEL_HOLD_BACKEND" != none ]]; then
             if ((${#KERNEL_HELD[@]} > 0)); then
                 holds_block+="kernel holds: $(kernel_hold_pretty "${KERNEL_HELD[*]}") (backend ${KERNEL_HOLD_BACKEND})"$'\n'
-            fi
-            if [[ -n "$hold_meta_targets" ]] && ! kernel_hold_set_fully_held "$hold_meta_targets"; then
-                # The evidence-driven reason names the module + the bound when
-                # the positive incompatibility evidence proves the next
-                # upgrade would break the build (the F2 warning).
-                if [[ -n "$(dkms_incompat_repo_latest_warning "${KERNEL_REPO_LATEST:-}" 2>/dev/null || true)" ]]; then
-                    hold_reason_suffix=" — stops the breaking upgrade"
-                fi
-                global_labels+=("Hold the kernel upgrade chain ($(kernel_hold_pretty $hold_meta_targets))${hold_reason_suffix}")
-                global_stages+=("hold-meta")
-            fi
-            if ((${#KERNEL_HELD[@]} > 0)); then
-                global_labels+=("Release the kernel holds ($(kernel_hold_pretty "${KERNEL_HELD[*]}"))")
-                global_stages+=("release-holds")
-                # D3 (the self-clearing re-check offer): a hold exists AND the
-                # module-vs-kernel evidence flipped (no positive proof the next
-                # kernel breaks the build) — the release offer names the
-                # re-check.  Never an automatic clear.
-                if kernel_hold_recheck_evidence_flipped; then
-                    global_labels+=("Release the kernel holds + re-check (the module now supports the newer kernel)")
-                    global_stages+=("recheck-hold")
-                fi
             fi
         fi
 
@@ -75615,11 +75796,13 @@ kernel_interactive_menu()
         fi
         # F2 (D8): the module-vs-kernel incompatibility state lines (the
         # Found-block grounding for the warning) — one line per positive
-        # incompatibility entry, naming the kernel and the LIVE make.log
-        # ceiling (round 69; `bound unknown` when the make.log declares
-        # none — the honest-absence shape).
+        # incompatibility entry, naming the kernel and the entry's OWN LIVE
+        # make.log ceiling (round 69; round 0.2.35 the bound-per-entry
+        # refinement — two entries naming the same kernel each carry their
+        # own bound, never the first entry's; `bound unknown` when the
+        # make.log declares none — the honest-absence shape).
         for incompat_i in "${!KERNEL_MODULE_INCOMPAT_KVER[@]}"; do
-            incompat_bound="$(dkms_incompat_bound_for_kernel "${KERNEL_MODULE_INCOMPAT_KVER[$incompat_i]}" 2>/dev/null || true)"
+            incompat_bound="$(dkms_incompat_bound_for_entry "${KERNEL_MODULE_INCOMPAT[$incompat_i]}" 2>/dev/null || true)"
             if [[ -n "$incompat_bound" ]]; then
                 menu+="module-vs-kernel incompatibility: ${KERNEL_MODULE_INCOMPAT[$incompat_i]} (kernel ${KERNEL_MODULE_INCOMPAT_KVER[$incompat_i]}, highest compatible $incompat_bound)"$'\n'
             else
@@ -75740,9 +75923,12 @@ kernel_interactive_menu()
                         helper_menu_prompt "Kernel $kv — removal refused:$'\n'$(kernel_remove_newest_refusal_words "${kern_refusal_notes[$ki]}")"$'\n'"0) Back" "$MENU_ANSWER_WINDOW_SECONDS" MENU >/dev/null 2>&1 || true
                     elif [[ -n "${kern_held_notes[$ki]:-}" ]]; then
                         # D4: a row listed only for its held state — the
-                        # removal is refused, the release row is the
-                        # resolution (never an automatic unhold).
-                        helper_menu_prompt "Kernel $kv — removal refused: this kernel's packages are held (${kern_held_notes[$ki]#held })."$'\n'"Release the hold through the kernel-manager release action first."$'\n'"0) Back" "$MENU_ANSWER_WINDOW_SECONDS" MENU >/dev/null 2>&1 || true
+                        # removal is refused, the Kernels tab's release action
+                        # is the resolution (never an automatic unhold).  The
+                        # clean kernel-name form (the label-budget ruling);
+                        # the full package set stays in the diagnostic's
+                        # `Kernel held:` line.
+                        helper_menu_prompt "held kernel $kv — removal is refused; use the release action to lift the hold"$'\n'"0) Back" "$MENU_ANSWER_WINDOW_SECONDS" MENU >/dev/null 2>&1 || true
                     fi
                     continue
                 fi
@@ -75772,9 +75958,10 @@ kernel_interactive_menu()
                     k_menu+="$(kernel_remove_newest_refusal_words "${kern_refusal_notes[$ki]}")"$'\n'
                 fi
                 # D4: the held state rides the level-2 menu (the removal rows
-                # are suppressed; the reason stays visible).
+                # are suppressed; the reason stays visible).  The clean
+                # kernel-name form (the label-budget ruling).
                 if [[ -n "${kern_held_notes[$ki]:-}" ]]; then
-                    k_menu+="held kernel (${kern_held_notes[$ki]#held }) — removal is refused; use the release action to lift the hold"$'\n'
+                    k_menu+="held kernel $kv — removal is refused; use the release action to lift the hold"$'\n'
                 fi
                 k_menu+="0) Back"
                 while :; do
@@ -75792,20 +75979,10 @@ kernel_interactive_menu()
                         # per-kernel actions.  A decline is a per-action
                         # decline: the unchanged verdict is reported and the
                         # level-2 menu re-prompts (never a session abort).
-                        # The 0.2.35 kernel-manager hold rows carry their own
-                        # D8 CONFIRM (the rings named distinctly).
+                        # The hold/release actions left the menu (the Kernels
+                        # tab owns them now).
                         local hold_confirmed=0
                         case "$choice" in
-                            hold-this)
-                                if kernel_hold_confirm hold versioned "$(kernel_hold_target_packages versioned 2>/dev/null || true)"; then
-                                    hold_confirmed=1
-                                fi
-                                ;;
-                            release-this)
-                                if kernel_hold_confirm unhold this "$(kernel_hold_kernel_pkgs "$ki")"; then
-                                    hold_confirmed=1
-                                fi
-                                ;;
                             *)
                                 if kernel_menu_action_confirm "$choice" "$kv"; then
                                     hold_confirmed=1
@@ -75836,8 +76013,6 @@ kernel_interactive_menu()
                             install-prior-kernel) ( dkms_incompat_remedy_install_prior_kernel "$kv" "$KERNEL_STAGE_STATUS_KEY" ) || true ;;
                             prior-and-monitor) ( dkms_incompat_remedy_prior_and_monitor "$kv" "$KERNEL_STAGE_STATUS_KEY" ) || true ;;
                             switch-prior-boot-default) ( dkms_incompat_remedy_switch_prior_boot_default "$kv" "$KERNEL_STAGE_STATUS_KEY" ) || true ;;
-                            hold-this) ( kernel_hold_apply hold versioned ) || true ;;
-                            release-this) ( kernel_hold_apply unhold this "$(kernel_hold_kernel_pkgs "$ki")" ) || true ;;
                         esac
                         # The chosen sub-action may have mutated the target: drop
                         # the cached baseline so the next display re-collects
@@ -75881,13 +76056,6 @@ kernel_interactive_menu()
                                         ( adaptive_grub_stage ) || true
                                     fi
                                     interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
-                                    ;;
-                                hold-this|release-this)
-                                    # D10 (the scoped-cache plan): the hold
-                                    # changes the package-selection state only
-                                    # — the `kernel package capabilities` set at
-                                    # the marker, never the kernels set.
-                                    interactive_menu_scoped_regen "kernel package capabilities"
                                     ;;
                                 *)
                                     interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
@@ -75971,20 +76139,9 @@ kernel_interactive_menu()
                 # and remove-orphaned-support (its own MENU gate) pass
                 # through.  A decline is a per-action decline: the
                 # unchanged verdict is reported and the level-1 menu
-                # re-prompts (never a session abort).  The 0.2.35
-                # kernel-manager hold actions carry their own D8 CONFIRM.
-                if [[ "$choice" == hold-meta || "$choice" == release-holds || "$choice" == recheck-hold ]]; then
-                    local hold_dir="" hold_ring="" hold_targets=""
-                    case "$choice" in
-                        hold-meta) hold_dir=hold; hold_ring=meta; hold_targets="$(kernel_hold_target_packages meta 2>/dev/null || true)" ;;
-                        release-holds) hold_dir=unhold; hold_ring=all; hold_targets="$(printf '%s ' "${KERNEL_HELD[@]:-}")" ;;
-                        recheck-hold) hold_dir=unhold; hold_ring=recheck; hold_targets="$(printf '%s ' "${KERNEL_HELD[@]:-}")" ;;
-                    esac
-                    if ! kernel_hold_confirm "$hold_dir" "$hold_ring" "${hold_targets% }"; then
-                        repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
-                        continue
-                    fi
-                elif ! kernel_menu_action_confirm "$choice" "" "${warning_lines:-}"; then
+                # re-prompts (never a session abort).  The hold/release
+                # actions left the menu (the Kernels tab owns them now).
+                if ! kernel_menu_action_confirm "$choice" "" "${warning_lines:-}"; then
                     repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason user-declined)"
                     continue
                 fi
@@ -76002,9 +76159,6 @@ kernel_interactive_menu()
                     remove-orphaned-support) ( kernel_orphaned_support_confirm && repair_kernel_remove_orphaned_support ) || true ;;
                     install-repo-latest) ( KERNEL_REPO_LATEST_PRE_CONFIRMED=1 repair_kernel_install_repo_latest ) || true ;;
                     verify-kernel) ( repair_kernel_verify ) || true ;;
-                    hold-meta) ( kernel_hold_apply hold meta ) || true ;;
-                    release-holds) ( kernel_hold_apply unhold all ) || true ;;
-                    recheck-hold) ( kernel_hold_apply unhold recheck ) || true ;;
                 esac
                 # The chosen sub-action may have mutated the target: drop the
                 # cached baseline so the next display re-collects fresh.
@@ -76015,18 +76169,9 @@ kernel_interactive_menu()
                 dispatched=1
                 # Round 211: the changed-action in-terminal scoped regen (the
                 # verify-kernel read-only action reports unchanged, so it never
-                # triggers the re-emit — the round-195 no-change rule).  The
-                # hold actions emit the D10 scoped set instead of the kernels
-                # set (the exact-row contract).
+                # triggers the re-emit — the round-195 no-change rule).
                 if kernel_status_history_changed; then
-                    case "$choice" in
-                        hold-meta|release-holds|recheck-hold)
-                            interactive_menu_scoped_regen "kernel package capabilities"
-                            ;;
-                        *)
-                            interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
-                            ;;
-                    esac
+                    interactive_menu_scoped_regen "kernel usage boot boot-evidence grub uki"
                 fi
                 continue
             fi
@@ -76937,6 +77082,11 @@ repair_kernel_install_repo_latest()
         repair_change_status "kernels:install-repo-latest" "unchanged|$(reason no-repo-latest-kernel)"
         return 0
     fi
+    # The version being installed, captured BEFORE the post-install
+    # re-collection (kernel_inventory_recollect_after_install resets
+    # KERNEL_REPO_LATEST) so the reboot-required marker below always names
+    # the real identifier.
+    local repo_latest_installed="$KERNEL_REPO_LATEST"
     # Arch/pacman: reinstall the whole unversioned chain (linux + linux-headers)
     # through the guarded pacman backend.  This is the recovery from the
     # single-package `pacman -Syu` stale-running-kernel state: the still-running
@@ -76969,6 +77119,11 @@ repair_kernel_install_repo_latest()
             adaptive_grub_stage
         fi
         repair_change_status "kernels:install-repo-latest" changed
+        # F1 (P1): the installed kernel only takes effect once booted — the
+        # changed verdict carries the reboot-required marker (the decline/
+        # no-op paths returned before this point; the additional-kernel
+        # install's twin).
+        repair_reboot_required_emit kernels "the repository-latest kernel $repo_latest_installed"
         return 0
     fi
     # Fedora/rpm: install the repository-latest kernel via its EXPLICIT NEVRAs
@@ -77007,6 +77162,11 @@ repair_kernel_install_repo_latest()
             adaptive_grub_stage
         fi
         repair_change_status "kernels:install-repo-latest" changed
+        # F1 (P1): the installed kernel only takes effect once booted — the
+        # changed verdict carries the reboot-required marker (the decline/
+        # no-op paths returned before this point; the additional-kernel
+        # install's twin).
+        repair_reboot_required_emit kernels "the repository-latest kernel $repo_latest_installed"
         return 0
     fi
     local image_pkg="linux-image-$KERNEL_REPO_LATEST"
@@ -77061,6 +77221,10 @@ repair_kernel_install_repo_latest()
         adaptive_grub_stage
     fi
     repair_change_status "kernels:install-repo-latest" changed
+    # F1 (P1): the installed kernel only takes effect once booted — the
+    # changed verdict carries the reboot-required marker (the decline/no-op
+    # paths returned before this point; the additional-kernel install's twin).
+    repair_reboot_required_emit kernels "the repository-latest kernel $repo_latest_installed"
 }
 
 # Run one modifying package stage across every detected package-manager

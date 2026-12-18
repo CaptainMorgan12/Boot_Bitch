@@ -290,6 +290,12 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # 135 -> 138 (+3, the batch's remaining preflight/version reads) and array
 # [@] expansions 1407 -> 1406 (-1, a batch refactor dropped one expansion
 # site).  No other audited count changed.
+# the 2026-12-17 integration close (the kernel-unhold direction fix — the
+# hold/release ACTION rows removed from the kernel menu, the strict per-kernel
+# held membership): sort -V and legacy_sort_versions 27 -> 28 (the strict
+# membership probe's sorted held-list build) and array [@] expansions
+# 1406 -> 1404 (-2, the removed menu rows' case-arm loops).  No other audited
+# count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -319,7 +325,7 @@ for rule in \
     'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1406' \
+    'array \[@\] expansions \(all forms\) +1404' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \
@@ -327,7 +333,7 @@ for rule in \
     'sed -i -E +1' \
     'sed -nE +138' \
     'sed -E +45' \
-    'sort -V +27' \
+    'sort -V +28' \
     'date --iso-8601 +5' \
     '=~ regex literal hoists +15' \
     'os-release gates +1' \
@@ -350,7 +356,7 @@ for rule in \
     'shim calls: legacy_current_shell_pid +3' \
     'shim calls: legacy_remount_rw +2' \
     'shim calls: legacy_sed_ext +185' \
-    'shim calls: legacy_sort_versions +27' \
+    'shim calls: legacy_sort_versions +28' \
     'shim calls: legacy_date_iso +5' \
     'shim calls: legacy_lc +98' \
     'shim calls: legacy_uc +20' \

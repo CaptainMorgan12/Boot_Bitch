@@ -2035,7 +2035,10 @@ cmp -s "$WORK_ROOT/rs3-before.txt" "$TARGET_ROOT/boot/grub/grubenv" \
 # ---------------------------------------------------------------------------
 # RS4 (the CONFIRM shapes): the from->to CONFIRM fires through the interactive
 # channel; a decline leaves the grubenv untouched while the default entry
-# action still runs, an accept drives the guarded write.
+# action still runs, an accept drives the guarded write (RS2 already pins the
+# write path + the change status on the direct path — the accept arm asserts
+# only what the interactive dispatch adds: the CONFIRM-fire + the
+# editor-mediated write).
 # ---------------------------------------------------------------------------
 reset_host_grub_repoint_fixture
 if ! (
@@ -2090,10 +2093,8 @@ if ! (
 fi
 grep -Fq 'CONFIRM RE-POINT STALE GRUB SAVED ENTRY' "$WORK_ROOT/rs4b-prompt.txt" \
     || fail_test 'RS4 accept did not fire the re-point CONFIRM'
-grep -Fq 'Repair change status host-default: changed|reason:grub-saved-entry-repointed' "$WORK_ROOT/rs4b.out" \
-    || fail_test 'RS4 accept did not apply the re-point'
-grep -q '^saved_entry=TUXEDO OS GNU/Linux, with TUXEDO ' "$TARGET_ROOT/boot/grub/grubenv" \
-    || fail_test 'RS4 accept did not re-point the saved_entry'
+grep -Fq ' set saved_entry=TUXEDO OS GNU/Linux, with TUXEDO 6.8.2-tuxedo-amd64' "$EFI_TEST_EDITENV_CALLS" \
+    || fail_test 'RS4 accept did not drive the guarded write through grub-editenv'
 
 # ---------------------------------------------------------------------------
 # RS5 (the unavailable gate): a stale saved_entry without the host grub-env

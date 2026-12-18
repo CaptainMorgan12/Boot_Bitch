@@ -8982,6 +8982,20 @@ bool LegacyMainWindow::writeMenuAnswerRecord(const QString &answer)
     }
     const char *data = bytes.data();
     std::size_t remaining = static_cast<std::size_t>(bytes.size());
+    // Round 0.2.35 (L5 — the round-111 writeSecretFile class, decided as
+    // strip-exactly-one): Qt 3.3.7's QCString size() INCLUDES the terminating
+    // NUL, so `record.latin1()` sized the write one byte too long.  Strip
+    // exactly one trailing NUL before the write loop (never a blanket trim):
+    // no legitimate menu answer can end in a NUL (the answer comes from the
+    // input line or a programmatic constant; file paths cannot contain NUL),
+    // so the strip is lossless by construction — the same rationale as the
+    // round-111 writeSecretFile and round-127 authenticateElevation fixes.
+    // The ported helper's answer-file reader (legacy_answer_file_read_record)
+    // stays lenient — it also accepts the legacy NUL-inclusive shape — so the
+    // tolerated consumer is the belt, never the excuse.
+    if (remaining > 0 && data[remaining - 1] == '\0') {
+        --remaining;
+    }
     bool ok = true;
     while (remaining > 0) {
         const ssize_t written = ::write(fd, data, remaining);
