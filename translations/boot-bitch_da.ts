@@ -6640,6 +6640,11 @@
         <translation>Genbyg Arch initramfs billeder med mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Genopbyg DKMS-moduler til kerne %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Optag Alpine apk version</translation>
@@ -6766,9 +6771,8 @@
         <translation>Gendanne pakkevalg efter mislykkedes GPU reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Prøv at geninstallere DKMS automatisk efter header korrektion</translation>
+        <translation type="vanished">Prøv at geninstallere DKMS automatisk efter header korrektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8940,6 +8944,11 @@ Fortsæt kun, hvis du agter at erstatte den klargjorte rollback.</translation>
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1-skabelonforekomsten er aktiveret; TUI-login er konfigureret (intet andet er nødvendigt).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Prøv at geninstallere DKMS automatisk til kerne %1 efter header korrektion</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11775,7 +11784,6 @@ Status: ikke tilgængelig - manglende diagnose: %1</translation>
         <translation>Opgrader installerede pakker (adaptiv APT-simulering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Genopbyg DKMS-moduler</translation>

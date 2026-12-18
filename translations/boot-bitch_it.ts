@@ -6640,6 +6640,11 @@
         <translation>Ricostruire immagini Arch initramfs con mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Ricostruire i moduli DKMS per kernel %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Record Alpine apk versione</translation>
@@ -6766,9 +6771,8 @@
         <translation>Ripristinare le selezioni dei pacchetti dopo la riparazione GPU fallita</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Retry DKMS autoinstallare dopo la correzione dell&apos;intestazione</translation>
+        <translation type="vanished">Retry DKMS autoinstallare dopo la correzione dell&apos;intestazione</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Usa Riavvia ora per riavviare subito, o Più tardi per continuare a lavorare e r
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>L&apos;istanza del template %1 è abilitata; il login TUI è configurato (non serve altro).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Riprova l&apos;autoinstallazione DKMS per kernel %1 dopo la correzione dell&apos;intestazione</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Stato: non disponibile — diagnostica mancante: %1</translation>
         <translation>Aggiornare i pacchetti installati (simulazione APT adattativa)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Ricostruire i moduli DKMS</translation>

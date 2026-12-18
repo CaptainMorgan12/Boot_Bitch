@@ -3171,6 +3171,70 @@ grep -Fq 'adaptive_arch_pacman_repair "$(msg pacman-upgrade-apply)" "Upgrade ins
         assert_single_change_status "$change_out" dkms 'unchanged|reason:module-build-no-modules'
     )
 
+    # The every-kernel dkms refactor: the plain dkms backend builds EVERY
+    # installed kernel (both scopes) — the akmods per-kernel loop is the
+    # reference — and a per-kernel build failure is resolved per kernel, never
+    # a silent partial `changed`.  A recording-fake drives the REAL
+    # adaptive_dkms_repair_backend and asserts the exact `dkms autoinstall -k`
+    # command list on both scopes plus the fail-closed attribution.
+    (
+        module_build_system() { printf 'dkms\n'; }
+        preflight_dkms_backend() { :; }
+        confirm_mutating_stage() { return 0; }
+        repair_kernel_versions() { printf '6.1-a\n6.2-b\n'; }
+        dkms_cmds_file="$fake_root/dkms-autoinstall-cmds"
+        : > "$dkms_cmds_file"
+        run_chroot_try_display() {
+            local label="$1"; shift
+            if [[ "${1:-}" == dkms && "${2:-}" == autoinstall ]]; then
+                printf '%s\n' "$*" >> "$dkms_cmds_file"
+                if [[ -n "${DKMS_FAIL_KVER:-}" && "$*" == *"-k ${DKMS_FAIL_KVER}"* ]]; then
+                    CHROOT_TRY_RC=1
+                    CHROOT_TRY_OUTPUT="Error! Bad return status for module build on kernel: ${DKMS_FAIL_KVER}"
+                else
+                    CHROOT_TRY_RC=0
+                    CHROOT_TRY_OUTPUT=""
+                fi
+                return 0
+            fi
+            CHROOT_TRY_RC=0
+            CHROOT_TRY_OUTPUT=""
+        }
+        run_chroot_try() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT=""; }
+
+        # Host scope: every installed kernel built (never the single
+        # running-kernel unpinned autoinstall).
+        RUNNING_HOST_MODE=1
+        DKMS_FAIL_KVER=""
+        change_out="$(adaptive_dkms_repair_backend)"
+        [[ "$(cat "$dkms_cmds_file")" == $'dkms autoinstall -k 6.1-a\ndkms autoinstall -k 6.2-b' ]] \
+            || { echo "FAIL: host dkms rebuild must run per installed kernel; got: $(cat "$dkms_cmds_file")" >&2; exit 1; }
+        assert_single_change_status "$change_out" dkms 'changed'
+
+        # Target scope: the same per-kernel coverage.
+        : > "$dkms_cmds_file"
+        RUNNING_HOST_MODE=0
+        change_out="$(adaptive_dkms_repair_backend)"
+        [[ "$(cat "$dkms_cmds_file")" == $'dkms autoinstall -k 6.1-a\ndkms autoinstall -k 6.2-b' ]] \
+            || { echo "FAIL: target dkms rebuild must run per installed kernel; got: $(cat "$dkms_cmds_file")" >&2; exit 1; }
+
+        # Fail-closed: one kernel's build fails — the failed kernel (and only
+        # it) reaches the failure resolution, and no bare `changed` is emitted
+        # (never a silent partial changed).
+        : > "$dkms_cmds_file"
+        DKMS_FAIL_KVER="6.1-a"
+        dkms_resolution_file="$fake_root/dkms-resolution-kvers"
+        : > "$dkms_resolution_file"
+        dkms_repair_failure_resolution() { printf '%s\n' "$2" > "$dkms_resolution_file"; return 0; }
+        change_out="$(adaptive_dkms_repair_backend)"
+        [[ "$(cat "$dkms_resolution_file")" == "6.1-a" ]] \
+            || { echo "FAIL: the failed kernel was not attributed; got: $(cat "$dkms_resolution_file")" >&2; exit 1; }
+        if grep -q '^Repair change status dkms: changed$' <<<"$change_out"; then
+            echo 'FAIL: a per-kernel failure must not report a silent changed' >&2
+            exit 1
+        fi
+    )
+
     # GRUB: byte-identical grub.cfg -> unchanged; a regenerated file -> changed.
     mkdir -p "$fake_root/boot/grub"
     printf 'menuentry old\n' > "$fake_root/boot/grub/grub.cfg"

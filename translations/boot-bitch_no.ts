@@ -6640,6 +6640,11 @@
         <translation>Rebuild Arch initramfs bilder med mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Bygg om DKMS-moduler for kjernen %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Opptak Alpine apk versjon</translation>
@@ -6766,9 +6771,8 @@
         <translation>Gjenopprett pakkevalg etter feil GPU reparasjon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Prøv automatisk DKMS etter rettelse av header</translation>
+        <translation type="vanished">Prøv automatisk DKMS etter rettelse av header</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8940,6 +8944,11 @@ Fortsett bare hvis du har tenkt å erstatte den klargjorte rollback.</translatio
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1-malforekomsten er aktivert; TUI-påloggingen er konfigurert (ingenting annet er nødvendig).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Prøv automatisk DKMS for kjernen %1 etter rettelse av header</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11775,7 +11784,6 @@ Status: utilgjengelig — manglende diagnostikk: %1</translation>
         <translation>Oppgrader installerte pakker (adaptiv APT-simulering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Bygg om DKMS-moduler</translation>

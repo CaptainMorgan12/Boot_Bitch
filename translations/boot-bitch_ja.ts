@@ -6640,6 +6640,11 @@
         <translation>mkinitcpio -P でArch initramfs イメージを再構築</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>カーネル%1用のDKMSモジュールを再構築</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>レコードAlpine apkバージョン</translation>
@@ -6766,9 +6771,8 @@
         <translation>失敗したGPU修理の後でパッケージの選択を貯えて下さい</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>ヘッダーの訂正の後でDKMSの自動インストールを試して下さい</translation>
+        <translation type="vanished">ヘッダーの訂正の後でDKMSの自動インストールを試して下さい</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1 テンプレートインスタンスが有効になりました。TUI ログインは設定済みです (他に必要なものはありません)。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>ヘッダー訂正後にカーネル%1用のDKMS自動インストールを再試行</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>アップグレードインストールパッケージ(APTシミュレーション)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS モジュールを再構築</translation>

@@ -6640,6 +6640,11 @@
         <translation>Rebuild Arch initramfs bilder med mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Ombygga DKMS-moduler för kärna %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Alpine apk version</translation>
@@ -6766,9 +6771,8 @@
         <translation>Återställ paketval efter misslyckad GPU-reparation</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Retry DKMS autoinstall efter rubrikkorrigering</translation>
+        <translation type="vanished">Retry DKMS autoinstall efter rubrikkorrigering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8940,6 +8944,11 @@ Fortsätt bara om du tänker ersätta den förberedda återställningen.</transl
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1-mallinstansen är aktiverad; TUI-inloggningen är konfigurerad (inget annat behövs).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Försök DKMS autoinstall för kärna %1 efter rubrikkorrigering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11775,7 +11784,6 @@ Status: otillgänglig – saknad diagnostik: %1</translation>
         <translation>Uppgradera installerade paket (adaptiv APT-simulering)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Ombygga DKMS-moduler</translation>

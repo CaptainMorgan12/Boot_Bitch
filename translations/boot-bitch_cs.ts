@@ -6640,6 +6640,11 @@
         <translation>Obnovit obrázky Arch initramfs s mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Přestavět moduly DKMS pro jádro %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Verze záznamu Alpine apk</translation>
@@ -6766,9 +6771,8 @@
         <translation>Obnovit výběr balíčků po neúspěšné opravě GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Po opravě hlavičky zopakujte automatickou instalaci DKMS</translation>
+        <translation type="vanished">Po opravě hlavičky zopakujte automatickou instalaci DKMS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Použijte Reboot Nyní restartovat okamžitě, nebo později pokračovat v prác
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>Instance šablony %1 je povolena; přihlášení TUI je nakonfigurováno (nic dalšího není potřeba).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Po opravě hlavičky zopakujte automatickou instalaci DKMS pro jádro %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Stav: nedostupný - chybějící diagnostika: %1</translation>
         <translation>Aktualizovat nainstalované balíky (adaptivní APT simulace)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Přestavět moduly DKMS</translation>

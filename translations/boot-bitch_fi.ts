@@ -6640,6 +6640,11 @@
         <translation>Rakenna Arch initramfs-kuvat uudelleen mkinitcpio -P:llä</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Rakenna DKMS-moduulit uudelleen ytimeen %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Record Alpine apk versio</translation>
@@ -6766,9 +6771,8 @@
         <translation>Palauta pakettivalinnat epäonnistuttuasi GPU-korjauksen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Yritä DKMS:ää asentaa automaattisesti otsikkokorjauksen jälkeen</translation>
+        <translation type="vanished">Yritä DKMS:ää asentaa automaattisesti otsikkokorjauksen jälkeen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8940,6 +8944,11 @@ Jatka vain, jos aiot korvata valmistellun palautuksen.</translation>
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1-malli-instanssi on otettu käyttöön; TUI-kirjautuminen on määritetty (muuta ei tarvita).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Yritä DKMS:ää asentaa automaattisesti ytimeen %1 otsikkokorjauksen jälkeen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11775,7 +11784,6 @@ Tila: ei saatavilla, puuttuu vianmääritys: %1</translation>
         <translation>Asennettujen pakettien päivittäminen (mukautuva APT-simulaatio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Rakenna DKMS-moduulit uudelleen</translation>

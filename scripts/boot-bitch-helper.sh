@@ -17789,36 +17789,35 @@ adaptive_akms_repair()
     fi
 }
 
-# Resolve the kernel version a DKMS rebuild must target.  In target mode
-# `dkms autoinstall` defaults to `uname -r` — the RECOVERY HOST's running
-# kernel, because uname(2) reports the host kernel even inside the target
-# chroot — so the rebuild must be pinned to the target's own kernel instead.
-# Read-only evidence: KERNEL_LATEST (the newest installed kernel from the
-# kernel inventory, populated by the cached `kernel` diagnostic baseline or a
-# fresh inventory collection), else the newest installed target kernel from the
-# boot-image inventory.  Host mode returns nothing: a host DKMS rebuild keeps
-# using the running kernel (`uname -r`).
-dkms_target_kernel_version()
+# The fresh-probe token the dkms backend's per-kernel autoinstall loop uses,
+# mirroring preflight_dkms_backend's inventory selection: mkinitfs systems
+# pair Alpine flavor kernels, dracut systems pair Fedora rpm kernels,
+# mkinitcpio/pacman systems enumerate module directories, and the Debian
+# layout enumerates the vmlinuz-* boot images.  With a cached kernel baseline
+# the probe is unused (repair_kernel_versions returns KERNEL_INVENTORY_VERSIONS
+# regardless), but it keeps a direct CLI invocation self-sufficient.
+dkms_repair_kernel_probe()
 {
-    (( RUNNING_HOST_MODE != 1 )) || return 0
-    if [[ -n "${KERNEL_LATEST:-}" ]]; then
-        printf '%s\n' "$KERNEL_LATEST"
-        return 0
+    if [[ "$TARGET_INITRAMFS_BACKEND" == mkinitfs ]]; then
+        printf 'alpine\n'
+    elif [[ "$TARGET_INITRAMFS_BACKEND" == dracut ]]; then
+        printf 'rpm\n'
+    elif [[ "$TARGET_INITRAMFS_BACKEND" == mkinitcpio ]] || [[ "$TARGET_PACKAGE_MANAGER" == pacman ]]; then
+        printf 'arch\n'
+    else
+        printf 'installed\n'
     fi
-    installed_kernel_versions 2>/dev/null | tail -n 1 || true
 }
 
-# Run `dkms autoinstall` for the rebuild/retry step.  In target mode the call
-# is pinned to the target kernel with `-k <kver>`; on the running host it stays
-# unpinned so DKMS uses the host's running kernel as before.
+# Run ONE per-kernel `dkms autoinstall -k <kver>` build.  Both scopes now
+# build EVERY installed kernel (the akmods per-kernel loop is the reference),
+# so the call is always pinned to the named kernel — never the unpinned
+# running-kernel default (`uname -r`, which reports the RECOVERY HOST's kernel
+# even inside a target chroot).
 run_dkms_autoinstall()
 {
     local label="$1" kver="$2"
-    if [[ -n "$kver" ]]; then
-        run_chroot_try_display "$label" dkms autoinstall -k "$kver"
-    else
-        run_chroot_try_display "$label" dkms autoinstall
-    fi
+    run_chroot_try_display "$label" dkms autoinstall -k "$kver"
 }
 
 # Round 69 (the dkms repair's programmatic resolution): parse the failed
@@ -17866,10 +17865,11 @@ dkms_autoinstall_failure_modules()
 # option from the menus) are SURFACED from the failure outcome through the
 # shared guarded remedy functions, each with its own evidence gating.  A
 # changed remedy re-runs the rebuild — the drill's SUCCEEDS leg.  $1 = the
-# failed autoinstall output, $2 = the target kernel the rebuild was pinned to.
+# combined failed autoinstall output, $2 = the space-separated list of kernels
+# whose rebuild failed (the retry rebuilds EVERY one).
 dkms_repair_failure_resolution()
 {
-    local output="$1" target_kver="$2" entry kver mod_ver bound class
+    local output="$1" failed_kvers="$2" entry kver mod_ver bound class
     local verdict_kver="" verdict_mod="" verdict_bound=""
     local -a failures=()
 
@@ -18049,8 +18049,16 @@ dkms_repair_failure_resolution()
     # A proven change re-runs the rebuild — the drill's SUCCEEDS leg: after the
     # module update the rebuild runs against the target kernel.
     if [[ "$remedy_changed" == true ]]; then
-        run_dkms_autoinstall "$(msg retry-dkms-after-remedy)" "$target_kver"
-        if (( CHROOT_TRY_RC == 0 )); then
+        # The every-kernel refactor: the retry re-runs the rebuild for EVERY
+        # affected kernel (never the single pinned target) — a module update
+        # must re-prove the build against each kernel that had failed.
+        local retry_kver retry_ok=true
+        for retry_kver in $failed_kvers; do
+            [[ -n "$retry_kver" ]] || continue
+            run_dkms_autoinstall "$(msg retry-dkms-after-remedy)" "$retry_kver"
+            (( CHROOT_TRY_RC == 0 )) || retry_ok=false
+        done
+        if [[ "$retry_ok" == true ]]; then
             # The rebuild re-run succeeded: the remedy's own change verdict
             # (module-updated) stands — never overwrite it with a bare
             # changed.
@@ -18155,12 +18163,14 @@ dkms_status_residue_classes()
     done <<<"$output"
 }
 
-# Resolve the kernel a differences record reinstalls for: the kernel from the
-# record's own status line (the dkms 2.x shape) > the running kernel on the
-# host (the kernel the host autoinstall builds against) > the target's
-# newest installed kernel (the kernel the target rebuild was pinned to).
-# Prints the kernel or nothing (fail closed — the reinstall cannot name a
-# kernel).  Read-only.
+# Resolve the kernel(s) a differences record reinstalls for: the kernel from
+# the record's own status line (the dkms 2.x shape) when present, else — for
+# a bare record that names no kernel — the scope's OWN installed-kernel
+# inventory (one per line).  Under the every-kernel rebuild the record may
+# describe ANY installed kernel, so the fallback enumerates all of them
+# instead of the single running/newest-kernel assumption.  Prints one kernel
+# per line, or nothing (fail closed — the reinstall cannot name a kernel).
+# Read-only.
 dkms_residue_record_kernel()
 {
     local from_line="$1"
@@ -18168,11 +18178,7 @@ dkms_residue_record_kernel()
         printf '%s\n' "$from_line"
         return 0
     fi
-    if (( RUNNING_HOST_MODE == 1 )); then
-        uname -r
-        return 0
-    fi
-    dkms_target_kernel_version
+    repair_kernel_versions installed
 }
 
 # The residue remedies' terminal CONFIRM: the same 120 s y/Y/yes window and
@@ -18406,7 +18412,7 @@ dkms_repair_residue_resolution()
 {
     local output="$1" incomplete="$2"
     local entry class broken_missing="" broken_source="" diff_unresolved=""
-    local diff_display="" reinstall_pairs="" rec kver mod
+    local diff_display="" reinstall_pairs="" rec kver mod resolved_any="" record_kver=""
     while IFS= read -r entry; do
         [[ -n "$entry" ]] || continue
         class="${entry%%$'\t'*}"
@@ -18421,11 +18427,14 @@ dkms_repair_residue_resolution()
                 broken_source="${broken_source:+$broken_source, }$mod"
                 ;;
             differences)
-                kver="$(dkms_residue_record_kernel "$kver" 2>/dev/null || true)"
-                if [[ -n "$kver" ]]; then
-                    diff_display="${diff_display:+$diff_display, }$mod (kernel $kver)"
-                    reinstall_pairs="${reinstall_pairs:+$reinstall_pairs }$mod|$kver"
-                else
+                resolved_any=""
+                while IFS= read -r record_kver; do
+                    [[ -n "$record_kver" ]] || continue
+                    resolved_any=1
+                    diff_display="${diff_display:+$diff_display, }$mod (kernel $record_kver)"
+                    reinstall_pairs="${reinstall_pairs:+$reinstall_pairs }$mod|$record_kver"
+                done < <(dkms_residue_record_kernel "$kver" 2>/dev/null || true)
+                if [[ -z "$resolved_any" ]]; then
                     diff_unresolved="${diff_unresolved:+$diff_unresolved, }$mod"
                 fi
                 ;;
@@ -18497,7 +18506,9 @@ dkms_repair_residue_resolution()
 
 adaptive_dkms_repair_backend()
 {
-    local target_kver=""
+    local kver probe
+    local -a failed_kvers=()
+    local failed_output=""
     preflight_dkms_backend
     if [[ "${DKMS_NO_MODULES:-0}" == 1 ]]; then
         # A3 invariant: the preflight proved the dkms state EMPTY (no modules
@@ -18506,9 +18517,6 @@ adaptive_dkms_repair_backend()
         # autoinstall runs, and the stage reports the proven no-op.
         repair_change_status dkms "unchanged|$(reason module-build-no-modules)"
         return 0
-    fi
-    if (( RUNNING_HOST_MODE != 1 )); then
-        target_kver="$(dkms_target_kernel_version)"
     fi
     # Round 6: the real module rebuild is confirmed on the PROMPT/ANSWER
     # channel right before it runs (the preflight above already passed; the
@@ -18519,23 +18527,38 @@ adaptive_dkms_repair_backend()
         repair_change_status dkms "skipped|$(reason user-declined)"
         return 0
     fi
-    run_dkms_autoinstall "$(msg rebuild-dkms-modules)" "$target_kver"
-    if ((CHROOT_TRY_RC != 0)); then
-        if grep -Eiq 'kernel headers.*(not found|missing)|your kernel headers.*cannot be found|/lib/modules/.*/build.*(missing|no such)' \
-            <<<"$CHROOT_TRY_OUTPUT"; then
-            msg_log dkms-known-missing-headers
-            preflight_dkms_backend
-            run_dkms_autoinstall "$(msg retry-dkms-autoinstall)" "$target_kver"
+    # The every-kernel ruling: rebuild EVERY installed kernel — the akmods
+    # per-kernel loop is the reference.  Both scopes enumerate their OWN
+    # kernel inventory (never the recovery host's running kernel), so a host
+    # scope now builds its non-running kernels too (the
+    # `nvidia-current-open:absent`-on-a-non-running-kernel class resolves).
+    # A per-kernel build that fails is collected below and resolved per
+    # kernel — never a silent partial `changed`.
+    probe="$(dkms_repair_kernel_probe)"
+    while IFS= read -r kver; do
+        [[ -n "$kver" ]] || continue
+        run_dkms_autoinstall "$(msg rebuild-dkms-modules "$kver")" "$kver"
+        if ((CHROOT_TRY_RC != 0)); then
+            if grep -Eiq 'kernel headers.*(not found|missing)|your kernel headers.*cannot be found|/lib/modules/.*/build.*(missing|no such)' \
+                <<<"$CHROOT_TRY_OUTPUT"; then
+                msg_log dkms-known-missing-headers
+                preflight_dkms_backend
+                run_dkms_autoinstall "$(msg retry-dkms-autoinstall "$kver")" "$kver"
+            fi
         fi
-    fi
-    if ((CHROOT_TRY_RC != 0)); then
+        if ((CHROOT_TRY_RC != 0)); then
+            failed_kvers+=("$kver")
+            failed_output+="${failed_output:+$failed_output$'\n'}$CHROOT_TRY_OUTPUT"
+        fi
+    done < <(repair_kernel_versions "$probe")
+    if ((${#failed_kvers[@]} > 0)); then
         # Round 69 (the dkms repair's programmatic resolution): the failed
-        # rebuild is CLASSIFIED from the failing module's own make.log, the
-        # verdict names the module + the kernel + the declared compatibility
-        # bound, and the per-kernel remedies are surfaced from the failure
-        # outcome — never the bare exit death.  A changed remedy re-runs the
-        # rebuild (the removal leg: the module gone -> the rebuild succeeds).
-        dkms_repair_failure_resolution "$CHROOT_TRY_OUTPUT" "$target_kver"
+        # per-kernel builds are CLASSIFIED from the failing module's own
+        # make.log, the verdict names the module + the kernel + the declared
+        # compatibility bound, and the per-kernel remedies are surfaced from
+        # the failure outcome — never the bare exit death.  A changed remedy
+        # re-runs the rebuild for every affected kernel.
+        dkms_repair_failure_resolution "$failed_output" "${failed_kvers[*]}"
         return 0
     fi
     run_chroot_try "$(msg post-repair-dkms-status)" dkms status

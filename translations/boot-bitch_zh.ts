@@ -6640,6 +6640,11 @@
         <translation>重建带有 mkinitcpio - P 的 Arch initramfs 图像</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>重建内核%1的DKMS模块</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>记录高山apk版本</translation>
@@ -6766,9 +6771,8 @@
         <translation>GPU 修复失败后恢复软件包选择</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>在标题修正后重试 DKMS 自动安装</translation>
+        <translation type="vanished">在标题修正后重试 DKMS 自动安装</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8940,6 +8944,11 @@ Continue only if you intend to replace the staged rollback.</source>
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1 模板实例已启用；TUI 登录已配置（无需其他操作）。</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>在标题修正后重试内核%1的DKMS自动安装</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11775,7 +11784,6 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>升级安装的软件包(适应性APT模拟)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>重建 DKMS 模块</translation>

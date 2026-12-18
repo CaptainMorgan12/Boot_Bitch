@@ -6435,6 +6435,15 @@
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Bygg om DKMS-moduler for kjernen %1</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Prøv DKMS automatisk installasjon for kjernen %1 etter header-korrigering</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Bygg om DKMS-moduler</translation>
@@ -6580,9 +6589,8 @@
         <translation>Gjenopprett pakkevalg etter feil GPU reparasjon</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Prøv dkms automatisk installasjon etter header-korrigering</translation>
+        <translation type="vanished">Prøv dkms automatisk installasjon etter header-korrigering</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>

@@ -6640,6 +6640,11 @@
         <translation>Восстановление изображений Arch initramfs с помощью mkinitcpio-P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Восстановление модулей DKMS для ядра %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Альпийская версия apk</translation>
@@ -6766,9 +6771,8 @@
         <translation>Восстановление пакетов после неудачного ремонта GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Автоустановка DKMS после коррекции заголовка</translation>
+        <translation type="vanished">Автоустановка DKMS после коррекции заголовка</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>Экземпляр шаблона %1 включён; вход в TUI настроен (больше ничего не требуется).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Повторить автоустановку DKMS для ядра %1 после коррекции заголовка</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>Обновление установленных пакетов (адаптивное моделирование APT)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Восстановление модулей DKMS</translation>

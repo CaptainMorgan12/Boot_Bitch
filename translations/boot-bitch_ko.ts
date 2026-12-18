@@ -6640,6 +6640,11 @@
         <translation>mkinitcpio -P와 Arch initramfs 이미지를 재구성</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>커널 %1를 위한 DKMS 모듈 구축</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>레코드 알파인 apk 버전</translation>
@@ -6766,9 +6771,8 @@
         <translation>Restore 패키지 선택 후 실패 GPU 수리</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Retry DKMS 자동 설치 후 헤더 보정</translation>
+        <translation type="vanished">Retry DKMS 자동 설치 후 헤더 보정</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1 템플릿 인스턴스가 활성화되었습니다. TUI 로그인이 구성되었습니다(다른 것은 필요하지 않습니다).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>헤더 보정 후 커널 %1용 DKMS 자동 설치 재시도</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>업그레이드된 패키지(APT 시뮬레이션)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS 모듈 구축</translation>

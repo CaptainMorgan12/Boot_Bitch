@@ -6640,6 +6640,11 @@
         <translation>Reconstruieşte imagini Arch initramfs cu mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Reconstrucția modulelor DKMS pentru nucleul %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Înregistrează versiunea Alpine apk</translation>
@@ -6766,9 +6771,8 @@
         <translation>Restabilește selecția pachetelor după repararea GPU eșuată</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Retry DKMS autoinstalare după corectarea antetului</translation>
+        <translation type="vanished">Retry DKMS autoinstalare după corectarea antetului</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>Instanța de șablon %1 este activată; autentificarea TUI este configurată (nu mai este nevoie de nimic altceva).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Reîncercați DKMS autoinstalarea pentru nucleul %1 după corectarea antetului</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <translation>Actualizează pachetele instalate ( Simulare adaptivă APT)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Reconstrucția modulelor DKMS</translation>

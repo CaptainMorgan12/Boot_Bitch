@@ -6640,6 +6640,11 @@
         <translation>Rebuild Arch initramfs-Bilder mit mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>DKMS-Module für Kernel %1 neu aufbauen</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Alpine apk-Version aufzeichnen</translation>
@@ -6766,9 +6771,8 @@
         <translation>Paketauswahl nach fehlgeschlagener GPU-Reparatur wiederherstellen</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>DKMS-Autoinstallation nach Headerkorrektur wiederholen</translation>
+        <translation type="vanished">DKMS-Autoinstallation nach Headerkorrektur wiederholen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Verwenden Sie Reboot Now, um sofort neu zu starten, oder Later, um weiterzuarbei
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>Die %1-Vorlageninstanz ist aktiviert; das TUI-Login ist konfiguriert (nichts weiter ist erforderlich).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>DKMS-Autoinstallation für Kernel %1 nach Headerkorrektur wiederholen</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11653,7 +11662,6 @@ Paket: %1
         <translation>Installierte Pakete aktualisieren (adaptive APT-Simulation)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS-Module neu aufbauen</translation>

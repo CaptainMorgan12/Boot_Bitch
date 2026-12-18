@@ -6640,6 +6640,11 @@
         <translation>Yeniden inşa Arch initramfs görüntüleri ile mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>DKMS modüllerini çekirdek %1 için yeniden derle</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Rekor Alp apk versiyonu</translation>
@@ -6766,9 +6771,8 @@
         <translation>Başarısız GPU onarımdan sonra paket seçimi geri yükleme</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Retry DKMS, başlık düzeltmeden sonra otomatikleştir</translation>
+        <translation type="vanished">Retry DKMS, başlık düzeltmeden sonra otomatikleştir</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Hemen yeniden başlatmak için Şimdi Yeniden Başlat&apos;ı, çalışmaya deva
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>%1 şablon örneği etkinleştirildi; TUI oturumu yapılandırıldı (başka bir şeye gerek yok).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>DKMS autoinstall&apos;ı başlık düzeltmesinden sonra çekirdek %1 için yeniden dene</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Durum: Yok - teşhis eksik: %1</translation>
         <translation>Yükseltilmiş paketler (a Adapt APT Simülasyonu)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Rebuild DKMS modülleri</translation>

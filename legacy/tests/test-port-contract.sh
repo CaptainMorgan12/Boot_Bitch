@@ -296,6 +296,14 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # membership probe's sorted held-list build) and array [@] expansions
 # 1406 -> 1404 (-2, the removed menu rows' case-arm loops).  No other audited
 # count changed.
+# the dkms every-kernel round (2026-12-18, the per-kernel autoinstall loop):
+# array [@] expansions 1404 -> 1405 (the per-kernel failure collection's
+# indexed `failed_kvers` array — its `${#failed_kvers[@]}` count guard and the
+# `${failed_kvers[*]}` join into the failure-resolution call).  The round's
+# `done < <(repair_kernel_versions "$probe")` feed is a single process
+# substitution, not a mount-sweep hot-loop site, so the mount-sweep
+# process-substitution rewrite count is unchanged (6).  No other audited
+# count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -325,7 +333,7 @@ for rule in \
     'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1404' \
+    'array \[@\] expansions \(all forms\) +1405' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

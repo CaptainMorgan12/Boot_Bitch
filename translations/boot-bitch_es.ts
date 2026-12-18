@@ -6640,6 +6640,11 @@
         <translation>Recuperar Arch initramfs imágenes con mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>Reconstruir los módulos DKMS para kernel %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Registrar la versión Alpine apk</translation>
@@ -6766,9 +6771,8 @@
         <translation>Restaurar las selecciones de paquetes después de la reparación fallida GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Retry DKMS autoinstalación después de la corrección del encabezado</translation>
+        <translation type="vanished">Retry DKMS autoinstalación después de la corrección del encabezado</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Use Reboot Ahora para reiniciar inmediatamente, o más tarde para seguir trabaja
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>La instancia de plantilla %1 está habilitada; el inicio de sesión TUI está configurado (no se necesita nada más).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>Reintentar la autoinstalación de DKMS para kernel %1 después de la corrección del encabezado</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11653,7 +11662,6 @@ Paquete: %1
         <translation>Actualizar paquetes instalados (simulación APT adaptativa)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>Reconstruir los módulos DKMS</translation>

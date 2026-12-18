@@ -6640,6 +6640,11 @@
         <translation>إعادة بناء صور initramfs في Arch عبر mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>إعادة بناء وحدات DKMS للنواة %1</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Record Alpine apk</translation>
@@ -6766,9 +6771,8 @@
         <translation>انتقاء حزمة إعادة الشراء بعد فشل إصلاح نظام الأفضليات المعمم</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>إعادة محاولة التثبيت التلقائي لـ DKMS بعد تصحيح الرؤوس</translation>
+        <translation type="vanished">إعادة محاولة التثبيت التلقائي لـ DKMS بعد تصحيح الرؤوس</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>تم تمكين مثيل القالب %1؛ تمت تهيئة تسجيل الدخول النصي (TUI) (لا حاجة إلى أي شيء آخر).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>إعادة محاولة التثبيت التلقائي لـ DKMS للنواة %1 بعد تصحيح الرؤوس</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11656,7 +11665,6 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>ترقية الحزم المثبتة (محاكاة APT تكيفية)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>إعادة بناء وحدات DKMS</translation>

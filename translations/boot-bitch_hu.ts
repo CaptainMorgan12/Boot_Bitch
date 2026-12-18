@@ -6640,6 +6640,11 @@
         <translation>Újjáépíteni az Arch initramfs képeket mkinitcpio -P-vel</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>DKMS modulok újjáépítése a kernel %1-hez</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Record Alpine apk változat</translation>
@@ -6766,9 +6771,8 @@
         <translation>A csomag kiválasztása a GPU javítás sikertelensége után</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>A DKMS automatikus telepítése fejléc korrekció után</translation>
+        <translation type="vanished">A DKMS automatikus telepítése fejléc korrekció után</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8902,6 +8906,11 @@ Használja a Reboot Now-t az azonnali újraindításhoz, vagy később a manuál
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>A(z) %1 sablonpéldány engedélyezve van; a TUI-bejelentkezés konfigurálva van (semmi másra nincs szükség).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>A DKMS automatikus telepítésének újrapróbálása a kernel %1-hez fejléc korrekció után</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11713,7 +11722,6 @@ Status: unavailable — missing diagnostic: %1</source>
         <translation>Telepített csomagok frissítése (adaptív APT szimuláció)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS modulok újjáépítése</translation>

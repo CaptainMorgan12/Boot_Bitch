@@ -6640,6 +6640,11 @@
         <translation>Arch initramfs-afbeeldingen opnieuw bouwen met mkinitcpio -P</translation>
     </message>
     <message>
+        <location filename="../src/MainWindow.cpp" line="4972"/>
+        <source>Rebuild DKMS modules for kernel %1</source>
+        <translation>DKMS modules voor kernel %1 herbouwen</translation>
+    </message>
+    <message>
         <location filename="../src/MainWindow.cpp" line="4973"/>
         <source>Record Alpine apk version</source>
         <translation>Record Alpine apk versie</translation>
@@ -6766,9 +6771,8 @@
         <translation>Pakketselecties herstellen na mislukte GPU reparatie</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="5000"/>
         <source>Retry DKMS autoinstall after header correction</source>
-        <translation>Herstart DKMS automatisch installeren na headercorrectie</translation>
+        <translation type="vanished">Herstart DKMS automatisch installeren na headercorrectie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5001"/>
@@ -8940,6 +8944,11 @@ Ga alleen door als u van plan bent om de klaargezette terugrol te vervangen.</tr
         <location filename="../src/MainWindow.cpp" line="4325"/>
         <source>The %1 template instance is enabled; the TUI login is configured (nothing else is needed).</source>
         <translation>De %1-sjablooninstantie is ingeschakeld; de TUI-aanmelding is geconfigureerd (verder is er niets nodig).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="5000"/>
+        <source>Retry DKMS autoinstall for kernel %1 after header correction</source>
+        <translation>DKMS automatisch installeren voor kernel %1 opnieuw proberen na headercorrectie</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11047"/>
@@ -11775,7 +11784,6 @@ Status: niet beschikbaar, ontbrekende diagnose: %1</translation>
         <translation>Upgrade geïnstalleerde pakketten (adaptive APT simulatie)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="4972"/>
         <location filename="../src/MainWindow.cpp" line="35287"/>
         <source>Rebuild DKMS modules</source>
         <translation>DKMS modules herbouwen</translation>

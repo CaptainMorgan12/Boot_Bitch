@@ -309,7 +309,7 @@ Rebuild %1 kernel modules.
 Rebuild AKMS
 Rebuild AKMS modules
 Rebuild DKMS
-Rebuild DKMS modules
+Rebuild DKMS modules for kernel %1
 Rebuild Initramfs
 Rebuild akmods
 Rebuild akmods modules
@@ -1275,7 +1275,7 @@ Restoring missing host TUXEDO UKI firmware entry on %1 as '%2'; existing host, r
 Restoring reconciled BootNext: %1
 Restoring reconciled EFI BootOrder (all pre-existing entries retained): %1
 Restoring the OpenRC default-runlevel link for %1 (offline only; the service is NOT started).
-Retry DKMS autoinstall after header correction
+Retry DKMS autoinstall for kernel %1 after header correction
 Retry GRUB EFI bootloader files without NVRAM update
 Retry GRUB configuration after mapper alias correction
 Retry initramfs for %1 after mapper alias correction
