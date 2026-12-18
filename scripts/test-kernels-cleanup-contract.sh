@@ -167,6 +167,30 @@ grep -q 'remove-orphaned-support) repair_kernel_remove_orphaned_support' "$HELPE
 grep -q 'rpm) rpm_cleanup_orphaned_kernel_devel' "$HELPER" || fail 'remove-orphaned-headers has no rpm dispatch'
 grep -q 'apt_installed_kernel_packages; apt_config_files_kernel_image_packages' "$HELPER" || fail 'partial probe does not enumerate removed-but-not-purged image metas'
 
+# ---- C1 (the 2026-12-18 verify-only ruling) static wiring ------------------
+# The scoped mode exists on adaptive_initramfs_repair (the removal/install
+# callers pass `verify-only`; every other caller keeps the default full shape).
+grep -q 'local repair_mode="${1:-full}"' "$HELPER" \
+    || fail 'adaptive_initramfs_repair has no verify-only mode parameter'
+grep -q 'repair_mode" == verify-only' "$HELPER" \
+    || fail 'the verify-only skip guard is missing from adaptive_initramfs_repair'
+# The removal/install callers pass the mode; the explicit initramfs repair
+# (the stage dispatch and the validation dispatch) keeps the full shape.
+grep -q 'adaptive_initramfs_repair verify-only' "$HELPER" \
+    || fail 'no removal/install caller passes the verify-only mode'
+grep -q 'initramfs) adaptive_initramfs_repair ;;' "$HELPER" \
+    || fail 'the explicit initramfs repair dispatch must keep the full shape'
+# The trial builds stay in the verify-only shape: the preflight (the
+# temporary boot-stack proof) still runs before the skip decision.
+awk '/^adaptive_initramfs_repair\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'preflight_initramfs' >/dev/null \
+    || fail 'the verify-only shape dropped the per-kernel trial builds (preflight_initramfs)'
+# The UKI-embed consumer keeps the real -u (the UKI regeneration consumes the
+# kernel inventory); the skip only fires on a non-UKI layout.
+awk '/^adaptive_initramfs_repair\(\)$/,/^}/' "$HELPER" \
+    | grep -F 'is_tuxedo_uki_layout' >/dev/null \
+    || fail 'the verify-only shape does not consult the UKI-embed consumer gate'
+
 # ---------------------------------------------------------------------------
 # Behavioural harness
 # ---------------------------------------------------------------------------
@@ -2498,6 +2522,174 @@ repair_kernel_remove_oldest
 grep -q '7.1.8.2-tuxedo-amd64' <<<"$INITRAMFS_KERNELS" \
     && fail 'initramfs rebuild must never target the removed kernel'
 KERNEL_BASELINE_B64=""
+
+# ---- C1: the verify-only shape (the 2026-12-18 ruling) ----------------------
+# The removal/install flows pass the scoped mode: the per-kernel trial builds
+# (preflight_initramfs — the temporary boot-stack proof) stay for EVERY
+# surviving kernel; the real `update-initramfs -u` image rewrite runs only
+# where an artifact genuinely consumed the removed/added kernel — the
+# UKI-embed chain on a UKI-primary layout, and the -c create for a genuinely
+# MISSING image.  A survivor with an unchanged existing image gets the trial
+# verification only.  Recording fakes; nothing is executed.
+# Re-source the helper to restore the REAL adaptive_initramfs_repair (the
+# previous section stubbed it at the top level), then re-establish the Debian
+# harness environment exactly like the round-2408 section does.
+source <(sed '/^main "$@"/d' "$HELPER")
+trap cleanup_sandbox EXIT
+
+rearm_preflight_stub
+TARGET_ROOT="$fake_root"
+RUNNING_HOST_MODE=0
+SESSION_DIR="$sandbox/session"
+SESSION_LOG="$sandbox/session.log"
+mkdir -p "$SESSION_DIR"
+: > "$SESSION_LOG"
+DPKG_PATH_OWNER_INDEX=""
+profile_target_backends() {
+    TARGET_DISTRO_FAMILY=debian
+    TARGET_PACKAGE_MANAGERS=(apt/dpkg)
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    TARGET_SERVICE_MANAGERS=(systemd)
+    TARGET_SERVICE_MANAGER=systemd
+    TARGET_DISPLAY_BACKEND=systemd
+    TARGET_INITRAMFS_BACKENDS=(initramfs-tools)
+    TARGET_INITRAMFS_BACKEND=initramfs-tools
+    TARGET_LOGGING_BACKEND=journald
+    TARGET_BOOTLOADER_BACKEND=grub
+    TARGET_ESP_MOUNT=unresolved
+    TARGET_KERNEL_LAYOUT='versioned vmlinuz-* kernels'
+    TARGET_REPAIR_BACKEND='Debian/APT'
+}
+running_kernel_version() { printf '%s\n' "${FAKE_RUNNING-7.1.9.1-tuxedo-amd64}"; }
+FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+(
+    KERNEL_REMOVE_MODE=""
+    KERNEL_STAGE_STATUS_KEY="kernels"
+    VERIFY_LOG="$sandbox/verify-only.log"
+    : > "$VERIFY_LOG"
+    preflight_initramfs() { printf 'preflight\n' >> "$VERIFY_LOG"; }
+    run_chroot_try_display() {
+        local label="$1" args
+        shift
+        CHROOT_TRY_RC=0
+        CHROOT_TRY_OUTPUT=''
+        args="$*"
+        printf 'apply:%s\n' "$args" >> "$VERIFY_LOG"
+        if [[ "$args" == "update-initramfs -c -k "* ]]; then
+            printf 'x' > "$TARGET_ROOT/boot/initrd.img-${args##* }"
+        fi
+    }
+    run_selected_chroot() { return 0; }
+    run_chroot_try() { CHROOT_TRY_RC=0; CHROOT_TRY_OUTPUT=''; return 0; }
+    initramfs_image_fingerprint() { printf 'fp\n'; }
+    is_tuxedo_uki_layout() { return 1; }
+
+    # Non-UKI layout, every survivor's image present: trial builds only, no
+    # -u rewrite, no -c create.  The fixture's initrd images are empty files;
+    # fill them with real content (the helper's -s check treats an empty
+    # image as a genuinely missing one).
+    write_tuxedo_fixture
+    printf 'dummy\n' > "$fake_root/boot/initrd.img-7.1.8.2-tuxedo-amd64"
+    printf 'dummy\n' > "$fake_root/boot/initrd.img-7.1.9.1-tuxedo-amd64"
+    recollect_kernel_inventory
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    adaptive_initramfs_repair verify-only >/dev/null 2>&1
+    grep -q '^preflight$' "$VERIFY_LOG" \
+        || fail 'verify-only must keep the per-kernel trial builds (preflight)'
+    grep -q 'apply:update-initramfs -u' "$VERIFY_LOG" \
+        && fail 'verify-only on a non-UKI layout must not rewrite the survivors (-u ran)'
+    grep -q 'apply:update-initramfs -c' "$VERIFY_LOG" \
+        && fail 'verify-only must not create an image that already exists'
+
+    # A genuinely MISSING image still gets the -c create (the boot-critical
+    # image must exist — a real consumer of the kernel inventory).
+    : > "$VERIFY_LOG"
+    rm -f "$fake_root/boot/initrd.img-7.1.8.2-tuxedo-amd64"
+    adaptive_initramfs_repair verify-only >/dev/null 2>&1
+    grep -q 'apply:update-initramfs -c -k 7.1.8.2-tuxedo-amd64' "$VERIFY_LOG" \
+        || fail 'verify-only must still create a genuinely missing image (-c)'
+    grep -q 'apply:update-initramfs -u' "$VERIFY_LOG" \
+        && fail 'verify-only with one missing image must not rewrite the unchanged survivors'
+    [[ -f "$fake_root/boot/initrd.img-7.1.8.2-tuxedo-amd64" ]] \
+        || fail 'the -c create must leave the image in place'
+
+    # The UKI-embed consumer keeps the real -u for EVERY surviving kernel.
+    : > "$VERIFY_LOG"
+    is_tuxedo_uki_layout() { return 0; }
+    adaptive_initramfs_repair verify-only >/dev/null 2>&1
+    for kver in 7.1.8.2-tuxedo-amd64 7.1.9.1-tuxedo-amd64; do
+        grep -q "apply:update-initramfs -u -k $kver" "$VERIFY_LOG" \
+            || fail "verify-only on a UKI-primary layout must keep the real -u for $kver"
+    done
+)
+
+# ---- C1: the removal/install callers pass the verify-only mode --------------
+(
+    write_tuxedo_fixture
+    recollect_kernel_inventory
+    MODE_CAPTURE="$sandbox/initramfs-mode.log"
+    : > "$MODE_CAPTURE"
+    run_package_stage() { KERNEL_CLEANUP_APPLIED=true; }
+    kernel_cleanup_stage() { KERNEL_CLEANUP_APPLIED=true; }
+    adaptive_initramfs_repair() { printf '%s\n' "${1:-full}" > "$MODE_CAPTURE"; }
+    adaptive_extlinux_repair() { :; }
+    adaptive_grub_stage() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    repair_kernel_cleanup >/dev/null 2>&1 || true
+    grep -qx 'verify-only' "$MODE_CAPTURE" \
+        || fail "repair_kernel_cleanup must pass verify-only, got: $(cat "$MODE_CAPTURE")"
+    repair_kernel_remove_oldest >/dev/null 2>&1 || true
+    grep -qx 'verify-only' "$MODE_CAPTURE" \
+        || fail "repair_kernel_remove_oldest must pass verify-only, got: $(cat "$MODE_CAPTURE")"
+    # The explicit initramfs repair (the stage dispatch shape) keeps the full
+    # shape: a bare call receives no mode.
+    adaptive_initramfs_repair >/dev/null 2>&1 || true
+    grep -qx 'full' "$MODE_CAPTURE" \
+        || fail "a bare adaptive_initramfs_repair call must stay the full shape, got: $(cat "$MODE_CAPTURE")"
+)
+
+# ---- C2 condensation smoke (the counted lines + the fail-open re-print) -----
+(
+    SNAP_OUT="$(bash -c 'source <(sed "/^main \"\$@\"\$/d" "$1"); repair_log_filter' _ "$HELPER" <<'SNAPEOF'
+Detecting snapshots ...
+Found snapshot: 2024-01-15 12:00:00 | @/.snapshots/1/snapshot | pre |
+Found snapshot: 2024-01-16 12:00:00 | @/.snapshots/2/snapshot | post |
+Found 2 snapshot(s)
+done
+SNAPEOF
+)"
+    grep -q 'GRUB snapshot scan: 2 snapshot(s) listed (2 line(s) suppressed)' <<<"$SNAP_OUT" \
+        || fail 'the snapshot listing pass must collapse to the counted line'
+    grep -q 'Detecting snapshots ...' <<<"$SNAP_OUT" \
+        || fail 'the Detecting snapshots wrapper must stay'
+    grep -q 'Found 2 snapshot(s)' <<<"$SNAP_OUT" \
+        || fail 'the Found N snapshot(s) wrapper must stay'
+    grep -q 'Found snapshot:' <<<"$SNAP_OUT" \
+        && fail 'the per-snapshot rows must be suppressed'
+    FAIL_OUT="$(bash -c 'source <(sed "/^main \"\$@\"\$/d" "$1"); repair_log_filter' _ "$HELPER" <<'FAILEOF'
+Detecting snapshots ...
+Found snapshot: A | @/.snapshots/1/snapshot | pre |
+Found snapshot: B | @/.snapshots/2/snapshot | post |
+error: grub-mkconfig failed.
+FAILEOF
+)"
+    grep -q 'Found snapshot: A | @/.snapshots/1/snapshot | pre |' <<<"$FAIL_OUT" \
+        || fail 'a failing snapshot pass must re-print its rows (the fail-open)'
+    grep -q 'error: grub-mkconfig failed.' <<<"$FAIL_OUT" \
+        || fail 'the failure line must stay visible'
+)
+
+# Re-establish the harness stubs the following sections rely on (the
+# FRESH-inventory section defined them at the top level and the sections
+# below reuse them; this section's helper re-source restored the real
+# functions, which must not leak into those sandbox fixtures).
+adaptive_initramfs_repair() {
+    INITRAMFS_KERNELS="$(repair_kernel_versions installed | paste -sd, -)"
+}
+adaptive_grub_stage() { :; }
+adaptive_extlinux_repair() { :; }
 
 # ---- orphaned kernel components (zombie) detection and removal --------------
 write_tuxedo_fixture

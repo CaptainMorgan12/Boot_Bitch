@@ -53,7 +53,10 @@ fail_test() { echo "FAIL: $*" >&2; exit 1; }
 # filter, so the count moved 26 -> 28; the live Fedora snapshot-findings
 # round: the ride-the-root target home snapshot's snapper create transcript
 # (create_snapshot_target_home_rides_root) runs through the filter, so the
-# count moved 28 -> 29).
+# count moved 28 -> 29; the 2026-12-18 C round: preflight_grub's
+# trial-generation stderr print runs through the filter too (the C2.1
+# snapshot-listing condensation covers the tool's trial pass), so the count
+# moved 29 -> 30).
 # ---------------------------------------------------------------------------
 grep -q '^repair_log_filter()' "$HELPER" || fail_test 'missing repair_log_filter helper'
 # The 2026-12-10 session-storage round: the rollback transaction's filtered
@@ -61,8 +64,8 @@ grep -q '^repair_log_filter()' "$HELPER" || fail_test 'missing repair_log_filter
 # tee) instead of a bare tee, so the count matches either tee form — the
 # invariant is the FILTER, not the tee spelling.
 filtered_pipelines="$(grep -cE 'repair_log_filter \| (tee -a "\$SESSION_LOG"|session_log_tee)' "$HELPER" || true)"
-[[ "$filtered_pipelines" -eq 29 ]] \
-    || fail_test "expected 29 filtered transcript pipelines, found $filtered_pipelines"
+[[ "$filtered_pipelines" -eq 30 ]] \
+    || fail_test "expected 30 filtered transcript pipelines, found $filtered_pipelines"
 
 # ---------------------------------------------------------------------------
 # Fixture: the exact verbose block shape observed in the TUXEDO repair log,
@@ -254,4 +257,129 @@ grep -Fqx 'caller=de_DE.UTF-8' <<<"$locale_out" \
 sed -n '/^rpm_transaction_try()$/,/^}/p' "$HELPER" | grep -F 'LC_ALL=C' >/dev/null \
     || fail_test 'dnf5 simulation lost its LC_ALL=C pin'
 
-echo "PASS: repair-log TPM2/LUKS verbose noise is filtered with errors preserved."
+# ---------------------------------------------------------------------------
+# The 2026-12-18 C2 condensation fixtures (the C rulings): the snapshot
+# listing passes collapse to one counted line per pass (the wrappers stay,
+# the per-snapshot rows are suppressed), a pass flushed by an error line
+# re-prints its rows (the fail-open), and the repeated mechanical UKI/GRUB
+# regeneration blocks inside ONE transcript collapse to counted one-liners
+# (first block verbatim, middle repeats suppressed, final proof kept).
+# ---------------------------------------------------------------------------
+filter_run() { bash -c 'source <(sed "/^main \"\$@\"\$/d" "$1"); repair_log_filter' _ "$HELPER" <<<"$1"; }
+
+# C2.1: one snapshot listing pass inside a grub regeneration collapses to one
+# counted line; the Detecting/Found-N wrappers stay and the rows are gone.
+snap_pass="Detecting snapshots ...
+Found snapshot: 2024-01-15 12:00:00 | @/.snapshots/1/snapshot | pre    | N/A |
+Found snapshot: 2024-01-16 12:00:00 | @/.snapshots/2/snapshot | post   | N/A |
+Found snapshot: 2024-01-17 12:00:00 | @/.snapshots/3/snapshot | single | N/A |
+Found 3 snapshot(s)
+done"
+snap_out="$(filter_run "$snap_pass")"
+grep -Fq 'GRUB snapshot scan: 3 snapshot(s) listed (3 line(s) suppressed)' <<<"$snap_out" \
+    || fail_test "the snapshot pass did not collapse to the counted line: $snap_out"
+grep -Fq 'Detecting snapshots ...' <<<"$snap_out" \
+    || fail_test 'the Detecting snapshots wrapper was dropped'
+grep -Fq 'Found 3 snapshot(s)' <<<"$snap_out" \
+    || fail_test 'the Found N snapshot(s) wrapper was dropped'
+grep -Fq 'Found snapshot:' <<<"$snap_out" \
+    && fail_test 'the per-snapshot rows leaked through the counted line'
+grep -Fq 'done' <<<"$snap_out" || fail_test 'the done line was dropped'
+
+# C2.4 fail-open: a snapshot pass INTERRUPTED by an error line (the failure
+# arrives before the pass closes) re-prints its rows and emits no counted
+# line (nothing was suppressed); the error stays.
+snap_fail="Detecting snapshots ...
+Found snapshot: A | @/.snapshots/1/snapshot | pre |
+Found snapshot: B | @/.snapshots/2/snapshot | post |
+error: grub-mkconfig failed."
+snap_fail_out="$(filter_run "$snap_fail")"
+grep -Fq 'Found snapshot: A | @/.snapshots/1/snapshot | pre |' <<<"$snap_fail_out" \
+    || fail_test 'a failing snapshot pass must re-print its rows (A missing)'
+grep -Fq 'Found snapshot: B | @/.snapshots/2/snapshot | post |' <<<"$snap_fail_out" \
+    || fail_test 'a failing snapshot pass must re-print its rows (B missing)'
+grep -Fq 'error: grub-mkconfig failed.' <<<"$snap_fail_out" \
+    || fail_test 'the failure line itself must stay visible'
+grep -Fq 'GRUB snapshot scan:' <<<"$snap_fail_out" \
+    && fail_test 'a failing snapshot pass must not claim a suppressed count'
+
+# C2.2: three repeated GRUB regeneration blocks inside ONE transcript (the
+# kernel postrm's zz-update-grub runs): the first block streams verbatim, the
+# middle block is suppressed, the final block keeps its proof lines, and the
+# counted one-liner names the repetition.
+grub_repeats="Removing linux-image-6.8.0-tuxedo (6.8.0-1)
+run-parts: executing /etc/kernel/postrm.d/zz-update-grub
+Generating grub configuration file ...
+Detecting snapshots ...
+Found snapshot: 2024-01-15 12:00:00 | @/.snapshots/1/snapshot | pre |
+Found snapshot: 2024-01-16 12:00:00 | @/.snapshots/2/snapshot | post |
+Found 2 snapshot(s)
+Found linux image: /boot/vmlinuz-6.9.0-tuxedo
+done
+Removing linux-image-6.7.0-tuxedo (6.7.0-1)
+run-parts: executing /etc/kernel/postrm.d/zz-update-grub
+Generating grub configuration file ...
+Detecting snapshots ...
+Found snapshot: 2024-01-15 12:00:00 | @/.snapshots/1/snapshot | pre |
+Found snapshot: 2024-01-16 12:00:00 | @/.snapshots/2/snapshot | post |
+Found 2 snapshot(s)
+Found linux image: /boot/vmlinuz-6.9.0-tuxedo
+done
+Removing linux-image-6.6.0-tuxedo (6.6.0-1)
+run-parts: executing /etc/kernel/postrm.d/zz-update-grub
+Generating grub configuration file ...
+Detecting snapshots ...
+Found snapshot: 2024-01-15 12:00:00 | @/.snapshots/1/snapshot | pre |
+Found snapshot: 2024-01-16 12:00:00 | @/.snapshots/2/snapshot | post |
+Found 2 snapshot(s)
+Found linux image: /boot/vmlinuz-6.9.0-tuxedo
+done
+0 upgraded, 0 newly installed, 3 to remove and 0 not upgraded."
+grub_rep_out="$(filter_run "$grub_repeats")"
+grep -Fq 'GRUB regeneration repeated 3 time(s) (2 pass(es) suppressed)' <<<"$grub_rep_out" \
+    || fail_test "the repeated GRUB regens did not collapse to the counted line: $grub_rep_out"
+# The first block streams verbatim (its menu-entry evidence stays).
+[[ "$(grep -Fc 'Found linux image: /boot/vmlinuz-6.9.0-tuxedo' <<<"$grub_rep_out")" -eq 1 ]] \
+    || fail_test 'the first GRUB regen block must stream verbatim exactly once'
+# The final block keeps its proof (its done line): exactly two done lines
+# survive (first + final), never three.
+[[ "$(grep -c '^done$' <<<"$grub_rep_out")" -eq 2 ]] \
+    || fail_test "expected the first and final done lines only: $grub_rep_out"
+# The snapshot listing condenses per surviving pass: exactly two counted
+# snapshot lines (first + final blocks), never a per-snapshot row.
+[[ "$(grep -Fc 'GRUB snapshot scan:' <<<"$grub_rep_out")" -eq 2 ]] \
+    || fail_test "expected two counted snapshot lines (first + final pass): $grub_rep_out"
+grep -Fq 'Found snapshot:' <<<"$grub_rep_out" \
+    && fail_test 'a per-snapshot row leaked through the repeated-block condensation'
+
+# C2.2 fail-open: a middle repeat that carried a failure re-prints its full
+# detail (never silently suppressed).
+uki_fail="run-parts: executing /etc/kernel/postrm.d/zz-tuxedo-uki
+create_boot_uki_base.sh: building TUX.EFI
+done
+run-parts: executing /etc/kernel/postrm.d/zz-tuxedo-uki
+create_boot_uki_base.sh: building TUX.EFI
+error: ESP space check failed
+run-parts: /etc/kernel/postrm.d/zz-tuxedo-uki exited with return code 1
+run-parts: executing /etc/kernel/postrm.d/zz-tuxedo-uki
+create_boot_uki_base.sh: building TUX.EFI
+written TUX.EFI
+done"
+uki_fail_out="$(filter_run "$uki_fail")"
+grep -Fq 'error: ESP space check failed' <<<"$uki_fail_out" \
+    || fail_test 'a failing suppressed UKI block must re-print its failure detail'
+grep -Fq 'UKI regeneration repeated 3 time(s)' <<<"$uki_fail_out" \
+    || fail_test "the UKI repeat did not collapse to the counted line: $uki_fail_out"
+grep -Fq 'written TUX.EFI' <<<"$uki_fail_out" \
+    || fail_test 'the final UKI block must keep its written-artifact proof line'
+
+# Idempotence of the C2 shapes: filtering the filtered transcript adds and
+# removes nothing.
+twice_grub="$(filter_run "$grub_rep_out")"
+[[ "$twice_grub" == "$grub_rep_out" ]] || fail_test 'C2 grub condensation is not idempotent'
+twice_uki="$(filter_run "$uki_fail_out")"
+[[ "$twice_uki" == "$uki_fail_out" ]] || fail_test 'C2 uki condensation is not idempotent'
+twice_snap="$(filter_run "$snap_out")"
+[[ "$twice_snap" == "$snap_out" ]] || fail_test 'C2 snapshot condensation is not idempotent'
+
+echo "PASS: repair-log TPM2/LUKS verbose noise is filtered with errors preserved; the C2 snapshot/regen condensations collapse with fail-open re-prints."

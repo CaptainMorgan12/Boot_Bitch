@@ -7701,6 +7701,29 @@ repair_log_filter()
     # the residual raw line and replaces it with ONE honest note (counted) —
     # the snapshot action's real outcome stays the command's exit code and
     # the store's post-verification, which the callers still enforce loudly.
+    #
+    # The 2026-12-18 C rulings (the transcript condensation): (C2.1) every
+    # `Found snapshot:` listing pass (grub-mkconfig's snapshot-script output —
+    # the kernel postrm's zz-update-grub runs inside an apt-get transcript AND
+    # the tool's own trial/regen) collapses to ONE counted line per pass,
+    # `GRUB snapshot scan: N snapshot(s) listed (X line(s) suppressed)`; the
+    # `Detecting snapshots …`/`Found N snapshot(s)` wrappers stay, only the
+    # per-snapshot rows are suppressed.  (C2.2) the repeated mechanical
+    # UKI/GRUB regeneration blocks inside ONE command transcript (the kernel
+    # package hooks each rerun update-grub/zz-tuxedo-uki) collapse to counted
+    # one-liners — the FIRST block streams verbatim, the middle repeats are
+    # suppressed, and the FINAL block keeps its proof lines (the ESP-space/
+    # written-artifact/PASS class evidence) plus the counted note.  Fail-open
+    # (C2.4): a snapshot pass flushed by an error line re-prints its rows, and
+    # a suppressed regen block that carried an error line (or a non-zero hook
+    # return code) is re-printed verbatim; the real outcome stays the command
+    # exit code, which the callers enforce loudly (the W3 pattern).  The
+    # per-kernel initramfs evidence stays verbatim by construction: each
+    # per-kernel update-initramfs run is its own filtered invocation, so its
+    # hook block is always that invocation's FIRST block and streams through.
+    # The counted lines are helper-side house-register prose (English, like
+    # the sibling filtered lines) — never msg:/reason: keys, so the GUI
+    # translation corpus is untouched.
     local awk_runner=(awk)
     command -v stdbuf >/dev/null 2>&1 && awk_runner=(stdbuf -oL -eL awk)
     "${awk_runner[@]}" '
@@ -7737,6 +7760,109 @@ repair_log_filter()
             printf "TPM2/LUKS verbose output filtered:%s (%d line(s) suppressed)\n", parts, suppressed
         }
     }
+    # ------------------------------------------------------------------ C2 --
+    function is_snapshot_row(line) {
+        return line ~ /^Found snapshot:/
+    }
+    function is_grub_regen_start(line) {
+        return line ~ /^Generating grub configuration file/
+    }
+    function is_grub_regen_end(line) {
+        return line ~ /^done\.?$/
+    }
+    function is_uki_regen_start(line) {
+        return line ~ /^run-parts: executing [^[:space:]]*zz-tuxedo-uki/ || line ~ /^\/etc\/kernel\/(postinst|postrm)\.d\/zz-tuxedo-uki:/
+    }
+    function is_regen_event(line) {
+        return line ~ /^(Removing |Setting up |Preparing to unpack |Unpacking |Processing |Selecting previously|Deleting |Purging )/ \
+            || line ~ /^\(Reading database/ || line ~ /^update-initramfs: / \
+            || line ~ /^\/etc\/kernel\/(postinst|postrm)\.d\// || line ~ /^run-parts: executing / \
+            || is_grub_regen_start(line) || is_uki_regen_start(line)
+    }
+    function is_regen_proof(line) {
+        # The final regen block keeps its proof lines: the outcome evidence
+        # (the ESP-space check, the written artifact, the PASS/syntax class).
+        # The matcher is deliberately permissive — anything ambiguous stays
+        # visible, never suppressed.
+        return line ~ /(^|[^a-zA-Z])(PASS|passed|done|verified|successful|success|written|created|generated)([^a-zA-Z]|$)/ \
+            || line ~ /TUX\.EFI/ || line ~ /[Ee][Ss][Pp][[:space:]]/
+    }
+    function is_snapshot_counted_note(line) {
+        return line ~ /^GRUB snapshot scan: /
+    }
+    function is_regen_counted_note(line) {
+        return line ~ /^(UKI|GRUB) regeneration repeated /
+    }
+    # Dispose the pending buffered block as the FINAL block of its kind: keep
+    # the block anchor line, the proof lines, any error line, the counted
+    # snapshot notes and the honest last line (never a counted note itself).
+    # $1 = 1 emits the regen counted one-liner (the EOF case); 0 skips it (the
+    # arriving line IS a pass-1 counted note and prints through the normal
+    # path instead, so re-filtering stays idempotent).
+    function dispose_final(emit_note,    kind, i, bl, total, hidden) {
+        kind = regen_kind
+        if (kind == "grub") grub_done++ ; else uki_done++
+        for (i = 0; i < regen_bufn; i++) {
+            bl = regen_buf[i]
+            if (is_snapshot_row(bl)) {
+                snap_buf[snap_n++] = bl
+                continue
+            }
+            if (snap_n > 0) {
+                emit_snapshot_counted()
+            }
+            if (is_error_line(bl) || is_regen_proof(bl) || i == 0 || is_snapshot_counted_note(bl) \
+                || (i == regen_bufn - 1 && !is_regen_counted_note(bl))) {
+                print bl
+            }
+        }
+        if (snap_n > 0) {
+            emit_snapshot_counted()
+        }
+        if (kind == "grub") {
+            total = grub_done
+            hidden = grub_done - 1 - grub_fail
+        } else {
+            total = uki_done
+            hidden = uki_done - 1 - uki_fail
+        }
+        if (emit_note == 1 && total > 1 && hidden > 0) {
+            if (kind == "grub") {
+                printf "GRUB regeneration repeated %d time(s) (%d pass(es) suppressed)\n", total, hidden
+            } else {
+                printf "UKI regeneration repeated %d time(s) (%d pass(es) suppressed)\n", total, hidden
+            }
+        }
+        regen_bufn = 0
+        regen_buf_err = 0
+        regen_kind = ""
+        regen_streaming = 0
+    }
+    function emit_snapshot_counted(    n) {
+        n = snap_n
+        printf "GRUB snapshot scan: %d snapshot(s) listed (%d line(s) suppressed)\n", n, n
+        snap_n = 0
+    }
+    # The snapshot-aware per-line emitter: condenses `Found snapshot:` rows into
+    # one counted line per pass, re-prints the rows verbatim when the pass is
+    # flushed by an error line (the C2.4 fail-open), and prints everything else
+    # untouched.  Used for top-level lines, the streamed first regen block and
+    # the fail-open re-print of a suppressed block.
+    function snap_emit(line,    i) {
+        if (is_snapshot_row(line)) {
+            snap_buf[snap_n++] = line
+            return
+        }
+        if (snap_n > 0) {
+            if (is_error_line(line)) {
+                for (i = 0; i < snap_n; i++) print snap_buf[i]
+                snap_n = 0
+            } else {
+                emit_snapshot_counted()
+            }
+        }
+        print line
+    }
     BEGIN {
         in_block = 0
         suppressed = 0
@@ -7745,6 +7871,17 @@ repair_log_filter()
         primary_alg = ""
         keyslot = ""
         snap_io_suppressed = 0
+        snap_n = 0
+        regen_kind = ""
+        regen_streaming = 0
+        regen_bufn = 0
+        regen_buf_err = 0
+        grub_done = 0
+        grub_skipped = 0
+        grub_fail = 0
+        uki_done = 0
+        uki_skipped = 0
+        uki_fail = 0
     }
     {
         line = $0
@@ -7752,6 +7889,99 @@ repair_log_filter()
             snap_io_suppressed++
             next
         }
+
+        # ------------------------------------------------------------ C2.2 --
+        if (is_grub_regen_start(line) || is_uki_regen_start(line)) {
+            newkind = is_grub_regen_start(line) ? "grub" : "uki"
+            # A previous block ends here (streamed first block without its
+            # normal terminator, or a buffered middle repeat proven middle).
+            if (regen_kind != "") {
+                if (regen_streaming == 1) {
+                    if (regen_kind == "grub") grub_done++ ; else uki_done++
+                } else {
+                    if (regen_kind == "grub") grub_done++ ; else uki_done++
+                    if (regen_buf_err == 1) {
+                        # fail-open: the suppressed block carried a failure —
+                        # re-print its full detail.
+                        if (regen_kind == "grub") grub_fail++ ; else uki_fail++
+                        for (i = 0; i < regen_bufn; i++) snap_emit(regen_buf[i])
+                    } else {
+                        if (regen_kind == "grub") grub_skipped++ ; else uki_skipped++
+                    }
+                    regen_bufn = 0
+                    regen_buf_err = 0
+                }
+            }
+            regen_kind = newkind
+            if ((newkind == "grub" && grub_done == 0) || (newkind == "uki" && uki_done == 0)) {
+                # The first block of its kind streams verbatim (the C2.3
+                # per-kernel evidence shape).
+                regen_streaming = 1
+                snap_emit(line)
+            } else {
+                regen_streaming = 0
+                regen_buf[regen_bufn++] = line
+            }
+            next
+        }
+        if (regen_kind != "") {
+            if (regen_streaming == 1) {
+                if (regen_kind == "grub" && is_grub_regen_end(line)) {
+                    snap_emit(line)
+                    grub_done++
+                    regen_kind = ""
+                    next
+                }
+                if (is_regen_event(line)) {
+                    # The streamed block ended without its normal terminator
+                    # (a mid-block failure class); count it, then process the
+                    # arriving line normally.
+                    if (regen_kind == "grub") grub_done++ ; else uki_done++
+                    regen_kind = ""
+                    # fall through to the normal path below
+                } else {
+                    snap_emit(line)
+                    next
+                }
+            } else {
+                # A buffered middle repeat: keep the raw lines (error evidence
+                # tracked) until the next block start, an event line, a
+                # counted note, or EOF disposes it.  The disposing line itself
+                # is NOT buffered — it belongs to the transcript after the
+                # block.
+                if (is_error_line(line) || line ~ /exited with (return code|status) [1-9]/) {
+                    regen_buf_err = 1
+                }
+                if (is_regen_counted_note(line)) {
+                    # A pass-1 counted note: the pending block finalizes here
+                    # with the note emission skipped (the arriving line IS the
+                    # note and prints through the normal path below).
+                    dispose_final(0)
+                    # fall through to the normal path below
+                } else if (is_regen_event(line)) {
+                    # The middle block ended here: dispose it now so no
+                    # post-block transcript line is ever swallowed into it.
+                    if (regen_kind == "grub") grub_done++ ; else uki_done++
+                    if (regen_buf_err == 1) {
+                        if (regen_kind == "grub") grub_fail++ ; else uki_fail++
+                        for (i = 0; i < regen_bufn; i++) snap_emit(regen_buf[i])
+                    } else {
+                        if (regen_kind == "grub") grub_skipped++ ; else uki_skipped++
+                    }
+                    regen_bufn = 0
+                    regen_buf_err = 0
+                    regen_kind = ""
+                    regen_streaming = 0
+                    # fall through to the normal path below (the event line
+                    # itself prints there)
+                } else {
+                    regen_buf[regen_bufn++] = line
+                    next
+                }
+            }
+        }
+
+        # ------------------------------------------------- existing TPM2 -----
         if (!in_block && is_block_start(line) && !is_error_line(line)) {
             in_block = 1
         }
@@ -7776,11 +8006,28 @@ repair_log_filter()
             primary_alg = ""
             keyslot = ""
         }
-        print line
+
+        # ----------------------------------------------------------- C2.1 --
+        snap_emit(line)
     }
     END {
         if (in_block && suppressed > 0) {
             emit_summary()
+        }
+        # The regen block still open at EOF: a streamed first block counts as
+        # completed; a buffered block is the FINAL one — dispose it with the
+        # proof emission and the counted note.
+        if (regen_kind != "") {
+            if (regen_streaming == 1) {
+                if (regen_kind == "grub") grub_done++ ; else uki_done++
+            } else {
+                dispose_final(1)
+            }
+            regen_kind = ""
+        }
+        # A snapshot listing pass still open at EOF: still count it.
+        if (snap_n > 0) {
+            emit_snapshot_counted()
         }
         if (snap_io_suppressed > 0) {
             printf "Suppressed %d raw snapper line(s) from the store probe (the store was mid-provisioning — the store step of this action itself, or a concurrent distribution snapper hook or timer); the real outcome is the command exit code and the store verification below.\n", snap_io_suppressed
@@ -27366,9 +27613,28 @@ initramfs_image_readable()
 # Rebuild every installed kernel's initramfs (mkinitcpio on Arch, mkinitfs on
 # Alpine, update-initramfs on Debian), verify each image is readable and
 # compare the before/after image fingerprints for the change-status line.
+#
+# Optional mode argument (the 2026-12-18 C1 ruling): `verify-only` is the
+# scoped shape the kernel REMOVAL/INSTALL callers pass — a kernel inventory
+# change, not an image-input change.  The per-kernel trial builds stay (the
+# temporary boot-stack proof, never /boot); the real `update-initramfs -u`
+# image rewrite runs only where an artifact genuinely consumed the
+# removed/added kernel — (a) the UKI-embed chain on a UKI-primary layout
+# (every update-initramfs run regenerates the vendor UKI from the kernel
+# inventory, so each surviving kernel keeps its -u) and (b) a surviving
+# kernel whose initrd image is genuinely MISSING (the -c create — the
+# boot-critical image must exist).  A survivor's untouched image input gets
+# the trial-build verification only, never the rewrite.  Every other caller
+# (the explicit initramfs repair, the boot-stack reconcile, the module/input/
+# network/GPU rebuilds) keeps the full shape (the default mode) — those
+# inputs genuinely changed.  The mkinitcpio/mkinitfs/dracut branches keep
+# their full per-backend shape in verify-only (the audited -u shape is
+# initramfs-tools'; dracut already builds to a temporary path and installs
+# only a differing/missing image, so it never pointlessly rewrites /boot).
 adaptive_initramfs_repair()
 {
-    local fingerprint_before="" fingerprint_after=""
+    local repair_mode="${1:-full}"
+    local fingerprint_before="" fingerprint_after="" any_real_build=false
     if command -v sha256sum >/dev/null 2>&1; then
         fingerprint_before="$(initramfs_image_fingerprint)"
     fi
@@ -27379,27 +27645,47 @@ adaptive_initramfs_repair()
     elif [[ "$TARGET_INITRAMFS_BACKEND" == dracut ]]; then
         adaptive_dracut_initramfs_repair
     elif [[ "$TARGET_INITRAMFS_BACKEND" == initramfs-tools ]]; then
-        local kver mode incompat_hint
+        local kver img_mode incompat_hint
         local -a kernels=()
 
         preflight_initramfs
+        if [[ "$repair_mode" == verify-only ]] && is_tuxedo_uki_layout; then
+            # C1: the UKI-embed chain consumes the kernel inventory on this
+            # UKI-primary layout, so the surviving kernels keep their real -u
+            # (each run's vendor post-update hook regenerates the UKI from
+            # it).  House prose, never a msg/reason key (the GUI corpus is
+            # untouched).
+            log "initramfs verify-only: the UKI-embed chain consumes the kernel inventory on this UKI-primary layout, so every surviving kernel keeps its real update-initramfs -u (the vendor hook regenerates the UKI from it)."
+            [[ -n "$SESSION_LOG" ]] && printf '[%s] %s\n' "$(date '+%H:%M:%S')" "initramfs verify-only: the UKI-embed chain consumes the kernel inventory on this UKI-primary layout, so every surviving kernel keeps its real update-initramfs -u (the vendor hook regenerates the UKI from it)." >> "$SESSION_LOG" 2>/dev/null || true
+        fi
         mapfile -t kernels < <(repair_kernel_versions installed)
         for kver in "${kernels[@]}"; do
             if [[ -s "$TARGET_ROOT/boot/initrd.img-$kver" ]]; then
-                mode="-u"
+                img_mode="-u"
+                if [[ "$repair_mode" == verify-only ]] && ! is_tuxedo_uki_layout; then
+                    # C1: the survivor's image input is untouched by the
+                    # removal/install and no named consumer exists on this
+                    # layout — the trial build above is the verification and
+                    # the rewrite is skipped (it risked a spurious failure for
+                    # zero input change).
+                    log "initramfs verify-only: kernel $kver passed its trial build and its image input is unchanged by the removal/install, so /boot/initrd.img-$kver is not rewritten."
+                    [[ -n "$SESSION_LOG" ]] && printf '[%s] %s\n' "$(date '+%H:%M:%S')" "initramfs verify-only: kernel $kver passed its trial build and its image input is unchanged by the removal/install, so /boot/initrd.img-$kver is not rewritten." >> "$SESSION_LOG" 2>/dev/null || true
+                    continue
+                fi
             else
-                mode="-c"
+                img_mode="-c"
                 msg_log initrd-missing "$kver"
             fi
-            if [[ "$mode" == "-u" ]]; then
+            if [[ "$img_mode" == "-u" ]]; then
                 run_chroot_try_display "$(msg update-initramfs "$kver")" update-initramfs -u -k "$kver"
             else
                 run_chroot_try_display "$(msg create-missing-initramfs "$kver")" update-initramfs -c -k "$kver"
             fi
+            any_real_build=true
             if ((CHROOT_TRY_RC != 0)) && output_suggests_mapper_path_failure "$CHROOT_TRY_OUTPUT"; then
                 if repair_stale_mapper_mount_alias; then
                     run_chroot_try_display "$(msg retry-initramfs "$kver")" \
-                        update-initramfs "$mode" -k "$kver"
+                        update-initramfs "$img_mode" -k "$kver"
                 fi
             fi
             if ((CHROOT_TRY_RC != 0)); then
@@ -27450,6 +27736,16 @@ adaptive_initramfs_repair()
         done
     else
         fail "The detected initramfs backend '${TARGET_INITRAMFS_BACKEND:-unknown}' has no guarded repair implementation (mkinitfs, mkinitcpio, dracut and initramfs-tools are supported)."
+    fi
+    # C1: a pure verify-only pass (every survivor's image skipped, nothing
+    # built) emits NO initramfs change status — the "rebuilt … byte-identical"
+    # wording would claim a rebuild that never ran.  The trial-pass/skip lines
+    # are the evidence and the caller's own status line is the verdict (the
+    # absent line keeps the GUI's conservative invalidation — the safe
+    # direction).  When a real build ran (a -c create, or the UKI-embed -u
+    # passes) the fingerprint comparison below is honest.
+    if [[ "$repair_mode" == verify-only && "$any_real_build" != true ]]; then
+        return 0
     fi
     # Compare the rebuilt images themselves: an update-initramfs/mkinitcpio run
     # that produced byte-identical images did not change the system evidence.
@@ -27765,7 +28061,10 @@ preflight_grub()
         rc=$?
         set -e
         err_output="$(cat "$err_path" 2>/dev/null || true)"
-        printf '%s\n' "$err_output" | tee -a "$SESSION_LOG"
+        # The 2026-12-18 C2.1 ruling: the trial generation's snapshot listing
+        # passes collapse through the same filter as every other transcript
+        # (the counted snapshot line replaces the per-snapshot rows).
+        printf '%s\n' "$err_output" | repair_log_filter | tee -a "$SESSION_LOG"
         msg_log grub-trial-exit-code "$rc"
     }
 
@@ -40229,7 +40528,7 @@ repair_gpu_remove_older_kernel()
         # kernels, never the just-removed one (the pre-removal cached baseline
         # is stale after run_package_stage).
         kernel_inventory_recollect_after_removal
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -73312,7 +73611,7 @@ kernel_additional_install_post()
 {
     local family="$1" new_version="$2" switch_out="" switch_note=""
     kernel_inventory_recollect_after_install
-    adaptive_initramfs_repair
+    adaptive_initramfs_repair verify-only
     if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
         adaptive_extlinux_repair
     else
@@ -74509,9 +74808,10 @@ kernel_interactive_menu()
                                     # same guarded initramfs/bootloader
                                     # regeneration (the round-65 recollect
                                     # pattern, mirrored here so the NEW kernel's
-                                    # initrd is generated).
+                                    # initrd is generated).  C1: the install
+                                    # flow passes the verify-only shape.
                                     kernel_inventory_recollect_after_install
-                                    ( adaptive_initramfs_repair ) || true
+                                    ( adaptive_initramfs_repair verify-only ) || true
                                     if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
                                         ( adaptive_extlinux_repair ) || true
                                     else
@@ -74689,7 +74989,7 @@ repair_kernel_cleanup()
     # kernel was actually removed (a no-op removal skips the regen).
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -74801,7 +75101,7 @@ repair_kernel_remove_oldest()
     # simulation proved no changes) must not trigger a pointless regen.
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -74827,7 +75127,7 @@ repair_kernel_remove_newest()
     # trigger a pointless initramfs/bootloader regen.
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -74863,7 +75163,7 @@ repair_kernel_remove_this()
     # trigger a pointless initramfs/bootloader regen.
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -74900,7 +75200,7 @@ repair_kernel_remove_stale()
     # trigger a pointless initramfs/bootloader regen.
     if [[ "$KERNEL_CLEANUP_APPLIED" == true ]]; then
         kernel_inventory_recollect_after_removal
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75273,7 +75573,7 @@ repair_kernel_reinstall()
         # version: re-collect so the initramfs/bootloader regen below sees the
         # then-current (possibly newer) kernel, never the pre-install baseline.
         kernel_inventory_recollect_after_install
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75313,7 +75613,7 @@ repair_kernel_reinstall()
         # Re-collect after the reinstall so the initramfs/bootloader regen sees
         # the then-current (now complete) kernel, never the pre-install baseline.
         kernel_inventory_recollect_after_install
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75356,7 +75656,7 @@ repair_kernel_reinstall()
     # then-current inventory (a reinstall may restore a missing vmlinuz/module
     # tree), never the pre-install cached baseline.
     kernel_inventory_recollect_after_install
-    adaptive_initramfs_repair
+    adaptive_initramfs_repair verify-only
     if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
         adaptive_extlinux_repair
     else
@@ -75574,7 +75874,7 @@ repair_kernel_install_repo_latest()
         # re-collect so the initramfs/bootloader regen below includes the
         # newly-installed kernel.
         kernel_inventory_recollect_after_install
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75617,7 +75917,7 @@ repair_kernel_install_repo_latest()
         # re-collect so the initramfs/bootloader regen below includes the
         # newly-installed kernel.
         kernel_inventory_recollect_after_install
-        adaptive_initramfs_repair
+        adaptive_initramfs_repair verify-only
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -75676,7 +75976,7 @@ repair_kernel_install_repo_latest()
     # The repository-latest kernel was NOT in the pre-install baseline: re-collect
     # so the initramfs/bootloader regen below includes the newly-installed kernel.
     kernel_inventory_recollect_after_install
-    adaptive_initramfs_repair
+    adaptive_initramfs_repair verify-only
     if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
         adaptive_extlinux_repair
     else
