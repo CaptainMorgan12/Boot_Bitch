@@ -42226,6 +42226,12 @@ repair_gpu_remove_older_kernel()
         # is stale after run_package_stage).
         kernel_inventory_recollect_after_removal
         adaptive_initramfs_repair verify-only
+        # The C1 whole-loop UKI-embed read-back: on a UKI-primary layout the
+        # verify-only -u ordering re-embeds the newest kernel; read it back and
+        # fail closed on a wrong embed (see tuxedo_uki_verify_newest_embedded).
+        if is_tuxedo_uki_layout; then
+            tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"
+        fi
         if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
             adaptive_extlinux_repair
         else
@@ -58733,6 +58739,23 @@ snapshot_undo_delete_batch()
             failed=$((failed + 1))
             printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-home-undo)"
             msg_log snapshot-delete-undo-home-scope "$name"
+            continue
+        fi
+        # Round 242 (the round-42 home-verb symmetric gap): a root-undo name on
+        # the HOME arm is refused with the named root reason — the reverse of
+        # the round-241 root-verb refusal.  The home verb resolves the home
+        # scope (and thereby the root name via snapshot_resolve_home_scope)
+        # before dispatching, so the root classification is available through
+        # the SAME single-source classification (snapshot_undo_name_belongs_to_root);
+        # a stale root-undo name must never classify deletable and ride the
+        # home arm's top-level delete.
+        if [[ "$kind" == "home" && -n "${SNAPSHOT_ROOT_NAME:-}" ]] \
+            && snapshot_undo_name_belongs_to_root "$name" "${SNAPSHOT_ROOT_NAME}"; then
+            refused+="${refused:+ }$name"
+            refused_count=$((refused_count + 1))
+            failed=$((failed + 1))
+            printf 'SNAPSHOT_DELETE_OUTCOME=%s:failed|%s\n' "$name" "$(reason snapshot-delete-root-undo)"
+            msg_log snapshot-delete-undo-root-scope "$name"
             continue
         fi
         local class="deletable"

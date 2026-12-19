@@ -6257,6 +6257,32 @@ grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@home-rollback-before-20261203-101010:failed' 
 [[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
     || { echo 'FAIL: the ROOT verb deleted a home-undo name instead of refusing it' >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# Round 242 (the round-42 home-verb symmetric gap): the HOME delete verb must
+# classify a ROOT-undo name as ROOT and refuse it with the named root reason —
+# the reverse of the round-241 root-verb refusal.  A stale root-undo name
+# passed to --scope home must never classify deletable and delete through the
+# home arm's top-level delete.
+# ---------------------------------------------------------------------------
+build_home_verb_root_undo_fixture() {
+    build_home_host_fixture
+    local top="$sandbox/top"
+    # The stale ROOT undo point (the provably-safe shape).  The home scope
+    # resolves through the same fstab+store ladder (the round-241 single
+    # source) so the batch classifies the name against the REAL root name.
+    mkdir -p "$top/@rollback-before-20261203-101010/etc"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@rollback-before-20261203-101010/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@rollback-before-20261203-101010/etc/fstab"
+}
+build_home_verb_root_undo_fixture
+home_verb_root_undo="$(run_harness "$home_rollback_env; run_host_snapshots delete --scope home @rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-root-undo' <<<"$home_verb_root_undo" \
+    || { echo 'FAIL: the HOME verb did not refuse a root-undo name with the root reason' >&2; printf '%s\n' "$home_verb_root_undo" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@rollback-before-20261203-101010:failed' <<<"$home_verb_root_undo" \
+    || { echo 'FAIL: the HOME verb root-undo refusal outcome is missing' >&2; printf '%s\n' "$home_verb_root_undo" >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the HOME verb deleted a root-undo name instead of refusing it' >&2; exit 1; }
+
 # R241 (the round-39 tombstone ruling): the ROOT delete verb refuses a
 # -failed- tombstone with the honest invalid-id reason (the tombstone is the
 # cancel/un-stage verb's domain — D1 covers only -before- undo points, never
@@ -6309,5 +6335,26 @@ grep -Fq 'reason:snapshot-delete-home-undo' <<<"$target_root_verb_home_undo" \
     || { echo 'FAIL: the target ROOT verb did not refuse a home-undo name with the home reason' >&2; printf '%s\n' "$target_root_verb_home_undo" >&2; exit 1; }
 [[ -e "$sandbox/top/@home-rollback-before-20261203-101010" ]] \
     || { echo 'FAIL: the target ROOT verb deleted a home-undo name instead of refusing it' >&2; exit 1; }
+
+# R242-T1 (the scope-coverage rule): the target HOME verb refuses a root-undo
+# name the same way (the same shared batch path, the same single-source root
+# classification).
+build_target_home_verb_root_undo_fixture() {
+    build_target_home_fixture
+    local top="$sandbox/top"
+    mkdir -p "$top/@rollback-before-20261203-101010/etc"
+    printf 'ID=test\nPRETTY_NAME="Contract Test"\n' > "$top/@rollback-before-20261203-101010/etc/os-release"
+    printf '/dev/test-root / btrfs subvol=@ 0 1\n' > "$top/@rollback-before-20261203-101010/etc/fstab"
+    install_target_btrfs_stub "$top/@"
+}
+build_target_home_verb_root_undo_fixture
+target_home_verb_root_undo="$(run_target_snapshot_harness "$target_code
+$target_home_env; run_snapshots delete --scope home @rollback-before-20261203-101010" 2>&1 || true)"
+grep -Fq 'reason:snapshot-delete-root-undo' <<<"$target_home_verb_root_undo" \
+    || { echo 'FAIL: the target HOME verb did not refuse a root-undo name with the root reason' >&2; printf '%s\n' "$target_home_verb_root_undo" >&2; exit 1; }
+grep -Fq 'SNAPSHOT_DELETE_OUTCOME=@rollback-before-20261203-101010:failed' <<<"$target_home_verb_root_undo" \
+    || { echo 'FAIL: the target HOME verb root-undo refusal outcome is missing' >&2; printf '%s\n' "$target_home_verb_root_undo" >&2; exit 1; }
+[[ -e "$sandbox/top/@rollback-before-20261203-101010" ]] \
+    || { echo 'FAIL: the target HOME verb deleted a root-undo name instead of refusing it' >&2; exit 1; }
 
 echo "PASS: host snapshot rollback helper contract is wired, fail-closed and transactional."

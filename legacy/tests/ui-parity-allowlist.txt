@@ -2902,6 +2902,12 @@ Rollback backup %1 was already gone; nothing was deleted.
 Rollback backup %1 cannot be deleted: it is the current (newest) preserved undo point — cancel the staged rollback first.
 Rollback backup %1 cannot be deleted: it is the current (newest) preserved /home undo point — cancel the staged /home rollback first.
 Rollback backup %1 cannot be deleted from the root scope: it is a /home rollback backup — delete it from the /home scope instead.
+# Round 242 (the round-42 home-verb symmetric gap): the HOME delete verb's
+# cross-scope refusal — a root-undo name handed to the home verb is never a
+# home delete target (the GUI routes by --scope root).  [helper] bucket: the
+# legacy GUI shows the ported helper's reason:/msg: lines verbatim.
+a root rollback backup, not a /home rollback backup — delete it from the root scope instead.
+Rollback backup %1 cannot be deleted from the /home scope: it is a root rollback backup — delete it from the root scope instead.
 Rollback backup %1 cannot be deleted: the preserved undo-point state could not be verified.
 %1 is not a deletable rollback-backup name.
 Rollback backup %1 could not be deleted: btrfs refused it (exit code %2).

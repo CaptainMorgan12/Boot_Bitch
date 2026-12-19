@@ -242,7 +242,7 @@ awk '/^tuxedo_uki_repoint_kernel\(\)$/,/^}/' "$HELPER" \
 grep -q '^tuxedo_uki_verify_newest_embedded()' "$HELPER" \
     || fail 'the shared removal-flow UKI-embed read-back helper is missing'
 for fn in repair_kernel_cleanup repair_kernel_remove_oldest repair_kernel_remove_newest \
-    repair_kernel_remove_this repair_kernel_remove_stale; do
+    repair_kernel_remove_this repair_kernel_remove_stale repair_gpu_remove_older_kernel; do
     awk "/^${fn}\\(\\)\$/,/^}/" "$HELPER" \
         | grep -F 'tuxedo_uki_verify_newest_embedded "$(newest_tuxedo_kernel)"' >/dev/null \
         || fail "${fn} does not read the UKI embed back after the initramfs stage"
