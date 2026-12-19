@@ -11556,7 +11556,8 @@ KERNEL_HEADERS_UNAVAILABLE=""
 # parse_cached_kernel_inventory (soft requirement — an older baseline without
 # the lines keeps the kernel REPAIR working; only the manager surface fails
 # closed on their absence).
-KERNEL_HELD=()               # currently held kernel-related package names
+KERNEL_HELD=()               # currently held kernel-related package names (versioned + metas)
+KERNEL_METAPACKAGES_HELD=()  # the unversioned metas currently held (the chain-hold — the D-round distinct evidence)
 KERNEL_HOLD_BACKEND=""       # apt-mark|dnf5-versionlock|dnf-excludepkgs|pacman-ignorepkg|none
 KERNEL_HOLD_UNSUPPORTED=""   # the apk honest hold-unsupported reason (empty elsewhere)
 KERNEL_MODULE_MATRIX=()      # "<kver>|<mod>:<state>[|bound=<v>]" evidence lines
@@ -11715,6 +11716,7 @@ kernel_inventory_collect()
     # The kernel-manager evidence re-derives with the inventory (the hold
     # state and the matrix describe the same package/module state).
     KERNEL_HELD=()
+    KERNEL_METAPACKAGES_HELD=()
     KERNEL_HOLD_BACKEND=""
     KERNEL_HOLD_UNSUPPORTED=""
     KERNEL_MODULE_MATRIX=()
@@ -12535,6 +12537,7 @@ parse_cached_kernel_inventory()
     # lines are a SOFT requirement for the kernel repair (an older baseline
     # without them still repairs — only the manager surface fails closed).
     KERNEL_HELD=()
+    KERNEL_METAPACKAGES_HELD=()
     KERNEL_HOLD_BACKEND=""
     KERNEL_HOLD_UNSUPPORTED=""
     KERNEL_MODULE_MATRIX=()
@@ -12649,6 +12652,19 @@ parse_cached_kernel_inventory()
                 [[ "$rest" == none ]] && continue
                 while IFS= read -r p; do
                     [[ -n "$p" ]] && KERNEL_HELD+=("$p")
+                done <<<"$(tr ' ' '\n' <<<"$rest")"
+                ;;
+            "Kernel metapackage held: "*)
+                # The D-round distinct chain-hold line.  The metas join BOTH
+                # KERNEL_METAPACKAGES_HELD (the distinct set) and KERNEL_HELD
+                # (the combined apply-machinery set), reconstructing the
+                # combined held view exactly as the live probe builds it.
+                rest="${line#Kernel metapackage held: }"
+                [[ "$rest" == none ]] && continue
+                while IFS= read -r p; do
+                    [[ -n "$p" ]] || continue
+                    KERNEL_METAPACKAGES_HELD+=("$p")
+                    KERNEL_HELD+=("$p")
                 done <<<"$(tr ' ' '\n' <<<"$rest")"
                 ;;
             "Kernel hold backend: "*)
@@ -36831,10 +36847,25 @@ diagnostic_kernel_inventory()
     if [[ -n "$KERNEL_HOLD_UNSUPPORTED" ]]; then
         echo "Kernel hold: unsupported ($KERNEL_HOLD_UNSUPPORTED)"
     fi
-    if ((${#KERNEL_HELD[@]} > 0)); then
-        echo "Kernel held: ${KERNEL_HELD[*]}"
+    # The D-round distinct hold evidence: `Kernel held:` carries ONLY the
+    # versioned per-kernel holds (the per-kernel Hold column); the chain-hold
+    # state rides its OWN line (`Kernel metapackage held:` — the global chain
+    # state, never the per-kernel column).  KERNEL_HELD stays combined for the
+    # apply machinery; the emission splits it here.
+    local -a versioned_held=()
+    local held_pkg
+    for held_pkg in "${KERNEL_HELD[@]}"; do
+        kernel_hold_entry_in_metapackages "$held_pkg" || versioned_held+=("$held_pkg")
+    done
+    if ((${#versioned_held[@]} > 0)); then
+        echo "Kernel held: ${versioned_held[*]}"
     else
         echo "Kernel held: none"
+    fi
+    if ((${#KERNEL_METAPACKAGES_HELD[@]} > 0)); then
+        echo "Kernel metapackage held: ${KERNEL_METAPACKAGES_HELD[*]}"
+    else
+        echo "Kernel metapackage held: none"
     fi
     kernel_module_build_matrix_collect
     for line in "${KERNEL_MODULE_MATRIX[@]}"; do
@@ -73123,7 +73154,13 @@ kernel_hold_state_probe()
     KERNEL_HOLD_UNSUPPORTED="$unsupported"
     if [[ -n "$held" ]]; then
         while IFS= read -r line; do
-            [[ -n "$line" ]] && KERNEL_HELD+=("$line")
+            [[ -n "$line" ]] || continue
+            # KERNEL_HELD stays the COMBINED set (versioned + metas) — the
+            # hold/unhold apply machinery's single source.  KERNEL_METAPACKAGES_HELD
+            # is the meta subset for the distinct chain-hold evidence line.
+            KERNEL_HELD+=("$line")
+            kernel_hold_entry_in_metapackages "$line" \
+                && KERNEL_METAPACKAGES_HELD+=("$line")
         done < <(tr ' ' '\n' <<<"$held" | LC_ALL=C sort -u)
     fi
 }
@@ -73164,6 +73201,27 @@ kernel_hold_entry_name()
     name="$(sed -E 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$entry" 2>/dev/null || true)"
     [[ -n "$name" ]] || name="$entry"
     printf '%s' "$name"
+}
+
+# True when <entry> names one of the scope's unversioned kernel METAPACKAGES
+# (the chain-hold ring — linux-image-tuxedo/linux-headers-tuxedo-amd64, the
+# rpm kernel/kernel-devel-matched).  The bare-name compare (never a version
+# guess): a versioned NEVRA's stripped name (linux-image-7.1.9.1-tuxedo-amd64
+# -> linux-image) can never equal the unversioned meta name (linux-image-tuxedo),
+# so a versioned hold is never misclassified as a chain hold.  Read-only.
+kernel_hold_entry_in_metapackages()
+{
+    local entry="$1" name meta m_name
+    [[ -n "$entry" ]] || return 1
+    name="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
+    [[ -n "$name" ]] || return 1
+    for meta in "${KERNEL_METAPACKAGES[@]}"; do
+        [[ -n "$meta" ]] || continue
+        [[ "$meta" == "$entry" || "$meta" == "$name" ]] && return 0
+        m_name="$(kernel_hold_entry_name "$meta" 2>/dev/null || true)"
+        [[ -n "$m_name" && "$m_name" == "$name" ]] && return 0
+    done
+    return 1
 }
 
 # Name-aware membership (F-B): true when <entry> names the same package as
@@ -73457,8 +73515,12 @@ kernel_hold_confirm()
             action_detail="This pins both the kernel metapackage chain and the installed kernel ${KERNEL_LATEST}'s package set through the ${KERNEL_HOLD_BACKEND} hold."
             ;;
         unhold:this)
-            action_label="Release the holds on kernel ${kernel_label}"
-            action_detail="This releases the holds on kernel ${kernel_label} through the ${KERNEL_HOLD_BACKEND} backend. Kernel upgrades (and the autoremoval of superseded kernels) can arrive again afterwards."
+            action_label="Release the hold on kernel ${kernel_label}"
+            action_detail="This releases the hold on kernel ${kernel_label}'s own package set through the ${KERNEL_HOLD_BACKEND} backend. This kernel can be upgraded or autoremoved again afterwards."
+            ;;
+        unhold:meta)
+            action_label="Release the kernel upgrade chain"
+            action_detail="This releases the kernel metapackage chain hold through the ${KERNEL_HOLD_BACKEND} backend. Kernel upgrades can arrive again afterwards."
             ;;
         unhold:*)
             action_label="Release the kernel holds"
@@ -73703,12 +73765,22 @@ kernel_hold_apply()
     if [[ "$KERNEL_HOLD_BACKEND" == pacman-ignorepkg || "$KERNEL_HOLD_BACKEND" == dnf-excludepkgs ]]; then
         [[ -n "$backup" ]] && rm -f -- "$backup" || true
     fi
-    # The terminal outcome line at the marker + the honest change status.
+    # The terminal outcome line at the marker + the honest change status.  The
+    # wording is DISTINCT per direction/ring (the D-round split): the per-kernel
+    # hold/release names the versioned packages ("Kernel held:" / "Kernel holds
+    # released:"), the chain hold/release names the metapackages ("Kernel
+    # upgrades held:" / "Kernel upgrades released:").
     if [[ "$direction" == hold ]]; then
-        printf 'Kernel upgrades held: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")"
+        case "$ring" in
+            this|versioned) printf 'Kernel held: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")" ;;
+            *)              printf 'Kernel upgrades held: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")" ;;
+        esac
         repair_change_status "kernels:hold" changed
     else
-        printf 'Kernel holds released: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")"
+        case "$ring" in
+            this|versioned) printf 'Kernel holds released: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")" ;;
+            *)              printf 'Kernel upgrades released: %s.\n' "$(kernel_hold_pretty "${delta_pkgs[*]}")" ;;
+        esac
         repair_change_status "kernels:unhold" changed
     fi
     return 0

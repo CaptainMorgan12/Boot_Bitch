@@ -266,6 +266,37 @@ if awk '/^repair_kernel_remove_orphaned_headers\(\)$/,/^}/' "$HELPER" \
     fail 'remove-orphaned-headers must NOT re-point the UKI (the headers purge does not dispatch the postrm hook)'
 fi
 
+# ---- D-round hold/release surface static wiring ------------------------------
+# The distinct chain-hold evidence line (the metapackage-hold split from the
+# versioned per-kernel holds) and the four per-direction/ring change-status
+# wordings.  The strict per-kernel membership (the user's TUXEDO finding) stays.
+grep -qF 'echo "Kernel metapackage held: ${KERNEL_METAPACKAGES_HELD[*]}"' "$HELPER" \
+    || fail 'the Kernel metapackage held: evidence emission is missing'
+grep -qF 'echo "Kernel metapackage held: none"' "$HELPER" \
+    || fail 'the Kernel metapackage held: none emission is missing'
+grep -q '^kernel_hold_entry_in_metapackages()' "$HELPER" \
+    || fail 'helper is missing kernel_hold_entry_in_metapackages()'
+grep -q 'KERNEL_METAPACKAGES_HELD=()' "$HELPER" \
+    || fail 'the KERNEL_METAPACKAGES_HELD global is missing'
+grep -q '^kernel_hold_entry_in_held_strict()' "$HELPER" \
+    || fail 'helper is missing the strict per-kernel hold membership kernel_hold_entry_in_held_strict()'
+grep -Fq 'Kernel held: %s.' "$HELPER" \
+    || fail 'the per-kernel hold change-status wording (Kernel held:) is missing'
+grep -Fq 'Kernel holds released: %s.' "$HELPER" \
+    || fail 'the per-kernel release change-status wording (Kernel holds released:) is missing'
+grep -Fq 'Kernel upgrades held: %s.' "$HELPER" \
+    || fail 'the chain hold change-status wording (Kernel upgrades held:) is missing'
+grep -Fq 'Kernel upgrades released: %s.' "$HELPER" \
+    || fail 'the chain release change-status wording (Kernel upgrades released:) is missing'
+# The meta-chain release rings ONLY the metapackages (never the bare "all"
+# release the tab's Release-kernel-upgrades button must dispatch).  The chain
+# release CONFIRM names the metapackage chain; the per-kernel release CONFIRM
+# names the kernel's own package set (never "kernel upgrades can arrive").
+grep -q 'unhold:meta)' "$HELPER" \
+    || fail 'the chain release CONFIRM (unhold:meta) is missing'
+grep -q 'Release the kernel upgrade chain' "$HELPER" \
+    || fail 'the chain release CONFIRM label is missing'
+
 # ---------------------------------------------------------------------------
 # Behavioural harness
 # ---------------------------------------------------------------------------
@@ -6728,6 +6759,41 @@ EOCFG
     cls_out="$(grubenv_saved_entry_classification)"
     printf '%s\n' "$cls_out" | grep -qx $'unmatched\tTUXEDO OS (removed)\t0' \
         || fail "a non-saved GRUB_DEFAULT reports the unmatched shape, got: $(printf '%s' "$cls_out" | tr '\t' '|')"
+)
+
+# ---- D-round chain-hold evidence split (the user's live finding) ------------
+# The apt-mark showhold output holding BOTH the unversioned metas AND the
+# versioned per-kernel packages must split into KERNEL_METAPACKAGES_HELD (the
+# metas) while KERNEL_HELD stays the combined apply-machinery set.  A versioned
+# package whose stripped name collapses to a bare prefix (linux-image) must
+# never be misclassified as the unversioned meta (linux-image-tuxedo).
+(
+    write_tuxedo_fixture
+    recollect_kernel_inventory
+    target_has_executable() { return 0; }
+    run_selected_chroot() {
+        printf '%s\n' \
+            'linux-image-tuxedo' \
+            'linux-headers-tuxedo-amd64' \
+            'linux-image-7.1.9.1-tuxedo-amd64' \
+            'linux-headers-7.1.9.1-tuxedo-amd64'
+        return 0
+    }
+    kernel_hold_state_probe
+    [[ "$KERNEL_HOLD_BACKEND" == apt-mark ]] \
+        || fail "hold backend must be apt-mark, got ${KERNEL_HOLD_BACKEND:-<empty>}"
+    [[ "${#KERNEL_HELD[@]}" -eq 4 ]] \
+        || fail "KERNEL_HELD must carry the combined set (4), got ${#KERNEL_HELD[@]}"
+    [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 2 ]] \
+        || fail "KERNEL_METAPACKAGES_HELD must carry exactly 2 metas, got ${#KERNEL_METAPACKAGES_HELD[@]}"
+    kernel_in_list 'linux-image-tuxedo' "${KERNEL_METAPACKAGES_HELD[@]}" \
+        || fail 'linux-image-tuxedo must be classified as a held meta'
+    kernel_in_list 'linux-headers-tuxedo-amd64' "${KERNEL_METAPACKAGES_HELD[@]}" \
+        || fail 'linux-headers-tuxedo-amd64 must be classified as a held meta'
+    ! kernel_in_list 'linux-image-7.1.9.1-tuxedo-amd64' "${KERNEL_METAPACKAGES_HELD[@]}" \
+        || fail 'a versioned image must NOT be classified as a held meta'
+    ! kernel_in_list 'linux-headers-7.1.9.1-tuxedo-amd64' "${KERNEL_METAPACKAGES_HELD[@]}" \
+        || fail 'a versioned header must NOT be classified as a held meta'
 )
 
 echo 'kernels-cleanup-contract: PASS'

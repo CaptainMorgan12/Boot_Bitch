@@ -40333,7 +40333,7 @@ QWidget *MainWindow::buildKernelsPage()
            "• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n"
            "• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n"
            "\n"
-           "Hold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation."));
+           "Hold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation."));
     heading->addWidget(kernelsHelp, 0, 1);
     m_kernelManagerScopeLabel = new WrappedScopeLabel(tr("Target: none selected"));
     heading->addWidget(m_kernelManagerScopeLabel, 0, 2, Qt::AlignRight | Qt::AlignVCenter);
@@ -40418,70 +40418,60 @@ QWidget *MainWindow::buildKernelsPage()
     actionPaneLayout->setContentsMargins(0, 0, 0, 0);
     actionPaneLayout->setSpacing(8);
 
-    // The global actions (the meta-chain hold, the release, the cleanups).
-    // The label-budget rule (the user's review): the button TEXT carries the
-    // tightest honest naming; the tooltip carries the fuller detail; the
-    // accessible name keeps the fuller form.
-    m_kernelHoldChainButton = new WrappedPushButton(tr("Hold kernel upgrades"));
-    m_kernelHoldChainButton->setToolTip(tr(
-        "Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release."));
-    m_kernelReleaseHoldsButton = new WrappedPushButton(tr("Release holds"));
-    m_kernelReleaseHoldsButton->setToolTip(tr(
-        "Release the selective kernel holds (apt-mark unhold, dnf5 versionlock delete or pacman IgnorePkg) so the next upgrade can move the kernel again."));
-    m_kernelCleanupHeadersButton = new WrappedPushButton(tr("Remove orphaned headers"));
-    m_kernelCleanupHeadersButton->setToolTip(tr(
-        "Remove the orphaned header packages and residue — headers installed without a matching kernel."));
-    m_kernelCleanupKernelsButton = new WrappedPushButton(tr("Remove kernel residue"));
-    m_kernelCleanupKernelsButton->setToolTip(tr(
-        "Remove the orphaned kernel components — files whose owning packages are already gone."));
-    m_kernelCleanupSupportButton = new WrappedPushButton(tr("Remove build residue"));
-    m_kernelCleanupSupportButton->setToolTip(tr(
-        "Remove the orphaned kernel build-support residue — headers and sources without a matching kernel."));
-    for (QPushButton *button : {m_kernelHoldChainButton, m_kernelReleaseHoldsButton,
-                                m_kernelCleanupHeadersButton, m_kernelCleanupKernelsButton,
-                                m_kernelCleanupSupportButton}) {
-        actionPaneLayout->addWidget(button);
-    }
-
-    // The selection-scoped per-kernel actions (the label-budget rule as above).
-    m_kernelInstallOlderButton = new WrappedPushButton(tr("Install older kernel"));
-    m_kernelInstallOlderButton->setToolTip(tr(
-        "Install the prior compatible repository kernel for the selected kernel and boot it next."));
+    // The action pane (the D-round re-order: per-kernel actions first, the
+    // metapackage-chain hold, then the install/remove + cleanup actions, the
+    // additional-kernel load last).  The label-budget rule (the user's
+    // review): the button TEXT carries the tightest honest naming; the
+    // tooltip carries the fuller detail; the accessible name keeps the fuller
+    // form.  The two hold pairs are SINGLE MUTATING buttons: the per-kernel
+    // button mutates "Hold kernel" <-> "Release kernel hold" on the selected
+    // row's `held` state; the chain button mutates "Hold kernel upgrades" <->
+    // "Release kernel upgrades" on the distinct chain-held evidence.
     m_kernelBootIntoButton = new WrappedPushButton(tr("Boot into it"));
     m_kernelBootIntoButton->setToolTip(tr(
         "Switch the next-boot default to this installed kernel."));
     m_kernelHoldButton = new WrappedPushButton(tr("Hold kernel"));
     m_kernelHoldButton->setToolTip(tr(
         "Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold."));
-    m_kernelReleaseButton = new WrappedPushButton(tr("Release kernel hold"));
-    m_kernelReleaseButton->setToolTip(tr(
-        "Release the selective hold on this kernel's package set; the next upgrade can move it again."));
+    m_kernelHoldChainButton = new WrappedPushButton(tr("Hold kernel upgrades"));
+    m_kernelHoldChainButton->setToolTip(tr(
+        "Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release."));
+    m_kernelInstallOlderButton = new WrappedPushButton(tr("Install older kernel"));
+    m_kernelInstallOlderButton->setToolTip(tr(
+        "Install the prior compatible repository kernel for the selected kernel and boot it next."));
     m_kernelRemoveButton = new WrappedPushButton(tr("Remove kernel"));
     m_kernelRemoveButton->setToolTip(tr(
         "Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected."));
-    for (QPushButton *button : {m_kernelInstallOlderButton, m_kernelBootIntoButton,
-                                m_kernelHoldButton, m_kernelReleaseButton,
-                                m_kernelRemoveButton}) {
-        actionPaneLayout->addWidget(button);
-    }
-
-    // The additional-kernel install surface (the user's finding — no way to
-    // load additional kernels): the Load button opens the candidate list
-    // (the vendor flavors + the honest mainline row).
+    m_kernelCleanupHeadersButton = new WrappedPushButton(tr("Remove orphaned headers"));
+    m_kernelCleanupHeadersButton->setToolTip(tr(
+        "Remove the orphaned header packages and residue — headers installed without a matching kernel."));
+    m_kernelCleanupKernelsButton = new WrappedPushButton(tr("Remove kernel components"));
+    m_kernelCleanupKernelsButton->setToolTip(tr(
+        "Remove the orphaned kernel components — files whose owning packages are already gone."));
+    m_kernelCleanupSupportButton = new WrappedPushButton(tr("Remove build residue"));
+    m_kernelCleanupSupportButton->setToolTip(tr(
+        "Remove the orphaned kernel build-support residue — headers and sources without a matching kernel."));
     m_kernelLoadAdditionalButton = new WrappedPushButton(tr("Load additional kernels"));
     m_kernelLoadAdditionalButton->setToolTip(tr(
         "Open the additional kernel candidates the scope's repositories prove installable, plus the honest mainline state."));
-    actionPaneLayout->addWidget(m_kernelLoadAdditionalButton);
+
+    // The agreed grouping order (mutating buttons merged).
+    for (QPushButton *button : {m_kernelBootIntoButton, m_kernelHoldButton,
+                                m_kernelHoldChainButton, m_kernelInstallOlderButton,
+                                m_kernelRemoveButton, m_kernelCleanupHeadersButton,
+                                m_kernelCleanupKernelsButton, m_kernelCleanupSupportButton,
+                                m_kernelLoadAdditionalButton}) {
+        actionPaneLayout->addWidget(button);
+    }
     actionPaneLayout->addStretch(1);
 
     // One shared pane width so the stacked buttons' edges line up; the
     // trailing stretch absorbs any row height beyond the buttons.
     int paneWidth = kKernelActionPaneMinWidth;
-    for (QPushButton *button : {m_kernelHoldChainButton, m_kernelReleaseHoldsButton,
-                                m_kernelCleanupHeadersButton, m_kernelCleanupKernelsButton,
-                                m_kernelCleanupSupportButton, m_kernelInstallOlderButton,
-                                m_kernelBootIntoButton, m_kernelHoldButton,
-                                m_kernelReleaseButton, m_kernelRemoveButton,
+    for (QPushButton *button : {m_kernelBootIntoButton, m_kernelHoldButton,
+                                m_kernelHoldChainButton, m_kernelInstallOlderButton,
+                                m_kernelRemoveButton, m_kernelCleanupHeadersButton,
+                                m_kernelCleanupKernelsButton, m_kernelCleanupSupportButton,
                                 m_kernelLoadAdditionalButton}) {
         paneWidth = qMax(paneWidth, button->sizeHint().width());
     }
@@ -40490,42 +40480,16 @@ QWidget *MainWindow::buildKernelsPage()
 
     layout->addLayout(bodyRow, 1);
 
+    m_kernelBootIntoButton->setAccessibleName(tr("Boot into it next reboot"));
+    m_kernelHoldButton->setAccessibleName(tr("Hold kernel"));
     m_kernelHoldChainButton->setAccessibleName(tr("Hold the kernel upgrade chain"));
-    m_kernelReleaseHoldsButton->setAccessibleName(tr("Release the kernel holds"));
+    m_kernelInstallOlderButton->setAccessibleName(tr("Install older kernel"));
+    m_kernelRemoveButton->setAccessibleName(tr("Remove kernel"));
     m_kernelCleanupHeadersButton->setAccessibleName(tr("Remove orphaned headers"));
     m_kernelCleanupKernelsButton->setAccessibleName(tr("Remove orphaned kernel components"));
     m_kernelCleanupSupportButton->setAccessibleName(tr("Remove orphaned build support"));
-    m_kernelInstallOlderButton->setAccessibleName(tr("Install older kernel"));
-    m_kernelBootIntoButton->setAccessibleName(tr("Boot into it next reboot"));
-    m_kernelHoldButton->setAccessibleName(tr("Hold kernel"));
-    m_kernelReleaseButton->setAccessibleName(tr("Release kernel hold"));
-    m_kernelRemoveButton->setAccessibleName(tr("Remove kernel"));
     m_kernelLoadAdditionalButton->setAccessibleName(tr("Load additional kernels"));
 
-    connect(m_kernelHoldChainButton, &QPushButton::clicked, this, [this] {
-        dispatchKernelManagerVerb(QStringLiteral("kernel-hold"), QString());
-    });
-    connect(m_kernelReleaseHoldsButton, &QPushButton::clicked, this, [this] {
-        dispatchKernelManagerVerb(QStringLiteral("kernel-unhold"), QString());
-    });
-    connect(m_kernelCleanupHeadersButton, &QPushButton::clicked, this, [this] {
-        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-headers"), QString());
-    });
-    connect(m_kernelCleanupKernelsButton, &QPushButton::clicked, this, [this] {
-        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-kernels"), QString());
-    });
-    connect(m_kernelCleanupSupportButton, &QPushButton::clicked, this, [this] {
-        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-support"), QString());
-    });
-    connect(m_kernelInstallOlderButton, &QPushButton::clicked, this, [this] {
-        const QString version = m_kernelManagerTable->currentRow() >= 0
-            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
-            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
-            : QString();
-        if (!version.isEmpty()) {
-            dispatchKernelManagerVerb(QStringLiteral("kernel-install-prior"), version);
-        }
-    });
     connect(m_kernelBootIntoButton, &QPushButton::clicked, this, [this] {
         const QString version = m_kernelManagerTable->currentRow() >= 0
             && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
@@ -40536,21 +40500,32 @@ QWidget *MainWindow::buildKernelsPage()
         }
     });
     connect(m_kernelHoldButton, &QPushButton::clicked, this, [this] {
-        const QString version = m_kernelManagerTable->currentRow() >= 0
-            && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
-            ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
-            : QString();
-        if (!version.isEmpty()) {
-            dispatchKernelManagerVerb(QStringLiteral("kernel-hold"), version);
+        const int row = m_kernelManagerTable->currentRow();
+        if (row < 0 || row >= m_kernelManagerRows.size()) {
+            return;
+        }
+        const KernelManagerRow &selected = m_kernelManagerRows.at(row);
+        if (selected.version.isEmpty()) {
+            return;
+        }
+        dispatchKernelManagerVerb(selected.held ? QStringLiteral("kernel-unhold")
+                                                : QStringLiteral("kernel-hold"),
+                                  selected.version);
+    });
+    connect(m_kernelHoldChainButton, &QPushButton::clicked, this, [this] {
+        if (m_kernelManagerChainHeld) {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-unhold"), QString());
+        } else {
+            dispatchKernelManagerVerb(QStringLiteral("kernel-hold"), QString());
         }
     });
-    connect(m_kernelReleaseButton, &QPushButton::clicked, this, [this] {
+    connect(m_kernelInstallOlderButton, &QPushButton::clicked, this, [this] {
         const QString version = m_kernelManagerTable->currentRow() >= 0
             && m_kernelManagerTable->currentRow() < m_kernelManagerRows.size()
             ? m_kernelManagerRows.at(m_kernelManagerTable->currentRow()).version
             : QString();
         if (!version.isEmpty()) {
-            dispatchKernelManagerVerb(QStringLiteral("kernel-unhold"), version);
+            dispatchKernelManagerVerb(QStringLiteral("kernel-install-prior"), version);
         }
     });
     connect(m_kernelRemoveButton, &QPushButton::clicked, this, [this] {
@@ -40561,6 +40536,15 @@ QWidget *MainWindow::buildKernelsPage()
         if (!version.isEmpty()) {
             dispatchKernelManagerVerb(QStringLiteral("kernel-remove"), version);
         }
+    });
+    connect(m_kernelCleanupHeadersButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-headers"), QString());
+    });
+    connect(m_kernelCleanupKernelsButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-kernels"), QString());
+    });
+    connect(m_kernelCleanupSupportButton, &QPushButton::clicked, this, [this] {
+        dispatchKernelManagerVerb(QStringLiteral("kernel-remove-orphaned-support"), QString());
     });
     connect(m_kernelLoadAdditionalButton, &QPushButton::clicked, this, [this] {
         showKernelCandidatesDialog();
@@ -40763,44 +40747,71 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         dropLinesWithPrefix(QStringLiteral("Kernel orphaned build support:"));
     }
 
-    // 4. Hold / release: the named packages join or leave the `Kernel held:`
-    //    line (the held cell derives from the grouped packages + that list —
-    //    the same single source the renderer consumes).
-    QStringList holdAdd;
-    QStringList holdRemove;
+    // 4. Hold / release (the D-round distinct split): the per-kernel verbs
+    //    ("Kernel held:" / "Kernel holds released:") mutate the `Kernel held:`
+    //    versioned-packages line; the chain verbs ("Kernel upgrades held:" /
+    //    "Kernel upgrades released:") mutate the `Kernel metapackage held:`
+    //    line — the chain is a global state, never the per-kernel Hold column.
+    QStringList perKernelHoldAdd;
+    QStringList perKernelHoldRemove;
+    QStringList chainHoldAdd;
+    QStringList chainHoldRemove;
     {
-        static const QRegularExpression heldRe(
-            QStringLiteral("^Kernel upgrades held: (.*)\\.\\s*$"));
-        static const QRegularExpression releasedRe(
+        static const QRegularExpression perKernelHeldRe(
+            QStringLiteral("^Kernel held: (.*)\\.\\s*$"));
+        static const QRegularExpression perKernelReleasedRe(
             QStringLiteral("^Kernel holds released: (.*)\\.\\s*$"));
+        static const QRegularExpression chainHeldRe(
+            QStringLiteral("^Kernel upgrades held: (.*)\\.\\s*$"));
+        static const QRegularExpression chainReleasedRe(
+            QStringLiteral("^Kernel upgrades released: (.*)\\.\\s*$"));
         const bool holdChanged = changedStatus({QStringLiteral("kernels:hold")}, {});
         const bool unholdChanged = changedStatus({QStringLiteral("kernels:unhold")}, {});
-        const QStringList lines = transcript.split(QLatin1Char('\n'));
-        for (const QString &rawLine : lines) {
+        const QStringList tlines = transcript.split(QLatin1Char('\n'));
+        for (const QString &rawLine : tlines) {
             const QString line = rawLine.trimmed();
-            const QRegularExpressionMatch h = heldRe.match(line);
-            if (h.hasMatch() && holdChanged) {
-                holdAdd = h.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+            const QRegularExpressionMatch pk = perKernelHeldRe.match(line);
+            if (pk.hasMatch() && holdChanged) {
+                perKernelHoldAdd = pk.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
             }
-            const QRegularExpressionMatch r = releasedRe.match(line);
-            if (r.hasMatch() && unholdChanged) {
-                holdRemove = r.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+            const QRegularExpressionMatch pr = perKernelReleasedRe.match(line);
+            if (pr.hasMatch() && unholdChanged) {
+                perKernelHoldRemove = pr.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+            }
+            const QRegularExpressionMatch ch = chainHeldRe.match(line);
+            if (ch.hasMatch() && holdChanged) {
+                chainHoldAdd = ch.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
+            }
+            const QRegularExpressionMatch cr = chainReleasedRe.match(line);
+            if (cr.hasMatch() && unholdChanged) {
+                chainHoldRemove = cr.captured(1).split(QLatin1Char(','), Qt::SkipEmptyParts);
             }
         }
     }
-    if (!holdAdd.isEmpty() || !holdRemove.isEmpty()) {
+    // The shared in-place evidence-line patch (the per-kernel `Kernel held:`
+    // and the chain `Kernel metapackage held:` lines share the shape).  The
+    // "none" state is read as an empty set, never a literal package.
+    const auto mutateHeldLine = [&lines, &touched](const QString &prefix,
+                                                   const QStringList &add,
+                                                   const QStringList &remove) {
+        if (add.isEmpty() && remove.isEmpty()) {
+            return;
+        }
         QStringList held;
         for (const QString &line : lines) {
-            if (line.startsWith(QStringLiteral("Kernel held:"))) {
-                held = line.mid(QStringLiteral("Kernel held:").size()).trimmed()
-                           .split(QRegularExpression(QStringLiteral("\\s+")), Qt::SkipEmptyParts);
+            if (line.startsWith(prefix)) {
+                const QString value = line.mid(prefix.size()).trimmed();
+                if (value != QStringLiteral("none")) {
+                    held = value.split(QRegularExpression(QStringLiteral("\\s+")),
+                                       Qt::SkipEmptyParts);
+                }
                 break;
             }
         }
-        for (const QString &pkg : holdRemove) {
+        for (const QString &pkg : remove) {
             held.removeAll(pkg);
         }
-        for (const QString &pkg : holdAdd) {
+        for (const QString &pkg : add) {
             if (!held.contains(pkg)) {
                 held.append(pkg);
             }
@@ -40808,13 +40819,13 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         QStringList kept;
         bool replaced = false;
         for (const QString &line : lines) {
-            if (line.startsWith(QStringLiteral("Kernel held:"))) {
+            if (line.startsWith(prefix)) {
                 if (replaced) {
                     continue;
                 }
                 kept.append(held.isEmpty()
-                                ? QStringLiteral("Kernel held: none")
-                                : QStringLiteral("Kernel held: ") + held.join(QLatin1Char(' ')));
+                                ? prefix + QStringLiteral("none")
+                                : prefix + held.join(QLatin1Char(' ')));
                 replaced = true;
             } else {
                 kept.append(line);
@@ -40822,12 +40833,14 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         }
         if (!replaced) {
             kept.append(held.isEmpty()
-                            ? QStringLiteral("Kernel held: none")
-                            : QStringLiteral("Kernel held: ") + held.join(QLatin1Char(' ')));
+                            ? prefix + QStringLiteral("none")
+                            : prefix + held.join(QLatin1Char(' ')));
         }
         lines = kept;
         touched = true;
-    }
+    };
+    mutateHeldLine(QStringLiteral("Kernel held: "), perKernelHoldAdd, perKernelHoldRemove);
+    mutateHeldLine(QStringLiteral("Kernel metapackage held: "), chainHoldAdd, chainHoldRemove);
 
     // 5. The installs: insert the row for the version the outcome names
     //    (the params carry it — the remembered dispatch version cannot name
@@ -40948,6 +40961,8 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerHoldBackend.clear();
     m_kernelManagerHoldUnsupported.clear();
     m_kernelManagerHeldPackages.clear();
+    m_kernelManagerHeldMetas.clear();
+    m_kernelManagerChainHeld = false;
     m_kernelManagerMetas.clear();
     m_kernelManagerOrphanedHeaders.clear();
     m_kernelManagerOrphanedKernels.clear();
@@ -41025,6 +41040,15 @@ void MainWindow::refreshKernelManagerTable()
             if (!value.isEmpty() && value != QStringLiteral("none")) {
                 m_kernelManagerHeldPackages = value.split(QRegularExpression(QStringLiteral("\\s+")),
                                                           Qt::SkipEmptyParts);
+            }
+        } else if (starts(line, "Kernel metapackage held:")) {
+            // The D-round distinct chain-hold evidence (the unversioned metas
+            // held via the chain-hold) — the global chain state, never the
+            // per-kernel Hold column.
+            const QString value = line.mid(24).trimmed();
+            if (!value.isEmpty() && value != QStringLiteral("none")) {
+                m_kernelManagerHeldMetas = value.split(QRegularExpression(QStringLiteral("\\s+")),
+                                                       Qt::SkipEmptyParts);
             }
         } else if (starts(line, "Kernel protected:")) {
             const QString rest = line.mid(17).trimmed();
@@ -41537,34 +41561,56 @@ void MainWindow::updateKernelManagerActions()
     const bool holdCapable = gateOk && m_kernelManagerHoldUnsupported.isEmpty()
         && !m_kernelManagerHoldBackend.isEmpty()
         && m_kernelManagerHoldBackend != QStringLiteral("none");
-    const bool anyHeld = !m_kernelManagerHeldPackages.isEmpty();
-    // The meta-chain hold: metas exist and not all of them are held (the
-    // name-aware compare — the held set carries the probe's forms).
-    bool metaChainHoldable = false;
-    if (holdCapable && !m_kernelManagerMetas.isEmpty()) {
-        bool allHeld = true;
+    // The D-round distinct chain-held state: ALL unversioned metas held (the
+    // chain-hold holds them atomically) — driven by `Kernel metapackage held:`
+    // evidence, never the per-kernel Hold column.
+    bool chainHeld = false;
+    if (!m_kernelManagerMetas.isEmpty()) {
+        chainHeld = true;
         for (const QString &meta : m_kernelManagerMetas) {
-            if (!kernelManagerHeldContains(m_kernelManagerHeldPackages, meta)) {
-                allHeld = false;
+            if (!kernelManagerHeldContains(m_kernelManagerHeldMetas, meta)) {
+                chainHeld = false;
                 break;
             }
         }
-        metaChainHoldable = !allHeld;
     }
+    m_kernelManagerChainHeld = chainHeld;
     const int row = m_kernelManagerTable->currentRow();
     const bool haveSelection = row >= 0 && row < m_kernelManagerRows.size();
     const KernelManagerRow *selected = haveSelection ? &m_kernelManagerRows.at(row) : nullptr;
 
-    arm(m_kernelHoldChainButton, metaChainHoldable,
-        !gateOk ? kernelManagerGateReason()
-        : !holdCapable ? (m_kernelManagerHoldUnsupported.isEmpty()
-            ? tr("This scope's package backend has no kernel hold mechanism.")
-            : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
-        : m_kernelManagerMetas.isEmpty()
-            ? tr("No kernel metapackage chain was found on this scope.")
-            : tr("The kernel metapackage chain is already fully held."));
-    arm(m_kernelReleaseHoldsButton, holdCapable && anyHeld,
-        !gateOk ? kernelManagerGateReason() : tr("No kernel holds exist."));
+    // The meta-chain hold (the MUTATING button): "Hold kernel upgrades" when
+    // the chain is not held, "Release kernel upgrades" when it is.  The label,
+    // tooltip, accessible name and action all follow the distinct chain-held
+    // evidence (the baseTip property resets so the arm() helper re-captures the
+    // mutated tooltip).
+    if (chainHeld) {
+        m_kernelHoldChainButton->setProperty("baseTip", QVariant());
+        m_kernelHoldChainButton->setText(tr("Release kernel upgrades"));
+        m_kernelHoldChainButton->setToolTip(tr(
+            "Release the kernel metapackage chain hold so the next distribution upgrade can pull a newer kernel in again."));
+        m_kernelHoldChainButton->setAccessibleName(tr("Release the kernel upgrade chain"));
+        arm(m_kernelHoldChainButton, holdCapable,
+            !gateOk ? kernelManagerGateReason()
+            : !holdCapable ? (m_kernelManagerHoldUnsupported.isEmpty()
+                ? tr("This scope's package backend has no kernel hold mechanism.")
+                : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
+            : QString());
+    } else {
+        m_kernelHoldChainButton->setProperty("baseTip", QVariant());
+        m_kernelHoldChainButton->setText(tr("Hold kernel upgrades"));
+        m_kernelHoldChainButton->setToolTip(tr(
+            "Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release."));
+        m_kernelHoldChainButton->setAccessibleName(tr("Hold the kernel upgrade chain"));
+        arm(m_kernelHoldChainButton, holdCapable && !m_kernelManagerMetas.isEmpty(),
+            !gateOk ? kernelManagerGateReason()
+            : !holdCapable ? (m_kernelManagerHoldUnsupported.isEmpty()
+                ? tr("This scope's package backend has no kernel hold mechanism.")
+                : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
+            : m_kernelManagerMetas.isEmpty()
+                ? tr("No kernel metapackage chain was found on this scope.")
+                : QString());
+    }
     arm(m_kernelCleanupHeadersButton, gateOk && !m_kernelManagerOrphanedHeaders.isEmpty(),
         !gateOk ? kernelManagerGateReason() : tr("No orphaned headers are installed."));
     arm(m_kernelCleanupKernelsButton, gateOk && !m_kernelManagerOrphanedKernels.isEmpty(),
@@ -41577,8 +41623,14 @@ void MainWindow::updateKernelManagerActions()
     if (selected == nullptr || selected->repoLatest) {
         arm(m_kernelInstallOlderButton, false, tr("Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility."));
         arm(m_kernelBootIntoButton, false, tr("Select an installed kernel."));
+        // The mutating per-kernel hold button falls back to the not-held form
+        // while no installed kernel is selected.
+        m_kernelHoldButton->setProperty("baseTip", QVariant());
+        m_kernelHoldButton->setText(tr("Hold kernel"));
+        m_kernelHoldButton->setToolTip(tr(
+            "Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold."));
+        m_kernelHoldButton->setAccessibleName(tr("Hold kernel"));
         arm(m_kernelHoldButton, false, tr("Select an installed kernel."));
-        arm(m_kernelReleaseButton, false, tr("Select an installed kernel."));
         arm(m_kernelRemoveButton, false, tr("Select an installed kernel."));
         return;
     }
@@ -41618,16 +41670,34 @@ void MainWindow::updateKernelManagerActions()
     } else {
         arm(m_kernelBootIntoButton, false, kernelManagerBootSelectionUnavailableReason(selected->bootSelection));
     }
-    // Hold kernel: the backend carries a hold mechanism and this kernel's
-    // packages are not all held.
-    arm(m_kernelHoldButton, holdCapable && !selected->held,
-        !holdCapable
-            ? (m_kernelManagerHoldUnsupported.isEmpty()
-                ? tr("This scope's package backend has no kernel hold mechanism.")
-                : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
-            : tr("This kernel's packages are already held."));
-    arm(m_kernelReleaseButton, holdCapable && selected->held,
-        tr("This kernel has no held packages."));
+    // Hold kernel / Release kernel hold (the MUTATING per-kernel button):
+    // the selected row's `held` state drives the label, the tooltip and the
+    // dispatched verb (hold when not held, release when held).
+    if (selected->held) {
+        m_kernelHoldButton->setProperty("baseTip", QVariant());
+        m_kernelHoldButton->setText(tr("Release kernel hold"));
+        m_kernelHoldButton->setToolTip(tr(
+            "Release the selective hold on this kernel's package set; the next upgrade can move it again."));
+        m_kernelHoldButton->setAccessibleName(tr("Release kernel hold"));
+        arm(m_kernelHoldButton, holdCapable,
+            !holdCapable
+                ? (m_kernelManagerHoldUnsupported.isEmpty()
+                    ? tr("This scope's package backend has no kernel hold mechanism.")
+                    : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
+                : QString());
+    } else {
+        m_kernelHoldButton->setProperty("baseTip", QVariant());
+        m_kernelHoldButton->setText(tr("Hold kernel"));
+        m_kernelHoldButton->setToolTip(tr(
+            "Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold."));
+        m_kernelHoldButton->setAccessibleName(tr("Hold kernel"));
+        arm(m_kernelHoldButton, holdCapable,
+            !holdCapable
+                ? (m_kernelManagerHoldUnsupported.isEmpty()
+                    ? tr("This scope's package backend has no kernel hold mechanism.")
+                    : tr("Kernel holds are not supported on this scope: %1").arg(m_kernelManagerHoldUnsupported))
+                : tr("This kernel's packages are already held."));
+    }
     // Remove kernel: the removable/stale/broken/incomplete candidates; the D4
     // held refusal disables with the honest reason (the clean kernel-name
     // form — the user's label-budget ruling).
@@ -41669,6 +41739,11 @@ void MainWindow::dispatchKernelManagerVerb(const QString &verb, const QString &k
     } else if (verb == QStringLiteral("kernel-hold") || verb == QStringLiteral("kernel-unhold")) {
         if (!kernelVersion.isEmpty()) {
             arguments << QStringLiteral("--kernel") << kernelVersion;
+        } else if (verb == QStringLiteral("kernel-unhold")) {
+            // The chain release releases ONLY the metapackage chain (never the
+            // per-kernel holds — those release through the selected-kernel
+            // button).  The bare kernel-hold keeps its meta-ring default.
+            arguments << QStringLiteral("--unhold-ring") << QStringLiteral("meta");
         }
     } else if (!kernelVersion.isEmpty()) {
         arguments << QStringLiteral("--kernel") << kernelVersion;

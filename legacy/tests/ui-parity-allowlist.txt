@@ -3801,13 +3801,12 @@ Kernel manager table
 Kernel manager unavailable
 Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).
 Manage installed kernels: holds, the module-build state, removals and cleanup.
-Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n• Boot into it next reboot — switch the next-boot default to an installed kernel.\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation.
-No kernel holds exist.
+Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n• Boot into it next reboot — switch the next-boot default to an installed kernel.\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation.
 No orphaned headers are installed.
 No orphaned kernel build support is installed.
 No orphaned kernel components are installed.
 Release kernel hold
-Release the kernel holds
+Release the kernel upgrade chain
 Remove kernel
 Remove orphaned build support
 Run the %1 diagnostic before using the Kernel manager.
@@ -3822,12 +3821,10 @@ Select an installed kernel.
 Select and commit a repair target, then run its diagnostics.
 State
 The cached kernel diagnostic predates the kernel-manager evidence; re-run the kernel diagnostic.
-The kernel metapackage chain is already fully held.
 # (2026-12-12, the F-L re-verify residual): the hold-chain button's
 # metapackage-absent disabled reason — the same modern-only Kernels-tab
 # surface (the legacy GUI gains no Kernels tab, the D6 ruling).
 No kernel metapackage chain was found on this scope.
-This kernel has no held packages.
 No prior compatible kernel resolves in this scope's repositories for this kernel; the install-older action does not apply.
 This kernel is not a removal candidate (it is protected as running/newest, or healthy).
 This kernel's packages are already held.
@@ -3928,12 +3925,12 @@ The next-boot default switch to the additional kernel %1 (version %2) is unavail
 # review: short button/label text with the fuller detail in the tooltip; the
 # legacy GUI gains no new affordances — the round-68/104 D2 family) ---
 Hold kernel upgrades
-Release holds
-Remove kernel residue
+Release kernel upgrades
+Remove kernel components
 Remove build residue
 Boot into it
 Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release.
-Release the selective kernel holds (apt-mark unhold, dnf5 versionlock delete or pacman IgnorePkg) so the next upgrade can move the kernel again.
+Release the kernel metapackage chain hold so the next distribution upgrade can pull a newer kernel in again.
 Remove the orphaned header packages and residue — headers installed without a matching kernel.
 Remove the orphaned kernel components — files whose owning packages are already gone.
 Remove the orphaned kernel build-support residue — headers and sources without a matching kernel.

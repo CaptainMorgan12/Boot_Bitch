@@ -403,7 +403,7 @@
         <location filename="../src/MainWindow.cpp" line="2859"/>
         <location filename="../src/MainWindow.cpp" line="5308"/>
         <location filename="../src/MainWindow.cpp" line="11066"/>
-        <location filename="../src/MainWindow.cpp" line="42169"/>
+        <location filename="../src/MainWindow.cpp" line="42244"/>
         <source>GRUB configuration</source>
         <translation>Konfiguracja GRUB</translation>
     </message>
@@ -447,7 +447,7 @@
         <location filename="../src/MainWindow.cpp" line="2861"/>
         <location filename="../src/MainWindow.cpp" line="5310"/>
         <location filename="../src/MainWindow.cpp" line="11060"/>
-        <location filename="../src/MainWindow.cpp" line="42059"/>
+        <location filename="../src/MainWindow.cpp" line="42134"/>
         <source>Graphical login / display manager</source>
         <translation>Graficzny menedżer logowania / wyświetlania</translation>
     </message>
@@ -861,7 +861,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
         <location filename="../src/MainWindow.cpp" line="11063"/>
-        <location filename="../src/MainWindow.cpp" line="42210"/>
+        <location filename="../src/MainWindow.cpp" line="42285"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock na wczesnych etapach uruchamiania</translation>
     </message>
@@ -7946,7 +7946,7 @@ Twój widok był zachowany, żebyś mógł spróbować ponownie. Pełne wyjście
     <message>
         <location filename="../src/MainWindow.cpp" line="15327"/>
         <location filename="../src/MainWindow.cpp" line="15404"/>
-        <location filename="../src/MainWindow.cpp" line="41759"/>
+        <location filename="../src/MainWindow.cpp" line="41834"/>
         <source>Packages</source>
         <translation>Opakowania</translation>
     </message>
@@ -8484,12 +8484,12 @@ Sprawdź wyniki.</translation>
         <translation type="vanished">Przejdź sesję opartą na dowodach, aby naprawić logowanie graficzne: przywróć domyślnego menedżera logowania (wywiedzionego z dowodów zainstalowanych pakietów, nigdy zakodowanej mapy) lub przełącz się na innego menedżera za potwierdzeniem nazywającym przełączenie, każdy krok jest tu ponownie weryfikowany. Jeśli rozruch oczekuje monitu odblokowania dysku, trasowanie konsoli jest naprawiane, aby monit pozostał widoczny; pomocnik nigdy sam nie uruchamia sesji graficznej.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42068"/>
+        <location filename="../src/MainWindow.cpp" line="42143"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Wykryty backend GDM (nazewnictwo Fedory): konfiguracja w /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42071"/>
+        <location filename="../src/MainWindow.cpp" line="42146"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Wykryty backend GDM3: konfiguracja w /etc/gdm3/daemon.conf.</translation>
     </message>
@@ -8498,52 +8498,52 @@ Sprawdź wyniki.</translation>
         <translation type="vanished">Z OpenRC domyślne dowiązanie runlevel jest przywracane bez uruchamiania menedżera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42096"/>
+        <location filename="../src/MainWindow.cpp" line="42171"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Przeprowadź interaktywną sesję o napędzie dowodowym w celu naprawy sterownika GPU; menu dostosowuje się do dowodów diagnostycznych, każdy strzeżony krok jest ponownie sprawdzany w tym oknie przed kolejną opcją, a nomodeset onboot utrzymuje konsolę dostępną na uszkodzonym sterowniku.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42106"/>
+        <location filename="../src/MainWindow.cpp" line="42181"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Przeprowadź interaktywną sesję o napędzie dowodowym, aby naprawić wejście klawiatury, myszki i touchpad; menu dostosowuje się do dowodów diagnostycznych, każda akcja jest ponownie weryfikowana w tym oknie przed następną opcją, a strzeżone kroki obejmują sterowniki, moduły, oprogramowanie firmowe, czarne listy, awaryjny system HID i moduły klawiatury initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42117"/>
+        <location filename="../src/MainWindow.cpp" line="42192"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Przeprowadź interaktywną sesję o napędzie dowodowym w celu naprawy stosu sieci; menu dostosowuje się do dowodów diagnostycznych, każda akcja jest ponownie weryfikowana w tym oknie przed następną opcją, a strzeżone kroki obejmują sterowniki, moduły, oprogramowanie firmowe, czarne listy, moduły initramfs NIC, adresowanie, trasy i DNS. Zmiany połączeń na żywo nigdy nie dotykają interfejsu z domyślną trasą.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42139"/>
+        <location filename="../src/MainWindow.cpp" line="42214"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Napraw ścieżkę startową za pomocą strzeżonego instalatora lub konstruktora dostawcy wykrytego backendu: jeden zweryfikowany wpis domyślnego programu rozruchowego zostaje przywrócony, a wpisy firmware i BootOrder pozostałych partycji ESP zostają zachowane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42142"/>
+        <location filename="../src/MainWindow.cpp" line="42217"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>UKI dostawcy (np. konstruktor TUXEDO TUX.EFI): przebudowywany lub ponownie rejestrowany za pośrednictwem oficjalnego konstruktora.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42145"/>
+        <location filename="../src/MainWindow.cpp" line="42220"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: naprawia kod startowy w układzie BIOS, pozostawiając /boot/grub2/grub.cfg i wpisy BLS nienaruszone.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42148"/>
+        <location filename="../src/MainWindow.cpp" line="42223"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: naprawiane przez konfigurację i kod startowy, nigdy przez EFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42151"/>
+        <location filename="../src/MainWindow.cpp" line="42226"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: strzeżony grub-install na zweryfikowanej partycji ESP, przywracający jeden zweryfikowany wpis programu rozruchowego dostawcy, jeśli instalator zapisuje tylko pliki.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42156"/>
+        <location filename="../src/MainWindow.cpp" line="42231"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>Nieudana instalacja przywraca kopię zapasową ESP; niepowiązane wpisy na innych dyskach nigdy nie są usuwane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42188"/>
+        <location filename="../src/MainWindow.cpp" line="42263"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Sprawdź uruchomiony host lub wybrany system naprawy root, /boot, ESP i /home file system tylko do odczytu najpierw, a następnie napraw tylko urządzenia, które zgłaszały błędy za pomocą wykrytych natywnych narzędzi kontrolnych, każdy wynik zgłoszony w tym oknie. Naprawa offline odmawia zainstalowanych na stałe systemów plików, uruchomiony root hosta nigdy nie jest naprawiany offline, a nieobsługiwane systemy plików są zgłaszane raczej niż odgadane.</translation>
     </message>
@@ -8560,30 +8560,30 @@ Sprawdź wyniki.</translation>
         <translation type="vanished">Przejdź przez nieudaną naprawę domu z dowodami sądowymi na ekranie: każde konto, którego katalogu domowego brakuje jest ponownie utworzone z szkieletowego szablonu zakresu z prawidłową własnością, lub odzyskane z sprawdzonego źródła kopii zapasowej (migawki domu lub punktu cofania cofnięcia), gdy istnieje. Nic nie jest tworzone lub kopiowane, dopóki nie potwierdzisz dokładnej zmiany, i Boot Bitch rollback potwierdzone jako szlaki przyczyny do domu rollback zamiast ślepego re-create.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42230"/>
+        <location filename="../src/MainWindow.cpp" line="42305"/>
         <source>Repair Missing Homes</source>
         <translation>Napraw brakujące domy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42395"/>
+        <location filename="../src/MainWindow.cpp" line="42470"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Przejdź przez odtworzenie lub odzyskanie brakujących domów użytkowników.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25599"/>
-        <location filename="../src/MainWindow.cpp" line="43868"/>
+        <location filename="../src/MainWindow.cpp" line="43943"/>
         <source>Reboot required</source>
         <translation>Wymagany restart</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25600"/>
-        <location filename="../src/MainWindow.cpp" line="43869"/>
+        <location filename="../src/MainWindow.cpp" line="43944"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Restart wymagany do wprowadzenia pełnej zmiany.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25601"/>
-        <location filename="../src/MainWindow.cpp" line="43870"/>
+        <location filename="../src/MainWindow.cpp" line="43945"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8596,27 +8596,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracować i reboot ręcznie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44250"/>
+        <location filename="../src/MainWindow.cpp" line="44325"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Naprawa kont użytkowników odmówiła: najpierw uruchom diagnostykę %1 (brak buforowanych dowodów środowiskowych).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44252"/>
+        <location filename="../src/MainWindow.cpp" line="44327"/>
         <source>User accounts repair unavailable</source>
         <translation>Naprawa kont użytkowników niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44252"/>
+        <location filename="../src/MainWindow.cpp" line="44327"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Uruchom diagnostykę %1 przed rozpoczęciem naprawy kont użytkownika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44445"/>
+        <location filename="../src/MainWindow.cpp" line="44520"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Pełny plan naprawy zakończony niepowodzeniem. Przegląd wyników per-etap (%1) w logach, a następnie zamknąć to okno.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44447"/>
+        <location filename="../src/MainWindow.cpp" line="44522"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Pełny plan naprawy zakończony. Przegląd wyników per-etap (%1) w logach, a następnie zamknąć to okno.</translation>
     </message>
@@ -8642,7 +8642,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     <message>
         <location filename="../src/MainWindow.cpp" line="9149"/>
         <location filename="../src/MainWindow.cpp" line="38939"/>
-        <location filename="../src/MainWindow.cpp" line="44862"/>
+        <location filename="../src/MainWindow.cpp" line="44937"/>
         <source>Repair file system errors</source>
         <translation>Napraw błędy systemu plików</translation>
     </message>
@@ -8765,8 +8765,8 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11061"/>
-        <location filename="../src/MainWindow.cpp" line="42092"/>
-        <location filename="../src/MainWindow.cpp" line="44155"/>
+        <location filename="../src/MainWindow.cpp" line="42167"/>
+        <location filename="../src/MainWindow.cpp" line="44230"/>
         <source>GPU driver repair</source>
         <translation>Naprawa sterownika GPU</translation>
     </message>
@@ -8981,8 +8981,8 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11069"/>
-        <location filename="../src/MainWindow.cpp" line="42226"/>
-        <location filename="../src/MainWindow.cpp" line="44263"/>
+        <location filename="../src/MainWindow.cpp" line="42301"/>
+        <location filename="../src/MainWindow.cpp" line="44338"/>
         <source>Missing home repair</source>
         <translation>Brak naprawy domu</translation>
     </message>
@@ -9140,7 +9140,7 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16493"/>
-        <location filename="../src/MainWindow.cpp" line="43532"/>
+        <location filename="../src/MainWindow.cpp" line="43607"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Uprzywilejowany pomocnik nie powrócił do diagnostyki.</translation>
     </message>
@@ -9154,9 +9154,9 @@ Użyj Reboot Now, aby natychmiast uruchomić ponownie lub później, aby pracowa
         <location filename="../src/MainWindow.cpp" line="32357"/>
         <location filename="../src/MainWindow.cpp" line="32378"/>
         <location filename="../src/MainWindow.cpp" line="32571"/>
-        <location filename="../src/MainWindow.cpp" line="44494"/>
-        <location filename="../src/MainWindow.cpp" line="44812"/>
-        <location filename="../src/MainWindow.cpp" line="45008"/>
+        <location filename="../src/MainWindow.cpp" line="44569"/>
+        <location filename="../src/MainWindow.cpp" line="44887"/>
+        <location filename="../src/MainWindow.cpp" line="45083"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Nie wykryto żadnych zmian w systemie; diagnostyka buforowa pozostaje aktualna.</translation>
     </message>
@@ -9854,20 +9854,20 @@ Opakowanie: %1
         <location filename="../src/MainWindow.cpp" line="30967"/>
         <location filename="../src/MainWindow.cpp" line="39808"/>
         <location filename="../src/MainWindow.cpp" line="39810"/>
-        <location filename="../src/MainWindow.cpp" line="41656"/>
-        <location filename="../src/MainWindow.cpp" line="41659"/>
-        <location filename="../src/MainWindow.cpp" line="42325"/>
-        <location filename="../src/MainWindow.cpp" line="42338"/>
-        <location filename="../src/MainWindow.cpp" line="44137"/>
-        <location filename="../src/MainWindow.cpp" line="44139"/>
-        <location filename="../src/MainWindow.cpp" line="44168"/>
-        <location filename="../src/MainWindow.cpp" line="44170"/>
-        <location filename="../src/MainWindow.cpp" line="44191"/>
-        <location filename="../src/MainWindow.cpp" line="44193"/>
-        <location filename="../src/MainWindow.cpp" line="44218"/>
-        <location filename="../src/MainWindow.cpp" line="44220"/>
-        <location filename="../src/MainWindow.cpp" line="44250"/>
-        <location filename="../src/MainWindow.cpp" line="44252"/>
+        <location filename="../src/MainWindow.cpp" line="41726"/>
+        <location filename="../src/MainWindow.cpp" line="41729"/>
+        <location filename="../src/MainWindow.cpp" line="42400"/>
+        <location filename="../src/MainWindow.cpp" line="42413"/>
+        <location filename="../src/MainWindow.cpp" line="44212"/>
+        <location filename="../src/MainWindow.cpp" line="44214"/>
+        <location filename="../src/MainWindow.cpp" line="44243"/>
+        <location filename="../src/MainWindow.cpp" line="44245"/>
+        <location filename="../src/MainWindow.cpp" line="44266"/>
+        <location filename="../src/MainWindow.cpp" line="44268"/>
+        <location filename="../src/MainWindow.cpp" line="44293"/>
+        <location filename="../src/MainWindow.cpp" line="44295"/>
+        <location filename="../src/MainWindow.cpp" line="44325"/>
+        <location filename="../src/MainWindow.cpp" line="44327"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9921,11 +9921,11 @@ Opakowanie: %1
         <location filename="../src/MainWindow.cpp" line="39176"/>
         <location filename="../src/MainWindow.cpp" line="39181"/>
         <location filename="../src/MainWindow.cpp" line="39183"/>
-        <location filename="../src/MainWindow.cpp" line="42100"/>
-        <location filename="../src/MainWindow.cpp" line="42110"/>
-        <location filename="../src/MainWindow.cpp" line="42122"/>
-        <location filename="../src/MainWindow.cpp" line="42232"/>
-        <location filename="../src/MainWindow.cpp" line="42241"/>
+        <location filename="../src/MainWindow.cpp" line="42175"/>
+        <location filename="../src/MainWindow.cpp" line="42185"/>
+        <location filename="../src/MainWindow.cpp" line="42197"/>
+        <location filename="../src/MainWindow.cpp" line="42307"/>
+        <location filename="../src/MainWindow.cpp" line="42316"/>
         <source>Interactive tool — run individually</source>
         <translation>Narzędzie interaktywne - uruchamiane indywidualnie</translation>
     </message>
@@ -9991,14 +9991,14 @@ Opakowanie: %1
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39765"/>
-        <location filename="../src/MainWindow.cpp" line="40431"/>
-        <location filename="../src/MainWindow.cpp" line="40495"/>
+        <location filename="../src/MainWindow.cpp" line="40445"/>
+        <location filename="../src/MainWindow.cpp" line="40488"/>
         <source>Remove orphaned headers</source>
         <translation>Usuń osierocone nagłówki</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39769"/>
-        <location filename="../src/MainWindow.cpp" line="40496"/>
+        <location filename="../src/MainWindow.cpp" line="40489"/>
         <source>Remove orphaned kernel components</source>
         <translation>Usuń osierocone składniki jądra</translation>
     </message>
@@ -10055,57 +10055,56 @@ Akcje:
 Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby następna aktualizacja dystrybucji nie mogła wciągnąć łamiącego jądra. Każda akcja przechodzi przez chronionego pomocnika z potwierdzeniem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40425"/>
+        <location filename="../src/MainWindow.cpp" line="40436"/>
+        <location filename="../src/MainWindow.cpp" line="41601"/>
         <source>Hold kernel upgrades</source>
         <translation>Wstrzymaj aktualizacje jądra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40426"/>
+        <location filename="../src/MainWindow.cpp" line="40437"/>
+        <location filename="../src/MainWindow.cpp" line="41602"/>
         <source>Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release.</source>
         <translation>Wstrzymaj łańcuch aktualizacji metapakietów jądra, aby następna aktualizacja dystrybucji nie mogła wciągnąć jądra psującego system. Odwracalne; Boot Bitch ponownie sprawdza przy każdej diagnostyce jądra i oferuje zwolnienie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40428"/>
         <source>Release holds</source>
-        <translation>Zwolnij wstrzymania</translation>
+        <translation type="vanished">Zwolnij wstrzymania</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40429"/>
         <source>Release the selective kernel holds (apt-mark unhold, dnf5 versionlock delete or pacman IgnorePkg) so the next upgrade can move the kernel again.</source>
-        <translation>Zwolnij selektywne wstrzymania jądra (apt-mark unhold, dnf5 versionlock delete lub pacman IgnorePkg), aby następna aktualizacja mogła ponownie zaktualizować jądro.</translation>
+        <translation type="vanished">Zwolnij selektywne wstrzymania jądra (apt-mark unhold, dnf5 versionlock delete lub pacman IgnorePkg), aby następna aktualizacja mogła ponownie zaktualizować jądro.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40432"/>
+        <location filename="../src/MainWindow.cpp" line="40446"/>
         <source>Remove the orphaned header packages and residue — headers installed without a matching kernel.</source>
         <translation>Usuń osierocone pakiety nagłówków i pozostałości — nagłówki zainstalowane bez pasującego jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40434"/>
         <source>Remove kernel residue</source>
-        <translation>Usuń pozostałości jądra</translation>
+        <translation type="vanished">Usuń pozostałości jądra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40435"/>
+        <location filename="../src/MainWindow.cpp" line="40449"/>
         <source>Remove the orphaned kernel components — files whose owning packages are already gone.</source>
         <translation>Usuń osierocone składniki jądra — pliki, których pakiety właścicielskie już zniknęły.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40437"/>
+        <location filename="../src/MainWindow.cpp" line="40451"/>
         <source>Remove build residue</source>
         <translation>Usuń pozostałości kompilacji</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40438"/>
+        <location filename="../src/MainWindow.cpp" line="40452"/>
         <source>Remove the orphaned kernel build-support residue — headers and sources without a matching kernel.</source>
         <translation>Usuń osierocone pozostałości wsparcia kompilacji jądra — nagłówki i źródła bez pasującego jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40448"/>
+        <location filename="../src/MainWindow.cpp" line="40440"/>
         <source>Install the prior compatible repository kernel for the selected kernel and boot it next.</source>
         <translation>Zainstaluj poprzednie zgodne jądro z repozytorium dla wybranego jądra i uruchom się z niego przy następnym starcie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40450"/>
+        <location filename="../src/MainWindow.cpp" line="40430"/>
         <source>Boot into it</source>
         <translation>Uruchom z niego</translation>
     </message>
@@ -10114,42 +10113,44 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Przełącz domyślne następnego rozruchu na to zainstalowane starsze jądro.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40454"/>
+        <location filename="../src/MainWindow.cpp" line="40434"/>
+        <location filename="../src/MainWindow.cpp" line="41630"/>
+        <location filename="../src/MainWindow.cpp" line="41691"/>
         <source>Selectively hold this kernel&apos;s package set so the next upgrade keeps it pinned; reversible via Release kernel hold.</source>
         <translation>Selektywnie wstrzymaj zestaw pakietów tego jądra, aby następna aktualizacja utrzymała go przypiętym; odwracalne przez „Zwolnij wstrzymanie jądra”.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40457"/>
+        <location filename="../src/MainWindow.cpp" line="41679"/>
         <source>Release the selective hold on this kernel&apos;s package set; the next upgrade can move it again.</source>
         <translation>Zwolnij selektywne wstrzymanie zestawu pakietów tego jądra; następna aktualizacja może je ponownie zaktualizować.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40460"/>
+        <location filename="../src/MainWindow.cpp" line="40443"/>
         <source>Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.</source>
         <translation>Usuń to jądro w ramach chronionego usuwania jądra — uruchomione i najnowsze jądro są zawsze chronione.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40472"/>
+        <location filename="../src/MainWindow.cpp" line="40455"/>
         <source>Open the additional kernel candidates the scope&apos;s repositories prove installable, plus the honest mainline state.</source>
         <translation>Otwórz dodatkowych kandydatów jąder, których instalowalność udowadniają repozytoria tego zakresu, oraz uczciwy stan mainline.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41578"/>
+        <location filename="../src/MainWindow.cpp" line="41624"/>
         <source>Select an installed kernel with a prior compatible candidate or a proven module-build incompatibility.</source>
         <translation>Wybierz zainstalowane jądro z poprzednim zgodnym kandydatem lub udowodnioną niezgodnością kompilacji modułu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41591"/>
+        <location filename="../src/MainWindow.cpp" line="41643"/>
         <source>No prior compatible kernel resolves in this scope&apos;s repositories for this kernel; the install-older action does not apply.</source>
         <translation>Żadne poprzednie zgodne jądro nie rozwiązuje się w repozytoriach tego zakresu dla tego jądra; akcja „Zainstaluj starsze jądro” nie ma zastosowania.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42043"/>
+        <location filename="../src/MainWindow.cpp" line="42118"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Mapuje bezpośrednio do ustawień → Upgrade zainstalowanych pakietów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42049"/>
+        <location filename="../src/MainWindow.cpp" line="42124"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Przebudowa modułów jądra-of-tree dla jąder zainstalowanych w działającym hoście lub wybranym systemie naprawy przy użyciu wykrytego systemu budowy %1. Pomocnik odmawia tej akcji, gdy wykryty system nie jest zainstalowany w wybranym systemie.</translation>
     </message>
@@ -10158,33 +10159,33 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Uzgodnij root z jego artefaktami startowymi po częściowej aktualizacji lub przywróceniu migawki: zweryfikuj mapper/crypttab, przebuduj obrazy initramfs zainstalowanych jąder, napraw ścieżkę bootloadera i zregeneruj jego konfigurację, każdy krok jest tu ponownie weryfikowany; naprawa EFI / UKI już wykonana w tej sesji jest ponownie używana, podczas gdy walidacja mapper/crypttab i uzgadnianie initramfs nadal trwają. Jądra i niepowiązane wpisy startowe nigdy nie są usuwane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42203"/>
+        <location filename="../src/MainWindow.cpp" line="42278"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Cele Fedora BIOS regenerują tylko obrazy dracut i konfigurację GRUB2; strzeżona ponowna instalacja kodu startowego pozostaje na etapie GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42308"/>
-        <location filename="../src/MainWindow.cpp" line="42317"/>
-        <location filename="../src/MainWindow.cpp" line="42346"/>
+        <location filename="../src/MainWindow.cpp" line="42383"/>
+        <location filename="../src/MainWindow.cpp" line="42392"/>
+        <location filename="../src/MainWindow.cpp" line="42421"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Status: niedostępny - %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42340"/>
+        <location filename="../src/MainWindow.cpp" line="42415"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Status: niedostępny - brak diagnostyki: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42373"/>
+        <location filename="../src/MainWindow.cpp" line="42448"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Odbudować moduły jądra %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42393"/>
+        <location filename="../src/MainWindow.cpp" line="42468"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Wybierz akcję naprawy jądra z dowodów.</translation>
     </message>
@@ -10244,122 +10245,122 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <translation>Uruchom wybrane etapy używając diagnostyki buforowanej.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41404"/>
+        <location filename="../src/MainWindow.cpp" line="41428"/>
         <source>Standard kernel</source>
         <translation>Domyślne jądro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41416"/>
+        <location filename="../src/MainWindow.cpp" line="41440"/>
         <source>Running kernel</source>
         <translation>Działające jądro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41414"/>
+        <location filename="../src/MainWindow.cpp" line="41438"/>
         <source>The boot history names this kernel as the last successful boot.</source>
         <translation>Historia rozruchu wskazuje to jądro jako ostatnie pomyślne uruchomienie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41417"/>
+        <location filename="../src/MainWindow.cpp" line="41441"/>
         <source>The last successful boot used this kernel (the running kernel).</source>
         <translation>Ostatnie pomyślne uruchomienie użyło tego jądra (działającego jądra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41636"/>
+        <location filename="../src/MainWindow.cpp" line="41706"/>
         <source>held kernel %1 — removal is refused; use the release action to lift the hold</source>
         <translation>wstrzymane jądro %1 — usunięcie jest odrzucone; użyj akcji zwolnienia, aby znieść wstrzymanie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41902"/>
+        <location filename="../src/MainWindow.cpp" line="41977"/>
         <source>Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically).</source>
         <translation>Wybierz instalowalną dodatkową rodzinę jądra (wiersz mainline jest informacyjny — kompilacje mainline to zewnętrzne pobrania, których to narzędzie nigdy nie pobiera automatycznie).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42052"/>
+        <location filename="../src/MainWindow.cpp" line="42127"/>
         <source>A rebuild that still leaves broken or mismatched records offers guarded remedies: remove the stale broken records whose source directories are gone, or force-reinstall the mismatched modules and regenerate the initramfs.</source>
         <translation>Odbudowa, która nadal pozostawia uszkodzone lub niezgodne rekordy, oferuje chronione środki zaradcze: usuń nieaktualne uszkodzone rekordy, których katalogi źródłowe zniknęły, lub wymuś ponowną instalację niezgodnych modułów i ponownie wygeneruj initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42085"/>
+        <location filename="../src/MainWindow.cpp" line="42160"/>
         <source>The runlevel link is restored.</source>
         <translation>Połączenie poziomu startowego jest przywrócone.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42098"/>
+        <location filename="../src/MainWindow.cpp" line="42173"/>
         <source>Repair GPU driver</source>
         <translation>Napraw sterownik GPU</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42361"/>
+        <location filename="../src/MainWindow.cpp" line="42436"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Uruchom tylko przelot bezpieczeństwa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42363"/>
+        <location filename="../src/MainWindow.cpp" line="42438"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Sprawdź i napraw wykryte systemy plików.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42365"/>
+        <location filename="../src/MainWindow.cpp" line="42440"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Kompletna przerwana konfiguracja pakietu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42367"/>
+        <location filename="../src/MainWindow.cpp" line="42442"/>
         <source>Repair broken package dependencies.</source>
         <translation>Napraw uszkodzone zależności pakietów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42369"/>
+        <location filename="../src/MainWindow.cpp" line="42444"/>
         <source>Refresh package metadata.</source>
         <translation>Odśwież metadane pakietów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42371"/>
+        <location filename="../src/MainWindow.cpp" line="42446"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Symulować i stosować bezpieczne uaktualnienie pakietu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42375"/>
+        <location filename="../src/MainWindow.cpp" line="42450"/>
         <source>Restore the graphical login manager.</source>
         <translation>Przywróć graficzny menedżer logowania.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42383"/>
+        <location filename="../src/MainWindow.cpp" line="42458"/>
         <source>Rebuild initramfs images.</source>
         <translation>Przebudować obrazy initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42385"/>
+        <location filename="../src/MainWindow.cpp" line="42460"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Napraw ścieżkę startową EFI / UKI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42387"/>
+        <location filename="../src/MainWindow.cpp" line="42462"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Regeneruj konfigurację GRUB2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42387"/>
+        <location filename="../src/MainWindow.cpp" line="42462"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Regeneruj konfigurację GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42389"/>
+        <location filename="../src/MainWindow.cpp" line="42464"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Regeneruj konfigurację extlinux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42391"/>
+        <location filename="../src/MainWindow.cpp" line="42466"/>
         <source>Reconcile the boot stack.</source>
         <translation>Odtworzyć stos butów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42397"/>
+        <location filename="../src/MainWindow.cpp" line="42472"/>
         <source>No repair workflow is registered.</source>
         <translation>Nie zarejestrowano procesu naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42405"/>
+        <location filename="../src/MainWindow.cpp" line="42480"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Wznawia naprawę bootloadera tej sesji; mapper / crypttab i initramfs nadal działają.</translation>
     </message>
@@ -10661,7 +10662,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="11385"/>
         <location filename="../src/MainWindow.cpp" line="15327"/>
         <location filename="../src/MainWindow.cpp" line="15395"/>
-        <location filename="../src/MainWindow.cpp" line="41759"/>
+        <location filename="../src/MainWindow.cpp" line="41834"/>
         <source>Status</source>
         <translation>Stan</translation>
     </message>
@@ -10872,7 +10873,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10667"/>
         <location filename="../src/MainWindow.cpp" line="27825"/>
-        <location filename="../src/MainWindow.cpp" line="43275"/>
+        <location filename="../src/MainWindow.cpp" line="43350"/>
         <source>Ready</source>
         <translation>Gotowe</translation>
     </message>
@@ -10934,7 +10935,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10938"/>
-        <location filename="../src/MainWindow.cpp" line="44316"/>
+        <location filename="../src/MainWindow.cpp" line="44391"/>
         <source>Run Full Repair</source>
         <translation>Pełna naprawa</translation>
     </message>
@@ -10950,37 +10951,37 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11006"/>
-        <location filename="../src/MainWindow.cpp" line="44278"/>
-        <location filename="../src/MainWindow.cpp" line="44391"/>
-        <location filename="../src/MainWindow.cpp" line="44412"/>
+        <location filename="../src/MainWindow.cpp" line="44353"/>
+        <location filename="../src/MainWindow.cpp" line="44466"/>
+        <location filename="../src/MainWindow.cpp" line="44487"/>
         <source>Full Repair</source>
         <translation>Pełna naprawa</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11051"/>
-        <location filename="../src/MainWindow.cpp" line="41983"/>
+        <location filename="../src/MainWindow.cpp" line="42058"/>
         <source>Validate environment</source>
         <translation>Sprawdzić środowisko</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11052"/>
-        <location filename="../src/MainWindow.cpp" line="42184"/>
-        <location filename="../src/MainWindow.cpp" line="44803"/>
-        <location filename="../src/MainWindow.cpp" line="44834"/>
+        <location filename="../src/MainWindow.cpp" line="42259"/>
+        <location filename="../src/MainWindow.cpp" line="44878"/>
+        <location filename="../src/MainWindow.cpp" line="44909"/>
         <source>File system repair</source>
         <translation>Naprawa systemu plików</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11053"/>
-        <location filename="../src/MainWindow.cpp" line="41991"/>
-        <location filename="../src/MainWindow.cpp" line="43950"/>
+        <location filename="../src/MainWindow.cpp" line="42066"/>
+        <location filename="../src/MainWindow.cpp" line="44025"/>
         <source>Complete package configuration</source>
         <translation>Pełna konfiguracja pakietu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11054"/>
-        <location filename="../src/MainWindow.cpp" line="41998"/>
-        <location filename="../src/MainWindow.cpp" line="43954"/>
+        <location filename="../src/MainWindow.cpp" line="42073"/>
+        <location filename="../src/MainWindow.cpp" line="44029"/>
         <source>Repair broken dependencies</source>
         <translation>Napraw uszkodzone zależności</translation>
     </message>
@@ -10988,41 +10989,41 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="11055"/>
         <location filename="../src/MainWindow.cpp" line="15232"/>
         <location filename="../src/MainWindow.cpp" line="38942"/>
-        <location filename="../src/MainWindow.cpp" line="42009"/>
-        <location filename="../src/MainWindow.cpp" line="43118"/>
-        <location filename="../src/MainWindow.cpp" line="43958"/>
+        <location filename="../src/MainWindow.cpp" line="42084"/>
+        <location filename="../src/MainWindow.cpp" line="43193"/>
+        <location filename="../src/MainWindow.cpp" line="44033"/>
         <source>Refresh package metadata</source>
         <translation>Odśwież metadane pakietu</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11056"/>
         <location filename="../src/MainWindow.cpp" line="38943"/>
-        <location filename="../src/MainWindow.cpp" line="42020"/>
-        <location filename="../src/MainWindow.cpp" line="43962"/>
+        <location filename="../src/MainWindow.cpp" line="42095"/>
+        <location filename="../src/MainWindow.cpp" line="44037"/>
         <source>Upgrade installed packages</source>
         <translation>Aktualizacja zainstalowanych pakietów</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11059"/>
-        <location filename="../src/MainWindow.cpp" line="42124"/>
+        <location filename="../src/MainWindow.cpp" line="42199"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11065"/>
-        <location filename="../src/MainWindow.cpp" line="42136"/>
+        <location filename="../src/MainWindow.cpp" line="42211"/>
         <source>EFI / UKI bootloader</source>
         <translation>Ładowarka EFI / UKI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11067"/>
-        <location filename="../src/MainWindow.cpp" line="42177"/>
+        <location filename="../src/MainWindow.cpp" line="42252"/>
         <source>extlinux configuration</source>
         <translation>Konfiguracja extlinux</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11068"/>
-        <location filename="../src/MainWindow.cpp" line="42195"/>
+        <location filename="../src/MainWindow.cpp" line="42270"/>
         <source>Boot stack reconciliation</source>
         <translation>Pojednanie stosu boot</translation>
     </message>
@@ -11033,13 +11034,13 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11117"/>
-        <location filename="../src/MainWindow.cpp" line="41935"/>
+        <location filename="../src/MainWindow.cpp" line="42010"/>
         <source>Select a repair tool</source>
         <translation>Wybierz narzędzie naprawcze</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11120"/>
-        <location filename="../src/MainWindow.cpp" line="41938"/>
+        <location filename="../src/MainWindow.cpp" line="42013"/>
         <source>Run Tool</source>
         <translation>Uruchom</translation>
     </message>
@@ -11065,7 +11066,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="25605"/>
         <location filename="../src/MainWindow.cpp" line="26271"/>
         <location filename="../src/MainWindow.cpp" line="26283"/>
-        <location filename="../src/MainWindow.cpp" line="43874"/>
+        <location filename="../src/MainWindow.cpp" line="43949"/>
         <source>Reboot Now</source>
         <translation>Uruchom ponownie</translation>
     </message>
@@ -11074,7 +11075,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="11290"/>
         <location filename="../src/MainWindow.cpp" line="22943"/>
         <location filename="../src/MainWindow.cpp" line="25606"/>
-        <location filename="../src/MainWindow.cpp" line="43875"/>
+        <location filename="../src/MainWindow.cpp" line="43950"/>
         <source>Later</source>
         <translation>Później</translation>
     </message>
@@ -11348,7 +11349,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="12389"/>
         <location filename="../src/MainWindow.cpp" line="40357"/>
-        <location filename="../src/MainWindow.cpp" line="41363"/>
+        <location filename="../src/MainWindow.cpp" line="41387"/>
         <source>Default</source>
         <translation>Domyślne</translation>
     </message>
@@ -11770,7 +11771,7 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="4974"/>
         <location filename="../src/MainWindow.cpp" line="15230"/>
         <location filename="../src/MainWindow.cpp" line="38940"/>
-        <location filename="../src/MainWindow.cpp" line="44296"/>
+        <location filename="../src/MainWindow.cpp" line="44371"/>
         <source>Complete interrupted package configuration</source>
         <translation>Pełna konfiguracja przerwanego pakietu</translation>
     </message>
@@ -11778,13 +11779,13 @@ Status: niedostępny - brak diagnostyki: %1</translation>
         <location filename="../src/MainWindow.cpp" line="5020"/>
         <location filename="../src/MainWindow.cpp" line="15231"/>
         <location filename="../src/MainWindow.cpp" line="38941"/>
-        <location filename="../src/MainWindow.cpp" line="43115"/>
+        <location filename="../src/MainWindow.cpp" line="43190"/>
         <source>Repair broken package dependencies</source>
         <translation>Napraw uszkodzone zależności pakietów</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15233"/>
-        <location filename="../src/MainWindow.cpp" line="43121"/>
+        <location filename="../src/MainWindow.cpp" line="43196"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Aktualizacja zainstalowanych pakietów (adaptive APT simulation)</translation>
     </message>
@@ -11795,34 +11796,34 @@ Status: niedostępny - brak diagnostyki: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15236"/>
-        <location filename="../src/MainWindow.cpp" line="43129"/>
+        <location filename="../src/MainWindow.cpp" line="43204"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Przywróć wykryty graficzny menedżer logowania i graficzny. docelowy</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15235"/>
         <location filename="../src/MainWindow.cpp" line="38949"/>
-        <location filename="../src/MainWindow.cpp" line="43132"/>
+        <location filename="../src/MainWindow.cpp" line="43207"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Przebudowa initramfs po walidacji mapper / crypttab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15237"/>
-        <location filename="../src/MainWindow.cpp" line="43109"/>
+        <location filename="../src/MainWindow.cpp" line="43184"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Naprawa ścieżki rozruchowej EFI / UKI (wyraźny cel naprawy ESP)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15238"/>
         <location filename="../src/MainWindow.cpp" line="38952"/>
-        <location filename="../src/MainWindow.cpp" line="43112"/>
+        <location filename="../src/MainWindow.cpp" line="43187"/>
         <source>Update GRUB configuration</source>
         <translation>Aktualizuj konfigurację GRUB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15239"/>
         <location filename="../src/MainWindow.cpp" line="38953"/>
-        <location filename="../src/MainWindow.cpp" line="43135"/>
+        <location filename="../src/MainWindow.cpp" line="43210"/>
         <source>Update extlinux configuration</source>
         <translation>Aktualizuj konfigurację extlinux</translation>
     </message>
@@ -12332,8 +12333,8 @@ Pełne wyjście pomocnika jest dostępne w logach.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="17367"/>
         <location filename="../src/MainWindow.cpp" line="20310"/>
-        <location filename="../src/MainWindow.cpp" line="43264"/>
-        <location filename="../src/MainWindow.cpp" line="43301"/>
+        <location filename="../src/MainWindow.cpp" line="43339"/>
+        <location filename="../src/MainWindow.cpp" line="43376"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Nie znaleziono uprzywilejowanego pomocnika Boot Bitch. Odbudować lub zainstalować to drzewo źródłowe.</translation>
     </message>
@@ -12405,13 +12406,13 @@ Pełne wyjście pomocnika jest dostępne w logach.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="20537"/>
         <location filename="../src/MainWindow.cpp" line="20589"/>
-        <location filename="../src/MainWindow.cpp" line="40962"/>
+        <location filename="../src/MainWindow.cpp" line="40977"/>
         <source>Host maintenance: %1</source>
         <translation>Obsługa techniczna: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="20542"/>
-        <location filename="../src/MainWindow.cpp" line="40964"/>
+        <location filename="../src/MainWindow.cpp" line="40979"/>
         <source>Target: %1</source>
         <translation>Cel: %1</translation>
     </message>
@@ -13169,7 +13170,7 @@ Gospodarz restartuje dopiero po tym osobnym potwierdzeniu.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="11057"/>
         <location filename="../src/MainWindow.cpp" line="39828"/>
-        <location filename="../src/MainWindow.cpp" line="42234"/>
+        <location filename="../src/MainWindow.cpp" line="42309"/>
         <source>Kernel repair</source>
         <translation>Naprawa jądra</translation>
     </message>
@@ -13557,7 +13558,7 @@ Własność: %2
     <message>
         <location filename="../src/MainWindow.cpp" line="30745"/>
         <location filename="../src/MainWindow.cpp" line="30951"/>
-        <location filename="../src/MainWindow.cpp" line="43244"/>
+        <location filename="../src/MainWindow.cpp" line="43319"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Wybierz najpierw cel naprawy w Systemach.</translation>
     </message>
@@ -13628,15 +13629,15 @@ Własność: %2
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11062"/>
-        <location filename="../src/MainWindow.cpp" line="42102"/>
-        <location filename="../src/MainWindow.cpp" line="44181"/>
+        <location filename="../src/MainWindow.cpp" line="42177"/>
+        <location filename="../src/MainWindow.cpp" line="44256"/>
         <source>Input device repair</source>
         <translation>Naprawa urządzenia wejściowego</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11064"/>
-        <location filename="../src/MainWindow.cpp" line="42112"/>
-        <location filename="../src/MainWindow.cpp" line="44204"/>
+        <location filename="../src/MainWindow.cpp" line="42187"/>
+        <location filename="../src/MainWindow.cpp" line="44279"/>
         <source>Network / connectivity repair</source>
         <translation>Naprawa sieci / łączności</translation>
     </message>
@@ -15048,7 +15049,7 @@ Wyjście helper posiada HOME _ ROLLBACK _ CANCEL _ REQUEVERY i wszelkie linie kr
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="30923"/>
-        <location filename="../src/MainWindow.cpp" line="42318"/>
+        <location filename="../src/MainWindow.cpp" line="42393"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Przebieg diagnostyczny jest nadal w toku dla tego zakresu; ta naprawa odblokowuje się automatycznie po zakończeniu biegu.</translation>
     </message>
@@ -15639,7 +15640,7 @@ Wyjście helper posiada HOME _ ROLLBACK _ CANCEL _ REQUEVERY i wszelkie linie kr
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32276"/>
-        <location filename="../src/MainWindow.cpp" line="44531"/>
+        <location filename="../src/MainWindow.cpp" line="44606"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>wybrany system został zmodyfikowany przez działanie naprawcze. Zregenerować diagnostykę przed następną naprawą.</translation>
     </message>
@@ -15648,7 +15649,7 @@ Wyjście helper posiada HOME _ ROLLBACK _ CANCEL _ REQUEVERY i wszelkie linie kr
         <location filename="../src/MainWindow.cpp" line="32752"/>
         <location filename="../src/MainWindow.cpp" line="32860"/>
         <location filename="../src/MainWindow.cpp" line="32896"/>
-        <location filename="../src/MainWindow.cpp" line="44532"/>
+        <location filename="../src/MainWindow.cpp" line="44607"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>wybrany system został zmodyfikowany przez działanie naprawcze. Kształtowniki diagnostyczne ze stali: %1. Będą one automatycznie regenerowane przed następną naprawą.</translation>
     </message>
@@ -16718,7 +16719,7 @@ Zachowany podwolumin /home sprzed wycofania został przywrócony jako /home — 
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38950"/>
-        <location filename="../src/MainWindow.cpp" line="44235"/>
+        <location filename="../src/MainWindow.cpp" line="44310"/>
         <source>Restore detected graphical login manager</source>
         <translation>Przywróć wykryty menedżer logowania graficznego</translation>
     </message>
@@ -16729,31 +16730,31 @@ Zachowany podwolumin /home sprzed wycofania został przywrócony jako /home — 
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38965"/>
-        <location filename="../src/MainWindow.cpp" line="43170"/>
+        <location filename="../src/MainWindow.cpp" line="43245"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Ponownie zainstaluj Alpine GRUB EFI loader</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38967"/>
-        <location filename="../src/MainWindow.cpp" line="43173"/>
+        <location filename="../src/MainWindow.cpp" line="43248"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regeneracja konfiguracji Alpine GRUB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38977"/>
-        <location filename="../src/MainWindow.cpp" line="43143"/>
+        <location filename="../src/MainWindow.cpp" line="43218"/>
         <source>Update GRUB2 configuration</source>
         <translation>Aktualizuj konfigurację GRUB2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38979"/>
-        <location filename="../src/MainWindow.cpp" line="43146"/>
+        <location filename="../src/MainWindow.cpp" line="43221"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Przeinstaluj ponownie Bootloader GRUB2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38986"/>
-        <location filename="../src/MainWindow.cpp" line="43217"/>
+        <location filename="../src/MainWindow.cpp" line="43292"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Przebudowa initramfs (dracut)</translation>
     </message>
@@ -16794,7 +16795,7 @@ Zachowany podwolumin /home sprzed wycofania został przywrócony jako /home — 
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39110"/>
-        <location filename="../src/MainWindow.cpp" line="44278"/>
+        <location filename="../src/MainWindow.cpp" line="44353"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Nie wybiera się pełnych etapów naprawy.</translation>
     </message>
@@ -17028,7 +17029,7 @@ Zachowany podwolumin /home sprzed wycofania został przywrócony jako /home — 
     <message>
         <location filename="../src/MainWindow.cpp" line="40320"/>
         <location filename="../src/MainWindow.cpp" line="40326"/>
-        <location filename="../src/MainWindow.cpp" line="41684"/>
+        <location filename="../src/MainWindow.cpp" line="41759"/>
         <source>Kernel manager</source>
         <translation>Menedżer jądra</translation>
     </message>
@@ -17067,56 +17068,59 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
     <message>
         <location filename="../src/MainWindow.cpp" line="40357"/>
         <location filename="../src/MainWindow.cpp" line="40403"/>
-        <location filename="../src/MainWindow.cpp" line="41363"/>
+        <location filename="../src/MainWindow.cpp" line="41387"/>
         <source>Kernel</source>
         <translation>Jądro</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40357"/>
-        <location filename="../src/MainWindow.cpp" line="41363"/>
+        <location filename="../src/MainWindow.cpp" line="41387"/>
         <source>State</source>
         <translation>Stan</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="40357"/>
-        <location filename="../src/MainWindow.cpp" line="41363"/>
+        <location filename="../src/MainWindow.cpp" line="41387"/>
         <source>Hold</source>
         <translation>Wstrzymanie</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40493"/>
+        <location filename="../src/MainWindow.cpp" line="40485"/>
+        <location filename="../src/MainWindow.cpp" line="41604"/>
         <source>Hold the kernel upgrade chain</source>
         <translation>Wstrzymaj łańcuch aktualizacji jądra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40494"/>
         <source>Release the kernel holds</source>
-        <translation>Zwolnij wstrzymania jądra</translation>
+        <translation type="vanished">Zwolnij wstrzymania jądra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40497"/>
+        <location filename="../src/MainWindow.cpp" line="40490"/>
         <source>Remove orphaned build support</source>
         <translation>Usuń osierocone wsparcie kompilacji</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40447"/>
-        <location filename="../src/MainWindow.cpp" line="40498"/>
+        <location filename="../src/MainWindow.cpp" line="40439"/>
+        <location filename="../src/MainWindow.cpp" line="40486"/>
         <source>Install older kernel</source>
         <translation>Zainstaluj starsze jądro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40499"/>
+        <location filename="../src/MainWindow.cpp" line="40483"/>
         <source>Boot into it next reboot</source>
         <translation>Uruchom z niego przy następnym ponownym uruchomieniu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40453"/>
-        <location filename="../src/MainWindow.cpp" line="40500"/>
+        <location filename="../src/MainWindow.cpp" line="40433"/>
+        <location filename="../src/MainWindow.cpp" line="40484"/>
+        <location filename="../src/MainWindow.cpp" line="41629"/>
+        <location filename="../src/MainWindow.cpp" line="41632"/>
+        <location filename="../src/MainWindow.cpp" line="41690"/>
+        <location filename="../src/MainWindow.cpp" line="41693"/>
         <source>Hold kernel</source>
         <translation>Wstrzymaj jądro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40327"/>
         <source>Manage the scope&apos;s kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).
 
 Actions:
@@ -17127,7 +17131,7 @@ Actions:
 • The cleanup actions remove the orphaned headers/kernel components/build-support residue.
 
 Hold the kernel upgrade chain pins the metapackage chain so the next distribution upgrade cannot pull a breaking kernel in. Every action runs through the guarded helper with a confirmation.</source>
-        <translation>Zarządzaj jądrami zakresu z jednej tabeli. Każde zainstalowane jądro to wiersz: jego stan (uruchomione/najnowsze/starsze, brakujące nagłówki, przestarzałe, uszkodzone, niekompletne, osierocone), jego stan wstrzymania (selektywne przypięcie aktualizacji) oraz komórki dostępności kompilacji modułów (które moduły wykryty system kompilacji zbudował lub dla których zawiódł). Wiersz najnowszego z repozytorium pokazuje, co by się stało, gdyby nadeszło następne jądro (czy moduł by się zbudował, czy nie jest instalowalne).
+        <translation type="vanished">Zarządzaj jądrami zakresu z jednej tabeli. Każde zainstalowane jądro to wiersz: jego stan (uruchomione/najnowsze/starsze, brakujące nagłówki, przestarzałe, uszkodzone, niekompletne, osierocone), jego stan wstrzymania (selektywne przypięcie aktualizacji) oraz komórki dostępności kompilacji modułów (które moduły wykryty system kompilacji zbudował lub dla których zawiódł). Wiersz najnowszego z repozytorium pokazuje, co by się stało, gdyby nadeszło następne jądro (czy moduł by się zbudował, czy nie jest instalowalne).
 
 Działania:
 • Zainstaluj starsze jądro — instaluje wcześniejsze zgodne jądro z repozytorium dla jądra, którego kompilacja modułu jest dowodnie niezgodna, i uruchamia się z niego jako następne (środek z rundy 72).
@@ -17139,26 +17143,26 @@ Działania:
 Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby następna aktualizacja dystrybucji nie mogła wciągnąć jądra psującego system. Każde działanie przechodzi przez chronionego pomocnika z potwierdzeniem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40451"/>
+        <location filename="../src/MainWindow.cpp" line="40431"/>
         <source>Switch the next-boot default to this installed kernel.</source>
         <translation>Przełącz domyślne następnego rozruchu na to zainstalowane jądro.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40456"/>
-        <location filename="../src/MainWindow.cpp" line="40501"/>
+        <location filename="../src/MainWindow.cpp" line="41678"/>
+        <location filename="../src/MainWindow.cpp" line="41681"/>
         <source>Release kernel hold</source>
         <translation>Zwolnij wstrzymanie jądra</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40459"/>
-        <location filename="../src/MainWindow.cpp" line="40502"/>
+        <location filename="../src/MainWindow.cpp" line="40442"/>
+        <location filename="../src/MainWindow.cpp" line="40487"/>
         <source>Remove kernel</source>
         <translation>Usuń jądro</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40471"/>
-        <location filename="../src/MainWindow.cpp" line="40503"/>
-        <location filename="../src/MainWindow.cpp" line="41741"/>
+        <location filename="../src/MainWindow.cpp" line="40454"/>
+        <location filename="../src/MainWindow.cpp" line="40491"/>
+        <location filename="../src/MainWindow.cpp" line="41816"/>
         <source>Load additional kernels</source>
         <translation>Wczytaj dodatkowe jądra</translation>
     </message>
@@ -17167,88 +17171,88 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Zakres: uruchomiony host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="40964"/>
+        <location filename="../src/MainWindow.cpp" line="40979"/>
         <source>none selected</source>
         <translation>nie wybrano żadnego</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41238"/>
+        <location filename="../src/MainWindow.cpp" line="41262"/>
         <source>running</source>
         <translation>uruchomione</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41241"/>
+        <location filename="../src/MainWindow.cpp" line="41265"/>
         <source>newest</source>
         <translation>najnowsze</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41249"/>
+        <location filename="../src/MainWindow.cpp" line="41273"/>
         <source>%1 MiB</source>
         <translation>%1 MiB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41250"/>
+        <location filename="../src/MainWindow.cpp" line="41274"/>
         <source>%1 KiB</source>
         <translation>%1 KiB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41254"/>
+        <location filename="../src/MainWindow.cpp" line="41278"/>
         <source>removable</source>
         <translation>wymienne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41257"/>
+        <location filename="../src/MainWindow.cpp" line="41281"/>
         <source>stale</source>
         <translation>przestarzałe</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41260"/>
+        <location filename="../src/MainWindow.cpp" line="41284"/>
         <source>broken</source>
         <translation>uszkodzone</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41263"/>
+        <location filename="../src/MainWindow.cpp" line="41287"/>
         <source>incomplete</source>
         <translation>niekompletne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41266"/>
+        <location filename="../src/MainWindow.cpp" line="41290"/>
         <source>orphaned residue</source>
         <translation>osierocona pozostałość</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41269"/>
+        <location filename="../src/MainWindow.cpp" line="41293"/>
         <source>missing headers</source>
         <translation>brakujące nagłówki</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41315"/>
+        <location filename="../src/MainWindow.cpp" line="41339"/>
         <source>unsupported (%1)</source>
         <translation>nieobsługiwane (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41317"/>
-        <location filename="../src/MainWindow.cpp" line="41334"/>
+        <location filename="../src/MainWindow.cpp" line="41341"/>
+        <location filename="../src/MainWindow.cpp" line="41358"/>
         <source>not held</source>
         <translation>niewstrzymane</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41331"/>
+        <location filename="../src/MainWindow.cpp" line="41355"/>
         <source>held (%1)</source>
         <translation>wstrzymane (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41332"/>
+        <location filename="../src/MainWindow.cpp" line="41356"/>
         <source>held kernel %1</source>
         <translation>wstrzymane jądro %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41349"/>
+        <location filename="../src/MainWindow.cpp" line="41373"/>
         <source>not installed</source>
         <translation>niezainstalowane</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41350"/>
+        <location filename="../src/MainWindow.cpp" line="41374"/>
         <source>not held (not installed)</source>
         <translation>niewstrzymane (niezainstalowane)</translation>
     </message>
@@ -17261,12 +17265,12 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Tak</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41406"/>
+        <location filename="../src/MainWindow.cpp" line="41430"/>
         <source>The next boot will use this kernel: the BLS default entry names it.</source>
         <translation>Następne uruchomienie użyje tego jądra: wskazuje je domyślny wpis BLS.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41407"/>
+        <location filename="../src/MainWindow.cpp" line="41431"/>
         <source>The next boot will use this kernel: the grubenv saved_entry names it.</source>
         <translation>Następne uruchomienie użyje tego jądra: wskazuje je saved_entry w grubenv.</translation>
     </message>
@@ -17283,64 +17287,66 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Nie ustawiono jawnego wyboru następnego uruchomienia; ostatnie pomyślne uruchomienie użyło tego jądra (działającego jądra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41421"/>
+        <location filename="../src/MainWindow.cpp" line="41445"/>
         <source>repository-latest %1</source>
         <translation>najnowsze jądro z repozytorium %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41425"/>
+        <location filename="../src/MainWindow.cpp" line="41449"/>
         <source>repository-latest %1 · not installed</source>
         <translation>najnowsze jądro z repozytorium %1 · niezainstalowane</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41426"/>
+        <location filename="../src/MainWindow.cpp" line="41450"/>
         <source>%1 · %2 · %3</source>
         <translation type="unfinished"></translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41561"/>
-        <location filename="../src/MainWindow.cpp" line="41626"/>
+        <location filename="../src/MainWindow.cpp" line="41596"/>
+        <location filename="../src/MainWindow.cpp" line="41608"/>
+        <location filename="../src/MainWindow.cpp" line="41685"/>
+        <location filename="../src/MainWindow.cpp" line="41697"/>
         <source>This scope&apos;s package backend has no kernel hold mechanism.</source>
         <translation>Backend pakietów tego zakresu nie ma mechanizmu wstrzymywania jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41562"/>
-        <location filename="../src/MainWindow.cpp" line="41627"/>
+        <location filename="../src/MainWindow.cpp" line="41597"/>
+        <location filename="../src/MainWindow.cpp" line="41609"/>
+        <location filename="../src/MainWindow.cpp" line="41686"/>
+        <location filename="../src/MainWindow.cpp" line="41698"/>
         <source>Kernel holds are not supported on this scope: %1</source>
         <translation>Wstrzymania jądra nie są obsługiwane w tym zakresie: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41564"/>
+        <location filename="../src/MainWindow.cpp" line="41611"/>
         <source>No kernel metapackage chain was found on this scope.</source>
         <translation>W tym zakresie nie znaleziono żadnego łańcucha metapakietów jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41565"/>
         <source>The kernel metapackage chain is already fully held.</source>
-        <translation>Łańcuch metapakietów jądra jest już całkowicie wstrzymany.</translation>
+        <translation type="vanished">Łańcuch metapakietów jądra jest już całkowicie wstrzymany.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41567"/>
         <source>No kernel holds exist.</source>
-        <translation>Nie istnieją wstrzymania jądra.</translation>
+        <translation type="vanished">Nie istnieją wstrzymania jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41569"/>
+        <location filename="../src/MainWindow.cpp" line="41615"/>
         <source>No orphaned headers are installed.</source>
         <translation>Nie zainstalowano osieroconych nagłówków.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41571"/>
+        <location filename="../src/MainWindow.cpp" line="41617"/>
         <source>No orphaned kernel components are installed.</source>
         <translation>Nie zainstalowano osieroconych składników jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41573"/>
+        <location filename="../src/MainWindow.cpp" line="41619"/>
         <source>No orphaned kernel build support is installed.</source>
         <translation>Nie zainstalowano osieroconego wsparcia kompilacji jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41575"/>
+        <location filename="../src/MainWindow.cpp" line="41621"/>
         <source>No additional kernel candidates were found in this scope&apos;s repositories.</source>
         <translation>W repozytoriach tego zakresu nie znaleziono dodatkowych kandydatów jądra.</translation>
     </message>
@@ -17353,10 +17359,9 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Wybierz zainstalowane starsze jądro.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41579"/>
-        <location filename="../src/MainWindow.cpp" line="41580"/>
-        <location filename="../src/MainWindow.cpp" line="41581"/>
-        <location filename="../src/MainWindow.cpp" line="41582"/>
+        <location filename="../src/MainWindow.cpp" line="41625"/>
+        <location filename="../src/MainWindow.cpp" line="41633"/>
+        <location filename="../src/MainWindow.cpp" line="41634"/>
         <source>Select an installed kernel.</source>
         <translation>Wybierz zainstalowane jądro.</translation>
     </message>
@@ -17369,91 +17374,90 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">„Uruchom z niego” dotyczy zainstalowanego starszego jądra, podczas gdy niekompatybilna kompilacja modułu blokuje nowsze.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41628"/>
+        <location filename="../src/MainWindow.cpp" line="41699"/>
         <source>This kernel&apos;s packages are already held.</source>
         <translation>Pakiety tego jądra są już wstrzymane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41630"/>
         <source>This kernel has no held packages.</source>
-        <translation>To jądro nie ma wstrzymanych pakietów.</translation>
+        <translation type="vanished">To jądro nie ma wstrzymanych pakietów.</translation>
     </message>
     <message>
         <source>This kernel&apos;s packages are held; release the hold first (a hold is never lifted automatically).</source>
         <translation type="vanished">Pakiety tego jądra są wstrzymane; najpierw zwolnij wstrzymanie (wstrzymanie nigdy nie jest zdejmowane automatycznie).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41639"/>
+        <location filename="../src/MainWindow.cpp" line="41709"/>
         <source>This kernel is not a removal candidate (it is protected as running/newest, or healthy).</source>
         <translation>To jądro nie jest kandydatem do usunięcia (jest chronione jako uruchomione/najnowsze lub zdrowe).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41656"/>
+        <location filename="../src/MainWindow.cpp" line="41726"/>
         <source>Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Działanie menedżera jądra odrzucone: najpierw uruchom diagnostykę %1 (brak buforowanych dowodów jądra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41658"/>
+        <location filename="../src/MainWindow.cpp" line="41728"/>
         <source>Kernel manager unavailable</source>
         <translation>Menedżer jądra niedostępny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41659"/>
+        <location filename="../src/MainWindow.cpp" line="41729"/>
         <source>Run the %1 diagnostic before using the Kernel manager.</source>
         <translation>Uruchom diagnostykę %1 przed użyciem menedżera jądra.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41750"/>
+        <location filename="../src/MainWindow.cpp" line="41825"/>
         <source>The additional kernel families this scope&apos;s repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.</source>
         <translation>Dodatkowe rodziny jąder, które repozytoria tego zakresu dowodzą jako możliwe do zainstalowania, oraz uczciwy stan mainline. Instalacja rodziny ładuje jej dokładną parę pakietów przez chroniony backend pakietów i oferuje przełączenie następnego rozruchu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41759"/>
+        <location filename="../src/MainWindow.cpp" line="41834"/>
         <source>Family</source>
         <translation>Rodzina</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41759"/>
+        <location filename="../src/MainWindow.cpp" line="41834"/>
         <source>Version</source>
         <translation>Wersja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41786"/>
+        <location filename="../src/MainWindow.cpp" line="41861"/>
         <source>installable</source>
         <translation>możliwe do zainstalowania</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41789"/>
+        <location filename="../src/MainWindow.cpp" line="41864"/>
         <source>not installable — %1</source>
         <translation>niemożliwe do zainstalowania — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41793"/>
+        <location filename="../src/MainWindow.cpp" line="41868"/>
         <source>unproven — %1</source>
         <translation>nieudowodnione — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41797"/>
+        <location filename="../src/MainWindow.cpp" line="41872"/>
         <source>foreign source — %1</source>
         <translation>obce źródło — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41801"/>
+        <location filename="../src/MainWindow.cpp" line="41876"/>
         <source>unproven</source>
         <translation>nieudowodnione</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41819"/>
+        <location filename="../src/MainWindow.cpp" line="41894"/>
         <source>mainline</source>
         <translation>mainline</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41887"/>
+        <location filename="../src/MainWindow.cpp" line="41962"/>
         <source>Install selected family</source>
         <translation>Zainstaluj wybraną rodzinę</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41888"/>
+        <location filename="../src/MainWindow.cpp" line="41963"/>
         <source>Close</source>
         <translation>Zamknij</translation>
     </message>
@@ -17462,82 +17466,82 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Wybierz instalowalną dodatkową rodzinę jądra (wiersz mainline przechodzi przez izolowany dowód naprawy jądra).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41936"/>
+        <location filename="../src/MainWindow.cpp" line="42011"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Wybierz narzędzie do przeglądu jego przepływu pracy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41984"/>
+        <location filename="../src/MainWindow.cpp" line="42059"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Sprawdzić uruchomiony host lub wybrany system naprawczy na wierzchołkach, metadane systemu plików, pliki startowe, konsystencję maperów i gotowość do zależności przed jakąkolwiek czynnością naprawczą. Jest to niezależny przedlot bezpieczeństwa, a nie fakultatywny etap pełnej naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41987"/>
+        <location filename="../src/MainWindow.cpp" line="42062"/>
         <source>Validate</source>
         <translation>Walidacja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41989"/>
+        <location filename="../src/MainWindow.cpp" line="42064"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Pełna naprawa: automatyczne przedlot bezpieczeństwa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41992"/>
+        <location filename="../src/MainWindow.cpp" line="42067"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Kompletna przerwana konfiguracja pakietu dpkg w uruchomionym hoście lub wybranym systemie naprawy. Jest to ten sam etap kontrolowany przez Ustawienia → Pełny plan naprawy → Kompletna konfiguracja przerywanych pakietów, ale może być również prowadzona niezależnie.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41994"/>
+        <location filename="../src/MainWindow.cpp" line="42069"/>
         <source>Complete Configuration</source>
         <translation>Pełna konfiguracja</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41996"/>
-        <location filename="../src/MainWindow.cpp" line="42007"/>
-        <location filename="../src/MainWindow.cpp" line="42018"/>
-        <location filename="../src/MainWindow.cpp" line="42046"/>
-        <location filename="../src/MainWindow.cpp" line="42057"/>
-        <location filename="../src/MainWindow.cpp" line="42090"/>
-        <location filename="../src/MainWindow.cpp" line="42133"/>
-        <location filename="../src/MainWindow.cpp" line="42160"/>
-        <location filename="../src/MainWindow.cpp" line="42175"/>
-        <location filename="../src/MainWindow.cpp" line="42182"/>
-        <location filename="../src/MainWindow.cpp" line="42193"/>
+        <location filename="../src/MainWindow.cpp" line="42071"/>
+        <location filename="../src/MainWindow.cpp" line="42082"/>
+        <location filename="../src/MainWindow.cpp" line="42093"/>
+        <location filename="../src/MainWindow.cpp" line="42121"/>
+        <location filename="../src/MainWindow.cpp" line="42132"/>
+        <location filename="../src/MainWindow.cpp" line="42165"/>
+        <location filename="../src/MainWindow.cpp" line="42208"/>
+        <location filename="../src/MainWindow.cpp" line="42235"/>
+        <location filename="../src/MainWindow.cpp" line="42250"/>
+        <location filename="../src/MainWindow.cpp" line="42257"/>
+        <location filename="../src/MainWindow.cpp" line="42268"/>
         <source>Full Repair plan: %1</source>
         <translation>Pełny plan naprawy: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41999"/>
+        <location filename="../src/MainWindow.cpp" line="42074"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Napraw zależności pakietów w uruchomionym hoście lub wybranym systemie naprawy po obowiązkowym przedlocie bezpieczeństwa. Debian / Ubuntu używa APT; Arch używa jednego worka piaskowcowego z opcją pełnej transakcji pacman; Alpine wykorzystuje apk fix najpierw z symulacją. Mapuje bezpośrednio do ustawień → Napraw uszkodzone zależności pakietów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42002"/>
+        <location filename="../src/MainWindow.cpp" line="42077"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora / RPM przywraca brakujące lub uszkodzone pliki pakietów poprzez jedną symulowaną transakcję reinstalacji dnf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42005"/>
+        <location filename="../src/MainWindow.cpp" line="42080"/>
         <source>Repair Dependencies</source>
         <translation>Zależności od naprawy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42010"/>
+        <location filename="../src/MainWindow.cpp" line="42085"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Odśwież metadane Debiana / Ubuntu APT w uruchomionym hoście lub wybranym systemie naprawy bez aktualizacji zainstalowanych pakietów. Arch i Alpine celowo odmawiają częściowej transakcji tylko metadata; ich strzeżona aktualizacja odświeża sam indeks pakietu. Mapuje bezpośrednio do ustawień → Odśwież metadane pakietów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42013"/>
+        <location filename="../src/MainWindow.cpp" line="42088"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora wykorzystuje makekache dnf jako samodzielny etap metadanych.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42016"/>
+        <location filename="../src/MainWindow.cpp" line="42091"/>
         <source>Refresh Metadata</source>
         <translation>Odśwież metadane</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42044"/>
+        <location filename="../src/MainWindow.cpp" line="42119"/>
         <source>Simulate and Upgrade</source>
         <translation>Symulować i ulepszać</translation>
     </message>
@@ -17547,94 +17551,94 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation>Przebudowa DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42088"/>
+        <location filename="../src/MainWindow.cpp" line="42163"/>
         <source>Restore Graphical Login</source>
         <translation>Przywróć logowanie graficzne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42125"/>
+        <location filename="../src/MainWindow.cpp" line="42200"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Przebuduj obrazy initramfs dla działającego hosta lub wybranego systemu naprawy tylko po przejściu kontroli spójności mapper i crypttab. Helper wykorzystuje update-initramfs na Debianie / Ubuntu, transaction-specyficzne mkinitcpio próby na łuku i mkinitfs próby na alpejskim.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42131"/>
+        <location filename="../src/MainWindow.cpp" line="42206"/>
         <source>Rebuild Initramfs</source>
         <translation>Rebuild Initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42158"/>
+        <location filename="../src/MainWindow.cpp" line="42233"/>
         <source>Repair EFI / UKI</source>
         <translation>Naprawa EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42163"/>
+        <location filename="../src/MainWindow.cpp" line="42238"/>
         <source>GRUB2 configuration</source>
         <translation>Konfiguracja GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42167"/>
+        <location filename="../src/MainWindow.cpp" line="42242"/>
         <source>Regenerate GRUB2</source>
         <translation>Regenerat GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42170"/>
+        <location filename="../src/MainWindow.cpp" line="42245"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regeneruj uruchomione menu / konfigurację GRUB hosta lub wybranego systemu naprawczego po obowiązkowym przedlocie bezpieczeństwa. Debian / Ubuntu używa update-grub; Arch i Alpine używają grub-mkconfig z odizolowanym wyjściem próbnym, strażnikiem chroniącym wejście i rollback, kiedy poprzednie menu zostanie utracone. Nie jest to ponowne zainstalowanie plików EFI loadera; użyj EFI / UKI bootloadera, gdy samo oprogramowanie loader potrzebuje naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42172"/>
+        <location filename="../src/MainWindow.cpp" line="42247"/>
         <source>Regenerate GRUB</source>
         <translation>Regeneracja GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42178"/>
+        <location filename="../src/MainWindow.cpp" line="42253"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Po obowiązkowym przedlocie bezpieczeństwa zregeneruj konfigurację systemu naprawczego extlinux. Wykryty backend syslinux / extlinux wykorzystuje update-extlinux z wbudowaną ochroną i backup boot-artifact; istniejące wpisy startowe nigdy nie są wycofywane. To tylko regeneruje konfigurację i nie reinstaluje plików bootloadera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42180"/>
+        <location filename="../src/MainWindow.cpp" line="42255"/>
         <source>Regenerate extlinux</source>
         <translation>Regeneruj extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42191"/>
+        <location filename="../src/MainWindow.cpp" line="42266"/>
         <source>Check File Systems</source>
         <translation>Sprawdź systemy plików</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42206"/>
+        <location filename="../src/MainWindow.cpp" line="42281"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42208"/>
-        <location filename="../src/MainWindow.cpp" line="42216"/>
+        <location filename="../src/MainWindow.cpp" line="42283"/>
+        <location filename="../src/MainWindow.cpp" line="42291"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Pełny plan naprawy: Ręczne narzędzie do odzyskiwania</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42239"/>
+        <location filename="../src/MainWindow.cpp" line="42314"/>
         <source>Repair kernels</source>
         <translation>Naprawa ziaren</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42243"/>
+        <location filename="../src/MainWindow.cpp" line="42318"/>
         <source>Unknown repair tool</source>
         <translation>Nieznane narzędzie naprawcze</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42244"/>
+        <location filename="../src/MainWindow.cpp" line="42319"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Dla tej pozycji nie zarejestrowano żadnego przepływu pracy naprawczej.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28491"/>
-        <location filename="../src/MainWindow.cpp" line="42245"/>
+        <location filename="../src/MainWindow.cpp" line="42320"/>
         <source>Unavailable</source>
         <translation>Niedostępne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42064"/>
+        <location filename="../src/MainWindow.cpp" line="42139"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Przejdź sesję opartą na dowodach, aby naprawić logowanie graficzne: przywróć domyślnego menedżera logowania (wywiedzionego z dowodów zainstalowanych pakietów, nigdy zakodowanej mapy) lub przełącz się na innego menedżera za potwierdzeniem nazywającym przełączenie, każdy krok jest tu ponownie weryfikowany. Oczekiwany monit odblokowania dysku dostaje naprawione trasowanie konsoli, aby pozostał widoczny; pomocnik nigdy sam nie uruchamia sesji graficznej.</translation>
     </message>
@@ -17643,155 +17647,155 @@ Wstrzymanie łańcucha aktualizacji jądra przypina łańcuch metapakietów, aby
         <translation type="vanished">Na openrc łącze runlevel jest przywrócone bez uruchamiania menedżera.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42199"/>
+        <location filename="../src/MainWindow.cpp" line="42274"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Uzgodnij root z jego artefaktami startowymi po częściowej aktualizacji lub przywróceniu migawki: zweryfikuj mapper/crypttab, przebuduj obrazy initramfs zainstalowanych jąder, napraw ścieżkę bootloadera i zregeneruj jego konfigurację, każdy krok jest tu ponownie weryfikowany; naprawa EFI / UKI już wykonana w tej sesji jest ponownie używana. Jądra i niepowiązane wpisy startowe nigdy nie są usuwane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42227"/>
+        <location filename="../src/MainWindow.cpp" line="42302"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Przejdź naprawę brakujących katalogów domowych z dowodami kryminalistycznymi na ekranie: każde konto bez katalogu domowego jest odtwarzane z szablonu szkieletu z prawidłowym właścicielem lub odzyskiwane ze sprawdzonego źródła kopii zapasowej (migawki /home lub punktu cofnięcia wycofania), gdy takie istnieje. Nic nie jest tworzone ani kopiowane, dopóki nie potwierdzisz zmiany; wycofanie Boot Bitch udowodnione jako przyczyna kieruje do wycofania /home zamiast ślepego ponownego utworzenia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42247"/>
+        <location filename="../src/MainWindow.cpp" line="42322"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Pełny plan naprawy: niedostępny</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42271"/>
+        <location filename="../src/MainWindow.cpp" line="42346"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Ponowne użycie: remont bootloadera z tej sesji zostanie ponownie wykorzystany (duplikat odbudowa bootloadera i regeneracja GRUB są pominięte).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43076"/>
+        <location filename="../src/MainWindow.cpp" line="43151"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Ten etap jest domyślnie wyłączony: wybierz go tutaj, aby włączyć go do pełnej naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43153"/>
+        <location filename="../src/MainWindow.cpp" line="43228"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Napraw uszkodzone zależności pakietów (wszystkie wykryte menedżery pakietów)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43156"/>
+        <location filename="../src/MainWindow.cpp" line="43231"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Aktualizacja zainstalowanych pakietów (wszystkie wykryte menedżery pakietów)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43163"/>
+        <location filename="../src/MainWindow.cpp" line="43238"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Napraw pakiety alpejskie (apk fix)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43166"/>
+        <location filename="../src/MainWindow.cpp" line="43241"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Uaktualnienie pakietów alpejskich (apk upgrade)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43182"/>
+        <location filename="../src/MainWindow.cpp" line="43257"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Napraw zależności pakietów Arch (pełna transakcja pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43185"/>
+        <location filename="../src/MainWindow.cpp" line="43260"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Uaktualnienie pakietów Arch (pełna transakcja pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43193"/>
+        <location filename="../src/MainWindow.cpp" line="43268"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Napraw pakiety Fedory (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43196"/>
+        <location filename="../src/MainWindow.cpp" line="43271"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Odśwież metadane pakietów (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43199"/>
+        <location filename="../src/MainWindow.cpp" line="43274"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Aktualizacja pakietów Fedora (dnf upgrade)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43204"/>
+        <location filename="../src/MainWindow.cpp" line="43279"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Przywróć wykryty menedżer logowania graficznego (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43212"/>
+        <location filename="../src/MainWindow.cpp" line="43287"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Przywróć wykryty graficzny menedżer logowania (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43221"/>
+        <location filename="../src/MainWindow.cpp" line="43296"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Przebudowa initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43225"/>
+        <location filename="../src/MainWindow.cpp" line="43300"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Przebudowa initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43230"/>
-        <location filename="../src/MainWindow.cpp" line="44003"/>
+        <location filename="../src/MainWindow.cpp" line="43305"/>
+        <location filename="../src/MainWindow.cpp" line="44078"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Regeneruj konfigurację extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43251"/>
+        <location filename="../src/MainWindow.cpp" line="43326"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Prowadzący host jest chroniony i nie może być naprawiony przed samym sobą.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43255"/>
+        <location filename="../src/MainWindow.cpp" line="43330"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Wybrany korzeń Linuksa jest nadal zaszyfrowany LUKS. Odblokuj najpierw, odśwież urządzenia, a następnie wybierz mapowany system plików.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43259"/>
+        <location filename="../src/MainWindow.cpp" line="43334"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Na wybranym celu nie zidentyfikowano żadnego systemu plików głównego Linuksa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43270"/>
+        <location filename="../src/MainWindow.cpp" line="43345"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec / Polkit jest wymagany do autoryzacji napraw.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43290"/>
+        <location filename="../src/MainWindow.cpp" line="43365"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Bieżący dysk hosta i element root nie mogły zostać rozwiązane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43297"/>
+        <location filename="../src/MainWindow.cpp" line="43372"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Wybrana tożsamość hosta nie jest już oznaczona jako chroniony system obsługi. Odśwież urządzenia przed ponownym uruchomieniem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43307"/>
+        <location filename="../src/MainWindow.cpp" line="43382"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec / Polkit jest wymagany do autoryzacji konserwacji hosta.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43312"/>
+        <location filename="../src/MainWindow.cpp" line="43387"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Prowadzący jest gotowy do wyraźnej konserwacji.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43320"/>
+        <location filename="../src/MainWindow.cpp" line="43395"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Wybierz Maintenance hosta na chronionej karcie running-host.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43330"/>
+        <location filename="../src/MainWindow.cpp" line="43405"/>
         <source>Confirm changes to the running host</source>
         <translation>Potwierdź zmiany w uruchomionym komputerze</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43331"/>
+        <location filename="../src/MainWindow.cpp" line="43406"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -17808,12 +17812,12 @@ Następujące chronione zmiany będą przebiegać w systemie aktywnym:
 Pomocnik niezależnie ponownie sprawdza, czy wybrany dysk backs /, /boot i /boot/efi, i stosuje ten sam pakiet, mapper, EFI / NVRAM i GRUB zabezpieczenia ochronne wykorzystywane do celów naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43339"/>
+        <location filename="../src/MainWindow.cpp" line="43414"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Potwierdź zmiany w wybranym systemie naprawy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43340"/>
+        <location filename="../src/MainWindow.cpp" line="43415"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -17830,46 +17834,46 @@ Następujące zmiany systemowe zostaną uruchomione:
 Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowanego pomocnika.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43337"/>
-        <location filename="../src/MainWindow.cpp" line="43346"/>
+        <location filename="../src/MainWindow.cpp" line="43412"/>
+        <location filename="../src/MainWindow.cpp" line="43421"/>
         <source>Run Repair</source>
         <translation>Naprawa</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43364"/>
+        <location filename="../src/MainWindow.cpp" line="43439"/>
         <source>Repair unavailable</source>
         <translation>Naprawa niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43777"/>
+        <location filename="../src/MainWindow.cpp" line="43852"/>
         <source>%1 failed</source>
         <translation>%1 nie powiodło się</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43777"/>
+        <location filename="../src/MainWindow.cpp" line="43852"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Naprawa się nie powiodła. Przejrzyj wychwytywane wyjście pomocnika w logach dla fazowego etapu i jego przyczyny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43897"/>
+        <location filename="../src/MainWindow.cpp" line="43972"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>Sprawdzanie i naprawa systemu plików jest już uruchomiona. Poczekać, aż zakończy się przed rozpoczęciem kolejnej naprawy; to żądanie nie było w kolejce.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43901"/>
+        <location filename="../src/MainWindow.cpp" line="43976"/>
         <source>File system repair in progress</source>
         <translation>Naprawa systemu plików w toku</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43919"/>
-        <location filename="../src/MainWindow.cpp" line="44285"/>
+        <location filename="../src/MainWindow.cpp" line="43994"/>
+        <location filename="../src/MainWindow.cpp" line="44360"/>
         <source>Repair diagnostics required</source>
         <translation>Wymagana diagnostyka naprawy</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14409"/>
-        <location filename="../src/MainWindow.cpp" line="43923"/>
-        <location filename="../src/MainWindow.cpp" line="44076"/>
+        <location filename="../src/MainWindow.cpp" line="43998"/>
+        <location filename="../src/MainWindow.cpp" line="44151"/>
         <source>Repair tool unavailable</source>
         <translation>Narzędzie do naprawy niedostępne</translation>
     </message>
@@ -17976,57 +17980,100 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
         <translation>Diagnostyka anulowana przez użytkownika; częściowy wynik został odrzucony i sekcja diagnostyczna została unieważniona. Zrób to jeszcze raz, zanim coś naprawisz.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41389"/>
+        <location filename="../src/MainWindow.cpp" line="40327"/>
+        <source>Manage the scope&apos;s kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).
+
+Actions:
+• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module&apos;s declared ceiling) and boot it next.
+• Boot into it next reboot — switch the next-boot default to an installed kernel.
+• Hold kernel / Release kernel hold — the selective hold of a kernel&apos;s package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.
+• Remove kernel — the guarded kernel removal. A HELD kernel&apos;s removal is refused until the hold is released (never lifted automatically).
+• The cleanup actions remove the orphaned headers/kernel components/build-support residue.
+
+Hold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation.</source>
+        <translation>Zarządzaj jądrami zakresu z jednej tabeli. Każde zainstalowane jądro to wiersz: jego stan (uruchomione/najnowsze/starsze, brakujące nagłówki, przestarzałe, uszkodzone, niekompletne, osierocone), jego stan wstrzymania (selektywne przypięcie aktualizacji) oraz komórki dostępności kompilacji modułów (które moduły wykryty system kompilacji zbudował lub dla których zawiódł). Wiersz najnowszego z repozytorium pokazuje, co by się stało, gdyby pojawiło się następne jądro (czy moduł by się zbudował, czy też nie da się go zainstalować).
+
+Akcje:
+• Zainstaluj starsze jądro — instaluje poprzednie zgodne jądro z repozytorium (najnowszą instalowalną wersję starszą niż wybrane jądro w jego serii; dla jądra, którego kompilacja modułu ma udowodnioną niezgodność, zadeklarowany pułap modułu) i uruchamia z niego następny start.
+• Uruchom z niego przy następnym ponownym uruchomieniu — przełącza domyślny następny rozruch na zainstalowane starsze jądro.
+• Wstrzymaj jądro / Zwolnij wstrzymanie jądra — selektywne wstrzymanie zestawu pakietów jądra (apt-mark hold, dnf5 versionlock lub pacman IgnorePkg; Alpine nie ma mechanizmu wstrzymywania i informuje o tym uczciwie). Wstrzymanie jest tymczasowe i odwracalne; Boot Bitch sprawdza je ponownie przy każdej diagnostyce jądra i oferuje zwolnienie, gdy moduł obsługuje nowsze jądro.
+• Usuń jądro — chronione usuwanie jądra. Usunięcie WSTRZYMANEGO jądra jest odrzucane, dopóki wstrzymanie nie zostanie zwolnione (nigdy nie jest znoszone automatycznie).
+• Działania porządkowe usuwają osierocone pozostałości nagłówków/składników jądra/wsparcia kompilacji.
+
+Wstrzymaj aktualizacje jądra / Zwolnij aktualizacje jądra — wstrzymanie łańcucha metapakietów: przypina łańcuch, aby następna aktualizacja dystrybucji nie mogła wciągnąć łamiącego jądra, lub zwalnia go, aby aktualizacje jądra mogły ponownie nadejść. Każda akcja przechodzi przez chronionego pomocnika z potwierdzeniem.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="40448"/>
+        <source>Remove kernel components</source>
+        <translation>Usuń składniki jądra</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41413"/>
         <source>The kernel the boot loader boots from next (the explicit saved selection) and the last successfully booted kernel, each marked on its row.</source>
         <translation>Jądro, z którego program rozruchowy uruchomi system następnym razem (jawny zapisany wybór) i ostatnie pomyślnie uruchomione jądro, każde oznaczone w swoim wierszu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41413"/>
+        <location filename="../src/MainWindow.cpp" line="41437"/>
         <source>Last successfully booted</source>
         <translation>Ostatnie pomyślne uruchomienie</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41612"/>
+        <location filename="../src/MainWindow.cpp" line="41589"/>
+        <source>Release kernel upgrades</source>
+        <translation>Zwolnij aktualizacje jądra</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41590"/>
+        <source>Release the kernel metapackage chain hold so the next distribution upgrade can pull a newer kernel in again.</source>
+        <translation>Zwolnij wstrzymanie łańcucha metapakietów jądra, aby następna aktualizacja dystrybucji mogła ponownie wciągnąć nowsze jądro.</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41592"/>
+        <source>Release the kernel upgrade chain</source>
+        <translation>Zwolnij łańcuch aktualizacji jądra</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41664"/>
         <source>This kernel is already the standard (next-boot default) kernel.</source>
         <translation>To jądro jest już domyślnym jądrem (domyślnym następnym rozruchem).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41614"/>
+        <location filename="../src/MainWindow.cpp" line="41666"/>
         <source>This kernel is already the next-boot default (the last successfully booted kernel).</source>
         <translation>To jądro jest już domyślnym następnym rozruchem (jądrem ostatniego pomyślnego uruchomienia).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41615"/>
+        <location filename="../src/MainWindow.cpp" line="41667"/>
         <source>This kernel is already the next-boot default (the running kernel).</source>
         <translation>To jądro jest już domyślnym następnym rozruchem (działającym jądrem).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42024"/>
+        <location filename="../src/MainWindow.cpp" line="42099"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Symuluj najpierw transakcję pakietu, sprawdź proponowane przeprowadzki, a następnie zastosuj bezpieczną aktualizację.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42027"/>
+        <location filename="../src/MainWindow.cpp" line="42102"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian / Ubuntu wybiera tryb apt (upgrade lub full-upgrade) z symulacji.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42030"/>
+        <location filename="../src/MainWindow.cpp" line="42105"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Wykryty backend apk uruchamia również własną transakcję zastrzeżoną.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42034"/>
+        <location filename="../src/MainWindow.cpp" line="42109"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch wykonuje jedną pełną transakcję pacman po pobraniu przed lotem.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42037"/>
+        <location filename="../src/MainWindow.cpp" line="42112"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine prowadzi jedną zabezpieczoną transakcję upgrade apk po symulacji.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42040"/>
+        <location filename="../src/MainWindow.cpp" line="42115"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora uruchamia jedną zabezpieczoną transakcję dnf upgrade po removal-i downgrade-free, symulacji sprawdzonej sygnałem.</translation>
     </message>
@@ -18039,13 +18086,13 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
         <translation type="vanished">Wykryty backend to GDM3; jego konfiguracja działa w / etc / gdm3 / daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42074"/>
-        <location filename="../src/MainWindow.cpp" line="42154"/>
+        <location filename="../src/MainWindow.cpp" line="42149"/>
+        <location filename="../src/MainWindow.cpp" line="42229"/>
         <source>The detected backend is %1.</source>
         <translation>Wykryto %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42128"/>
+        <location filename="../src/MainWindow.cpp" line="42203"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Wykryte pary oparcia dracut każdy zainstalowany kernel z jego /boot vmlinuz i initramfs obrazu, weryfikuje budowę próbną z lsinitrd, i kopie kopii zapasowych każdego obrazu tak nieudanej weryfikacji przywraca go.</translation>
     </message>
@@ -18074,88 +18121,88 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
         <translation type="vanished">Na celowniku Fedora BIOS ten waliduje mapper / crypttab, odbudowuje obrazy dracut initramfs i regeneruje konfigurację GRUB2 (tylko konfiguracja; strzeżony bootloader zostaje na etapie GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43071"/>
+        <location filename="../src/MainWindow.cpp" line="43146"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Brak jeszcze ukrytych dowodów na zdolność; Twój zapisany wybór jest przechowywany i sprawdzany ponownie po diagnostyce.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43928"/>
+        <location filename="../src/MainWindow.cpp" line="44003"/>
         <source>Validate running host</source>
         <translation>Potwierdź uruchomiony host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43933"/>
+        <location filename="../src/MainWindow.cpp" line="44008"/>
         <source>Validate repair target</source>
         <translation>Sprawdzić cel naprawy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43947"/>
-        <location filename="../src/MainWindow.cpp" line="44292"/>
-        <location filename="../src/MainWindow.cpp" line="44738"/>
+        <location filename="../src/MainWindow.cpp" line="44022"/>
+        <location filename="../src/MainWindow.cpp" line="44367"/>
+        <location filename="../src/MainWindow.cpp" line="44813"/>
         <source>running host</source>
         <translation>uruchomiony host</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43948"/>
-        <location filename="../src/MainWindow.cpp" line="44293"/>
-        <location filename="../src/MainWindow.cpp" line="44739"/>
+        <location filename="../src/MainWindow.cpp" line="44023"/>
+        <location filename="../src/MainWindow.cpp" line="44368"/>
+        <location filename="../src/MainWindow.cpp" line="44814"/>
         <source>selected repair system</source>
         <translation>wybrany system naprawy</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43952"/>
+        <location filename="../src/MainWindow.cpp" line="44027"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Kompletna konfiguracja przerwanego pakietu w %1 z dpkg -- configure -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43956"/>
+        <location filename="../src/MainWindow.cpp" line="44031"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Napraw uszkodzone zależności pakietów APT w %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43960"/>
+        <location filename="../src/MainWindow.cpp" line="44035"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Odśwież metadane pakietów APT w %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43964"/>
+        <location filename="../src/MainWindow.cpp" line="44039"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Uruchom prelot transakcji specyficznych dla dystrybucji, a następnie wybierz bezpieczne uaktualnienie dla %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43986"/>
+        <location filename="../src/MainWindow.cpp" line="44061"/>
         <source>Rebuild initramfs</source>
         <translation>Przebudowa initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43988"/>
+        <location filename="../src/MainWindow.cpp" line="44063"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Trial-build a następnie odbudować wszystkie obrazy initramfs dla %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43990"/>
+        <location filename="../src/MainWindow.cpp" line="44065"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Naprawa ładowarki EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43994"/>
-        <location filename="../src/MainWindow.cpp" line="44018"/>
+        <location filename="../src/MainWindow.cpp" line="44069"/>
+        <location filename="../src/MainWindow.cpp" line="44093"/>
         <source>detected bootloader</source>
         <translation>wykryty bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43996"/>
+        <location filename="../src/MainWindow.cpp" line="44071"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Napraw ścieżkę %1 %2 boot poprzez jej strzeżonego instalatora lub budowniczego sprzedawcy, zachowując każdy inny wpis boot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43997"/>
+        <location filename="../src/MainWindow.cpp" line="44072"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Przywróć jeden zweryfikowany wpis default-loadera, gdy strzeżony instalator tylko napisał pliki</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="5006"/>
-        <location filename="../src/MainWindow.cpp" line="43999"/>
+        <location filename="../src/MainWindow.cpp" line="44074"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Regeneruj konfigurację GRUB</translation>
     </message>
@@ -18336,12 +18383,12 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
         <translation type="vanished">Na openrc połączenie runlevel jest przywrócone.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42108"/>
+        <location filename="../src/MainWindow.cpp" line="42183"/>
         <source>Repair input devices</source>
         <translation>Naprawa urządzeń wejściowych</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42120"/>
+        <location filename="../src/MainWindow.cpp" line="42195"/>
         <source>Repair network</source>
         <translation>Sieć napraw</translation>
     </message>
@@ -18350,42 +18397,42 @@ Prowadzący host jest niezależnie sprawdzany i odrzucany przez uprzywilejowaneg
         <translation type="vanished">Nieudana instalacja przywraca kopię zapasową ESP; dekodowane wpisy zachowują etykietę dystrybucji / sprzedawcy i model napędu, a niepowiązane wpisy na innych dyskach nigdy nie są usuwane.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42164"/>
+        <location filename="../src/MainWindow.cpp" line="42239"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regeneruj bieżącą konfigurację hosta lub wybranego systemu naprawczego GRUB2 (grub2-mkconfig --no-grubenv-update, /boot/grub2 / grub.cfg z zachowanymi wpisami BLS) po obowiązkowym przedlocie bezpieczeństwa, przy użyciu osłony chroniącej wlot i rollback, więc nie zostanie utracone żadne menu lub wpis BLS. Gdy sonda z kodem boot-kod tylko do odczytu znajdzie uszkodzoną partycję startową MBR lub BIOS, ten sam etap wykonuje strzeżoną grub2- install -- target = i386- pc boot-code reinstall with backup and rollback; nigdy nie pisze firmware NVRAM ani nie przywraca plików EFI loader - używaj EFI / UKI bootloadera, gdy firmware loader sam potrzebuje naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42235"/>
+        <location filename="../src/MainWindow.cpp" line="42310"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Przegląd zainstalowanego inwentarza jądra i wybrać jedną akcję naprawy betonowego jądra: usunąć najstarszy / zastąpiony lub najnowszy jądro, usunąć osierocone nagłówki / komponenty / wsparcie budowy, zainstalować brakujące nagłówki, ponownie zainstalować niekompletne jądro lub zainstalować jądro repozytorium-najnowszy. Nic nie jest usuwane ani modyfikowane dopóki nie wybierzesz akcji i nie potwierdzisz jej. Bieżące jądro jest zawsze chronione, a pozostałe obrazy initramfs jąder i konfiguracja bootloadera są regenerowane po usunięciu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42377"/>
+        <location filename="../src/MainWindow.cpp" line="42452"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Wybierz GPU działania naprawy kierowcy z dowodów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42379"/>
+        <location filename="../src/MainWindow.cpp" line="42454"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Wybierz działanie naprawcze urządzenia wejściowego z dowodów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42381"/>
+        <location filename="../src/MainWindow.cpp" line="42456"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Wybierz działanie naprawcze sieci z dowodów.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43437"/>
+        <location filename="../src/MainWindow.cpp" line="43512"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Rozpoczęcie uprzywilejowanego działania: %1 na %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43467"/>
+        <location filename="../src/MainWindow.cpp" line="43542"/>
         <source>Running Host repair: %1…</source>
         <translation>Uruchamianie naprawy hosta: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43468"/>
+        <location filename="../src/MainWindow.cpp" line="43543"/>
         <source>Running Target repair: %1…</source>
         <translation>Naprawa celu: %1…</translation>
     </message>
@@ -18567,12 +18614,12 @@ Nic się nie zmieniło, a nieświeże przypomnienie i jego baner zostały oczysz
         <translation type="vanished">Z openrc przejście przywraca menedżer domyślnego symlink runlevel bez uruchamiania go.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42211"/>
+        <location filename="../src/MainWindow.cpp" line="42286"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Dodaj moduł Num Lock boot- bitch do wykrytego initramfs i odbuduj obraz (y) initrd, więc Num Lock jest włączony od najwcześniejszego punktu startu: drive- decryption promple (gdzie istnieje), a następnie logowanie graficzne i konsola logowania odziedziczyć stan. Zmiana zaczyna działać na następnym starcie; ustawienia Num Lock pulpitu nigdy się nie zmienia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42214"/>
+        <location filename="../src/MainWindow.cpp" line="42289"/>
         <source>Enable Num Lock</source>
         <translation>Włącz blokadę Num</translation>
     </message>
@@ -18581,310 +18628,310 @@ Nic się nie zmieniło, a nieświeże przypomnienie i jego baner zostały oczysz
         <translation type="vanished">Przejdź naprawę brakujących katalogów domowych z dowodami kryminalistycznymi na ekranie: każde konto bez katalogu domowego jest odtwarzane z szablonu szkieletu z prawidłowym właścicielem lub odzyskiwane ze sprawdzonego źródła kopii zapasowej (migawki /home lub punktu cofnięcia wycofania), gdy takie istnieje. Nic nie jest tworzone ani kopiowane, dopóki nie potwierdzisz dokładnej zmiany; wycofanie Boot Bitch udowodnione jako przyczyna kieruje do wycofania /home zamiast ślepego ponownego utworzenia.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43537"/>
+        <location filename="../src/MainWindow.cpp" line="43612"/>
         <source>Repair output</source>
         <translation>Naprawa wyjścia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43794"/>
+        <location filename="../src/MainWindow.cpp" line="43869"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Kopia plików nie dokonała żadnej zmiany systemu plików o istotnym znaczeniu; diagnostyka buforowana pozostaje użyteczna.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43899"/>
+        <location filename="../src/MainWindow.cpp" line="43974"/>
         <source>%1 refused: %2</source>
         <translation>%1 odmówiono: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43968"/>
+        <location filename="../src/MainWindow.cpp" line="44043"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Odbudować moduły jądra drzewa w %1 przy użyciu wykrytego systemu budowy %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44001"/>
+        <location filename="../src/MainWindow.cpp" line="44076"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Trial-generować i następnie regenerować konfigurację %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44005"/>
+        <location filename="../src/MainWindow.cpp" line="44080"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Regeneruj konfigurację bootloadera %1 extlinux z wbudowanym zabezpieczeniem</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44007"/>
+        <location filename="../src/MainWindow.cpp" line="44082"/>
         <source>Reconcile boot stack</source>
         <translation>Reconcile stock boot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44020"/>
+        <location filename="../src/MainWindow.cpp" line="44095"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Sprawdzić mapper / crypttab z %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44021"/>
+        <location filename="../src/MainWindow.cpp" line="44096"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-build i odbudować initramfs dla zainstalowanych jąder</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44022"/>
+        <location filename="../src/MainWindow.cpp" line="44097"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Napraw wykrytą ścieżkę startu %1, usuwając tylko duplikaty domyślnych celów</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44023"/>
+        <location filename="../src/MainWindow.cpp" line="44098"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Regeneruj wykrytą konfigurację bootloadera</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44025"/>
+        <location filename="../src/MainWindow.cpp" line="44100"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Ponowne użycie już zakończonej naprawy bootloadera dla tego %1: pomiń duplikat bootloadera odbudowy i GRUB regeneracji</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44072"/>
+        <location filename="../src/MainWindow.cpp" line="44147"/>
         <source>Enable Num Lock early boot</source>
         <translation>Włącz Num Lock wczesnego startu</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44076"/>
+        <location filename="../src/MainWindow.cpp" line="44151"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Dla wybranego narzędzia nie zarejestrowano przepływu pracy naprawczej.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44083"/>
+        <location filename="../src/MainWindow.cpp" line="44158"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>Używanie tylko odczytanych dowodów diagnostycznych na obecność %1 (bajtów %2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44087"/>
-        <location filename="../src/MainWindow.cpp" line="44314"/>
+        <location filename="../src/MainWindow.cpp" line="44162"/>
+        <location filename="../src/MainWindow.cpp" line="44389"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Diagnostyka tylko do odczytu zakończona; przejrzeć pełne dowody w logach przed potwierdzeniem naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44137"/>
+        <location filename="../src/MainWindow.cpp" line="44212"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>Odmowa naprawy sterownika GPU: najpierw uruchomić diagnostykę %1 (brak dowodów GPU).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44139"/>
+        <location filename="../src/MainWindow.cpp" line="44214"/>
         <source>GPU driver repair unavailable</source>
         <translation>Naprawa sterownika GPU niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44139"/>
+        <location filename="../src/MainWindow.cpp" line="44214"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Uruchom diagnostykę %1 przed rozpoczęciem naprawy sterownika GPU.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44168"/>
+        <location filename="../src/MainWindow.cpp" line="44243"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Odmowa naprawy urządzenia wejściowego: najpierw uruchomić diagnostykę %1 (brak danych wejściowych).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44170"/>
+        <location filename="../src/MainWindow.cpp" line="44245"/>
         <source>Input device repair unavailable</source>
         <translation>Naprawa urządzenia wejściowego niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44170"/>
+        <location filename="../src/MainWindow.cpp" line="44245"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Uruchom diagnostykę %1 przed rozpoczęciem naprawy urządzenia wejściowego.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44191"/>
+        <location filename="../src/MainWindow.cpp" line="44266"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Odmowa naprawy sieci: najpierw uruchom diagnostykę %1 (brak dowodów w sieci buforowej).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44193"/>
+        <location filename="../src/MainWindow.cpp" line="44268"/>
         <source>Network repair unavailable</source>
         <translation>Naprawa sieci niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44193"/>
+        <location filename="../src/MainWindow.cpp" line="44268"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Uruchom diagnostykę %1 przed rozpoczęciem naprawy sieci.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44218"/>
+        <location filename="../src/MainWindow.cpp" line="44293"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Graficzna naprawa logowania odmówiła: najpierw uruchom diagnostykę %1 (brak danych z monitora).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44220"/>
+        <location filename="../src/MainWindow.cpp" line="44295"/>
         <source>Graphical login repair unavailable</source>
         <translation>Graficzna naprawa logowania niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44220"/>
+        <location filename="../src/MainWindow.cpp" line="44295"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Uruchom diagnostykę %1 przed rozpoczęciem graficznej naprawy logowania.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44295"/>
+        <location filename="../src/MainWindow.cpp" line="44370"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Uruchom kontrolę systemu plików tylko do odczytu, a następnie napraw wybrane urządzenia</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44297"/>
+        <location filename="../src/MainWindow.cpp" line="44372"/>
         <source>Repair broken APT dependencies</source>
         <translation>Napraw uszkodzone zależności APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44298"/>
+        <location filename="../src/MainWindow.cpp" line="44373"/>
         <source>Refresh APT package metadata</source>
         <translation>Odśwież metadane pakietu APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44299"/>
+        <location filename="../src/MainWindow.cpp" line="44374"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Symuluj najpierw APT, a następnie wybierz bezpieczną transakcję upgrade / full-upgrade / dist-upgrade</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44301"/>
+        <location filename="../src/MainWindow.cpp" line="44376"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Przywrócenie wykrytego menedżera wyświetlacza i grafiki. cel bez uruchamiania GUI wewnątrz chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44302"/>
+        <location filename="../src/MainWindow.cpp" line="44377"/>
         <source>Rebuild all initramfs images</source>
         <translation>Przebudować wszystkie obrazy initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44303"/>
+        <location filename="../src/MainWindow.cpp" line="44378"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Napraw ścieżkę startową %1 EFI / UKI za pomocą zatwierdzonego ESP</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44304"/>
+        <location filename="../src/MainWindow.cpp" line="44379"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Regeneruj konfigurację %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44305"/>
+        <location filename="../src/MainWindow.cpp" line="44380"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Regeneruj konfigurację %1 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44311"/>
+        <location filename="../src/MainWindow.cpp" line="44386"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Korzystanie z buforowanych dowodów diagnostycznych tylko do odczytu do pełnej naprawy (%1 bajtów).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44426"/>
+        <location filename="../src/MainWindow.cpp" line="44501"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Cały plan naprawy działa. System plików tylko do odczytu — etap sprawdzenia przed-etap działa najpierw, następnie wybrane etapy naprawy; każdy etap strumieni wyjściowych tutaj, gdy kończy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44664"/>
+        <location filename="../src/MainWindow.cpp" line="44739"/>
         <source>File system check unavailable</source>
         <translation>Sprawdzanie systemu plików niedostępne</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44679"/>
+        <location filename="../src/MainWindow.cpp" line="44754"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Rozpoczęcie sprawdzania systemu plików tylko do odczytu (pełna faza naprawy) na %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44681"/>
+        <location filename="../src/MainWindow.cpp" line="44756"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Uruchomienie ręcznego sprawdzania systemu plików tylko do odczytu (standalone, nie jest częścią pełnego planu naprawy) na %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44690"/>
+        <location filename="../src/MainWindow.cpp" line="44765"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Sprawdź systemy plików (pełna naprawa przed etapem)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44691"/>
+        <location filename="../src/MainWindow.cpp" line="44766"/>
         <source>Check File Systems (manual)</source>
         <translation>Sprawdź systemy plików (manualne)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44698"/>
+        <location filename="../src/MainWindow.cpp" line="44773"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Uprzywilejowany pomocnik nie zwracał wyników kontroli systemu plików.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44700"/>
+        <location filename="../src/MainWindow.cpp" line="44775"/>
         <source>File system check output
 %1</source>
         <translation>System plików sprawdza wyjście
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44705"/>
+        <location filename="../src/MainWindow.cpp" line="44780"/>
         <source>File system check failed</source>
         <translation>Sprawdzanie systemu plików nie powiodło się</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44705"/>
+        <location filename="../src/MainWindow.cpp" line="44780"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Kontrola systemu plików tylko do odczytu nie powiodła się. Przejrzyj przechwycone wyjście pomocnika w logach z tego powodu.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44721"/>
+        <location filename="../src/MainWindow.cpp" line="44796"/>
         <source>File system repair unavailable</source>
         <translation>Naprawa systemu plików niedostępna</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44734"/>
+        <location filename="../src/MainWindow.cpp" line="44809"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Sprawdzanie i naprawa systemów plików (pełna naprawa)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44735"/>
+        <location filename="../src/MainWindow.cpp" line="44810"/>
         <source>Checking and repairing file systems</source>
         <translation>Sprawdzanie i naprawa systemów plików</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44785"/>
+        <location filename="../src/MainWindow.cpp" line="44860"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>%1 montowane systemy plików zostały pominięte, ponieważ ich narzędzia kontrolne są offline-only</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44789"/>
+        <location filename="../src/MainWindow.cpp" line="44864"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>Systemy plików %1 nie są obsługiwane lub nie mają zainstalowanego narzędzia do sprawdzania</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44793"/>
+        <location filename="../src/MainWindow.cpp" line="44868"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Nie wykryto żadnych błędów systemu plików w systemach plików %1 root, /boot, ESP lub /home. Nie było naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44795"/>
+        <location filename="../src/MainWindow.cpp" line="44870"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>Nie wykryto błędów systemu plików nadających się do naprawy na korzeniu %1, /boot, ESP lub / domowym systemie plików, ale %2. Nie było naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44827"/>
+        <location filename="../src/MainWindow.cpp" line="44902"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Kontrola tylko do odczytu wykryła problemy na %1 montowanych systemów plików, które nie mają bezpieczny tryb naprawy z tego środowiska. Odmontować system plików i sprawdzić ponownie, lub naprawić go z systemu live, który go nie używa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44848"/>
+        <location filename="../src/MainWindow.cpp" line="44923"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Naprawa systemu plików anulowana przed rozpoczęciem jakiejkolwiek naprawy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44860"/>
+        <location filename="../src/MainWindow.cpp" line="44935"/>
         <source>Run %1 repair on %2</source>
         <translation>Uruchom naprawę %1 na %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44881"/>
+        <location filename="../src/MainWindow.cpp" line="44956"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Niebezpieczna naprawa Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44882"/>
+        <location filename="../src/MainWindow.cpp" line="44957"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check -- repair is a last-resort tool</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44883"/>
+        <location filename="../src/MainWindow.cpp" line="44958"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -18895,49 +18942,49 @@ Uruchom btrfs check -- repair on:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44887"/>
+        <location filename="../src/MainWindow.cpp" line="44962"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Uruchom niebezpieczną naprawę Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44889"/>
+        <location filename="../src/MainWindow.cpp" line="44964"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>btrfs check -- naprawa anulowana przy dodatkowym potwierdzeniu niebezpieczeństwa.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44924"/>
+        <location filename="../src/MainWindow.cpp" line="44999"/>
         <source>File system repair (%1)</source>
         <translation>Naprawa systemu plików (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44925"/>
+        <location filename="../src/MainWindow.cpp" line="45000"/>
         <source>File system repair (%1, manual)</source>
         <translation>Naprawa systemu plików (%1, instrukcja)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44929"/>
+        <location filename="../src/MainWindow.cpp" line="45004"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Uprzywilejowany pomocnik nie wrócił do pracy.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44931"/>
+        <location filename="../src/MainWindow.cpp" line="45006"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Wyjście naprawcze systemu plików dla %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44966"/>
+        <location filename="../src/MainWindow.cpp" line="45041"/>
         <source>File system repair failed</source>
         <translation>Naprawa systemu plików nie powiodła się</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44966"/>
+        <location filename="../src/MainWindow.cpp" line="45041"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Jeden lub więcej napraw systemu plików nie powiodło się. Przejrzyj wychwytywane wyjście pomocnika w logach dla wadliwego urządzenia i jego przyczyny.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="45193"/>
+        <location filename="../src/MainWindow.cpp" line="45268"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Kolumny urządzenia są automatycznie wielkości. Przeciągnij nagłówki do szerokości melodii.</translation>
     </message>

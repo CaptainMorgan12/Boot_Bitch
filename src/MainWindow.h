@@ -2586,14 +2586,12 @@ private:
     QLabel *m_kernelManagerStatusLabel = nullptr;
     QLabel *m_kernelManagerScopeLabel = nullptr;
     QPushButton *m_kernelHoldChainButton = nullptr;
-    QPushButton *m_kernelReleaseHoldsButton = nullptr;
     QPushButton *m_kernelCleanupHeadersButton = nullptr;
     QPushButton *m_kernelCleanupKernelsButton = nullptr;
     QPushButton *m_kernelCleanupSupportButton = nullptr;
     QPushButton *m_kernelInstallOlderButton = nullptr;
     QPushButton *m_kernelBootIntoButton = nullptr;
     QPushButton *m_kernelHoldButton = nullptr;
-    QPushButton *m_kernelReleaseButton = nullptr;
     QPushButton *m_kernelRemoveButton = nullptr;
     // The additional-kernel install surface (the user's finding): the Load
     // button opens the candidate list dialog; the parsed candidates render
@@ -2652,6 +2650,13 @@ private:
     QString m_kernelManagerHoldBackend;
     QString m_kernelManagerHoldUnsupported;
     QStringList m_kernelManagerHeldPackages;
+    // The D-round distinct chain-hold evidence: the unversioned metas held
+    // (parsed from `Kernel metapackage held:`) — the global chain state, never
+    // the per-kernel Hold column.
+    QStringList m_kernelManagerHeldMetas;
+    // The chain-held state driving the mutating Hold-kernel-upgrades /
+    // Release-kernel-upgrades button (all metas held).
+    bool m_kernelManagerChainHeld = false;
     QStringList m_kernelManagerModules;
     QStringList m_kernelManagerMetas;
     QStringList m_kernelManagerOrphanedHeaders;
