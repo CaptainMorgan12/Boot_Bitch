@@ -2616,7 +2616,7 @@ assert_target_not_host()
 {
     local target="$1" source source_dev mp
     mapfile -t target_tops < <(top_disks_for "$target" | sort -u)
-    ((${#target_tops[@]} == 1)) || fail "Target disk resolves through a multi-device stack; refusing to guess."
+    ((${#target_tops[@]} == 1)) || fail "Target disk resolves through a multi-device stack; the repair is refused."
 
     # First ask lsblk directly about the selected tree. This catches ordinary
     # block-backed host roots even when findmnt formats the source unusually.
@@ -2844,7 +2844,7 @@ assert_target_is_running_host()
     local -a target_tops=() root_tops=() boot_tops=()
 
     mapfile -t target_tops < <(top_disks_for "$target" | sort -u)
-    ((${#target_tops[@]} == 1)) || fail "Host disk resolves through a multi-device stack; refusing to guess."
+    ((${#target_tops[@]} == 1)) || fail "Host disk resolves through a multi-device stack; the repair is refused."
 
     # The host path is intentionally native: it must prove that the supplied
     # disk is the physical backing disk of the currently running root and that
@@ -19196,7 +19196,7 @@ resolve_display_manager()
             service="${instance_services[0]}"
             unit="$(display_manager_template_unit_rel "${service%.service}@.service" 2>/dev/null || true)"
         elif ((${#instance_services[@]} > 1)); then
-            DISPLAY_MANAGER_RESOLVE_REASON="Multiple display managers are configured through enabled template instances (${instance_services[*]}); refusing to guess."
+            DISPLAY_MANAGER_RESOLVE_REASON="Multiple display managers are configured through enabled template instances (${instance_services[*]}); refusing to restore a graphical login."
             return 1
         fi
     fi
@@ -19226,7 +19226,7 @@ resolve_display_manager()
                 unit="$(display_manager_unit_rel "$service")"
                 msg_log dm-selected-multiple "$service"
             else
-                DISPLAY_MANAGER_RESOLVE_REASON="Multiple display managers are installed but display-manager.service is not configured; refusing to guess ($installed_count candidates)."
+                DISPLAY_MANAGER_RESOLVE_REASON="Multiple display managers are installed but display-manager.service is not configured; refusing to restore a graphical login ($installed_count candidates)."
                 return 1
             fi
         elif ((installed_count == 0)); then
@@ -20030,7 +20030,7 @@ resolve_alpine_display_manager()
         return 1
     fi
     if ((${#services[@]} > 1)); then
-        DISPLAY_MANAGER_RESOLVE_REASON="Multiple OpenRC services provide display-manager (${services[*]}); refusing to guess which graphical login to restore."
+        DISPLAY_MANAGER_RESOLVE_REASON="Multiple OpenRC services provide display-manager (${services[*]}); refusing to restore a graphical login."
         return 1
     fi
     DISPLAY_MANAGER_SERVICE="${services[0]}"
@@ -22932,7 +22932,7 @@ display_manager_greetd_greeter_note()
         if [[ -n "$x11_shell" ]]; then
             printf '%s\n' " — the detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires); the graphical-login repair falls back to the detected X11 session of the same desktop ($x11_shell), so the login lands in that session."
         else
-            printf '%s\n' " — WARNING: the detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires): the login will fail to start the desktop. Run the graphical-login repair for the honest handling."
+            printf '%s\n' " — WARNING: the detected desktop session ($session_shell) is the GNOME Wayland session, which cannot run under greetd (greetd's session worker does not provide the logind session registration GNOME's Wayland session requires): the login will fail to start the desktop. Run the graphical-login repair."
         fi
         return 0
     fi
@@ -66185,7 +66185,7 @@ efi_create_entry_from_definition()
     # paths (for example a firmware-generated `UEFI OS` entry) have no safe
     # efibootmgr command-line equivalent and must never be guessed.
     [[ "$loader" =~ ^\\EFI\\[^[:space:]]+\.[Ee][Ff][Ii]$ ]] || {
-        log "ERROR: $class firmware entry $label disappeared, but its device path is vendor-specific; refusing to guess a replacement." | tee -a "$SESSION_LOG" >&2
+        log "ERROR: $class firmware entry $label disappeared, but its device path is vendor-specific; refusing to replace it." | tee -a "$SESSION_LOG" >&2
         return 1
     }
     esp="$(blkid -t "PARTUUID=$partuuid" -o device 2>/dev/null | head -n1 || true)"
@@ -66432,7 +66432,7 @@ efi_restore_reconciled_order()
             [[ "$id" =~ ^[0-9A-F]{4}$ ]] || continue
             mapped="$(awk -F '\t' -v old="$id" '$1 == old {print $2; exit}' "$map_file" 2>/dev/null || true)"
             [[ -n "$mapped" ]] || {
-                log "ERROR: no reconciled firmware identity for pre-existing EFI entry Boot$id; refusing to guess a BootOrder position." | tee -a "$SESSION_LOG" >&2
+                log "ERROR: no reconciled firmware identity for pre-existing EFI entry Boot$id; refusing to set a BootOrder position." | tee -a "$SESSION_LOG" >&2
                 return 1
             }
             [[ "$mapped" =~ ^[0-9A-Fa-f]{4}$ ]] || {

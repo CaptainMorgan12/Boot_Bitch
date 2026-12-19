@@ -444,7 +444,7 @@
         <translation>Monteringskontroll</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Flere GPU-enheter ble detektert uten eksplisitt valg; GPU-driverbyttet nektes i stedet for å gjette den primære GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Kjør den skrivebeskyttede filsystemskontrollen for det valgte systemets rot- og /boot-filsystem og rapporter hver enhets kontrollverktøy og resultat uten å endre noe. Denne gamle frontend avslører kun lesebeskyttede kontroller; enhetsreparasjon er ikke kablet.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Kjør det skrivebeskyttede filsystemet sjekk på det valgte systemets rot- og /boot-filsystem, og reparer deretter bare enhetene som rapporterer feil. Etch-sjekkverktøyene (e2fsck for ext2/ext3) kjører først etter at hjelperen frigjør sine skrivebeskyttede monteringer; et fremdeles montert filsystem blir aldri reparert offline og ustøtte filsystemer blir rapportert i stedet for å gjette på.</translation>
     </message>
     <message>

@@ -397,7 +397,7 @@ Rolling back again preserves the currently running %1 as a new timestamped home 
 Rolling back running-host snapshot %1
 Rolling back snapshot %1
 Run a guarded rsync dry-run.
-Check the running host or selected repair system's root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.
+Check the running host or selected repair system's root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported.
 Run a read-only rollback preflight, then promote a writable copy to @.
 Run an rsync dry-run through the guarded helper. No files are changed.
 Run dangerous Btrfs repair
@@ -1022,7 +1022,7 @@ Mounted target ESP discovered by GPT type: %1 at /boot/efi (%2)
 Mounting target %1 from %2
 Mounting target %1 from %2 (%3)
 Mounting target Btrfs fstab subvolumes (%1)
-Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.
+Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.
 Multiple TUXEDO UKI entries already point to the selected ESP (%1); destination maintenance will retain one after the repair.
 Multiple extlinux entries reference the running kernel %1 (%2).
 Multiple generic EFI entries already point to the selected system loader (%1); destination maintenance will retain one after the repair.
@@ -1044,7 +1044,7 @@ No TUXEDO UKI builder detected; preserving the distribution's existing EFI layou
 No TUXEDO UKI builder detected; retaining the distribution's existing EFI layout.
 No canonical EFI vendor loader was found on the running host ESP and grub-install is not available.
 No class-03 GPU device and no target journal/module evidence were found; there is no GPU driver stack to repair.
-No concrete package set for the expected GPU driver could be derived from the detected package backend and installed-package evidence; the driver swap is refused rather than guessing.
+No concrete package set for the expected GPU driver could be derived from the detected package backend and installed-package evidence; the driver swap is refused.
 No conflicting module needs to be blacklisted for the chosen driver stack.
 No detected package manager can verify the syslinux package.
 No expected GPU driver could be derived from hardware, package recommendations or the OEM flavour.
@@ -1322,10 +1322,10 @@ SIMULATE/PREFLIGHT: Alpine GRUB EFI install target=%1 fs=%2 id=%3 mode=--no-nvra
 SIMULATE/PREFLIGHT: DKMS module rebuild
 SIMULATE/PREFLIGHT: GRUB EFI install target=%1 fs=%2 id=%3 mode=%4
 SIMULATE/PREFLIGHT: OpenRC graphical login / display manager (offline only)
-SIMULATE/PREFLIGHT: akmods module rebuild (headers must already be installed; no package guessing is performed)
-SIMULATE/PREFLIGHT: akms module rebuild (headers must already be installed; no package guessing is performed)
+SIMULATE/PREFLIGHT: akmods module rebuild (headers must already be installed; the package set is derived from the installed headers)
+SIMULATE/PREFLIGHT: akms module rebuild (headers must already be installed; the package set is derived from the installed headers)
 SIMULATE/PREFLIGHT: complete boot-stack reconciliation
-SIMULATE/PREFLIGHT: dracut DKMS rebuild (headers must already be installed; no package guessing is performed)
+SIMULATE/PREFLIGHT: dracut DKMS rebuild (headers must already be installed; the package set is derived from the installed headers)
 SIMULATE/PREFLIGHT: dracut guarded per-kernel rebuild for %1 installed kernel(s) (single build per kernel; verified before any /boot write)
 SIMULATE/PREFLIGHT: extlinux configuration regeneration via %1 (overwrite=0 trial; no boot sector write)
 SIMULATE/PREFLIGHT: full Arch pacman transaction (sandboxed database/cache; no target packages will be changed)
@@ -1333,9 +1333,9 @@ SIMULATE/PREFLIGHT: generate Fedora GRUB2 configuration with --no-grubenv-update
 SIMULATE/PREFLIGHT: generate GRUB configuration to temporary session output
 SIMULATE/PREFLIGHT: graphical login / display manager
 SIMULATE/PREFLIGHT: initramfs generation for %1 installed kernel(s)
-SIMULATE/PREFLIGHT: mkinitcpio DKMS rebuild (headers must already be installed; no package guessing is performed)
+SIMULATE/PREFLIGHT: mkinitcpio DKMS rebuild (headers must already be installed; the package set is derived from the installed headers)
 SIMULATE/PREFLIGHT: mkinitcpio trial builds for %1 installed kernel(s)
-SIMULATE/PREFLIGHT: mkinitfs DKMS rebuild (headers must already be installed; no package guessing is performed)
+SIMULATE/PREFLIGHT: mkinitfs DKMS rebuild (headers must already be installed; the package set is derived from the installed headers)
 SIMULATE/PREFLIGHT: mkinitfs trial builds for %1 installed kernel(s)
 SIMULATE: apk %1 --simulate (no packages will be changed)
 SIMULATE: apt-get %1 (no packages will be changed)
@@ -2498,7 +2498,7 @@ Network re-verify: classification %1 → %2.
 Network repair complete: %1.
 Network repair refused: run the %1 diagnostic first (no cached network evidence).
 Network repair unavailable
-No concrete package could be derived from the evidence; no install was offered rather than guessing.
+No concrete package could be derived from the evidence; no install was offered.
 No firmware package could be derived from the missing firmware blobs; no install was offered.
 No input device, boot-log or module evidence was found; there is no input stack to repair.
 No missing firmware blob is evidenced; there is no firmware to install.
@@ -2506,7 +2506,7 @@ No missing input module is evidenced; there is no module to load.
 No modules to include were derived from the evidence.
 No network adapter evidence was found anywhere; there is no driver or firmware action to apply.
 No referenced module is blacklisted; there is no blacklist to remove.
-No vendor fallback driver package could be derived from the evidence; the driver switch is refused rather than guessing.
+No vendor fallback driver package could be derived from the evidence; the driver switch is refused.
 No wrong bound driver is evidenced; the driver switch has nothing to replace.
 Re-verifying the input evidence in this window…
 Re-verifying the network evidence in this window…
@@ -2524,7 +2524,7 @@ The network stack is verified: adapters, drivers, firmware, route and DNS are al
 The package %1 is not available in the selected scope's own repositories; no install was offered.
 The rebuilt images were listed and the keyboard modules are still not inside any of them; the decrypt-prompt fix is not claimed.
 The rebuilt images were listed and the network driver modules are still not inside any of them; the initramfs inclusion is not claimed.
-The vendor driver package %1 is not available in the selected scope's own repositories; the driver switch is refused rather than guessing.
+The vendor driver package %1 is not available in the selected scope's own repositories; the driver switch is refused.
 Wrote the Apple hid_apple fnmode quirk (config + initramfs rebuild; never applied live).
 Wrote the blacklist for the conflicting input module %1.
 Wrote the blacklist for the wrong network module %1.
@@ -2777,7 +2777,7 @@ Display manager restored: %1.
 # and the recovery-host filesystem-tool Install wording are [feature] (the
 # modern capability table only — the round-141/142 evaluation: Etch has no
 # Btrfs/snapper and the D2 decision bars new Install actions there).
-CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root instead of guessing a name.
+CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root.
 Create the initial Snapper snapshot configuration and the first snapshot for the selected repair target.
 Create the initial Snapper snapshot configuration and the first snapshot on the running host.
 Creating the first snapshot in the new store.
@@ -3890,7 +3890,7 @@ Install selected family
 Load additional kernels
 No additional kernel candidates were found in this scope's repositories.
 Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically).
-The additional kernel families this scope's repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.
+The additional kernel families this scope's repositories prove installable, plus the mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.
 Version
 mainline
 
@@ -3923,7 +3923,7 @@ Remove the orphaned kernel build-support residue — headers and sources without
 Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold.
 Release the selective hold on this kernel's package set; the next upgrade can move it again.
 Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.
-Open the additional kernel candidates the scope's repositories prove installable, plus the honest mainline state.
+Open the additional kernel candidates the scope's repositories prove installable, plus the mainline state.
 
 # --- [helper] the managed-metapackage-already-pins msg-key localisation (the
 # already-pinned downgrade acceptance): the legacy GUI renders the ported
@@ -3951,4 +3951,4 @@ Install the prior compatible repository kernel for the selected kernel.
 This is the only installed kernel, so it is the standard.
 The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module's own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports, or update the module's package to a version that builds against kernel %3 when the repositories offer one. Run the Fix Broken Packages repair again afterwards.
 The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports or update the module's package.
-Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling). The install does not change the next-boot default: use Boot into it to make it the standard.\n• Boot into it next reboot — make the installed kernel the standard (the next-boot default).\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation.
+Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling). The install does not change the next-boot default: use Boot into it to make it the standard.\n• Boot into it next reboot — make the installed kernel the standard (the next-boot default).\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation.

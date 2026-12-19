@@ -332,7 +332,7 @@
     </release>
     <release version="0.2.33" date="2026-12-03">
       <description>
-        <p>Repairs that only take effect at the next reboot report it truthfully with a persistent reminder, kernel care gains the preventive module-versus-kernel compatibility guard and the corrected Ubuntu derivations, the graphical-login repair gains a greetd X11 fallback, the Snapshots tab grows a home scope with rollback beside a new missing-home accounts repair, and diagnostics and boot inventories are faster across every supported distribution.</p>
+        <p>Repairs that only take effect at the next reboot report it with a persistent reminder, kernel care gains the preventive module-versus-kernel compatibility guard and the corrected Ubuntu derivations, the graphical-login repair gains a greetd X11 fallback, the Snapshots tab grows a home scope with rollback beside a new missing-home accounts repair, and diagnostics and boot inventories are faster across every supported distribution.</p>
       </description>
     </release>
     <release version="0.2.32" date="2026-11-26">

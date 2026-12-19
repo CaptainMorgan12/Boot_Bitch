@@ -444,7 +444,7 @@
         <translation>Горная инспекция</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Несколько устройств GPU были обнаружены без явного выбора; замена драйвера GPU отклоняется, а не угадывается основной GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Запустите проверку файловой системы только для чтения для корневой и / загрузочной файловых систем выбранной системы и сообщите об инструменте проверки каждого устройства и получите результат, ничего не изменяя. Этот устаревший интерфейс выставляет только проверку чтения; ремонт устройства не подключен.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Запустите проверку файловой системы только для чтения на корневой и / загрузочной файловых системах выбранной системы, а затем исправьте только устройства, которые сообщают об ошибках. Инструменты проверки Etch (e2fsck для ext2 / ext3) запускаются только после того, как помощник выпускает свои монтировки только для чтения; все еще установленная файловая система никогда не ремонтируется в автономном режиме, и неподдерживаемые файловые системы сообщаются, а не угадываются.</translation>
     </message>
     <message>

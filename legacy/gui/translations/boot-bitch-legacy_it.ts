@@ -444,7 +444,7 @@
         <translation>Ispezione del montaggio</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Più dispositivi GPU sono stati rilevati senza alcuna scelta esplicita; il driver swap GPU viene rifiutato piuttosto che indovinare la GPU primaria.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Eseguire il controllo del file system di sola lettura per i filesystem root e /boot del sistema selezionato e segnalare lo strumento di controllo di ogni dispositivo e il risultato senza cambiare nulla. Questo frontend legacy espone solo il controllo di sola lettura; la riparazione del dispositivo non è cablata.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Eseguire il controllo del file system di sola lettura sui filesystem root e /boot del sistema selezionato, quindi riparare solo i dispositivi che segnalano errori. Gli strumenti di controllo Etch (e2fsck per ext2/ext3) funzionano solo dopo che l&apos;aiutante rilascia i suoi supporti di sola lettura; un filesystem ancora montato non viene mai riparato offline e i filesystem non supportati vengono segnalati piuttosto che indovinati.</translation>
     </message>
     <message>

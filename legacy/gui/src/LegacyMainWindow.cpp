@@ -878,8 +878,7 @@ const ToolSpec toolSpecs[] = {
       "/boot filesystems, then repair only the devices that report errors. "
       "The Etch check tools (e2fsck for ext2/ext3) run only after the helper "
       "releases its read-only mounts; a still-mounted filesystem is never "
-      "repaired offline and unsupported filesystems are reported rather than "
-      "guessed about."),
+      "repaired offline and unsupported filesystems are reported."),
       "filesystem", "", false, false, false, 0,
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Check and repair the detected file systems.") },
     { "dpkg", "dpkg-configure",
@@ -1354,7 +1353,7 @@ const DiagnosticSpec diagnosticSpecs[] = {
     { "numlock",
       QT_TRANSLATE_NOOP("LegacyMainWindow", "Num Lock at early boot stages"),
       QT_TRANSLATE_NOOP("LegacyMainWindow",
-      "Reports the truthful per-stage Num Lock state: the drive-decryption prompt (where one exists for the detected boot chain and encryption), the graphical login, the console login, the desktop session (reported as the desktop's own setting, never changed) and the firmware/GRUB boundary (reported as out-of-reach), plus the mechanism and knob evidence, without changing anything."),
+      "Reports the per-stage Num Lock state: the drive-decryption prompt (where one exists for the detected boot chain and encryption), the graphical login, the console login, the desktop session (reported as the desktop's own setting, never changed) and the firmware/GRUB boundary (reported as out-of-reach), plus the mechanism and knob evidence, without changing anything."),
       QT_TRANSLATE_NOOP("LegacyMainWindow",
       "read-only Num Lock early boot state inspection") },
     { "network",
@@ -14479,8 +14478,8 @@ const LegacyCapabilityReasonSpec legacyCapabilityReasonSpecs[] = {
     { "efi-stub-needs-efibootmgr", QT_TRANSLATE_NOOP("LegacyMainWindow", "EFI-stub entry repair requires efibootmgr in the recovery host.") },
     { "efi-stub-needs-uefi", QT_TRANSLATE_NOOP("LegacyMainWindow", "EFI-stub boot requires UEFI firmware; the recovery host booted in legacy BIOS mode.") },
     { "gpu-driver-unknown", QT_TRANSLATE_NOOP("LegacyMainWindow", "No expected GPU driver could be derived from hardware, package recommendations or the OEM flavour.") },
-    { "gpu-hybrid-ambiguous", QT_TRANSLATE_NOOP("LegacyMainWindow", "Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.") },
-    { "gpu-package-set-unavailable", QT_TRANSLATE_NOOP("LegacyMainWindow", "The scope's repositories do not provably carry the derived GPU driver packages (%1); the install is refused rather than guessing.") },
+    { "gpu-hybrid-ambiguous", QT_TRANSLATE_NOOP("LegacyMainWindow", "Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.") },
+    { "gpu-package-set-unavailable", QT_TRANSLATE_NOOP("LegacyMainWindow", "The scope's repositories do not provably carry the derived GPU driver packages (%1); the install is refused.") },
     { "grub-bios-no-efi", QT_TRANSLATE_NOOP("LegacyMainWindow", "GRUB detected on legacy BIOS; no EFI boot path is available.") },
     { "incomplete-dpkg", QT_TRANSLATE_NOOP("LegacyMainWindow", "The target dpkg database or executable is incomplete.") },
     { "invalid-grubenv", QT_TRANSLATE_NOOP("LegacyMainWindow", "The grubenv file is missing or not a valid GRUB environment block.") },

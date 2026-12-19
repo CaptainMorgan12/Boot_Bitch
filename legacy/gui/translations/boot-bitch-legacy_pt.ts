@@ -444,7 +444,7 @@
         <translation>Inspecção da montagem</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Vários dispositivos GPU foram detectados sem escolha explícita; a troca de driver GPU é recusada em vez de adivinhar a GPU primária.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Execute a verificação do sistema de arquivos somente leitura para os sistemas de arquivos root e /boot selecionados e relate a ferramenta e o resultado de verificação de cada dispositivo sem alterar nada. Este frontend legado expõe apenas a verificação somente de leitura; o reparo do dispositivo não está ligado.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Execute a verificação do sistema de arquivos somente leitura nos sistemas de arquivos root e /boot do sistema selecionado, em seguida, reparar apenas os dispositivos que reportam erros. As ferramentas de verificação Etch (e2fsck para ext2/ext3) são executadas apenas após o helper liberar suas montagens somente de leitura; um sistema de arquivos ainda montado nunca é reparado offline e sistemas de arquivos não suportados são relatados em vez de adivinhados.</translation>
     </message>
     <message>

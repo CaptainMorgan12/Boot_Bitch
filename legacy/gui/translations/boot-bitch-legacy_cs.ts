@@ -444,7 +444,7 @@
         <translation>Kontrola montáže</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Více zařízení GPU bylo detekováno bez výslovné volby; výměna ovladačů GPU je spíše odmítnuta, než aby odhadla primární GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Spusťte kontrolu systému jen pro čtení souborového systému pro kořenové a / boot soubory vybraného systému a nahlaste kontrolní nástroj každého zařízení a výsledek bez změny. Tento odkaz zobrazuje pouze kontrolu jen pro čtení; oprava zařízení není připojena.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Spusťte kontrolu souborového systému pouze pro čtení na kořenových a / boot souborových stoncích vybraného systému a poté opravte pouze zařízení, která hlásí chyby. Nástroje Etch check (e2fsck for ext2 / ext3) běží až poté, co pomocník uvolní své sestavy pouze pro čtení; stále instalovaný souborový systém není nikdy offline opravován a nepodporované souborové systémy jsou hlášeny spíše než hádat.</translation>
     </message>
     <message>

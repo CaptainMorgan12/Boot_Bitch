@@ -444,7 +444,7 @@
         <translation>Mount inspektion</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Flera GPU-enheter upptäcktes utan explicit val; GPU-drivrutinen vägras snarare än att gissa den primära GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Kör det lätta filsystemet kontroll för det valda systemets rot och / start filsystem och rapportera varje enhets kontrollverktyg och resultat utan att ändra någonting. Detta arvsfrontend avslöjar endast den lätta kontrollen; enhetsreparation är inte trådbunden.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Kör det lätta filsystemet kontroll på det valda systemets rot och /boot filsystem, sedan reparera bara de enheter som rapporterar fel. Etch kontrollverktyg (e2fsck för ext2 / ext3) körs först efter att hjälparen släpper sina lätta fästen; ett stillmonterat filsystem repareras aldrig offline och ostödda filsystem rapporteras snarare än gissade om.</translation>
     </message>
     <message>

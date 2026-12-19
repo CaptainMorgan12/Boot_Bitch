@@ -444,7 +444,7 @@
         <translation>Asennuksen tarkastus</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Useita GPU-laitteita löydettiin ilman nimenomaista vaihtoehtoa; GPU-ohjainvaihdosta ei hyväksytä sen sijaan, että arvattaisiin ensisijainen GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Suorita vain lukutiedostojärjestelmän tarkistus valitun järjestelmän juuri- ja /boot-tiedostojärjestelmät ja raportoi kunkin laitteen tarkistustyökalu ja tulos muuttamatta mitään. Tämä vanha etulinja paljastaa vain luku-vain tarkistus; laitteen korjaus ei ole kytketty.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Suorita vain lukutiedostojärjestelmän tarkistus valitun järjestelmän juuri- ja /boot-tiedostojärjestelmät, sitten korjata vain laitteita, jotka ilmoittavat virheitä. Etsi tarkistustyökalut (e2fsck ext2/ext3:lle) toimivat vasta sen jälkeen, kun apuri on julkaissut lukutaidot; edelleen asennettua tiedostojärjestelmää ei koskaan korjata offline-tilassa ja tuettuja tiedostojärjestelmiä raportoidaan sen sijaan, että ne olisivat arvanneet.</translation>
     </message>
     <message>

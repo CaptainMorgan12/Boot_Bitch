@@ -444,7 +444,7 @@
         <translation>Montageinspectie</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Meerdere GPU apparaten werden gedetecteerd zonder expliciete keuze; de GPU driver swap wordt geweigerd in plaats van het raden van de primaire GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Voer de alleen-lezen bestandssysteem controle op de root en /boot bestandssystemen van het geselecteerde systeem uit en rapporteer de controletool en het resultaat van elk apparaat zonder iets te veranderen. Deze legacy frontend stelt de alleen-lezen controle bloot; apparaat reparatie is niet bedraad.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Voer de alleen-lezen bestandssysteem controle op de root en /boot bestandssystemen van het geselecteerde systeem uit, en repareer dan alleen de apparaten die fouten melden. De Etch check tools (e2fsck voor ext2/ext3) draaien alleen nadat de helper zijn alleen-lezen mounts heeft vrijgegeven; een bestandssysteem dat nog steeds is gemonteerd, wordt nooit offline gerepareerd en niet-ondersteunde bestandssystemen worden eerder gemeld dan geraden.</translation>
     </message>
     <message>

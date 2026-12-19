@@ -444,7 +444,7 @@
         <translation>Monteringsinspektion</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Flere GPU-enheder blev opdaget uden udtrykkeligt valg; GPU-driverswap afvises snarere end at gætte den primære GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Kør den skrivebeskyttet filsystem check for det valgte systems root og / boot filsystemer og rapportere hver enheds check værktøj og resultat uden at ændre noget. Denne arv frontend udsætter skrivebeskyttet check kun; enhed reparation er ikke kappet.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Kør skrivebeskyttet filsystem check på det valgte systems root og / boot filsystemer, derefter reparere kun de enheder, der rapporterer fejl. Etch-checkværktøjerne (e2fsck for ext2 / ext3) kører først efter at hjælperen frigiver sine skrivebeskyttet monteringer; en stillmonteret filsystem er aldrig repareret offline og uunderstøttet filsystemer er rapporteret snarere end gættet om.</translation>
     </message>
     <message>

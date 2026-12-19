@@ -444,7 +444,7 @@
         <translation>A hajótest vizsgálata</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Több GPU-eszközt határozatlan választási lehetőség nélkül fedeztek fel; a GPU járművezető-swapot inkább elutasítják, minthogy az elsődleges GPU-t találgassák.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Futtasd le az olvasófájlrendszer ellenőrzését a kiválasztott rendszer root és / boot fájlrendszereire, és jelentsd be minden eszköz ellenőrző eszközét és eredményét anélkül, hogy bármit megváltoztatnál. Ez a hagyatéki front csak a leolvasott ellenőrzést mutatja ki; az eszközjavítás nem vezetékes.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Futtassa le az olvasófájl rendszer ellenőrzését a kijelölt rendszer root és / boot fájlrendszerein, majd javítsa csak a hibákat jelentő eszközöket. Az Etch check eszközök (e2fsck ext2 / ext3) csak azután futnak, hogy a segítő kiadja a csak olvasható állományokat; a still-installált fájlrendszert soha nem javítják offline és nem támogatott fájlrendszert jelentenek ahelyett, hogy kitalálnák.</translation>
     </message>
     <message>

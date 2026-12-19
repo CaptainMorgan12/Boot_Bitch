@@ -2866,7 +2866,7 @@ const QList<DiagnosticSpec> &diagnosticSpecs()
         // in the round-57 repair-tool grouping (UI presentation only; the
         // helper's diagnostic execution order is untouched).
         {"input", MainWindow::tr("Input devices / keyboard"), MainWindow::tr("Reviews the input device stack: detected keyboard/mouse/touchpad devices and classes, the loaded, builtin, available and blacklisted HID/keyboard kernel modules, bus-controller state, the keyboard layout, the initramfs inclusion and the built-image keyboard-module proof for the LUKS unlock prompt, plus recent boot evidence."), MainWindow::tr("Review keyboard, mouse and touchpad devices, modules and layout read-only."), MainWindow::tr("read-only input device and initramfs keyboard inspection"), "input-keyboard"},
-        {"numlock", MainWindow::tr("Num Lock at early boot stages"), MainWindow::tr("Reports the truthful per-stage Num Lock state: the drive-decryption prompt (where one exists for the detected boot chain and encryption), the graphical login, the console login, the desktop session (reported as the desktop's own setting, never changed) and the firmware/GRUB boundary (reported as out-of-reach), plus the mechanism and knob evidence, without changing anything."), MainWindow::tr("Review the per-stage Num Lock state and mechanisms read-only."), MainWindow::tr("read-only Num Lock early boot state inspection"), "input-keyboard"},
+        {"numlock", MainWindow::tr("Num Lock at early boot stages"), MainWindow::tr("Reports the per-stage Num Lock state: the drive-decryption prompt (where one exists for the detected boot chain and encryption), the graphical login, the console login, the desktop session (reported as the desktop's own setting, never changed) and the firmware/GRUB boundary (reported as out-of-reach), plus the mechanism and knob evidence, without changing anything."), MainWindow::tr("Review the per-stage Num Lock state and mechanisms read-only."), MainWindow::tr("read-only Num Lock early boot state inspection"), "input-keyboard"},
         {"network", MainWindow::tr("Network / connectivity"), MainWindow::tr("Reviews the network stack: the detected config backend, adapters and their bound drivers/modules, blacklist and firmware state, and the running host's route, DNS and bounded reachability evidence, without changing anything."), MainWindow::tr("Review adapters, drivers, firmware and the live route/DNS state read-only."), MainWindow::tr("read-only network adapter and connectivity inspection"), "network-wired"},
         {"errors", MainWindow::tr("Boot errors"), MainWindow::tr("Reads recent error-priority entries from the running host or selected repair system's persistent journal when available."), MainWindow::tr("Read recent boot error-priority journal entries."), MainWindow::tr("read-only boot error journal read"), "dialog-warning"},
         {"usage", MainWindow::tr("Disk usage"), MainWindow::tr("Summarizes filesystem capacity/free space for the running host or read-only repair target."), MainWindow::tr("Summarize filesystem capacity and free space."), MainWindow::tr("read-only disk usage summary"), "drive-harddisk"},
@@ -3653,13 +3653,13 @@ const ReasonSpec kReasonSpecs[] = {
     { "gpu-aborted", QT_TRANSLATE_NOOP("MainWindow", "The GPU driver repair was cancelled; no changes were made.") },
     { "gpu-blacklist-identical", QT_TRANSLATE_NOOP("MainWindow", "The conflicting module blacklist is already byte-identical.") },
     { "gpu-driver-unknown", QT_TRANSLATE_NOOP("MainWindow", "No expected GPU driver could be derived from hardware, package recommendations or the OEM flavour.") },
-    { "gpu-hybrid-ambiguous", QT_TRANSLATE_NOOP("MainWindow", "Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.") },
+    { "gpu-hybrid-ambiguous", QT_TRANSLATE_NOOP("MainWindow", "Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.") },
     { "gpu-install-already-correct", QT_TRANSLATE_NOOP("MainWindow", "The correct GPU driver is already installed; there was nothing to change.") },
     { "gpu-no-blacklist-needed", QT_TRANSLATE_NOOP("MainWindow", "No conflicting module needs to be blacklisted for the chosen driver stack.") },
     { "gpu-no-older-kernel", QT_TRANSLATE_NOOP("MainWindow", "No older kernel is pinned to the GPU driver; nothing to remove.") },
     { "gpu-no-wrong-driver", QT_TRANSLATE_NOOP("MainWindow", "No wrong driver package is installed; nothing to purge.") },
-    { "gpu-package-set-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The scope's repositories do not provably carry the derived GPU driver packages (%1); the install is refused rather than guessing.") },
-    { "gpu-package-set-unknown", QT_TRANSLATE_NOOP("MainWindow", "No concrete package set for the expected GPU driver could be derived from the detected package backend and installed-package evidence; the driver swap is refused rather than guessing.") },
+    { "gpu-package-set-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The scope's repositories do not provably carry the derived GPU driver packages (%1); the install is refused.") },
+    { "gpu-package-set-unknown", QT_TRANSLATE_NOOP("MainWindow", "No concrete package set for the expected GPU driver could be derived from the detected package backend and installed-package evidence; the driver swap is refused.") },
     { "gpu-purge-no-changes", QT_TRANSLATE_NOOP("MainWindow", "The simulated driver purge proposed no package changes.") },
     { "gpu-verified", QT_TRANSLATE_NOOP("MainWindow", "The graphics driver stack is consistent: no driver mismatch and no failed or absent DKMS build were found, so the running driver was left untouched.") },
     // Round 78 (cycle plan §13.7): the greetd-landing refusal reasons —
@@ -3950,8 +3950,8 @@ const ReasonSpec kReasonSpecs[] = {
     // Round 85: the input-device and network repair reasons.
     { "config-identical", QT_TRANSLATE_NOOP("MainWindow", "The configuration is already byte-identical; nothing was written.") },
     { "controller-already-loaded", QT_TRANSLATE_NOOP("MainWindow", "Every referenced bus-controller module is already loaded.") },
-    { "driver-package-not-in-repo", QT_TRANSLATE_NOOP("MainWindow", "The vendor driver package %1 is not available in the selected scope's own repositories; the driver switch is refused rather than guessing.") },
-    { "driver-package-unknown", QT_TRANSLATE_NOOP("MainWindow", "No vendor fallback driver package could be derived from the evidence; the driver switch is refused rather than guessing.") },
+    { "driver-package-not-in-repo", QT_TRANSLATE_NOOP("MainWindow", "The vendor driver package %1 is not available in the selected scope's own repositories; the driver switch is refused.") },
+    { "driver-package-unknown", QT_TRANSLATE_NOOP("MainWindow", "No vendor fallback driver package could be derived from the evidence; the driver switch is refused.") },
     { "firmware-package-unknown", QT_TRANSLATE_NOOP("MainWindow", "No firmware package could be derived from the missing firmware blobs; no install was offered.") },
     { "inclusion-identical", QT_TRANSLATE_NOOP("MainWindow", "Every requested module is already included in the initramfs inclusion configuration.") },
     { "input-aborted", QT_TRANSLATE_NOOP("MainWindow", "The input device repair was cancelled; no changes were made.") },
@@ -3985,7 +3985,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "pin-version-no-package", QT_TRANSLATE_NOOP("MainWindow", "No bound-driver package could be derived from the evidence; the version pin has nothing to pin.") },
     { "pin-version-unsupported", QT_TRANSLATE_NOOP("MainWindow", "This package backend cannot prove older repository versions; the older-version pin is not offered.") },
     { "package-not-in-repo", QT_TRANSLATE_NOOP("MainWindow", "The package %1 is not available in the selected scope's own repositories; no install was offered.") },
-    { "package-unknown", QT_TRANSLATE_NOOP("MainWindow", "No concrete package could be derived from the evidence; no install was offered rather than guessing.") },
+    { "package-unknown", QT_TRANSLATE_NOOP("MainWindow", "No concrete package could be derived from the evidence; no install was offered.") },
     { "target-no-live-kernel", QT_TRANSLATE_NOOP("MainWindow", "A repair target has no live kernel to load modules into; the action is offered as the initramfs inclusion instead.") },
     // Round 93 (the driver-fallback ladder, step 9 + STEP 6) reasons.
     { "no-driver-conflict", QT_TRANSLATE_NOOP("MainWindow", "No conflicting driver pair is evidenced; there is no conflict to resolve.") },
@@ -4104,10 +4104,10 @@ const MsgSpec kMsgSpecs[] = {
         { "update-incompatible-module", QT_TRANSLATE_NOOP("MainWindow", "Update the incompatible module %1") },
 { "akmods-headers-present", QT_TRANSLATE_NOOP("MainWindow", "akmods preflight: headers/build tree present for %1") },
     { "akmods-pass", QT_TRANSLATE_NOOP("MainWindow", "PASS: akmods rebuild completed.") },
-    { "akmods-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: akmods module rebuild (headers must already be installed; no package guessing is performed)") },
+    { "akmods-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: akmods module rebuild (headers must already be installed; the package set is derived from the installed headers)") },
     { "akms-headers-present", QT_TRANSLATE_NOOP("MainWindow", "akms preflight: headers/build tree present for %1") },
     { "akms-pass", QT_TRANSLATE_NOOP("MainWindow", "PASS: akms rebuild completed.") },
-    { "akms-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: akms module rebuild (headers must already be installed; no package guessing is performed)") },
+    { "akms-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: akms module rebuild (headers must already be installed; the package set is derived from the installed headers)") },
     { "alpine-efi-backup", QT_TRANSLATE_NOOP("MainWindow", "Backed up Alpine EFI loader files to %1 (firmware fallback present before repair: %2).") },
     { "alpine-efi-fallback-refreshed", QT_TRANSLATE_NOOP("MainWindow", "PASS: refreshed the firmware fallback loader EFI/boot/bootx64.efi from %1.") },
     { "alpine-efi-loader-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: Alpine EFI loader files verified under %1/EFI/%2") },
@@ -4214,7 +4214,7 @@ const MsgSpec kMsgSpecs[] = {
     { "dkms-sourceless-record-directly-removed", QT_TRANSLATE_NOOP("MainWindow", "dkms itself refused to remove the stale DKMS record %1 (its module source directory no longer exists); the guarded direct database removal deleted the record — the post-remedy status read-back verifies it is gone.") },
     { "dkms-broken-records-cleanup", QT_TRANSLATE_NOOP("MainWindow", "Removing the stale broken DKMS records: %1.") },
     { "dkms-broken-records-declined", QT_TRANSLATE_NOOP("MainWindow", "The stale DKMS record cleanup for %1 was declined; nothing was removed.") },
-    { "dkms-dracut-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: dracut DKMS rebuild (headers must already be installed; no package guessing is performed)") },
+    { "dkms-dracut-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: dracut DKMS rebuild (headers must already be installed; the package set is derived from the installed headers)") },
     { "dkms-forced-reinstall", QT_TRANSLATE_NOOP("MainWindow", "Force-reinstalling the DKMS module %1 for kernel %2 (the built and installed modules differ).") },
     { "dkms-forced-reinstall-declined", QT_TRANSLATE_NOOP("MainWindow", "The forced reinstall of %1 was declined; nothing was reinstalled.") },
     { "dkms-forced-reinstall-outcome", QT_TRANSLATE_NOOP("MainWindow", "Force-reinstalled the DKMS module(s) %1; the installed modules now match the build.") },
@@ -4225,8 +4225,8 @@ const MsgSpec kMsgSpecs[] = {
     { "dkms-known-missing-headers", QT_TRANSLATE_NOOP("MainWindow", "KNOWN ISSUE: DKMS reported missing kernel headers; re-running header preflight/correction once.") },
     { "dkms-missing-headers-available", QT_TRANSLATE_NOOP("MainWindow", "DKMS preflight: missing headers for %1; repository package %2 is available.") },
     { "dkms-missing-headers-unavailable", QT_TRANSLATE_NOOP("MainWindow", "WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.") },
-    { "dkms-mkinitcpio-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: mkinitcpio DKMS rebuild (headers must already be installed; no package guessing is performed)") },
-    { "dkms-mkinitfs-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: mkinitfs DKMS rebuild (headers must already be installed; no package guessing is performed)") },
+    { "dkms-mkinitcpio-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: mkinitcpio DKMS rebuild (headers must already be installed; the package set is derived from the installed headers)") },
+    { "dkms-mkinitfs-simulate", QT_TRANSLATE_NOOP("MainWindow", "SIMULATE/PREFLIGHT: mkinitfs DKMS rebuild (headers must already be installed; the package set is derived from the installed headers)") },
     { "dkms-pass", QT_TRANSLATE_NOOP("MainWindow", "PASS: DKMS autoinstall completed.") },
     { "dkms-remove-record-rc", QT_TRANSLATE_NOOP("MainWindow", "The stale DKMS record %1 removal exited with code %2; the read-back decides the outcome.") },
     { "dkms-residue-remaining", QT_TRANSLATE_NOOP("MainWindow", "The post-remedy DKMS status still reports %1.") },
@@ -4895,7 +4895,7 @@ const MsgSpec kMsgSpecs[] = {
     { "numlock-openrc-enabled", QT_TRANSLATE_NOOP("MainWindow", "The OpenRC numlock service is enabled and started — the console login shows Num Lock on from the next login.") },
     { "numlock-dropin-written", QT_TRANSLATE_NOOP("MainWindow", "The mkinitcpio Num Lock drop-in was written with the derived hook order.") },
     { "numlock-payload-placed", QT_TRANSLATE_NOOP("MainWindow", "The Num Lock payload was placed by the repair (the installed package predates it).") },
-    { "rollback-root-name-unknown", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root instead of guessing a name.") },
+    { "rollback-root-name-unknown", QT_TRANSLATE_NOOP("MainWindow", "CRITICAL: the detected root subvolume name is missing; refusing to restore the preserved root.") },
     { "sources-count", QT_TRANSLATE_NOOP("MainWindow", "Sources: %1") },
     { "stale-mount-swept", QT_TRANSLATE_NOOP("MainWindow", "Removed leaked Boot Bitch session mount at %1 (source=%2)") },
     { "stale-mount-swept-ns", QT_TRANSLATE_NOOP("MainWindow", "Removed propagated Boot Bitch session mount copy at %1 (source=%2, namespace pid=%3)") },
@@ -40320,7 +40320,7 @@ QWidget *MainWindow::buildKernelsPage()
            "Actions:\n"
            "• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling). The install does not change the next-boot default: use Boot into it to make it the standard.\n"
            "• Boot into it next reboot — make the installed kernel the standard (the next-boot default).\n"
-           "• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n"
+           "• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n"
            "• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n"
            "• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n"
            "\n"
@@ -40444,7 +40444,7 @@ QWidget *MainWindow::buildKernelsPage()
         "Remove the orphaned kernel build-support residue — headers and sources without a matching kernel."));
     m_kernelLoadAdditionalButton = new WrappedPushButton(tr("Load additional kernels"));
     m_kernelLoadAdditionalButton->setToolTip(tr(
-        "Open the additional kernel candidates the scope's repositories prove installable, plus the honest mainline state."));
+        "Open the additional kernel candidates the scope's repositories prove installable, plus the mainline state."));
 
     // The agreed grouping order (mutating buttons merged).
     for (QPushButton *button : {m_kernelBootIntoButton, m_kernelHoldButton,
@@ -41807,7 +41807,7 @@ void MainWindow::showKernelCandidatesDialog()
 
     QLabel *explain = new QLabel(
         tr("The additional kernel families this scope's repositories prove "
-           "installable, plus the honest mainline state. Installing a family "
+           "installable, plus the mainline state. Installing a family "
            "loads its exact package pair through the guarded package backend "
            "and offers the next-boot switch."));
     explain->setWordWrap(true);
@@ -42246,7 +42246,7 @@ void MainWindow::updateRepairToolDetails()
         // reported outcome, and the offline/mounted/host-root safety bounds.
         description = tr(
             "Check the running host or selected repair system's root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. "
-            "Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.");
+            "Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported.");
         buttonText = tr("Check File Systems");
         iconName = QStringLiteral("filesystem");
         planText = tr("Full Repair plan: %1").arg(plan);

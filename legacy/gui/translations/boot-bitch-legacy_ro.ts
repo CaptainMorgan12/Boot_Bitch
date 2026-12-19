@@ -444,7 +444,7 @@
         <translation>Inspecție la montare</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Multiple dispozitive GPU au fost detectate fără o alegere explicită; schimbul de drivere GPU este refuzat mai degrabă decât ghicitul GPU primar.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Rulați verificarea sistemului de fișiere numai pentru citire pentru sistemul selectat de rădăcină și /boot de fișiere și raportează instrumentul de verificare al fiecărui dispozitiv și rezultatul fără a schimba nimic. Acest frontend moștenire expune numai verificarea numai citire; repararea dispozitivului nu este cu fir.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Rulați sistemul de fișiere numai pentru citire verificați rădăcinile și /boot-urile sistemului selectat, apoi reparați numai dispozitivele care raportează erori. Uneltele de verificare Etch (e2fsck for ext2/ext3) rulează numai după ce ajutorul eliberează montări numai pentru citire; un sistem de fișiere încă montat nu este niciodată reparat offline și sistemele de fișiere nesusținute sunt raportate mai degrabă decât ghicite.</translation>
     </message>
     <message>

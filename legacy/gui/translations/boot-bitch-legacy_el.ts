@@ -444,7 +444,7 @@
         <translation>Επιθεώρηση επιτόπου</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Πολλαπλές συσκευές GPU εντοπίστηκαν χωρίς ρητή επιλογή· η ανταλλαγή οδηγών GPU απορρίπτεται αντί να μαντέψει την κύρια GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Εκτέλεση του ελέγχου του συστήματος αρχείων μόνο ανάγνωσης για τα συστήματα αρχείων root και /boot του επιλεγμένου συστήματος και αναφορά του εργαλείου ελέγχου της κάθε συσκευής και αποτέλεσμα χωρίς αλλαγή τίποτα. Αυτό το ιστορικό περιβάλλον εκθέτει μόνο τον έλεγχο ανάγνωσης, η επισκευή της συσκευής δεν είναι ενσύρματη.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Εκτελέστε τον έλεγχο του συστήματος αρχείων μόνο ανάγνωσης στη ρίζα του επιλεγμένου συστήματος και /boot συστήματα αρχείων, στη συνέχεια, επισκευάστε μόνο τις συσκευές που αναφέρουν σφάλματα. Τα εργαλεία ελέγχου Etch (e2fsck για ext2/ext3) τρέχουν μόνο αφού ο βοηθός απελευθερώσει τις βάσεις μόνο ανάγνωσης του.Ένα σύστημα αρχείων που είναι ακόμα προσαρτημένο δεν επισκευάζεται ποτέ εκτός σύνδεσης και τα μη υποστηριζόμενα συστήματα αρχείων αναφέρονται παρά μαντεύονται.</translation>
     </message>
     <message>

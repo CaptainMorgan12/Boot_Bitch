@@ -444,7 +444,7 @@
         <translation>Montageinspektion</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Mehrere GPU-Geräte wurden ohne explizite Wahl erkannt; der GPU-Treibertausch wird abgelehnt, anstatt die primäre GPU zu erraten.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Führen Sie die schreibgeschützte Dateisystemprüfung für die Root- und /Boot-Dateisysteme des ausgewählten Systems aus und melden Sie das Prüfwerkzeug und Ergebnis jedes Geräts, ohne etwas zu ändern. Dieses Legacy-Frontend zeigt nur die schreibgeschützte Prüfung; die Gerätereparatur ist nicht verdrahtet.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Führen Sie die schreibgeschützte Dateisystemprüfung auf den Root- und /Boot-Dateisystemen des ausgewählten Systems aus und reparieren Sie dann nur die Geräte, die Fehler melden. Die Etch-Check-Tools (e2fsck für ext2 / ext3) laufen nur, nachdem der Helfer seine schreibgeschützten Mounts veröffentlicht hat; ein noch eingehängtes Dateisystem wird nie offline repariert und nicht unterstützte Dateisysteme werden gemeldet, anstatt erraten.</translation>
     </message>
     <message>

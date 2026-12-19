@@ -444,7 +444,7 @@
         <translation>Inspection de montage</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Plusieurs dispositifs GPU ont été détectés sans aucun choix explicite; l&apos;échange de pilotes GPU est refusé plutôt que de deviner le GPU primaire.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Exécutez la vérification du système de fichiers en lecture seule pour les systèmes de fichiers racine et /boot sélectionnés et rapportez l&apos;outil de vérification de chaque appareil et le résultat sans rien changer. Cette façade historique expose la vérification en lecture seule seulement; la réparation de l&apos;appareil n&apos;est pas câblée.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Exécutez la vérification du système de fichiers en lecture seule sur les systèmes de fichiers racine et /boot du système sélectionné, puis réparez seulement les appareils qui signalent des erreurs. Les outils de vérification Etch (e2fsck pour ext2/ext3) ne fonctionnent qu&apos;après que l&apos;aide a libéré ses montages en lecture seule; un système de fichiers encore monté n&apos;est jamais réparé hors ligne et les systèmes de fichiers non pris en charge sont signalés plutôt que de deviner.</translation>
     </message>
     <message>

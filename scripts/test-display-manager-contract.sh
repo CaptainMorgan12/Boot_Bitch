@@ -1936,7 +1936,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     # The diagnostic greetd-row annotation keeps the byte-unchanged honest
     # fail prediction (no fallback exists to name).
     note="$(display_manager_greetd_greeter_note greetd.service)"
-    grep -Fq 'the login will fail to start the desktop. Run the graphical-login repair for the honest handling.' <<<"$note" \
+    grep -Fq 'the login will fail to start the desktop. Run the graphical-login repair.' <<<"$note" \
         || { echo 'FAIL: the no-X11-GNOME annotation lost the honest fail prediction' >&2; printf '%s\n' "$note" >&2; exit 1; }
     if grep -Fq 'falls back to the detected X11 session' <<<"$note"; then
         echo 'FAIL: the no-X11-GNOME annotation named a fallback that does not exist' >&2

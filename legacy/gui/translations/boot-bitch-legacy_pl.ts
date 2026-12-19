@@ -444,7 +444,7 @@
         <translation>Kontrola montowania</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Wiele urządzeń GPU zostało wykrytych bez wyraźnego wyboru; zamiast zgadywać pierwotny GPU odmawia się wymiany sterownika GPU.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Uruchom sprawdzanie systemu plików tylko do odczytu dla wybranych systemów plików root i / boot i zgłoś narzędzie kontrolne każdego urządzenia i wynik bez zmiany niczego. Ten dziedziczny front eksponuje tylko sprawdzanie; naprawa urządzenia nie jest przewodowa.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Uruchom system plików tylko do odczytu w systemie root i / boot, a następnie napraw tylko urządzenia, które zgłaszają błędy. Narzędzia sprawdzające Etch (e2fsck dla ext2 / ext3) uruchamiane dopiero po wydaniu przez helpera swoich opraw tylko do odczytu; system plików zamontowany na stałe nie jest nigdy naprawiany offline, a nieobsługiwane systemy plików są zgłaszane raczej niż odgadane.</translation>
     </message>
     <message>

@@ -444,7 +444,7 @@
         <translation>Mount denetimi</translation>
     </message>
     <message>
-        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused rather than guessing the primary GPU.</source>
+        <source>Multiple GPU devices were detected with no explicit choice; the GPU driver swap is refused.</source>
         <translation>Birden fazla GPU cihazı açık bir seçimle tespit edildi; GPU sürücüsü değişimi birincil GPU tahmin etmek yerine reddedildi.</translation>
     </message>
     <message>
@@ -904,7 +904,7 @@
         <translation>Seçilen sistemin kök ve /boot dosya sistemleri için sadece dosya sistemini kontrol edin ve her cihazın kontrol aracını raporlayın ve hiçbir şeyi değiştirmeden sonuç alın. Bu miras cephesi sadece okumayı ortaya çıkarır; cihaz onarımı tel değildir.</translation>
     </message>
     <message>
-        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported rather than guessed about.</source>
+        <source>Run the read-only file system check on the selected system&apos;s root and /boot filesystems, then repair only the devices that report errors. The Etch check tools (e2fsck for ext2/ext3) run only after the helper releases its read-only mounts; a still-mounted filesystem is never repaired offline and unsupported filesystems are reported.</source>
         <translation>Seçilen sistemin kök ve /boot dosya sistemlerindeki okuma-sadece dosya sistemini kontrol edin, o zaman sadece hataları rapor eden cihazlar tamir edin. Etch check araçları (e2fsck for ext2 /ext3) sadece yardımcı setlerini serbest bıraktıktan sonra çalışır; hala en önemli bir dosya sistemi asla çevrimdışı ve desteklenmemiş dosya sistemleri tahmin etmek yerine bildirilir.</translation>
     </message>
     <message>
