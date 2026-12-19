@@ -3883,6 +3883,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "openrc-runlevel-enabled", QT_TRANSLATE_NOOP("MainWindow", "The OpenRC default runlevel already enabled %1.") },
     { "package-lock-active", QT_TRANSLATE_NOOP("MainWindow", "A package manager or package-manager lock is active.") },
     { "package-manager-timeout", QT_TRANSLATE_NOOP("MainWindow", "The package manager did not respond within the safety limit while %1 and was stopped; no package change was applied.") },
+    { "package-stage-not-applicable", QT_TRANSLATE_NOOP("MainWindow", "The %1 stage does not apply to any detected package-manager backend; the stage was skipped.") },
     { "pacman-no-changes", QT_TRANSLATE_NOOP("MainWindow", "The pacman transaction reported no packages to install, upgrade or remove.") },
     { "pinned-subvolid", QT_TRANSLATE_NOOP("MainWindow", "The running host pins subvolid= in fstab or the kernel command line.") },
     { "remove-partial-unsupported", QT_TRANSLATE_NOOP("MainWindow", "Removing an incomplete kernel is not supported on the %1 package backend; reinstall the kernel to complete it instead.") },
@@ -44425,6 +44426,9 @@ void MainWindow::runFullRepair()
     }
 
     QStringList arguments = {QStringLiteral("repair"), m_previewTargetPath, m_previewTargetComponentPath};
+    // The plan is a full-repair run: a package stage with no applicable backend
+    // is skipped (the honest unchanged verdict) instead of failing the plan.
+    arguments.append(QStringLiteral("--full-repair"));
     arguments.append(helperStages);
     // Both boot stages in one plan: the boot-stack reconciliation reuses the
     // EFI / UKI repair that already ran earlier in the same plan.

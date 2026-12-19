@@ -63895,6 +63895,12 @@ sort_repair_stages_by_rank()
 # the same plan/session; the helper never infers it from the stage list.
 REPAIR_STAGES=()
 REPAIR_POST_EFI=false
+# The full-repair plan mode (the GUI's Run Full Repair passes --full-repair):
+# a package stage with no applicable backend is SKIPPED with an honest
+# unchanged verdict instead of failing the plan.  The individual tool dispatch
+# never sets this, so a directly requested inapplicable stage keeps its fail.
+# 0/1; never exported.
+REPAIR_FULL_REPAIR_PLAN=0
 REPAIR_INSTALL_LATEST_HEADERS=false
 REPAIR_REMOVE_NEWEST=false
 REPAIR_CLEAN_ORPHANED_HEADERS=false
@@ -64037,6 +64043,7 @@ parse_repair_arguments()
 {
     REPAIR_STAGES=()
     REPAIR_POST_EFI=false
+    REPAIR_FULL_REPAIR_PLAN=0
     REPAIR_INSTALL_LATEST_HEADERS=false
     REPAIR_REMOVE_NEWEST=false
     REPAIR_CLEAN_ORPHANED_HEADERS=false
@@ -64079,6 +64086,7 @@ parse_repair_arguments()
         shift
         case "$argument" in
             --post-efi) REPAIR_POST_EFI=true ;;
+            --full-repair) REPAIR_FULL_REPAIR_PLAN=1 ;;
             --install-latest-headers) REPAIR_INSTALL_LATEST_HEADERS=true ;;
             --remove-newest) REPAIR_REMOVE_NEWEST=true ;;
             --clean-orphaned-headers) REPAIR_CLEAN_ORPHANED_HEADERS=true ;;
@@ -64160,11 +64168,23 @@ validate_repair_stages_against_backends()
     for stage in "$@"; do
         case "$stage" in
             dpkg-configure)
+                # Full-repair plan: a stage with no applicable backend is
+                # skipped by the stage loop, not failed here (the loop emits
+                # the honest unchanged verdict).  A directly requested stage
+                # (REPAIR_FULL_REPAIR_PLAN == 0) keeps this fail-closed gate.
+                if (( REPAIR_FULL_REPAIR_PLAN == 1 )) \
+                    && [[ -z "$(package_stage_backends dpkg-configure)" ]]; then
+                    continue
+                fi
                 if ! reason="$(dpkg_unavailable_reason)"; then
                     fail "$reason."
                 fi
                 ;;
             fix-broken|apt-update|apt-upgrade)
+                if (( REPAIR_FULL_REPAIR_PLAN == 1 )) \
+                    && [[ -z "$(package_stage_backends "$stage")" ]]; then
+                    continue
+                fi
                 if ! reason="$(package_stage_unavailable_reason "$stage")"; then
                     fail "$reason."
                 fi
@@ -77063,6 +77083,32 @@ repair_kernel_install_repo_latest()
     repair_reboot_required_emit kernels "the repository-latest kernel $repo_latest_installed"
 }
 
+# Full-repair plan only: a package stage whose package_stage_backends is empty
+# (the stage is not applicable to any detected package-manager backend — e.g.
+# dpkg-configure on an rpm-only host) is not run by the full-repair loop.  Emit
+# the honest unchanged verdict and return 0 so the caller's loop continues to
+# the next stage; return 1 for any other stage (or an applicable one) so the
+# caller keeps the normal dispatch.  The individual tool dispatch never calls
+# this, so a directly requested inapplicable stage keeps its honest fail in
+# run_package_stage.
+full_repair_skip_inapplicable_package_stage()
+{
+    local stage="$1" tool_key
+    case "$stage" in
+        dpkg-configure|fix-broken|apt-update|apt-upgrade) ;;
+        *) return 1 ;;
+    esac
+    [[ -n "$(package_stage_backends "$stage")" ]] && return 1
+    case "$stage" in
+        dpkg-configure) tool_key=dpkg ;;
+        fix-broken) tool_key=fixbroken ;;
+        apt-update) tool_key=aptupdate ;;
+        apt-upgrade) tool_key=upgrade ;;
+    esac
+    repair_change_status "$tool_key" "unchanged|$(reason package-stage-not-applicable "$stage")"
+    return 0
+}
+
 # Run one modifying package stage across every detected package-manager
 # backend, in native-first deterministic order.  Each backend performs its own
 # mandatory preflight, simulation and guards; a backend failure aborts the
@@ -77283,6 +77329,13 @@ run_host_repair()
     for stage in "${REPAIR_STAGES[@]}"; do
         mutating_cancel_checkpoint
         CURRENT_STAGE="$stage"
+        # Full-repair plan: a package stage with no applicable backend is
+        # skipped (the honest unchanged verdict) and the plan continues.  The
+        # individual tool dispatch never sets --full-repair and keeps the fail.
+        if (( REPAIR_FULL_REPAIR_PLAN == 1 )) \
+            && full_repair_skip_inapplicable_package_stage "$stage"; then
+            continue
+        fi
         case "$stage" in
             dpkg-configure) run_package_stage dpkg-configure dpkg ;;
             fix-broken) run_package_stage fix-broken fixbroken ;;
@@ -79889,6 +79942,13 @@ run_repair()
     for stage in "${REPAIR_STAGES[@]}"; do
         mutating_cancel_checkpoint
         CURRENT_STAGE="$stage"
+        # Full-repair plan: a package stage with no applicable backend is
+        # skipped (the honest unchanged verdict) and the plan continues.  The
+        # individual tool dispatch never sets --full-repair and keeps the fail.
+        if (( REPAIR_FULL_REPAIR_PLAN == 1 )) \
+            && full_repair_skip_inapplicable_package_stage "$stage"; then
+            continue
+        fi
         case "$stage" in
             display-walkthrough|kernels|gpu|input-devices|network|accounts)
                 # These stages render their evidence/action menu from the

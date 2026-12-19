@@ -11550,7 +11550,10 @@ bool LegacyMainWindow::startRemainingRepairStages()
     QStringList args;
     args << (m_repairPlanHost ? QString::fromLatin1("host-repair")
                               : QString::fromLatin1("repair"))
-         << m_repairPlanDisk << m_repairPlanRoot;
+         << m_repairPlanDisk << m_repairPlanRoot
+         // Full-repair plan: a package stage with no applicable backend is
+         // skipped (the honest unchanged verdict) instead of failing the plan.
+         << QString::fromLatin1("--full-repair");
     args += m_repairPlanRemainingStages;
     // Serialize the boot-stack component baselines (modern runFullRepair
     // parity); the helper re-verifies the per-stage preflights regardless.
@@ -14402,6 +14405,7 @@ const LegacyReasonSpec legacyReasonSpecs[] = {
     { "accounts-source-vanished", QT_TRANSLATE_NOOP("LegacyMainWindow", "the chosen backup source (%1) no longer contains the missing home") },
     { "routes-to-home-rollback", QT_TRANSLATE_NOOP("LegacyMainWindow", "the missing home routes to the home snapshot rollback; this walk-through made no changes") },
     { "user-declined", QT_TRANSLATE_NOOP("LegacyMainWindow", "the confirmation was declined or timed out; nothing was changed") },
+    { "package-stage-not-applicable", QT_TRANSLATE_NOOP("LegacyMainWindow", "the %1 stage does not apply to any detected package-manager backend") },
     { "session-storage-insufficient", QT_TRANSLATE_NOOP("LegacyMainWindow", "Not enough temporary session storage for this operation: %1 MiB required, %2 MiB available.") }
 };
 const int legacyReasonSpecCount = sizeof(legacyReasonSpecs) / sizeof(legacyReasonSpecs[0]);

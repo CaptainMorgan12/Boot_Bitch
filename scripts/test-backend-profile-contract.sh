@@ -4432,6 +4432,74 @@ rpm_stage_backends="$(
 [[ "$(TARGET_ROOT="$rpm_root" TARGET_OS_ID=fedora TARGET_DISTRO_FAMILY=fedora rpm_dnf_tool)" == 'dnf5' ]] \
     || { echo 'FAIL: dnf5 was not selected as the guarded command' >&2; exit 1; }
 
+# The full-repair stage iteration skips a package stage with no applicable
+# backend (dpkg-configure on an rpm-only host) with an honest unchanged
+# verdict, while the individual tool dispatch keeps its fail and the rpm
+# fix-broken stage still runs.
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    rpm_database_has_packages() { return 0; }
+    SESSION_LOG="$rpm_root/fullrepair-skip.log"
+    SESSION_DIR="$rpm_root/fullrepair-skip-session"
+    mkdir -p "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    TARGET_ROOT="$rpm_root" TARGET_OS_ID=fedora TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=fedora profile_target_backends
+
+    # dpkg-configure maps to apt/dpkg only: no applicable backend on rpm.
+    [[ -z "$(package_stage_backends dpkg-configure)" ]] \
+        || { echo 'FAIL: dpkg-configure must have no backend on an rpm-only target' >&2; exit 1; }
+
+    # The full-repair skip emits the honest unchanged verdict and returns 0.
+    REPAIR_FULL_REPAIR_PLAN=1
+    skip_out="$(full_repair_skip_inapplicable_package_stage dpkg-configure)"
+    grep -Fqx 'Repair change status dpkg: unchanged|reason:package-stage-not-applicable|param:dpkg-configure' <<<"$skip_out" \
+        || { echo 'FAIL: dpkg-configure skip status is wrong' >&2; printf '%s\n' "$skip_out" >&2; exit 1; }
+
+    # fix-broken IS applicable to rpm, so it must not be skipped.
+    if full_repair_skip_inapplicable_package_stage fix-broken; then
+        echo 'FAIL: fix-broken must not be skipped on rpm' >&2
+        exit 1
+    fi
+) \
+    || { echo 'FAIL: full-repair skip fixture failed' >&2; exit 1; }
+
+# The individual tool dispatch (no --full-repair) still fails closed.
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    rpm_database_has_packages() { return 0; }
+    TARGET_ROOT="$rpm_root" TARGET_OS_ID=fedora TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=fedora profile_target_backends
+    REPAIR_FULL_REPAIR_PLAN=0
+    run_package_stage dpkg-configure dpkg
+) > "$rpm_root/fullrepair-individual.out" 2>&1 \
+    && { echo 'FAIL: individual dpkg-configure on rpm did not fail' >&2; exit 1; }
+grep -Fq "No guarded package-manager backend is available for stage 'dpkg-configure'" "$rpm_root/fullrepair-individual.out" \
+    || { echo 'FAIL: individual dpkg-configure failure message missing' >&2; cat "$rpm_root/fullrepair-individual.out" >&2; exit 1; }
+
+# The full-repair preflight skips the inapplicable dpkg-configure in plan mode
+# and still validates the applicable fix-broken stage.
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    rpm_database_has_packages() { return 0; }
+    TARGET_ROOT="$rpm_root" TARGET_OS_ID=fedora TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=fedora
+    REPAIR_FULL_REPAIR_PLAN=1
+    validate_repair_stages_against_backends dpkg-configure fix-broken
+) > /dev/null 2>&1 \
+    || { echo 'FAIL: full-repair validation did not skip inapplicable dpkg-configure on rpm' >&2; exit 1; }
+
+# Without the plan mode the same stage still fails closed.
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    rpm_database_has_packages() { return 0; }
+    TARGET_ROOT="$rpm_root" TARGET_OS_ID=fedora TARGET_OS_LIKE="" TARGET_DISTRO_FAMILY=fedora
+    REPAIR_FULL_REPAIR_PLAN=0
+    validate_repair_stages_against_backends dpkg-configure
+) > /dev/null 2>&1 \
+    && { echo 'FAIL: individual dpkg-configure validation did not fail on rpm' >&2; exit 1; }
+
 # A held rpm/dnf5 WRITE lock is evidence for read-only diagnostics, never a
 # refusal; the modifying preflight owns the fail-closed lock gate.
 rpm_locked_evidence="$(
