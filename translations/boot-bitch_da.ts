@@ -8452,7 +8452,7 @@ Gennemgå logs for resultatet.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="31130"/>
         <source>initramfs-tools</source>
-        <translation>initramfs-værktøjer</translation>
+        <translation>initramfs-tools</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="31134"/>

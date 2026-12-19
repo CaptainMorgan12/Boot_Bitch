@@ -873,7 +873,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
         <source>read-only Num Lock early boot state inspection</source>
-        <translation>Num Lock Early Boot Государственная инспекция</translation>
+        <translation>Num Lock Early Boot проверка состояния</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3549"/>
@@ -6237,7 +6237,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4888"/>
         <source>Num Lock early boot declined; nothing was changed.</source>
-        <translation>Ранний сапог Num Lock отказался, ничего не изменилось.</translation>
+        <translation>Ранняя загрузка Num Lock отказалась, ничего не изменилось.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4889"/>
@@ -6683,7 +6683,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4986"/>
         <source>Rebuild DKMS modules for kernel %1</source>
-        <translation>Восстановление модулей DKMS для ядра %1</translation>
+        <translation>Пересборка модулей DKMS для ядра %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4987"/>
@@ -18549,7 +18549,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="42192"/>
         <source>Enable Num Lock</source>
-        <translation>Скачать Num Lock</translation>
+        <translation>Включить Num Lock</translation>
     </message>
     <message>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the exact change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
@@ -18618,7 +18618,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="44050"/>
         <source>Enable Num Lock early boot</source>
-        <translation>Скачать Num Lock Early Boot</translation>
+        <translation>Включить Num Lock Early Boot</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="44054"/>

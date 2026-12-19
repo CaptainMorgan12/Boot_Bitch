@@ -2015,7 +2015,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3619"/>
         <source>The target carries half-configured package(s) %1: the DKMS module %2&apos;s build was blocked by an inconsistent kernel state for kernel %3 (the build log references a missing half-configured kernel build tree — a state artifact, not a module failure). Removing the offending kernel through the kernel repair unblocks the build; run the Fix Broken Packages repair again afterwards.</source>
-        <translation>Das Zielsystem enthält halb konfigurierte Paket(e) %1: der Build des DKMS-Moduls %2 wurde durch einen inkonsistenten Kernel-Zustand für Kernel %3 blockiert (das Build-Protokoll verweist auf einen fehlenden halb konfigurierten Kernel-Build-Baum — ein Zustandsartefakt, kein Modulfehler). Das Entfernen des betroffenen Kernels über die Kernel-Reparatur gibt den Build frei; führen Sie danach die Reparatur „Defekte Paketabhängigkeiten reparieren&quot; erneut aus.</translation>
+        <translation>Das Zielsystem enthält halb konfigurierte Paket(e) %1: der Build des DKMS-Moduls %2 wurde durch einen inkonsistenten Kernel-Zustand für Kernel %3 blockiert (das Build-Protokoll verweist auf einen fehlenden halb konfigurierten Kernel-Buildbaum — ein Zustandsartefakt, kein Modulfehler). Das Entfernen des betroffenen Kernels über die Kernel-Reparatur gibt den Build frei; führen Sie danach die Reparatur „Defekte Paketabhängigkeiten reparieren&quot; erneut aus.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3625"/>
@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4108"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods Preflight: Header/Baubaum für %1 vorhanden</translation>
+        <translation>akmods Preflight: Header/Buildbaum für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4109"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms Preflight: Header/Baubaum für %1 vorhanden</translation>
+        <translation>akms Preflight: Header/Buildbaum für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
@@ -3353,7 +3353,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4215"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS-Preflight-Korrektur: Baubaum jetzt für %1 vorhanden</translation>
+        <translation>DKMS-Preflight-Korrektur: Buildbaum jetzt für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4216"/>
@@ -3400,7 +3400,7 @@
         <location filename="../src/MainWindow.cpp" line="4225"/>
         <location filename="../src/MainWindow.cpp" line="4226"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS Preflight: Header/Baubaum für %1 vorhanden</translation>
+        <translation>DKMS Preflight: Header/Buildbaum für %1 vorhanden</translation>
     </message>
     <message>
         <source>WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.</source>
@@ -9869,7 +9869,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="31071"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
-        <translation>Fehlender Kernel Build Tree: Installieren Sie das passende %1-Paket für diesen Kernel.</translation>
+        <translation>Fehlender Kernel-Buildbaum: Installieren Sie das passende %1-Paket für diesen Kernel.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="31081"/>

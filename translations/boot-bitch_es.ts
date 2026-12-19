@@ -2822,7 +2822,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4108"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods preflight: cabeceras / árbol de madera presente para %1</translation>
+        <translation>akmods preflight: cabeceras / árbol de construcción presente para %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4109"/>
@@ -2837,7 +2837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4111"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms preflight: cabeceras / árbol de madera presente para %1</translation>
+        <translation>akms preflight: cabeceras / árbol de construcción presente para %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
@@ -3353,7 +3353,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4215"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>Corrección previa del DKMS: construir árbol ahora presente para %1</translation>
+        <translation>Corrección previa del DKMS: árbol de construcción ahora presente para %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4216"/>
@@ -3400,7 +3400,7 @@
         <location filename="../src/MainWindow.cpp" line="4225"/>
         <location filename="../src/MainWindow.cpp" line="4226"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS preflight: cabeceras / árbol de madera presente para %1</translation>
+        <translation>DKMS preflight: cabeceras / árbol de construcción presente para %1</translation>
     </message>
     <message>
         <source>WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.</source>

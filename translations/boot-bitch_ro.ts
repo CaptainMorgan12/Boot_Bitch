@@ -9937,7 +9937,7 @@ Pachet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39376"/>
         <source>No superseded (older) kernels are installed.</source>
-        <translation>Nu sunt instalate boabe (mai vechi) înlocuite.</translation>
+        <translation>Nu sunt instalate nuclee (mai vechi) înlocuite.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39378"/>

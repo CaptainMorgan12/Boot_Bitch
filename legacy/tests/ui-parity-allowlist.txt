@@ -2268,8 +2268,6 @@ Delete Btrfs snapshots
 Delete running-host Btrfs snapshots
 Delete the selected Snapper snapshots after the confirmation prompt.
 Deleted: %1 · Already gone: %2 · Failed: %3
-Deleting %1 Btrfs snapshot(s) for the repair target: %2.
-Deleting %1 running-host Btrfs snapshot(s): %2.
 Deleting running-host snapshots
 Deleting snapshots
 Failed: %1

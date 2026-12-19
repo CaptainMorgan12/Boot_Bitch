@@ -17547,7 +17547,7 @@ Podržení řetězce upgradu jádra připne řetězec metabalíčků, aby pří�
     <message>
         <location filename="../src/MainWindow.cpp" line="42109"/>
         <source>Rebuild Initramfs</source>
-        <translation>Přestavět Inlitramfs</translation>
+        <translation>Přestavět Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="42136"/>

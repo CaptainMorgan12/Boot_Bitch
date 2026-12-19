@@ -1916,7 +1916,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3908"/>
         <source>The Num Lock early boot change was declined; nothing was changed.</source>
-        <translation>Wczesna zmiana buta Num Lock została odrzucona; nic się nie zmieniło.</translation>
+        <translation>Wczesna zmiana uruchamiania Num Lock została odrzucona; nic się nie zmieniło.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3909"/>
@@ -6237,7 +6237,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4888"/>
         <source>Num Lock early boot declined; nothing was changed.</source>
-        <translation>Num Lock wczesny but odmówił, nic się nie zmieniło.</translation>
+        <translation>Num Lock wczesne uruchamianie odmówiło, nic się nie zmieniło.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4889"/>

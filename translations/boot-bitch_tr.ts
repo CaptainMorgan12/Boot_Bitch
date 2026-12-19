@@ -238,7 +238,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="712"/>
         <source>Enables Num Lock at the earliest boot point (the initramfs) and reports the per-stage state</source>
-        <translation>Enables Num Lock at the early boot point ( initramfs) and reports the per- stage state</translation>
+        <translation>Num Lock&apos;u en erken boot noktasında (initramfs) etkinleştirir ve aşama aşama durumu rapor eder</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="713"/>
@@ -868,7 +868,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
         <source>Review the per-stage Num Lock state and mechanisms read-only.</source>
-        <translation>per- stage Num Lock state ve mekanizmaları sadece okuyun.</translation>
+        <translation>Aşama aşama Num Lock durumunu ve mekanizmaları sadece okuyun.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
@@ -18618,7 +18618,7 @@ Hiçbir şey değişmedi ve durgun yeniden hatırlatma ve bayrağı temizlendi. 
     <message>
         <location filename="../src/MainWindow.cpp" line="44050"/>
         <source>Enable Num Lock early boot</source>
-        <translation>Enable Num Lock erken boot</translation>
+        <translation>Num Lock erken boot&apos;u Etkinleştir</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="44054"/>

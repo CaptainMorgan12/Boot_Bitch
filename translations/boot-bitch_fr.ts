@@ -6352,7 +6352,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4913"/>
         <source>TUXEDO UKI embedded kernel: %1</source>
-        <translation>Cerne intégré TUXEDO UKI : %1</translation>
+        <translation>Noyau intégré TUXEDO UKI : %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4914"/>
@@ -10044,7 +10044,7 @@ Paquet: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39378"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Cerne(s) annulé(s) disponible(s) pour suppression: %1.</translation>
+        <translation>Noyau(x) remplacé(s) disponible(s) pour suppression: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39391"/>

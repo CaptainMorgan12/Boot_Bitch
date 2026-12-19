@@ -10004,7 +10004,7 @@ Pakket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39378"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Overgewaardeerde kernel(s) beschikbaar voor verwijdering: %1.</translation>
+        <translation>Vervangen kernel(s) beschikbaar voor verwijdering: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39391"/>

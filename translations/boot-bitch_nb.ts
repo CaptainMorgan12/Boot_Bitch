@@ -16965,7 +16965,7 @@ Hjelpeutgangen bærer HOME ROLLBACK CANCEL RECOVERY og alle Kritiske linjer ordr
     <message>
         <location filename="../src/MainWindow.cpp" line="39378"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Utstyrt kernel(er) tilgjengelig for fjerning: %1.</translation>
+        <translation>Erstattet kernel(er) tilgjengelig for fjerning: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39391"/>
