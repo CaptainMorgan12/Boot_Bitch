@@ -3723,6 +3723,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "kernel-hold-no-targets", QT_TRANSLATE_NOOP("MainWindow", "No kernel packages resolve for the requested hold/release target (%1); nothing was changed.") },
     { "kernel-hold-unsupported", QT_TRANSLATE_NOOP("MainWindow", "The hold/release is not supported on this scope: %1. Nothing was changed.") },
     { "kernel-incomplete-no-initramfs", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 is installed but incomplete: the matching initramfs is missing. Run the Initramfs repair to generate it.") },
+    { "kernel-install-held-blocked", QT_TRANSLATE_NOOP("MainWindow", "The held kernel packages %1 block installing this kernel — release the hold first.") },
     // The foreign mainline source's honest refusals (the dormant isolated ride).
     { "kernel-mainline-manual-only", QT_TRANSLATE_NOOP("MainWindow", "Loading mainline kernels is not offered: mainline builds are external downloads this tool never fetches automatically (the install arm stays dormant). Nothing was changed.") },
     { "kernel-mainline-no-probe", QT_TRANSLATE_NOOP("MainWindow", "No kernel family name resolves for the isolated mainline proof (%1); nothing was changed.") },
@@ -4610,6 +4611,7 @@ const MsgSpec kMsgSpecs[] = {
     { "kernel-hold-write-failed", QT_TRANSLATE_NOOP("MainWindow", "The kernel %1 write failed; nothing was changed.") },
     { "kernel-headers-install", QT_TRANSLATE_NOOP("MainWindow", "Installing the missing headers for the newest kernel: %1") },
     { "kernel-install-additional", QT_TRANSLATE_NOOP("MainWindow", "Installing the additional kernel family %1") },
+    { "kernel-install-held-blocked", QT_TRANSLATE_NOOP("MainWindow", "The held kernel packages %1 block installing this kernel — release the hold first.") },
     { "kernel-install-repo-latest", QT_TRANSLATE_NOOP("MainWindow", "Installing the repository-latest kernel image: %1") },
     { "kernel-orphaned-plan", QT_TRANSLATE_NOOP("MainWindow", "Orphaned kernel cleanup plan: removing the leftover on-disk components of kernel %1.") },
     { "kernel-partial-removal-plan", QT_TRANSLATE_NOOP("MainWindow", "Incomplete kernel removal plan: removing %2 versioned package(s) of kernel %1: %3") },

@@ -5153,6 +5153,55 @@ if grep -Fq 'dracut -f' <<<"$dracut_preflight_body"; then
     echo 'FAIL: dracut preflight still performs a build (the double build is not eliminated)' >&2
     exit 1
 fi
+# The mount-release invariant (the "Device or resource busy" finding): the
+# trial-build tmpfs lives at a FIXED path, so a leftover mount from a previous
+# interrupted run must be detached BEFORE the rm -rf (detach first, remove
+# second), and an unmountable leftover fails closed (named, never a silent
+# continue).
+grep -Fq 'mount_release_path_peel "$TARGET_ROOT$build_dir"' <<<"$dracut_apply_body" \
+    || { echo 'FAIL: dracut apply lost the leftover-mount release before the rm -rf' >&2; exit 1; }
+grep -Fq 'mountpoint -q "$TARGET_ROOT$build_dir"' <<<"$dracut_apply_body" \
+    || { echo 'FAIL: dracut apply no longer guards the leftover mount before the rm -rf' >&2; exit 1; }
+grep -Fq 'A leftover mount at $build_dir could not be released' <<<"$dracut_apply_body" \
+    || { echo 'FAIL: dracut apply no longer fails closed on an unmountable leftover' >&2; exit 1; }
+
+# The rpm reinstall offer derivation (the input/network finding): the reinstall
+# offer gate routes rpm through the INSTALLED check (dnf5 reinstall re-resolves
+# an obsolete NEVRA to its name), never the repo-availability probe, while the
+# apt/dpkg leg keeps the availability check (byte-identical).  Drives the REAL
+# input_reinstall_offered with the derivation + availability stubbed.
+(
+    TARGET_ROOT="$fake_root"
+    RUNNING_HOST_MODE=1
+    SESSION_DIR="$fake_root/session"
+    SESSION_LOG="$fake_root/session.log"
+    mkdir -p "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    ROUTE_LOG="$fake_root/reinstall-route.log"
+    : > "$ROUTE_LOG"
+    module_build_system() { printf 'none\n'; }
+    input_reinstall_package() { printf 'kernel-modules-core-6.19.10-200.fc44.x86_64\n'; }
+
+    # rpm: the installed check is the gate (never the repo-availability probe).
+    TARGET_PACKAGE_MANAGER=rpm
+    target_package_available() { printf 'available\n' >> "$ROUTE_LOG"; return 1; }
+    target_rpm_nevra_installed() { printf 'installed\n' >> "$ROUTE_LOG"; return 0; }
+    input_reinstall_offered \
+        || { echo 'FAIL: the rpm reinstall must be offered for the installed modules package' >&2; exit 1; }
+    grep -Fqx 'installed' "$ROUTE_LOG" \
+        || { echo "FAIL: rpm must route through the installed check, got: $(cat "$ROUTE_LOG")" >&2; exit 1; }
+    grep -Fqx 'available' "$ROUTE_LOG" \
+        && { echo "FAIL: rpm must NOT route through the repo-availability check, got: $(cat "$ROUTE_LOG")" >&2; exit 1; }
+
+    # apt/dpkg: the availability check stays the gate (byte-identical).
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    target_package_available() { printf 'available\n' >> "$ROUTE_LOG"; return 0; }
+    : > "$ROUTE_LOG"
+    input_reinstall_offered \
+        || { echo 'FAIL: the apt reinstall must be offered via availability' >&2; exit 1; }
+    grep -Fqx 'available' "$ROUTE_LOG" \
+        || { echo "FAIL: apt must route through the repo-availability check, got: $(cat "$ROUTE_LOG")" >&2; exit 1; }
+) || exit 1
 
 # ---------------------------------------------------------------------------
 # Fedora GRUB2 config regeneration: --no-grubenv-update is mandatory, the

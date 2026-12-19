@@ -2989,6 +2989,115 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
         || fail "the UKI-primary install-prior keeps the -uki install reason, got: $(cat "$STATUS_LOG")"
 )
 
+# ---- C1e: the rpm hold-collision refusal (the dnf5 name-lock finding) ------
+# On rpm a held kernel subpackage name-locks its NAME (dnf5 versionlock /
+# excludepkgs), so installing a DIFFERENT kernel's same-named subpackage is
+# excluded.  The install-prior remedy refuses BEFORE the CONFIRM with the honest
+# release-first reason naming the held packages; apt/dpkg holds are per-version,
+# so the apt leg never fires the refusal.  Drives the REAL
+# dkms_incompat_remedy_install_prior_kernel with the hold state + candidate
+# stubbed (the recording-fake pattern).
+(
+    TARGET_ROOT="$fake_root"
+    RUNNING_HOST_MODE=1
+    SESSION_DIR="$sandbox/session"
+    SESSION_LOG="$sandbox/session.log"
+    mkdir -p "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    CONFIRM_LOG="$sandbox/hold-collision-confirm.log"
+    STATUS_LOG="$sandbox/hold-collision-status.log"
+    : > "$CONFIRM_LOG"; : > "$STATUS_LOG"
+    dkms_incompat_remedy_confirm() { printf '%s\n' "$1" >> "$CONFIRM_LOG"; return 0; }
+    dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
+    dkms_incompat_bound_for_kernel() { printf '7.2\n'; }
+    dkms_incompat_prior_kernel_candidate() { printf '6.19.10-200.fc44.x86_64\n'; }
+    apt_install_prior_protected_refusal() { return 1; }
+    safe_apt_install_packages() { :; return 0; }
+    repair_change_status() { printf '%s|%s\n' "$1" "$2" >> "$STATUS_LOG"; }
+    repair_reboot_required_emit() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+
+    # rpm: a held versioned subpackage name-locks its NAME — refuse + name it.
+    TARGET_PACKAGE_MANAGER=rpm
+    kernel_hold_state_probe() {
+        KERNEL_HELD=("kernel-core=6.19.10-200.fc44" "kernel-devel=6.19.10-200.fc44")
+        KERNEL_HOLD_BACKEND=dnf5-versionlock
+        return 0
+    }
+    dkms_incompat_remedy_install_prior_kernel 6.20.1-200.fc44.x86_64 kernels:install-prior
+    grep -q 'kernels:install-prior|unchanged|reason:kernel-install-held-blocked|param:kernel-core kernel-devel' "$STATUS_LOG" \
+        || fail "the rpm hold-collision must refuse naming the held packages, got: $(cat "$STATUS_LOG")"
+    if [[ -s "$CONFIRM_LOG" ]]; then
+        fail "the hold-collision refusal must fire BEFORE the CONFIRM, got: $(cat "$CONFIRM_LOG")"
+    fi
+
+    # apt/dpkg: per-version holds never fire the refusal — the CONFIRM proceeds.
+    : > "$CONFIRM_LOG"; : > "$STATUS_LOG"
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    kernel_hold_state_probe() {
+        KERNEL_HELD=("linux-image-6.19.10-tuxedo-amd64")
+        KERNEL_HOLD_BACKEND=apt-mark
+        return 0
+    }
+    dkms_incompat_remedy_install_prior_kernel 6.20.1-tuxedo-amd64 kernels:install-prior
+    grep -q 'reason:kernel-install-held-blocked' "$STATUS_LOG" \
+        && fail "apt must NOT emit the hold-collision refusal, got: $(cat "$STATUS_LOG")"
+    grep -q 'Install the prior repository kernel' "$CONFIRM_LOG" \
+        || fail "apt must proceed to the CONFIRM, got: $(cat "$CONFIRM_LOG")"
+)
+
+# ---- C1f: the rpm kernel install preserves the boot default (item 4) -------
+# dnf's kernel scriptlet flips the grubenv saved_entry; the guarded rpm KERNEL
+# install wrapper must restore the pre-install grubenv byte-identically, and
+# skip the restore on a proven no-op and on an unchanged saved_entry (the
+# standard-kernel model: install = install only, never the standard).  The
+# recording-fake pattern with the grubenv probe + restore stubbed.
+(
+    TARGET_ROOT="$fake_root"
+    RUNNING_HOST_MODE=1
+    SESSION_DIR="$sandbox/session"
+    SESSION_LOG="$sandbox/session.log"
+    mkdir -p "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    mkdir -p "$fake_root/boot/grub2"
+    printf '# GRUB Environment Block' > "$fake_root/boot/grub2/grubenv"
+    truncate -s 1024 "$fake_root/boot/grub2/grubenv"
+    RESTORE_LOG="$sandbox/rpm-kernel-grubenv-restore.log"
+    : > "$RESTORE_LOG"
+    grub_env_path() { printf '/boot/grub2/grubenv\n'; }
+    saved_state="old-id"
+    fedora_default_grubenv_saved_entry() { printf '%s\n' "$saved_state"; }
+    repair_file_fingerprint() { printf 'sha-test\n'; }
+    fedora_default_restore_grubenv() { printf 'restore\n' >> "$RESTORE_LOG"; return 0; }
+
+    # a real apply that flips saved_entry restores it
+    guarded_rpm_install_packages() { saved_state="new-id"; return 0; }
+    guarded_rpm_kernel_install_packages kernel-6.19.10 kernel-devel-6.19.10
+    grep -q 'restore' "$RESTORE_LOG" \
+        || fail "the rpm kernel install must restore the grubenv when saved_entry changed"
+
+    # a proven no-op skips the restore
+    : > "$RESTORE_LOG"
+    saved_state="old-id"
+    guarded_rpm_install_packages() { saved_state="new-id"; return 1; }
+    if guarded_rpm_kernel_install_packages kernel-6.19.10 kernel-devel-6.19.10; then
+        fail "a no-op rpm kernel install must return 1"
+    fi
+    if [[ -s "$RESTORE_LOG" ]]; then
+        fail "a no-op rpm kernel install must NOT restore the grubenv"
+    fi
+
+    # an unchanged saved_entry skips the restore
+    : > "$RESTORE_LOG"
+    saved_state="old-id"
+    guarded_rpm_install_packages() { saved_state="old-id"; return 0; }
+    guarded_rpm_kernel_install_packages kernel-6.19.10 kernel-devel-6.19.10
+    if [[ -s "$RESTORE_LOG" ]]; then
+        fail "an unchanged saved_entry must NOT restore the grubenv"
+    fi
+)
+
 # ---- C1b: the re-point's honest mismatch branch (never a silent wrong embed) --
 # The vendor hook leaves the UKI embedding the RUNNING kernel; the read-back
 # must name the embedded-vs-requested mismatch, fall back to the direct build

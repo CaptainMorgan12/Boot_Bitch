@@ -16059,6 +16059,25 @@ target_package_available()
     esac
 }
 
+# True when a package is a REINSTALL target on the current backend (the
+# input/network reinstall offer gate).  The reinstall offer uses this instead
+# of target_package_available because the two semantics differ on rpm: on
+# apt/dpkg the reinstall re-fetches from the package lists (availability is the
+# correct gate); on rpm a reinstall targets the INSTALLED version (dnf5
+# reinstall re-resolves an obsolete NEVRA to its bare name — the round-149
+# shape), so a superseded kernel-modules-core-<v> the module tree owns is
+# reinstallable even when the repositories no longer carry that exact version.
+# pacman/apk fail closed (no reinstall proof).  $1 = the package name/NEVRA.
+package_reinstallable()
+{
+    local pkg="$1"
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg) target_package_available "$pkg" ;;
+        rpm) target_rpm_nevra_installed "$pkg" ;;
+        *) return 1 ;;
+    esac
+}
+
 # The msg:<key> label the guarded install backends print for their apply step.
 # Target installs (and the kernel/GPU target install paths) label the repair
 # target; native host installs label the running host.
@@ -16107,6 +16126,47 @@ guarded_rpm_install_packages()
     # report unchanged instead of spuriously invalidating the cached diagnostics.
     if [[ "$no_changes" == true && "$fingerprint_before" == "$fingerprint_after" ]]; then
         return 1
+    fi
+    return 0
+}
+
+# Guarded rpm/dnf install of a KERNEL package set that preserves the scope's
+# boot default across the transaction.  dnf's kernel scriptlets run
+# kernel-install, whose 95-set-boot-entry.install hook writes
+# saved_entry=<new-kernel BLS id> when GRUB_UPDATE_DEFAULT_KERNEL=true — so a
+# bare `dnf install kernel-<v>` flips the scope's standard (the user's Fedora
+# finding: the install-older made the installed kernel the boot default).  The
+# install must never do that (the standard-kernel model: the manual Make
+# Standard / Boot into it action is the ONLY switch).  Capture the saved_entry
+# before the install and, when the install changed it, restore the grubenv
+# byte-identically from the pre-install backup (the only grubenv writer in an
+# offline install is that hook, so the whole-file restore is exact).  Returns
+# the same 0/1 as guarded_rpm_install_packages (a simulation-proven no-op never
+# changes the boot default, so the preserve/restore runs only on a real apply).
+guarded_rpm_kernel_install_packages()
+{
+    local grubenv="" backup="" saved_before="" saved_after="" before_sha=""
+    grubenv="$(grub_env_path)"
+    if [[ -f "$TARGET_ROOT$grubenv" ]]; then
+        backup="$SESSION_DIR/rpm-kernel-install-grubenv-before"
+        cp -a -- "$TARGET_ROOT$grubenv" "$backup" 2>/dev/null || backup=""
+        saved_before="$(fedora_default_grubenv_saved_entry "$TARGET_ROOT$grubenv")"
+        before_sha="$(repair_file_fingerprint "$TARGET_ROOT$grubenv")"
+    fi
+    if ! guarded_rpm_install_packages "$@"; then
+        return 1
+    fi
+    if [[ -n "$backup" && -f "$TARGET_ROOT$grubenv" ]]; then
+        saved_after="$(fedora_default_grubenv_saved_entry "$TARGET_ROOT$grubenv")"
+        if [[ "$saved_after" != "$saved_before" ]]; then
+            # The install's kernel-install hook changed saved_entry: restore the
+            # pre-install grubenv byte-identically — the install is just an
+            # install, never the standard.
+            log "The kernel install changed the scope's boot default (saved_entry); restoring the pre-install grubenv."
+            if ! fedora_default_restore_grubenv "$backup" "$grubenv" "$before_sha"; then
+                fail "The kernel install changed the scope's boot default (saved_entry) and the pre-install grubenv restore could not be proven."
+            fi
+        fi
     fi
     return 0
 }
@@ -29222,7 +29282,7 @@ adaptive_dracut_initramfs_repair()
     # left on device` → `dracut[F]: Creation … failed`) and took the whole
     # initramfs stage — and every kernel-removal regen through the same
     # function — down with it. The trial build now gets its OWN tmpfs at the
-    # session-scoped build path, sized from the largest installed image (two
+    # dedicated build path, sized from the largest installed image (two
     # copies + a 64 MiB working margin, the /boot preflight formula) plus a
     # further 64 MiB build margin, so dracut's output always fits; tmpfs
     # pages are allocated on write only, so the cap costs nothing until the
@@ -29240,6 +29300,18 @@ adaptive_dracut_initramfs_repair()
     (( build_kb < 65536 )) && build_kb=65536
     build_kb=$(( build_kb + 65536 ))
     build_dir="/run/boot-bitch-initramfs"
+    # The trial-build tmpfs lives at this FIXED path, so a leftover mount from a
+    # previous interrupted run makes the `rm -rf` below hit a live mount (the
+    # "Device or resource busy" class, and the recursive delete would cross a
+    # foreign mount).  The mount-release invariant: detach any leftover mount at
+    # this path FIRST (plain non-lazy umount, peel until none), and only then
+    # remove the directory.  An unmountable leftover fails closed (named, never
+    # a silent continue) so the build never runs against a foreign mount.
+    if mountpoint -q "$TARGET_ROOT$build_dir" 2>/dev/null; then
+        if ! mount_release_path_peel "$TARGET_ROOT$build_dir"; then
+            fail "A leftover mount at $build_dir could not be released; refusing the dracut rebuild."
+        fi
+    fi
     rm -rf -- "$TARGET_ROOT$build_dir"
     mkdir -p -- "$TARGET_ROOT$build_dir"
     if ! mount -t tmpfs -o mode=700,nosuid,nodev,size="${build_kb}k" tmpfs "$TARGET_ROOT$build_dir" 2>/dev/null; then
@@ -47497,7 +47569,7 @@ input_reinstall_offered()
     local pkg=""
     pkg="$(input_reinstall_package || true)"
     [[ -n "$pkg" ]] || return 1
-    if target_package_available "$pkg"; then
+    if package_reinstallable "$pkg"; then
         return 0
     fi
     return 1
@@ -47511,7 +47583,7 @@ network_reinstall_offered()
     local pkg=""
     pkg="$(network_reinstall_package || true)"
     [[ -n "$pkg" ]] || return 1
-    if target_package_available "$pkg"; then
+    if package_reinstallable "$pkg"; then
         return 0
     fi
     return 1
@@ -72105,6 +72177,14 @@ dkms_incompat_remedy_install_prior_kernel()
         pkg_set="${resolved#*$'\t'}"
         image_pkg="${pkg_set%%,*}"
     fi
+    # The rpm hold-collision refusal (the user's Fedora finding): a held kernel
+    # subpackage name-locks its NAME, so installing a DIFFERENT kernel's
+    # same-named subpackage is excluded by dnf5 versionlock — report the honest
+    # release-first reason and stop before the CONFIRM (never the raw dnf5
+    # transcript).  apt/dpkg holds are per-version, so this never fires there.
+    if ! kernel_install_hold_refusal "$status_key"; then
+        return 0
+    fi
     # F3 (the CONFIRM-free protected-set refusal): when apt's resolution of
     # the install would REMOVE a protected kernel package (the signed↔
     # unsigned swap — the -unsigned image variant of the same version is
@@ -72173,8 +72253,11 @@ dkms_incompat_remedy_install_prior_kernel()
         rpm)
             # The guarded simulation-first rpm install of the exact NEVRAs (the
             # kernel metapackage + its -devel build tree); a simulation-proven
-            # no-op reports the honest unchanged verdict.
-            if ! guarded_rpm_install_packages "kernel-$cand" "kernel-devel-$cand"; then
+            # no-op reports the honest unchanged verdict.  The kernel install
+            # preserves the scope's boot default (the guarded_rpm_kernel_*
+            # wrapper restores the grubenv saved_entry the kernel-install hook
+            # would flip).
+            if ! guarded_rpm_kernel_install_packages "kernel-$cand" "kernel-devel-$cand"; then
                 repair_change_status "$status_key" "unchanged|$(reason install-package-no-op)"
                 return 0
             fi
@@ -75072,6 +75155,53 @@ kernel_hold_entry_in_held_strict()
     return 1
 }
 
+# The held kernel package NAMES that name-lock the target kernel install on
+# rpm (the user's Fedora finding): dnf5 versionlock (and the excludepkgs
+# fallback) excludes EVERY other version of a locked NAME, so a held kernel
+# subpackage blocks installing a DIFFERENT kernel's same-named subpackage
+# ("matches only packages excluded by versionlock").  The install always
+# touches the `kernel` meta (which pulls the core/modules split) plus the
+# -devel build tree; the chain-only metas (kernel-devel-matched /
+# kernel-modules-extra-matched) are never part of that transaction, so a hold
+# on them does not block it.  apt/dpkg holds are per-version (apt-mark hold
+# never name-locks), so this is rpm-scoped.  Prints the colliding held names
+# (space-joined) or nothing.  Read-only.
+kernel_hold_install_collision_names()
+{
+    [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]] || return 0
+    local held name colliding=""
+    for held in "${KERNEL_HELD[@]:-}"; do
+        [[ -n "$held" ]] || continue
+        name="$(kernel_hold_entry_name "$held" 2>/dev/null || true)"
+        [[ -n "$name" ]] || continue
+        case "$name" in
+            kernel|kernel-core|kernel-modules|kernel-modules-core|kernel-modules-extra|kernel-devel)
+                [[ " $colliding " == *" $name "* ]] || colliding="${colliding:+$colliding }$name"
+                ;;
+        esac
+    done
+    printf '%s' "$colliding"
+}
+
+# Refuse a kernel install that a held kernel package name-locks on rpm, BEFORE
+# the install simulation (so the user never sees the raw dnf5 versionlock
+# transcript).  Re-probes the hold state (idempotent — the install-repo-latest
+# path prepares the inventory without it), and reports the honest reason naming
+# the held packages + the release-first direction.  $1 = the status key.
+# Returns 1 (already reported) when a collision refuses the install; 0 to
+# continue.  apt/dpkg/pacman/apk pass through (never name-locking holds).
+kernel_install_hold_refusal()
+{
+    local status_key="$1" colliding=""
+    [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]] || return 0
+    kernel_hold_state_probe || true
+    colliding="$(kernel_hold_install_collision_names)"
+    [[ -n "$colliding" ]] || return 0
+    msg_log kernel-install-held-blocked "$colliding"
+    repair_change_status "$status_key" "unchanged|$(reason kernel-install-held-blocked "$colliding")"
+    return 1
+}
+
 # Read the IgnorePkg list of the scope's /etc/pacman.conf [options] section
 # (space-joined, the first line only — pacman's own convention).  Read-only.
 pacman_conf_ignorepkg_read()
@@ -76421,6 +76551,13 @@ kernel_additional_install_pacman()
 kernel_additional_install_rpm()
 {
     local family="$1" pkgs="$2" image="${pkgs%%,*}" devel="${pkgs#*,}" version="$3" cand_inst=""
+    # The rpm hold-collision refusal (the user's Fedora finding): a held kernel
+    # subpackage name-locks its NAME, so installing a DIFFERENT kernel's
+    # same-named subpackage is excluded by dnf5 versionlock — refuse before the
+    # CONFIRM with the honest release-first reason.
+    if ! kernel_install_hold_refusal "kernels:install-additional"; then
+        return 0
+    fi
     # No next-boot default switch rides the install (the user's standard-kernel
     # model): the CONFIRM names the install alone.
     cand_inst="Install the additional kernel family $family — the exact packages $image and $devel (version $version)."
@@ -76431,7 +76568,7 @@ kernel_additional_install_rpm()
     fi
     msg_log kernel-install-additional "$image $devel"
     PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-additional"
-    if ! guarded_rpm_install_packages "$image" "$devel"; then
+    if ! guarded_rpm_kernel_install_packages "$image" "$devel"; then
         repair_change_status "kernels:install-additional" "unchanged|$(reason install-package-no-op)"
         return 0
     fi
@@ -78645,6 +78782,13 @@ repair_kernel_install_repo_latest()
     # the per-kernel akmods build tree (/usr/src/kernels/<kver>), so the
     # repository-latest kernel is bootable and buildable after the install.
     if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
+        # The rpm hold-collision refusal (the user's Fedora finding): a held
+        # kernel subpackage name-locks its NAME, so installing the repo-latest
+        # kernel's same-named subpackage is excluded by dnf5 versionlock —
+        # report the honest release-first reason and stop before the install.
+        if ! kernel_install_hold_refusal "kernels:install-repo-latest"; then
+            return 0
+        fi
         msg_log kernel-install-repo-latest "kernel-$KERNEL_REPO_LATEST kernel-devel-$KERNEL_REPO_LATEST"
         # F2 (D9, the round-195 §3.6 rule): the pre-apply change evidence —
         # a cancel mid-install of the repo-latest kernel still carries the
@@ -78652,7 +78796,7 @@ repair_kernel_install_repo_latest()
         # (guarded_rpm_install_packages publishes it before the real apply;
         # a simulation-proven no-op skips it, the round-195 rpm shape).
         PACKAGE_INSTALL_PRE_APPLY_KEY="kernels:install-repo-latest"
-        if ! guarded_rpm_install_packages "kernel-$KERNEL_REPO_LATEST" "kernel-devel-$KERNEL_REPO_LATEST"; then
+        if ! guarded_rpm_kernel_install_packages "kernel-$KERNEL_REPO_LATEST" "kernel-devel-$KERNEL_REPO_LATEST"; then
             # A proven no-op (already-installed packages) must report unchanged,
             # never changed: no package changed and no initramfs/bootloader
             # regen ran.

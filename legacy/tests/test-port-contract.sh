@@ -318,6 +318,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # guards ("${#versioned_held[@]}" / "${#KERNEL_METAPACKAGES_HELD[@]}") that
 # replaced the single pre-round "${#KERNEL_HELD[@]}" guard.  No other audited
 # count changed.
+# the Fedora batch (2026-12-19, the held-kernel install collision): array [@]
+# expansions 1409 -> 1410 — the held-kernel-packages blocking loop's
+# "${KERNEL_HELD[@]}" iteration (the kernel-install-held-blocked reason/msg).
+# No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -347,7 +351,7 @@ for rule in \
     'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1409' \
+    'array \[@\] expansions \(all forms\) +1410' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

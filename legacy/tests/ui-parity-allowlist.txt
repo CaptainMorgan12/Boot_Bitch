@@ -3875,6 +3875,9 @@ Kernel package %1 is held; its removal is refused. Release the hold in the Kerne
 Kernel removal refused: %1 is held (release the hold first).
 No kernel packages resolve for the requested hold/release target (%1); nothing was changed.
 The guarded %1 configuration edit failed; the original file was left in place.
+# Fedora batch: the kernel-install-held-blocked reason/msg key (the legacy GUI
+# shows the helper token verbatim; the modern GUI localizes).
+The held kernel packages %1 block installing this kernel — release the hold first.
 The hold/release is not supported on this scope: %1. Nothing was changed.
 The kernel %1 is not supported on this scope's hold backend (%2); nothing was changed.
 The kernel %1 is not supported on this scope: %2
