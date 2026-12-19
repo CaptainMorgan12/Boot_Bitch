@@ -37567,6 +37567,21 @@ kernel_default_boot_evidence()
             fi
         fi
     fi
+    # The single-kernel standard (the user's standard-kernel model, rule 3): a
+    # single installed kernel is automatically the standard — rendered as the
+    # explicit marker (never the running/last-booted fallback marker).
+    local single="" count=0
+    while IFS= read -r kv; do
+        [[ -n "$kv" ]] || continue
+        count=$((count + 1))
+        single="$kv"
+        (( count > 1 )) && break
+    done < <(installed_kernel_versions)
+    if (( count == 1 )); then
+        printf 'Standard kernel: %s.\n' "$single"
+        printf 'explicit %s source=single\n' "$single"
+        return 0
+    fi
     # The unselected state: the fallback is the running kernel on the running
     # host (the last successful boot by definition), else the scope's own most
     # recent proven successful boot from the boot-history pass (idempotent —
@@ -69689,10 +69704,20 @@ kernel_boot_menu_entry_id_for()
 {
     local cand="$1" id=""
     [[ -n "$cand" ]] || return 1
-    if grep -Eq '(^|[[:space:]])blscfg([[:space:]]|$)' "$TARGET_ROOT$(grub_config_path)" 2>/dev/null \
-        && [[ -d "$TARGET_ROOT/boot/loader/entries" ]]; then
+    # A target with BLS entries resolves its saved_entry to the kernel's BLS
+    # entry id (the machine-id-prefixed /boot/loader/entries name — the GRUB
+    # blscfg module matches saved_entry against those ids).  The BLS directory
+    # is the authoritative per-kernel selection, so it is preferred whenever it
+    # carries a matching entry — even when the grub.cfg's blscfg line does not
+    # match the literal pattern (a blscfg-only grub.cfg has NO per-kernel
+    # menuentries to resolve, so the menuentry fallback could never work
+    # there).  A target without a matching BLS entry falls back to the
+    # menuentry --id (or the title as the last resort).  Prints the id or
+    # nothing (fail closed).  Read-only; bounded.
+    if [[ -d "$TARGET_ROOT/boot/loader/entries" ]]; then
         id="$(fedora_bls_entry_id_for_kernel "$cand" 2>/dev/null || true)"
-    else
+    fi
+    if [[ -z "$id" ]]; then
         id="$(grub_menuentry_id_for_kernel "$cand" 2>/dev/null || true)"
     fi
     [[ -n "$id" ]] || return 1
@@ -70365,8 +70390,8 @@ apt_install_prior_protected_refusal()
 dkms_incompat_remedy_install_prior_kernel()
 {
     local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
-    local switch_avail="" switch_note="" switch_out="" general=0 resolved=""
-    local prior_joined="" prior_refused="" uki_primary=false embedded="" confirm_text=""
+    local general=0 resolved=""
+    local prior_joined="" prior_refused="" uki_primary=false embedded=""
     local -a prior_pkgs=()
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
     if [[ -n "$entry" ]]; then
@@ -70426,60 +70451,18 @@ dkms_incompat_remedy_install_prior_kernel()
             fi
         fi
     fi
-    # Round 72: probe the boot-default switch availability BEFORE the CONFIRM
-    # so the prompt names exactly what will happen (install + the next-boot
-    # default switch, or install + the honest note when the target's GRUB
-    # cannot take the switch).
-    switch_avail=0
-    if [[ "$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)" == available ]]; then
-        switch_avail=1
-    fi
-    # Round 38 (the backend-aware CONFIRM — the 2026-12-18 ruling): the
-    # grubenv saved_entry write governs only the GRUB fallback on a
-    # UKI-primary layout, so the switch-avail CONFIRM names the fallback-only
-    # action there instead of the prompt-level "the system boots the prior
-    # kernel on the next reboot" overstatement (the completion already
-    # carries the -uki both-facts reason; the sibling make-default verb's
-    # CONFIRM is the same pattern).
-    is_tuxedo_uki_layout && uki_primary=true
+    # The install is just an install (the user's standard-kernel model): no
+    # next-boot default switch rides it — the manual Make Standard (Boot into
+    # it) action is the ONLY thing that sets the standard.  The CONFIRM names
+    # the install alone.
     if (( general == 1 )); then
-        if (( switch_avail == 1 )); then
-            if [[ "$uki_primary" == true ]]; then
-                confirm_text="Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series — AND set it as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel."
-            else
-                confirm_text="Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot."
-            fi
-            if ! dkms_incompat_remedy_confirm "$confirm_text"; then
-                msg_log prior-kernel-install-declined "$kver"
-                repair_change_status "$status_key" "unchanged|$(reason user-declined)"
-                return 0
-            fi
-        else
-            switch_note="$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)"
-            switch_note="${switch_note#*reason:}"
-            switch_note="${switch_note%%|*}"
-            if ! dkms_incompat_remedy_confirm "Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series. Note: the next-boot default cannot be switched automatically ($(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)) — select the prior kernel from the boot menu on the next reboot."; then
-                msg_log prior-kernel-install-declined "$kver"
-                repair_change_status "$status_key" "unchanged|$(reason user-declined)"
-                return 0
-            fi
-        fi
-    elif (( switch_avail == 1 )); then
-        if [[ "$uki_primary" == true ]]; then
-            confirm_text="Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND set it as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel."
-        else
-            confirm_text="Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module's compatible version lands; the tool re-checks the repositories on the next diagnostic."
-        fi
-        if ! dkms_incompat_remedy_confirm "$confirm_text"; then
-            msg_log module-prior-kernel-declined "$mod_ver"
+        if ! dkms_incompat_remedy_confirm "Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series."; then
+            msg_log prior-kernel-install-declined "$kver"
             repair_change_status "$status_key" "unchanged|$(reason user-declined)"
             return 0
         fi
     else
-        switch_note="$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)"
-        switch_note="${switch_note#*reason:}"
-        switch_note="${switch_note%%|*}"
-        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}). Note: the next-boot default cannot be switched automatically ($(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)) — select the prior kernel from the boot menu on the next reboot."; then
+        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown})."; then
             msg_log module-prior-kernel-declined "$mod_ver"
             repair_change_status "$status_key" "unchanged|$(reason user-declined)"
             return 0
@@ -70531,53 +70514,29 @@ dkms_incompat_remedy_install_prior_kernel()
             return 0
             ;;
     esac
-    # Round 72: the next-boot default switch (the guarded grubenv saved_entry
-    # write); the honest note + the manual-boot guidance when unavailable.
-    switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$cand" 2>/dev/null || true)"
-    # The ensure's log lines precede the machine verdict in the captured
-    # output — match the verdict anywhere, never a line-prefix match.
-    if [[ "$switch_out" == *boot-default-switched* ]]; then
-        # The backend-aware completion (the 2026-12-18 ruling): the saved_entry
-        # write governs only the GRUB fallback on a UKI-primary layout — the
-        # completion names both facts there; on GRUB/BLS/extlinux the next-boot
-        # claim stays (the switch IS the boot path).  `already-correct` never
-        # reaches here (the ensure reports it as boot-default-switched|
-        # already-correct, handled as a no-op by the switch verb only; the
-        # install verb treats a fresh switch as changed).
-        is_tuxedo_uki_layout && uki_primary=true
+    # The install is just an install — no next-boot default switch rides it.
+    # The completion names the install and points at the manual Make Standard
+    # (Boot into it) action (backend-aware: on a UKI-primary layout the primary
+    # UKI still boots its embedded kernel).
+    is_tuxedo_uki_layout && uki_primary=true
+    if [[ "$uki_primary" == true ]]; then
+        embedded="$(tuxedo_uki_current_embedded_kernel 2>/dev/null || true)"
+    fi
+    if (( general == 1 )); then
         if [[ "$uki_primary" == true ]]; then
-            embedded="$(tuxedo_uki_current_embedded_kernel 2>/dev/null || true)"
-        fi
-        if (( general == 1 )); then
-            if [[ "$uki_primary" == true ]]; then
-                msg_log prior-kernel-general-boot-default-uki "$cand" "${embedded:-unknown}"
-                repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-default-uki "$cand" "${embedded:-unknown}")"
-            else
-                msg_log prior-kernel-general-boot-default "$cand"
-                repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-default "$cand")"
-            fi
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed-uki "$cand" "${embedded:-unknown}")"
         else
-            if [[ "$uki_primary" == true ]]; then
-                msg_log module-prior-kernel-boot-default-uki "$cand" "${embedded:-unknown}"
-                repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default-uki "$cand" "${embedded:-unknown}")"
-            else
-                msg_log module-prior-kernel-boot-default "$cand" "$mod_ver"
-                repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-default "$cand")"
-            fi
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed "$cand")"
         fi
     else
-        switch_note="${switch_out#*reason:}"
-        switch_note="${switch_note%%|*}"
-        if (( general == 1 )); then
-            msg_log module-prior-kernel-boot-default-unavailable "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
-            repair_change_status "$status_key" "changed|$(reason prior-kernel-general-installed "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+        if [[ "$uki_primary" == true ]]; then
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-installed-uki "$cand" "${embedded:-unknown}")"
         else
-            msg_log module-prior-kernel-boot-default-unavailable "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
-            repair_change_status "$status_key" "changed|$(reason prior-kernel-installed "$cand" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
+            repair_change_status "$status_key" "changed|$(reason prior-kernel-installed "$cand")"
         fi
     fi
     # F1 (P1): the installed prior kernel only takes effect when it is booted
-    # — both changed verdicts above carry the reboot-required marker (D4: the
+    # — the changed verdict carries the reboot-required marker (D4: the
     # install no-op and the decline paths returned before this point).
     repair_reboot_required_emit kernels "the prior compatible kernel $cand"
 }
@@ -72896,21 +72855,22 @@ kernel_action_label()
             # 7.2"): the label names the CONCRETE resolved candidate — the
             # newest repository kernel within the module's compatible series
             # (the round-69 latest-<=-ceiling derivation) — never an
-            # arbitrary older kernel.  Round 72 (the user's ruling): the
-            # install pairs with the next-boot default switch.
+            # arbitrary older kernel.  The install no longer pairs with a
+            # next-boot default switch (the user's standard-kernel model): the
+            # manual Make Standard (Boot into it) action is the only switch.
             local prior_cand=""
             prior_cand="$(dkms_incompat_prior_kernel_candidate "${2:-$KERNEL_REMOVE_THIS_VERSION}" \
                 "$(dkms_incompat_bound_for_kernel "${2:-$KERNEL_REMOVE_THIS_VERSION}" 2>/dev/null || true)" 2>/dev/null || true)"
             if [[ -n "$prior_cand" ]]; then
-                printf 'Install the prior compatible kernel %s + boot it on the next reboot — the newest the module %s still supports (recommended)' \
+                printf 'Install the prior compatible kernel %s — the newest the module %s still supports (recommended)' \
                     "$prior_cand" "$(dkms_incompat_module_for_kernel "${2:-$KERNEL_REMOVE_THIS_VERSION}" || true)"
             else
-                printf 'Install the prior repository kernel the module %s still supports + boot it on the next reboot (recommended)' \
+                printf 'Install the prior repository kernel the module %s still supports (recommended)' \
                     "$(dkms_incompat_module_for_kernel "${2:-$KERNEL_REMOVE_THIS_VERSION}" || true)"
             fi
             ;;
         prior-and-monitor)
-            printf 'Install the prior compatible kernel + boot it on the next reboot, and monitor the module %s update (the tool re-checks the repositories on the next diagnostic)' \
+            printf 'Install the prior compatible kernel, and monitor the module %s update (the tool re-checks the repositories on the next diagnostic)' \
                 "$(dkms_incompat_module_for_kernel "${2:-$KERNEL_REMOVE_THIS_VERSION}" || true)"
             ;;
         switch-prior-boot-default)
@@ -72935,7 +72895,7 @@ kernel_action_short()
         install-headers) printf 'install missing headers' ;;
         reinstall) printf 'reinstall/complete' ;;
         update-module) printf 'update module package' ;;
-        install-prior-kernel) printf 'install prior compatible kernel + boot it next' ;;
+        install-prior-kernel) printf 'install prior compatible kernel' ;;
         prior-and-monitor) printf 'prior kernel + monitor update' ;;
         switch-prior-boot-default) printf 'switch next-boot default to prior kernel' ;;
     esac
@@ -74702,14 +74662,13 @@ apk_flavor_installability()
 # ============================================================================
 
 # The shared post-install tail: re-collect the inventory (the new kernel is
-# in /boot — the C5 rule), rebuild the initramfs + bootloader, then the
-# round-72 boot-selection ensure for the newly-installed version (the guarded
-# grubenv saved_entry write; an unavailable switch reports the honest
-# manual-boot note, never a silent partial).  $1 = family, $2 = the new
-# kernel version ("" skips the switch attempt).
+# in /boot — the C5 rule), rebuild the initramfs + bootloader.  No next-boot
+# default switch rides the install (the user's standard-kernel model): the
+# manual Make Standard (Boot into it) action is the ONLY thing that sets the
+# standard.  $1 = family, $2 = the new kernel version.
 kernel_additional_install_post()
 {
-    local family="$1" new_version="$2" switch_out="" switch_note=""
+    local family="$1" new_version="$2"
     kernel_inventory_recollect_after_install
     adaptive_initramfs_repair verify-only
     if [[ "$TARGET_BOOTLOADER_BACKEND" == syslinux/extlinux ]]; then
@@ -74717,33 +74676,19 @@ kernel_additional_install_post()
     else
         adaptive_grub_stage
     fi
-    if [[ -n "$new_version" && "$new_version" != "-" ]]; then
-        switch_out="$(dkms_incompat_prior_kernel_boot_default_ensure "$new_version" 2>/dev/null || true)"
-        if [[ "$switch_out" == *boot-default-switched* ]]; then
-            msg_log kernel-additional-boot-default "$family" "$new_version"
-            repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed-default "$family" "$new_version")"
-        else
-            switch_note="${switch_out#*reason:}"
-            switch_note="${switch_note%%|*}"
-            msg_log kernel-additional-boot-default-unavailable "$family" "$new_version" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)"
-            repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed "$family" "$new_version" "$(prior_kernel_switch_reason_words "$switch_note" 2>/dev/null || true)")"
-        fi
-    else
-        repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed "$family" "$new_version")"
-    fi
-    # F1 (P1): the installed kernel only takes effect once booted — both
-    # changed verdicts carry the reboot-required marker (the decline/no-op
+    repair_change_status "kernels:install-additional" "changed|$(reason kernel-additional-installed "$family" "$new_version")"
+    # F1 (P1): the installed kernel only takes effect once booted — the
+    # changed verdict carries the reboot-required marker (the decline/no-op
     # paths returned before this point).
     repair_reboot_required_emit kernels "the additional kernel $family"
 }
 
-# The round-72-shaped CONFIRM for one additional-candidate install: names the
-# exact packages + versions and promises the next-boot default switch when
-# the target's GRUB can take it, otherwise the honest manual-boot note.
-# $1 = the pre-built confirmation sentence (the caller probes the switch
-# availability first); returns 0 = proceed / 1 = decline.  Without an
-# interactive channel the verb is itself the explicit intent (the round-134
-# no-channel rule).
+# The CONFIRM for one additional-candidate install: names the exact packages +
+# versions (no next-boot default switch rides the install — the manual Make
+# Standard (Boot into it) action is the only switch).
+# $1 = the pre-built confirmation sentence; returns 0 = proceed / 1 = decline.
+# Without an interactive channel the verb is itself the explicit intent (the
+# round-134 no-channel rule).
 kernel_additional_install_confirm()
 {
     local cand_inst="$1"
@@ -74755,14 +74700,10 @@ kernel_additional_install_confirm()
 kernel_additional_install_apt()
 {
     local family="$1" image_meta="$2" headers_meta="$3" version="$4" cand_inst=""
-    # Round 72: probe the boot-default switch availability BEFORE the CONFIRM
-    # so the prompt names exactly what will happen.
-    if [[ -n "$version" && "$version" != "-" \
-        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
-        cand_inst="Install the additional kernel family $family — the exact packages $image_meta and $headers_meta (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
-    else
-        cand_inst="Install the additional kernel family $family — the exact packages $image_meta and $headers_meta (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
-    fi
+    # No next-boot default switch rides the install (the user's standard-kernel
+    # model): the CONFIRM names the install alone; the manual Make Standard
+    # (Boot into it) action is the only thing that sets the standard.
+    cand_inst="Install the additional kernel family $family — the exact packages $image_meta and $headers_meta (version $version)."
     if ! kernel_additional_install_confirm "$cand_inst"; then
         msg_log kernel-additional-declined "$family"
         repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
@@ -74786,12 +74727,9 @@ kernel_additional_install_apt()
 kernel_additional_install_pacman()
 {
     local family="$1" pkgs="$2" pkg="${pkgs%%,*}" headers="${pkgs#*,}" version="$3" cand_inst=""
-    if [[ -n "$version" && "$version" != "-" \
-        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
-        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $headers (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
-    else
-        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $headers (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
-    fi
+    # No next-boot default switch rides the install (the user's standard-kernel
+    # model): the CONFIRM names the install alone.
+    cand_inst="Install the additional kernel family $family — the exact packages $pkg and $headers (version $version)."
     if ! kernel_additional_install_confirm "$cand_inst"; then
         msg_log kernel-additional-declined "$family"
         repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
@@ -74811,12 +74749,9 @@ kernel_additional_install_pacman()
 kernel_additional_install_rpm()
 {
     local family="$1" pkgs="$2" image="${pkgs%%,*}" devel="${pkgs#*,}" version="$3" cand_inst=""
-    if [[ -n "$version" && "$version" != "-" \
-        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
-        cand_inst="Install the additional kernel family $family — the exact packages $image and $devel (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
-    else
-        cand_inst="Install the additional kernel family $family — the exact packages $image and $devel (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
-    fi
+    # No next-boot default switch rides the install (the user's standard-kernel
+    # model): the CONFIRM names the install alone.
+    cand_inst="Install the additional kernel family $family — the exact packages $image and $devel (version $version)."
     if ! kernel_additional_install_confirm "$cand_inst"; then
         msg_log kernel-additional-declined "$family"
         repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
@@ -74837,12 +74772,9 @@ kernel_additional_install_rpm()
 kernel_additional_install_apk()
 {
     local family="$1" pkgs="$2" pkg="${pkgs%%,*}" dev="${pkgs#*,}" version="$3" cand_inst=""
-    if [[ -n "$version" && "$version" != "-" \
-        && "$(dkms_incompat_prior_kernel_boot_default_availability "$version" 2>/dev/null || true)" == available ]]; then
-        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $dev (version $version) — AND switch the next-boot default to it: the system boots this kernel on the next reboot."
-    else
-        cand_inst="Install the additional kernel family $family — the exact packages $pkg and $dev (version $version). Note: the next-boot default cannot be switched automatically — select the kernel from the boot menu on the next reboot."
-    fi
+    # No next-boot default switch rides the install (the user's standard-kernel
+    # model): the CONFIRM names the install alone.
+    cand_inst="Install the additional kernel family $family — the exact packages $pkg and $dev (version $version)."
     if ! kernel_additional_install_confirm "$cand_inst"; then
         msg_log kernel-additional-declined "$family"
         repair_change_status "kernels:install-additional" "unchanged|$(reason user-declined)"
@@ -74864,10 +74796,9 @@ kernel_additional_install_apk()
 # reaches the verb by name and every refusal verdict names it.  The candidate
 # re-derives FRESH from the scope's own repositories (the dependency proof at
 # dispatch — never the stale cached baseline); the CONFIRM names the exact
-# packages + versions (+ the round-72 boot-selection shape); the post-install
-# re-collection rebuilds the initramfs + bootloader and the round-72 guarded
-# grubenv ensure attempts the switch.  Never offered for a candidate the
-# simulation did not prove installable.
+# packages + versions; the post-install re-collection rebuilds the initramfs +
+# bootloader.  No next-boot default switch rides the install.  Never offered
+# for a candidate the simulation did not prove installable.
 repair_kernel_install_additional()
 {
     local family="${REPAIR_KERNEL_FAMILY:-}" i pkgs="" version="" status="" kind=""

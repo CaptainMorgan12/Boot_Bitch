@@ -2929,14 +2929,12 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     fi
 )
 
-# ---- C1d: the install-prior dkms-incompat CONFIRM backend-aware wording ------
-# The same 2026-12-18 ruling applied to the INSTALL-prior remedy's switch-avail
-# CONFIRM (the round-38 backend-aware pass covered only the make-default verb
-# and missed this one): on a UKI-primary layout the CONFIRM names the
-# fallback-only action ("set it as the fallback (GRUB) next-boot default — the
-# primary UKI still boots its embedded kernel") and NEVER the prompt-level
-# "the system boots the prior kernel on the next reboot" overstatement; a
-# non-UKI host keeps the next-boot claim.  Drives the REAL
+# ---- C1d: the install-prior dkms-incompat CONFIRM (install-only wording) ----
+# The standard-kernel model: the install-prior remedy just installs — no
+# next-boot default switch rides it (the manual Make Standard / Boot into it
+# action is the only switch).  The CONFIRM names the install alone (never the
+# switch/fallback), and the completion is the plain -installed reason (with
+# the -uki both-facts note on a UKI-primary layout).  Drives the REAL
 # dkms_incompat_remedy_install_prior_kernel with the dkms evidence + the
 # prior-candidate derivation stubbed to a fixed cand (the CONFIRM wording is
 # the behaviour under test — the recording-fake pattern).
@@ -2956,40 +2954,39 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     dkms_incompat_for_kernel() { printf '510.108.03\t7.1.9.1-tuxedo-amd64\n'; }
     dkms_incompat_bound_for_kernel() { printf '7.2\n'; }
     dkms_incompat_prior_kernel_candidate() { printf '7.1.8.2-tuxedo-amd64\n'; }
-    dkms_incompat_prior_kernel_boot_default_availability() { printf 'available\n'; }
     apt_install_prior_protected_refusal() { :; return 0; }
     safe_apt_install_packages() { :; return 0; }
-    dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|saved_entry=x\n'; return 0; }
     repair_change_status() { printf '%s|%s\n' "$1" "$2" >> "$STATUS_LOG"; }
     repair_reboot_required_emit() { :; }
     REPAIR_CHANGE_STATUS_COLLECT=0
     REPAIR_CHANGE_STATUS_COLLECTED=()
 
-    # Non-UKI host: the switch-avail CONFIRM keeps the next-boot claim.
+    # Non-UKI host: the CONFIRM names the install alone; the completion is the
+    # plain -installed reason (never a -default switch reason).
     is_tuxedo_uki_layout() { return 1; }
     dkms_incompat_remedy_install_prior_kernel 7.1.9.1-tuxedo-amd64 kernels:install-prior
-    grep -q 'AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module' "$CONFIRM_LOG" \
-        || fail 'the non-UKI install-prior CONFIRM must keep the next-boot claim'
-    if grep -q 'the GRUB fallback' "$CONFIRM_LOG"; then
-        fail 'a non-UKI install-prior CONFIRM must not name the GRUB fallback'
+    grep -q 'Install the prior repository kernel 7.1.8.2-tuxedo-amd64 (linux-image-7.1.8.2-tuxedo-amd64) — the newest kernel version the module 510.108.03 still supports (its declared ceiling is kernel 7.2).' "$CONFIRM_LOG" \
+        || fail "the non-UKI install-prior CONFIRM must name the install alone, got: $(cat "$CONFIRM_LOG")"
+    if grep -q 'next-boot default\|the GRUB fallback' "$CONFIRM_LOG"; then
+        fail 'an install-prior CONFIRM must NOT name a next-boot default switch anymore'
     fi
-    grep -q 'kernels:install-prior|changed|reason:prior-kernel-installed-default|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
-        || fail "the non-UKI install-prior keeps the plain installed-default reason, got: $(cat "$STATUS_LOG")"
+    grep -q 'kernels:install-prior|changed|reason:prior-kernel-installed|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the non-UKI install-prior keeps the plain -installed reason, got: $(cat "$STATUS_LOG")"
 
-    # UKI-primary host: the switch-avail CONFIRM names the fallback-only action
-    # and must NOT claim the next-boot overstatement.
+    # UKI-primary host: the same install-only CONFIRM; the completion carries
+    # the -uki both-facts note (install + still-embedded kernel).
     : > "$CONFIRM_LOG"
     : > "$STATUS_LOG"
     is_tuxedo_uki_layout() { return 0; }
     tuxedo_uki_current_embedded_kernel() { printf '7.3.9-tuxedo-amd64\n'; }
     dkms_incompat_remedy_install_prior_kernel 7.1.9.1-tuxedo-amd64 kernels:install-prior
-    grep -q 'set it as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel' "$CONFIRM_LOG" \
-        || fail 'the UKI-primary install-prior CONFIRM must name the fallback-only action'
-    if grep -q 'the system boots the prior kernel on the next reboot' "$CONFIRM_LOG"; then
-        fail 'the UKI-primary install-prior CONFIRM must NOT overstate the next-boot claim'
+    grep -q 'Install the prior repository kernel 7.1.8.2-tuxedo-amd64' "$CONFIRM_LOG" \
+        || fail 'the UKI-primary install-prior CONFIRM must name the install alone'
+    if grep -q 'next-boot default\|the GRUB fallback' "$CONFIRM_LOG"; then
+        fail 'the UKI-primary install-prior CONFIRM must NOT name a next-boot default switch'
     fi
-    grep -q 'kernels:install-prior|changed|reason:prior-kernel-installed-default-uki|param:7.1.8.2-tuxedo-amd64|param:7.3.9-tuxedo-amd64' "$STATUS_LOG" \
-        || fail "the UKI-primary install-prior keeps the -uki both-facts reason, got: $(cat "$STATUS_LOG")"
+    grep -q 'kernels:install-prior|changed|reason:prior-kernel-installed-uki|param:7.1.8.2-tuxedo-amd64|param:7.3.9-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the UKI-primary install-prior keeps the -uki install reason, got: $(cat "$STATUS_LOG")"
 )
 
 # ---- C1b: the re-point's honest mismatch branch (never a silent wrong embed) --
@@ -6684,6 +6681,22 @@ unset -f dpkg fixture_cmpver_groups
     evd_out="$(kernel_default_boot_evidence)"
     printf '%s\n' "$evd_out" | grep -qx 'unselected fallback=none' \
         || fail 'no provable fallback reports fallback=none'
+
+    # E: a single installed kernel is automatically the standard (the user's
+    # standard-kernel model, rule 3) — the explicit marker with source=single
+    # (never the running/last-booted fallback marker).
+    printf 'x' > "$evd_root/boot/vmlinuz-7.3.0-single"
+    RUNNING_HOST_MODE=1
+    KERNEL_RUNNING='7.3.0-single'
+    evd_out="$(kernel_default_boot_evidence)"
+    printf '%s\n' "$evd_out" | grep -qx 'Standard kernel: 7.3.0-single.' \
+        || fail 'a single installed kernel emits the Standard kernel marker'
+    printf '%s\n' "$evd_out" | grep -qx 'explicit 7.3.0-single source=single' \
+        || fail 'the single-kernel standard keeps the source=single machine line'
+    if printf '%s\n' "$evd_out" | grep -q 'unselected'; then
+        fail 'the single-kernel standard must not emit an unselected fallback line'
+    fi
+    rm -f "$evd_root/boot/vmlinuz-7.3.0-single"
 )
 
 # ---------------------------------------------------------------------------

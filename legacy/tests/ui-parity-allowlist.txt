@@ -3248,16 +3248,13 @@ The module package update for %1 was declined; nothing was changed.
 The module package update is not available: %1.
 The module package(s) for %1 were removed, but the dpkg configuration still fails (%2).
 The module package(s) for %1 were removed; the blocked package configuration now succeeds.
-The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module's own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it), or update the module's package to a version that builds against kernel %3 when the repositories offer one. Run the Fix Broken Packages repair again afterwards.
 The target carries half-configured package(s) %1: the DKMS module %2's build was blocked by an inconsistent kernel state for kernel %3 (the build log references a missing half-configured kernel build tree — a state artifact, not a module failure). Removing the offending kernel through the kernel repair unblocks the build; run the Fix Broken Packages repair again afterwards.
 # round 69: the universal unblocker + the remedy-set extension (the [helper]
 # reason/msg registry prose the legacy GUI shows verbatim).
 Boot the prior kernel now; the module %1 update stays monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %2) on the next diagnostic.
-Install the prior compatible kernel %1 and switch the next-boot default to it
 No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module's declared ceiling is kernel %3); the repositories carry no older compatible candidate.
 No prior repository kernel the module %1 still supports is available (installed kernel %2; the module's declared ceiling is kernel %3); nothing was changed.
 Prior kernel %1 installed: boot it temporarily until the module %2's compatible version lands (the tool re-checks the repositories on the next diagnostic).
-The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.
 # (2026-12-18, the adjacents batch): the dkms-incompat switch wording reworded
 # "the system boots it" -> "the GRUB fallback path boots it" (the honest
 # fallback-path phrasing); the boot-default-already-correct no-op reason is the
@@ -3272,7 +3269,6 @@ The next-boot default could not be switched: %1.
 The next-boot default was switched to kernel %1 — the system boots it on the next reboot.
 The next-boot default switch to kernel %1 was declined; nothing was changed.
 The next-boot default could not be switched to kernel %1 (%2); select the kernel from the boot menu on the next reboot.
-Prior kernel %1 installed and set as the next-boot default: the system boots it on the next reboot until the module %2's compatible version lands.
 Prior kernel %1 installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.
 Set the target's next-boot default to the prior kernel %1
 The target's next-boot default already names the prior kernel %1 (grubenv saved_entry=%2); nothing was written.
@@ -3280,21 +3276,16 @@ The target's next-boot default was switched to the prior kernel %1 (grubenv save
 Retry DKMS autoinstall after the module remedy
 The module rebuild failed for kernel %1 (module %2); the build log carries no recognizable error class.
 The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3).
-The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it) or update the module's package.
 The package change is blocked: the DKMS module %2 genuinely fails to build against kernel %3 (the half-configured package(s) %1; the module's own declared highest compatible kernel version is %4). Choose the remedy in the kernel repair (the per-kernel actions for kernel %3), then re-run this repair.
 The package change is blocked: the DKMS module %2's build was blocked by an inconsistent kernel state for kernel %3 (the half-configured package(s) %1); removing the offending kernel through the kernel repair unblocks it.
 The package change is blocked: the half-configured package(s) %1 fail their postinst (%2); install the prior compatible kernel or update the incompatible module's package through the kernel repair, then re-run this repair.
 The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.
-The prior repository kernel %1 (a version the module still supports) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable: %2).
 The prior-kernel install for module %1 was declined; nothing was changed.
 # round N (the install-older gating — the user's TUXEDO finding): the
 # general prior-compatible derivation's reason/msg prose (the [helper]
 # registry prose the legacy GUI shows verbatim).
 No prior compatible kernel resolves in this scope's repositories for kernel %1 (no installable image older than %1 within its series); nothing was changed.
-The prior compatible kernel %1 was installed and set as the next-boot default — the system boots it on the next reboot.
-The prior compatible kernel %1 was installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.
 The prior-kernel install for kernel %1 was declined; nothing was changed.
-Prior kernel %1 installed and set as the next-boot default — the system boots it on the next reboot.
 # F2 (the preventive dkms-compatibility guard, D7): the new
 # kernel-install-repo-latest-declined-incompat msg key — the legacy GUI shows
 # the helper's msg: line verbatim, never as its own label (the round-33
@@ -3801,7 +3792,6 @@ Kernel manager table
 Kernel manager unavailable
 Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).
 Manage installed kernels: holds, the module-build state, removals and cleanup.
-Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n• Boot into it next reboot — switch the next-boot default to an installed kernel.\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation.
 No orphaned headers are installed.
 No orphaned kernel build support is installed.
 No orphaned kernel components are installed.
@@ -3912,14 +3902,10 @@ No additional kernel family was requested; nothing was changed.
 No kernel family name resolves for the isolated mainline proof (%1); nothing was changed.
 No mainline kernel source installs automatically: %1. Nothing was changed.
 Proving the mainline source through the isolated Debian-suite scan for %1
-Switched the next-boot default to the newly-installed additional kernel %1 (version %2)
-The additional kernel family %1 (version %2) was installed and set as the next-boot default — the system boots it on the next reboot.
-The additional kernel family %1 (version %2) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable).
 The additional kernel family %1 install was declined; nothing was changed.
 The additional kernel family %1 is not installable in this scope: %2. Nothing was changed.
 The additional kernel family %1 resolved no installable candidate in the scope's repositories; nothing was changed.
 The isolated mainline proof runs only on the apt/dpkg backend; this scope uses %1. Nothing was changed.
-The next-boot default switch to the additional kernel %1 (version %2) is unavailable: %3
 
 # --- [feature] the kernel-manager label-budget refinements (the user's
 # review: short button/label text with the fuller detail in the tooltip; the
@@ -3934,8 +3920,6 @@ Release the kernel metapackage chain hold so the next distribution upgrade can p
 Remove the orphaned header packages and residue — headers installed without a matching kernel.
 Remove the orphaned kernel components — files whose owning packages are already gone.
 Remove the orphaned kernel build-support residue — headers and sources without a matching kernel.
-Install the prior compatible repository kernel for the selected kernel and boot it next.
-Switch the next-boot default to this installed kernel.
 Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold.
 Release the selective hold on this kernel's package set; the next upgrade can move it again.
 Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected.
@@ -3954,7 +3938,17 @@ The managed metapackage %1 is already installed at the version pinning the survi
 # N/A there (the ported helper carries the code, but Etch never reaches the
 # UKI-primary path). ---
 The fallback now boots kernel %1; the primary UKI still boots its embedded kernel %2.
-The prior repository kernel %1 (a version the module still supports) was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.
-The prior compatible kernel %1 was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.
-Prior kernel %1 installed and set as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel %2.
-Prior kernel %1 installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.
+
+# --- install-decouple fill: the Make Standard (Boot into it) family (helper tokens + modern-only UI) ---
+The additional kernel family %1 (version %2) was installed — use Make Standard (Boot into it) to boot into it.
+The prior repository kernel %1 (a version the module still supports) was installed — use Make Standard (Boot into it) to boot into it.
+The prior repository kernel %1 (a version the module still supports) was installed — use Make Standard (Boot into it) to boot into it; the primary UKI still boots its embedded kernel %2.
+The prior compatible kernel %1 was installed — use Make Standard (Boot into it) to boot into it.
+The prior compatible kernel %1 was installed — use Make Standard (Boot into it) to boot into it; the primary UKI still boots its embedded kernel %2.
+Install the prior compatible kernel %1
+Make this installed kernel the standard (the next-boot default).
+Install the prior compatible repository kernel for the selected kernel.
+This is the only installed kernel, so it is the standard.
+The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module's own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports, or update the module's package to a version that builds against kernel %3 when the repositories offer one. Run the Fix Broken Packages repair again afterwards.
+The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports or update the module's package.
+Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n\nActions:\n• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling). The install does not change the next-boot default: use Boot into it to make it the standard.\n• Boot into it next reboot — make the installed kernel the standard (the next-boot default).\n• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n\nHold kernel upgrades / Release kernel upgrades — the metapackage-chain hold: pins the chain so the next distribution upgrade cannot pull a breaking kernel in, or releases it so kernel upgrades can arrive again. Every action runs through the guarded helper with a confirmation.

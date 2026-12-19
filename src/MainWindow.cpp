@@ -3611,7 +3611,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "dnf5-metadata-identical", QT_TRANSLATE_NOOP("MainWindow", "The dnf5 repository metadata cache is byte-identical.") },
     { "dnf5-no-changes", QT_TRANSLATE_NOOP("MainWindow", "dnf5 simulated no package changes and the rpm database is byte-identical.") },
     { "dpkg-half-configured", QT_TRANSLATE_NOOP("MainWindow", "The target carries half-configured package(s) %1 whose postinst failed (%2). The dependency repair cannot fix a module build failure: install the prior compatible kernel or update the incompatible module's package, then run the Fix Broken Packages repair again.") },
-    { "dpkg-module-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module's own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it), or update the module's package to a version that builds against kernel %3 when the repositories offer one. Run the Fix Broken Packages repair again afterwards.") },
+    { "dpkg-module-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The target carries half-configured package(s) %1: the DKMS module %2 genuinely fails to build against kernel %3 (the module's own configure/build error — removing other kernels does NOT fix this; its own declared highest compatible kernel version is %4). The kernel repair offers the per-kernel actions for kernel %3: install the prior repository kernel the module still supports, or update the module's package to a version that builds against kernel %3 when the repositories offer one. Run the Fix Broken Packages repair again afterwards.") },
     { "dpkg-nothing-pending", QT_TRANSLATE_NOOP("MainWindow", "dpkg reported no packages pending configuration.") },
     { "dpkg-not-on-alpine", QT_TRANSLATE_NOOP("MainWindow", "Alpine uses apk; dpkg configuration is not available on Alpine.") },
     { "dpkg-not-on-arch", QT_TRANSLATE_NOOP("MainWindow", "dpkg configuration is not available on Arch; use the Arch package transaction stages instead.") },
@@ -3713,8 +3713,7 @@ const ReasonSpec kReasonSpecs[] = {
     { "invalid-grubenv", QT_TRANSLATE_NOOP("MainWindow", "The grubenv file is missing or not a valid GRUB environment block.") },
     // The additional-kernel install surface (the user's finding): the
     // truthful verdicts of the guarded per-candidate install.
-    { "kernel-additional-installed", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 (version %2) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable).") },
-    { "kernel-additional-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 (version %2) was installed and set as the next-boot default — the system boots it on the next reboot.") },
+    { "kernel-additional-installed", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 (version %2) was installed — use Make Standard (Boot into it) to boot into it.") },
     { "kernel-additional-no-candidate", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 resolved no installable candidate in the scope's repositories; nothing was changed.") },
     { "kernel-additional-not-installable", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 is not installable in this scope: %2. Nothing was changed.") },
     { "kernel-additional-unknown-family", QT_TRANSLATE_NOOP("MainWindow", "No additional kernel family was requested; nothing was changed.") },
@@ -3752,10 +3751,9 @@ const ReasonSpec kReasonSpecs[] = {
     { "missing-dracut", QT_TRANSLATE_NOOP("MainWindow", "dracut is not installed in the target system.") },
     { "missing-dracut-dir", QT_TRANSLATE_NOOP("MainWindow", "The dracut generator directory is missing from the target.") },
     { "missing-efibootmgr-host-default", QT_TRANSLATE_NOOP("MainWindow", "efibootmgr is not installed; the running host default EFI entry cannot be changed.") },
-    { "module-build-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports (the tool also switches the next-boot default to it) or update the module's package.") },
-    { "prior-kernel-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed; select it from the boot menu on the next reboot (the automatic next-boot default switch was unavailable: %2).") },
-    { "prior-kernel-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed and set as the next-boot default — the system boots it on the next reboot until the module's compatible version lands.") },
-    { "prior-kernel-installed-default-uki", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.") },
+    { "module-build-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3). The kernel repair's per-kernel actions offer the programmatic resolutions for kernel %2: install the prior repository kernel the module still supports or update the module's package.") },
+    { "prior-kernel-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed — use Make Standard (Boot into it) to boot into it.") },
+    { "prior-kernel-installed-uki", QT_TRANSLATE_NOOP("MainWindow", "The prior repository kernel %1 (a version the module still supports) was installed — use Make Standard (Boot into it) to boot into it; the primary UKI still boots its embedded kernel %2.") },
     { "prior-kernel-boot-default-switched", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default was switched to the prior compatible kernel %1 — the GRUB fallback path boots it on the next reboot until the module's compatible version lands.") },
     { "boot-default-already-correct", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default already names kernel %1; nothing was changed.") },
     { "prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default could not be switched: %1.") },
@@ -3765,9 +3763,8 @@ const ReasonSpec kReasonSpecs[] = {
     { "prior-kernel-installed-monitoring", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel was installed and the module update is monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %1) on the next diagnostic.") },
     { "prior-kernel-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior repository kernel is available that the module %1 still supports (installed kernel %2; the module's declared ceiling is kernel %3); the repositories carry no older compatible candidate.") },
     { "prior-kernel-general-unavailable", QT_TRANSLATE_NOOP("MainWindow", "No prior compatible kernel resolves in this scope's repositories for kernel %1 (no installable image older than %1 within its series); nothing was changed.") },
-    { "prior-kernel-general-installed-default", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed and set as the next-boot default — the system boots it on the next reboot.") },
-    { "prior-kernel-general-installed-default-uki", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.") },
-    { "prior-kernel-general-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.") },
+    { "prior-kernel-general-installed-uki", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed — use Make Standard (Boot into it) to boot into it; the primary UKI still boots its embedded kernel %2.") },
+    { "prior-kernel-general-installed", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 was installed — use Make Standard (Boot into it) to boot into it.") },
     { "prior-kernel-protected", QT_TRANSLATE_NOOP("MainWindow", "The prior compatible kernel %1 cannot be installed: the transaction would remove the protected kernel package %2 (the unsigned image variant of the same kernel version is installed). Removing protected kernel packages is refused by Boot Bitch's safety policy; nothing was changed.") },
     { "missing-graphical-target", QT_TRANSLATE_NOOP("MainWindow", "graphical.target is missing from the target.") },
     { "missing-grub2-editenv", QT_TRANSLATE_NOOP("MainWindow", "grub2-editenv is not installed in the target.") },
@@ -4081,10 +4078,8 @@ const MsgSpec kMsgSpecs[] = {
         { "dkms-build-incompatible", QT_TRANSLATE_NOOP("MainWindow", "The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module's own declared highest compatible kernel version is %3).") },
         { "dkms-build-unclassified", QT_TRANSLATE_NOOP("MainWindow", "The module rebuild failed for kernel %1 (module %2); the build log carries no recognizable error class.") },
         { "dkms-remedy-retry-still-failing", QT_TRANSLATE_NOOP("MainWindow", "The rebuild re-run after the remedy still fails.") },
-        { "install-prior-kernel", QT_TRANSLATE_NOOP("MainWindow", "Install the prior compatible kernel %1 and switch the next-boot default to it") },
+        { "install-prior-kernel", QT_TRANSLATE_NOOP("MainWindow", "Install the prior compatible kernel %1") },
         { "kernel-removal-residue", QT_TRANSLATE_NOOP("MainWindow", "Kernel %1 was removed; sweeping its on-disk residue (the module-directory leftovers the package manager left behind).") },
-        { "module-prior-kernel-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the next-boot default: the system boots it on the next reboot until the module %2's compatible version lands.") },
-        { "module-prior-kernel-boot-default-uki", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel %2.") },
         { "module-prior-kernel-boot-default-set", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default was switched to the prior kernel %1 (grubenv saved_entry=%2).") },
         { "module-prior-kernel-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed; the next-boot default could not be switched automatically (%2) — select the prior kernel from the boot menu on the next reboot.") },
         { "module-prior-kernel-boot-default-unchanged", QT_TRANSLATE_NOOP("MainWindow", "The target's next-boot default already names the prior kernel %1 (grubenv saved_entry=%2); nothing was written.") },
@@ -4094,8 +4089,6 @@ const MsgSpec kMsgSpecs[] = {
         { "module-prior-kernel-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for module %1 was declined; nothing was changed.") },
         { "prior-kernel-install-declined", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for kernel %1 was declined; nothing was changed.") },
         { "prior-kernel-protected-refusal", QT_TRANSLATE_NOOP("MainWindow", "The prior-kernel install for kernel %1 cannot proceed: installing it would remove the protected kernel package %2; nothing was installed.") },
-        { "prior-kernel-general-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the next-boot default — the system boots it on the next reboot.") },
-        { "prior-kernel-general-boot-default-uki", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed and set as the fallback (GRUB) next-boot default — the primary UKI still boots its embedded kernel %2.") },
         { "kernel-install-repo-latest-declined-incompat", QT_TRANSLATE_NOOP("MainWindow", "The repository-latest kernel install was declined: the installed DKMS module %1 declares a lower highest-compatible kernel version.") },
         { "module-prior-kernel-guidance", QT_TRANSLATE_NOOP("MainWindow", "Prior kernel %1 installed: boot it temporarily until the module %2's compatible version lands (the tool re-checks the repositories on the next diagnostic).") },
         { "module-prior-kernel-monitoring", QT_TRANSLATE_NOOP("MainWindow", "Boot the prior kernel now; the module %1 update stays monitored — the tool re-checks the repositories (the module's declared ceiling is kernel %2) on the next diagnostic.") },
@@ -4604,8 +4597,6 @@ const MsgSpec kMsgSpecs[] = {
     { "initramfs-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: initramfs verified for %1") },
     { "initramfs-zcat-verified", QT_TRANSLATE_NOOP("MainWindow", "PASS: initramfs %1 verified by zcat/cpio listing") },
     { "initrd-missing", QT_TRANSLATE_NOOP("MainWindow", "KNOWN ISSUE: initrd.img-%1 is missing; creating it instead of attempting an update.") },
-    { "kernel-additional-boot-default", QT_TRANSLATE_NOOP("MainWindow", "Switched the next-boot default to the newly-installed additional kernel %1 (version %2)") },
-    { "kernel-additional-boot-default-unavailable", QT_TRANSLATE_NOOP("MainWindow", "The next-boot default switch to the additional kernel %1 (version %2) is unavailable: %3") },
     { "kernel-additional-declined", QT_TRANSLATE_NOOP("MainWindow", "The additional kernel family %1 install was declined; nothing was changed.") },
     { "kernel-cleanup-plan", QT_TRANSLATE_NOOP("MainWindow", "Kernel cleanup plan: removing %1 versioned kernel package(s): %2") },
     { "kernel-held-removal-refused", QT_TRANSLATE_NOOP("MainWindow", "Kernel removal refused: %1 is held (release the hold first).") },
@@ -40327,8 +40318,8 @@ QWidget *MainWindow::buildKernelsPage()
         tr("Manage the scope's kernels from one table. Each installed kernel is a row: its state (running/newest/older, missing headers, stale, broken, incomplete, orphaned), its hold state (the selective upgrade pin) and the module-build availability cells (which modules the detected build system has built or failed for it). The repository-latest row shows what would happen if the next kernel arrived (would the module build, or is it not installable).\n"
            "\n"
            "Actions:\n"
-           "• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling) and boot it next.\n"
-           "• Boot into it next reboot — switch the next-boot default to an installed kernel.\n"
+           "• Install older kernel — install the prior compatible repository kernel (the newest installable version older than the selected kernel within its series; for a kernel whose module build is provably incompatible, the module's declared ceiling). The install does not change the next-boot default: use Boot into it to make it the standard.\n"
+           "• Boot into it next reboot — make the installed kernel the standard (the next-boot default).\n"
            "• Hold kernel / Release kernel hold — the selective hold of a kernel's package set (apt-mark hold, dnf5 versionlock or pacman IgnorePkg; Alpine has no hold mechanism and reports it honestly). A hold is temporary and reversible; Boot Bitch re-checks it on every kernel diagnostic and offers the release once the module supports the newer kernel.\n"
            "• Remove kernel — the guarded kernel removal. A HELD kernel's removal is refused until the hold is released (never lifted automatically).\n"
            "• The cleanup actions remove the orphaned headers/kernel components/build-support residue.\n"
@@ -40429,7 +40420,7 @@ QWidget *MainWindow::buildKernelsPage()
     // "Release kernel upgrades" on the distinct chain-held evidence.
     m_kernelBootIntoButton = new WrappedPushButton(tr("Boot into it"));
     m_kernelBootIntoButton->setToolTip(tr(
-        "Switch the next-boot default to this installed kernel."));
+        "Make this installed kernel the standard (the next-boot default)."));
     m_kernelHoldButton = new WrappedPushButton(tr("Hold kernel"));
     m_kernelHoldButton->setToolTip(tr(
         "Selectively hold this kernel's package set so the next upgrade keeps it pinned; reversible via Release kernel hold."));
@@ -40438,7 +40429,7 @@ QWidget *MainWindow::buildKernelsPage()
         "Hold the kernel metapackage upgrade chain so the next distribution upgrade cannot pull a breaking kernel in. Reversible; Boot Bitch re-checks on every kernel diagnostic and offers the release."));
     m_kernelInstallOlderButton = new WrappedPushButton(tr("Install older kernel"));
     m_kernelInstallOlderButton->setToolTip(tr(
-        "Install the prior compatible repository kernel for the selected kernel and boot it next."));
+        "Install the prior compatible repository kernel for the selected kernel."));
     m_kernelRemoveButton = new WrappedPushButton(tr("Remove kernel"));
     m_kernelRemoveButton->setToolTip(tr(
         "Remove this kernel through the guarded kernel removal — the running and newest kernels are always protected."));
@@ -40844,10 +40835,10 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
 
     // 5. The installs: insert the row for the version the outcome names
     //    (the params carry it — the remembered dispatch version cannot name
-    //    a prior candidate the derivation picked); the -default verdicts
-    //    also apply the Default-cell mutation.
+    //    a prior candidate the derivation picked).  No Default-cell change
+    //    rides an install (the user's standard-kernel model): the manual
+    //    Make Standard (Boot into it) action is the only thing that sets it.
     QString installedVersion;
-    bool installedAsDefault = false;
     for (const KernelStatus &s : statuses) {
         if (!s.key.startsWith(QStringLiteral("kernels:install"))
             || !s.status.startsWith(QStringLiteral("changed"))) {
@@ -40855,29 +40846,19 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         }
         const QStringList prior = statusParams(
             {s.key},
-            {QStringLiteral("prior-kernel-installed-default"),
-             QStringLiteral("prior-kernel-installed-default-uki"),
-             QStringLiteral("prior-kernel-installed"),
-             QStringLiteral("prior-kernel-general-installed-default"),
-             QStringLiteral("prior-kernel-general-installed-default-uki"),
-             QStringLiteral("prior-kernel-general-installed")});
+            {QStringLiteral("prior-kernel-installed"),
+             QStringLiteral("prior-kernel-installed-uki"),
+             QStringLiteral("prior-kernel-general-installed"),
+             QStringLiteral("prior-kernel-general-installed-uki")});
         if (!prior.isEmpty() && !prior.first().isEmpty()) {
             installedVersion = prior.first();
-            installedAsDefault = s.status.contains(
-                                     QStringLiteral("reason:prior-kernel-installed-default"))
-                                 || s.status.contains(QStringLiteral("reason:prior-kernel-installed-default-uki"))
-                                 || s.status.contains(QStringLiteral("reason:prior-kernel-general-installed-default"))
-                                 || s.status.contains(QStringLiteral("reason:prior-kernel-general-installed-default-uki"));
             break;
         }
         const QStringList additional = statusParams(
             {s.key},
-            {QStringLiteral("kernel-additional-installed-default"),
-             QStringLiteral("kernel-additional-installed")});
+            {QStringLiteral("kernel-additional-installed")});
         if (!additional.isEmpty() && additional.size() >= 2 && !additional.at(1).isEmpty()) {
             installedVersion = additional.at(1);
-            installedAsDefault = s.status.contains(
-                QStringLiteral("reason:kernel-additional-installed-default"));
             break;
         }
     }
@@ -40893,18 +40874,6 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
         }
         if (!alreadyListed) {
             lines.append(QStringLiteral("Kernel installed: %1").arg(installedVersion));
-            touched = true;
-        }
-        if (installedAsDefault && switchedKver.isEmpty()) {
-            QStringList kept;
-            for (const QString &line : lines) {
-                if (!isDefaultBootLine(line)) {
-                    kept.append(line);
-                }
-            }
-            kept.append(QStringLiteral("Standard kernel: %1.").arg(installedVersion));
-            kept.append(QStringLiteral("explicit %1 source=saved-entry").arg(installedVersion));
-            lines = kept;
             touched = true;
         }
     }
@@ -41243,6 +41212,16 @@ void MainWindow::refreshKernelManagerTable()
         kernelDefaultFallback = running;
         kernelDefaultBasis = QStringLiteral("running");
     }
+    // The single-kernel standard (the user's standard-kernel model, rule 3): a
+    // single installed kernel is automatically the standard — the manual
+    // Make Standard (Boot into it) selection is the only thing that sets it
+    // explicitly, but with one kernel the standard resolves to it by
+    // definition.  Rendered as the explicit marker (never the running/last-
+    // booted fallback marker).
+    if (kernelDefaultExplicitKver.isEmpty() && installedOrder.size() == 1) {
+        kernelDefaultExplicitKver = installedOrder.first();
+        kernelDefaultExplicitSource = QStringLiteral("single");
+    }
 
     // ---- build the row model ------------------------------------------
     QList<KernelManagerRow> rows;
@@ -41298,14 +41277,14 @@ void MainWindow::refreshKernelManagerTable()
             || orphanedKernels.contains(version);
         row.hasIncompat = incompatKernels.contains(version);
         row.bootSelection = bootSelections.value(version);
-        // The Default column carries BOTH markers (the user's coexistence
-        // ruling): the designated next-boot kernel ("Standard kernel") and the
-        // running kernel ("Running kernel") show regardless of each other; on
-        // the same row the stronger "Standard kernel" marker wins.  The
-        // running marker's kernel is the running-kernel evidence on the host
-        // (the fallback line is only emitted in the unselected state — the
-        // explicit classification returns early), else the unselected-fallback
-        // kernel (the target's boot-history basis).
+        // The Default column follows the standard-kernel model (the user's
+        // resolution): the explicit standard ("Standard kernel") is the manual
+        // Make Standard (Boot into it) selection OR the single installed
+        // kernel (rule 3).  The running kernel (host) / last successfully
+        // booted kernel (target) is the fallback marker, shown ONLY in the
+        // genuinely-unselected state (no explicit standard) — when an explicit
+        // standard names ANOTHER kernel, the running kernel keeps NO default
+        // marker so its Boot-into button arms (the round-44 fix).
         const QString runningMarkerKver = !kernelDefaultFallback.isEmpty()
             && kernelDefaultFallback != QStringLiteral("none")
                 ? kernelDefaultFallback
@@ -41313,7 +41292,8 @@ void MainWindow::refreshKernelManagerTable()
         if (!kernelDefaultExplicitKver.isEmpty() && version == kernelDefaultExplicitKver) {
             row.defaultBootKind = QStringLiteral("explicit");
             row.defaultBootSource = kernelDefaultExplicitSource;
-        } else if (!runningMarkerKver.isEmpty()
+        } else if (kernelDefaultExplicitKver.isEmpty()
+                   && !runningMarkerKver.isEmpty()
                    && runningMarkerKver != QStringLiteral("none")
                    && version == runningMarkerKver) {
             row.defaultBootKind = QStringLiteral("running");
@@ -41418,17 +41398,21 @@ void MainWindow::refreshKernelManagerTable()
     m_kernelManagerTable->setRowCount(rows.size());
     for (int r = 0; r < rows.size(); ++r) {
         const KernelManagerRow &row = rows.at(r);
-        // The Default column: the honest next-boot marker (the explicit
-        // saved selection) and the running-kernel marker — the user's two
-        // noun phrases ("Standard kernel" / "Running kernel"), both shown
-        // when both apply, the other rows blank.
+        // The Default column: the honest next-boot marker.  The explicit
+        // standard ("Standard kernel") is the manual Make Standard (Boot into
+        // it) selection or the single installed kernel; the running/last-
+        // booted marker shows only in the genuinely-unselected state.
         QString defaultText;
         QString defaultTip;
         if (row.defaultBootKind == QStringLiteral("explicit")) {
             defaultText = tr("Standard kernel");
-            defaultTip = row.defaultBootSource == QStringLiteral("bls-default")
-                ? tr("The next boot will use this kernel: the BLS default entry names it.")
-                : tr("The next boot will use this kernel: the grubenv saved_entry names it.");
+            if (row.defaultBootSource == QStringLiteral("bls-default")) {
+                defaultTip = tr("The next boot will use this kernel: the BLS default entry names it.");
+            } else if (row.defaultBootSource == QStringLiteral("single")) {
+                defaultTip = tr("This is the only installed kernel, so it is the standard.");
+            } else {
+                defaultTip = tr("The next boot will use this kernel: the grubenv saved_entry names it.");
+            }
         } else if (row.defaultBootKind == QStringLiteral("running")) {
             if (row.defaultBootSource == QStringLiteral("boot-history")) {
                 // The target scope has no running kernel: its marker is the
