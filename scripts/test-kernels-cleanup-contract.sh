@@ -6841,68 +6841,76 @@ EOCFG
 )
 
 # ---- F2: per-backend metapackage classification (rpm) -----------------------
-# kernel_metapackages must derive the full unversioned meta family from the
-# scope's installed packages (never the apt collector), and the classifier must
-# recognise every member as a meta (never a versioned hold).
+# kernel_metapackages must derive the TRUE chain metas (kernel + the -matched
+# metas — never the versioned subpackages, whose names collide on rpm), and the
+# classifier must recognise every member as a meta (never a versioned hold).
 (
     TARGET_PACKAGE_MANAGER=rpm
     target_rpm_package_installed() {
         case "$1" in
-            kernel|kernel-devel|kernel-devel-matched|kernel-core|kernel-modules|kernel-modules-core|kernel-modules-extra) return 0 ;;
+            kernel|kernel-devel-matched|kernel-modules-extra-matched) return 0 ;;
             *) return 1 ;;
         esac
     }
     metas="$(kernel_metapackages)"
-    for m in kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra; do
+    for m in kernel kernel-devel-matched kernel-modules-extra-matched; do
         grep -qxF "$m" <<<"$metas" \
             || fail "rpm meta $m missing from kernel_metapackages: $(printf '%s' "$metas" | tr '\n' ' ')"
     done
-    [[ "$(printf '%s\n' "$metas" | grep -c .)" -eq 7 ]] \
-        || fail "kernel_metapackages must yield exactly the 7 rpm metas, got: $(printf '%s' "$metas" | tr '\n' ' ')"
-    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    [[ "$(printf '%s\n' "$metas" | grep -c .)" -eq 3 ]] \
+        || fail "kernel_metapackages must yield exactly the 3 rpm chain metas, got: $(printf '%s' "$metas" | tr '\n' ' ')"
+    KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     kernel_hold_entry_in_metapackages 'kernel' || fail 'kernel must classify as a held meta'
     kernel_hold_entry_in_metapackages 'kernel-devel-matched' || fail 'kernel-devel-matched must classify as a held meta'
-    kernel_hold_entry_in_metapackages 'kernel-core' || fail 'kernel-core must classify as a held meta'
+    kernel_hold_entry_in_metapackages 'kernel-modules-extra-matched' || fail 'kernel-modules-extra-matched must classify as a held meta'
+    ! kernel_hold_entry_in_metapackages 'kernel-core' || fail 'kernel-core (a versioned subpackage) must NOT classify as a held meta'
+    ! kernel_hold_entry_in_metapackages 'kernel-core=7.3.8-200.fc44' || fail 'a versioned kernel-core entry must NOT classify as a held meta'
 )
 
-# ---- F2: the rpm hold probe classifies the unversioned metas -----------------
-# The dnf5-versionlock probe reads the name/evr pair: a held entry WITHOUT an
-# evr (a bare-name meta lock — the chain hold) must land in
+# ---- F2: the rpm hold probe classifies the chain metas (name + evr) ---------
+# dnf5 versionlock ALWAYS stores name + evr (even for a bare meta name — the
+# round-50 premise is false).  The probe keeps the name+evr pair in KERNEL_HELD
+# and the NAME-classifier lands the chain metas (bare name) in
 # KERNEL_METAPACKAGES_HELD (the chain-hold evidence), never in the versioned
 # `Kernel held:` set.
 (
     TARGET_PACKAGE_MANAGER=rpm
-    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     KERNEL_INVENTORY_VERSIONS=(6.12.0-1.fc42)
     KERNEL_INVENTORY_PKGS=(kernel-core-6.12.0-1.fc42.x86_64,kernel-modules-6.12.0-1.fc42.x86_64)
     rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
     run_selected_chroot() {
         printf '%s\n' \
             'Package name: kernel' \
-            'Package name: kernel-devel-matched'
+            'evr = 6.12.0-1.fc42' \
+            'Package name: kernel-devel-matched' \
+            'evr = 6.12.0-1.fc42'
         return 0
     }
     kernel_hold_state_probe
     [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]] \
         || fail "rpm hold backend must be dnf5-versionlock, got ${KERNEL_HOLD_BACKEND:-<empty>}"
     [[ "${#KERNEL_HELD[@]}" -eq 2 ]] \
-        || fail "KERNEL_HELD must carry the 2 held entries, got ${#KERNEL_HELD[@]}: ${KERNEL_HELD[*]}"
+        || fail "KERNEL_HELD must carry the 2 held name+evr entries, got ${#KERNEL_HELD[@]}: ${KERNEL_HELD[*]}"
+    kernel_in_list 'kernel=6.12.0-1.fc42' "${KERNEL_HELD[@]}" \
+        || fail "the kernel meta must be held as name+evr, got ${KERNEL_HELD[*]}"
     [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 2 ]] \
-        || fail "KERNEL_METAPACKAGES_HELD must carry the 2 held metas, got ${#KERNEL_METAPACKAGES_HELD[@]}: ${KERNEL_METAPACKAGES_HELD[*]}"
+        || fail "KERNEL_METAPACKAGES_HELD must carry the 2 held metas (bare name), got ${#KERNEL_METAPACKAGES_HELD[@]}: ${KERNEL_METAPACKAGES_HELD[*]}"
     kernel_in_list 'kernel' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel must be a held meta'
     kernel_in_list 'kernel-devel-matched' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel-devel-matched must be a held meta'
 )
 
-# ---- F2: the rpm versioned-vs-meta split (the evr-presence discriminator) ----
+# ---- F2: the rpm versioned-vs-meta split (the NAME classifier) --------------
 # A versionlock list holding BOTH a versioned kernel subpackage (name + evr)
-# and a bare-name meta must split: the versioned entry (name=evr) lands in the
-# versioned held set, the bare-name entry lands in KERNEL_METAPACKAGES_HELD.
-# The pre-fix probe collapsed the versioned entry to its bare name and
-# misclassified it as a meta (the rpm bare-name collision — the meta name
-# kernel-core is a PREFIX of the versioned name).
+# and a chain meta (name + evr — dnf5 ALWAYS stores the evr) must split by
+# NAME: the `kernel-core=<evr>` entry lands in the versioned held set, the
+# `kernel=<evr>` entry lands in KERNEL_METAPACKAGES_HELD (by its bare name).
+# The pre-fix evr-presence discriminator misread the bare-name premise (the
+# round-50 false premise): both entries carry an evr, so only the NAME against
+# the chain meta set can tell them apart.
 (
     TARGET_PACKAGE_MANAGER=rpm
-    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     KERNEL_INVENTORY_VERSIONS=(7.3.8-200.fc44)
     KERNEL_INVENTORY_PKGS=(kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64)
     rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
@@ -6910,19 +6918,21 @@ EOCFG
         printf '%s\n' \
             'Package name: kernel-core' \
             'evr = 7.3.8-200.fc44' \
-            'Package name: kernel'
+            'Package name: kernel' \
+            'evr = 7.3.8-200.fc44'
         return 0
     }
     kernel_hold_state_probe
     [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]] \
         || fail "rpm hold backend must be dnf5-versionlock, got ${KERNEL_HOLD_BACKEND:-<empty>}"
-    # The versioned entry is held as name=evr; the meta as a bare name.
+    # The versioned entry and the chain meta are both held as name=evr (dnf5
+    # stores the evr even for a meta).
     kernel_in_list 'kernel-core=7.3.8-200.fc44' "${KERNEL_HELD[@]}" \
         || fail "the versioned entry must be held as name=evr, got ${KERNEL_HELD[*]}"
-    kernel_in_list 'kernel' "${KERNEL_HELD[@]}" \
-        || fail "the bare-name meta must be held as a bare name, got ${KERNEL_HELD[*]}"
+    kernel_in_list 'kernel=7.3.8-200.fc44' "${KERNEL_HELD[@]}" \
+        || fail "the chain meta must be held as name=evr, got ${KERNEL_HELD[*]}"
     [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 1 ]] \
-        || fail "only the bare-name meta must classify as a held meta, got ${KERNEL_METAPACKAGES_HELD[*]}"
+        || fail "only the chain meta must classify as a held meta, got ${KERNEL_METAPACKAGES_HELD[*]}"
     kernel_in_list 'kernel' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel must be a held meta'
     ! kernel_in_list 'kernel-core' "${KERNEL_METAPACKAGES_HELD[@]}" \
         || fail 'the versioned kernel-core must NOT classify as a held meta'
@@ -6947,23 +6957,30 @@ EOCFG
         || fail "linux-firmware must never be a pacman meta: $(printf '%s' "$metas" | tr '\n' ' ')"
 )
 
-# ---- F3: the strict matcher uses name+evr (dnf5-versionlock) ----------------
-# A versioned target (a NEVRA) is "already held" only against its own name+evr
-# held entry; a bare-name meta target matches only the same bare-name held
-# meta.  A NEVRA must never match a bare-name meta held entry (the pre-fix
-# bare-name collision), and a bare meta must never match a versioned entry.
+# ---- F3: the strict matcher (dnf5-versionlock): name for metas, name+evr ----
+# for the versioned subpackages.  A versioned target (a NEVRA) is "already
+# held" only against its own name+evr held entry; a chain-meta target
+# (`kernel`) matches its own name regardless of the stored evr (the meta lock
+# is `kernel=<installed>`).  A NEVRA must never match a chain-meta name, and a
+# chain meta must never match a versioned subpackage entry.
 (
     KERNEL_HOLD_BACKEND=dnf5-versionlock
+    KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core=7.3.6-200.fc44' \
         || fail 'the strict matcher must match a NEVRA against its own name+evr held entry'
     kernel_hold_entry_in_held_strict 'kernel-core=7.3.6-200.fc44' 'kernel-core=7.3.6-200.fc44' \
         || fail 'the strict matcher must match the name=evr form against itself'
-    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core' \
-        || fail 'a NEVRA must NOT match a bare-name meta held entry'
+    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel' \
+        || fail 'a versioned NEVRA must NOT match the chain-meta name'
+    ! kernel_hold_entry_in_held_strict 'kernel' 'kernel-core=7.3.6-200.fc44' \
+        || fail 'a chain meta must NOT match a versioned subpackage entry'
+    # The chain meta matches by NAME regardless of the stored evr.
+    kernel_hold_entry_in_held_strict 'kernel' 'kernel=7.3.6-200.fc44' \
+        || fail 'the strict matcher must match a chain meta by name against its stored name+evr'
+    kernel_hold_entry_in_held_strict 'kernel=7.3.6-200.fc44' 'kernel' \
+        || fail 'the strict matcher must match a chain meta name+evr against the bare name'
     ! kernel_hold_entry_in_held_strict 'kernel-core' 'kernel-core=7.3.6-200.fc44' \
-        || fail 'a bare-name meta must NOT match a versioned held entry'
-    kernel_hold_entry_in_held_strict 'kernel-core' 'kernel-core' \
-        || fail 'the strict matcher must keep the bare-name meta match'
+        || fail 'a bare versioned-subpackage name (no evr) must NOT match its name+evr entry'
     ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-modules=7.3.6-200.fc44' \
         || fail 'the strict matcher must not match a different package name'
 )
@@ -6975,7 +6992,7 @@ EOCFG
 # the versioned hold and `versionlock delete <bare-name>` removed it.
 (
     TARGET_PACKAGE_MANAGER=rpm
-    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     KERNEL_INVENTORY_VERSIONS=(7.3.8-200.fc44)
     KERNEL_INVENTORY_PKGS=(kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64)
     rpm_dnf_tool() { printf 'dnf5\n'; return 0; }

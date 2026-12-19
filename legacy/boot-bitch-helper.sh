@@ -13278,12 +13278,19 @@ kernel_metapackages()
             apt_managed_kernel_metapackage
             ;;
         rpm)
-            # The unversioned meta family (the NAME is unversioned; the version
-            # lives in the NEVRA): kernel + the kernel-devel/-matched metas and
-            # the core/modules subpackage metas.  Installed-state derived per
-            # name (never a hardcoded list that ignores the scope).
-            for p in kernel kernel-devel kernel-devel-matched kernel-core \
-                     kernel-modules kernel-modules-core kernel-modules-extra; do
+            # The TRUE chain metas (the NAME is unversioned-only — these
+            # packages are never versioned): the `kernel` metapackage (Requires
+            # kernel-core-uname-r + kernel-modules-uname-r, so holding it pins
+            # the whole kernel-upgrade chain) and the genuine -matched metas
+            # (kernel-devel-matched — the akmods/dkms driver of the matching
+            # per-kernel kernel-devel; kernel-modules-extra-matched — the
+            # matching modules-extra meta).  The subpackages kernel-core/-devel/
+            # -modules/-modules-core/-modules-extra are the VERSIONED per-kernel
+            # packages the per-kernel hold freezes — never chain metas (their
+            # names COLLIDE with the versioned subpackage names on rpm, the
+            # round-50 false premise).  Installed-state derived per name (never
+            # a hardcoded list that ignores the scope).
+            for p in kernel kernel-devel-matched kernel-modules-extra-matched; do
                 target_rpm_package_installed "$p" 2>/dev/null && printf '%s\n' "$p"
             done
             ;;
@@ -74781,14 +74788,13 @@ kernel_hold_state_probe()
                 rc=$?
                 set -e
                 if (( rc == 0 )) && ! grep -Eqi 'unknown (command|argument)|no such command|versionlock.*not.*(installed|found)' <<<"$output"; then
-                    # versionlock usable.  The dnf5 list output carries the
-                    # name/evr pair ("Package name: <name>" + an optional
-                    # "evr = <ver-rel>").  The EVR PRESENCE is the versioned
-                    # vs meta discriminator (the rpm bare-name collision): an
-                    # entry WITH an evr is a VERSIONED (per-kernel) hold
-                    # (stored name=evr); an entry WITHOUT an evr is a
-                    # bare-name META (chain) hold.  A legacy bare NEVRA line
-                    # (dnf4) is still a versioned hold.
+                    # versionlock usable.  dnf5 versionlock ALWAYS stores the
+                    # name/evr pair ("Package name: <name>" + "evr = <ver-rel>")
+                    # — even for a bare meta name (the round-50 premise is
+                    # false), so the probe keeps name+evr and the chain-vs-
+                    # per-kernel split is the classifier's NAME check against
+                    # kernel_metapackages() (never the evr presence).  A legacy
+                    # bare NEVRA line (dnf4) is still a versioned hold.
                     backend="dnf5-versionlock"
                     local pkg_name="" pkg_evr="" versioned_key=""
                     while IFS= read -r line; do
@@ -74889,13 +74895,16 @@ kernel_hold_state_probe()
             [[ -n "$line" ]] || continue
             # KERNEL_HELD stays the COMBINED set (versioned + metas) — the
             # hold/unhold apply machinery's single source.  KERNEL_METAPACKAGES_HELD
-            # is the meta subset for the distinct chain-hold evidence line.
+            # is the meta subset for the distinct chain-hold evidence line; it
+            # stores the BARE NAME (the chain-hold key — `kernel` by name,
+            # regardless of the evr dnf5 stores alongside it) so the evidence
+            # line and the chain-hold outcome wordings stay name-keyed.
             KERNEL_HELD+=("$line")
             # F1: the classification must not leak its status — the last
             # non-meta held line used to make the whole probe return 1 (the
             # `&& …` list's status), failing the hold read-back under set -e.
             if kernel_hold_entry_in_metapackages "$line"; then
-                KERNEL_METAPACKAGES_HELD+=("$line")
+                KERNEL_METAPACKAGES_HELD+=("$(kernel_hold_entry_name "$line" 2>/dev/null || true)")
             fi
         done < <(tr ' ' '\n' <<<"$held" | LC_ALL=C sort -u)
     fi
@@ -74949,10 +74958,11 @@ kernel_hold_entry_name()
 }
 
 # The evr of a versioned name=evr hold entry (the part after the FIRST "=").
-# A bare-name (meta) entry has no "=" and returns 1 (empty).  The EVR
-# PRESENCE is the versioned-vs-meta discriminator (the rpm bare-name
-# collision): an entry WITH a non-empty evr is a VERSIONED (per-kernel)
-# hold; an entry WITHOUT an evr is a bare-name META (chain) hold.
+# A bare-name entry has no "=" and returns 1 (empty).  NOTE: the evr presence
+# is NO LONGER the chain-vs-per-kernel discriminator (the round-50 premise was
+# false — dnf5 versionlock stores name + evr even for a bare meta name); the
+# classifier kernel_hold_entry_in_metapackages distinguishes by NAME against
+# the chain meta set.  This helper stays the evr extractor.
 kernel_hold_entry_evr()
 {
     local entry="$1"
@@ -74967,8 +74977,8 @@ kernel_hold_entry_evr()
 # per-kernel key): the name=evr form passes through (a leading 0: epoch is
 # normalized off so the stored evr matches the inventory's epoch-less NEVRA),
 # and a NEVRA drops its arch (kernel-core-7.3.6-200.fc44.x86_64 ->
-# kernel-core=7.3.6-200.fc44).  A bare name (no version) returns 1 — it is a
-# meta, never versioned.
+# kernel-core=7.3.6-200.fc44).  A bare name (no version) returns 1 — the
+# per-kernel key is only ever a versioned form.
 kernel_hold_entry_versioned()
 {
     local entry="$1" name evr
@@ -74990,21 +75000,21 @@ kernel_hold_entry_versioned()
 
 # True when <entry> names one of the scope's unversioned kernel METAPACKAGES
 # (the chain-hold ring — linux-image-tuxedo/linux-headers-tuxedo-amd64, the
-# rpm kernel/kernel-devel-matched).  A versioned entry (a name=evr form, or a
-# NEVRA carrying a version) is NEVER a meta — the EVR PRESENCE discriminates
-# (the rpm bare-name collision): on Debian the versioned name
-# (linux-image-7.1.9.1-tuxedo-amd64) never equals the meta
-# (linux-image-tuxedo), but on rpm the meta name (kernel-core) is a PREFIX of
-# the versioned name, so the bare-name compare alone misclassifies a versioned
-# hold as a chain hold.  Read-only.
+# rpm kernel/kernel-devel-matched).  The discriminator is the NAME against the
+# chain meta set (never the EVR presence — the round-50 premise is FALSE:
+# dnf5 versionlock ALWAYS stores name + evr, so a held `kernel` (meta) carries
+# an evr exactly like a held `kernel-core=<v>` (a versioned subpackage)).  The
+# chain metas are the unversioned-only names that never collide with a
+# versioned subpackage name; any other name — a versioned subpackage included —
+# is a per-kernel hold.  Read-only.
 kernel_hold_entry_in_metapackages()
 {
-    local entry="$1" meta
+    local entry="$1" name meta
     [[ -n "$entry" ]] || return 1
-    # A versioned hold carries an evr and is never a meta.
-    kernel_hold_entry_evr "$entry" >/dev/null 2>&1 && return 1
+    name="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
+    [[ -n "$name" ]] || return 1
     for meta in "${KERNEL_METAPACKAGES[@]:-}"; do
-        [[ -n "$meta" && "$meta" == "$entry" ]] && return 0
+        [[ -n "$meta" && "$meta" == "$name" ]] && return 0
     done
     return 1
 }
@@ -75035,20 +75045,38 @@ kernel_hold_entry_in_held()
 # apt/pacman/apk the held set carries the exact package form, so membership is
 # an exact-string compare (a NAME-only match must never equate two different
 # kernels' same-family packages).  On dnf5-versionlock the versioned holds are
-# name=evr and the metas are bare names: a VERSIONED entry is "already held"
-# only against its own name+evr (never a bare-name meta, never another
-# kernel's same-family package), while a bare-name META entry matches only the
-# same bare-name held meta.  The apply path's delta/read-back/rollback, the D4
-# refusal and the menu annotation all use this strict form, so a hold or
-# release on one kernel NEVER touches another kernel's holds.
+# name=evr and the chain metas are matched by NAME (the meta lock is stored
+# name + evr, but the chain-hold key is the name): a VERSIONED entry is
+# "already held" only against its own name+evr (never a chain-meta name, never
+# another kernel's same-family package), while a chain-META entry matches its
+# own name regardless of the stored evr.  The apply path's
+# delta/read-back/rollback, the D4 refusal and the menu annotation all use
+# this strict form, so a hold or release on one kernel NEVER touches another
+# kernel's holds.
 kernel_hold_entry_in_held_strict()
 {
-    local entry="$1" held entry_ver held_ver
+    local entry="$1" held entry_ver held_ver entry_name held_name
     shift
     [[ -n "$entry" ]] || return 1
     if [[ "$KERNEL_HOLD_BACKEND" != dnf5-versionlock ]]; then
         for held in "$@"; do
             [[ -n "$held" && "$held" == "$entry" ]] && return 0
+        done
+        return 1
+    fi
+    # On dnf5-versionlock the CHAIN metas are matched by NAME (the meta lock is
+    # stored name + evr — `kernel=<installed>`, and `versionlock delete kernel`
+    # removes it by name) while the VERSIONED subpackage holds match by name +
+    # evr (strict per kernel — one kernel's hold must never satisfy another
+    # kernel's).  The chain-meta name (kernel / -matched) never collides with a
+    # versioned subpackage name, so the name compare is safe.
+    if kernel_hold_entry_in_metapackages "$entry"; then
+        entry_name="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
+        [[ -n "$entry_name" ]] || return 1
+        for held in "$@"; do
+            [[ -n "$held" ]] || continue
+            held_name="$(kernel_hold_entry_name "$held" 2>/dev/null || true)"
+            [[ -n "$held_name" && "$held_name" == "$entry_name" ]] && return 0
         done
         return 1
     fi
