@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods preflight: headers/build tree aanwezig voor %1</translation>
+        <translation>akmods preflight: headers/bouwboom aanwezig voor %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
@@ -2842,7 +2842,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4115"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms preflight: headers/build tree aanwezig voor %1</translation>
+        <translation>akms preflight: headers/bouwboom aanwezig voor %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4116"/>
@@ -3405,7 +3405,7 @@
         <location filename="../src/MainWindow.cpp" line="4229"/>
         <location filename="../src/MainWindow.cpp" line="4230"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS preflight: headers/build tree aanwezig voor %1</translation>
+        <translation>DKMS preflight: headers/bouwboom aanwezig voor %1</translation>
     </message>
     <message>
         <source>WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.</source>

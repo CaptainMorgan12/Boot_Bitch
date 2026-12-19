@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>طراز akmods preflight: headers/build tree present for %1</translation>
+        <translation>فحص akmods المبدئي: الرؤوس/شجرة البناء حاضرة لـ %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
@@ -9935,7 +9935,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Supersed kernel(s) available for removal: %1.</translation>
+        <translation>نوى مستبدَلة متاحة للإزالة: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

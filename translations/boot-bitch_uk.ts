@@ -120,7 +120,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="657"/>
         <source>Initramfs rebuild</source>
-        <translation>Initramfs rebuild</translation>
+        <translation>Initramfs перебудувати</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="652"/>
@@ -6667,23 +6667,23 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4990"/>
         <source>Rebuild akmods modules for kernel %1</source>
-        <translation>Rebuild akmods модулі для ядра %1</translation>
+        <translation>Перебудувати akmods модулі для ядра %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4991"/>
         <location filename="../src/MainWindow.cpp" line="35335"/>
         <source>Rebuild AKMS modules</source>
-        <translation>Rebuild AKMS модулі</translation>
+        <translation>Перебудувати AKMS модулі</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4992"/>
         <source>Rebuild Alpine initramfs for %1 with mkinitfs</source>
-        <translation>Rebuild Alpine initramfs для %1 з mkinitfs</translation>
+        <translation>Перебудувати Alpine initramfs для %1 з mkinitfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4993"/>
         <source>Rebuild Arch initramfs images with mkinitcpio -P</source>
-        <translation>Rebuild Arch initramfs зображень з mkinitcpio -P</translation>
+        <translation>Перебудувати Arch initramfs зображень з mkinitcpio -P</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4994"/>
@@ -9904,12 +9904,12 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="35332"/>
         <source>Rebuild akmods modules</source>
-        <translation>Rebuild akmods модулі</translation>
+        <translation>Перебудувати akmods модулі</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35344"/>
         <source>Rebuild akmods</source>
-        <translation>Rebuild akmods</translation>
+        <translation>Перебудувати akmods</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35347"/>
@@ -9952,7 +9952,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Надіщене ядро (s) для видалення: %1.</translation>
+        <translation>Замінене ядро (ядра), доступне для видалення: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>
@@ -10326,7 +10326,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="42383"/>
         <source>Rebuild initramfs images.</source>
-        <translation>Rebuild initramfs зображень.</translation>
+        <translation>Перебудувати initramfs зображень.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="42385"/>
@@ -11791,7 +11791,7 @@ Status: unavailable — missing diagnostic: %1</source>
     <message>
         <location filename="../src/MainWindow.cpp" line="35337"/>
         <source>Rebuild DKMS modules</source>
-        <translation>Rebuild DKMS модулі</translation>
+        <translation>Перебудувати DKMS модулі</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15236"/>
@@ -11804,7 +11804,7 @@ Status: unavailable — missing diagnostic: %1</source>
         <location filename="../src/MainWindow.cpp" line="38949"/>
         <location filename="../src/MainWindow.cpp" line="43132"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
-        <translation>Rebuild initramfs після перевірки картпера/crypttab</translation>
+        <translation>Перебудувати initramfs після перевірки картпера/crypttab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15237"/>
@@ -16755,7 +16755,7 @@ The preserved pre-rollback home subvolume was restored as /home — the original
         <location filename="../src/MainWindow.cpp" line="38986"/>
         <location filename="../src/MainWindow.cpp" line="43217"/>
         <source>Rebuild initramfs (dracut)</source>
-        <translation>Rebuild initramfs (dracut)</translation>
+        <translation>Перебудувати initramfs (dracut)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39029"/>
@@ -17554,7 +17554,7 @@ Hold the kernel upgrade chain pins the metapackage chain so the next distributio
     <message>
         <location filename="../src/MainWindow.cpp" line="42125"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
-        <translation>Rebuild initramfs зображень для ходового хосту або вибраної системи ремонту тільки після проходження перевірок картпера і crypttab. Допоможець використовує update-initramfs на Debian / Ubuntu, транзакційно-специфічні випробування mkinitcpio на архі, і випробування mkinitfs на Alpine.</translation>
+        <translation>Перебудувати initramfs зображень для ходового хосту або вибраної системи ремонту тільки після проходження перевірок картпера і crypttab. Допоможець використовує update-initramfs на Debian / Ubuntu, транзакційно-специфічні випробування mkinitcpio на архі, і випробування mkinitfs на Alpine.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="42131"/>
@@ -17727,12 +17727,12 @@ Reuse: the bootloader repair from this session will be reused (the duplicate boo
     <message>
         <location filename="../src/MainWindow.cpp" line="43221"/>
         <source>Rebuild initramfs (mkinitfs)</source>
-        <translation>Rebuild initramfs (mkinitfs)</translation>
+        <translation>Перебудувати initramfs (mkinitfs)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="43225"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
-        <translation>Rebuild initramfs (mkinitcpio)</translation>
+        <translation>Перебудувати initramfs (mkinitcpio)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="43230"/>
@@ -18749,7 +18749,7 @@ Nothing was changed, and the stale reboot reminder and its banner were cleared. 
     <message>
         <location filename="../src/MainWindow.cpp" line="44302"/>
         <source>Rebuild all initramfs images</source>
-        <translation>Rebuild all initramfs зображень</translation>
+        <translation>Перебудувати всі зображення initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="44303"/>

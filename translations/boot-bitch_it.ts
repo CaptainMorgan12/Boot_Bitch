@@ -5368,7 +5368,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
-        <translation>PackageKit daemon è in esecuzione; è solo un conflitto mentre detiene il pacchetto-manager serrature o detenute apt/dpkg.</translation>
+        <translation>PackageKit daemon è in esecuzione; è solo un conflitto mentre detiene il pacchetto-manager blocchi o detenute apt/dpkg.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>
@@ -9952,7 +9952,7 @@ Pacchetto: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>kernel(s) Superseded disponibili per la rimozione: %1.</translation>
+        <translation>kernel(s) superati disponibili per la rimozione: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

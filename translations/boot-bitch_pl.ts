@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods Preflight: nagłówki / drzewo build obecny dla %1</translation>
+        <translation>akmods Preflight: nagłówki / drzewo budowy obecny dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
@@ -2842,7 +2842,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4115"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms Preflight: nagłówki / drzewo build obecny dla %1</translation>
+        <translation>akms Preflight: nagłówki / drzewo budowy obecny dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4116"/>
@@ -3358,7 +3358,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4219"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>Korekta przed lotem DKMS: drzewo build obecne dla %1</translation>
+        <translation>Korekta przed lotem DKMS: drzewo budowy obecne dla %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
@@ -3405,7 +3405,7 @@
         <location filename="../src/MainWindow.cpp" line="4229"/>
         <location filename="../src/MainWindow.cpp" line="4230"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>Preflight DKMS: nagłówki / drzewo build obecne dla %1</translation>
+        <translation>Preflight DKMS: nagłówki / drzewo budowy obecne dla %1</translation>
     </message>
     <message>
         <source>WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.</source>
@@ -5368,7 +5368,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
-        <translation>Daemon PackageKit działa; jest to tylko konflikt, podczas którego posiada zamki lub tarcze dla menedżera pakietów apt / dpkg.</translation>
+        <translation>Daemon PackageKit działa; jest to tylko konflikt, podczas którego posiada blokady lub tarcze dla menedżera pakietów apt / dpkg.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>
@@ -9952,7 +9952,7 @@ Opakowanie: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Jądro (-a) nadsedowane dostępne do usunięcia: %1.</translation>
+        <translation>Jądro (-a) zastąpione dostępne do usunięcia: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

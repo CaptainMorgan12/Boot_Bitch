@@ -203,7 +203,7 @@
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="702"/>
         <source>Rebuilds out-of-tree kernel modules</source>
-        <translation>Rebuilds out-of-ağaç çekirdek modülleri</translation>
+        <translation>Çekirdek ağacı dışındaki modülleri yeniden inşa eder</translation>
     </message>
     <message>
         <location filename="../src/CapabilityChecker.cpp" line="704"/>
@@ -2233,7 +2233,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3820"/>
         <source>No installed TUXEDO kernel image was found under /boot (expected vmlinuz-&lt;v&gt;-tuxedo-amd64 or vmlinuz-&lt;v&gt;-txos-amd64); the UKI rebuild does not apply to this state.</source>
-        <translation>/boot altında yüklü bir TUXEDO çekirdek görüntüsü bulunamadı (beklenen: vmlinuz-&lt;v&gt;-tuxedo-amd64 veya vmlinuz-&lt;v&gt;-txos-amd64); UKI yeniden derlemesi bu duruma uygulanmaz.</translation>
+        <translation>/boot altında yüklü bir TUXEDO çekirdek görüntüsü bulunamadı (beklenen: vmlinuz-&lt;v&gt;-tuxedo-amd64 veya vmlinuz-&lt;v&gt;-txos-amd64); UKI yeniden inşası bu duruma uygulanmaz.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3863"/>
@@ -2707,17 +2707,17 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4081"/>
         <source>The module rebuild failed: the DKMS module %1 genuinely cannot build against kernel %2 (the module&apos;s own declared highest compatible kernel version is %3).</source>
-        <translation>Modülün yeniden derlenmesi başarısız oldu: DKMS modülü %1, %2 çekirdeğine karşı gerçekten derlenemiyor (modülün kendisinin bildirdiği en yüksek uyumlu çekirdek sürümü %3&apos;tür).</translation>
+        <translation>Modülün yeniden inşası başarısız oldu: DKMS modülü %1, %2 çekirdeğine karşı gerçekten derlenemiyor (modülün kendisinin bildirdiği en yüksek uyumlu çekirdek sürümü %3&apos;tür).</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4082"/>
         <source>The module rebuild failed for kernel %1 (module %2); the build log carries no recognizable error class.</source>
-        <translation>Modülün %1 çekirdeği için yeniden derlenmesi başarısız oldu (modül %2); derleme günlüğü tanınabilir bir hata sınıfı içermiyor.</translation>
+        <translation>Modülün %1 çekirdeği için yeniden inşası başarısız oldu (modül %2); derleme günlüğü tanınabilir bir hata sınıfı içermiyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4083"/>
         <source>The rebuild re-run after the remedy still fails.</source>
-        <translation>Çözüm sonrası yeniden derlemenin yeniden çalıştırılması hâlâ başarısız oluyor.</translation>
+        <translation>Çözüm sonrası yeniden inşanın yeniden çalıştırılması hâlâ başarısız oluyor.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4087"/>
@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods Preflight: %1 için mevcut Başlıklar/build ağacı</translation>
+        <translation>akmods Preflight: %1 için mevcut Başlıklar/derleme ağacı</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
@@ -6667,13 +6667,13 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4990"/>
         <source>Rebuild akmods modules for kernel %1</source>
-        <translation>Rebuild akmods modülleri çekirdek %1 için</translation>
+        <translation>Yeniden inşa akmods modülleri çekirdek %1 için</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4991"/>
         <location filename="../src/MainWindow.cpp" line="35335"/>
         <source>Rebuild AKMS modules</source>
-        <translation>Rebuild AKMS modülleri</translation>
+        <translation>Yeniden inşa AKMS modülleri</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4992"/>
@@ -6688,7 +6688,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4994"/>
         <source>Rebuild DKMS modules for kernel %1</source>
-        <translation>DKMS modüllerini çekirdek %1 için yeniden derle</translation>
+        <translation>DKMS modüllerini çekirdek %1 için yeniden inşa et</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4995"/>
@@ -9904,12 +9904,12 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="35332"/>
         <source>Rebuild akmods modules</source>
-        <translation>Rebuild akmods modülleri</translation>
+        <translation>Yeniden inşa akmods modülleri</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35344"/>
         <source>Rebuild akmods</source>
-        <translation>Rebuild akmods</translation>
+        <translation>Yeniden inşa akmods</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="35347"/>
@@ -9952,7 +9952,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Süpersed çekirdek (s) kaldırılması için mevcut: %1.</translation>
+        <translation>Süpersedilmiş çekirdek (s) kaldırılması için mevcut: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>
@@ -11791,7 +11791,7 @@ Durum: Yok - teşhis eksik: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="35337"/>
         <source>Rebuild DKMS modules</source>
-        <translation>Rebuild DKMS modülleri</translation>
+        <translation>Yeniden inşa DKMS modülleri</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15236"/>
@@ -11804,7 +11804,7 @@ Durum: Yok - teşhis eksik: %1</translation>
         <location filename="../src/MainWindow.cpp" line="38949"/>
         <location filename="../src/MainWindow.cpp" line="43132"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
-        <translation>Rebuild initramfs haritaper /crypttab doğrulamadan sonra</translation>
+        <translation>Yeniden inşa initramfs haritaper /crypttab doğrulamadan sonra</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15237"/>
@@ -16521,7 +16521,7 @@ Yalnızca hazırlanan geri alımı değiştirmek istiyorsanız devam edin.</tran
     <message>
         <location filename="../src/MainWindow.cpp" line="25155"/>
         <source>the initramfs rebuild</source>
-        <translation>initramfs yeniden derlemesi</translation>
+        <translation>initramfs yeniden inşası</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25158"/>
@@ -16755,7 +16755,7 @@ Korunan geri alım öncesi /home alt hacmi /home olarak geri yüklendi — oriji
         <location filename="../src/MainWindow.cpp" line="38986"/>
         <location filename="../src/MainWindow.cpp" line="43217"/>
         <source>Rebuild initramfs (dracut)</source>
-        <translation>Rebuild initramfs (dracut)</translation>
+        <translation>Yeniden inşa initramfs (dracut)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39029"/>
@@ -17544,7 +17544,7 @@ Eylemler:
     <message>
         <location filename="../src/MainWindow.cpp" line="35349"/>
         <source>Rebuild DKMS</source>
-        <translation>Rebuild DKMS</translation>
+        <translation>Yeniden inşa DKMS</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="42088"/>
@@ -17559,7 +17559,7 @@ Eylemler:
     <message>
         <location filename="../src/MainWindow.cpp" line="42131"/>
         <source>Rebuild Initramfs</source>
-        <translation>Rebuild Initramfs</translation>
+        <translation>Yeniden inşa Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="42158"/>
@@ -17727,12 +17727,12 @@ Reuse: Bu seanstan gelen bootloader onarımı yeniden kullanılabilir (kendi boo
     <message>
         <location filename="../src/MainWindow.cpp" line="43221"/>
         <source>Rebuild initramfs (mkinitfs)</source>
-        <translation>Rebuild initramfs (mkinitfs)</translation>
+        <translation>Yeniden inşa initramfs (mkinitfs)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="43225"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
-        <translation>Rebuild initramfs (mkinitcpio)</translation>
+        <translation>Yeniden inşa initramfs (mkinitcpio)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="43230"/>

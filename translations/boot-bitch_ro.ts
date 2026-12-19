@@ -5368,7 +5368,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
-        <translation>PackageKit demon este în funcțiune; este doar un conflict în timp ce deține pachete-manager încuietori sau progenituri apt/dpkg.</translation>
+        <translation>PackageKit demon este în funcțiune; este doar un conflict în timp ce deține pachete-manager blocaje sau progenituri apt/dpkg.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>

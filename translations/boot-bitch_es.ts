@@ -10054,7 +10054,7 @@ Paquete: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Superseded kernel(s) disponible para la eliminación: %1.</translation>
+        <translation>Kernel(s) sustituido(s) disponible para la eliminación: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

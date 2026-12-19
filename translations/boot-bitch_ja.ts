@@ -9952,7 +9952,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>除去のために利用できるSupersededカーネル(s):%1。</translation>
+        <translation>除去のために利用できる置き換えられたカーネル(s):%1。</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

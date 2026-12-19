@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods preflight: %1를 위한 headers/build 나무 선물</translation>
+        <translation>akmods preflight: %1를 위한 헤더/빌드 나무 선물</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
@@ -2842,7 +2842,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4115"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms preflight: %1를 위한 headers/build 나무 선물</translation>
+        <translation>akms preflight: %1를 위한 헤더/빌드 나무 선물</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4116"/>
@@ -9952,7 +9952,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>제거를 위해 유효한 Supersed 커널 (s): %1.</translation>
+        <translation>제거를 위해 유효한 대체된 커널 (s): %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

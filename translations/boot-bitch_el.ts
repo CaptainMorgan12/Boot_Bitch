@@ -1837,7 +1837,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3887"/>
         <source>A package manager or package-manager lock is active.</source>
-        <translation>Ενεργοποιείται διαχειριστής πακέτων ή κλειδαριά διαχείρισης πακέτων.</translation>
+        <translation>Ενεργοποιείται διαχειριστής πακέτων ή κλείδωμα διαχείρισης πακέτων.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3888"/>
@@ -5368,7 +5368,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
-        <translation>Το PackageKit daemon τρέχει· είναι μόνο μια σύγκρουση ενώ κρατά κλειδαριές ή γόνους του πακέτου apt/dpkg.</translation>
+        <translation>Το PackageKit daemon τρέχει· είναι μόνο μια σύγκρουση ενώ κρατά κλειδώματα ή γόνους του πακέτου apt/dpkg.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>
@@ -9952,7 +9952,7 @@ Package: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="39386"/>
         <source>Superseded kernel(s) available for removal: %1.</source>
-        <translation>Supersed πυρήνας (s) διαθέσιμος για αφαίρεση: %1.</translation>
+        <translation>Αντικατασταθείς πυρήνας (s) διαθέσιμος για αφαίρεση: %1.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39399"/>

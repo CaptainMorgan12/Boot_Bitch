@@ -659,7 +659,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3562"/>
         <source>akmods preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>akmods preflight fand keinen Buildbaum für den installierten Kernel %1; installieren Sie die passenden Kernel-Entwicklungspakete und wiederholen Sie es.</translation>
+        <translation>akmods preflight fand kein Build-Verzeichnis für den installierten Kernel %1; installieren Sie die passenden Kernel-Entwicklungspakete und wiederholen Sie es.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3566"/>
@@ -674,7 +674,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3568"/>
         <source>Alpine DKMS preflight found no build tree for installed kernel %1; install the matching headers and retry.</source>
-        <translation>Alpine DKMS preflight fand keinen Buildbaum für den installierten Kernel %1; installieren Sie die passenden Header und wiederholen Sie es.</translation>
+        <translation>Alpine DKMS preflight fand kein Build-Verzeichnis für den installierten Kernel %1; installieren Sie die passenden Header und wiederholen Sie es.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3569"/>
@@ -724,7 +724,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3578"/>
         <source>Arch DKMS preflight found no build tree for installed kernel %1; install the matching headers and retry.</source>
-        <translation>Arch DKMS preflight fand keinen Buildbaum für den installierten Kernel %1; installieren Sie die passenden Header und wiederholen Sie es.</translation>
+        <translation>Arch DKMS preflight fand kein Build-Verzeichnis für den installierten Kernel %1; installieren Sie die passenden Header und wiederholen Sie es.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3579"/>
@@ -816,7 +816,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3608"/>
         <source>DKMS preflight found no build tree for installed kernel %1; install the matching kernel-devel packages and retry.</source>
-        <translation>DKMS preflight fand keinen Buildbaum für den installierten Kernel %1; installieren Sie die passenden Kernel-Entwicklungspakete und wiederholen Sie es.</translation>
+        <translation>DKMS preflight fand kein Build-Verzeichnis für den installierten Kernel %1; installieren Sie die passenden Kernel-Entwicklungspakete und wiederholen Sie es.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="2868"/>
@@ -2020,7 +2020,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="3619"/>
         <source>The target carries half-configured package(s) %1: the DKMS module %2&apos;s build was blocked by an inconsistent kernel state for kernel %3 (the build log references a missing half-configured kernel build tree — a state artifact, not a module failure). Removing the offending kernel through the kernel repair unblocks the build; run the Fix Broken Packages repair again afterwards.</source>
-        <translation>Das Zielsystem enthält halb konfigurierte Paket(e) %1: der Build des DKMS-Moduls %2 wurde durch einen inkonsistenten Kernel-Zustand für Kernel %3 blockiert (das Build-Protokoll verweist auf einen fehlenden halb konfigurierten Kernel-Buildbaum — ein Zustandsartefakt, kein Modulfehler). Das Entfernen des betroffenen Kernels über die Kernel-Reparatur gibt den Build frei; führen Sie danach die Reparatur „Defekte Paketabhängigkeiten reparieren&quot; erneut aus.</translation>
+        <translation>Das Zielsystem enthält halb konfigurierte Paket(e) %1: der Build des DKMS-Moduls %2 wurde durch einen inkonsistenten Kernel-Zustand für Kernel %3 blockiert (das Build-Protokoll verweist auf ein fehlendes halb konfiguriertes Kernel-Build-Verzeichnis — ein Zustandsartefakt, kein Modulfehler). Das Entfernen des betroffenen Kernels über die Kernel-Reparatur gibt den Build frei; führen Sie danach die Reparatur „Defekte Paketabhängigkeiten reparieren&quot; erneut aus.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3625"/>
@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods Preflight: Header/Buildbaum für %1 vorhanden</translation>
+        <translation>akmods Preflight: Header/Build-Verzeichnis für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
@@ -2842,7 +2842,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4115"/>
         <source>akms preflight: headers/build tree present for %1</source>
-        <translation>akms Preflight: Header/Buildbaum für %1 vorhanden</translation>
+        <translation>akms Preflight: Header/Build-Verzeichnis für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4116"/>
@@ -3358,7 +3358,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4219"/>
         <source>DKMS preflight correction: build tree now present for %1</source>
-        <translation>DKMS-Preflight-Korrektur: Buildbaum jetzt für %1 vorhanden</translation>
+        <translation>DKMS-Preflight-Korrektur: Build-Verzeichnis jetzt für %1 vorhanden</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4220"/>
@@ -3405,7 +3405,7 @@
         <location filename="../src/MainWindow.cpp" line="4229"/>
         <location filename="../src/MainWindow.cpp" line="4230"/>
         <source>DKMS preflight: headers/build tree present for %1</source>
-        <translation>DKMS Preflight: Header/Buildbaum für %1 vorhanden</translation>
+        <translation>DKMS Preflight: Header/Build-Verzeichnis für %1 vorhanden</translation>
     </message>
     <message>
         <source>WARNING: the DKMS rebuild did not fully resolve %1 — the post-repair dkms status still reports it broken or with differences between built and installed modules.</source>
@@ -3424,7 +3424,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4234"/>
         <source>WARNING: DKMS preflight found no build tree for %1 and %2 is unavailable from configured repositories.</source>
-        <translation>WARNUNG: DKMS preflight fand keinen Buildbaum für %1 und %2 ist aus konfigurierten Repositories nicht verfügbar.</translation>
+        <translation>WARNUNG: DKMS preflight fand kein Build-Verzeichnis für %1 und %2 ist aus konfigurierten Repositories nicht verfügbar.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4235"/>
@@ -5368,7 +5368,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4677"/>
         <source>PackageKit daemon is running; it is only a conflict while it holds package-manager locks or spawns apt/dpkg.</source>
-        <translation>PackageKit-Daemon läuft; es ist nur ein Konflikt, während es Paket-Manager-Schlösser hält oder apt / dpkg hervorbringt.</translation>
+        <translation>PackageKit-Daemon läuft; es ist nur ein Konflikt, während es Paket-Manager-Locks hält oder apt / dpkg hervorbringt.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4678"/>
@@ -9879,7 +9879,7 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="31079"/>
         <source>Missing kernel build tree: install the matching %1 package for this kernel.</source>
-        <translation>Fehlender Kernel-Buildbaum: Installieren Sie das passende %1-Paket für diesen Kernel.</translation>
+        <translation>Fehlendes Kernel-Build-Verzeichnis: Installieren Sie das passende %1-Paket für diesen Kernel.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="31089"/>
@@ -10331,12 +10331,12 @@ Paket: %1
     <message>
         <location filename="../src/MainWindow.cpp" line="3564"/>
         <source>akms preflight found no build tree for installed kernel %1; install the matching %2 headers package (or boot a kernel that matches the installed headers) and retry.</source>
-        <translation>AKMS preflight fand keinen Buildbaum für installiertes kernel %1; installieren Sie das passende %2-Headerpaket (oder booten Sie ein kernel, das zu den installierten Headern passt) und wiederholen Sie es.</translation>
+        <translation>AKMS preflight fand kein Build-Verzeichnis für installiertes kernel %1; installieren Sie das passende %2-Headerpaket (oder booten Sie ein kernel, das zu den installierten Headern passt) und wiederholen Sie es.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3565"/>
         <source>akms preflight found no build tree for kernel %1: the installed %2 headers are newer (version %3). Reboot into the kernel matching the installed headers, or install headers matching %1 if they are still available.</source>
-        <translation>AKMS preflight fand keinen Buildbaum für kernel %1: Die installierten %2-Header sind neuer (Version %3). Starten Sie den kernel mit den installierten Headern neu oder installieren Sie Header mit %1, wenn sie noch verfügbar sind.</translation>
+        <translation>AKMS preflight fand kein Build-Verzeichnis für kernel %1: Die installierten %2-Header sind neuer (Version %3). Starten Sie den kernel mit den installierten Headern neu oder installieren Sie Header mit %1, wenn sie noch verfügbar sind.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="3657"/>

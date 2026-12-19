@@ -2827,7 +2827,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="4112"/>
         <source>akmods preflight: headers/build tree present for %1</source>
-        <translation>akmods preflight: headers/build tree présent pour %1</translation>
+        <translation>akmods preflight: en-têtes/arborescence de construction présent pour %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4113"/>
