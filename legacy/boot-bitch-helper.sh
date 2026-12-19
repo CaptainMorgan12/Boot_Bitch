@@ -71862,7 +71862,7 @@ dkms_incompat_remedy_install_prior_kernel()
 {
     local kver="$1" status_key="${2:-kernels}" entry mod_ver bound cand image_pkg pkg_set=""
     local switch_avail="" switch_note="" switch_out="" general=0 resolved=""
-    local prior_joined="" prior_refused="" uki_primary=false embedded=""
+    local prior_joined="" prior_refused="" uki_primary=false embedded="" confirm_text=""
     local -a prior_pkgs=()
     entry="$(dkms_incompat_for_kernel "$kver" || true)"
     if [[ -n "$entry" ]]; then
@@ -71930,9 +71930,22 @@ dkms_incompat_remedy_install_prior_kernel()
     if [[ "$(dkms_incompat_prior_kernel_boot_default_availability "$cand" 2>/dev/null || true)" == available ]]; then
         switch_avail=1
     fi
+    # Round 38 (the backend-aware CONFIRM — the 2026-12-18 ruling): the
+    # grubenv saved_entry write governs only the GRUB fallback on a
+    # UKI-primary layout, so the switch-avail CONFIRM names the fallback-only
+    # action there instead of the prompt-level "the system boots the prior
+    # kernel on the next reboot" overstatement (the completion already
+    # carries the -uki both-facts reason; the sibling make-default verb's
+    # CONFIRM is the same pattern).
+    is_tuxedo_uki_layout && uki_primary=true
     if (( general == 1 )); then
         if (( switch_avail == 1 )); then
-            if ! dkms_incompat_remedy_confirm "Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot."; then
+            if [[ "$uki_primary" == true ]]; then
+                confirm_text="Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series — AND set it as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel."
+            else
+                confirm_text="Install the prior compatible kernel $cand ($pkg_set) — the newest installable kernel older than the installed $kver within its series — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot."
+            fi
+            if ! dkms_incompat_remedy_confirm "$confirm_text"; then
                 msg_log prior-kernel-install-declined "$kver"
                 repair_change_status "$status_key" "unchanged|$(reason user-declined)"
                 return 0
@@ -71948,7 +71961,12 @@ dkms_incompat_remedy_install_prior_kernel()
             fi
         fi
     elif (( switch_avail == 1 )); then
-        if ! dkms_incompat_remedy_confirm "Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module's compatible version lands; the tool re-checks the repositories on the next diagnostic."; then
+        if [[ "$uki_primary" == true ]]; then
+            confirm_text="Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND set it as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel."
+        else
+            confirm_text="Install the prior repository kernel $cand ($pkg_set) — the newest kernel version the module $mod_ver still supports (its declared ceiling is kernel ${bound:-unknown}) — AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module's compatible version lands; the tool re-checks the repositories on the next diagnostic."
+        fi
+        if ! dkms_incompat_remedy_confirm "$confirm_text"; then
             msg_log module-prior-kernel-declined "$mod_ver"
             repair_change_status "$status_key" "unchanged|$(reason user-declined)"
             return 0

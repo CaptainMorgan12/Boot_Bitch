@@ -41591,6 +41591,20 @@ void MainWindow::updateKernelManagerActions()
     // the missing editor).
     if (!gateOk) {
         arm(m_kernelBootIntoButton, false, kernelManagerGateReason());
+    } else if (!selected->defaultBootKind.isEmpty()) {
+        // The selected kernel is ALREADY the next-boot default (the explicit
+        // saved selection names it, or the fallback basis — the running kernel
+        // on the host / the boot-history kernel on the target — is it): the
+        // switch would be a genuine no-op, so the button mutates per the
+        // selected kernel's state (like the hold/release pair) and disables
+        // with the honest "already the standard" reason instead of staying
+        // enabled for the already-default kernel (the user's TUXEDO finding).
+        arm(m_kernelBootIntoButton, false,
+            selected->defaultBootKind == QStringLiteral("explicit")
+                ? tr("This kernel is already the standard (next-boot default) kernel.")
+                : (selected->defaultBootSource == QStringLiteral("boot-history")
+                    ? tr("This kernel is already the next-boot default (the last successfully booted kernel).")
+                    : tr("This kernel is already the next-boot default (the running kernel).")));
     } else if (selected->bootSelection == QStringLiteral("available")) {
         arm(m_kernelBootIntoButton, true, QString());
     } else {

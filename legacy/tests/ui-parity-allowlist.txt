@@ -458,6 +458,9 @@ This entry is currently active (BootCurrent).
 This entry is the current GRUB default.
 This entry is the current GRUB legacy default.
 This entry is the current extlinux default.
+This kernel is already the next-boot default (the last successfully booted kernel).
+This kernel is already the next-boot default (the running kernel).
+This kernel is already the standard (next-boot default) kernel.
 To manage the running host's own entries, switch to Host Maintenance first.
 Trial-build and rebuild initramfs for installed kernels
 Trial-build and then rebuild all initramfs images for the %1

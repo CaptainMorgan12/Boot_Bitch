@@ -403,7 +403,7 @@
         <location filename="../src/MainWindow.cpp" line="2859"/>
         <location filename="../src/MainWindow.cpp" line="5300"/>
         <location filename="../src/MainWindow.cpp" line="11058"/>
-        <location filename="../src/MainWindow.cpp" line="42147"/>
+        <location filename="../src/MainWindow.cpp" line="42161"/>
         <source>GRUB configuration</source>
         <translation>Configurare GRUB</translation>
     </message>
@@ -447,7 +447,7 @@
         <location filename="../src/MainWindow.cpp" line="2861"/>
         <location filename="../src/MainWindow.cpp" line="5302"/>
         <location filename="../src/MainWindow.cpp" line="11052"/>
-        <location filename="../src/MainWindow.cpp" line="42037"/>
+        <location filename="../src/MainWindow.cpp" line="42051"/>
         <source>Graphical login / display manager</source>
         <translation>Autentificare grafică / manager de afișare</translation>
     </message>
@@ -856,7 +856,7 @@
     <message>
         <location filename="../src/MainWindow.cpp" line="2869"/>
         <location filename="../src/MainWindow.cpp" line="11055"/>
-        <location filename="../src/MainWindow.cpp" line="42188"/>
+        <location filename="../src/MainWindow.cpp" line="42202"/>
         <source>Num Lock at early boot stages</source>
         <translation>Num Lock la etapele de pornire timpurie</translation>
     </message>
@@ -7941,7 +7941,7 @@ Vederea ta reordonată a fost păstrată ca să poţi încerca din nou. Ieșirea
     <message>
         <location filename="../src/MainWindow.cpp" line="15319"/>
         <location filename="../src/MainWindow.cpp" line="15396"/>
-        <location filename="../src/MainWindow.cpp" line="41737"/>
+        <location filename="../src/MainWindow.cpp" line="41751"/>
         <source>Packages</source>
         <translation>Pachete</translation>
     </message>
@@ -8479,12 +8479,12 @@ Revizuiți jurnalele pentru rezultat.</translation>
         <translation type="vanished">Parcurgeți o sesiune ghidată de dovezi pentru a repara autentificarea grafică: restaurați managerul de autentificare implicit (derivat din dovezile pachetelor instalate, niciodată o hartă codificată) sau treceți la alt manager în spatele unei confirmări care numește schimbarea, fiecare pas este reverificat aici. Dacă bootul așteaptă un prompt de deblocare a discului, rutarea consolei este reparată pentru ca promptul să rămână vizibil; ajutorul nu pornește niciodată el însuși o sesiune grafică.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42046"/>
+        <location filename="../src/MainWindow.cpp" line="42060"/>
         <source>Detected backend GDM (Fedora naming): configuration in /etc/gdm/custom.conf.</source>
         <translation>Backend detectat GDM (denumire Fedora): configurație în /etc/gdm/custom.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42049"/>
+        <location filename="../src/MainWindow.cpp" line="42063"/>
         <source>Detected backend GDM3: configuration in /etc/gdm3/daemon.conf.</source>
         <translation>Backend detectat GDM3: configurație în /etc/gdm3/daemon.conf.</translation>
     </message>
@@ -8493,52 +8493,52 @@ Revizuiți jurnalele pentru rezultat.</translation>
         <translation type="vanished">Cu OpenRC, linkul simbolic al runlevelului implicit este restaurat fără pornirea managerului.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42074"/>
+        <location filename="../src/MainWindow.cpp" line="42088"/>
         <source>Walk an evidence-driven interactive session to repair the GPU driver; the menu adapts to the diagnostic evidence, each guarded step is re-verified in this window before the next option, and a one-boot nomodeset fallback keeps a console reachable on a broken driver.</source>
         <translation>Mergi pe o sesiune interactivă bazată pe dovezi pentru a repara driver-ul GPU; meniul se adaptează la probele de diagnosticare, fiecare pas păzit este reverificat în această fereastră înainte de următoarea opțiune, iar un nou modeset cu un singur boot păstrează o consolă accesibilă pe un driver defect.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42084"/>
+        <location filename="../src/MainWindow.cpp" line="42098"/>
         <source>Walk an evidence-driven interactive session to repair keyboard, mouse and touchpad input; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, the HID fallback and the initramfs keyboard modules.</source>
         <translation>Plimbați o sesiune interactivă bazată pe dovezi pentru a repara tastatura, intrarea mouse-ului și a touchpad-ului; meniul se adaptează la probele de diagnostic, fiecare acțiune este reverificată în această fereastră înainte de următoarea opțiune, iar pașii păziți acoperă drivere, module, firmware, liste negre, filajul HID și modulele de tastatură initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42095"/>
+        <location filename="../src/MainWindow.cpp" line="42109"/>
         <source>Walk an evidence-driven interactive session to repair the network stack; the menu adapts to the diagnostic evidence, each action is re-verified in this window before the next option, and the guarded steps cover drivers, modules, firmware, blacklists, initramfs NIC modules, addressing, routes and DNS. Live connectivity changes never touch the interface holding the default route.</source>
         <translation>Mergi o sesiune interactivă bazată pe dovezi pentru a repara stiva de rețea; meniul se adaptează la probele de diagnosticare, fiecare acțiune este reverificată în această fereastră înainte de următoarea opțiune, iar pașii păziți acoperă drivere, module, firmware, liste negre, module initramfs NIC, adrese, rute și DNS. Modificările de conectivitate live nu ating niciodată interfața care deține ruta implicită.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42117"/>
+        <location filename="../src/MainWindow.cpp" line="42131"/>
         <source>Repair the boot path with the detected backend&apos;s guarded installer or vendor builder, restoring one verified default-loader entry and preserving the other ESPs&apos; firmware entries and BootOrder.</source>
         <translation>Reparați calea de boot cu instalatorul protejat sau constructorul furnizorului backendului detectat, restaurând o intrare de încărcător implicit verificată și păstrând intrările firmware și BootOrder ale celorlalte ESP-uri.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42120"/>
+        <location filename="../src/MainWindow.cpp" line="42134"/>
         <source>Vendor UKI (e.g. the TUXEDO TUX.EFI builder): rebuilt or re-registered through its official builder.</source>
         <translation>UKI de furnizor (de ex., constructorul TUXEDO TUX.EFI): reconstruit sau reînregistrat prin constructorul său oficial.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42123"/>
+        <location filename="../src/MainWindow.cpp" line="42137"/>
         <source>Fedora GRUB2/BLS: repairs the boot code on a BIOS layout, leaving /boot/grub2/grub.cfg and the BLS entries intact.</source>
         <translation>Fedora GRUB2/BLS: repară codul de boot într-un layout BIOS, lăsând /boot/grub2/grub.cfg și intrările BLS intacte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42126"/>
+        <location filename="../src/MainWindow.cpp" line="42140"/>
         <source>syslinux/extlinux: repaired through its configuration and boot code, never through EFI.</source>
         <translation>syslinux/extlinux: reparat prin configurarea și codul de boot, niciodată prin EFI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42129"/>
+        <location filename="../src/MainWindow.cpp" line="42143"/>
         <source>GRUB EFI: a guarded grub-install on the validated ESP, restoring one verified vendor-loader entry if the installer only writes files.</source>
         <translation>GRUB EFI: un grub-install păzit pe ESP-ul validat, care restabilește o intrare de încărcător de furnizor verificată dacă instalatorul scrie doar fișiere.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42134"/>
+        <location filename="../src/MainWindow.cpp" line="42148"/>
         <source>A failed install restores the ESP backup; unrelated entries on other disks are never removed.</source>
         <translation>O instalare eșuată restabilește backup-ul ESP; intrările fără legătură de pe alte discuri nu sunt niciodată eliminate.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42166"/>
+        <location filename="../src/MainWindow.cpp" line="42180"/>
         <source>Check the running host or selected repair system&apos;s root, /boot, ESP and /home file systems read-only first, then repair only the devices that reported errors with their detected native check tools, each outcome reported back in this window. Offline repair refuses still-mounted file systems, the running host root is never repaired offline, and unsupported file systems are reported rather than guessed about.</source>
         <translation>Verificați mai întâi gazda care rulează sau sistemul de reparații selectat, /boot, ESP și /home file systems numai pentru citire first, apoi reparați numai dispozitivele care au raportat erori cu instrumentele de verificare native detectate, fiecare rezultat raportat înapoi în această fereastră. Reparația offline refuză sistemele de fișiere încă montate, rădăcina gazdei care rulează nu este niciodată reparată offline, și sistemele de fișiere nesusținute sunt raportate mai degrabă decât ghicit despre.</translation>
     </message>
@@ -8555,30 +8555,30 @@ Revizuiți jurnalele pentru rezultat.</translation>
         <translation type="vanished">Plimbați-vă prin repararea lipsă-casă cu dovezile medico-legale pe ecran: fiecare cont al cărui director de origine lipsește este re-creat din șablonul scheletului domeniului de aplicare cu dreptul de proprietate corectă, sau recuperate dintr-o sursă de rezervă dovedită (un instantaneu acasă sau punctul de anulare rollback) atunci când există. Nimic nu este creat sau copiat până când nu confirmați schimbarea exactă, și un Boot Bitch rollback dovedit ca traseele cauza la rollback acasă în loc de un orb re-crea.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42208"/>
+        <location filename="../src/MainWindow.cpp" line="42222"/>
         <source>Repair Missing Homes</source>
         <translation>Servicii de reparare a caselor lipsă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42373"/>
+        <location filename="../src/MainWindow.cpp" line="42387"/>
         <source>Walk through re-creating or recovering the missing user homes.</source>
         <translation>Mergi prin re-crearea sau recuperarea caselor de utilizatori lipsă.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25591"/>
-        <location filename="../src/MainWindow.cpp" line="43846"/>
+        <location filename="../src/MainWindow.cpp" line="43860"/>
         <source>Reboot required</source>
         <translation>Repornire necesară</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25592"/>
-        <location filename="../src/MainWindow.cpp" line="43847"/>
+        <location filename="../src/MainWindow.cpp" line="43861"/>
         <source>Reboot required for the completed change to take effect.</source>
         <translation>Repornirea necesară pentru ca modificarea completă să intre în vigoare.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="25593"/>
-        <location filename="../src/MainWindow.cpp" line="43848"/>
+        <location filename="../src/MainWindow.cpp" line="43862"/>
         <source>The following changes are staged and take effect at the next reboot:
 
 %1
@@ -8591,27 +8591,27 @@ Use Reboot Now to reboot immediately, or Later to keep working and reboot manual
 Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continua lucrul şi repornirea manuală.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44228"/>
+        <location filename="../src/MainWindow.cpp" line="44242"/>
         <source>User accounts repair refused: run the %1 diagnostic first (no cached environment evidence).</source>
         <translation>Reparația conturilor de utilizator refuzat: executați mai întâi diagnosticul %1 (fără dovezi de mediu cache).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44230"/>
+        <location filename="../src/MainWindow.cpp" line="44244"/>
         <source>User accounts repair unavailable</source>
         <translation>Repararea conturilor utilizatorilor nu este disponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44230"/>
+        <location filename="../src/MainWindow.cpp" line="44244"/>
         <source>Run the %1 diagnostic before starting the user accounts repair.</source>
         <translation>Rulați diagnosticul %1 înainte de a începe repararea conturilor de utilizator.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44423"/>
+        <location filename="../src/MainWindow.cpp" line="44437"/>
         <source>Full Repair plan finished with failures. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Plan complet de reparații terminat cu eșecuri. Revizuiți rezultatele per etapă (%1) în jurnale, apoi închideți această fereastră.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44425"/>
+        <location filename="../src/MainWindow.cpp" line="44439"/>
         <source>Full Repair plan finished. Review the per-stage results (%1) in Logs, then close this window.</source>
         <translation>Plan complet de reparaţii terminat. Revizuiți rezultatele per etapă (%1) în jurnale, apoi închideți această fereastră.</translation>
     </message>
@@ -8637,7 +8637,7 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     <message>
         <location filename="../src/MainWindow.cpp" line="9141"/>
         <location filename="../src/MainWindow.cpp" line="38931"/>
-        <location filename="../src/MainWindow.cpp" line="44840"/>
+        <location filename="../src/MainWindow.cpp" line="44854"/>
         <source>Repair file system errors</source>
         <translation>Erorile sistemului de fișiere de reparații</translation>
     </message>
@@ -8760,8 +8760,8 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11053"/>
-        <location filename="../src/MainWindow.cpp" line="42070"/>
-        <location filename="../src/MainWindow.cpp" line="44133"/>
+        <location filename="../src/MainWindow.cpp" line="42084"/>
+        <location filename="../src/MainWindow.cpp" line="44147"/>
         <source>GPU driver repair</source>
         <translation>Reparația driverului GPU</translation>
     </message>
@@ -8971,8 +8971,8 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11061"/>
-        <location filename="../src/MainWindow.cpp" line="42204"/>
-        <location filename="../src/MainWindow.cpp" line="44241"/>
+        <location filename="../src/MainWindow.cpp" line="42218"/>
+        <location filename="../src/MainWindow.cpp" line="44255"/>
         <source>Missing home repair</source>
         <translation>Lipsește reparații acasă</translation>
     </message>
@@ -9130,7 +9130,7 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="16485"/>
-        <location filename="../src/MainWindow.cpp" line="43510"/>
+        <location filename="../src/MainWindow.cpp" line="43524"/>
         <source>The privileged helper returned no diagnostic output.</source>
         <translation>Ajutor privilegiat returnat nici o ieșire diagnostic.</translation>
     </message>
@@ -9144,9 +9144,9 @@ Utilizaţi Reboot Now pentru a reporni imediat, sau mai târziu pentru a continu
         <location filename="../src/MainWindow.cpp" line="32349"/>
         <location filename="../src/MainWindow.cpp" line="32370"/>
         <location filename="../src/MainWindow.cpp" line="32563"/>
-        <location filename="../src/MainWindow.cpp" line="44472"/>
-        <location filename="../src/MainWindow.cpp" line="44790"/>
-        <location filename="../src/MainWindow.cpp" line="44986"/>
+        <location filename="../src/MainWindow.cpp" line="44486"/>
+        <location filename="../src/MainWindow.cpp" line="44804"/>
+        <location filename="../src/MainWindow.cpp" line="45000"/>
         <source>No system changes were detected; cached diagnostics remain valid.</source>
         <translation>Nu au fost detectate modificări ale sistemului; diagnosticele prin cache rămân valabile.</translation>
     </message>
@@ -9844,20 +9844,20 @@ Pachet: %1
         <location filename="../src/MainWindow.cpp" line="30959"/>
         <location filename="../src/MainWindow.cpp" line="39800"/>
         <location filename="../src/MainWindow.cpp" line="39802"/>
-        <location filename="../src/MainWindow.cpp" line="41634"/>
-        <location filename="../src/MainWindow.cpp" line="41637"/>
-        <location filename="../src/MainWindow.cpp" line="42303"/>
-        <location filename="../src/MainWindow.cpp" line="42316"/>
-        <location filename="../src/MainWindow.cpp" line="44115"/>
-        <location filename="../src/MainWindow.cpp" line="44117"/>
-        <location filename="../src/MainWindow.cpp" line="44146"/>
-        <location filename="../src/MainWindow.cpp" line="44148"/>
-        <location filename="../src/MainWindow.cpp" line="44169"/>
-        <location filename="../src/MainWindow.cpp" line="44171"/>
-        <location filename="../src/MainWindow.cpp" line="44196"/>
-        <location filename="../src/MainWindow.cpp" line="44198"/>
-        <location filename="../src/MainWindow.cpp" line="44228"/>
-        <location filename="../src/MainWindow.cpp" line="44230"/>
+        <location filename="../src/MainWindow.cpp" line="41648"/>
+        <location filename="../src/MainWindow.cpp" line="41651"/>
+        <location filename="../src/MainWindow.cpp" line="42317"/>
+        <location filename="../src/MainWindow.cpp" line="42330"/>
+        <location filename="../src/MainWindow.cpp" line="44129"/>
+        <location filename="../src/MainWindow.cpp" line="44131"/>
+        <location filename="../src/MainWindow.cpp" line="44160"/>
+        <location filename="../src/MainWindow.cpp" line="44162"/>
+        <location filename="../src/MainWindow.cpp" line="44183"/>
+        <location filename="../src/MainWindow.cpp" line="44185"/>
+        <location filename="../src/MainWindow.cpp" line="44210"/>
+        <location filename="../src/MainWindow.cpp" line="44212"/>
+        <location filename="../src/MainWindow.cpp" line="44242"/>
+        <location filename="../src/MainWindow.cpp" line="44244"/>
         <source>, </source>
         <translation type="unfinished"></translation>
     </message>
@@ -9911,11 +9911,11 @@ Pachet: %1
         <location filename="../src/MainWindow.cpp" line="39168"/>
         <location filename="../src/MainWindow.cpp" line="39173"/>
         <location filename="../src/MainWindow.cpp" line="39175"/>
-        <location filename="../src/MainWindow.cpp" line="42078"/>
-        <location filename="../src/MainWindow.cpp" line="42088"/>
-        <location filename="../src/MainWindow.cpp" line="42100"/>
-        <location filename="../src/MainWindow.cpp" line="42210"/>
-        <location filename="../src/MainWindow.cpp" line="42219"/>
+        <location filename="../src/MainWindow.cpp" line="42092"/>
+        <location filename="../src/MainWindow.cpp" line="42102"/>
+        <location filename="../src/MainWindow.cpp" line="42114"/>
+        <location filename="../src/MainWindow.cpp" line="42224"/>
+        <location filename="../src/MainWindow.cpp" line="42233"/>
         <source>Interactive tool — run individually</source>
         <translation>Instrument interactiv</translation>
     </message>
@@ -10134,12 +10134,12 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation>Niciun nucleu compatibil anterior nu se rezolvă în depozitele acestui scop pentru acest nucleu; acțiunea «Instalați un nucleu mai vechi» nu se aplică.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42021"/>
+        <location filename="../src/MainWindow.cpp" line="42035"/>
         <source>This maps directly to Settings → Upgrade installed packages.</source>
         <translation>Această hartă se referă direct la Setări → Upgrade pachete instalate.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42027"/>
+        <location filename="../src/MainWindow.cpp" line="42041"/>
         <source>Rebuild out-of-tree kernel modules for kernels installed in the running host or selected repair system using the detected %1 build system. The helper refuses this action when the detected build system is not installed in the selected system.</source>
         <translation>Reconstruiţi module de nucleu out-of-tree pentru nuclee instalate în gazda de funcţionare sau în sistemul de reparaţii selectat utilizând sistemul de construcţie %1 detectat. Ajutorul refuză această acţiune atunci când sistemul de construcţie detectat nu este instalat în sistemul selectat.</translation>
     </message>
@@ -10148,33 +10148,33 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation type="vanished">Reconciliați rădăcina cu artefactele sale de boot după o actualizare parțială sau o restaurare de instantaneu: validați mapper/crypttab, reconstruiți imaginile initramfs ale nucleelor instalate, reparați calea bootloaderului și regenerați configurația acestuia, fiecare pas este reverificat aici; o reparație EFI / UKI deja executată în această sesiune este reutilizată în timp ce validarea mapper/crypttab și reconcilierea initramfs continuă. Nucleele și intrările de boot fără legătură nu sunt niciodată șterse.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42181"/>
+        <location filename="../src/MainWindow.cpp" line="42195"/>
         <source>Fedora BIOS targets regenerate only the dracut images and the GRUB2 configuration; the guarded boot-code reinstall stays in the GRUB stage.</source>
         <translation>Țintele Fedora BIOS regenerează doar imaginile dracut și configurația GRUB2; reinstalarea protejată a codului de boot rămâne în etapa GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42286"/>
-        <location filename="../src/MainWindow.cpp" line="42295"/>
-        <location filename="../src/MainWindow.cpp" line="42324"/>
+        <location filename="../src/MainWindow.cpp" line="42300"/>
+        <location filename="../src/MainWindow.cpp" line="42309"/>
+        <location filename="../src/MainWindow.cpp" line="42338"/>
         <source>
 Status: unavailable — %1</source>
         <translation>
 Stare: indisponibilă — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42318"/>
+        <location filename="../src/MainWindow.cpp" line="42332"/>
         <source>
 Status: unavailable — missing diagnostic: %1</source>
         <translation>
 Stare: nu se aplică diagnosticul lipsă: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42351"/>
+        <location filename="../src/MainWindow.cpp" line="42365"/>
         <source>Rebuild %1 kernel modules.</source>
         <translation>Reconstruiţi module de nucleu %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42371"/>
+        <location filename="../src/MainWindow.cpp" line="42385"/>
         <source>Choose a kernel repair action from the evidence.</source>
         <translation>Alegeți o acțiune de reparare a nucleului din probe.</translation>
     </message>
@@ -10254,102 +10254,102 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <translation>Ultima pornire reușită a folosit acest nucleu (nucleul care rulează).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41614"/>
+        <location filename="../src/MainWindow.cpp" line="41628"/>
         <source>held kernel %1 — removal is refused; use the release action to lift the hold</source>
         <translation>nucleu reținut %1 — eliminarea este refuzată; folosiți acțiunea de eliberare pentru a ridica reținerea.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41880"/>
+        <location filename="../src/MainWindow.cpp" line="41894"/>
         <source>Select an installable additional kernel family (the mainline row is informational — mainline builds are external downloads this tool never fetches automatically).</source>
         <translation>Selectați o familie suplimentară de nuclee instalabilă (rândul mainline este informațional — buildurile mainline sunt descărcări externe pe care acest instrument nu le obține niciodată automat).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42030"/>
+        <location filename="../src/MainWindow.cpp" line="42044"/>
         <source>A rebuild that still leaves broken or mismatched records offers guarded remedies: remove the stale broken records whose source directories are gone, or force-reinstall the mismatched modules and regenerate the initramfs.</source>
         <translation>O reconstrucție care lasă în continuare înregistrări defecte sau neconcordante oferă remedii protejate: eliminați înregistrările învechite defecte ale căror directoare sursă au dispărut sau reinstalați forțat modulele neconcordante și regenerați initramfs-ul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42063"/>
+        <location filename="../src/MainWindow.cpp" line="42077"/>
         <source>The runlevel link is restored.</source>
         <translation>Legătura de nivel este restaurată.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42076"/>
+        <location filename="../src/MainWindow.cpp" line="42090"/>
         <source>Repair GPU driver</source>
         <translation>Driver GPU de reparații</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42339"/>
+        <location filename="../src/MainWindow.cpp" line="42353"/>
         <source>Run the read-only safety preflight.</source>
         <translation>Rulați Preflight de siguranță numai citire.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42341"/>
+        <location filename="../src/MainWindow.cpp" line="42355"/>
         <source>Check and repair the detected file systems.</source>
         <translation>Verificați și reparați sistemele de fișiere detectate.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42343"/>
+        <location filename="../src/MainWindow.cpp" line="42357"/>
         <source>Complete interrupted package configuration.</source>
         <translation>Configuraţia completă întreruptă a ambalajului.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42345"/>
+        <location filename="../src/MainWindow.cpp" line="42359"/>
         <source>Repair broken package dependencies.</source>
         <translation>Repararea dependențe pachet rupt.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42347"/>
+        <location filename="../src/MainWindow.cpp" line="42361"/>
         <source>Refresh package metadata.</source>
         <translation>Reîmprospătează metadatele pachetului.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42349"/>
+        <location filename="../src/MainWindow.cpp" line="42363"/>
         <source>Simulate and apply a safe package upgrade.</source>
         <translation>Simulați și aplicați o actualizare sigură a pachetului.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42353"/>
+        <location filename="../src/MainWindow.cpp" line="42367"/>
         <source>Restore the graphical login manager.</source>
         <translation>Restaurați managerul grafic de autentificare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42361"/>
+        <location filename="../src/MainWindow.cpp" line="42375"/>
         <source>Rebuild initramfs images.</source>
         <translation>Reconstruiește imagini initramfs.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42363"/>
+        <location filename="../src/MainWindow.cpp" line="42377"/>
         <source>Repair the EFI / UKI boot path.</source>
         <translation>Repara calea de boot EFI / UKI.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42365"/>
+        <location filename="../src/MainWindow.cpp" line="42379"/>
         <source>Regenerate the GRUB2 configuration.</source>
         <translation>Regenerează configurația GRUB2.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42365"/>
+        <location filename="../src/MainWindow.cpp" line="42379"/>
         <source>Regenerate the GRUB configuration.</source>
         <translation>Regenerează configurația GRUB.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42367"/>
+        <location filename="../src/MainWindow.cpp" line="42381"/>
         <source>Regenerate the extlinux configuration.</source>
         <translation>Regenerează configurația extlinux.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42369"/>
+        <location filename="../src/MainWindow.cpp" line="42383"/>
         <source>Reconcile the boot stack.</source>
         <translation>Reconcile stiva de boot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42375"/>
+        <location filename="../src/MainWindow.cpp" line="42389"/>
         <source>No repair workflow is registered.</source>
         <translation>Nici un flux de lucru de reparații este înregistrat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42383"/>
+        <location filename="../src/MainWindow.cpp" line="42397"/>
         <source>Reuses this session&apos;s bootloader repair; mapper/crypttab and initramfs still run.</source>
         <translation>Reutilizează reparația bootloader acestei sesiuni; mapper/cripttab și initramfs încă rulează.</translation>
     </message>
@@ -10651,7 +10651,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="11377"/>
         <location filename="../src/MainWindow.cpp" line="15319"/>
         <location filename="../src/MainWindow.cpp" line="15387"/>
-        <location filename="../src/MainWindow.cpp" line="41737"/>
+        <location filename="../src/MainWindow.cpp" line="41751"/>
         <source>Status</source>
         <translation>Stare</translation>
     </message>
@@ -10862,7 +10862,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="10659"/>
         <location filename="../src/MainWindow.cpp" line="27817"/>
-        <location filename="../src/MainWindow.cpp" line="43253"/>
+        <location filename="../src/MainWindow.cpp" line="43267"/>
         <source>Ready</source>
         <translation>Gata.</translation>
     </message>
@@ -10924,7 +10924,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10930"/>
-        <location filename="../src/MainWindow.cpp" line="44294"/>
+        <location filename="../src/MainWindow.cpp" line="44308"/>
         <source>Run Full Repair</source>
         <translation>Reparații complete</translation>
     </message>
@@ -10940,37 +10940,37 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="10998"/>
-        <location filename="../src/MainWindow.cpp" line="44256"/>
-        <location filename="../src/MainWindow.cpp" line="44369"/>
-        <location filename="../src/MainWindow.cpp" line="44390"/>
+        <location filename="../src/MainWindow.cpp" line="44270"/>
+        <location filename="../src/MainWindow.cpp" line="44383"/>
+        <location filename="../src/MainWindow.cpp" line="44404"/>
         <source>Full Repair</source>
         <translation>Reparație completă</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11043"/>
-        <location filename="../src/MainWindow.cpp" line="41961"/>
+        <location filename="../src/MainWindow.cpp" line="41975"/>
         <source>Validate environment</source>
         <translation>Validarea mediului</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11044"/>
-        <location filename="../src/MainWindow.cpp" line="42162"/>
-        <location filename="../src/MainWindow.cpp" line="44781"/>
-        <location filename="../src/MainWindow.cpp" line="44812"/>
+        <location filename="../src/MainWindow.cpp" line="42176"/>
+        <location filename="../src/MainWindow.cpp" line="44795"/>
+        <location filename="../src/MainWindow.cpp" line="44826"/>
         <source>File system repair</source>
         <translation>Reparația sistemului de fișiere</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11045"/>
-        <location filename="../src/MainWindow.cpp" line="41969"/>
-        <location filename="../src/MainWindow.cpp" line="43928"/>
+        <location filename="../src/MainWindow.cpp" line="41983"/>
+        <location filename="../src/MainWindow.cpp" line="43942"/>
         <source>Complete package configuration</source>
         <translation>Configurare pachet complet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11046"/>
-        <location filename="../src/MainWindow.cpp" line="41976"/>
-        <location filename="../src/MainWindow.cpp" line="43932"/>
+        <location filename="../src/MainWindow.cpp" line="41990"/>
+        <location filename="../src/MainWindow.cpp" line="43946"/>
         <source>Repair broken dependencies</source>
         <translation>Repararea dependențelor rupte</translation>
     </message>
@@ -10978,41 +10978,41 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="11047"/>
         <location filename="../src/MainWindow.cpp" line="15224"/>
         <location filename="../src/MainWindow.cpp" line="38934"/>
-        <location filename="../src/MainWindow.cpp" line="41987"/>
-        <location filename="../src/MainWindow.cpp" line="43096"/>
-        <location filename="../src/MainWindow.cpp" line="43936"/>
+        <location filename="../src/MainWindow.cpp" line="42001"/>
+        <location filename="../src/MainWindow.cpp" line="43110"/>
+        <location filename="../src/MainWindow.cpp" line="43950"/>
         <source>Refresh package metadata</source>
         <translation>Actualizează metadatele pachetului</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11048"/>
         <location filename="../src/MainWindow.cpp" line="38935"/>
-        <location filename="../src/MainWindow.cpp" line="41998"/>
-        <location filename="../src/MainWindow.cpp" line="43940"/>
+        <location filename="../src/MainWindow.cpp" line="42012"/>
+        <location filename="../src/MainWindow.cpp" line="43954"/>
         <source>Upgrade installed packages</source>
         <translation>Actualizează pachetele instalate</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11051"/>
-        <location filename="../src/MainWindow.cpp" line="42102"/>
+        <location filename="../src/MainWindow.cpp" line="42116"/>
         <source>Initramfs</source>
         <translation>Initramfs</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11057"/>
-        <location filename="../src/MainWindow.cpp" line="42114"/>
+        <location filename="../src/MainWindow.cpp" line="42128"/>
         <source>EFI / UKI bootloader</source>
         <translation>EFI / UKI bootloader</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11059"/>
-        <location filename="../src/MainWindow.cpp" line="42155"/>
+        <location filename="../src/MainWindow.cpp" line="42169"/>
         <source>extlinux configuration</source>
         <translation>Configurare extlinux</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11060"/>
-        <location filename="../src/MainWindow.cpp" line="42173"/>
+        <location filename="../src/MainWindow.cpp" line="42187"/>
         <source>Boot stack reconciliation</source>
         <translation>Reconcilierea stiva de boot</translation>
     </message>
@@ -11023,13 +11023,13 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11109"/>
-        <location filename="../src/MainWindow.cpp" line="41913"/>
+        <location filename="../src/MainWindow.cpp" line="41927"/>
         <source>Select a repair tool</source>
         <translation>Alegeți un instrument de reparații</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11112"/>
-        <location filename="../src/MainWindow.cpp" line="41916"/>
+        <location filename="../src/MainWindow.cpp" line="41930"/>
         <source>Run Tool</source>
         <translation>Rulează</translation>
     </message>
@@ -11055,7 +11055,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="25597"/>
         <location filename="../src/MainWindow.cpp" line="26263"/>
         <location filename="../src/MainWindow.cpp" line="26275"/>
-        <location filename="../src/MainWindow.cpp" line="43852"/>
+        <location filename="../src/MainWindow.cpp" line="43866"/>
         <source>Reboot Now</source>
         <translation>Repornește</translation>
     </message>
@@ -11064,7 +11064,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="11282"/>
         <location filename="../src/MainWindow.cpp" line="22935"/>
         <location filename="../src/MainWindow.cpp" line="25598"/>
-        <location filename="../src/MainWindow.cpp" line="43853"/>
+        <location filename="../src/MainWindow.cpp" line="43867"/>
         <source>Later</source>
         <translation>Mai târziu</translation>
     </message>
@@ -11760,7 +11760,7 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="4966"/>
         <location filename="../src/MainWindow.cpp" line="15222"/>
         <location filename="../src/MainWindow.cpp" line="38932"/>
-        <location filename="../src/MainWindow.cpp" line="44274"/>
+        <location filename="../src/MainWindow.cpp" line="44288"/>
         <source>Complete interrupted package configuration</source>
         <translation>Configuraţia completă întreruptă a ambalajului</translation>
     </message>
@@ -11768,13 +11768,13 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
         <location filename="../src/MainWindow.cpp" line="5012"/>
         <location filename="../src/MainWindow.cpp" line="15223"/>
         <location filename="../src/MainWindow.cpp" line="38933"/>
-        <location filename="../src/MainWindow.cpp" line="43093"/>
+        <location filename="../src/MainWindow.cpp" line="43107"/>
         <source>Repair broken package dependencies</source>
         <translation>Reparații defect de dependență pachet</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15225"/>
-        <location filename="../src/MainWindow.cpp" line="43099"/>
+        <location filename="../src/MainWindow.cpp" line="43113"/>
         <source>Upgrade installed packages (adaptive APT simulation)</source>
         <translation>Actualizează pachetele instalate ( Simulare adaptivă APT)</translation>
     </message>
@@ -11785,34 +11785,34 @@ Stare: nu se aplică diagnosticul lipsă: %1</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15228"/>
-        <location filename="../src/MainWindow.cpp" line="43107"/>
+        <location filename="../src/MainWindow.cpp" line="43121"/>
         <source>Restore detected graphical login manager and graphical.target</source>
         <translation>Restabilește managerul de autentificare grafică detectat și grafic. ţintă</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15227"/>
         <location filename="../src/MainWindow.cpp" line="38941"/>
-        <location filename="../src/MainWindow.cpp" line="43110"/>
+        <location filename="../src/MainWindow.cpp" line="43124"/>
         <source>Rebuild initramfs after mapper/crypttab validation</source>
         <translation>Reconstruiește initramfs după validarea mapper/cripttab</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15229"/>
-        <location filename="../src/MainWindow.cpp" line="43087"/>
+        <location filename="../src/MainWindow.cpp" line="43101"/>
         <source>Repair EFI / UKI boot path (explicit target ESP repair)</source>
         <translation>Reparaţie Tra 25X / Tra 26X cale de boot (ţinta explicită ESP reparaţie)</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15230"/>
         <location filename="../src/MainWindow.cpp" line="38944"/>
-        <location filename="../src/MainWindow.cpp" line="43090"/>
+        <location filename="../src/MainWindow.cpp" line="43104"/>
         <source>Update GRUB configuration</source>
         <translation>Actualizează configurația GRUB</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="15231"/>
         <location filename="../src/MainWindow.cpp" line="38945"/>
-        <location filename="../src/MainWindow.cpp" line="43113"/>
+        <location filename="../src/MainWindow.cpp" line="43127"/>
         <source>Update extlinux configuration</source>
         <translation>Actualizează configurația extlinux</translation>
     </message>
@@ -12322,8 +12322,8 @@ Ieșirea completă a ajutorului este disponibilă în jurnale.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="17359"/>
         <location filename="../src/MainWindow.cpp" line="20302"/>
-        <location filename="../src/MainWindow.cpp" line="43242"/>
-        <location filename="../src/MainWindow.cpp" line="43279"/>
+        <location filename="../src/MainWindow.cpp" line="43256"/>
+        <location filename="../src/MainWindow.cpp" line="43293"/>
         <source>The privileged Boot Bitch helper was not found. Rebuild or install this source tree.</source>
         <translation>Ajutorul Boot Bitch privilegiat nu a fost găsit. Reconstruieşte sau instalează acest arbore sursă.</translation>
     </message>
@@ -13159,7 +13159,7 @@ Gazda reporneşte doar după această confirmare separată.</translation>
     <message>
         <location filename="../src/MainWindow.cpp" line="11049"/>
         <location filename="../src/MainWindow.cpp" line="39820"/>
-        <location filename="../src/MainWindow.cpp" line="42212"/>
+        <location filename="../src/MainWindow.cpp" line="42226"/>
         <source>Kernel repair</source>
         <translation>Reparații Kernel</translation>
     </message>
@@ -13547,7 +13547,7 @@ Surse:
     <message>
         <location filename="../src/MainWindow.cpp" line="30737"/>
         <location filename="../src/MainWindow.cpp" line="30943"/>
-        <location filename="../src/MainWindow.cpp" line="43222"/>
+        <location filename="../src/MainWindow.cpp" line="43236"/>
         <source>Select a repair target in Systems first.</source>
         <translation>Selectați o țintă de reparații în sisteme mai întâi.</translation>
     </message>
@@ -13618,15 +13618,15 @@ Surse:
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11054"/>
-        <location filename="../src/MainWindow.cpp" line="42080"/>
-        <location filename="../src/MainWindow.cpp" line="44159"/>
+        <location filename="../src/MainWindow.cpp" line="42094"/>
+        <location filename="../src/MainWindow.cpp" line="44173"/>
         <source>Input device repair</source>
         <translation>Reparația dispozitivului de intrare</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="11056"/>
-        <location filename="../src/MainWindow.cpp" line="42090"/>
-        <location filename="../src/MainWindow.cpp" line="44182"/>
+        <location filename="../src/MainWindow.cpp" line="42104"/>
+        <location filename="../src/MainWindow.cpp" line="44196"/>
         <source>Network / connectivity repair</source>
         <translation>Rețea/repararea conectivității</translation>
     </message>
@@ -15038,7 +15038,7 @@ Ieșirea ajutorului conține HOME_ROLLBACK_CANCEL_RECOVERY și orice linii CRITI
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="30915"/>
-        <location filename="../src/MainWindow.cpp" line="42296"/>
+        <location filename="../src/MainWindow.cpp" line="42310"/>
         <source>A diagnostic run is still in progress for this scope; this repair unlocks automatically when the run completes.</source>
         <translation>Un diagnostic este încă în curs de desfășurare pentru acest domeniu de aplicare; această reparație se deblochează automat atunci când rula se termină.</translation>
     </message>
@@ -15629,7 +15629,7 @@ Ieșirea ajutorului conține HOME_ROLLBACK_CANCEL_RECOVERY și orice linii CRITI
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="32268"/>
-        <location filename="../src/MainWindow.cpp" line="44509"/>
+        <location filename="../src/MainWindow.cpp" line="44523"/>
         <source>selected system was modified by repair action. Regenerate diagnostics before the next repair.</source>
         <translation>sistemul selectat a fost modificat prin acţiune de reparare. Regeneraţi diagnosticul înainte de următoarea reparaţie.</translation>
     </message>
@@ -15638,7 +15638,7 @@ Ieșirea ajutorului conține HOME_ROLLBACK_CANCEL_RECOVERY și orice linii CRITI
         <location filename="../src/MainWindow.cpp" line="32744"/>
         <location filename="../src/MainWindow.cpp" line="32852"/>
         <location filename="../src/MainWindow.cpp" line="32888"/>
-        <location filename="../src/MainWindow.cpp" line="44510"/>
+        <location filename="../src/MainWindow.cpp" line="44524"/>
         <source>selected system was modified by repair action. Stale cached diagnostic sections: %1. They will be regenerated automatically before the next repair.</source>
         <translation>sistemul selectat a fost modificat prin acţiune de reparare. Secţiuni de diagnostic vechi: %1. Vor fi regenerate automat înainte de următoarea reparaţie.</translation>
     </message>
@@ -16708,7 +16708,7 @@ Subvolumul /home de pre-rollback conservat a fost restaurat ca /home — /home-u
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38942"/>
-        <location filename="../src/MainWindow.cpp" line="44213"/>
+        <location filename="../src/MainWindow.cpp" line="44227"/>
         <source>Restore detected graphical login manager</source>
         <translation>Restaurează administratorul de autentificare grafică detectat</translation>
     </message>
@@ -16719,31 +16719,31 @@ Subvolumul /home de pre-rollback conservat a fost restaurat ca /home — /home-u
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38957"/>
-        <location filename="../src/MainWindow.cpp" line="43148"/>
+        <location filename="../src/MainWindow.cpp" line="43162"/>
         <source>Reinstall Alpine GRUB EFI loader</source>
         <translation>Încărcător alpin Reinstalare GRUB EFI</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38959"/>
-        <location filename="../src/MainWindow.cpp" line="43151"/>
+        <location filename="../src/MainWindow.cpp" line="43165"/>
         <source>Regenerate Alpine GRUB configuration</source>
         <translation>Regenerează configurația GRUB alpină</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38969"/>
-        <location filename="../src/MainWindow.cpp" line="43121"/>
+        <location filename="../src/MainWindow.cpp" line="43135"/>
         <source>Update GRUB2 configuration</source>
         <translation>Actualizează configurația GRUB2</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38971"/>
-        <location filename="../src/MainWindow.cpp" line="43124"/>
+        <location filename="../src/MainWindow.cpp" line="43138"/>
         <source>Reinstall GRUB2 bootloader</source>
         <translation>Reinstalare GRUB2 bootloader</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="38978"/>
-        <location filename="../src/MainWindow.cpp" line="43195"/>
+        <location filename="../src/MainWindow.cpp" line="43209"/>
         <source>Rebuild initramfs (dracut)</source>
         <translation>Reconstrucție initramfs (dracut)</translation>
     </message>
@@ -16784,7 +16784,7 @@ Subvolumul /home de pre-rollback conservat a fost restaurat ca /home — /home-u
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="39102"/>
-        <location filename="../src/MainWindow.cpp" line="44256"/>
+        <location filename="../src/MainWindow.cpp" line="44270"/>
         <source>No Full Repair stages are selected.</source>
         <translation>Nu sunt selectate etape de reparare completă.</translation>
     </message>
@@ -17018,7 +17018,7 @@ Subvolumul /home de pre-rollback conservat a fost restaurat ca /home — /home-u
     <message>
         <location filename="../src/MainWindow.cpp" line="40312"/>
         <location filename="../src/MainWindow.cpp" line="40318"/>
-        <location filename="../src/MainWindow.cpp" line="41662"/>
+        <location filename="../src/MainWindow.cpp" line="41676"/>
         <source>Kernel manager</source>
         <translation>Managerul nucleului</translation>
     </message>
@@ -17148,7 +17148,7 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
     <message>
         <location filename="../src/MainWindow.cpp" line="40463"/>
         <location filename="../src/MainWindow.cpp" line="40495"/>
-        <location filename="../src/MainWindow.cpp" line="41719"/>
+        <location filename="../src/MainWindow.cpp" line="41733"/>
         <source>Load additional kernels</source>
         <translation>Încărcați nuclee suplimentare</translation>
     </message>
@@ -17289,13 +17289,13 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="41553"/>
-        <location filename="../src/MainWindow.cpp" line="41604"/>
+        <location filename="../src/MainWindow.cpp" line="41618"/>
         <source>This scope&apos;s package backend has no kernel hold mechanism.</source>
         <translation>Backendul de pachete al acestui scop nu are niciun mecanism de reținere a nucleului.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="41554"/>
-        <location filename="../src/MainWindow.cpp" line="41605"/>
+        <location filename="../src/MainWindow.cpp" line="41619"/>
         <source>Kernel holds are not supported on this scope: %1</source>
         <translation>Reținerile nucleului nu sunt acceptate în acest scop: %1</translation>
     </message>
@@ -17359,12 +17359,12 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation type="vanished">«Pornire de pe el» se aplică unui nucleu mai vechi instalat, în timp ce o compilare de modul incompatibilă blochează unul mai nou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41606"/>
+        <location filename="../src/MainWindow.cpp" line="41620"/>
         <source>This kernel&apos;s packages are already held.</source>
         <translation>Pachetele acestui nucleu sunt deja reținute.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41608"/>
+        <location filename="../src/MainWindow.cpp" line="41622"/>
         <source>This kernel has no held packages.</source>
         <translation>Acest nucleu nu are pachete reținute.</translation>
     </message>
@@ -17373,77 +17373,77 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation type="vanished">Pachetele acestui nucleu sunt reținute; eliberați mai întâi reținerea (o reținere nu este ridicată niciodată automat).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41617"/>
+        <location filename="../src/MainWindow.cpp" line="41631"/>
         <source>This kernel is not a removal candidate (it is protected as running/newest, or healthy).</source>
         <translation>Acest nucleu nu este un candidat la eliminare (este protejat ca în execuție/cel mai nou sau este sănătos).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41634"/>
+        <location filename="../src/MainWindow.cpp" line="41648"/>
         <source>Kernel manager action refused: run the %1 diagnostic first (no cached kernel evidence).</source>
         <translation>Acțiunea managerului nucleului a fost refuzată: rulați mai întâi diagnosticul %1 (fără dovezi de nucleu în cache).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41636"/>
+        <location filename="../src/MainWindow.cpp" line="41650"/>
         <source>Kernel manager unavailable</source>
         <translation>Managerul nucleului indisponibil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41637"/>
+        <location filename="../src/MainWindow.cpp" line="41651"/>
         <source>Run the %1 diagnostic before using the Kernel manager.</source>
         <translation>Rulați diagnosticul %1 înainte de a utiliza managerul nucleului.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41728"/>
+        <location filename="../src/MainWindow.cpp" line="41742"/>
         <source>The additional kernel families this scope&apos;s repositories prove installable, plus the honest mainline state. Installing a family loads its exact package pair through the guarded package backend and offers the next-boot switch.</source>
         <translation>Familiile suplimentare de nuclee pe care depozitele acestui scop le dovedesc instalabile, plus starea mainline onestă. Instalarea unei familii încarcă perechea sa exactă de pachete prin backendul de pachete păzit și oferă comutarea următorului boot.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41737"/>
+        <location filename="../src/MainWindow.cpp" line="41751"/>
         <source>Family</source>
         <translation>Familie</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41737"/>
+        <location filename="../src/MainWindow.cpp" line="41751"/>
         <source>Version</source>
         <translation>Versiune</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41764"/>
+        <location filename="../src/MainWindow.cpp" line="41778"/>
         <source>installable</source>
         <translation>instalabil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41767"/>
+        <location filename="../src/MainWindow.cpp" line="41781"/>
         <source>not installable — %1</source>
         <translation>neinstalabil — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41771"/>
+        <location filename="../src/MainWindow.cpp" line="41785"/>
         <source>unproven — %1</source>
         <translation>nedovedit — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41775"/>
+        <location filename="../src/MainWindow.cpp" line="41789"/>
         <source>foreign source — %1</source>
         <translation>sursă străină — %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41779"/>
+        <location filename="../src/MainWindow.cpp" line="41793"/>
         <source>unproven</source>
         <translation>nedovedit</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41797"/>
+        <location filename="../src/MainWindow.cpp" line="41811"/>
         <source>mainline</source>
         <translation>mainline</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41865"/>
+        <location filename="../src/MainWindow.cpp" line="41879"/>
         <source>Install selected family</source>
         <translation>Instalați familia selectată</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41866"/>
+        <location filename="../src/MainWindow.cpp" line="41880"/>
         <source>Close</source>
         <translation>Închide</translation>
     </message>
@@ -17452,82 +17452,82 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation type="vanished">Selectați o familie suplimentară de nuclee instalabilă (rândul mainline trece prin dovada izolată a reparației nucleului).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41914"/>
+        <location filename="../src/MainWindow.cpp" line="41928"/>
         <source>Select a tool to review its workflow.</source>
         <translation>Selectaţi un instrument pentru a revizui fluxul său de lucru.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41962"/>
+        <location filename="../src/MainWindow.cpp" line="41976"/>
         <source>Check the running host or selected repair system&apos;s mounts, filesystem metadata, boot files, mapper consistency and dependency readiness before any repair action. This is an independent safety preflight rather than an optional Full Repair stage.</source>
         <translation>Verificați monturile gazdei de funcționare sau ale sistemului de reparații selectat, metadatele sistemului de fișiere, fișierele de boot, consistența mapperului și disponibilitatea dependenței înainte de orice acțiune de reparații. Acesta este mai degrabă un Preflight independent de siguranță decât o etapă opțională de reparații complete.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41965"/>
+        <location filename="../src/MainWindow.cpp" line="41979"/>
         <source>Validate</source>
         <translation>Validare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41967"/>
+        <location filename="../src/MainWindow.cpp" line="41981"/>
         <source>Full Repair: automatic safety preflight</source>
         <translation>Reparație completă: Preflight automat de siguranță</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41970"/>
+        <location filename="../src/MainWindow.cpp" line="41984"/>
         <source>Complete interrupted dpkg package configuration in the running host or selected repair system. This is the same stage controlled by Settings → Full Repair plan → Complete interrupted package configuration, but it can also be run independently here.</source>
         <translation>Configurația completă întreruptă a pachetului dpkg în gazda curentă sau în sistemul de reparații selectat. Aceasta este aceeaşi etapă controlată de Setări → Plan complet de reparaţii → Configuraţia completă a pachetului întrerupt, dar poate fi de asemenea rulat independent aici.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41972"/>
+        <location filename="../src/MainWindow.cpp" line="41986"/>
         <source>Complete Configuration</source>
         <translation>Configurare completă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41974"/>
-        <location filename="../src/MainWindow.cpp" line="41985"/>
-        <location filename="../src/MainWindow.cpp" line="41996"/>
-        <location filename="../src/MainWindow.cpp" line="42024"/>
-        <location filename="../src/MainWindow.cpp" line="42035"/>
-        <location filename="../src/MainWindow.cpp" line="42068"/>
-        <location filename="../src/MainWindow.cpp" line="42111"/>
-        <location filename="../src/MainWindow.cpp" line="42138"/>
-        <location filename="../src/MainWindow.cpp" line="42153"/>
-        <location filename="../src/MainWindow.cpp" line="42160"/>
-        <location filename="../src/MainWindow.cpp" line="42171"/>
+        <location filename="../src/MainWindow.cpp" line="41988"/>
+        <location filename="../src/MainWindow.cpp" line="41999"/>
+        <location filename="../src/MainWindow.cpp" line="42010"/>
+        <location filename="../src/MainWindow.cpp" line="42038"/>
+        <location filename="../src/MainWindow.cpp" line="42049"/>
+        <location filename="../src/MainWindow.cpp" line="42082"/>
+        <location filename="../src/MainWindow.cpp" line="42125"/>
+        <location filename="../src/MainWindow.cpp" line="42152"/>
+        <location filename="../src/MainWindow.cpp" line="42167"/>
+        <location filename="../src/MainWindow.cpp" line="42174"/>
+        <location filename="../src/MainWindow.cpp" line="42185"/>
         <source>Full Repair plan: %1</source>
         <translation>Plan de reparaţii complete: %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41977"/>
+        <location filename="../src/MainWindow.cpp" line="41991"/>
         <source>Repair package dependencies in the running host or selected repair system after the mandatory safety preflight. Debian/Ubuntu uses APT; Arch uses one sandbox-preflighted full pacman transaction; Alpine uses apk fix with a simulation first. This maps directly to Settings → Repair broken package dependencies.</source>
         <translation>Dependențele pachetelor de reparații în sistemul gazdă de funcționare sau de reparații selectat după Preflightul obligatoriu de siguranță. Debian/Ubuntu folosește APT; Arcul folosește o tranzacție pacman completă cu nisip precursor; Alpine folosește apk fix cu o simulare mai întâi. Această hartă se referă direct la Setări → Reparare dependențe de pachete rupte.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41980"/>
+        <location filename="../src/MainWindow.cpp" line="41994"/>
         <source>Fedora/RPM restores missing or corrupt package files via one simulated dnf reinstall transaction.</source>
         <translation>Fedora/RPM restabilește fișierele lipsă sau corupte ale pachetelor printr-o tranzacție simulată dnf reinstalare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41983"/>
+        <location filename="../src/MainWindow.cpp" line="41997"/>
         <source>Repair Dependencies</source>
         <translation>Dependențe de reparații</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41988"/>
+        <location filename="../src/MainWindow.cpp" line="42002"/>
         <source>Refresh Debian/Ubuntu APT metadata in the running host or selected repair system without upgrading installed packages. Arch and Alpine deliberately refuse a partial metadata-only transaction; their guarded upgrade refreshes the package index itself. This maps directly to Settings → Refresh package metadata.</source>
         <translation>Reîmprospătați metadatele Debian/Ubuntu APT în gazda curentă sau în sistemul de reparații selectat fără modernizarea pachetelor instalate. Arch și Alpine refuză în mod deliberat o tranzacție doar parțial metadate; actualizarea lor păzită împrospătează indexul pachetului în sine. Această hartă se referă direct la Setări → Actualizează metadatele pachetului.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41991"/>
+        <location filename="../src/MainWindow.cpp" line="42005"/>
         <source>Fedora uses dnf makecache as its standalone metadata stage.</source>
         <translation>Fedora folosește dnf makecache ca etapă de metadate independente.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="41994"/>
+        <location filename="../src/MainWindow.cpp" line="42008"/>
         <source>Refresh Metadata</source>
         <translation>Actualizează metadatele</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42022"/>
+        <location filename="../src/MainWindow.cpp" line="42036"/>
         <source>Simulate and Upgrade</source>
         <translation>Simulează și actualizează</translation>
     </message>
@@ -17537,94 +17537,94 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation>Reconstruiește DKMS</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42066"/>
+        <location filename="../src/MainWindow.cpp" line="42080"/>
         <source>Restore Graphical Login</source>
         <translation>Restaurează autentificare grafică</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42103"/>
+        <location filename="../src/MainWindow.cpp" line="42117"/>
         <source>Rebuild initramfs images for the running host or selected repair system only after mapper and crypttab consistency checks pass. The helper uses update-initramfs on Debian/Ubuntu, transaction-specific mkinitcpio trials on Arch, and mkinitfs trials on Alpine.</source>
         <translation>Reconstruiți imagini initramfs pentru gazda care rulează sau sistemul de reparații selectat numai după verificarea consistenței mapper și criptattab. Helper utilizează update-initramfs pe Debian/Ubuntu, teste mkinitcpio specifice tranzacțiilor pe Arch, și studii mkinitfs pe Alpine.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42109"/>
+        <location filename="../src/MainWindow.cpp" line="42123"/>
         <source>Rebuild Initramfs</source>
         <translation>Reconstrucția initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42136"/>
+        <location filename="../src/MainWindow.cpp" line="42150"/>
         <source>Repair EFI / UKI</source>
         <translation>Reparatii EFI / UKI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42141"/>
+        <location filename="../src/MainWindow.cpp" line="42155"/>
         <source>GRUB2 configuration</source>
         <translation>Configurare GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42145"/>
+        <location filename="../src/MainWindow.cpp" line="42159"/>
         <source>Regenerate GRUB2</source>
         <translation>Regenerează GRUB2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42148"/>
+        <location filename="../src/MainWindow.cpp" line="42162"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB menu/configuration after the mandatory safety preflight. Debian/Ubuntu uses update-grub; Arch and Alpine use grub-mkconfig with an isolated trial output, an entry-preserving guard and a rollback when a previous menu entry would be lost. This does not reinstall EFI loader files; use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regenerează meniul/configurarea GRUB a gazdei care rulează sau a sistemului de reparații selectat după preconfigurarea obligatorie a siguranței. Debian/Ubuntu utilizează update-grub; Arch și Alpine utilizează grub-mkconfig cu un rezultat izolat de încercare, un paznic de intrare-conservare și un rollback atunci când o intrare meniu anterior ar fi pierdut. Acest lucru nu reinstalează fișiere de încărcare EFI; utilizați încărcător EFI / UKI atunci când încărcătorul firmware în sine are nevoie de reparații.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42150"/>
+        <location filename="../src/MainWindow.cpp" line="42164"/>
         <source>Regenerate GRUB</source>
         <translation>Regenerează GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42156"/>
+        <location filename="../src/MainWindow.cpp" line="42170"/>
         <source>Regenerate the running host or selected repair system&apos;s extlinux bootloader configuration after the mandatory safety preflight. The detected syslinux/extlinux backend uses update-extlinux with an entry-preserving guard and a boot-artifact backup; existing boot entries are never dropped. This regenerates the configuration only and does not reinstall bootloader files.</source>
         <translation>Regenerează configurația bootloaderului extlinux a gazdei de funcționare sau a sistemului de reparații selectat după Preflightul obligatoriu de siguranță. Platforma syslinux/extlinux detectată utilizează update-extlinux cu un paznic de intrare și o rezervă boot-artefact; intrările de boot existente nu sunt niciodată retrase. Acest lucru regenerează doar configurația și nu reinstala fișierele bootloader.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42158"/>
+        <location filename="../src/MainWindow.cpp" line="42172"/>
         <source>Regenerate extlinux</source>
         <translation>Regenerează extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42169"/>
+        <location filename="../src/MainWindow.cpp" line="42183"/>
         <source>Check File Systems</source>
         <translation>Verificați sistemele de fișiere</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42184"/>
+        <location filename="../src/MainWindow.cpp" line="42198"/>
         <source>Reconcile Boot Stack</source>
         <translation>Reconcile Boot Stack</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42186"/>
-        <location filename="../src/MainWindow.cpp" line="42194"/>
+        <location filename="../src/MainWindow.cpp" line="42200"/>
+        <location filename="../src/MainWindow.cpp" line="42208"/>
         <source>Full Repair plan: Manual recovery tool</source>
         <translation>Plan de reparații complete: instrument de recuperare manuală</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42217"/>
+        <location filename="../src/MainWindow.cpp" line="42231"/>
         <source>Repair kernels</source>
         <translation>Semințe de in</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42221"/>
+        <location filename="../src/MainWindow.cpp" line="42235"/>
         <source>Unknown repair tool</source>
         <translation>Unealtă de reparații necunoscută</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42222"/>
+        <location filename="../src/MainWindow.cpp" line="42236"/>
         <source>No repair workflow is registered for this item.</source>
         <translation>Nici un flux de lucru de reparații este înregistrat pentru acest articol.</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="28483"/>
-        <location filename="../src/MainWindow.cpp" line="42223"/>
+        <location filename="../src/MainWindow.cpp" line="42237"/>
         <source>Unavailable</source>
         <translation>Indisponibil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42042"/>
+        <location filename="../src/MainWindow.cpp" line="42056"/>
         <source>Walk an evidence-driven session to repair the graphical login: restore the default login manager (derived from installed-package evidence, never a hardcoded map) or switch to another manager behind a confirmation naming the switch, each step re-verified here. An expected disk-unlock prompt gets its console routing repaired so the prompt stays visible; the helper never starts a graphical session.</source>
         <translation>Parcurgeți o sesiune ghidată de dovezi pentru a repara autentificarea grafică: restaurați managerul de autentificare implicit (derivat din dovezile pachetelor instalate, niciodată o hartă codificată) sau treceți la alt manager în spatele unei confirmări care numește schimbarea, fiecare pas este reverificat aici. Un prompt de deblocare a discului așteptat primește rutarea consolei reparată pentru a rămâne vizibil; ajutorul nu pornește niciodată el însuși o sesiune grafică.</translation>
     </message>
@@ -17633,155 +17633,155 @@ Reținerea lanțului de actualizare a nucleului fixează lanțul de metapachete,
         <translation type="vanished">Pe openrc, link-ul runlevel este restaurat fără a porni managerul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42177"/>
+        <location filename="../src/MainWindow.cpp" line="42191"/>
         <source>Reconcile the root with its boot artifacts after a partial update or snapshot restore: validate mapper/crypttab, rebuild the installed kernels&apos; initramfs images, repair the bootloader path and regenerate its configuration, each step re-verified here; an EFI / UKI repair already run in this session is reused. Kernels and unrelated boot entries are never deleted.</source>
         <translation>Reconciliați rădăcina cu artefactele sale de boot după o actualizare parțială sau o restaurare de instantaneu: validați mapper/crypttab, reconstruiți imaginile initramfs ale nucleelor instalate, reparați calea bootloaderului și regenerați configurația acestuia, fiecare pas este reverificat aici; o reparație EFI / UKI deja executată în această sesiune este reutilizată. Nucleele și intrările de boot fără legătură nu sunt niciodată șterse.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42205"/>
+        <location filename="../src/MainWindow.cpp" line="42219"/>
         <source>Walk through the missing-home repair with the forensic evidence on screen: each account whose home is missing is re-created from the skeleton template with correct ownership, or recovered from a proven backup (a home snapshot or the rollback undo point) when one exists. Nothing is created or copied until you confirm the change; a Boot Bitch rollback evidenced as the cause routes to the home rollback instead of a blind re-create.</source>
         <translation>Parcurgeți repararea directoarelor home lipsă cu dovezile criminalistice pe ecran: fiecare cont al cărui director home lipsește este recreat din șablonul schelet cu proprietatea corectă sau recuperat dintr-o sursă de backup dovedită (un instantaneu /home sau punctul de anulare al rollbackului) atunci când există una. Nimic nu este creat sau copiat până nu confirmați schimbarea; un rollback Boot Bitch dovedit drept cauză duce la rollback-ul /home în loc de o recreare oarbă.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42225"/>
+        <location filename="../src/MainWindow.cpp" line="42239"/>
         <source>Full Repair plan: unavailable</source>
         <translation>Plan complet de reparații: indisponibil</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42249"/>
+        <location filename="../src/MainWindow.cpp" line="42263"/>
         <source>
 Reuse: the bootloader repair from this session will be reused (the duplicate bootloader rebuild and GRUB regeneration are skipped).</source>
         <translation>
 Reutilizare: reparația bootloaderului din această sesiune va fi reutilizată (reconstrucția duplicatului bootloader și regenerarea GRUB sunt omise).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43054"/>
+        <location filename="../src/MainWindow.cpp" line="43068"/>
         <source> This stage is off by default: select it here to include it in Full Repair.</source>
         <translation>Această etapă este dezactivată implicit: selectați-o aici pentru a o include în Full Repair.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43131"/>
+        <location filename="../src/MainWindow.cpp" line="43145"/>
         <source>Repair broken package dependencies (all detected package managers)</source>
         <translation>Reparații defectuoase de dependență a pachetelor (toți administratorii de pachete detectați)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43134"/>
+        <location filename="../src/MainWindow.cpp" line="43148"/>
         <source>Upgrade installed packages (all detected package managers)</source>
         <translation>Actualizează pachetele instalate (toți administratorii de pachete detectați)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43141"/>
+        <location filename="../src/MainWindow.cpp" line="43155"/>
         <source>Repair Alpine packages (apk fix)</source>
         <translation>Reparații pachete alpine (apk fix)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43144"/>
+        <location filename="../src/MainWindow.cpp" line="43158"/>
         <source>Upgrade Alpine packages (apk upgrade)</source>
         <translation>Actualizarea pachetelor alpine (actualizare apk)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43160"/>
+        <location filename="../src/MainWindow.cpp" line="43174"/>
         <source>Repair Arch package dependencies (full pacman transaction)</source>
         <translation>Dependențe de pachete de reparații (tranzacție completă pacman)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43163"/>
+        <location filename="../src/MainWindow.cpp" line="43177"/>
         <source>Upgrade Arch packages (full pacman transaction)</source>
         <translation>Upgrade Arch Packages (full pacman tranzaction)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43171"/>
+        <location filename="../src/MainWindow.cpp" line="43185"/>
         <source>Repair Fedora packages (dnf)</source>
         <translation>Reparatii Pachete Fedora (dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43174"/>
+        <location filename="../src/MainWindow.cpp" line="43188"/>
         <source>Refresh package metadata (dnf makecache)</source>
         <translation>Reîmprospătează metadatele pachetului (dnf makecache)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43177"/>
+        <location filename="../src/MainWindow.cpp" line="43191"/>
         <source>Upgrade Fedora packages (dnf upgrade)</source>
         <translation>Actualizează pachetele Fedora (actualizare dnf)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43182"/>
+        <location filename="../src/MainWindow.cpp" line="43196"/>
         <source>Restore detected graphical login manager (OpenRC runlevel)</source>
         <translation>Restabilește managerul de autentificare grafică detectat (OpenRC runlevel)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43190"/>
+        <location filename="../src/MainWindow.cpp" line="43204"/>
         <source>Restore detected graphical login manager (%1)</source>
         <translation>Restaurează administratorul de autentificare grafică detectat (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43199"/>
+        <location filename="../src/MainWindow.cpp" line="43213"/>
         <source>Rebuild initramfs (mkinitfs)</source>
         <translation>Reconstruiește initramfs (mkinitfs)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43203"/>
+        <location filename="../src/MainWindow.cpp" line="43217"/>
         <source>Rebuild initramfs (mkinitcpio)</source>
         <translation>Reconstruiește initramfs (mkinitcpio)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43208"/>
-        <location filename="../src/MainWindow.cpp" line="43981"/>
+        <location filename="../src/MainWindow.cpp" line="43222"/>
+        <location filename="../src/MainWindow.cpp" line="43995"/>
         <source>Regenerate extlinux configuration</source>
         <translation>Regenerează configurația extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43229"/>
+        <location filename="../src/MainWindow.cpp" line="43243"/>
         <source>The running host is protected and cannot be repaired from itself.</source>
         <translation>Gazda care rulează este protejată și nu poate fi reparată de ea însăși.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43233"/>
+        <location filename="../src/MainWindow.cpp" line="43247"/>
         <source>The selected Linux root is still LUKS-encrypted. Unlock it first, refresh devices, then select the mapped filesystem.</source>
         <translation>Rădăcina Linux selectată este încă criptată. Deblochează-l mai întâi, reîmprospătează dispozitivele, apoi selectează sistemul de fișiere cartografiat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43237"/>
+        <location filename="../src/MainWindow.cpp" line="43251"/>
         <source>No mountable Linux root filesystem has been identified on the selected target.</source>
         <translation>Nu a fost identificat niciun sistem de fișiere Linux montabil pe ținta selectată.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43248"/>
+        <location filename="../src/MainWindow.cpp" line="43262"/>
         <source>pkexec/Polkit is required to authorize repair operations.</source>
         <translation>pkexec/Polkit este necesar pentru autorizarea operațiunilor de reparații.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43268"/>
+        <location filename="../src/MainWindow.cpp" line="43282"/>
         <source>The running host disk and root component could not be resolved.</source>
         <translation>Discheta și componenta rădăcină nu au putut fi rezolvate.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43275"/>
+        <location filename="../src/MainWindow.cpp" line="43289"/>
         <source>The selected host identity is no longer marked as the protected running system. Refresh devices before retrying.</source>
         <translation>Identitatea gazdei selectate nu mai este marcată ca fiind sistemul de funcționare protejat. Reîmprospătează dispozitivele înainte de a încerca din nou.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43285"/>
+        <location filename="../src/MainWindow.cpp" line="43299"/>
         <source>pkexec/Polkit is required to authorize host maintenance.</source>
         <translation>pkexec/Polkit trebuie să autorizeze întreţinerea gazdelor.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43290"/>
+        <location filename="../src/MainWindow.cpp" line="43304"/>
         <source>Running host is ready for explicit guarded maintenance.</source>
         <translation>Gazda care rulează este gata pentru întreținere păzită explicit.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43298"/>
+        <location filename="../src/MainWindow.cpp" line="43312"/>
         <source>Select Host Maintenance on the protected running-host card first.</source>
         <translation>Selectaţi întreţinerea gazdelor pe cardul protejat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43308"/>
+        <location filename="../src/MainWindow.cpp" line="43322"/>
         <source>Confirm changes to the running host</source>
         <translation>Confirmă modificările la gazda care rulează</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43309"/>
+        <location filename="../src/MainWindow.cpp" line="43323"/>
         <source>Host disk: %1
 Linux root: %2
 
@@ -17798,12 +17798,12 @@ Următoarele schimbări păzite vor rula nativ pe sistemul activ:
 Helper reverifică independent că discul selectat se întoarce /, /boot și /boot/efi, și aplică același pachet, mapper, EFI/NVRAM și garanții de conservare GRUB utilizate pentru obiectivele de reparații.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43317"/>
+        <location filename="../src/MainWindow.cpp" line="43331"/>
         <source>Confirm changes to the selected repair system</source>
         <translation>Confirmă modificările aduse sistemului de reparații selectat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43318"/>
+        <location filename="../src/MainWindow.cpp" line="43332"/>
         <source>Target disk: %1
 Linux root: %2
 
@@ -17820,46 +17820,46 @@ Se vor efectua următoarele modificări ale sistemului-țintă:
 Gazda care ruleaza este reverificata independent si refuzata de ajutorul privilegiat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43315"/>
-        <location filename="../src/MainWindow.cpp" line="43324"/>
+        <location filename="../src/MainWindow.cpp" line="43329"/>
+        <location filename="../src/MainWindow.cpp" line="43338"/>
         <source>Run Repair</source>
         <translation>Reparație</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43342"/>
+        <location filename="../src/MainWindow.cpp" line="43356"/>
         <source>Repair unavailable</source>
         <translation>Reparația nu este disponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43755"/>
+        <location filename="../src/MainWindow.cpp" line="43769"/>
         <source>%1 failed</source>
         <translation>%1 a eșuat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43755"/>
+        <location filename="../src/MainWindow.cpp" line="43769"/>
         <source>The repair action failed. Review the captured helper output in Logs for the failing stage and its reason.</source>
         <translation>Reparaţia a eşuat. Revizuiți ieșirea helper capturat în jurnale pentru etapa de faliment și motivul său.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43875"/>
+        <location filename="../src/MainWindow.cpp" line="43889"/>
         <source>A file system check and repair is already running. Wait for it to finish before starting another repair; this request was not queued.</source>
         <translation>O verificare a sistemului de fișiere și reparații este deja în funcțiune. Așteptați să se termine înainte de a începe o altă reparație; această cerere nu a fost coada.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43879"/>
+        <location filename="../src/MainWindow.cpp" line="43893"/>
         <source>File system repair in progress</source>
         <translation>Reparația sistemului de fișiere în curs de desfășurare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43897"/>
-        <location filename="../src/MainWindow.cpp" line="44263"/>
+        <location filename="../src/MainWindow.cpp" line="43911"/>
+        <location filename="../src/MainWindow.cpp" line="44277"/>
         <source>Repair diagnostics required</source>
         <translation>Diagnosticul de reparare necesar</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="14401"/>
-        <location filename="../src/MainWindow.cpp" line="43901"/>
-        <location filename="../src/MainWindow.cpp" line="44054"/>
+        <location filename="../src/MainWindow.cpp" line="43915"/>
+        <location filename="../src/MainWindow.cpp" line="44068"/>
         <source>Repair tool unavailable</source>
         <translation>Dispozitiv de reparații indisponibil</translation>
     </message>
@@ -17976,32 +17976,47 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <translation>Ultima pornire reușită</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42002"/>
+        <location filename="../src/MainWindow.cpp" line="41604"/>
+        <source>This kernel is already the standard (next-boot default) kernel.</source>
+        <translation>Acest nucleu este deja nucleul implicit (implicitul următorului boot).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41606"/>
+        <source>This kernel is already the next-boot default (the last successfully booted kernel).</source>
+        <translation>Acest nucleu este deja implicitul următorului boot (nucleul ultimei porniri reușite).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="41607"/>
+        <source>This kernel is already the next-boot default (the running kernel).</source>
+        <translation>Acest nucleu este deja implicitul următorului boot (nucleul în execuție).</translation>
+    </message>
+    <message>
+        <location filename="../src/MainWindow.cpp" line="42016"/>
         <source>Simulate the package transaction first, inspect proposed removals, then apply a safe upgrade.</source>
         <translation>Simulați prima tranzacție pachet, inspectați absorbțiile propuse, apoi aplicați o actualizare în condiții de siguranță.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42005"/>
+        <location filename="../src/MainWindow.cpp" line="42019"/>
         <source>Debian/Ubuntu chooses an APT mode (upgrade or full-upgrade) from the simulation feedback.</source>
         <translation>Debian/Ubuntu alege un mod apt (upgrade sau complet-upgrade) din feedback-ul de simulare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42008"/>
+        <location filename="../src/MainWindow.cpp" line="42022"/>
         <source>The detected apk backend runs its own guarded upgrade transaction as well.</source>
         <translation>Platforma apk detectată rulează și propria tranzacție de actualizare păzită.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42012"/>
+        <location filename="../src/MainWindow.cpp" line="42026"/>
         <source>Arch runs one full pacman transaction after the sandboxed download preflight.</source>
         <translation>Arch ruleaza o tranzactie pacman completa dupa ce sandboxed download preflight.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42015"/>
+        <location filename="../src/MainWindow.cpp" line="42029"/>
         <source>Alpine runs one guarded apk upgrade transaction after the simulation.</source>
         <translation>Alpine execută o tranzacție de actualizare apk păzită după simulare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42018"/>
+        <location filename="../src/MainWindow.cpp" line="42032"/>
         <source>Fedora runs one guarded dnf upgrade transaction after a removal- and downgrade-free, signature-checked simulation.</source>
         <translation>Fedora execută o tranzacție de actualizare dnf păzită după o simulare de eliminare- și coborâre-free, verificate semnătura.</translation>
     </message>
@@ -18014,13 +18029,13 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <translation type="vanished">Platforma detectată este GDM3; configurația sa trăiește în /etc/gdm3/daemon.conf.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42052"/>
-        <location filename="../src/MainWindow.cpp" line="42132"/>
+        <location filename="../src/MainWindow.cpp" line="42066"/>
+        <location filename="../src/MainWindow.cpp" line="42146"/>
         <source>The detected backend is %1.</source>
         <translation>Platforma detectată este %1.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42106"/>
+        <location filename="../src/MainWindow.cpp" line="42120"/>
         <source>The detected dracut backend pairs each installed kernel with its /boot vmlinuz and initramfs image, verifies a trial build with lsinitrd, and backs up each image so a failed verification restores it.</source>
         <translation>Perechile de suport dracut detectate fiecare instalat kernel cu imaginea sa /boot vmlinuz și initramfs, verifică o clădire de probă cu lsinitrd, și susține fiecare imagine astfel încât o verificare eșuată o restabilește.</translation>
     </message>
@@ -18049,88 +18064,88 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <translation type="vanished">Pe o țintă Fedora BIOS acest validează mapper / crypttab, reconstruiește imaginile dracut initramfs și regenerează configurația GRUB2 (config-only; bootloaderul păzit reinstala rămâne în etapa GRUB).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43049"/>
+        <location filename="../src/MainWindow.cpp" line="43063"/>
         <source>No cached capability evidence yet; your saved selection is kept and re-checked after diagnostics.</source>
         <translation>Nici o dovadă de capacitate cached încă; selecția salvată este păstrat și re-verificat după diagnostice.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43906"/>
+        <location filename="../src/MainWindow.cpp" line="43920"/>
         <source>Validate running host</source>
         <translation>Validează gazda care rulează</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43911"/>
+        <location filename="../src/MainWindow.cpp" line="43925"/>
         <source>Validate repair target</source>
         <translation>Validează ținta de reparații</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43925"/>
-        <location filename="../src/MainWindow.cpp" line="44270"/>
-        <location filename="../src/MainWindow.cpp" line="44716"/>
+        <location filename="../src/MainWindow.cpp" line="43939"/>
+        <location filename="../src/MainWindow.cpp" line="44284"/>
+        <location filename="../src/MainWindow.cpp" line="44730"/>
         <source>running host</source>
         <translation>gazdă de rulare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43926"/>
-        <location filename="../src/MainWindow.cpp" line="44271"/>
-        <location filename="../src/MainWindow.cpp" line="44717"/>
+        <location filename="../src/MainWindow.cpp" line="43940"/>
+        <location filename="../src/MainWindow.cpp" line="44285"/>
+        <location filename="../src/MainWindow.cpp" line="44731"/>
         <source>selected repair system</source>
         <translation>sistem de reparații selectat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43930"/>
+        <location filename="../src/MainWindow.cpp" line="43944"/>
         <source>Complete interrupted package configuration in the %1 with dpkg --configure -a</source>
         <translation>Configurația completă întreruptă a ambalajului în %1 cu dpkg --configurare -a</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43934"/>
+        <location filename="../src/MainWindow.cpp" line="43948"/>
         <source>Repair broken APT package dependencies in the %1</source>
         <translation>Reparare defectă dependențe pachet APT în %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43938"/>
+        <location filename="../src/MainWindow.cpp" line="43952"/>
         <source>Refresh APT package metadata in the %1</source>
         <translation>Reîmprospătează metadatele pachetului APT în %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43942"/>
+        <location filename="../src/MainWindow.cpp" line="43956"/>
         <source>Run the distribution-specific transaction preflight, then choose a safe upgrade for the %1</source>
         <translation>Rulați precursorul tranzacției specifice distribuției, apoi alegeți o actualizare sigură pentru %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43964"/>
+        <location filename="../src/MainWindow.cpp" line="43978"/>
         <source>Rebuild initramfs</source>
         <translation>Reconstruiește initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43966"/>
+        <location filename="../src/MainWindow.cpp" line="43980"/>
         <source>Trial-build and then rebuild all initramfs images for the %1</source>
         <translation>Proces-build și apoi reconstrui toate imaginile initramfs pentru %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43968"/>
+        <location filename="../src/MainWindow.cpp" line="43982"/>
         <source>Repair EFI / UKI bootloader</source>
         <translation>Reparații EFI / UKI bootloader</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43972"/>
-        <location filename="../src/MainWindow.cpp" line="43996"/>
+        <location filename="../src/MainWindow.cpp" line="43986"/>
+        <location filename="../src/MainWindow.cpp" line="44010"/>
         <source>detected bootloader</source>
         <translation>Încărcător detectat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43974"/>
+        <location filename="../src/MainWindow.cpp" line="43988"/>
         <source>Repair the %1&apos;s %2 boot path through its guarded installer or vendor builder, preserving every other boot entry</source>
         <translation>Repara calea de boot %1 %2 prin instalatorul său pazit sau constructorul furnizor, păstrând orice altă intrare de boot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43975"/>
+        <location filename="../src/MainWindow.cpp" line="43989"/>
         <source>Restore one verified default-loader entry when the guarded installer only wrote files</source>
         <translation>Restaurare o intrare verificat implicit-loader atunci când instalatorul păzit a scris doar fișiere</translation>
     </message>
     <message>
         <location filename="../src/MainWindow.cpp" line="4998"/>
-        <location filename="../src/MainWindow.cpp" line="43977"/>
+        <location filename="../src/MainWindow.cpp" line="43991"/>
         <source>Regenerate GRUB configuration</source>
         <translation>Regenerează configurația GRUB</translation>
     </message>
@@ -18311,12 +18326,12 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <translation type="vanished">Pe openrc link-ul runlevel este restaurat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42086"/>
+        <location filename="../src/MainWindow.cpp" line="42100"/>
         <source>Repair input devices</source>
         <translation>Repară dispozitivele de intrare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42098"/>
+        <location filename="../src/MainWindow.cpp" line="42112"/>
         <source>Repair network</source>
         <translation>Rețea de reparații</translation>
     </message>
@@ -18325,42 +18340,42 @@ Gazda care ruleaza este reverificata independent si refuzata de ajutorul privile
         <translation type="vanished">O instalare eșuată restabilește backup-ul ESP; intrări decodate păstrează eticheta de distribuție/vendor și modelul de unitate, iar intrările fără legătură pe alte discuri nu sunt niciodată eliminate.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42142"/>
+        <location filename="../src/MainWindow.cpp" line="42156"/>
         <source>Regenerate the running host or selected repair system&apos;s GRUB2 configuration (grub2-mkconfig --no-grubenv-update, /boot/grub2/grub.cfg with the BLS entries preserved) after the mandatory safety preflight, using an entry-preserving guard and a rollback so no menu or BLS entry is lost. When the read-only boot-code probe finds the MBR or BIOS boot partition broken, the same stage performs a guarded grub2-install --target=i386-pc boot-code reinstall with backup and rollback; it never writes firmware NVRAM or reinstalls EFI loader files — use EFI / UKI bootloader when the firmware loader itself needs repair.</source>
         <translation>Regeneraţi configuraţia GRUB2 a gazdei de funcţionare sau a sistemului de reparaţii selectat (grub2-mkconfig -- no-grubenv-update, /boot/grub2/grub.cfg cu intrările BLS conservate) după Preflightul obligatoriu de siguranţă, folosind un paznic de intrare şi un rollback astfel încât nu se pierde meniul sau intrarea BLS. Atunci când sonda doar-citit de boot-code găsește partiția de boot MBR sau BIOS ruptă, aceeași etapă efectuează un larve2-instalare -- țintă=i386-pc boot-code reinstalare cu backup și rollback; niciodată nu scrie firmware NVRAM sau reinstalare fișiere de încărcare EFI</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42213"/>
+        <location filename="../src/MainWindow.cpp" line="42227"/>
         <source>Review the installed kernel inventory and choose one concrete kernel repair action: remove the oldest/superseded or newest kernel, remove orphaned headers/components/build support, install missing headers, reinstall an incomplete kernel, or install the repository-latest kernel. Nothing is removed or modified until you pick an action and confirm it. The running kernel is always protected, and the remaining kernels&apos; initramfs images and the bootloader configuration are regenerated after a removal.</source>
         <translation>Revizuiți inventarul instalat de nucleu și alegeți o acțiune de reparare a miezului de beton: eliminați cel mai vechi/superiat sau cel mai nou nucleu, eliminați antetele/componentele orfane/construiți suport, instalați antetele lipsă, reinstalați un nucleu incomplet sau instalați nucleul de depozit. Nimic nu este eliminat sau modificat până când alegeţi o acţiune şi confirmaţi. Nucleul de rulare este întotdeauna protejat, iar imaginile initramfs rămase și configurația bootloader sunt regenerate după îndepărtarea.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42355"/>
+        <location filename="../src/MainWindow.cpp" line="42369"/>
         <source>Choose a GPU driver repair action from the evidence.</source>
         <translation>Alegeți o acțiune de reparare a driverului GPU din probe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42357"/>
+        <location filename="../src/MainWindow.cpp" line="42371"/>
         <source>Choose an input device repair action from the evidence.</source>
         <translation>Alegeți o acțiune de reparare a dispozitivului de intrare din probe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42359"/>
+        <location filename="../src/MainWindow.cpp" line="42373"/>
         <source>Choose a network repair action from the evidence.</source>
         <translation>Alegeți o acțiune de reparare a rețelei din probe.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43415"/>
+        <location filename="../src/MainWindow.cpp" line="43429"/>
         <source>Starting privileged action: %1 on %2 (%3).</source>
         <translation>Începe acțiunea privilegiată: %1 pe %2 (%3).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43445"/>
+        <location filename="../src/MainWindow.cpp" line="43459"/>
         <source>Running Host repair: %1…</source>
         <translation>Reparare gazdă: %1…</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43446"/>
+        <location filename="../src/MainWindow.cpp" line="43460"/>
         <source>Running Target repair: %1…</source>
         <translation>Reparație țintă de funcționare: %1…</translation>
     </message>
@@ -18542,12 +18557,12 @@ Nimic nu s-a schimbat, iar amintirea şi bannerul vechi au fost eliminate. Revie
         <translation type="vanished">Cu openrc se restabilește simlink-ul implicit al managerului fără a-l porni.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42189"/>
+        <location filename="../src/MainWindow.cpp" line="42203"/>
         <source>Add the boot-bitch Num Lock module to the detected initramfs and rebuild the initrd image(s), so Num Lock is on from the earliest boot point: the drive-decryption prompt (where one exists), then the graphical login and the console login inherit the state. The change takes effect at the next boot; the desktop&apos;s own Num Lock setting is never changed.</source>
         <translation>Adăugați modulul Boot-Bitch Num Lock la initramfs detectat și reconstruiți imaginea initrd (s), astfel încât Num Lock este pornit de la cel mai timpuriu punct de boot: Drive-decriptare prompt (unde există), apoi login grafic și login consola moștenesc starea. Schimbarea produce efecte la următoarea boot; setarea Num Lock a desktop-ului nu se schimbă niciodată.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="42192"/>
+        <location filename="../src/MainWindow.cpp" line="42206"/>
         <source>Enable Num Lock</source>
         <translation>Activează blocarea numului</translation>
     </message>
@@ -18556,310 +18571,310 @@ Nimic nu s-a schimbat, iar amintirea şi bannerul vechi au fost eliminate. Revie
         <translation type="vanished">Parcurgeți repararea directoarelor home lipsă cu dovezile criminalistice pe ecran: fiecare cont al cărui director home lipsește este recreat din șablonul schelet cu proprietatea corectă sau recuperat dintr-o sursă de backup dovedită (un instantaneu /home sau punctul de anulare al rollbackului) atunci când există una. Nimic nu este creat sau copiat până nu confirmați schimbarea exactă; un rollback Boot Bitch dovedit drept cauză duce la rollback-ul /home în loc de o recreare oarbă.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43515"/>
+        <location filename="../src/MainWindow.cpp" line="43529"/>
         <source>Repair output</source>
         <translation>Producția de reparații</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43772"/>
+        <location filename="../src/MainWindow.cpp" line="43786"/>
         <source>File Copy made no diagnostic-relevant filesystem change; cached diagnostics remain usable.</source>
         <translation>Copie fișier nu a făcut nici o schimbare diagnostic-relevant sistem de fișiere; diagnosticul cache rămâne utilizabil.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43877"/>
+        <location filename="../src/MainWindow.cpp" line="43891"/>
         <source>%1 refused: %2</source>
         <translation>%1 refuzat: %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43946"/>
+        <location filename="../src/MainWindow.cpp" line="43960"/>
         <source>Rebuild out-of-tree kernel modules in the %1 using the detected %2 build system</source>
         <translation>Reconstrucți module de nucleu out-of-tree în %1 utilizând sistemul de construcție %2 detectat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43979"/>
+        <location filename="../src/MainWindow.cpp" line="43993"/>
         <source>Trial-generate and then regenerate the %1&apos;s GRUB configuration</source>
         <translation>Proces-generat și apoi regenerează configurația %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43983"/>
+        <location filename="../src/MainWindow.cpp" line="43997"/>
         <source>Regenerate the %1&apos;s extlinux bootloader configuration with an entry-preserving guard</source>
         <translation>Regeneraţi configuraţia bootloaderului %1 extlinux cu un dispozitiv de protecţie de intrare</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43985"/>
+        <location filename="../src/MainWindow.cpp" line="43999"/>
         <source>Reconcile boot stack</source>
         <translation>Stiva de boot reconcile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43998"/>
+        <location filename="../src/MainWindow.cpp" line="44012"/>
         <source>Validate mapper/crypttab against the %1</source>
         <translation>Validează mapper/cripttab împotriva %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="43999"/>
+        <location filename="../src/MainWindow.cpp" line="44013"/>
         <source>Trial-build and rebuild initramfs for installed kernels</source>
         <translation>Trial-build și reconstrui initramfs pentru boabe instalate</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44000"/>
+        <location filename="../src/MainWindow.cpp" line="44014"/>
         <source>Repair the detected %1 boot path, removing only duplicate default destinations</source>
         <translation>Repararea traseului de boot %1 detectat, eliminarea numai destinații implicite duplicate</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44001"/>
+        <location filename="../src/MainWindow.cpp" line="44015"/>
         <source>Regenerate the detected bootloader configuration</source>
         <translation>Regenerați configurația de încărcare detectată</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44003"/>
+        <location filename="../src/MainWindow.cpp" line="44017"/>
         <source>Reuse the bootloader repair already completed for this %1: skip the duplicate bootloader rebuild and GRUB regeneration</source>
         <translation>Refolosește reparația bootloader-ului deja finalizată pentru acest %1: săriți peste copia bootloader-ului reconstrucția și regenerarea GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44050"/>
+        <location filename="../src/MainWindow.cpp" line="44064"/>
         <source>Enable Num Lock early boot</source>
         <translation>Activează bocancul num</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44054"/>
+        <location filename="../src/MainWindow.cpp" line="44068"/>
         <source>No repair workflow is registered for the selected tool.</source>
         <translation>Nu este înregistrat niciun flux de lucru pentru reparații pentru instrumentul selectat.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44061"/>
+        <location filename="../src/MainWindow.cpp" line="44075"/>
         <source>Using cached read-only diagnostic evidence for %1 (%2 bytes).</source>
         <translation>Folosind probe de diagnostic doar pentru citire cache pentru %1 (%2 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44065"/>
-        <location filename="../src/MainWindow.cpp" line="44292"/>
+        <location filename="../src/MainWindow.cpp" line="44079"/>
+        <location filename="../src/MainWindow.cpp" line="44306"/>
         <source>Read-only diagnostics completed; review the full evidence in Logs before confirming repair.</source>
         <translation>Diagnostice numai pentru citire completat; revizuiți dovezile complete în jurnale înainte de a confirma repararea.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44115"/>
+        <location filename="../src/MainWindow.cpp" line="44129"/>
         <source>GPU driver repair refused: run the %1 diagnostic first (no cached GPU evidence).</source>
         <translation>Reparația driverului GPU a fost refuzată: rulați mai întâi diagnosticul %1 (fără dovezi GPU în cache).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44117"/>
+        <location filename="../src/MainWindow.cpp" line="44131"/>
         <source>GPU driver repair unavailable</source>
         <translation>Reparația driverului GPU indisponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44117"/>
+        <location filename="../src/MainWindow.cpp" line="44131"/>
         <source>Run the %1 diagnostic before starting the GPU driver repair.</source>
         <translation>Rulați diagnosticul %1 înainte de a începe repararea driverului GPU.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44146"/>
+        <location filename="../src/MainWindow.cpp" line="44160"/>
         <source>Input device repair refused: run the %1 diagnostic first (no cached input evidence).</source>
         <translation>Reparația dispozitivului de intrare refuzat: executați mai întâi diagnosticul %1 (nici o dovadă de intrare cache).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44148"/>
+        <location filename="../src/MainWindow.cpp" line="44162"/>
         <source>Input device repair unavailable</source>
         <translation>Reparația dispozitivului de intrare indisponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44148"/>
+        <location filename="../src/MainWindow.cpp" line="44162"/>
         <source>Run the %1 diagnostic before starting the input device repair.</source>
         <translation>Rulați diagnosticul %1 înainte de a începe repararea dispozitivului de intrare.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44169"/>
+        <location filename="../src/MainWindow.cpp" line="44183"/>
         <source>Network repair refused: run the %1 diagnostic first (no cached network evidence).</source>
         <translation>Reparații de rețea refuzate: executați mai întâi diagnosticul %1 (nicio dovadă a rețelei cache).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44171"/>
+        <location filename="../src/MainWindow.cpp" line="44185"/>
         <source>Network repair unavailable</source>
         <translation>Reparații de rețea indisponibile</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44171"/>
+        <location filename="../src/MainWindow.cpp" line="44185"/>
         <source>Run the %1 diagnostic before starting the network repair.</source>
         <translation>Rulați diagnosticul %1 înainte de a începe repararea rețelei.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44196"/>
+        <location filename="../src/MainWindow.cpp" line="44210"/>
         <source>Graphical login repair refused: run the %1 diagnostic first (no cached display evidence).</source>
         <translation>Reparație de autentificare grafică refuzată: executați mai întâi diagnosticul %1 (fără dovezi de afișare prin cache).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44198"/>
+        <location filename="../src/MainWindow.cpp" line="44212"/>
         <source>Graphical login repair unavailable</source>
         <translation>Reparație grafică de autentificare indisponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44198"/>
+        <location filename="../src/MainWindow.cpp" line="44212"/>
         <source>Run the %1 diagnostic before starting the graphical login repair.</source>
         <translation>Rulați diagnosticul %1 înainte de a începe reparația de conectare grafică.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44273"/>
+        <location filename="../src/MainWindow.cpp" line="44287"/>
         <source>Run the read-only file system check, then repair the selected devices</source>
         <translation>Execută verificarea sistemului de fișiere numai pentru citire, apoi repară dispozitivele selectate</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44275"/>
+        <location filename="../src/MainWindow.cpp" line="44289"/>
         <source>Repair broken APT dependencies</source>
         <translation>Reparație rupt dependențe APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44276"/>
+        <location filename="../src/MainWindow.cpp" line="44290"/>
         <source>Refresh APT package metadata</source>
         <translation>Actualizează metadatele pachetului APT</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44277"/>
+        <location filename="../src/MainWindow.cpp" line="44291"/>
         <source>Simulate APT first, then choose a safe upgrade/full-upgrade/dist-upgrade transaction</source>
         <translation>Simulați mai întâi APT, apoi alegeți o tranzacție de actualizare/actualizare completă/actualizare completă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44279"/>
+        <location filename="../src/MainWindow.cpp" line="44293"/>
         <source>Restore the detected display manager and graphical.target without starting the GUI inside chroot</source>
         <translation>Restaurați managerul de afișare detectat și grafic. țintă fără a porni GUI în interiorul chroot</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44280"/>
+        <location filename="../src/MainWindow.cpp" line="44294"/>
         <source>Rebuild all initramfs images</source>
         <translation>Reconstruiește toate imaginile initramfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44281"/>
+        <location filename="../src/MainWindow.cpp" line="44295"/>
         <source>Repair the %1 EFI / UKI boot path using its validated ESP</source>
         <translation>Repararea traseului de boot %1 EFI / UKI cu ajutorul ESP validat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44282"/>
+        <location filename="../src/MainWindow.cpp" line="44296"/>
         <source>Regenerate the %1&apos;s GRUB configuration</source>
         <translation>Regenerează configurația %1 GRUB</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44283"/>
+        <location filename="../src/MainWindow.cpp" line="44297"/>
         <source>Regenerate the %1&apos;s extlinux configuration</source>
         <translation>Regenerează configurația %1 extlinux</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44289"/>
+        <location filename="../src/MainWindow.cpp" line="44303"/>
         <source>Using cached read-only diagnostic evidence for Full Repair (%1 bytes).</source>
         <translation>Folosind probe de diagnosticare numai pentru citire cache pentru repararea completă (%1 bytes).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44404"/>
+        <location filename="../src/MainWindow.cpp" line="44418"/>
         <source>The Full Repair plan is running. The read-only file system check pre-stage runs first, then the selected repair stages; each stage&apos;s output streams here as it completes.</source>
         <translation>Planul de reparaţii funcţionează. Sistemul de fişiere de citire-doar verificarea pre-stage ruleaza mai întâi, apoi etapele de reparaţii selectate; fiecare etapă de ieşire aici, pe măsură ce se completează.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44642"/>
+        <location filename="../src/MainWindow.cpp" line="44656"/>
         <source>File system check unavailable</source>
         <translation>Verificarea sistemului de fișiere indisponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44657"/>
+        <location filename="../src/MainWindow.cpp" line="44671"/>
         <source>Starting read-only file system check (Full Repair pre-stage) on %1 (%2).</source>
         <translation>Verificarea sistemului de fișiere numai pentru citire (Full Reparation pre-stage) pe %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44659"/>
+        <location filename="../src/MainWindow.cpp" line="44673"/>
         <source>Starting manual read-only file system check (standalone, not part of a Full Repair plan) on %1 (%2).</source>
         <translation>Începe verificarea manuală a sistemului de fișiere numai pentru citire (standalone, nu face parte dintr-un plan de reparații complete) pe %1 (%2).</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44668"/>
+        <location filename="../src/MainWindow.cpp" line="44682"/>
         <source>Check File Systems (Full Repair pre-stage)</source>
         <translation>Verificați sistemele de fișiere (Reparații complete înainte de etapa)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44669"/>
+        <location filename="../src/MainWindow.cpp" line="44683"/>
         <source>Check File Systems (manual)</source>
         <translation>Verificați sistemele de fișiere (manuale)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44676"/>
+        <location filename="../src/MainWindow.cpp" line="44690"/>
         <source>The privileged helper returned no file system check output.</source>
         <translation>Ajutorul privilegiat returnat nici un sistem de fişiere verifica ieşirea.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44678"/>
+        <location filename="../src/MainWindow.cpp" line="44692"/>
         <source>File system check output
 %1</source>
         <translation>Verificarea sistemului de fișiere
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44683"/>
+        <location filename="../src/MainWindow.cpp" line="44697"/>
         <source>File system check failed</source>
         <translation>Verificarea sistemului de fișiere a eșuat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44683"/>
+        <location filename="../src/MainWindow.cpp" line="44697"/>
         <source>The read-only file system check failed. Review the captured helper output in Logs for the reason.</source>
         <translation>Verificarea sistemului de fișiere numai pentru citire a eșuat. Revizuiți ieșirea ajutor capturat în jurnale pentru motivul.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44699"/>
+        <location filename="../src/MainWindow.cpp" line="44713"/>
         <source>File system repair unavailable</source>
         <translation>Reparația sistemului de fișiere indisponibilă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44712"/>
+        <location filename="../src/MainWindow.cpp" line="44726"/>
         <source>Checking and repairing file systems (Full Repair)</source>
         <translation>Verificarea și repararea sistemelor de fișiere (reparații complete)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44713"/>
+        <location filename="../src/MainWindow.cpp" line="44727"/>
         <source>Checking and repairing file systems</source>
         <translation>Verificarea și repararea sistemelor de fișiere</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44763"/>
+        <location filename="../src/MainWindow.cpp" line="44777"/>
         <source>%1 mounted filesystem(s) were skipped because their check tools are offline-only</source>
         <translation>Sistemul de fișiere montat %1 (s) a fost omis deoarece instrumentele lor de verificare sunt offline doar</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44767"/>
+        <location filename="../src/MainWindow.cpp" line="44781"/>
         <source>%1 filesystem(s) are unsupported or have no installed check tool</source>
         <translation>Sistemul de fișiere %1 (s) nu este susținut sau nu are un instrument de verificare instalat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44771"/>
+        <location filename="../src/MainWindow.cpp" line="44785"/>
         <source>No file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems. No repair was run.</source>
         <translation>Nu au fost detectate erori de sistem de fișiere pe sistemul de fișiere %1, /boot, ESP sau /home. Nicio reparaţie nu a fost făcută.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44773"/>
+        <location filename="../src/MainWindow.cpp" line="44787"/>
         <source>No repairable file system errors were detected on the %1&apos;s root, /boot, ESP or /home filesystems, but %2. No repair was run.</source>
         <translation>Nu au fost detectate erori de sistem de fișiere reparabile pe rădăcina %1, /boot, ESP sau /home filesystems, dar %2. Nicio reparaţie nu a fost făcută.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44805"/>
+        <location filename="../src/MainWindow.cpp" line="44819"/>
         <source>The read-only check found issues on %1 mounted filesystem(s) that have no safe repair mode from this environment. Unmount the filesystem and check again, or repair it from a live system that is not using it.</source>
         <translation>Verificarea numai pentru citire a găsit probleme pe sistemul de fișiere montat %1 (s) care nu au un mod de reparații sigur din acest mediu. Demontați sistemul de fișiere și verificați din nou, sau reparați-l dintr-un sistem live care nu îl utilizează.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44826"/>
+        <location filename="../src/MainWindow.cpp" line="44840"/>
         <source>File system repair cancelled before any repair was run.</source>
         <translation>Reparaţiile sistemului de fişiere anulate înainte de efectuarea oricărei reparaţii.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44838"/>
+        <location filename="../src/MainWindow.cpp" line="44852"/>
         <source>Run %1 repair on %2</source>
         <translation>Rulează repararea %1 pe %2</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44859"/>
+        <location filename="../src/MainWindow.cpp" line="44873"/>
         <source>Dangerous Btrfs repair</source>
         <translation>Reparaţii periculoase Btrfs</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44860"/>
+        <location filename="../src/MainWindow.cpp" line="44874"/>
         <source>btrfs check --repair is a last-resort tool</source>
         <translation>btrfs check --repararea este un instrument de ultima resort</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44861"/>
+        <location filename="../src/MainWindow.cpp" line="44875"/>
         <source>Upstream Btrfs documentation warns that check --repair can make a damaged filesystem worse and can lose data. Back up everything you can reach first. Prefer a scrub, a rescue, or a fresh backup/restore when either is possible.
 
 Run btrfs check --repair on:
@@ -18870,49 +18885,49 @@ Rulați verificarea btrfs - repara pe:
 %1</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44865"/>
+        <location filename="../src/MainWindow.cpp" line="44879"/>
         <source>Run dangerous Btrfs repair</source>
         <translation>Execută o reparaţie Btrfs periculoasă</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44867"/>
+        <location filename="../src/MainWindow.cpp" line="44881"/>
         <source>Btrfs check --repair cancelled at the extra danger confirmation.</source>
         <translation>Verificare btrfs - reparație anulată la confirmarea pericolului suplimentar.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44902"/>
+        <location filename="../src/MainWindow.cpp" line="44916"/>
         <source>File system repair (%1)</source>
         <translation>Reparația sistemului de fișiere (%1)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44903"/>
+        <location filename="../src/MainWindow.cpp" line="44917"/>
         <source>File system repair (%1, manual)</source>
         <translation>Reparația sistemului de fișiere (%1, manual)</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44907"/>
+        <location filename="../src/MainWindow.cpp" line="44921"/>
         <source>The privileged helper returned no repair output.</source>
         <translation>Ajutor privilegiat returnat nici o ieșire reparații.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44909"/>
+        <location filename="../src/MainWindow.cpp" line="44923"/>
         <source>File system repair output for %1 (%2)
 %3</source>
         <translation>Reparație sistem de fișiere pentru %1 (%2)
 %3</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44944"/>
+        <location filename="../src/MainWindow.cpp" line="44958"/>
         <source>File system repair failed</source>
         <translation>Reparația sistemului de fișiere a eșuat</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="44944"/>
+        <location filename="../src/MainWindow.cpp" line="44958"/>
         <source>One or more file system repairs failed. Review the captured helper output in Logs for the failing device and its reason.</source>
         <translation>Una sau mai multe reparații ale sistemului de fișiere au eșuat. Analiza ieșire helper capturat în jurnale pentru dispozitivul defectuos și motivul său.</translation>
     </message>
     <message>
-        <location filename="../src/MainWindow.cpp" line="45171"/>
+        <location filename="../src/MainWindow.cpp" line="45185"/>
         <source>Device columns auto-sized. Drag headers to fine-tune widths.</source>
         <translation>Coloane de dispozitiv de dimensiuni auto. Târăşte capetele la lăţimea fină.</translation>
     </message>

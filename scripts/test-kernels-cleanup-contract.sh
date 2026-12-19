@@ -2898,6 +2898,69 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
     fi
 )
 
+# ---- C1d: the install-prior dkms-incompat CONFIRM backend-aware wording ------
+# The same 2026-12-18 ruling applied to the INSTALL-prior remedy's switch-avail
+# CONFIRM (the round-38 backend-aware pass covered only the make-default verb
+# and missed this one): on a UKI-primary layout the CONFIRM names the
+# fallback-only action ("set it as the fallback (GRUB) next-boot default — the
+# primary UKI still boots its embedded kernel") and NEVER the prompt-level
+# "the system boots the prior kernel on the next reboot" overstatement; a
+# non-UKI host keeps the next-boot claim.  Drives the REAL
+# dkms_incompat_remedy_install_prior_kernel with the dkms evidence + the
+# prior-candidate derivation stubbed to a fixed cand (the CONFIRM wording is
+# the behaviour under test — the recording-fake pattern).
+(
+    TARGET_ROOT="$fake_root"
+    TARGET_PACKAGE_MANAGER=apt/dpkg
+    RUNNING_HOST_MODE=1
+    SESSION_DIR="$sandbox/session"
+    SESSION_LOG="$sandbox/session.log"
+    mkdir -p "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    CONFIRM_LOG="$sandbox/install-prior-confirm.log"
+    STATUS_LOG="$sandbox/install-prior-status.log"
+    : > "$CONFIRM_LOG"
+    : > "$STATUS_LOG"
+    dkms_incompat_remedy_confirm() { printf '%s\n' "$1" >> "$CONFIRM_LOG"; return 0; }
+    dkms_incompat_for_kernel() { printf '510.108.03\t7.1.9.1-tuxedo-amd64\n'; }
+    dkms_incompat_bound_for_kernel() { printf '7.2\n'; }
+    dkms_incompat_prior_kernel_candidate() { printf '7.1.8.2-tuxedo-amd64\n'; }
+    dkms_incompat_prior_kernel_boot_default_availability() { printf 'available\n'; }
+    apt_install_prior_protected_refusal() { :; return 0; }
+    safe_apt_install_packages() { :; return 0; }
+    dkms_incompat_prior_kernel_boot_default_ensure() { printf 'boot-default-switched|saved_entry=x\n'; return 0; }
+    repair_change_status() { printf '%s|%s\n' "$1" "$2" >> "$STATUS_LOG"; }
+    repair_reboot_required_emit() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+
+    # Non-UKI host: the switch-avail CONFIRM keeps the next-boot claim.
+    is_tuxedo_uki_layout() { return 1; }
+    dkms_incompat_remedy_install_prior_kernel 7.1.9.1-tuxedo-amd64 kernels:install-prior
+    grep -q 'AND switch the next-boot default to it: the system boots the prior kernel on the next reboot until the module' "$CONFIRM_LOG" \
+        || fail 'the non-UKI install-prior CONFIRM must keep the next-boot claim'
+    if grep -q 'the GRUB fallback' "$CONFIRM_LOG"; then
+        fail 'a non-UKI install-prior CONFIRM must not name the GRUB fallback'
+    fi
+    grep -q 'kernels:install-prior|changed|reason:prior-kernel-installed-default|param:7.1.8.2-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the non-UKI install-prior keeps the plain installed-default reason, got: $(cat "$STATUS_LOG")"
+
+    # UKI-primary host: the switch-avail CONFIRM names the fallback-only action
+    # and must NOT claim the next-boot overstatement.
+    : > "$CONFIRM_LOG"
+    : > "$STATUS_LOG"
+    is_tuxedo_uki_layout() { return 0; }
+    tuxedo_uki_current_embedded_kernel() { printf '7.3.9-tuxedo-amd64\n'; }
+    dkms_incompat_remedy_install_prior_kernel 7.1.9.1-tuxedo-amd64 kernels:install-prior
+    grep -q 'set it as the fallback (GRUB) next-boot default: the primary UKI still boots its embedded kernel' "$CONFIRM_LOG" \
+        || fail 'the UKI-primary install-prior CONFIRM must name the fallback-only action'
+    if grep -q 'the system boots the prior kernel on the next reboot' "$CONFIRM_LOG"; then
+        fail 'the UKI-primary install-prior CONFIRM must NOT overstate the next-boot claim'
+    fi
+    grep -q 'kernels:install-prior|changed|reason:prior-kernel-installed-default-uki|param:7.1.8.2-tuxedo-amd64|param:7.3.9-tuxedo-amd64' "$STATUS_LOG" \
+        || fail "the UKI-primary install-prior keeps the -uki both-facts reason, got: $(cat "$STATUS_LOG")"
+)
+
 # ---- C1b: the re-point's honest mismatch branch (never a silent wrong embed) --
 # The vendor hook leaves the UKI embedding the RUNNING kernel; the read-back
 # must name the embedded-vs-requested mismatch, fall back to the direct build
