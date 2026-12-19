@@ -3772,11 +3772,14 @@ chmod +x "$fake_root/usr/bin/pacman"
 printf '[options]\n' > "$fake_root/etc/pacman.conf"
 
 # Emulate the read-only `pacman -Qo` ownership query inside the chroot: the
-# linux and linux-lts module trees map to their owning packages.
+# linux and linux-lts module trees map to their owning packages.  The bare
+# `pacman -Q` also names the installed unversioned kernel metas (the F2
+# per-backend metapackage set).
 run_selected_chroot() {
-    local arg path doing_qo=false
+    local arg path doing_qo=false doing_q=false
     for arg in "$@"; do
         [[ "$arg" == -Qo ]] && doing_qo=true
+        [[ "$arg" == -Q ]] && doing_q=true
     done
     if [[ "$doing_qo" == true ]]; then
         for arg in "$@"; do
@@ -3791,6 +3794,14 @@ run_selected_chroot() {
                     ;;
             esac
         done
+        return 0
+    fi
+    if [[ "$doing_q" == true ]]; then
+        printf '%s\n' \
+            'linux 6.1.1.arch1-1' \
+            'linux-lts 6.1.2.lts-1' \
+            'linux-headers 6.1.1.arch1-1' \
+            'linux-lts-headers 6.1.2.lts-1'
         return 0
     fi
     return 0
@@ -3809,8 +3820,16 @@ recollect_kernel_inventory
     || fail "pacman must never flag missing headers: ${KERNEL_MISSING_HEADERS[*]}"
 [[ "${#KERNEL_PARTIAL[@]}" -eq 0 ]] \
     || fail "pacman must not report a healthy kernel as partial: ${KERNEL_PARTIAL[*]}"
-[[ "${#KERNEL_METAPACKAGES[@]}" -eq 0 && "${#KERNEL_MANAGED[@]}" -eq 0 ]] \
-    || fail "pacman must keep the metapackage/managed sets empty: ${KERNEL_METAPACKAGES[*]} ${KERNEL_MANAGED[*]}"
+# F2: pacman maps the unversioned kernel metas (image + -headers), never the
+# managed-default set (Arch has no managed metapackages).
+[[ "${#KERNEL_METAPACKAGES[@]}" -eq 4 ]] \
+    || fail "pacman must map the unversioned kernel metas (4), got ${#KERNEL_METAPACKAGES[@]}: ${KERNEL_METAPACKAGES[*]}"
+kernel_in_list 'linux' "${KERNEL_METAPACKAGES[@]}" || fail 'linux must be a pacman meta'
+kernel_in_list 'linux-lts' "${KERNEL_METAPACKAGES[@]}" || fail 'linux-lts must be a pacman meta'
+kernel_in_list 'linux-headers' "${KERNEL_METAPACKAGES[@]}" || fail 'linux-headers must be a pacman meta'
+kernel_in_list 'linux-lts-headers' "${KERNEL_METAPACKAGES[@]}" || fail 'linux-lts-headers must be a pacman meta'
+[[ "${#KERNEL_MANAGED[@]}" -eq 0 ]] \
+    || fail "pacman must keep the managed set empty: ${KERNEL_MANAGED[*]}"
 
 # ---- pacman backend wiring: package_stage_backends returns pacman -----------
 backends="$(package_stage_backends kernel-cleanup)"
@@ -4295,10 +4314,12 @@ grep -q '^Repair change status kernels:verify: unchanged|reason:kernel-verified$
     || fail "pacman verify must report kernel-verified with a stale running kernel: $status_line"
 [[ ! -e "$PACMAN_REINSTALL_FLAG" ]] \
     || fail 'pacman verify must not reinstall when the latest kernel is healthy'
-grep -qF 'verified: kernel 7.2.9-arch1-1 is installed and working (running kernel 7.2.8-arch1-2 is stale — reboot to activate 7.2.9-arch1-1)' <<<"$status_line" \
-    || fail "pacman verify must name only the installed latest and flag the stale running kernel with a reboot hint: $status_line"
-! grep -qF '7.2.8-arch1-2,7.2.9-arch1-1 are installed and working' <<<"$status_line" \
-    || fail 'pacman verify must not list a stale running kernel as installed: '"$status_line"
+# F4: the verify emits its verdict once (the kernels:verify status), never a
+# duplicate `verified:` line.
+[[ "$(printf '%s\n' "$status_line" | grep -c '^Repair change status kernels:verify:' || true)" -eq 1 ]] \
+    || fail "pacman verify must emit exactly one kernels:verify status: $status_line"
+! grep -q 'verified:' <<<"$status_line" \
+    || fail "pacman verify must not emit a duplicate verified: line: $status_line"
 
 # Scenario C (HOST, normal): the running kernel is present in the inventory, so
 # verify names BOTH the running and latest kernels (byte-identical to the
@@ -4327,10 +4348,11 @@ REPAIR_CHANGE_STATUS_COLLECTED=()
 status_line="$(repair_kernel_verify)"
 grep -q '^Repair change status kernels:verify: unchanged|reason:kernel-verified$' <<<"$status_line" \
     || fail "pacman verify must report kernel-verified with the running kernel in the inventory: $status_line"
-grep -qF 'verified: kernels 7.2.8-arch1-2,7.2.9-arch1-1 are installed and working' <<<"$status_line" \
-    || fail "pacman verify must name both the running and latest kernels when the running kernel is installed: $status_line"
-! grep -qF 'is stale' <<<"$status_line" \
-    || fail 'pacman verify must not emit a stale-running note when the running kernel is in the inventory: '"$status_line"
+# F4: single emission — no duplicate `verified:` line alongside the status.
+[[ "$(printf '%s\n' "$status_line" | grep -c '^Repair change status kernels:verify:' || true)" -eq 1 ]] \
+    || fail "pacman verify must emit exactly one kernels:verify status: $status_line"
+! grep -q 'verified:' <<<"$status_line" \
+    || fail "pacman verify must not emit a duplicate verified: line: $status_line"
 
 # Scenario D (HOST, empty inventory): a stale running kernel with no installed
 # inventory kernels and no latest must not crash, must not name the stale
@@ -4352,10 +4374,13 @@ repair_kernel_reinstall() { : > "$PACMAN_REINSTALL_FLAG"; }
 REPAIR_CHANGE_STATUS_COLLECT=0
 REPAIR_CHANGE_STATUS_COLLECTED=()
 status_line="$(repair_kernel_verify)"
-grep -qF 'verified: kernel none is installed and working (running kernel 7.2.8-arch1-2 is stale — reboot to activate the newest kernel)' <<<"$status_line" \
-    || fail "pacman verify must report no installed kernels and flag the stale running kernel: $status_line"
-! grep -qF '7.2.8-arch1-2 is installed and working' <<<"$status_line" \
-    || fail 'pacman verify must not name a stale running kernel as installed: '"$status_line"
+grep -q '^Repair change status kernels:verify: unchanged|reason:kernel-verified$' <<<"$status_line" \
+    || fail "pacman verify must report kernel-verified with no installed kernels: $status_line"
+# F4: single emission — no duplicate `verified:` line alongside the status.
+[[ "$(printf '%s\n' "$status_line" | grep -c '^Repair change status kernels:verify:' || true)" -eq 1 ]] \
+    || fail "pacman verify must emit exactly one kernels:verify status: $status_line"
+! grep -q 'verified:' <<<"$status_line" \
+    || fail "pacman verify must not emit a duplicate verified: line: $status_line"
 
 
 # ---- pacman install-repo-latest: reinstall linux + linux-headers ------------
@@ -6794,6 +6819,126 @@ EOCFG
         || fail 'a versioned image must NOT be classified as a held meta'
     ! kernel_in_list 'linux-headers-7.1.9.1-tuxedo-amd64' "${KERNEL_METAPACKAGES_HELD[@]}" \
         || fail 'a versioned header must NOT be classified as a held meta'
+)
+
+# ---- F1: the probe must not leak the classification loop's status -----------
+# Holding ONLY a versioned package (no metas) must still return 0 — the pre-fix
+# `&& …+=()` list's status leaked 1 for the last non-meta line and failed the
+# hold read-back under set -e ("The kernel hold state could not be read.").
+(
+    write_tuxedo_fixture
+    recollect_kernel_inventory
+    target_has_executable() { return 0; }
+    run_selected_chroot() { printf '%s\n' 'linux-image-7.1.9.1-tuxedo-amd64'; return 0; }
+    kernel_hold_state_probe
+    rc=$?
+    [[ "$rc" -eq 0 ]] \
+        || fail "kernel_hold_state_probe must return 0 holding only a versioned package, got $rc"
+    [[ "${#KERNEL_HELD[@]}" -eq 1 ]] \
+        || fail "KERNEL_HELD must carry exactly 1 entry, got ${#KERNEL_HELD[@]}"
+    [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 0 ]] \
+        || fail "no meta must be classified, got ${KERNEL_METAPACKAGES_HELD[*]}"
+)
+
+# ---- F2: per-backend metapackage classification (rpm) -----------------------
+# kernel_metapackages must derive the full unversioned meta family from the
+# scope's installed packages (never the apt collector), and the classifier must
+# recognise every member as a meta (never a versioned hold).
+(
+    TARGET_PACKAGE_MANAGER=rpm
+    target_rpm_package_installed() {
+        case "$1" in
+            kernel|kernel-devel|kernel-devel-matched|kernel-core|kernel-modules|kernel-modules-core|kernel-modules-extra) return 0 ;;
+            *) return 1 ;;
+        esac
+    }
+    metas="$(kernel_metapackages)"
+    for m in kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra; do
+        grep -qxF "$m" <<<"$metas" \
+            || fail "rpm meta $m missing from kernel_metapackages: $(printf '%s' "$metas" | tr '\n' ' ')"
+    done
+    [[ "$(printf '%s\n' "$metas" | grep -c .)" -eq 7 ]] \
+        || fail "kernel_metapackages must yield exactly the 7 rpm metas, got: $(printf '%s' "$metas" | tr '\n' ' ')"
+    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    kernel_hold_entry_in_metapackages 'kernel' || fail 'kernel must classify as a held meta'
+    kernel_hold_entry_in_metapackages 'kernel-devel-matched' || fail 'kernel-devel-matched must classify as a held meta'
+    kernel_hold_entry_in_metapackages 'kernel-core' || fail 'kernel-core must classify as a held meta'
+)
+
+# ---- F2: the rpm hold probe classifies the unversioned metas -----------------
+# The dnf5-versionlock probe yields bare names (the `Package name:` line); the
+# held unversioned metas must land in KERNEL_METAPACKAGES_HELD (the chain-hold
+# evidence), never in the versioned `Kernel held:` set.
+(
+    TARGET_PACKAGE_MANAGER=rpm
+    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    KERNEL_INVENTORY_VERSIONS=(6.12.0-1.fc42)
+    KERNEL_INVENTORY_PKGS=(kernel-core-6.12.0-1.fc42.x86_64,kernel-modules-6.12.0-1.fc42.x86_64)
+    rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
+    run_selected_chroot() {
+        printf '%s\n' \
+            'Package name: kernel' \
+            'evr = 0:6.12.0-1.fc42' \
+            'Package name: kernel-devel-matched' \
+            'evr = 0:6.12.0-1.fc42'
+        return 0
+    }
+    kernel_hold_state_probe
+    [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]] \
+        || fail "rpm hold backend must be dnf5-versionlock, got ${KERNEL_HOLD_BACKEND:-<empty>}"
+    [[ "${#KERNEL_HELD[@]}" -eq 2 ]] \
+        || fail "KERNEL_HELD must carry the 2 held entries, got ${#KERNEL_HELD[@]}: ${KERNEL_HELD[*]}"
+    [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 2 ]] \
+        || fail "KERNEL_METAPACKAGES_HELD must carry the 2 held metas, got ${#KERNEL_METAPACKAGES_HELD[@]}: ${KERNEL_METAPACKAGES_HELD[*]}"
+    kernel_in_list 'kernel' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel must be a held meta'
+    kernel_in_list 'kernel-devel-matched' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel-devel-matched must be a held meta'
+)
+
+# ---- F2: per-backend metapackage classification (pacman) --------------------
+# The pacman meta ring keeps only the kernel image + -headers names; the
+# -firmware companion is never a meta.
+(
+    TARGET_PACKAGE_MANAGER=pacman
+    pacman_kernel_packages() {
+        printf '%s\n' linux linux-lts linux-headers linux-lts-headers linux-zen linux-firmware
+    }
+    metas="$(kernel_metapackages)"
+    for m in linux linux-lts linux-headers linux-lts-headers linux-zen; do
+        grep -qxF "$m" <<<"$metas" \
+            || fail "pacman meta $m missing from kernel_metapackages: $(printf '%s' "$metas" | tr '\n' ' ')"
+    done
+    ! grep -qxF 'linux-firmware' <<<"$metas" \
+        || fail "linux-firmware must never be a pacman meta: $(printf '%s' "$metas" | tr '\n' ' ')"
+)
+
+# ---- F3: the strict matcher uses the bare-name form (dnf5-versionlock) ------
+# The versionlock probe yields bare names, so the strict membership must match
+# the bare name (consistently with the delete path), never the name+evr form.
+(
+    KERNEL_HOLD_BACKEND=dnf5-versionlock
+    kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core' \
+        || fail 'the strict matcher must match a NEVRA against the bare-name held entry'
+    kernel_hold_entry_in_held_strict 'kernel-core' 'kernel-core' \
+        || fail 'the strict matcher must keep the exact-string match'
+    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-modules' \
+        || fail 'the strict matcher must not match a different package name'
+)
+
+# ---- F4: the verify emits its verdict once (no duplicate verified: line) ----
+(
+    write_tuxedo_fixture
+    target_has_executable() { return 0; }
+    run_selected_chroot() { return 0; }
+    recollect_kernel_inventory
+    out="$(repair_kernel_verify 2>&1)"
+    count="$(printf '%s\n' "$out" | grep -c '^Repair change status kernels:verify:' || true)"
+    [[ "$count" -eq 1 ]] \
+        || fail "repair_kernel_verify must emit exactly one kernels:verify status, got $count: $(printf '%s' "$out" | tr '\n' '|')"
+    if printf '%s\n' "$out" | grep -q 'verified:'; then
+        fail "repair_kernel_verify must NOT emit a duplicate verified: line: $(printf '%s' "$out" | tr '\n' '|')"
+    fi
+    printf '%s\n' "$out" | grep -q '^Repair change status kernels:verify: unchanged|reason:kernel-verified' \
+        || fail "the verify verdict must be unchanged|reason:kernel-verified: $(printf '%s' "$out" | tr '\n' '|')"
 )
 
 echo 'kernels-cleanup-contract: PASS'

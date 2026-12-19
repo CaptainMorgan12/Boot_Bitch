@@ -13260,6 +13260,65 @@ kernel_headers_compiler_metagap_names()
     printf '%s\n' "$metagap_list"
 }
 
+# The per-backend unversioned kernel METAPACKAGE names (one per line): the
+# package names that form the kernel-upgrade chain on each family.  This is the
+# SINGLE source the hold classifier (kernel_hold_entry_in_metapackages), the
+# diagnostic emission (Kernel protected: <meta> role=metapackage) and the
+# chain-hold ring (kernel_hold_target_packages meta) all consume, so they can
+# never drift apart.  apt/dpkg derives the managed image/headers metas from the
+# dpkg status DB; rpm/pacman/apk enumerate their installed unversioned kernel
+# metas from their own package evidence.  A versioned NEVRA (rpm's
+# kernel-core-<v>.<arch>) is never a meta.  Read-only; empty when the backend
+# cannot name one (never an error).
+kernel_metapackages()
+{
+    local p
+    case "${TARGET_PACKAGE_MANAGER:-}" in
+        apt/dpkg)
+            apt_managed_kernel_metapackage
+            ;;
+        rpm)
+            # The unversioned meta family (the NAME is unversioned; the version
+            # lives in the NEVRA): kernel + the kernel-devel/-matched metas and
+            # the core/modules subpackage metas.  Installed-state derived per
+            # name (never a hardcoded list that ignores the scope).
+            for p in kernel kernel-devel kernel-devel-matched kernel-core \
+                     kernel-modules kernel-modules-core kernel-modules-extra; do
+                target_rpm_package_installed "$p" 2>/dev/null && printf '%s\n' "$p"
+            done
+            ;;
+        pacman)
+            # Arch kernels are single unversioned packages: the meta ring is the
+            # kernel package itself plus its -headers companion (linux,
+            # linux-lts, linux-zen, linux-hardened + their -headers).  The
+            # -firmware/-docs/-api-headers companions are never metas.
+            while IFS= read -r p; do
+                [[ -n "$p" ]] || continue
+                case "$p" in
+                    linux|linux-headers|linux-lts|linux-lts-headers|linux-zen|linux-zen-headers|linux-hardened|linux-hardened-headers)
+                        printf '%s\n' "$p"
+                        ;;
+                esac
+            done < <(pacman_kernel_packages)
+            ;;
+        apk)
+            # The unversioned linux-<flavor> meta family (image + -dev headers),
+            # derived from the paired module-tree/boot-image evidence (the same
+            # flavor source the inventory's apk ownership uses).  apk has no
+            # hold mechanism (the manual world-file pin is the honest
+            # alternative), so this set is the classification/emission shape
+            # only.
+            while IFS= read -r p; do
+                [[ -n "$p" ]] || continue
+                p="${p#* }"; p="${p%% *}"
+                [[ -n "$p" ]] || continue
+                printf '%s\n' "linux-$p"
+            done < <(alpine_kernel_pairs)
+            ;;
+    esac
+    return 0
+}
+
 # Collect the read-only kernel inventory, the running/latest protection set
 # and the removable complement.  Kernel identity comes from the
 # authoritative module-tree directories (/usr/lib/modules/* and
@@ -13368,10 +13427,14 @@ kernel_inventory_collect()
     # headers/DKMS builds need a compiler on every family.
     KERNEL_BUILD_COMPILER="$(kernel_build_compiler_probe)"
 
-    # Metapackages (image + headers), never removable.
+    # Metapackages (the per-backend unversioned meta family), never removable.
+    # F2: this was apt-only (apt_managed_kernel_metapackage), so on rpm/pacman
+    # the live set was empty and the hold classifier misread the unversioned
+    # metas as versioned holds.  The per-backend set is the single source the
+    # classifier, the emission and the chain-hold ring all consume.
     while IFS= read -r meta; do
         [[ -n "$meta" ]] && KERNEL_METAPACKAGES+=("$meta")
-    done < <(apt_managed_kernel_metapackage)
+    done < <(kernel_metapackages)
 
     # Canonical versions from the authoritative module-tree directories
     # (deduped across /usr/lib and /lib layouts).
@@ -38532,22 +38595,12 @@ diagnostic_kernel_inventory()
             echo "Kernel protected: $v role=$role"
         fi
     done
+    # F2: the metapackage emission now iterates KERNEL_METAPACKAGES (the
+    # per-backend set populated by kernel_metapackages), so the classifier and
+    # the emission agree on every backend — no rpm-specific hardcoded block.
     if (( ${#KERNEL_METAPACKAGES[@]} > 0 )); then
         for meta in "${KERNEL_METAPACKAGES[@]:-}"; do
             echo "Kernel protected: $meta role=metapackage"
-        done
-    fi
-    # F-L: on rpm the unversioned kernel metas (the meta ring the hold-chain
-    # action pins — kernel + kernel-devel-matched) are derived from the
-    # INSTALLED meta packages, never the apt metapackage collector, so they
-    # never rode the inventory and the Kernels tab's hold-chain button was
-    # permanently disabled with the misleading "already fully held" tooltip.
-    # Emit them as protected metapackages so the gating reflects the rpm
-    # reality (the same derivation the hold's meta ring itself uses).
-    if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
-        for meta in kernel kernel-devel-matched; do
-            target_rpm_package_installed "$meta" 2>/dev/null \
-                && echo "Kernel protected: $meta role=metapackage"
         done
     fi
     if (( removable_kernels == 0 )); then
@@ -74674,15 +74727,8 @@ kernel_hold_package_universe()
             [[ " $joined " == *" $p "* ]] || joined="${joined:+$joined }$p"
         done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$i]:-}")
     done
-    # rpm: the unversioned kernel metas are the meta-ring members (the
-    # inventory's per-version lists carry only the versioned NEVRAs).
-    if [[ "${TARGET_PACKAGE_MANAGER:-}" == rpm ]]; then
-        for p in kernel kernel-devel-matched; do
-            if target_rpm_package_installed "$p" 2>/dev/null; then
-                [[ " $joined " == *" $p "* ]] || joined="${joined:+$joined }$p"
-            fi
-        done
-    fi
+    # F2: the unversioned kernel metas ride KERNEL_METAPACKAGES (the per-backend
+    # set) — the inventory's per-version lists carry only the versioned NEVRAs.
     printf '%s' "$joined"
 }
 
@@ -74811,10 +74857,18 @@ kernel_hold_state_probe()
             # hold/unhold apply machinery's single source.  KERNEL_METAPACKAGES_HELD
             # is the meta subset for the distinct chain-hold evidence line.
             KERNEL_HELD+=("$line")
-            kernel_hold_entry_in_metapackages "$line" \
-                && KERNEL_METAPACKAGES_HELD+=("$line")
+            # F1: the classification must not leak its status — the last
+            # non-meta held line used to make the whole probe return 1 (the
+            # `&& …` list's status), failing the hold read-back under set -e.
+            if kernel_hold_entry_in_metapackages "$line"; then
+                KERNEL_METAPACKAGES_HELD+=("$line")
+            fi
         done < <(tr ' ' '\n' <<<"$held" | LC_ALL=C sort -u)
     fi
+    # F1: an explicit success — the probe yields `none` (never an error) when
+    # no state can be read, and the classification loop above never leaks its
+    # status into the function's exit code.
+    return 0
 }
 
 # True when a versionlock/excludepkgs entry names a kernel universe member:
@@ -74899,21 +74953,26 @@ kernel_hold_entry_in_held()
 }
 
 # The STRICT per-kernel hold membership (the user's TUXEDO finding): the
-# exact string match, plus for the dnf5-versionlock backend the STORED-form
-# match (the NEVRA minus its arch = the name+evr dnf5 stores).  A NAME-ONLY
-# match must never equate two different kernels' same-family packages — the
-# release read-back name-matched another kernel's held package, failed, and
-# the F-D rollback re-applied the hold (the observable "the unhold verb
-# dispatched the HOLD write").  The apply path's delta/read-back/rollback,
-# the D4 refusal and the menu annotation all use this strict form, so a hold
-# or release on one kernel NEVER touches another kernel's holds.
+# exact string match, plus for the dnf5-versionlock backend the BARE-NAME
+# match (the same form the versionlock probe yields — the `Package name:`
+# line, and the only form `versionlock delete` actually removes).  F3: the
+# pre-fix form matched the name+evr STORED form (${entry%.*}) which never
+# equals the probe's bare names, so a versioned hold was never seen as
+# already-held/released and the read-back always failed.  A NAME-ONLY match
+# must never equate two different kernels' same-family packages on a backend
+# whose held set carries versioned names (apt-mark's exact-match path); the
+# versionlock probe yields bare names, so the bare-name form is the consistent
+# one there (matching the delete path).  The apply path's
+# delta/read-back/rollback, the D4 refusal and the menu annotation all use
+# this strict form, so a hold or release on one kernel NEVER touches another
+# kernel's holds.
 kernel_hold_entry_in_held_strict()
 {
     local entry="$1" stored="" held
     shift
     [[ -n "$entry" ]] || return 1
     if [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]]; then
-        stored="${entry%.*}"
+        stored="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
     fi
     for held in "$@"; do
         [[ -n "$held" ]] || continue
@@ -75038,12 +75097,13 @@ kernel_hold_target_packages()
             fi
             ;;
         rpm)
-            # The meta ring = the unversioned metas; the versioned ring = the
-            # working kernel's NEVRAs (from the inventory's per-version set).
+            # The meta ring = the unversioned metas (the same per-backend set
+            # the classifier and the emission consume — F2); the versioned ring
+            # = the working kernel's NEVRAs (from the inventory's per-version
+            # set).
             if [[ "$ring" == meta || "$ring" == all ]]; then
-                for p in kernel kernel-devel-matched; do
-                    target_rpm_package_installed "$p" 2>/dev/null \
-                        && joined="${joined:+$joined }$p"
+                for p in "${KERNEL_METAPACKAGES[@]:-}"; do
+                    [[ -n "$p" ]] && joined="${joined:+$joined }$p"
                 done
             fi
             if [[ "$ring" == versioned || "$ring" == all ]]; then
@@ -78419,61 +78479,7 @@ repair_kernel_verify()
     done
     if [[ -n "$noinitrd_joined" ]]; then
         repair_change_status "kernels:verify" "unchanged|$(reason kernel-incomplete-no-initramfs "$noinitrd_joined")"
-        log "verified: kernel $noinitrd_joined is installed but incomplete: no initramfs (run the Initramfs repair to generate the missing initrd)"
-        if [[ -n "$SESSION_LOG" ]]; then
-            printf '[%s] %s\n' "$(date '+%H:%M:%S')" "verified: kernel $noinitrd_joined is installed but incomplete: no initramfs (run the Initramfs repair to generate the missing initrd)" >> "$SESSION_LOG" 2>/dev/null || true
-        fi
         return 0
-    fi
-    # Name the kernels this verify checked (running and latest, deduplicated when
-    # they coincide) so the kernel-verified result is actionable feedback rather
-    # than a bare "intact" claim.  The running kernel is named only while its
-    # module tree is still installed (it is present in the inventory); a stale
-    # running kernel (Arch/pacman post-upgrade, module tree removed) is reported
-    # separately with a reboot hint instead of being listed as installed.
-    local verified_kernels="" verified_word="kernel" verified_verb="is" repo_note=""
-    local stale_running_note="" repo_state=""
-    if [[ -n "$KERNEL_RUNNING" ]]; then
-        if kernel_in_list "$KERNEL_RUNNING" "${KERNEL_INVENTORY_VERSIONS[@]:-}"; then
-            verified_kernels="$KERNEL_RUNNING"
-        else
-            stale_running_note=" (running kernel $KERNEL_RUNNING is stale — reboot to activate ${KERNEL_LATEST:-the newest kernel})"
-        fi
-    fi
-    if [[ -n "$KERNEL_LATEST" && "$KERNEL_LATEST" != "$KERNEL_RUNNING" ]]; then
-        verified_kernels="${verified_kernels:+$verified_kernels,}$KERNEL_LATEST"
-    fi
-    if [[ "$verified_kernels" == *","* ]]; then
-        verified_word="kernels"
-        verified_verb="are"
-    fi
-    if [[ -n "$KERNEL_REPO_LATEST" && "$KERNEL_REPO_LATEST" != "$KERNEL_LATEST" ]]; then
-        # Round 71: the note names WHY the repository kernel is not installable
-        # (the per-backend simulation reason).  apt/dpkg keeps its pre-round-71
-        # fail-closed shape: any non-installable state gets the note (an
-        # undecidable probe keeps the reason-less wording); rpm/pacman/apk add
-        # the note only on a PROVEN not-installable state so an undecidable new
-        # probe never changes their pre-round-71 output.
-        repo_state="$(kernel_repo_latest_installability "$KERNEL_REPO_LATEST")"
-        case "${TARGET_PACKAGE_MANAGER:-}" in
-            apt/dpkg)
-                if [[ "$repo_state" == not-installable:* ]]; then
-                    repo_note=" (a newer repository kernel $KERNEL_REPO_LATEST is available but not installable: ${repo_state#not-installable: })"
-                elif [[ "$repo_state" != installable ]]; then
-                    repo_note=" (a newer repository kernel $KERNEL_REPO_LATEST is available but not installable)"
-                fi
-                ;;
-            pacman|rpm|apk)
-                if [[ "$repo_state" == not-installable:* ]]; then
-                    repo_note=" (a newer repository kernel $KERNEL_REPO_LATEST is available but not installable: ${repo_state#not-installable: })"
-                fi
-                ;;
-            *) ;;
-        esac
-    fi
-    log "verified: $verified_word ${verified_kernels:-none} $verified_verb installed and working${repo_note}${stale_running_note}"
-    if [[ -n "$SESSION_LOG" ]]; then
-        printf '[%s] %s\n' "$(date '+%H:%M:%S')" "verified: $verified_word ${verified_kernels:-none} $verified_verb installed and working${repo_note}${stale_running_note}" >> "$SESSION_LOG" 2>/dev/null || true
     fi
     repair_change_status "kernels:verify" "unchanged|$(reason kernel-verified)"
 }
