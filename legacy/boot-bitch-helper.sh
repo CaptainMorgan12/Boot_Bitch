@@ -20045,107 +20045,149 @@ dkms_residue_force_reinstall()
 # the broken records whose source directories are provably gone, the forced
 # reinstall for the built-vs-installed differences records.  A broken record
 # with its source still present is NOT cleanup residue: it stays in the
-# honest incomplete verdict with the kernel-repair direction.  Every
-# terminal (0-keep, a decline, a failed apply, an invalid answer) reports
-# the honest dkms-key verdict; the remedies run in the contained subshell
-# (the failure-resolution pattern) and their changed verdicts ride the
-# transcript.  $1 = the post-repair status transcript, $2 = the incomplete
-# module list (the per-record kernels resolve from the status lines / the
-# target's newest installed kernel).
+# honest incomplete verdict with the kernel-repair direction.
+#
+# Round B (the both-resolutions flow): after a chosen remedy (1 or 2)
+# completes, the menu RE-OFFERS with the REMAINING residue classes — the
+# classes are re-derived from the FRESH post-remedy dkms status (never the
+# stale pre-remedy list), so the user can chain both remedies in one session
+# instead of re-running the dkms repair.  The option numbers stay STABLE
+# across re-offers (1 = cleanup, 2 = reinstall, 0 = keep) so the user chains
+# 1 then 2 without the numbers shifting.  The loop ends when no actionable
+# residue class remains, or on a terminal answer.  Every terminal — 0-keep, a
+# decline, a failed apply, or an invalid answer — reports the honest
+# dkms-incomplete verdict naming whatever is still unresolved (never a silent
+# skip); when the re-derived incomplete list is EMPTY (every remedy succeeded)
+# nothing further is emitted — the remedies' own changed verdicts already rode
+# the transcript.  The remedies run in the contained subshell (the
+# failure-resolution pattern) and their per-remedy outcomes ride the
+# transcript with the same reason keys as before.  $1 = the post-repair
+# status transcript, $2 = the incomplete module list (the per-record kernels
+# resolve from the status lines / the target's newest installed kernel).
 dkms_repair_residue_resolution()
 {
     local output="$1" incomplete="$2"
-    local entry class broken_missing="" broken_source="" diff_unresolved=""
-    local diff_display="" reinstall_pairs="" rec kver mod resolved_any="" record_kver=""
-    while IFS= read -r entry; do
-        [[ -n "$entry" ]] || continue
-        class="${entry%%$'\t'*}"
-        rec="${entry#*$'\t'}"
-        mod="${rec%%$'\t'*}"
-        kver="${rec#*$'\t'}"
-        case "$class" in
-            broken-missing)
-                broken_missing="${broken_missing:+$broken_missing, }$mod"
-                ;;
-            broken-source)
-                broken_source="${broken_source:+$broken_source, }$mod"
-                ;;
-            differences)
-                resolved_any=""
-                while IFS= read -r record_kver; do
-                    [[ -n "$record_kver" ]] || continue
-                    resolved_any=1
-                    diff_display="${diff_display:+$diff_display, }$mod (kernel $record_kver)"
-                    reinstall_pairs="${reinstall_pairs:+$reinstall_pairs }$mod|$record_kver"
-                done < <(dkms_residue_record_kernel "$kver" 2>/dev/null || true)
-                if [[ -z "$resolved_any" ]]; then
-                    diff_unresolved="${diff_unresolved:+$diff_unresolved, }$mod"
-                fi
-                ;;
-        esac
-    done < <(dkms_status_residue_classes "$output" 2>/dev/null || true)
-    if [[ -z "$broken_missing" && -z "$reinstall_pairs" ]]; then
-        # Nothing actionable: the honest incomplete verdict (the broken
-        # records with sources still present stay named; the kernel-repair
-        # direction covers them).
-        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
-        return 0
-    fi
-    local menu="" n=1 cleanup_opt="" reinstall_opt=""
-    menu="The DKMS rebuild left module records it could not resolve:"$'\n'
-    menu+="  $incomplete"$'\n'
-    if [[ -n "$broken_source" ]]; then
-        menu+="The broken module(s) $broken_source still carry their module source directories — the build itself failed there; the Kernel repair's per-kernel actions resolve that class."$'\n'
-    fi
-    if [[ -n "$diff_unresolved" ]]; then
-        menu+="The differences record(s) $diff_unresolved name no kernel; the forced reinstall cannot target them."$'\n'
-    fi
-    menu+="Choose the resolution:"$'\n'
-    if [[ -n "$broken_missing" ]]; then
-        cleanup_opt="$n"
-        menu+="$n) Remove the stale broken DKMS records: $broken_missing (their module source directories no longer exist)"$'\n'
-        n=$((n + 1))
-    fi
-    if [[ -n "$reinstall_pairs" ]]; then
-        reinstall_opt="$n"
-        menu+="$n) Force-reinstall the module(s) whose built and installed files differ: $diff_display — the initramfs images are regenerated afterwards"$'\n'
-        n=$((n + 1))
-    fi
-    menu+="0) Keep the incomplete state (report it)"
-    if ! helper_menu_prompt "$menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU \
-        || [[ -z "$HELPER_MENU_ANSWER" ]]; then
-        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
-        return 0
-    fi
-    local answer="$HELPER_MENU_ANSWER" remedy_rc=0
-    if [[ "$answer" == "0" ]]; then
-        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
-        return 0
-    fi
-    # The remedy runs in a contained subshell (the failure-resolution
-    # pattern): a fail inside it is reported in the transcript, the session
-    # does not die, and the cross-subshell change evidence rides the
-    # per-session status history file.
-    [[ -n "${SESSION_DIR:-}" && -d "${SESSION_DIR:-}" ]] \
-        && : > "$SESSION_DIR/repair-status-history" 2>/dev/null || true
-    if [[ -n "$cleanup_opt" && "$answer" == "$cleanup_opt" ]]; then
-        ( dkms_residue_cleanup_broken_records "$broken_missing" ) || remedy_rc=$?
-    elif [[ -n "$reinstall_opt" && "$answer" == "$reinstall_opt" ]]; then
-        ( dkms_residue_force_reinstall "$reinstall_pairs" ) || remedy_rc=$?
-    else
-        repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
-        return 0
-    fi
-    if (( remedy_rc == 0 )) \
-        && grep -q '^changed' "$SESSION_DIR/repair-status-history" 2>/dev/null; then
-        # The remedy's own honest verdict rides the transcript.
-        return 0
-    fi
-    # A decline (rc 2) or a failed apply (rc 1, the ERROR line is already in
-    # the transcript): the honest incomplete verdict — the rebuild's changes
-    # stand and the residue stays named.
-    repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
-    return 0
+    local entry class broken_missing broken_source diff_unresolved
+    local diff_display reinstall_pairs rec kver mod resolved_any record_kver
+    local menu cleanup_opt reinstall_opt answer remedy_rc
+
+    while :; do
+        # Re-derive the residue classes from the CURRENT status transcript:
+        # the first iteration reads the post-repair status the caller passed;
+        # later iterations read the fresh post-remedy status captured at the
+        # loop's tail (never a stale list).
+        broken_missing=""; broken_source=""; diff_unresolved=""
+        diff_display=""; reinstall_pairs=""
+        while IFS= read -r entry; do
+            [[ -n "$entry" ]] || continue
+            class="${entry%%$'\t'*}"
+            rec="${entry#*$'\t'}"
+            mod="${rec%%$'\t'*}"
+            kver="${rec#*$'\t'}"
+            case "$class" in
+                broken-missing)
+                    broken_missing="${broken_missing:+$broken_missing, }$mod"
+                    ;;
+                broken-source)
+                    broken_source="${broken_source:+$broken_source, }$mod"
+                    ;;
+                differences)
+                    resolved_any=""
+                    while IFS= read -r record_kver; do
+                        [[ -n "$record_kver" ]] || continue
+                        resolved_any=1
+                        diff_display="${diff_display:+$diff_display, }$mod (kernel $record_kver)"
+                        reinstall_pairs="${reinstall_pairs:+$reinstall_pairs }$mod|$record_kver"
+                    done < <(dkms_residue_record_kernel "$kver" 2>/dev/null || true)
+                    if [[ -z "$resolved_any" ]]; then
+                        diff_unresolved="${diff_unresolved:+$diff_unresolved, }$mod"
+                    fi
+                    ;;
+            esac
+        done < <(dkms_status_residue_classes "$output" 2>/dev/null || true)
+        if [[ -z "$broken_missing" && -z "$reinstall_pairs" ]]; then
+            # Nothing actionable remains: the honest incomplete verdict names
+            # whatever is still unresolved (the broken records whose sources
+            # are still present, the kernel-less differences records, or a
+            # record a remedy left behind).  An empty list means every remedy
+            # succeeded — their changed verdicts already rode the transcript,
+            # so nothing further is emitted.
+            if [[ -n "$incomplete" ]]; then
+                repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+            fi
+            return 0
+        fi
+
+        # The option numbers are STABLE across re-offers — 1 = the cleanup
+        # (stale broken records), 2 = the forced reinstall (differing modules),
+        # 0 = keep — so the user can chain 1 then 2 (or 2 then 1) in the same
+        # session without the numbers shifting when a class resolves.
+        cleanup_opt=""; reinstall_opt=""
+        menu="The DKMS rebuild left module records it could not resolve:"$'\n'
+        menu+="  $incomplete"$'\n'
+        if [[ -n "$broken_source" ]]; then
+            menu+="The broken module(s) $broken_source still carry their module source directories — the build itself failed there; the Kernel repair's per-kernel actions resolve that class."$'\n'
+        fi
+        if [[ -n "$diff_unresolved" ]]; then
+            menu+="The differences record(s) $diff_unresolved name no kernel; the forced reinstall cannot target them."$'\n'
+        fi
+        menu+="Choose the resolution:"$'\n'
+        if [[ -n "$broken_missing" ]]; then
+            cleanup_opt="1"
+            menu+="1) Remove the stale broken DKMS records: $broken_missing (their module source directories no longer exist)"$'\n'
+        fi
+        if [[ -n "$reinstall_pairs" ]]; then
+            reinstall_opt="2"
+            menu+="2) Force-reinstall the module(s) whose built and installed files differ: $diff_display — the initramfs images are regenerated afterwards"$'\n'
+        fi
+        menu+="0) Keep the incomplete state (report it)"
+        if ! helper_menu_prompt "$menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU \
+            || [[ -z "$HELPER_MENU_ANSWER" ]]; then
+            repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+            return 0
+        fi
+        answer="$HELPER_MENU_ANSWER"
+        if [[ "$answer" == "0" ]]; then
+            repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+            return 0
+        fi
+        # The remedy runs in a contained subshell (the failure-resolution
+        # pattern): a fail inside it is reported in the transcript and the
+        # session does not die.
+        remedy_rc=0
+        if [[ -n "$cleanup_opt" && "$answer" == "$cleanup_opt" ]]; then
+            ( dkms_residue_cleanup_broken_records "$broken_missing" ) || remedy_rc=$?
+        elif [[ -n "$reinstall_opt" && "$answer" == "$reinstall_opt" ]]; then
+            ( dkms_residue_force_reinstall "$reinstall_pairs" ) || remedy_rc=$?
+        else
+            # An invalid answer falls through to the honest keep-report —
+            # never a silent skip.
+            repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+            return 0
+        fi
+        if (( remedy_rc != 0 )); then
+            # A decline (rc 2) or a failed apply (rc 1, the ERROR line is
+            # already in the transcript): the honest incomplete verdict — the
+            # rebuild's changes stand and the residue stays named.
+            repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+            return 0
+        fi
+        # The remedy's own honest verdict rode the transcript.  Re-probe the
+        # dkms status so the re-offer names only the still-present residue
+        # classes (never the stale pre-remedy list).
+        run_chroot_try "$(msg post-remedy-dkms-status)" dkms status
+        if (( CHROOT_TRY_RC != 0 )); then
+            # The fresh status probe failed: fail closed — the pre-remedy
+            # incomplete set stays named rather than claiming a resolution the
+            # read-back could not prove.
+            if [[ -n "$incomplete" ]]; then
+                repair_change_status dkms "changed|$(reason dkms-incomplete "$incomplete")"
+            fi
+            return 0
+        fi
+        output="${CHROOT_TRY_OUTPUT:-}"
+        incomplete="$(dkms_status_incomplete_modules "$output" 2>/dev/null || true)"
+    done
 }
 
 adaptive_dkms_repair_backend()

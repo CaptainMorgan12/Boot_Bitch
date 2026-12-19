@@ -2423,25 +2423,41 @@ JCTL
     cmp -s "$journal_root/ref-boots.txt" "$journal_root/cached-boots.txt" \
         || { echo 'FAIL: cached boot-ID inventory differs from a fresh --list-boots spawn' >&2; exit 1; }
 
-    # The raw cache is populated once (boot inventory + three bounded dumps)
-    # and then reused: warm raw reads spawn no journalctl.
+    # The raw cache is populated lazily, one bounded shape per first demand
+    # (the shared boot-ID inventory + the requested shape), so a scoped
+    # regeneration fetches only what its consumers need.  The first use of the
+    # window shape therefore spawns exactly two journalctl calls (the shared
+    # --list-boots prerequisite + the 1600-entry window), and each remaining
+    # shape is captured on its own first demand; warm reads of an
+    # already-fetched shape spawn none.
     JOURNAL_CACHE_FETCHED=0
     JOURNAL_CACHE_DIR=""
     rm -rf -- "$SESSION_DIR/journal-cache"
     : > "$journal_root/invocations.log"
     journal_cached_window_lines 1600 >/dev/null
     first_use="$(wc -l < "$journal_root/invocations.log")"
+    [[ "$first_use" -eq 2 ]] \
+        || { echo "FAIL: first window-shape cache use spawned $first_use journalctl calls, expected 2" >&2; exit 1; }
     : > "$journal_root/invocations.log"
     journal_cached_window_lines 1200 >/dev/null
     journal_cached_window_lines 500 >/dev/null
+    journal_cached_boot_ids >/dev/null
+    warm_window_use="$(wc -l < "$journal_root/invocations.log")"
+    [[ "$warm_window_use" -eq 0 ]] \
+        || { echo "FAIL: warm window/boot-ID cache reads spawned $warm_window_use journalctl calls, expected 0" >&2; exit 1; }
+    : > "$journal_root/invocations.log"
+    journal_cached_boot_head_lines 4000 >/dev/null
+    journal_cached_error_lines >/dev/null
+    first_other_use="$(wc -l < "$journal_root/invocations.log")"
+    [[ "$first_other_use" -eq 2 ]] \
+        || { echo "FAIL: first head/errors cache use spawned $first_other_use journalctl calls, expected 2" >&2; exit 1; }
+    : > "$journal_root/invocations.log"
     journal_cached_boot_head_lines 4000 >/dev/null
     journal_cached_error_lines >/dev/null
     journal_cached_boot_ids >/dev/null
-    warm_use="$(wc -l < "$journal_root/invocations.log")"
-    [[ "$first_use" -eq 4 ]] \
-        || { echo "FAIL: first raw-cache use spawned $first_use journalctl calls, expected 4" >&2; exit 1; }
-    [[ "$warm_use" -eq 0 ]] \
-        || { echo "FAIL: warm cache reads spawned $warm_use journalctl calls, expected 0" >&2; exit 1; }
+    warm_all_use="$(wc -l < "$journal_root/invocations.log")"
+    [[ "$warm_all_use" -eq 0 ]] \
+        || { echo "FAIL: warm head/errors/boot-ID cache reads spawned $warm_all_use journalctl calls, expected 0" >&2; exit 1; }
 
     # One additional tagged pass feeds every display stream and the current-
     # boot login/registration lookback; later reads of those files are spawn-free.
@@ -3308,6 +3324,203 @@ grep -Fq 'adaptive_arch_pacman_repair "$(msg pacman-upgrade-apply)" "Upgrade ins
     rebuild_tuxedo_uki() { printf 'loader-newer\n' > "$TARGET_ROOT/boot/efi/EFI/testos/grubx64.efi"; }
     change_out="$(repair_boot_stack)"
     assert_change_status "$change_out" bootstack 'changed'
+)
+
+# ---------------------------------------------------------------------------
+# Round B (the both-resolutions flow): the dkms residue-resolution menu now
+# LOOPS — after a chosen remedy (1 or 2) it re-derives the residue classes from
+# the FRESH post-remedy dkms status and re-offers the menu with only the
+# still-present classes, so the user can chain both remedies in one session.
+# A recording-fake drives the REAL dkms_repair_residue_resolution: the two
+# remedy functions are stubbed to record their invocations and simulate their
+# outcomes (mutating a shared on-disk status transcript — the file survives
+# the loop's contained subshell), while helper_menu_prompt and run_chroot_try
+# are stubbed to feed scripted answers and the post-remedy read-back.  The
+# assertions cover the 1-then-2 chain, the refreshed re-offer, the 0 keep-exit,
+# the decline and the invalid-answer fall-through.
+# ---------------------------------------------------------------------------
+(
+    reset_helper_state
+    trap - EXIT INT TERM HUP
+    local_root="$(mktemp -d)"
+    mkdir -p "$local_root/session"
+    TARGET_ROOT="$local_root"
+    SESSION_DIR="$local_root/session"
+    SESSION_LOG="$local_root/session.log"
+    : > "$SESSION_LOG"
+
+    STATUS_FILE="$local_root/dkms-status"
+    MENU_FILE="$local_root/menus"
+    REMEDY_LOG="$local_root/remedies"
+    PROBE_LOG="$local_root/probes"
+    : > "$MENU_FILE"; : > "$REMEDY_LOG"; : > "$PROBE_LOG"
+    ANSWERS=()
+    ANSWER_IDX=0
+    CLEANUP_DECLINE=0
+    REINSTALL_DECLINE=0
+
+    status_now() { cat "$STATUS_FILE" 2>/dev/null || true; }
+    # Each menu prompt's text is appended followed by a sentinel line, so the
+    # assertions can count prompts and recover the full (multi-line) text of a
+    # specific re-offer.
+    MENU_MARK='====END-OF-MENU===='
+    menu_count() { grep -c -F "$MENU_MARK" "$MENU_FILE" 2>/dev/null || true; }
+    menu_text() {
+        local idx="$1"
+        awk -v idx="$idx" -v mark="$MENU_MARK" '
+            $0 == mark { count++; next }
+            count == idx - 1 { print }
+        ' "$MENU_FILE"
+    }
+
+    # Remove one record's status lines from the simulated transcript (the
+    # on-disk fixture so the contained-subshell remedy's mutation survives).
+    status_rm_rec()
+    {
+        local rec="$1" tmp="$STATUS_FILE.tmp"
+        grep -v "^${rec}," "$STATUS_FILE" > "$tmp" 2>/dev/null || true
+        mv -f -- "$tmp" "$STATUS_FILE" 2>/dev/null || true
+    }
+
+    helper_menu_prompt()
+    {
+        printf '%s\n' "$1" >> "$MENU_FILE"
+        printf '%s\n' "$MENU_MARK" >> "$MENU_FILE"
+        if (( ANSWER_IDX < ${#ANSWERS[@]} )); then
+            HELPER_MENU_ANSWER="${ANSWERS[ANSWER_IDX]}"
+            ANSWER_IDX=$((ANSWER_IDX + 1))
+            return 0
+        fi
+        HELPER_MENU_ANSWER=""
+        return 1
+    }
+    # The loop's post-remedy read-back: return the current simulated status.
+    run_chroot_try()
+    {
+        printf 'probe\n' >> "$PROBE_LOG"
+        CHROOT_TRY_RC=0
+        CHROOT_TRY_OUTPUT="$(status_now)"
+    }
+    # The remedies: record the invocation, mutate the simulated status and
+    # emit their honest verdict with the SAME reason keys as the real apply.
+    dkms_residue_cleanup_broken_records()
+    {
+        local records="$1" rec
+        printf 'cleanup:%s\n' "$records" >> "$REMEDY_LOG"
+        [[ "$CLEANUP_DECLINE" == 1 ]] && return 2
+        repair_change_status dkms "changed|$(reason dkms-broken-records-removed "$records")"
+        for rec in ${records//,/ }; do
+            [[ -n "$rec" && "$rec" == */* ]] || continue
+            status_rm_rec "$rec"
+        done
+        return 0
+    }
+    dkms_residue_force_reinstall()
+    {
+        local pairs="$1" pair rec kver display=""
+        printf 'reinstall:%s\n' "$pairs" >> "$REMEDY_LOG"
+        [[ "$REINSTALL_DECLINE" == 1 ]] && return 2
+        for pair in $pairs; do
+            rec="${pair%%|*}"; kver="${pair#*|}"
+            [[ -n "$rec" && "$rec" == */* && -n "$kver" && "$kver" != "$pair" ]] || continue
+            display="${display:+$display, }$rec (kernel $kver)"
+        done
+        repair_change_status dkms "changed|$(reason dkms-forced-reinstall-applied "$display")"
+        for pair in $pairs; do
+            rec="${pair%%|*}"
+            status_rm_rec "$rec"
+        done
+        return 0
+    }
+
+    reset_scenario()
+    {
+        printf '%s\n' "$1" > "$STATUS_FILE"
+        ANSWERS=("${@:2}")
+        ANSWER_IDX=0
+        CLEANUP_DECLINE=0
+        REINSTALL_DECLINE=0
+        : > "$MENU_FILE"; : > "$REMEDY_LOG"; : > "$PROBE_LOG"
+    }
+
+    # --- Scenario 1: the 1-then-2 chain ------------------------------
+    reset_scenario \
+        $'a/1, 6.1-a, x86_64: broken (Manual intervention is required!)\nc/3, 6.1-a, x86_64: installed (Differences between built and installed modules)' \
+        "1" "2"
+    incomplete="$(dkms_status_incomplete_modules "$(status_now)" 2>/dev/null || true)"
+    out="$(dkms_repair_residue_resolution "$(status_now)" "$incomplete")"
+    [[ "$(menu_count)" -eq 2 ]] \
+        || { echo "FAIL: the chain must re-offer exactly twice; got $(menu_count)" >&2; printf '%s\n' "$out" >&2; exit 1; }
+    first_menu="$(menu_text 1)"
+    second_menu="$(menu_text 2)"
+    grep -q '1) Remove the stale broken DKMS records: a/1' <<<"$first_menu" \
+        || { echo 'FAIL: the first menu must offer the cleanup for a/1' >&2; printf '%s\n' "$first_menu" >&2; exit 1; }
+    grep -q '2) Force-reinstall the module(s) whose built and installed files differ: c/3 (kernel 6.1-a)' <<<"$first_menu" \
+        || { echo 'FAIL: the first menu must offer the reinstall for c/3' >&2; printf '%s\n' "$first_menu" >&2; exit 1; }
+    if grep -q 'Remove the stale broken DKMS records' <<<"$second_menu"; then
+        echo 'FAIL: the re-offer must drop the resolved cleanup class' >&2
+        printf '%s\n' "$second_menu" >&2; exit 1
+    fi
+    grep -q '2) Force-reinstall the module(s) whose built and installed files differ: c/3 (kernel 6.1-a)' <<<"$second_menu" \
+        || { echo 'FAIL: the re-offer must keep the reinstall at its stable option number 2' >&2; printf '%s\n' "$second_menu" >&2; exit 1; }
+    if grep -q 'a/1' <<<"$second_menu"; then
+        echo 'FAIL: the re-offer must not list the already-removed a/1' >&2
+        printf '%s\n' "$second_menu" >&2; exit 1
+    fi
+    [[ "$(cat "$REMEDY_LOG")" == $'cleanup:a/1\nreinstall:c/3|6.1-a' ]] \
+        || { echo "FAIL: unexpected remedy sequence: $(cat "$REMEDY_LOG")" >&2; exit 1; }
+    grep -Fqx 'Repair change status dkms: changed|reason:dkms-broken-records-removed|param:a/1' <<<"$out" \
+        || { echo 'FAIL: the cleanup verdict is missing' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fqx 'Repair change status dkms: changed|reason:dkms-forced-reinstall-applied|param:c/3 (kernel 6.1-a)' <<<"$out" \
+        || { echo 'FAIL: the reinstall verdict is missing' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    if grep -q 'dkms-incomplete' <<<"$out"; then
+        echo 'FAIL: a fully-resolved chain must not report dkms-incomplete' >&2
+        printf '%s\n' "$out" >&2; exit 1
+    fi
+    [[ "$(grep -c '^Repair change status dkms: ' <<<"$out" || true)" -eq 2 ]] \
+        || { echo 'FAIL: the chain must emit exactly the two remedy verdicts' >&2; printf '%s\n' "$out" >&2; exit 1; }
+
+    # --- Scenario 2: the 0 keep-exit after a partial chain --------------
+    reset_scenario \
+        $'a/1, 6.1-a, x86_64: broken (Manual intervention is required!)\nc/3, 6.1-a, x86_64: installed (Differences between built and installed modules)' \
+        "1" "0"
+    incomplete="$(dkms_status_incomplete_modules "$(status_now)" 2>/dev/null || true)"
+    out="$(dkms_repair_residue_resolution "$(status_now)" "$incomplete")"
+    [[ "$(menu_count)" -eq 2 ]] \
+        || { echo "FAIL: the keep-exit must re-offer after the cleanup; got $(menu_count)" >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fqx 'Repair change status dkms: changed|reason:dkms-incomplete|param:c/3' <<<"$out" \
+        || { echo 'FAIL: the 0 keep-exit must report the refreshed incomplete list' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    if grep -q 'param:a/1, c/3' <<<"$out"; then
+        echo 'FAIL: the 0 keep-exit must not report the stale pre-remedy list' >&2
+        printf '%s\n' "$out" >&2; exit 1
+    fi
+
+    # --- Scenario 3: the invalid-answer fall-through --------------------
+    reset_scenario \
+        $'a/1, 6.1-a, x86_64: broken (Manual intervention is required!)' \
+        "9"
+    incomplete="$(dkms_status_incomplete_modules "$(status_now)" 2>/dev/null || true)"
+    out="$(dkms_repair_residue_resolution "$(status_now)" "$incomplete")"
+    [[ "$(menu_count)" -eq 1 ]] \
+        || { echo "FAIL: an invalid answer must not re-offer; got $(menu_count)" >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fqx 'Repair change status dkms: changed|reason:dkms-incomplete|param:a/1' <<<"$out" \
+        || { echo 'FAIL: an invalid answer must fall through to the honest keep-report' >&2; printf '%s\n' "$out" >&2; exit 1; }
+    [[ -z "$(cat "$REMEDY_LOG")" ]] \
+        || { echo 'FAIL: an invalid answer must never dispatch a remedy' >&2; exit 1; }
+
+    # --- Scenario 4: a declined remedy ends the loop honestly ----------
+    reset_scenario \
+        $'a/1, 6.1-a, x86_64: broken (Manual intervention is required!)' \
+        "1"
+    CLEANUP_DECLINE=1
+    incomplete="$(dkms_status_incomplete_modules "$(status_now)" 2>/dev/null || true)"
+    out="$(dkms_repair_residue_resolution "$(status_now)" "$incomplete")"
+    [[ "$(menu_count)" -eq 1 ]] \
+        || { echo "FAIL: a decline must end the loop; got $(menu_count)" >&2; printf '%s\n' "$out" >&2; exit 1; }
+    grep -Fqx 'Repair change status dkms: changed|reason:dkms-incomplete|param:a/1' <<<"$out" \
+        || { echo 'FAIL: a decline must report the honest incomplete verdict' >&2; printf '%s\n' "$out" >&2; exit 1; }
+
+    rm -rf -- "$local_root"
 )
 
 # ---------------------------------------------------------------------------
