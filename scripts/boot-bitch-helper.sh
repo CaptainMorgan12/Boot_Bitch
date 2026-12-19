@@ -73129,31 +73129,65 @@ kernel_hold_state_probe()
                 rc=$?
                 set -e
                 if (( rc == 0 )) && ! grep -Eqi 'unknown (command|argument)|no such command|versionlock.*not.*(installed|found)' <<<"$output"; then
-                    # versionlock usable.  The dnf5 list output carries two
-                    # shapes: the NEVRA line and the name/evr pair
-                    # ("Package name: <name>" + "evr = <ver-rel>") — parse
-                    # both (the name match, never a version guess).
+                    # versionlock usable.  The dnf5 list output carries the
+                    # name/evr pair ("Package name: <name>" + an optional
+                    # "evr = <ver-rel>").  The EVR PRESENCE is the versioned
+                    # vs meta discriminator (the rpm bare-name collision): an
+                    # entry WITH an evr is a VERSIONED (per-kernel) hold
+                    # (stored name=evr); an entry WITHOUT an evr is a
+                    # bare-name META (chain) hold.  A legacy bare NEVRA line
+                    # (dnf4) is still a versioned hold.
                     backend="dnf5-versionlock"
-                    local pkg_name=""
+                    local pkg_name="" pkg_evr="" versioned_key=""
                     while IFS= read -r line; do
                         line="${line%$'\r'}"
                         [[ -n "$line" ]] || continue
                         case "$line" in
                             "Package name: "*)
+                                # Flush the previous name/evr pair before
+                                # starting the next entry.
+                                if [[ -n "$pkg_name" ]]; then
+                                    if [[ -n "$pkg_evr" ]]; then
+                                        kernel_hold_universe_matches "$pkg_name" "$universe" \
+                                            && held="${held:+$held }${pkg_name}=${pkg_evr}"
+                                    else
+                                        kernel_hold_universe_matches "$pkg_name" "$universe" \
+                                            && held="${held:+$held }${pkg_name}"
+                                    fi
+                                fi
                                 pkg_name="${line#Package name: }"
                                 pkg_name="${pkg_name#"${pkg_name%%[![:space:]]*}"}"
                                 pkg_name="${pkg_name%"${pkg_name##*[![:space:]]}"}"
-                                kernel_hold_universe_matches "$pkg_name" "$universe" \
-                                    && held="${held:+$held }$pkg_name"
+                                pkg_evr=""
                                 ;;
-                            "evr = "*|\#*)
+                            "evr = "*)
+                                pkg_evr="${line#evr = }"
+                                pkg_evr="${pkg_evr#"${pkg_evr%%[![:space:]]*}"}"
+                                pkg_evr="${pkg_evr%"${pkg_evr##*[![:space:]]}"}"
+                                ;;
+                            \#*)
                                 ;;
                             *)
-                                kernel_hold_universe_matches "$line" "$universe" \
-                                    && held="${held:+$held }$line"
+                                # A legacy bare NEVRA line (dnf4): a versioned
+                                # hold.  Normalize to name=evr; a non-NEVRA
+                                # line falls back to its raw form.
+                                if kernel_hold_universe_matches "$line" "$universe"; then
+                                    versioned_key="$(kernel_hold_entry_versioned "$line" 2>/dev/null || printf '%s' "$line")"
+                                    held="${held:+$held }$versioned_key"
+                                fi
                                 ;;
                         esac
                     done <<<"$output"
+                    # Flush the final name/evr pair.
+                    if [[ -n "$pkg_name" ]]; then
+                        if [[ -n "$pkg_evr" ]]; then
+                            kernel_hold_universe_matches "$pkg_name" "$universe" \
+                                && held="${held:+$held }${pkg_name}=${pkg_evr}"
+                        else
+                            kernel_hold_universe_matches "$pkg_name" "$universe" \
+                                && held="${held:+$held }${pkg_name}"
+                        fi
+                    fi
                 elif [[ -f "$TARGET_ROOT/etc/dnf/dnf.conf" ]]; then
                     # The D2 honest fallback: the excludepkgs= list in dnf.conf.
                     # F-K: the backend is claimed even when NO excludepkgs line
@@ -73242,9 +73276,10 @@ kernel_hold_universe_matches()
     return 1
 }
 
-# The bare package NAME of a hold entry (F-B/F-C): the NEVRA minus its
-# version-release.arch tail — kernel-core-7.3.6-200.fc44.x86_64 ->
-# kernel-core — and a bare name passes through unchanged.  This is the form
+# The bare package NAME of a hold entry: the versioned name=evr form's name
+# part (kernel-core=7.3.6-200.fc44 -> kernel-core), the NEVRA minus its
+# version-release.arch tail (kernel-core-7.3.6-200.fc44.x86_64 ->
+# kernel-core), and a bare name passes through unchanged.  This is the form
 # dnf5 5.4.8's versionlock STORES (name + evr, the arch dropped), so it is
 # the form the probe's "Package name:" parse yields AND the only form
 # `versionlock delete` actually removes.  Prints the name; empty on failure.
@@ -73252,28 +73287,72 @@ kernel_hold_entry_name()
 {
     local entry="$1" name
     [[ -n "$entry" ]] || return 1
-    name="$(sed -E 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$entry" 2>/dev/null || true)"
-    [[ -n "$name" ]] || name="$entry"
+    if [[ "$entry" == *'='* ]]; then
+        name="${entry%%=*}"
+    else
+        name="$(sed -E 's/-[^-]*-[^-]*\.[^.]+$//' <<<"$entry" 2>/dev/null || true)"
+        [[ -n "$name" ]] || name="$entry"
+    fi
     printf '%s' "$name"
+}
+
+# The evr of a versioned name=evr hold entry (the part after the FIRST "=").
+# A bare-name (meta) entry has no "=" and returns 1 (empty).  The EVR
+# PRESENCE is the versioned-vs-meta discriminator (the rpm bare-name
+# collision): an entry WITH a non-empty evr is a VERSIONED (per-kernel)
+# hold; an entry WITHOUT an evr is a bare-name META (chain) hold.
+kernel_hold_entry_evr()
+{
+    local entry="$1"
+    [[ -n "$entry" ]] || return 1
+    case "$entry" in
+        *'='*) printf '%s' "${entry#*=}" ;;
+        *) return 1 ;;
+    esac
+}
+
+# The canonical name=evr form of a VERSIONED entry (the strict matcher's
+# per-kernel key): the name=evr form passes through (a leading 0: epoch is
+# normalized off so the stored evr matches the inventory's epoch-less NEVRA),
+# and a NEVRA drops its arch (kernel-core-7.3.6-200.fc44.x86_64 ->
+# kernel-core=7.3.6-200.fc44).  A bare name (no version) returns 1 — it is a
+# meta, never versioned.
+kernel_hold_entry_versioned()
+{
+    local entry="$1" name evr
+    [[ -n "$entry" ]] || return 1
+    if [[ "$entry" == *'='* ]]; then
+        name="${entry%%=*}"
+        evr="${entry#*=}"
+        printf '%s=%s' "$name" "${evr#0:}"
+        return 0
+    fi
+    name="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
+    [[ -n "$name" && "$name" != "$entry" ]] || return 1
+    evr="${entry#"$name"}"
+    evr="${evr#-}"
+    evr="${evr%.[^.]*}"
+    [[ -n "$evr" ]] || return 1
+    printf '%s=%s' "$name" "${evr#0:}"
 }
 
 # True when <entry> names one of the scope's unversioned kernel METAPACKAGES
 # (the chain-hold ring — linux-image-tuxedo/linux-headers-tuxedo-amd64, the
-# rpm kernel/kernel-devel-matched).  The bare-name compare (never a version
-# guess): a versioned NEVRA's stripped name (linux-image-7.1.9.1-tuxedo-amd64
-# -> linux-image) can never equal the unversioned meta name (linux-image-tuxedo),
-# so a versioned hold is never misclassified as a chain hold.  Read-only.
+# rpm kernel/kernel-devel-matched).  A versioned entry (a name=evr form, or a
+# NEVRA carrying a version) is NEVER a meta — the EVR PRESENCE discriminates
+# (the rpm bare-name collision): on Debian the versioned name
+# (linux-image-7.1.9.1-tuxedo-amd64) never equals the meta
+# (linux-image-tuxedo), but on rpm the meta name (kernel-core) is a PREFIX of
+# the versioned name, so the bare-name compare alone misclassifies a versioned
+# hold as a chain hold.  Read-only.
 kernel_hold_entry_in_metapackages()
 {
-    local entry="$1" name meta m_name
+    local entry="$1" meta
     [[ -n "$entry" ]] || return 1
-    name="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
-    [[ -n "$name" ]] || return 1
+    # A versioned hold carries an evr and is never a meta.
+    kernel_hold_entry_evr "$entry" >/dev/null 2>&1 && return 1
     for meta in "${KERNEL_METAPACKAGES[@]}"; do
-        [[ -n "$meta" ]] || continue
-        [[ "$meta" == "$entry" || "$meta" == "$name" ]] && return 0
-        m_name="$(kernel_hold_entry_name "$meta" 2>/dev/null || true)"
-        [[ -n "$m_name" && "$m_name" == "$name" ]] && return 0
+        [[ -n "$meta" && "$meta" == "$entry" ]] && return 0
     done
     return 1
 }
@@ -73300,32 +73379,35 @@ kernel_hold_entry_in_held()
     return 1
 }
 
-# The STRICT per-kernel hold membership (the user's TUXEDO finding): the
-# exact string match, plus for the dnf5-versionlock backend the BARE-NAME
-# match (the same form the versionlock probe yields — the `Package name:`
-# line, and the only form `versionlock delete` actually removes).  F3: the
-# pre-fix form matched the name+evr STORED form (${entry%.*}) which never
-# equals the probe's bare names, so a versioned hold was never seen as
-# already-held/released and the read-back always failed.  A NAME-ONLY match
-# must never equate two different kernels' same-family packages on a backend
-# whose held set carries versioned names (apt-mark's exact-match path); the
-# versionlock probe yields bare names, so the bare-name form is the consistent
-# one there (matching the delete path).  The apply path's
-# delta/read-back/rollback, the D4 refusal and the menu annotation all use
-# this strict form, so a hold or release on one kernel NEVER touches another
-# kernel's holds.
+# The STRICT per-kernel hold membership (the user's TUXEDO finding).  On
+# apt/pacman/apk the held set carries the exact package form, so membership is
+# an exact-string compare (a NAME-only match must never equate two different
+# kernels' same-family packages).  On dnf5-versionlock the versioned holds are
+# name=evr and the metas are bare names: a VERSIONED entry is "already held"
+# only against its own name+evr (never a bare-name meta, never another
+# kernel's same-family package), while a bare-name META entry matches only the
+# same bare-name held meta.  The apply path's delta/read-back/rollback, the D4
+# refusal and the menu annotation all use this strict form, so a hold or
+# release on one kernel NEVER touches another kernel's holds.
 kernel_hold_entry_in_held_strict()
 {
-    local entry="$1" stored="" held
+    local entry="$1" held entry_ver held_ver
     shift
     [[ -n "$entry" ]] || return 1
-    if [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]]; then
-        stored="$(kernel_hold_entry_name "$entry" 2>/dev/null || true)"
+    if [[ "$KERNEL_HOLD_BACKEND" != dnf5-versionlock ]]; then
+        for held in "$@"; do
+            [[ -n "$held" && "$held" == "$entry" ]] && return 0
+        done
+        return 1
     fi
+    entry_ver="$(kernel_hold_entry_versioned "$entry" 2>/dev/null || true)"
     for held in "$@"; do
         [[ -n "$held" ]] || continue
         [[ "$held" == "$entry" ]] && return 0
-        [[ -n "$stored" && "$stored" != "$entry" && "$held" == "$stored" ]] && return 0
+        if [[ -n "$entry_ver" ]]; then
+            held_ver="$(kernel_hold_entry_versioned "$held" 2>/dev/null || true)"
+            [[ -n "$held_ver" && "$held_ver" == "$entry_ver" ]] && return 0
+        fi
     done
     return 1
 }
@@ -75295,7 +75377,7 @@ kernel_interactive_menu()
             && grep -q '^changed' "$SESSION_DIR/repair-status-history" 2>/dev/null
     }
 
-    local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note="" upgrade_hazard_note=""
+    local idx answer choice repo_latest repo_latest_not_installable="" menu="" ki kv prev_menu="" dispatched=0 no_progress_streak=0 local_note="" upgrade_hazard_note="" verify_reported=0
     local repo_latest_not_installable_reason="" repo_latest_state="" repo_latest_label=""
     local warning_lines="" incompat_i incompat_bound
     local -a global_labels=() global_stages=()
@@ -75495,6 +75577,14 @@ kernel_interactive_menu()
         # no newer repository kernel.  Report the read-only verified result and
         # return; never prompt with a verify action (that would never terminate).
         if [[ "$any_actionable" != true ]]; then
+            # A just-dispensed verify-kernel action already emitted its own
+            # kernels:verify status; re-entering with a now-consistent inventory
+            # must not emit a SECOND status (the double-emission defect).  The
+            # verify already ran for this user action, so break without re-running.
+            if (( verify_reported == 1 )); then
+                verify_reported=0
+                break
+            fi
             repair_kernel_verify
             break
         fi
@@ -75644,6 +75734,10 @@ kernel_interactive_menu()
         if (( no_progress_streak >= KERNEL_MENU_NO_PROGRESS_LIMIT )); then
             break
         fi
+
+        # A fresh menu is being presented, so any pending verify-kernel marker
+        # is consumed: a later consistent-inventory terminal re-verifies fresh.
+        verify_reported=0
 
         if ! helper_menu_prompt "$menu" "$MENU_ANSWER_WINDOW_SECONDS" MENU || [[ -z "$HELPER_MENU_ANSWER" ]]; then
             repair_change_status "$KERNEL_STAGE_STATUS_KEY" "unchanged|$(reason kernels-aborted)"
@@ -75919,6 +76013,13 @@ kernel_interactive_menu()
                 KERNEL_BASELINE_B64=""
                 KERNEL_INVENTORY_COLLECTED=0
                 dispatched=1
+                # The verify-kernel action already reported its status; mark it
+                # so the next re-render's consistent-inventory shortcut does not
+                # re-emit a second kernels:verify status (the double-emission
+                # defect).
+                if [[ "$choice" == verify-kernel ]]; then
+                    verify_reported=1
+                fi
                 # Round 211: the changed-action in-terminal scoped regen (the
                 # verify-kernel read-only action reports unchanged, so it never
                 # triggers the re-emit — the round-195 no-change rule).

@@ -6866,9 +6866,10 @@ EOCFG
 )
 
 # ---- F2: the rpm hold probe classifies the unversioned metas -----------------
-# The dnf5-versionlock probe yields bare names (the `Package name:` line); the
-# held unversioned metas must land in KERNEL_METAPACKAGES_HELD (the chain-hold
-# evidence), never in the versioned `Kernel held:` set.
+# The dnf5-versionlock probe reads the name/evr pair: a held entry WITHOUT an
+# evr (a bare-name meta lock — the chain hold) must land in
+# KERNEL_METAPACKAGES_HELD (the chain-hold evidence), never in the versioned
+# `Kernel held:` set.
 (
     TARGET_PACKAGE_MANAGER=rpm
     KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
@@ -6878,9 +6879,7 @@ EOCFG
     run_selected_chroot() {
         printf '%s\n' \
             'Package name: kernel' \
-            'evr = 0:6.12.0-1.fc42' \
-            'Package name: kernel-devel-matched' \
-            'evr = 0:6.12.0-1.fc42'
+            'Package name: kernel-devel-matched'
         return 0
     }
     kernel_hold_state_probe
@@ -6892,6 +6891,43 @@ EOCFG
         || fail "KERNEL_METAPACKAGES_HELD must carry the 2 held metas, got ${#KERNEL_METAPACKAGES_HELD[@]}: ${KERNEL_METAPACKAGES_HELD[*]}"
     kernel_in_list 'kernel' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel must be a held meta'
     kernel_in_list 'kernel-devel-matched' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel-devel-matched must be a held meta'
+)
+
+# ---- F2: the rpm versioned-vs-meta split (the evr-presence discriminator) ----
+# A versionlock list holding BOTH a versioned kernel subpackage (name + evr)
+# and a bare-name meta must split: the versioned entry (name=evr) lands in the
+# versioned held set, the bare-name entry lands in KERNEL_METAPACKAGES_HELD.
+# The pre-fix probe collapsed the versioned entry to its bare name and
+# misclassified it as a meta (the rpm bare-name collision — the meta name
+# kernel-core is a PREFIX of the versioned name).
+(
+    TARGET_PACKAGE_MANAGER=rpm
+    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    KERNEL_INVENTORY_VERSIONS=(7.3.8-200.fc44)
+    KERNEL_INVENTORY_PKGS=(kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64)
+    rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
+    run_selected_chroot() {
+        printf '%s\n' \
+            'Package name: kernel-core' \
+            'evr = 7.3.8-200.fc44' \
+            'Package name: kernel'
+        return 0
+    }
+    kernel_hold_state_probe
+    [[ "$KERNEL_HOLD_BACKEND" == dnf5-versionlock ]] \
+        || fail "rpm hold backend must be dnf5-versionlock, got ${KERNEL_HOLD_BACKEND:-<empty>}"
+    # The versioned entry is held as name=evr; the meta as a bare name.
+    kernel_in_list 'kernel-core=7.3.8-200.fc44' "${KERNEL_HELD[@]}" \
+        || fail "the versioned entry must be held as name=evr, got ${KERNEL_HELD[*]}"
+    kernel_in_list 'kernel' "${KERNEL_HELD[@]}" \
+        || fail "the bare-name meta must be held as a bare name, got ${KERNEL_HELD[*]}"
+    [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 1 ]] \
+        || fail "only the bare-name meta must classify as a held meta, got ${KERNEL_METAPACKAGES_HELD[*]}"
+    kernel_in_list 'kernel' "${KERNEL_METAPACKAGES_HELD[@]}" || fail 'kernel must be a held meta'
+    ! kernel_in_list 'kernel-core' "${KERNEL_METAPACKAGES_HELD[@]}" \
+        || fail 'the versioned kernel-core must NOT classify as a held meta'
+    ! kernel_in_list 'kernel-core=7.3.8-200.fc44' "${KERNEL_METAPACKAGES_HELD[@]}" \
+        || fail 'the name=evr form must never classify as a held meta'
 )
 
 # ---- F2: per-backend metapackage classification (pacman) --------------------
@@ -6911,17 +6947,70 @@ EOCFG
         || fail "linux-firmware must never be a pacman meta: $(printf '%s' "$metas" | tr '\n' ' ')"
 )
 
-# ---- F3: the strict matcher uses the bare-name form (dnf5-versionlock) ------
-# The versionlock probe yields bare names, so the strict membership must match
-# the bare name (consistently with the delete path), never the name+evr form.
+# ---- F3: the strict matcher uses name+evr (dnf5-versionlock) ----------------
+# A versioned target (a NEVRA) is "already held" only against its own name+evr
+# held entry; a bare-name meta target matches only the same bare-name held
+# meta.  A NEVRA must never match a bare-name meta held entry (the pre-fix
+# bare-name collision), and a bare meta must never match a versioned entry.
 (
     KERNEL_HOLD_BACKEND=dnf5-versionlock
-    kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core' \
-        || fail 'the strict matcher must match a NEVRA against the bare-name held entry'
+    kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core=7.3.6-200.fc44' \
+        || fail 'the strict matcher must match a NEVRA against its own name+evr held entry'
+    kernel_hold_entry_in_held_strict 'kernel-core=7.3.6-200.fc44' 'kernel-core=7.3.6-200.fc44' \
+        || fail 'the strict matcher must match the name=evr form against itself'
+    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core' \
+        || fail 'a NEVRA must NOT match a bare-name meta held entry'
+    ! kernel_hold_entry_in_held_strict 'kernel-core' 'kernel-core=7.3.6-200.fc44' \
+        || fail 'a bare-name meta must NOT match a versioned held entry'
     kernel_hold_entry_in_held_strict 'kernel-core' 'kernel-core' \
-        || fail 'the strict matcher must keep the exact-string match'
-    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-modules' \
+        || fail 'the strict matcher must keep the bare-name meta match'
+    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-modules=7.3.6-200.fc44' \
         || fail 'the strict matcher must not match a different package name'
+)
+
+# ---- F5: the chain release never deletes the versioned holds ----------------
+# With ONLY a versioned per-kernel hold active, a chain release (unhold meta)
+# must find no bare-name meta entries to delete: the versioned holds survive
+# untouched.  The pre-fix bare-name collision let the bare meta target match
+# the versioned hold and `versionlock delete <bare-name>` removed it.
+(
+    TARGET_PACKAGE_MANAGER=rpm
+    KERNEL_METAPACKAGES=(kernel kernel-devel kernel-devel-matched kernel-core kernel-modules kernel-modules-core kernel-modules-extra)
+    KERNEL_INVENTORY_VERSIONS=(7.3.8-200.fc44)
+    KERNEL_INVENTORY_PKGS=(kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64)
+    rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
+    run_selected_chroot() {
+        printf '%s\n' \
+            'Package name: kernel-core' \
+            'evr = 7.3.8-200.fc44' \
+            'Package name: kernel-modules' \
+            'evr = 7.3.8-200.fc44'
+        return 0
+    }
+    : > "$sandbox/chain-release-delete.log"
+    run_chroot_try() {
+        printf '%s\n' "$*" >> "$sandbox/chain-release-delete.log"
+        CHROOT_TRY_RC=0
+        CHROOT_TRY_OUTPUT=''
+        return 0
+    }
+    status_line=""
+    repair_change_status() { status_line="$1|$2"; }
+    msg_log() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    kernel_hold_apply unhold meta
+    if grep -q 'versionlock delete' "$sandbox/chain-release-delete.log" 2>/dev/null; then
+        fail "the chain release must NOT issue a versionlock delete for the versioned holds: $(cat "$sandbox/chain-release-delete.log")"
+    fi
+    [[ "$status_line" == "kernels:unhold|unchanged|reason:kernel-hold-already|param:released" ]] \
+        || fail "the chain release must report the proven no-op, got: $status_line"
+    # The versioned holds are still held (nothing was deleted).
+    kernel_hold_state_probe
+    kernel_in_list 'kernel-core=7.3.8-200.fc44' "${KERNEL_HELD[@]}" \
+        || fail "the chain release must leave the versioned hold intact, got ${KERNEL_HELD[*]}"
+    [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 0 ]] \
+        || fail "no meta must be classified as held, got ${KERNEL_METAPACKAGES_HELD[*]}"
 )
 
 # ---- F4: the verify emits its verdict once (no duplicate verified: line) ----
@@ -6939,6 +7028,64 @@ EOCFG
     fi
     printf '%s\n' "$out" | grep -q '^Repair change status kernels:verify: unchanged|reason:kernel-verified' \
         || fail "the verify verdict must be unchanged|reason:kernel-verified: $(printf '%s' "$out" | tr '\n' '|')"
+)
+
+# ---- D5: the interactive verify-kernel action emits exactly one status ------
+# Selecting the Verify kernel global action reports the verify exactly once:
+# the explicit action emits its kernels:verify status, and the immediate
+# re-render (which drops the cached baseline + re-collects a now-consistent
+# inventory) must NOT re-emit a second status via the consistent-inventory
+# shortcut (the re-test's double-status defect).
+(
+    write_tuxedo_fixture
+    FAKE_RUNNING=7.1.9.1-tuxedo-amd64
+    recollect_kernel_inventory
+    # Capture a STALE baseline (with the removable old kernel), then make the
+    # LIVE state consistent (remove the old kernel) so the post-verify
+    # re-collection finds nothing actionable.
+    baseline_text="$(diagnostic_kernel_inventory || true)"
+    rm -rf "$fake_root/usr/lib/modules/7.1.8.2-tuxedo-amd64" \
+           "$fake_root/usr/src/linux-headers-7.1.8.2-tuxedo-amd64" \
+           "$fake_root/usr/src/linux-headers-7.1.8.2-common"
+    rm -f "$fake_root/boot/vmlinuz-7.1.8.2-tuxedo-amd64" \
+          "$fake_root/boot/initrd.img-7.1.8.2-tuxedo-amd64" \
+          "$fake_root/boot/System.map-7.1.8.2-tuxedo-amd64" \
+          "$fake_root/boot/config-7.1.8.2-tuxedo-amd64"
+    rm -f "$fake_root/var/lib/dpkg/info/linux-image-7.1.8.2-tuxedo-amd64.list" \
+          "$fake_root/var/lib/dpkg/info/linux-modules-7.1.8.2-tuxedo-amd64.list" \
+          "$fake_root/var/lib/dpkg/info/linux-headers-7.1.8.2-tuxedo-amd64.list" \
+          "$fake_root/var/lib/dpkg/info/linux-headers-7.1.8.2-common-tuxedo.list"
+    emulate_apply_removal linux-image-7.1.8.2-tuxedo-amd64 linux-modules-7.1.8.2-tuxedo-amd64 \
+        linux-headers-7.1.8.2-tuxedo-amd64 linux-headers-7.1.8.2-common-tuxedo
+    dpkg_path_owner_map_clear 2>/dev/null || true
+    KERNEL_BASELINE_B64="$(printf '%s' "$baseline_text" | base64 | tr -d '\n')"
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    BOOT_BITCH_SESSION_PROTOCOL=1
+    BOOT_BITCH_SESSION_REQUEST=7
+    VERIFY_PROMPT_FILE="$sandbox/verify-prompt.txt"
+    VERIFY_PROMPT_COUNT_FILE="$sandbox/verify-prompt-count.txt"
+    : > "$VERIFY_PROMPT_FILE"
+    printf '0' > "$VERIFY_PROMPT_COUNT_FILE"
+    helper_menu_prompt() {
+        local n=0 verify_num=""
+        n="$(cat "$VERIFY_PROMPT_COUNT_FILE" 2>/dev/null || true)"
+        n=$((n + 1))
+        printf '%s' "$n" > "$VERIFY_PROMPT_COUNT_FILE"
+        printf '%s\n' "$1" >> "$VERIFY_PROMPT_FILE"
+        if (( n == 1 )); then
+            # Select the Verify kernel global action by its own number.
+            verify_num="$(printf '%s\n' "$1" | sed -n 's/^\([0-9]*\)) Verify kernel$/\1/p' | head -n1)"
+            HELPER_MENU_ANSWER="$verify_num"
+        else
+            HELPER_MENU_ANSWER="0"
+        fi
+        return 0
+    }
+    status_line="$(kernel_interactive_menu 2>/dev/null || true)"
+    verify_count="$(printf '%s\n' "$status_line" | grep -c '^Repair change status kernels:verify:' || true)"
+    [[ "$verify_count" -eq 1 ]] \
+        || fail "the interactive verify-kernel action must emit exactly one kernels:verify status, got $verify_count: $(printf '%s' "$status_line" | tr '\n' '|')"
 )
 
 echo 'kernels-cleanup-contract: PASS'
