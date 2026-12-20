@@ -5,13 +5,17 @@
 # ShellCheck cannot follow either.
 # shellcheck disable=SC1090,SC2034,SC2154
 
-# Global wall-time backstop. The contract normally completes in ~6 s, but a
-# blocked FIFO/protocol reader must never leave CTest waiting forever on this
-# process's output pipe. The outer invocation enters a fresh timeout process
-# group; on expiry TERM reaches the fixture tree, with a KILL escalation 2 s
-# later. The named rc is reported loudly with the actual budget. CTest carries
-# a slightly larger outer TIMEOUT as an independent final guard.
-contract_wall_seconds="${BOOT_BITCH_CHROOT_CONTRACT_WALL_SECONDS:-30}"
+# Global wall-time backstop. The contract completes in ~12 s on the reference
+# host, but the CI runner is roughly three times slower (the 0.2.35 release
+# push measured >30 s there against a 30 s budget), and a blocked FIFO/protocol
+# reader must never leave CTest waiting forever on this process's output pipe.
+# The budget therefore carries the runner slowdown headroom (90 s ≈ 3x the
+# reference-host time), still a hang guard, never a linger allowance. The
+# outer invocation enters a fresh timeout process group; on expiry TERM
+# reaches the fixture tree, with a KILL escalation 2 s later. The named rc is
+# reported loudly with the actual budget. CTest carries a slightly larger
+# outer TIMEOUT as an independent final guard.
+contract_wall_seconds="${BOOT_BITCH_CHROOT_CONTRACT_WALL_SECONDS:-90}"
 if [[ ! "$contract_wall_seconds" =~ ^[1-9][0-9]*$ ]]; then
     echo "FAIL: BOOT_BITCH_CHROOT_CONTRACT_WALL_SECONDS must be a positive integer (got '$contract_wall_seconds')." >&2
     exit 2
