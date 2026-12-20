@@ -156,3 +156,35 @@ a39e50ca01efd2b8296f6dc47bc035ab523c031db4c68c2f6fbac5db447d3164  ./README-0.2.3
 d9b8bc557e48667e3a1a9fea3e26a572b1d67e4acbd96feeb810579e2da33fdf  ./CHANGELOG-0.2.32.section
 7612402521d8728dac549523ccf0985524d194a1451e0dd6c82e95b9d4580a8a  ./docs/release-notes-0.2.32.md
 ac699ca34951cf72c114ccb320aae487f76e3c23f6a672efab9163565c4a2338  ./README-0.2.32.section
+#
+#   - 0.2.34 README/CHANGELOG sections, docs/release-notes-0.2.34.md and the
+#     Development/release-0.2.34 capture (SHA256SUMS + release notes): frozen
+#     retroactively after publishing v0.2.35 (the invariant-6 backfill,
+#     2026-12-19; the 0.2.34 release was published 2026-12-08 without the
+#     fixture freeze).  The live README folded the section into the "Earlier
+#     releases" pointer at the 0.2.35 prepare, so the README section record
+#     follows the folded-fixture pattern (0.2.32/0.2.33: the README section
+#     carries the CHANGELOG's per-area bullets byte-identical) and is frozen
+#     from the swept CHANGELOG records — the public-prose wording baseline
+#     (2026-12-19) the v0.2.34 GitHub release body was refreshed with; the
+#     tag v0.2.34 (commit a9e57f8) carried a leaner publish-time variant with
+#     pre-sweep wording.  The captured SHA256SUMS carries the seven artifact
+#     lines (no notes line).
+#
+6b60bc86af92e322a11f44cfc0c97428d58586121f1bbff5916f57e553b5ee01  ./captures/release-0.2.34/SHA256SUMS
+a1d2ec3c0f9657478e49a7dd34e19a45639924f1d468e9691f5c963340a34b89  ./captures/release-0.2.34/release-notes-0.2.34.md
+5643f49c010257a14e98138430dfd6cd8d835e0f822b77e44d5d3a516b9e7951  ./CHANGELOG-0.2.34.section
+a1d2ec3c0f9657478e49a7dd34e19a45639924f1d468e9691f5c963340a34b89  ./docs/release-notes-0.2.34.md
+00f63b08425340edac02f4080da12b45fcc43b678c85c030dd84cdd3186dafdb  ./README-0.2.34.section
+#
+#   - 0.2.35 README/CHANGELOG sections, docs/release-notes-0.2.35.md and the
+#     Development/release-0.2.35 capture (SHA256SUMS + release notes): frozen
+#     after publishing v0.2.35 (2026-12-19; the tag v0.2.35 = tag object
+#     30dc33e → the release commit 3d35521 — Development/release-0.2.35/
+#     PUBLISHED.md).  The captured SHA256SUMS carries the release-notes line.
+#
+7a826df01520996acf3bfb516a735f43eacf241ec17615b8526346e65c4fae83  ./captures/release-0.2.35/SHA256SUMS
+0c347598fa9cd95626acffaa9a91d34e12b5802a04b32fbec47ef2b8871566ef  ./captures/release-0.2.35/release-notes-0.2.35.md
+16fb651f36bca1e365d76c8eccde8a6cc70beca10d35fec8c122d55a7a023a6d  ./CHANGELOG-0.2.35.section
+0c347598fa9cd95626acffaa9a91d34e12b5802a04b32fbec47ef2b8871566ef  ./docs/release-notes-0.2.35.md
+3df2c77b0221d1e8be3adc05e4c016da5aff78b1c916939720a84862a336d80b  ./README-0.2.35.section
