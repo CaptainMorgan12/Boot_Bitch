@@ -67,13 +67,25 @@ grep -q -- '--network-baseline)' "$HELPER" \
     || fail 'the --network-baseline network baseline mode hint is not parsed'
 grep -q 'NETWORK_BASELINE_B64=""' "$HELPER" \
     || fail 'parse_repair_arguments must reset NETWORK_BASELINE_B64'
-# The GUI's privileged-argument allow-list must accept the two flags (round 86
-# defect B: the round-85 wiring missed the registration and the GUI refused
-# both tools before dispatch).
-grep -q 'QStringLiteral("--input-baseline")' "$ROOT_DIR/src/MainWindow.cpp" \
-    || fail 'the GUI argument allow-list must register --input-baseline'
-grep -q 'QStringLiteral("--network-baseline")' "$ROOT_DIR/src/MainWindow.cpp" \
-    || fail 'the GUI argument allow-list must register --network-baseline'
+# The GUI's privileged-argument allow-list must contain every helper flag the
+# GUI dispatches — the recurring allow-list-miss class (the round-86
+# --input/--network-baseline pair, --scope, and the 0.2.35 --full-repair).  A
+# per-flag grep cannot catch a miss (the same QStringLiteral literal also
+# appears at the dispatch site), so cross-reference every dispatched
+# QStringLiteral("--X") against the knownFlags block instead.  The extraction
+# targets only the helper's dispatch variables (arguments/stages/numlockArgs),
+# so the external-tool flags (pkexec --login, ssh --askpass, ... — which are
+# also QStringLiteral literals, but in a separate command list) stay out.
+allowed_flags="$(sed -n '/knownFlags = {/,/};/p' "$ROOT_DIR/src/MainWindow.cpp" \
+    | grep -oE '\-\-[a-z][a-z-]*' | sort -u)"
+dispatched_flags="$(grep -oE '(arguments|stages|numlockArgs)(\.append\(| << )QStringLiteral\("--[a-z][a-z-]*"\)' "$ROOT_DIR/src/MainWindow.cpp" \
+    | grep -oE '\-\-[a-z][a-z-]*' | sed 's/^--//' | sort -u)"
+for flag in $dispatched_flags; do
+    grep -qFx -- "--$flag" <<<"$allowed_flags" \
+        || fail "the GUI argument allow-list must register --$flag"
+done
+grep -q -- '--full-repair)' "$HELPER" \
+    || fail 'the --full-repair plan-mode flag is not parsed by parse_repair_arguments'
 grep -q -- '--baseline)' "$HELPER" \
     || fail 'the --baseline kernel baseline mode hint is not parsed'
 grep -q 'for i in "${!GPU_HARDWARE_DEVICES\[@\]}"' "$HELPER" \

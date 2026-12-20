@@ -1996,5 +1996,195 @@ grep -Fqx -- "$sandbox/exit-session/mount" "$FAKE_UMOUNT_LOG" \
 [[ ! -s "$FAKE_MOUNTPOINT_DB" ]] \
     || { echo 'FAIL: the target mount is still recorded as mounted after the failure' >&2; cat "$FAKE_MOUNTPOINT_DB" >&2; exit 1; }
 
+# ---------------------------------------------------------------------------
+# Part: the mount release PEELS UNTIL NONE, never a bounded retry count (the
+# 0.2.33 class — a bounded 5 against a 6-mount stacked reality leaked by
+# construction, the fixture encoding the leak).  Recording fakes only, no real
+# mount or rig boot: a 6-layer stack at one path (the observed 3 regenerations
+# x 2 snapshot probes = 6 stacked snapshot-top mounts) must cost 6 plain
+# umounts and leave ZERO mounts — a detachable layer is never abandoned while
+# mountpoint still reports one.
+# ---------------------------------------------------------------------------
+peel_stack="$(run_harness '
+    stack_depth=6
+    umount_calls=0
+    umount() { umount_calls=$((umount_calls + 1)); stack_depth=$((stack_depth - 1)); return 0; }
+    mountpoint() { [[ "${2:-}" == "'"$sandbox"'/peel-stack/mount" && $stack_depth -gt 0 ]]; }
+    sleep() { return 0; }
+    if ! mount_release_path_peel "'"$sandbox"'/peel-stack/mount"; then
+        echo "FAIL: a detachable 6-layer stack was reported still-mounted" >&2
+        exit 1
+    fi
+    (( umount_calls == 6 )) || { echo "FAIL: peel detached $umount_calls layers, not all 6 (bounded retry?)" >&2; exit 1; }
+    (( stack_depth == 0 )) || { echo "FAIL: $stack_depth layer(s) still attached after the peel" >&2; exit 1; }
+    echo "peel-ok"
+' 2>&1 || true)"
+grep -Fqx 'peel-ok' <<<"$peel_stack" \
+    || { echo 'FAIL: mount_release_path_peel did not peel a 6-layer stack until none (bounded retry?)' >&2; printf '%s\n' "$peel_stack" >&2; exit 1; }
+
+# A detachable stack must be detached BEFORE the teardown removes the session
+# directory: cleanup() peels the recorded mount (initial plain umount plus the
+# peel-until-none loop) and only then `rm -rf`s the session dir, so a sentinel
+# inside the mountpoint still exists during every umount and the recursive
+# delete never runs through an attached mount (the never-rm-through-a-mount /
+# "Device or resource busy" invariant).  The 6-layer depth is the documented
+# 3 regenerations x 2 snapshot probes shape and is what makes this catch the
+# v0.2.33 release: its bounded release (1 initial umount + 4 retries = 5
+# attempts) leaves one of the six layers behind, so the session dir is left
+# in place with MOUNT_LEAK evidence instead of being reclaimed.
+detach_rm_calls="$sandbox/detach-rm.calls"
+detach_rm_session="$sandbox/detach-rm/session"
+: > "$detach_rm_calls"
+run_harness '
+    root="'"$sandbox"'/detach-rm"
+    mkdir -p "$root/session/mount"
+    printf "precious\n" > "$root/session/mount/must-survive"
+    SESSION_DIR="$root/session"
+    SESSION_LOG="$root/session.log"; : > "$SESSION_LOG"
+    STATE_ROOT="'"$sandbox"'/state"
+    TARGET_WRITE_INTENT=0
+    TARGET_ROOT=""
+    TEMP_TARGET_PATHS=(); SESSION_OWNED_MAPPERS=(); TEMP_MAPPER_ALIASES=()
+    SESSION_HELPER_COPY=""
+    MOUNTS=("$SESSION_DIR/mount")
+    kill_registered_children() { :; }
+    unregister_active_child() { :; }
+    sweep_own_descendants() { :; }
+    sweep_mount_holders() { :; }
+    sleep() { return 0; }
+    stack_depth=6
+    umount() {
+        if [[ ! -e "$SESSION_DIR/mount/must-survive" ]]; then
+            printf "rm-through-mount\n" >> "'"$detach_rm_calls"'"
+        fi
+        printf "umount\n" >> "'"$detach_rm_calls"'"
+        stack_depth=$((stack_depth - 1))
+        return 0
+    }
+    mountpoint() { [[ "${2:-}" == "$SESSION_DIR/mount" && $stack_depth -gt 0 ]]; }
+    cleanup
+' 2>&1 || true
+[[ "$(grep -c '^umount$' "$detach_rm_calls")" -eq 6 ]] \
+    || { echo 'FAIL: cleanup did not detach every stacked layer before removing the session directory (bounded retry?)' >&2; cat "$detach_rm_calls" >&2; exit 1; }
+grep -Fq 'rm-through-mount' "$detach_rm_calls" \
+    && { echo 'FAIL: cleanup removed the session directory through a still-attached mount' >&2; cat "$detach_rm_calls" >&2; exit 1; }
+[[ ! -e "$detach_rm_session" ]] \
+    || { echo 'FAIL: cleanup left the session directory behind after a clean release' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Part: a FAILED stage still releases the helper-owned mounts (0.2.32 — the
+# release was honored only on success paths, so every failed stage leaked the
+# session mounts).  A dedicated harness keeps the helper's own EXIT trap armed
+# (the shared harness disarms it), so fail() -> exit -> trap cleanup() runs the
+# real teardown on the FAILURE path.  A 6-layer stack must peel to none there
+# too: 6 plain umounts, zero mounts left, no MOUNT_LEAK, session dir reclaimed.
+# ---------------------------------------------------------------------------
+failpath_calls="$sandbox/failpath.calls"
+: > "$failpath_calls"
+cat > "$sandbox/failpath-harness.sh" <<HARNESS_FAILPATH
+#!/usr/bin/env bash
+set -euo pipefail
+source <(sed '/^main "\$@"/d' "$HELPER")
+PATH="$sandbox/mockbin:\$PATH"
+STATE_ROOT="$sandbox/state"
+SESSION_DIR="$sandbox/failpath-session"
+SESSION_LOG="$sandbox/failpath-session.log"
+mkdir -p "\$SESSION_DIR/mount"
+: > "\$SESSION_LOG"
+TARGET_WRITE_INTENT=0
+MOUNTS=("\$SESSION_DIR/mount")
+kill_registered_children() { :; }
+unregister_active_child() { :; }
+sweep_own_descendants() { :; }
+sweep_mount_holders() { :; }
+sleep() { return 0; }
+stack_depth=6
+umount() { printf 'umount\n' >> "$failpath_calls"; stack_depth=\$((stack_depth - 1)); return 0; }
+mountpoint() { [[ "\${2:-}" == "\$SESSION_DIR/mount" && \$stack_depth -gt 0 ]]; }
+# A mutating stage fails mid-way: fail() exits and the helper's EXIT trap cleanup() runs.
+fail "simulated stacked-mount stage failure"
+HARNESS_FAILPATH
+set +e
+failpath_out="$(bash --noprofile --norc "$sandbox/failpath-harness.sh" 2>&1)"
+failpath_rc=$?
+set -e
+[[ "$failpath_rc" -ne 0 ]] \
+    || { echo 'FAIL: a failed stage must exit nonzero' >&2; exit 1; }
+grep -Fq 'simulated stacked-mount stage failure' <<<"$failpath_out" \
+    || { echo 'FAIL: the failed stage message was not surfaced' >&2; printf '%s\n' "$failpath_out" >&2; exit 1; }
+grep -Fq 'MOUNT_LEAK' <<<"$failpath_out" \
+    && { echo 'FAIL: a failed stage leaked a stacked mount (MOUNT_LEAK emitted)' >&2; printf '%s\n' "$failpath_out" >&2; exit 1; }
+[[ "$(grep -c '^umount$' "$failpath_calls")" -eq 6 ]] \
+    || { echo "FAIL: the failure-path EXIT trap did not peel every stacked layer (got $(grep -c '^umount$' "$failpath_calls" 2>/dev/null || true))" >&2; cat "$failpath_calls" >&2; exit 1; }
+[[ ! -e "$sandbox/failpath-session" ]] \
+    || { echo 'FAIL: the failure path left the session directory behind' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Part: the session-storage budget preflight refuses BEFORE any write (0.2.35
+# r11 — the Fedora rollback filled /run because there was no budget proof before
+# the first write).  session_store_prepare() proves the required bytes against
+# the ACTUAL available space first; an insufficient budget must fail with the
+# honest reason and create no artifact store (no partial write).
+# ---------------------------------------------------------------------------
+budget_refuse="$(run_harness '
+    root="'"$sandbox"'/budget"
+    mkdir -p "$root/session"
+    SESSION_DIR="$root/session"
+    SESSION_LOG="$root/session.log"; : > "$SESSION_LOG"
+    STATE_ROOT="'"$sandbox"'/state"
+    TARGET_WRITE_INTENT=0
+    TARGET_ROOT=""
+    # 1 MiB available on the session filesystem: below any realistic budget.
+    df() { printf "Filesystem 1024-blocks Used Available Capacity Mounted-on\n"; printf "tmpfs 1 1 1024 1%% %s\n" "$SESSION_DIR"; }
+    if ( session_store_prepare 1073741824 "the rollback session artifacts" ) >"$root/out" 2>&1; then
+        echo "FAIL: session_store_prepare accepted an insufficient budget" >&2
+        exit 1
+    fi
+    grep -Fq "reason:session-storage-insufficient" "$root/out" \
+        || { echo "FAIL: the refusal lost its session-storage-insufficient reason" >&2; cat "$root/out" >&2; exit 1; }
+    [[ ! -e "$SESSION_DIR/boot-store" ]] \
+        || { echo "FAIL: the insufficient budget still created the artifact store (wrote before refusing)" >&2; exit 1; }
+    echo "budget-refuse-ok"
+' 2>&1 || true)"
+grep -Fqx 'budget-refuse-ok' <<<"$budget_refuse" \
+    || { echo 'FAIL: the session-storage budget must refuse before any write' >&2; printf '%s\n' "$budget_refuse" >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
+# Part: the teardown is ENOSPC-robust (0.2.35 r11 — a full /run made the
+# teardown's own log write fail so the reclaim never ran and the leak
+# persisted).  SESSION_LOG=/dev/full makes every log write fail with ENOSPC, and
+# a persistently busy mount forces the leak-evidence path.  The artifact store
+# must still be reclaimed (an unlink needs no space, and the evidence write is
+# guarded), while the session directory is correctly refused for the busy mount.
+# ---------------------------------------------------------------------------
+enospc_root="$sandbox/enospc-teardown"
+enospc_out="$(run_harness '
+    root="'"$sandbox"'/enospc-teardown"
+    mkdir -p "$root/session/boot-store"
+    printf "artifact\n" > "$root/session/boot-store/marker"
+    SESSION_DIR="$root/session"
+    SESSION_LOG="/dev/full"
+    STATE_ROOT="'"$sandbox"'/state"
+    TARGET_WRITE_INTENT=0
+    TARGET_ROOT=""
+    TEMP_TARGET_PATHS=(); SESSION_OWNED_MAPPERS=(); TEMP_MAPPER_ALIASES=()
+    SESSION_HELPER_COPY=""
+    MOUNTS=("$SESSION_DIR/mount")
+    kill_registered_children() { :; }
+    unregister_active_child() { :; }
+    sweep_own_descendants() { :; }
+    sweep_mount_holders() { :; }
+    sleep() { return 0; }
+    umount() { return 1; }
+    mountpoint() { [[ "${2:-}" == "$SESSION_DIR/mount" ]]; }
+    cleanup
+' 2>&1 || true)"
+grep -Fq 'MOUNT_LEAK' <<<"$enospc_out" \
+    || { echo 'FAIL: the busy mount lost its leak evidence on the ENOSPC path' >&2; printf '%s\n' "$enospc_out" >&2; exit 1; }
+[[ ! -e "$enospc_root/session/boot-store" ]] \
+    || { echo 'FAIL: the ENOSPC teardown did not reclaim the artifact store (log write aborted the reclaim)' >&2; exit 1; }
+[[ -e "$enospc_root/session" ]] \
+    || { echo 'FAIL: the busy mount was not left visible (the session directory must be refused, not force-removed)' >&2; exit 1; }
+
 
 echo "PASS: file system repair helper contract is wired, read-only by default and scope-safe."

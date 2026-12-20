@@ -6034,6 +6034,54 @@ if grep -Fq 'HOST_ROLLBACK_CANCEL_RESULT=ALREADY_UNSTAGED' <<<"$cancel_already_b
 fi
 
 # ---------------------------------------------------------------------------
+# 4p-r232. Round 232 (the phantom-banner invariant, the user's 0.2.31
+#     finding): the read-only banner probe (host_snapshot_staged_state_probe)
+#     renders `staged` ONLY from the helper's OWN live evidence, never from a
+#     persisted staged-source record alone — a stale record (a rollback that
+#     an out-of-band un-stage already resolved) with a live root/home that
+#     proves not-staged reports `none` (no phantom "will start snapshot N"
+#     banner) and clears the stale record (the idempotent cross-check, no
+#     scope mutation).  The B control proves the genuinely-staged shape still
+#     renders `staged` with the recorded id and keeps the record (never an
+#     unconditional clear).
+# ---------------------------------------------------------------------------
+build_staged_probe_fixture
+mkdir -p "$sandbox/state"
+printf '1942\n' > "$sandbox/state/staged-rollback-source._dev_test-root"
+printf '7\n'    > "$sandbox/state/staged-rollback-source._dev_test-root.home"
+banner_stale="$(run_harness 'RUNNING_HOST_MODE=1; ROOT_CANONICAL=/dev/test-root; SNAPSHOT_TOP="'"$sandbox/top"'"; host_snapshot_staged_state_probe')"
+grep -Fqx 'HOST_ROOT_STAGED_STATE=none' <<<"$banner_stale" \
+    || { echo 'FAIL: a stale root staged-source record drove a phantom staged banner' >&2; printf '%s\n' "$banner_stale" >&2; exit 1; }
+grep -Fqx 'HOST_ROOT_STAGED_RECORD=stale-cleared' <<<"$banner_stale" \
+    || { echo 'FAIL: the banner probe did not clear the stale root staged-source record' >&2; printf '%s\n' "$banner_stale" >&2; exit 1; }
+grep -Fqx 'HOST_HOME_STAGED_STATE=none' <<<"$banner_stale" \
+    || { echo 'FAIL: a stale home staged-source record drove a phantom staged banner' >&2; printf '%s\n' "$banner_stale" >&2; exit 1; }
+grep -Fqx 'HOST_HOME_STAGED_RECORD=stale-cleared' <<<"$banner_stale" \
+    || { echo 'FAIL: the banner probe did not clear the stale home staged-source record' >&2; printf '%s\n' "$banner_stale" >&2; exit 1; }
+if grep -Fq 'HOST_ROOT_STAGED_STATE=staged' <<<"$banner_stale" \
+    || grep -Fq 'HOST_HOME_STAGED_STATE=staged' <<<"$banner_stale"; then
+    echo 'FAIL: the banner probe re-claimed a staged state from a stale record alone' >&2
+    exit 1
+fi
+[[ ! -e "$sandbox/state/staged-rollback-source._dev_test-root" ]] \
+    || { echo 'FAIL: the stale root staged-source record was not removed from disk' >&2; exit 1; }
+[[ ! -e "$sandbox/state/staged-rollback-source._dev_test-root.home" ]] \
+    || { echo 'FAIL: the stale home staged-source record was not removed from disk' >&2; exit 1; }
+
+# B control: a genuinely-staged root + record still renders staged with the
+# recorded id, and the record survives (never an unconditional clear).
+build_staged_probe_fixture
+mkdir -p "$sandbox/state"
+printf '1942\n' > "$sandbox/state/staged-rollback-source._dev_test-root"
+banner_staged="$(run_harness "$staged_probe_env; ROOT_CANONICAL=/dev/test-root; host_snapshot_staged_state_probe")"
+grep -Fqx 'HOST_ROOT_STAGED_STATE=staged' <<<"$banner_staged" \
+    || { echo 'FAIL: a genuinely-staged root + record was not reported staged by the banner probe' >&2; printf '%s\n' "$banner_staged" >&2; exit 1; }
+grep -Fqx 'HOST_ROOT_STAGED_SNAPSHOT_ID=1942' <<<"$banner_staged" \
+    || { echo 'FAIL: the staged banner did not name the recorded source id' >&2; printf '%s\n' "$banner_staged" >&2; exit 1; }
+[[ -e "$sandbox/state/staged-rollback-source._dev_test-root" ]] \
+    || { echo 'FAIL: the banner probe cleared a genuinely-staged record' >&2; exit 1; }
+
+# ---------------------------------------------------------------------------
 # 4q. S16-12 + S16-9b (the T10-D2 guard on the two remaining plan bodies):
 #     a degraded snapshot-path `subvolume show` renders the honest
 #     metadata-unavailable marker and the plan STILL completes with

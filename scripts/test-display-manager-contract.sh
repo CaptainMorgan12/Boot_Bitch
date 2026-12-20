@@ -1012,6 +1012,55 @@ verify_ln="$(grep -n 'display_manager_landing_verify "\$to_service"' <<<"$switch
     fi
 )
 
+# The landing sweep clears EVERY autologin knob, never one per manager: the
+# landing DM's AND the other DMs' residue across the stock config AND the
+# conf.d drop-ins — lightdm's autologin-user (main + drop-in), sddm's
+# [Autologin] User AND Session (main + drop-in), gdm/gdm3's
+# AutomaticLoginEnable + AutomaticLogin.  (the round-239 residue class: the
+# leftover autologin-user crashed the landed LightDM and the leftover
+# [Autologin] auto-logged SDDM — the sweep must leave NO knob behind, or a
+# later landing resurrects the autologin.)
+(
+    source <(sed '/^main "\$@"/d' "$HELPER")
+    trap - EXIT INT TERM HUP
+    ek_root="$(mktemp -d)"
+    trap 'rm -rf -- "$ek_root"' EXIT
+    SESSION_DIR="$ek_root/session"; mkdir -p "$SESSION_DIR"
+    SESSION_LOG="$SESSION_DIR/session.log"; : > "$SESSION_LOG"
+    mkdir -p "$ek_root/etc/lightdm/lightdm.conf.d" "$ek_root/etc/sddm.conf.d" \
+        "$ek_root/etc/gdm" "$ek_root/etc/gdm3"
+    printf '[Seat:*]\nautologin-user=fedora\n' > "$ek_root/etc/lightdm/lightdm.conf"
+    printf '[Seat:*]\nautologin-user=root\n' > "$ek_root/etc/lightdm/lightdm.conf.d/10-custom.conf"
+    printf '[Autologin]\nUser=fedora\nSession=plasma\n' > "$ek_root/etc/sddm.conf"
+    printf '[Autologin]\nUser=root\nSession=gnome\n' > "$ek_root/etc/sddm.conf.d/10-autologin.conf"
+    printf '[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=ubuntu\n' > "$ek_root/etc/gdm/custom.conf"
+    printf '[daemon]\nAutomaticLoginEnable=true\nAutomaticLogin=root\n' > "$ek_root/etc/gdm3/custom.conf"
+    TARGET_ROOT="$ek_root"
+    RUNNING_HOST_MODE=0
+    display_manager_landing_normalize_autologin lightdm.service
+    if grep -Fq 'autologin-user' \
+        "$ek_root/etc/lightdm/lightdm.conf" "$ek_root/etc/lightdm/lightdm.conf.d/10-custom.conf"; then
+        echo 'FAIL: the landing sweep left a lightdm autologin-user knob (main or drop-in)' >&2
+        exit 1
+    fi
+    if grep -Eq '^[[:space:]]*(User|Session)[[:space:]]*=' \
+        "$ek_root/etc/sddm.conf" "$ek_root/etc/sddm.conf.d/10-autologin.conf"; then
+        echo 'FAIL: the landing sweep left an sddm [Autologin] User/Session knob' >&2
+        cat "$ek_root/etc/sddm.conf" "$ek_root/etc/sddm.conf.d/10-autologin.conf" >&2
+        exit 1
+    fi
+    if grep -Eq 'AutomaticLoginEnable[[:space:]]*=(True|true|1)[[:space:]]*$' \
+        "$ek_root/etc/gdm/custom.conf" "$ek_root/etc/gdm3/custom.conf"; then
+        echo 'FAIL: the landing sweep left a gdm AutomaticLoginEnable enabled' >&2
+        exit 1
+    fi
+    if grep -Eq '^[[:space:]]*AutomaticLogin[[:space:]]*=' \
+        "$ek_root/etc/gdm/custom.conf" "$ek_root/etc/gdm3/custom.conf"; then
+        echo 'FAIL: the landing sweep left a gdm AutomaticLogin line' >&2
+        exit 1
+    fi
+)
+
 # The fail-closed refusal: a config surface that is a SYMBOLIC LINK (an
 # unidentifiable target) is never edited — the LANDING DM's surface fails
 # the sweep (return 1), the OTHER DM's surface is a note-only refusal

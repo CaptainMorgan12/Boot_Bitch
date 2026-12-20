@@ -322,6 +322,10 @@ printf '%s\n' "$check_out" | grep -q 'in sync' || fail "port --check did not rep
 # expansions 1409 -> 1410 — the held-kernel-packages blocking loop's
 # "${KERNEL_HELD[@]}" iteration (the kernel-install-held-blocked reason/msg).
 # No other audited count changed.
+# the held-column single-truth fix (2026-12-19): array [@] expansions 1410 -> 1411
+# — the per-kernel held=<N> count's "${KERNEL_HELD[@]}" iteration in
+# kernel_hold_kernel_held_count (the held= field on the Kernel installed: line).
+# No other audited count changed.
 for rule in \
     'assoc declarations \(declare/local -A\) +22' \
     'assoc accesses: bdf_hw +2' \
@@ -351,7 +355,7 @@ for rule in \
     'case conversion ,, +98' \
     'case conversion \^\^ +20' \
     'case conversion \^ +24' \
-    'array \[@\] expansions \(all forms\) +1410' \
+    'array \[@\] expansions \(all forms\) +1411' \
     'vendor-default distinct expansions +2' \
     'vendor-default source-array expansions +4' \
     'legacy PID-compat rewrite sites +5' \

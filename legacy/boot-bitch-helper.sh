@@ -38645,7 +38645,7 @@ diagnostic_kernel_inventory()
         [[ "$v" == "$KERNEL_LATEST" ]] && role="${role:+$role,}latest"
         [[ "$v" != "$KERNEL_RUNNING" && "$v" != "$KERNEL_LATEST" ]] && role="${role:+$role,}older"
         [[ -n "$KERNEL_REPO_LATEST" && "$v" == "$KERNEL_REPO_LATEST" ]] && role="${role:+$role,}repo-latest"
-        echo "Kernel installed: $v size=${KERNEL_INVENTORY_SIZES[$i]:-0} pkgs=${KERNEL_INVENTORY_PKGS[$i]:-} role=${role:-none}"
+        echo "Kernel installed: $v size=${KERNEL_INVENTORY_SIZES[$i]:-0} pkgs=${KERNEL_INVENTORY_PKGS[$i]:-} role=${role:-none} held=$(kernel_hold_kernel_held_count "$i")"
     done
     # Round 66 (Finding 2): the missing-initramfs flag rides the cached kernel
     # state (the parse round-trips it into KERNEL_NO_INITRD) so the menu
@@ -75382,6 +75382,22 @@ kernel_hold_kernel_has_held()
         kernel_hold_entry_in_held_strict "$p" "${KERNEL_HELD[@]:-}" && return 0
     done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
     return 1
+}
+
+# The held-package COUNT of the kernel's grouped packages — the per-kernel
+# held=<N> emission (the user's Fedora finding).  STRICT per kernel, the SAME
+# COMMA-joined grouped-set split as kernel_hold_kernel_has_held, but counting
+# every grouped package that satisfies the strict membership.  The GUI consumes
+# this count as the single source of truth for the Hold column (count > 0 =
+# held), removing the drifted second methodology that name/evr-matched the
+# NEVRA against the held set on the GUI side.
+kernel_hold_kernel_held_count()
+{
+    local ki="$1" p count=0
+    while IFS= read -r p; do
+        kernel_hold_entry_in_held_strict "$p" "${KERNEL_HELD[@]:-}" && count=$((count + 1))
+    done < <(tr ',' '\n' <<<"${KERNEL_INVENTORY_PKGS[$ki]:-}")
+    printf '%d' "$count"
 }
 
 # The shared COMMA-joined package-set split: prints the set as space-joined

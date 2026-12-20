@@ -3047,6 +3047,74 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
         || fail "apt must proceed to the CONFIRM, got: $(cat "$CONFIRM_LOG")"
 )
 
+# ---- C1g: the stale-hold re-probe (the release-then-install finding) ------
+# The refusal decision must re-probe the FRESH hold state at refusal time —
+# never trust the CACHED KERNEL_HELD left by the last diagnostic (before the
+# release).  The user's finding: release the holds, then install-prior still
+# refused with kernel-install-held-blocked while the rows showed "not held".
+# The fixture pre-populates KERNEL_HELD with the stale held entries (the cached
+# diagnostic state) and drives the REAL dkms_incompat_remedy_install_prior_kernel
+# with the fresh probe stubbed (the recording-fake pattern): the release shape
+# must NOT refuse (the fresh empty probe wins over the stale cache); the
+# genuinely-held shape must STILL refuse.
+(
+    TARGET_ROOT="$fake_root"
+    RUNNING_HOST_MODE=1
+    SESSION_DIR="$sandbox/session"
+    SESSION_LOG="$sandbox/session.log"
+    mkdir -p "$SESSION_DIR"
+    : > "$SESSION_LOG"
+    CONFIRM_LOG="$sandbox/stale-hold-confirm.log"
+    STATUS_LOG="$sandbox/stale-hold-status.log"
+    : > "$CONFIRM_LOG"; : > "$STATUS_LOG"
+    dkms_incompat_remedy_confirm() { printf '%s\n' "$1" >> "$CONFIRM_LOG"; return 0; }
+    dkms_incompat_for_kernel() { printf 'zfs-dkms 2.4.4\tkernel=x\n'; }
+    dkms_incompat_bound_for_kernel() { printf '7.2\n'; }
+    dkms_incompat_prior_kernel_candidate() { printf '6.19.10-200.fc44.x86_64\n'; }
+    apt_install_prior_protected_refusal() { return 1; }
+    safe_apt_install_packages() { :; return 0; }
+    guarded_rpm_kernel_install_packages() { :; return 0; }
+    repair_change_status() { printf '%s|%s\n' "$1" "$2" >> "$STATUS_LOG"; }
+    repair_reboot_required_emit() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+    TARGET_PACKAGE_MANAGER=rpm
+
+    # 1. The stale-cache shape: KERNEL_HELD still carries the PRE-RELEASE held
+    #    entries (the last diagnostic's cached state — kernel-core/-devel/
+    #    -modules-core, the exact set the user saw) while the FRESH probe sees
+    #    the release (empty).  The refusal must use the FRESH probe — it must
+    #    NOT refuse, and the CONFIRM proceeds.
+    KERNEL_HELD=("kernel-core=6.19.10-200.fc44" "kernel-devel=6.19.10-200.fc44" "kernel-modules-core=6.19.10-200.fc44")
+    KERNEL_HOLD_BACKEND=dnf5-versionlock
+    kernel_hold_state_probe() {
+        KERNEL_HELD=()
+        KERNEL_METAPACKAGES_HELD=()
+        KERNEL_HOLD_BACKEND=dnf5-versionlock
+        return 0
+    }
+    dkms_incompat_remedy_install_prior_kernel 6.20.1-200.fc44.x86_64 kernels:install-prior
+    grep -q 'reason:kernel-install-held-blocked' "$STATUS_LOG" \
+        && fail "the release-then-install must NOT refuse (the refusal trusted the stale cached KERNEL_HELD), got: $(cat "$STATUS_LOG")"
+    grep -q 'Install the prior repository kernel' "$CONFIRM_LOG" \
+        || fail "the release-then-install must proceed to the CONFIRM, got: $(cat "$CONFIRM_LOG")"
+
+    # 2. The genuinely-held shape: the FRESH probe returns held entries — refuse.
+    : > "$CONFIRM_LOG"; : > "$STATUS_LOG"
+    kernel_hold_state_probe() {
+        KERNEL_HELD=("kernel-core=6.19.10-200.fc44" "kernel-devel=6.19.10-200.fc44")
+        KERNEL_METAPACKAGES_HELD=()
+        KERNEL_HOLD_BACKEND=dnf5-versionlock
+        return 0
+    }
+    dkms_incompat_remedy_install_prior_kernel 6.20.1-200.fc44.x86_64 kernels:install-prior
+    grep -q 'reason:kernel-install-held-blocked' "$STATUS_LOG" \
+        || fail "the genuinely-held fresh probe must still refuse, got: $(cat "$STATUS_LOG")"
+    if [[ -s "$CONFIRM_LOG" ]]; then
+        fail "the genuinely-held refusal must fire BEFORE the CONFIRM, got: $(cat "$CONFIRM_LOG")"
+    fi
+)
+
 # ---- C1f: the rpm kernel install preserves the boot default (item 4) -------
 # dnf's kernel scriptlet flips the grubenv saved_entry; the guarded rpm KERNEL
 # install wrapper must restore the pre-install grubenv byte-identically, and
@@ -7105,6 +7173,17 @@ EOCFG
         || fail 'a bare versioned-subpackage name (no evr) must NOT match its name+evr entry'
     ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-modules=7.3.6-200.fc44' \
         || fail 'the strict matcher must not match a different package name'
+    # The cross-kernel collision (the r27/r55 name-matcher class): ONE kernel's
+    # held name+evr must never satisfy ANOTHER kernel's same-family package.
+    # A NAME-only match equates kernel-core=<A> with kernel-core-<B> and would
+    # let the other kernel's hold satisfy this kernel's hold/removal/unhold
+    # read-back.  Both directions must refuse.
+    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.6-200.fc44.x86_64' 'kernel-core=7.3.5-200.fc44' \
+        || fail "kernel A's held kernel-core=<A> must NOT satisfy kernel B (cross-kernel name collision)"
+    ! kernel_hold_entry_in_held_strict 'kernel-core-7.3.5-200.fc44.x86_64' 'kernel-core=7.3.6-200.fc44' \
+        || fail "the cross-kernel collision must refuse both directions (B's package vs A's hold)"
+    ! kernel_hold_entry_in_held_strict 'kernel-modules-7.3.6-200.fc44.x86_64' 'kernel-modules=7.3.5-200.fc44' \
+        || fail "kernel A's held kernel-modules=<A> must NOT satisfy kernel B's modules"
 )
 
 # ---- F5: the chain release never deletes the versioned holds ----------------
@@ -7150,6 +7229,93 @@ EOCFG
         || fail "the chain release must leave the versioned hold intact, got ${KERNEL_HELD[*]}"
     [[ "${#KERNEL_METAPACKAGES_HELD[@]}" -eq 0 ]] \
         || fail "no meta must be classified as held, got ${KERNEL_METAPACKAGES_HELD[*]}"
+)
+
+# ---- F6: the two-kernel cross-kernel collision read-backs (the r27/r55 ------
+# name-matcher class).  On dnf5-versionlock a held versioned subpackage is
+# stored name+evr, so kernel A's held `kernel-core=<A>` must NEVER satisfy
+# kernel B's removal gate (kernel_hold_kernel_has_held) nor kernel B's hold
+# read-back (kernel_hold_apply's delta/read-back) — a NAME-only match would
+# equate same-family packages across kernels and either wrongly suppress B's
+# removal rows or wrongly no-op B's hold as "already held".  Drives the REAL
+# consumers with a two-kernel rpm inventory (the recording-fake pattern: the
+# held storage and the write are stubbed; the strict matcher runs real).
+(
+    TARGET_PACKAGE_MANAGER=rpm
+    KERNEL_HOLD_BACKEND=dnf5-versionlock
+    KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
+    KERNEL_INVENTORY_VERSIONS=(6.12.0-1.fc42.x86_64 6.12.0-2.fc42.x86_64)
+    KERNEL_INVENTORY_PKGS=(
+        'kernel-core-6.12.0-1.fc42.x86_64,kernel-modules-6.12.0-1.fc42.x86_64'
+        'kernel-core-6.12.0-2.fc42.x86_64,kernel-modules-6.12.0-2.fc42.x86_64'
+    )
+    KERNEL_LATEST=6.12.0-2.fc42.x86_64
+    rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
+
+    # The recording-fake held storage (name+evr, the dnf5 versionlock stored
+    # form): kernel A is held; kernel B is the target.  It is a FILE, not an
+    # array — kernel_hold_write runs in a command-substitution subshell (the
+    # "config-edit backends return the backup path" discipline), so an in-memory
+    # mutation there never reaches the parent; the file carries it across.
+    FAKE_HELD_FILE="$sandbox/f6-held.txt"
+    printf '%s\n' 'kernel-core=6.12.0-1.fc42' 'kernel-modules=6.12.0-1.fc42' > "$FAKE_HELD_FILE"
+    kernel_hold_state_probe() {
+        local line
+        KERNEL_HELD=()
+        while IFS= read -r line; do
+            [[ -n "$line" ]] && KERNEL_HELD+=("$line")
+        done < "$FAKE_HELD_FILE"
+        KERNEL_METAPACKAGES_HELD=()
+        KERNEL_HOLD_BACKEND=dnf5-versionlock
+        KERNEL_HOLD_UNSUPPORTED=""
+        return 0
+    }
+    APPLY_LOG="$sandbox/f6-hold-apply.log"
+    : > "$APPLY_LOG"
+    run_chroot_try() {
+        printf '%s\n' "$*" >> "$APPLY_LOG"
+        local arg in_pkgs=0
+        for arg in "$@"; do
+            if (( in_pkgs == 1 )); then
+                # versionlock add stores name+evr (the arch dropped) — model the
+                # real storage shape so the read-back sees B's name+evr entries.
+                printf '%s\n' "$(kernel_hold_entry_versioned "$arg" 2>/dev/null || printf '%s' "$arg")" >> "$FAKE_HELD_FILE"
+                continue
+            fi
+            [[ "$arg" == add ]] && in_pkgs=1
+        done
+        CHROOT_TRY_RC=0
+        CHROOT_TRY_OUTPUT=''
+        return 0
+    }
+    status_line=""
+    repair_change_status() { status_line="$1|$2"; }
+    msg_log() { :; }
+    REPAIR_CHANGE_STATUS_COLLECT=0
+    REPAIR_CHANGE_STATUS_COLLECTED=()
+
+    # Populate KERNEL_HELD from the fake storage before the direct read-backs
+    # (kernel_hold_apply re-probes internally; these direct calls do not).
+    kernel_hold_state_probe
+
+    # Removal read-back: kernel A held must NOT gate kernel B's removal rows,
+    # while it still gates A's own rows (the strict matcher still sees A).
+    kernel_hold_kernel_has_held 1 \
+        && fail "kernel A's held kernel-core=<A> must NOT suppress kernel B's removal (cross-kernel name collision)"
+    kernel_hold_kernel_has_held 0 \
+        || fail "kernel A's own hold must still gate A's removal rows"
+
+    # Hold read-back: holding kernel B must fire a write for B — A's hold must
+    # NOT make B "already held" — and B's NEVRA lands in the write, never A's.
+    kernel_hold_apply hold versioned
+    grep -q 'versionlock add' "$APPLY_LOG" \
+        || fail "holding kernel B must write (A's hold must not satisfy B's hold read-back), got: $(tr '\n' ' ' < "$APPLY_LOG")"
+    grep -q 'kernel-core-6.12.0-2.fc42.x86_64' "$APPLY_LOG" \
+        || fail "holding kernel B must add B's kernel-core NEVRA, got: $(tr '\n' ' ' < "$APPLY_LOG")"
+    grep -q 'kernel-core-6.12.0-1.fc42' "$APPLY_LOG" \
+        && fail "holding kernel B must NOT re-add A's held NEVRA, got: $(tr '\n' ' ' < "$APPLY_LOG")"
+    [[ "$status_line" == 'kernels:hold|changed' ]] \
+        || fail "holding kernel B must report changed (never already-held), got: $status_line"
 )
 
 # ---- F4: the verify emits its verdict once (no duplicate verified: line) ----

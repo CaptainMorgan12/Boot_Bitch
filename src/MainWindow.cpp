@@ -18466,7 +18466,13 @@ bool MainWindow::safeHelperArgument(const QStringList &arguments, int index, QSt
                                                   // fails while root works" finding — the helper's
                                                   // parse_repair_arguments accepts the flag; only the
                                                   // GUI-side dispatch wall dropped it).
-                                                  QStringLiteral("--scope")};
+                                                  QStringLiteral("--scope"),
+                                                  // The 0.2.35 full-repair plan mode (the GUI's
+                                                  // Run Full Repair passes it; the helper's
+                                                  // parse_repair_arguments parses it) — the
+                                                  // allow-list missed it, so the GUI refused its
+                                                  // own flag before the helper ever saw it.
+                                                  QStringLiteral("--full-repair")};
         if (!knownFlags.contains(argument)) {
             return refuse(QStringLiteral("Privileged helper option '%1' is not a recognized flag.").arg(argument));
         }
@@ -39918,34 +39924,6 @@ static bool kernelManagerHeldContains(const QStringList &held, const QString &pk
     return false;
 }
 
-// The STRICT per-kernel held membership (the user's TUXEDO finding): the
-// exact match, plus for the dnf5-versionlock backend the STORED-form match
-// (the NEVRA minus its arch — the name+evr form dnf5 stores).  A NAME-ONLY
-// match must never equate two different kernels' same-family packages — the
-// release read-back name-matched another kernel's held package, failed, and
-// the rollback re-applied the hold.  The per-kernel hold cell/buttons and
-// the disabled reasons all use this strict form.
-static bool kernelManagerHeldContainsStrict(const QStringList &held, const QString &pkg,
-                                            const QString &backend)
-{
-    if (pkg.isEmpty()) {
-        return false;
-    }
-    QString stored;
-    if (backend == QStringLiteral("dnf5-versionlock") && pkg.contains(QLatin1Char('.'))) {
-        stored = pkg.section(QLatin1Char('.'), 0, -2);
-    }
-    for (const QString &h : held) {
-        if (h == pkg) {
-            return true;
-        }
-        if (!stored.isEmpty() && stored != pkg && h == stored) {
-            return true;
-        }
-    }
-    return false;
-}
-
 // The honest disabled reason for the Boot-into button (the round-N gating
 // generalization — the user's TUXEDO finding): the helper's per-kernel
 // boot-selection evidence is "available" or "unavailable|reason:<r>", and the
@@ -40836,6 +40814,63 @@ QString MainWindow::mutateKernelManagerSectionAfterAction(const QString &section
     mutateHeldLine(QStringLiteral("Kernel held: "), perKernelHoldAdd, perKernelHoldRemove);
     mutateHeldLine(QStringLiteral("Kernel metapackage held: "), chainHoldAdd, chainHoldRemove);
 
+    // 4b. The per-kernel held=<N> optimistic patch: the helper's per-kernel
+    //     hold verdict now rides the `held=` field on the `Kernel installed:`
+    //     line (the single source of truth — the column reads that field, no
+    //     cross-reference).  A per-kernel hold on the affected version sets
+    //     held= to the kernel's grouped-package count (the full grouped set is
+    //     the hold target); a per-kernel release sets held=0.  The chain verbs
+    //     (version empty) never touch a per-kernel count.  If the matching
+    //     `Kernel installed:` line cannot be found (an ambiguous version/
+    //     action mapping), the section is left untouched and the column
+    //     refreshes on the next full diagnostic — never a guess.
+    if (!version.isEmpty()
+        && (changedStatus({QStringLiteral("kernels:hold")}, {})
+            || changedStatus({QStringLiteral("kernels:unhold")}, {}))) {
+        const bool perKernelHeld = changedStatus({QStringLiteral("kernels:hold")}, {});
+        QStringList kept;
+        bool patched = false;
+        for (const QString &line : lines) {
+            if (!patched
+                && line.startsWith(QStringLiteral("Kernel installed:"))
+                && line.mid(QStringLiteral("Kernel installed:").size()).trimmed()
+                       .section(QLatin1Char(' '), 0, 0) == version) {
+                const QStringList tokens = line.mid(QStringLiteral("Kernel installed:").size())
+                                               .trimmed().split(QLatin1Char(' '), Qt::SkipEmptyParts);
+                int newHeld = 0;
+                if (perKernelHeld) {
+                    for (const QString &token : tokens) {
+                        if (token.startsWith(QStringLiteral("pkgs="))) {
+                            newHeld = token.mid(5).split(QLatin1Char(','), Qt::SkipEmptyParts).size();
+                            break;
+                        }
+                    }
+                }
+                QStringList rebuilt;
+                bool heldSeen = false;
+                for (const QString &token : tokens) {
+                    if (token.startsWith(QStringLiteral("held="))) {
+                        rebuilt.append(QStringLiteral("held=%1").arg(newHeld));
+                        heldSeen = true;
+                    } else {
+                        rebuilt.append(token);
+                    }
+                }
+                if (!heldSeen) {
+                    rebuilt.append(QStringLiteral("held=%1").arg(newHeld));
+                }
+                kept.append(QStringLiteral("Kernel installed: %1").arg(rebuilt.join(QLatin1Char(' '))));
+                patched = true;
+            } else {
+                kept.append(line);
+            }
+        }
+        if (patched) {
+            lines = kept;
+            touched = true;
+        }
+    }
+
     // 5. The installs: insert the row for the version the outcome names
     //    (the params carry it — the remembered dispatch version cannot name
     //    a prior candidate the derivation picked).  No Default-cell change
@@ -40978,6 +41013,7 @@ void MainWindow::refreshKernelManagerTable()
     QStringList installedOrder;               // the `Kernel installed:` line order
     QHash<QString, QStringList> installedPackages; // version -> packages
     QHash<QString, QString> installedSizes;        // version -> "size="
+    QHash<QString, int> installedHeldCount;        // version -> held=<N> (helper verdict)
     QHash<QString, QPair<QString, QString>> priorCandidates; // version -> (candidate, pkgs)
     QHash<QString, QString> bootSelections; // version -> "available" | "unavailable|reason:..."
     // The Default-column evidence: the "Standard kernel:" human marker plus
@@ -41089,6 +41125,18 @@ void MainWindow::refreshKernelManagerTable()
             const int sizePos = rest.indexOf(QStringLiteral("size="));
             if (sizePos >= 0) {
                 installedSizes.insert(version, rest.mid(sizePos + 5).section(QLatin1Char(' '), 0, 0));
+            }
+            // The per-kernel held verdict (held=<N>) the helper computes via
+            // kernel_hold_kernel_held_count — the single source of truth for
+            // the Hold column (count > 0 = held).  An older baseline without
+            // the field defaults to 0 (not held).
+            const int heldPos = rest.indexOf(QStringLiteral("held="));
+            if (heldPos >= 0) {
+                bool heldOk = false;
+                const int heldCount = rest.mid(heldPos + 5).section(QLatin1Char(' '), 0, 0).toInt(&heldOk);
+                if (heldOk) {
+                    installedHeldCount.insert(version, heldCount);
+                }
             }
         } else if (starts(line, "Kernel removable:")) {
             const QString value = line.mid(17).trimmed();
@@ -41306,30 +41354,19 @@ void MainWindow::refreshKernelManagerTable()
         const QPair<QString, QString> prior = priorCandidates.value(version);
         row.priorCandidateVersion = prior.first;
         row.priorCandidatePkgs = prior.second;
-        // The hold state: any of the kernel's grouped packages held.  STRICT
-        // per kernel (the user's TUXEDO finding): the exact match (plus the
-        // dnf5-versionlock stored form) — a NAME-ONLY match must never mark
-        // one kernel held because ANOTHER kernel's same-family package is
-        // held (the button pair mutates per the SELECTED kernel's state).
-        for (const QString &pkg : installedPackages.value(version)) {
-            if (kernelManagerHeldContainsStrict(m_kernelManagerHeldPackages, pkg,
-                                                m_kernelManagerHoldBackend)) {
-                row.held = true;
-                break;
-            }
-        }
+        // The hold state: the helper's per-kernel held=<N> verdict (the single
+        // source of truth, the user's Fedora finding) — count > 0 = held.  The
+        // GUI no longer re-derives membership by name/evr cross-reference
+        // against the `Kernel held:` line (that drifted methodology could never
+        // reconcile the NEVRA-with-arch inventory form with the name=evr held
+        // form on dnf5-versionlock, so a held kernel read as "not held").
+        const int heldCount = installedHeldCount.value(version, 0);
+        row.held = heldCount > 0;
         if (!m_kernelManagerHoldUnsupported.isEmpty()) {
             row.holdState = tr("unsupported (%1)").arg(m_kernelManagerHoldUnsupported);
         } else if (m_kernelManagerHoldBackend.isEmpty() || m_kernelManagerHoldBackend == QStringLiteral("none")) {
             row.holdState = tr("not held");
         } else if (row.held) {
-            int heldCount = 0;
-            for (const QString &pkg : installedPackages.value(version)) {
-                if (kernelManagerHeldContainsStrict(m_kernelManagerHeldPackages, pkg,
-                                                    m_kernelManagerHoldBackend)) {
-                    ++heldCount;
-                }
-            }
             // The label-budget rule (the user's refinement): the cell shows
             // the CONCISE short form with the package count ("held (5)");
             // the tooltip carries just the kernel name (the version) — the
