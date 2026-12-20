@@ -3182,7 +3182,7 @@ FAKE_RUNNING=7.1.9.1-tuxedo-amd64
         local label="$1"; shift
         CHROOT_TRY_RC=0
         CHROOT_TRY_OUTPUT=''
-        printf 'x' > "$TARGET_ROOT/boot/initrd.img-${@: -1}"
+        printf 'x' > "$TARGET_ROOT/boot/initrd.img-${*: -1}"
     }
     tuxedo_uki_embedded_kernel() { printf '7.1.8.2-tuxedo-amd64\n'; return 0; }
     tuxedo_uki_direct_build() { printf 'direct\n' >> "$sandbox/repoint-fail.log"; return 0; }
@@ -7067,7 +7067,7 @@ EOCFG
     TARGET_PACKAGE_MANAGER=rpm
     KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     KERNEL_INVENTORY_VERSIONS=(6.12.0-1.fc42)
-    KERNEL_INVENTORY_PKGS=(kernel-core-6.12.0-1.fc42.x86_64,kernel-modules-6.12.0-1.fc42.x86_64)
+    KERNEL_INVENTORY_PKGS=('kernel-core-6.12.0-1.fc42.x86_64,kernel-modules-6.12.0-1.fc42.x86_64')
     rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
     run_selected_chroot() {
         printf '%s\n' \
@@ -7102,7 +7102,7 @@ EOCFG
     TARGET_PACKAGE_MANAGER=rpm
     KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     KERNEL_INVENTORY_VERSIONS=(7.3.8-200.fc44)
-    KERNEL_INVENTORY_PKGS=(kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64)
+    KERNEL_INVENTORY_PKGS=('kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64')
     rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
     run_selected_chroot() {
         printf '%s\n' \
@@ -7195,7 +7195,7 @@ EOCFG
     TARGET_PACKAGE_MANAGER=rpm
     KERNEL_METAPACKAGES=(kernel kernel-devel-matched kernel-modules-extra-matched)
     KERNEL_INVENTORY_VERSIONS=(7.3.8-200.fc44)
-    KERNEL_INVENTORY_PKGS=(kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64)
+    KERNEL_INVENTORY_PKGS=('kernel-core-7.3.8-200.fc44.x86_64,kernel-modules-7.3.8-200.fc44.x86_64')
     rpm_dnf_tool() { printf 'dnf5\n'; return 0; }
     run_selected_chroot() {
         printf '%s\n' \

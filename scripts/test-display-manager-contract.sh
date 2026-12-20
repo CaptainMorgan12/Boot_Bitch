@@ -2094,7 +2094,7 @@ grep -q 'dm-autologin-clear-refused' "$HELPER" \
     TARGET_PACKAGE_MANAGERS=(apt/dpkg)
     safe_apt_install_packages() {
         printf 'apt-install %s\n' "${@: -1}" >> "$ld_root/calls"
-        [[ "${@: -1}" == slick-greeter ]] \
+        [[ "${*: -1}" == slick-greeter ]] \
             && target_package_installed() { [[ "$1" == lightdm || "$1" == slick-greeter ]]; }
         return 0
     }
