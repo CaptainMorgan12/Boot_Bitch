@@ -1,6 +1,6 @@
 ## 0.2.33 — 2026-12-03
 
-- Reboot evidence: every repair that only takes effect at the next reboot reports it truthfully; the Repair tab carries a persistent reminder with Reboot Now and Later buttons, and a display-manager change reversed before the reboot clears the reminder automatically.
+- Reboot evidence: every repair that only takes effect at the next reboot reports it; the Repair tab carries a persistent reminder with Reboot Now and Later buttons, and a display-manager change reversed before the reboot clears the reminder automatically.
 - Kernel care: the Ubuntu kernel derivation and the bare-vmlinuz pairing are fixed, kernel removals complete with a live absence proof through the target's own package database, and the module-versus-kernel compatibility guard warns and confirms before a repository-latest kernel install that would break a module, with the prior-kernel remedy annotated against a later upgrade re-breaking it.
 - Display and snapshots: the graphical-login repair gains a proven X11 fallback for greetd installations, the reboot banner reflows inline with its buttons at every window width, and the Snapshots tab gains a Scope selector with home-scope listing, inspection, creation, deletion and rollback beside the root scope.
 - Accounts: a new repair finds users whose home directory is missing, traces how it went missing through a forensic ladder (rollback trail, session history, filesystem residue), and re-creates it backup-first only after that accounting.

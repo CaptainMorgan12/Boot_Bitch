@@ -72,14 +72,14 @@ a7761269fe552ee31b3f6476bbea5addd2ec328661bbfe3b7258245c08ba430b  ./captures/rel
 ba0b0c04ce5d1f14a795060a6ce8afa9bcd86c16f6830631569059f75b063ae8  ./captures/release-0.2.26/SHA256SUMS
 8e03592a0bacdab6cee1b2d73e2968e198b2b3ea894f0c70da3da0861ff659b0  ./captures/release-0.2.27/release-notes-0.2.27.md
 0dfe3624c60553644233e84e1792964df96c85430d50f969fb16a4476f3f04fd  ./captures/release-0.2.27/SHA256SUMS
-336150c30ea936095fee2df1ed060e2b88d1c2b9a52258f5c02d8aa2bc72baae  ./captures/release-0.2.28/release-notes-0.2.28.md
+089aef7210c0f36694de432f33907fe714f7edb9099fbb24c6f474990964c2b3  ./captures/release-0.2.28/release-notes-0.2.28.md
 fa9849fd46da2d75d43b76b4693fdb90318d509a6214c66ad0143c86aa3b2fbd  ./captures/release-0.2.28/SHA256SUMS
 160ab098239adce9c3572a5d1eebe6807116e853f64f37ca94522e0721100ed6  ./captures/release-0.2.29/release-notes-0.2.29.md
 7885d8d8c4209d87f3a2a2f0c4f79d0d4fc58f71b92ffc9a8caa89f48d716d47  ./captures/release-0.2.29/SHA256SUMS
-fc6d7a0b5a02b41d01a403d4bd30a06b82df99b30ab1ce1d3e14f1089ea62f50  ./captures/release-0.2.30/release-notes-0.2.30.md
+ce0e2bfe7a6322e4f46724983d1d00b60baea5563bf144f1fc10818ccc10d968  ./captures/release-0.2.30/release-notes-0.2.30.md
 91404d42691c57055a9598b73c0b6537ccfea61075abeff4b1beed7b31a41926  ./captures/release-0.2.30/SHA256SUMS
-2edb02bc2689011c580ae13acdfec6de1591ca0e7fb5cfc1c15894da27e1ca22  ./captures/release-0.2.31/release-notes-0.2.31.md
-59cc77f0a74585abc50fc70a7764c9ee1f7dd5a045c900baa906df29ec969703  ./captures/release-0.2.31/SHA256SUMS
+b5185fa0ed5148e2f2f00e75a6bb1354871be9a82a215e74e9bf1a904baffbe1  ./captures/release-0.2.31/release-notes-0.2.31.md
+8bcb55caba9e96dc78eca1254bfaef4e4134c55b47885915964f54541c6b9ea4  ./captures/release-0.2.31/SHA256SUMS
 a3aa94e54433fa80643f43159b864f99bcd03d3f53f40e8d63e23b6c55328e79  ./CHANGELOG-0.2.15.section
 f7d47ea1ab8da2e7ef9f02ea38fe416cd950dc144793f048ca91f6405e6e430e  ./CHANGELOG-0.2.16.section
 6d2b83d4fd9bd1a70644bd3a3d08fe2cb4da0f339f15c17cc7cdbd4a13ab4146  ./CHANGELOG-0.2.17.section
@@ -93,10 +93,10 @@ a74d5125d88c3ca0e9392797b2a05ebe67b32555018f670694dcba0c380c37ae  ./CHANGELOG-0.
 0c9fd1f26737631665e79237e9d1745e3b79d2d41be39fe7f291f45cbb04528d  ./CHANGELOG-0.2.25.section
 bb19c69f99ea07cbcca437782ff202e4fb4fc392459c979f9d1efbb269874382  ./CHANGELOG-0.2.26.section
 782d950177258e62c04bb6dab64efec04b8420084f1433d2fbb171944b3fcaa7  ./CHANGELOG-0.2.27.section
-a0e0f5a74535db4962b567fb4e98a1f2144e9861ec79ffdf3d8d00858cd95115  ./CHANGELOG-0.2.28.section
+fcf8a5c03373f126b11d354e134d8397ca5556f16010efe34215795cf892a4d4  ./CHANGELOG-0.2.28.section
 37f0d777fbfbc1231642eaa23ad85085f900a9ef5033f70f12e833c438865f0f  ./CHANGELOG-0.2.29.section
-aad4d0fca33687e80448f1d73bc68fc9b44ba549050cb7ef832ae5f632c6ddb0  ./CHANGELOG-0.2.30.section
-b9c212a4b21558db297e5341f0ba3d04fda18d32c6f861bcab847d3c673d3898  ./CHANGELOG-0.2.31.section
+8768aeb344b8539ed32b3fe5bcc74ca774596ae762954e13efa9a6c639c5564f  ./CHANGELOG-0.2.30.section
+477c34f0881cb61dae632503f56f122bfef3a6961e922e7fb9b9ca258180421e  ./CHANGELOG-0.2.31.section
 8f92f9ae433b83f476f42c73fdb616b7c3acc02de219836593541020da654b3b  ./docs/release-notes-0.2.20.md
 388ebedb586fcdd0f17106f92dd15aa4be10e738a40b527a65e8c64c280ae87b  ./docs/release-notes-0.2.21.md
 58b95987679839b537ed5ce6834f0f8327ed6951139de5bcc89d61b8cbd4aeaf  ./docs/release-notes-0.2.22.md
@@ -105,10 +105,10 @@ b2ccce63832d5337f70e3a62730128325542f26aae59fc5cb142c76805dfdd31  ./docs/release
 682d2798e9cdac06ad0d38b21a586acf00ec195990cbd877d47a1c511d36833b  ./docs/release-notes-0.2.25.md
 a7761269fe552ee31b3f6476bbea5addd2ec328661bbfe3b7258245c08ba430b  ./docs/release-notes-0.2.26.md
 8e03592a0bacdab6cee1b2d73e2968e198b2b3ea894f0c70da3da0861ff659b0  ./docs/release-notes-0.2.27.md
-336150c30ea936095fee2df1ed060e2b88d1c2b9a52258f5c02d8aa2bc72baae  ./docs/release-notes-0.2.28.md
+089aef7210c0f36694de432f33907fe714f7edb9099fbb24c6f474990964c2b3  ./docs/release-notes-0.2.28.md
 160ab098239adce9c3572a5d1eebe6807116e853f64f37ca94522e0721100ed6  ./docs/release-notes-0.2.29.md
-fc6d7a0b5a02b41d01a403d4bd30a06b82df99b30ab1ce1d3e14f1089ea62f50  ./docs/release-notes-0.2.30.md
-2edb02bc2689011c580ae13acdfec6de1591ca0e7fb5cfc1c15894da27e1ca22  ./docs/release-notes-0.2.31.md
+ce0e2bfe7a6322e4f46724983d1d00b60baea5563bf144f1fc10818ccc10d968  ./docs/release-notes-0.2.30.md
+b5185fa0ed5148e2f2f00e75a6bb1354871be9a82a215e74e9bf1a904baffbe1  ./docs/release-notes-0.2.31.md
 fbf1a689730399628422936c6cd3c4fa19b0829170bf34ccda803988901b112b  ./README-0.2.15.section
 faed4dfb46100e036ba5b93b02b150f1c2c3fb82408224c3524fa41063e46c5c  ./README-0.2.16.section
 94f3c7309f1c05617ee9aeb33b394106cecfcf50c43b2145668081c09c4a353c  ./README-0.2.17.section
@@ -122,10 +122,10 @@ c7c7b108239d52d725f99d438a0ccfa25fca053ea5afe3110e4b61eeea8d236d  ./README-0.2.2
 768e9ece07ff710479bb7e1189b306981714511c3bbef2c538e2dc0eadb73506  ./README-0.2.25.section
 b06a0f026416abd949da9888fbcaf4fc1b6c2fff737cc7a89823145dc12030b5  ./README-0.2.26.section
 79481cb25c8817ceca9dbce86c3369bc189e15081cc14158cc6fe08e74d31cb2  ./README-0.2.27.section
-195f3251d117a48f063675b385c7fdf48a2f0c70e3571fc51e87d32a812487ab  ./README-0.2.28.section
+1a3b0442d09d843c79979da173376012be30bdf1bcef474e708e2713145d1ce9  ./README-0.2.28.section
 074546efbced75cd6dded2b01176a4f9f08e2519843d4ba25d445b9f66a718dc  ./README-0.2.29.section
-1cbadaa6cf3fb9a160c0491e15472b472f03e4e61375568c98739ff581b49313  ./README-0.2.30.section
-439e5e09333b837b36de3aa3955801ca4cba86c4198426a6c74c96d4bd56fe9c  ./README-0.2.31.section
+7a6b08c18644bf6a5ecb8a0491a7d19d80981737d65bd8bb927c1f05684fc651  ./README-0.2.30.section
+84e50eb14e91d28bc5fde9f1ad782c6ccd4206c0e0a2bc6b5140b24440e3c0e5  ./README-0.2.31.section
 #
 #   - 0.2.33 README/CHANGELOG sections, docs/release-notes-0.2.33.md and the
 #     Development/release-0.2.33 capture (SHA256SUMS + release notes): frozen
@@ -137,11 +137,11 @@ b06a0f026416abd949da9888fbcaf4fc1b6c2fff737cc7a89823145dc12030b5  ./README-0.2.2
 #     frozen bytes are the refined ones. The tag v0.2.33 points at commit
 #     421e617 (Development/release-0.2.33/PUBLISHED.md).
 #
-a8238048c32af181a99506acbe89a160fb7e133e860060e2e86ddc5be9411d92  ./captures/release-0.2.33/SHA256SUMS
-366457d572f8b91b95c8c20c226cb9d4a60c763d8e271671bcca9b7dcd13e74c  ./captures/release-0.2.33/release-notes-0.2.33.md
-ed13f56476241d32218381f58ad7f63f712b8c52fd4ffbffef6a96c2ebd724df  ./CHANGELOG-0.2.33.section
-366457d572f8b91b95c8c20c226cb9d4a60c763d8e271671bcca9b7dcd13e74c  ./docs/release-notes-0.2.33.md
-eaebc164649ff6ffd09d4b20eeb0c85d3017426c32a14923ed9ec41257109b2d  ./README-0.2.33.section
+3f681fb2f0e782a4a16aa95bcf95e8f0eacd447bcb0550ef29b996dc44936cd7  ./captures/release-0.2.33/SHA256SUMS
+99be644aae071876868ea05b5c8083885ff1a4793803de63ff0fd46d5d7b4d07  ./captures/release-0.2.33/release-notes-0.2.33.md
+674e3961f3e8a039841d9e631f070f8b5992e5c8117f6930d42f09b9e0e657a6  ./CHANGELOG-0.2.33.section
+99be644aae071876868ea05b5c8083885ff1a4793803de63ff0fd46d5d7b4d07  ./docs/release-notes-0.2.33.md
+a39e50ca01efd2b8296f6dc47bc035ab523c031db4c68c2f6fbac5db447d3164  ./README-0.2.33.section
 #
 #   - 0.2.32 README/CHANGELOG sections, docs/release-notes-0.2.32.md and the
 #     Development/release-0.2.32 capture (SHA256SUMS + release notes): frozen

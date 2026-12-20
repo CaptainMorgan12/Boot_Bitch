@@ -320,9 +320,9 @@
     </screenshot>
   </screenshots>
   <releases>
-    <release version="0.2.35" date="2026-12-10">
+    <release version="0.2.35" date="2026-12-19">
       <description>
-        <p>Planned scope for this development cycle: the kernel manager (selective kernel-hold semantics with a graphical module-build availability view), the per-repair top-level evidence blocks in the GUI detail views, the snapshot create/delete boot-stack-read skip and the async-chain scheduling tightening, the promote-verb and fr/ar translation rollovers, the stale rollback-staging cleanup and the test-surface lean-out, plus the carried correctness walls from the 0.2.34 round reports.</p>
+        <p>The kernel manager gains a full care surface: every installed kernel lists its packages, held state and module-build availability, holds and releases run per kernel or for the upgrade chain, the prior, additional and repository-latest kernels install with proven installability, superseded kernels remove with strict per-kernel matching, and an install never changes the standard boot selection. The Fedora and RPM backend completes the hold semantics, the blocked-install refusal, the dracut rebuild, the driver reinstall and the boot-default preservation; the display-manager walk-through defers the running session and clears automatic logins at every landing; and a session reclaims its artifacts on every exit path.</p>
       </description>
     </release>
     <release version="0.2.34" date="2026-12-08">

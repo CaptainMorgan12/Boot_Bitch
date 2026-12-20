@@ -1,4 +1,4 @@
-# Boot Bitch 0.2.34
+# Boot Bitch 0.2.35
 
 Boot Bitch is a native Qt 6 Linux recovery utility. You select the running host or a repairable target Linux system, and the tool detects it, collects boot-relevant diagnostics (booting, reaching the graphical login, and keyboard and network availability at login) and edits selected target-system files directly; repairs that stack, including the interactive kernel, graphics-driver, graphical-login, input-device and network repairs, and builds the graphical/input/network modules into the kernel so they are available early in boot without kernel auto-detection; manages Btrfs snapshots (view, select, create, delete, and safely roll back to a prior functioning state); copies files between host and target; and runs chroot/shell commands for deeper problems. Each repair layer performs the strongest practical read-only or trial preflight available, applies only recognized deterministic corrections, and stops on unknown failures. The application was written to address the lack of coherent tooling that lets a non-developer restore a system so it can boot after something goes wrong. Common boot issues can be addressed directly, while the diagnostics, chroot shell and file-copy tools cover deeper problems.
 
@@ -100,7 +100,7 @@ An existing source checkout upgrades between releases with the source-change pat
 - Missing optional runtime tools disable only the related feature; host tools are never installed silently.
 - The AppImage self-update channel is transport-authenticated over HTTPS but not content-signed; verify the release `SHA256SUMS` before applying a fetched update.
 
-Still intentionally constrained in 0.2.34:
+Still intentionally constrained in 0.2.35:
 
 - automatic/implicit EFI-loader reinstall: EFI repair remains an explicit action or opt-in Full Repair stage;
 - transactional rollback is limited to Btrfs layouts whose installed root is a detectable top-level root subvolume (`@` or the name-agnostic detection) with Snapper-style root snapshots; single, pre and post snapshots are accepted rollback targets. Running-host rollback additionally requires a Snapper root configuration, no `subvolid=` pin and no other nested `@` child subvolumes, supports a separate `/boot` through a bounded file-level capture (refused only when the capture is infeasible), and only migrates a nested `@/.snapshots` child subvolume; unsupported layouts are refused. The running-host rollback keeps `/home` retained by design, while the repair-target rollback asks whether the separate `/home` subvolume rolls back together with the root (the opt-in full restore); the snapshot list survives a successful rollback, the preserved undo points resolve by name alongside numeric ids and appear in the list, and the staged rollback's source snapshot cannot be deleted. The manual Create Snapshot action requires the same Snapper root configuration and `.snapshots` store;
@@ -157,16 +157,16 @@ These anonymized screenshots show Boot Bitch running in a disposable recovery VM
 
 ![Settings for Full Repair stages, diagnostics refresh and safety controls](docs/screenshots/9.png)
 
-## 0.2.34 refinements
+## 0.2.35 refinements
 
-The changes in this release are listed below. See the [0.2.34 release notes](docs/release-notes-0.2.34.md).
+The changes in this release are listed below. See the [0.2.35 release notes](docs/release-notes-0.2.35.md).
 
-- Interactive repairs: every mutating action in the kernel, graphics, input, network and display-manager menus now asks one uniform per-action confirmation before the first change, a decline re-offers the menu instead of ending the session, and the per-request prompt budget is raised so long multi-action sessions stay reliable.
-- Snapshots: the home scope gains the Enable action and the Cancel verb with the full enablement flow (missing packages, configuration and first snapshot), creating a snapshot auto-provisions a missing configuration and store, the root and home store state is reported from one cached source, and the rollback machinery was hardened against the failure classes found in sixteen adversarial review passes.
-- Legacy edition: the missing-home accounts repair is ported to the Debian Etch edition with the translated Qt3 menu flow, so both editions trace how a home directory went missing through the same forensic ladder and recreate it backup-first.
-- Diagnostics and boot entries: the boot-history diagnostic detects the freeze-signature class (the nvidia-open memory-allocation failure with the graphics-server collapse) and an incomplete module build is reported, the EFI boot-entries view marks the saved entry and re-points it with Make Default, and the snapshot-tab buttons enable only when the live operation state allows them.
-- Full Repair: the package stages stream their command output live while the simulation-first decisions still capture it, and every mount release now peels the stacked mounts until none remains, closing the leaked-mount class on a completed repair.
-- Translations: the committed-target family, the commit-verb class and the rollback-family wording are corrected across all 23 shipped catalogs, with the wrong engaged or theatre senses replaced by each language's selected-target terms.
+- Kernel care: the new kernel manager lists each installed kernel (size, packages, held state and module-build availability); holds and releases run per kernel or chain-wide through the detected backend; a held kernel blocks removals and name-colliding installs, naming the reason; prior, additional and repository-latest kernels install with proven installability; superseded kernels remove with strict per-kernel matching; installs never change the explicitly selected standard boot kernel.
+- Fedora and RPM systems: the guarded dnf5 backend completes the kernel and repair surface — holds match the stored name-and-version form, an install blocked by a held package name is refused with the direction to release first, the dracut initramfs rebuild detaches leftover build mounts before cleaning, input and network repairs offer driver reinstalls from installed packages, a kernel install preserves the boot default the vendor hook would flip.
+- Graphical login: the display-manager walk-through defers the running session's manager so a live repair never logs the user out, suppresses its own staged transition instead of re-reporting it as a conflict, and clears every identified automatic-login configuration at each landing (a surface that cannot be safely identified is reported and left untouched) — the switch confirmation and the reboot record name the plain-login landing.
+- Repairs and evidence: the interactive repairs show the collected facts above their menus, the snapshot operations complete against the live operation state, a session's own artifacts are reclaimed on every exit path including a full temporary filesystem, the storage budget preflight refuses before the first write when space is short, and the running-operation indicator always names the actual pending work.
+- Fixes: the snapshot-store IO-error line becomes one explanation (exit code and post-verification decide); reboot banners clear accessibility labels on hide; home-delete remount stops making the target root writable twice; freeze-signature detection covers the target's last boot; home capability row resolves its subvolume name in the caller's shell, not a lost substitution; concurrent-Snapper refusal names the likely cause (apt snapshot hooks and timers).
+- Translations and wording: the French and Arabic catalogs are re-derived, the promoted-action verbs and the build-tree and software-lock terms follow the corrected conventions across all 23 shipped catalogs, and the self-announcing honesty qualifiers are dropped from every user-facing string — the fact stands alone.
 
 ## Earlier releases
 
