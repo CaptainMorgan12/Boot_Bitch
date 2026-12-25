@@ -24,13 +24,13 @@ Download the artifact for your system from the GitHub release page and verify it
 
 | System | Artifact | Install |
 | --- | --- | --- |
-| Debian/Ubuntu/TUXEDO | `boot-bitch_0.2.31_amd64.deb` | `sudo apt install ./boot-bitch_0.2.31_amd64.deb` |
-| Debian Etch (legacy, Qt 3) | `boot-bitch-legacy_0.2.31-etch1_amd64.deb` | `sudo dpkg -i ./boot-bitch-legacy_0.2.31-etch1_amd64.deb` |
-| Arch | `boot-bitch-0.2.31-x86_64.pkg.tar.zst` | `sudo pacman -U boot-bitch-0.2.31-x86_64.pkg.tar.zst` |
-| Fedora/RHEL | `boot-bitch-0.2.31.x86_64.rpm` | `sudo dnf install ./boot-bitch-0.2.31.x86_64.rpm` |
-| openSUSE/SUSE | `boot-bitch-0.2.31.x86_64.rpm` | `sudo zypper install ./boot-bitch-0.2.31.x86_64.rpm` |
-| Alpine | `boot-bitch-0.2.31.apk` | `sudo apk add --allow-untrusted ./boot-bitch-0.2.31.apk` |
-| Any Linux desktop | `boot-bitch_0.2.31_x86_64.AppImage` | `chmod +x boot-bitch_0.2.31_x86_64.AppImage && ./boot-bitch_0.2.31_x86_64.AppImage` |
+| Debian/Ubuntu/TUXEDO | `boot-bitch_<version>_amd64.deb` | `sudo apt install ./boot-bitch_*_amd64.deb` |
+| Debian Etch (legacy, Qt 3) | `boot-bitch-legacy_<version>-etch1_amd64.deb` | `sudo dpkg -i ./boot-bitch-legacy_*-etch1_amd64.deb` |
+| Arch | `boot-bitch-<version>-x86_64.pkg.tar.zst` | `sudo pacman -U ./boot-bitch-*-x86_64.pkg.tar.zst` |
+| Fedora/RHEL | `boot-bitch-<version>.x86_64.rpm` | `sudo dnf install ./boot-bitch-*.x86_64.rpm` |
+| openSUSE/SUSE | `boot-bitch-<version>.x86_64.rpm` | `sudo zypper install ./boot-bitch-*.x86_64.rpm` |
+| Alpine | `boot-bitch-<version>.apk` | `sudo apk add --allow-untrusted ./boot-bitch-*.apk` |
+| Any Linux desktop | `boot-bitch_<version>_x86_64.AppImage` | `chmod +x ./boot-bitch_*_x86_64.AppImage && ./boot-bitch_*_x86_64.AppImage` |
 
 The native packages install the GUI, bundled icons, desktop metadata, the manual page, the EFI label helper and the privileged helper at `/usr/libexec/boot-bitch/boot-bitch-helper`. Privileged actions are authorized through Polkit/`pkexec` and use the host's runtime tools (`mount`, `cryptsetup`, `btrfs`, `efibootmgr`, and the selected distribution's boot and package tools); install the tools needed for the repair you intend to run.
 
