@@ -84,10 +84,6 @@ A source install uses `-DCMAKE_INSTALL_PREFIX=/usr/local` (or another prefix) fo
 
 `./scripts/build.sh` does the Release build plus the Debian-family `.deb` (on Debian-family hosts) and the AppImage (when linuxdeploy/appimagetool are available); on OTHER distributions run the ONE package script that matches your system — `package-arch.sh` (Arch), `package-rpm.sh` (Fedora/RHEL), `package-alpine.sh` (Alpine) — each building a single native package without installing it, using the distribution's own packaging tools (dpkg-dev, rpmbuild, makepkg, abuild). Nothing is installed unless you run `install.sh`.
 
-### Upgrading an existing source build
-
-An existing source checkout upgrades between releases with the source-change patch attached to the new release (`source-changes-since-<previous>.patch`): download it from the GitHub release page, apply it from the source root (`git apply source-changes-since-0.2.30.patch`, or `patch -p1 < source-changes-since-0.2.30.patch` outside Git), then install the build dependencies (`./scripts/setup-dev-deps.sh`), rebuild and install as above — the CMake/Ninja release build followed by `sudo cmake --install build`, or `./scripts/build.sh` with the matching `install.sh`.
-
 ## Safety model
 
 - Boot Bitch runs as the normal desktop user. Privileged work is isolated in a whitelisted helper behind Polkit/`pkexec`; one authorization per scope is reused until the session is locked or the application exits.
